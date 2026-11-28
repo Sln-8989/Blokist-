@@ -59,7 +59,10 @@ footer a{margin:0 8px}
 <body>
 <header><div class="w">
   <a class="logo" href="/"><img src="icon.png" alt="">BlokNavi™</a>
-  <a class="btn btn-p btn-sm" href="/app/">Uygulamayı aç</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button id="lang" class="btn btn-s btn-sm" type="button" aria-label="Language / Dil">EN</button>
+    <a class="btn btn-p btn-sm" href="/app/">Uygulamayı aç</a>
+  </div>
 </div></header>
 
 <main>
@@ -123,6 +126,7 @@ footer a{margin:0 8px}
   <details><summary>İnternet olmadan çalışır mı?</summary><p>Evet. Uygulamayı ana ekrana ekledikten sonra internetsiz kullanabilirsin.</p></details>
   <details><summary>İçerik nereden geliyor?</summary><p>PROSPECT, ASRA, ESRA önerileri, ilaç ürün bilgileri ve hakemli yayınlardan. Her önerinin yanında kaynağı yer alır.</p></details>
   <details><summary>Hangi cihazlarda kullanabilirim?</summary><p>Güncel tarayıcısı olan her telefon, tablet ve bilgisayarda.</p></details>
+  <details class="en-only" hidden><summary>What language is the app in?</summary><p>The app interface and content are currently in Turkish. An English version is planned.</p></details>
   <details><summary>Aboneliği iptal edebilir miyim?</summary><p>Evet. Yenileme dönemi gelmeden iptal edersen bir sonraki yıl için ücret alınmaz.</p></details>
 </div></section>
 
@@ -138,5 +142,27 @@ footer a{margin:0 8px}
   <a href="#">İade koşulları</a>
   <a href="mailto:iletisim@bloknavi.com">İletişim</a>
 </div></footer>
+<script>
+(function(){
+var T={"Uygulamayı aç": "Open the app", "Doğru cerrahi için doğru blok,<br>aynı ekranda.": "The right block for the right surgery,<br>on one screen.", "BlokNavi; cerrahiye göre rejyonel blok seçeneklerini, kanıt düzeyini, doz ve güvenlik bilgisini ve ultrason üzerinde animasyonlu blok çizimlerini bir arada sunan bir karar destek rehberidir.": "BlokNavi is a decision-support guide that brings together procedure-specific regional block options, levels of evidence, dosing and safety information, and animated block drawings on ultrasound.", "7 gün ücretsiz dene": "Try free for 7 days", "Fiyatı gör": "See pricing", "Kredi kartı gerekmez · İnternetsiz çalışır": "No credit card needed · Works offline", "cerrahi girişim": "surgical procedures", "blok çizimi": "block drawings", "internetsiz çalışır": "works offline", "Neler var?": "What's inside?", "Karar rehberi": "Decision guide", "Cerrahiyi seç; önerilen, seçenek olabilecek ve önerilmeyen blokları kanıt düzeyiyle birlikte gör.": "Pick a procedure and see recommended, optional and not-recommended blocks with their level of evidence.", "Ultrason animasyonu": "Ultrasound animation", "Her blok için kesit çizimi ve USG görüntüsü üzerinde iğne ile lokal anestezik yayılım animasyonu.": "For every block: a cross-section drawing and an animation of needle and local anesthetic spread on the ultrasound image.", "Doz sekmesi": "Dosing tab", "Lokal anesteziklerin maksimum dozları, ürün bilgisi ve kılavuz kaynaklarıyla.": "Maximum doses of local anesthetics, with product labels and guideline sources.", "Güvenlik": "Safety", "LAST, antitrombotik ilaçlar ve eşlik eden hastalıklarda dikkat edilecekler, ayrı sekmede.": "LAST, antithrombotic drugs and comorbidity considerations, in a separate tab.", "Kaynaklı içerik": "Referenced content", "PROSPECT, ASRA, ESRA önerileri ve PubMed yayınları; her öneride kaynak bağlantısı.": "PROSPECT, ASRA and ESRA recommendations and PubMed publications, with a source link for every recommendation.", "Çevrimdışı": "Offline", "Ana ekrana ekle; ameliyathanede internet olmasa da çalışır.": "Add it to your home screen; it works in the OR even without internet.", "Nasıl kullanılır?": "How it works", "Cerrahiyi seç": "Choose the procedure", "Bölgeye ya da ada göre ara.": "Search by region or name.", "Seçenekleri karşılaştır": "Compare the options", "Önerilen blokları, kanıt düzeyini ve notları incele.": "Review recommended blocks, evidence level and notes.", "Bloğu gözden geçir": "Review the block", "Çizim, USG animasyonu, doz ve güvenlik bilgisine bak.": "Check the drawing, ultrasound animation, dosing and safety information.", "Fiyat": "Pricing", "7 gün ücretsiz": "7 days free", "999 TL <small>/ yıl</small>": "999 TRY <small>/ year</small>", "Aylık yaklaşık 83 TL": "About 83 TRY per month", "Tüm cerrahiler ve blok önerileri": "All procedures and block recommendations", "Tüm çizimler ve USG animasyonları": "All drawings and ultrasound animations", "Doz ve güvenlik sekmeleri": "Dosing and safety tabs", "Yıl içindeki tüm içerik güncellemeleri": "All content updates during the year", "Telefon, tablet ve bilgisayarda kullanım": "Use on phone, tablet and computer", "Ücretsiz denemeyi başlat": "Start free trial", "Abone ol · Yakında": "Subscribe · Coming soon", "Sık sorulan sorular": "Frequently asked questions", "Deneme bitince ne olur?": "What happens when the trial ends?", "7 gün sonra içeriğe erişim için yıllık abonelik gerekir. Deneme kendiliğinden ücretli aboneliğe dönüşmez.": "After 7 days, an annual subscription is required to access the content. The trial does not turn into a paid subscription automatically.", "İnternet olmadan çalışır mı?": "Does it work without internet?", "Evet. Uygulamayı ana ekrana ekledikten sonra internetsiz kullanabilirsin.": "Yes. Once added to your home screen, you can use it offline.", "İçerik nereden geliyor?": "Where does the content come from?", "PROSPECT, ASRA, ESRA önerileri, ilaç ürün bilgileri ve hakemli yayınlardan. Her önerinin yanında kaynağı yer alır.": "From PROSPECT, ASRA and ESRA recommendations, drug product labels and peer-reviewed publications. Each recommendation shows its source.", "Hangi cihazlarda kullanabilirim?": "Which devices can I use?", "Güncel tarayıcısı olan her telefon, tablet ve bilgisayarda.": "Any phone, tablet or computer with an up-to-date browser.", "Aboneliği iptal edebilir miyim?": "Can I cancel my subscription?", "Evet. Yenileme dönemi gelmeden iptal edersen bir sonraki yıl için ücret alınmaz.": "Yes. If you cancel before the renewal date, you will not be charged for the next year.", "Uygulama hangi dilde?": "What language is the app in?", "<b>Önemli:</b> BlokNavi bir karar destek ve eğitim aracıdır; klinik değerlendirmenin, kurum protokollerinin ve hekim kararının yerini tutmaz. Doz ve teknik bilgileri uygulamadan önce güncel kaynaklarla doğrulayın.": "<b>Important:</b> BlokNavi is a decision-support and educational tool; it does not replace clinical judgment, institutional protocols or the physician's decision. Verify dosing and technical details against current sources before use.", "Gizlilik": "Privacy", "Mesafeli satış sözleşmesi": "Distance sales agreement", "İade koşulları": "Refund policy", "İletişim": "Contact"};
+var sel='h1,h2,h3,p,a,span,li,summary,.note,.warn,.price>div';
+function apply(l){
+  document.documentElement.lang=l;
+  document.getElementById('lang').textContent=l==='tr'?'EN':'TR';
+  document.querySelectorAll('.en-only').forEach(function(e){e.hidden=l!=='en'});
+  document.querySelectorAll(sel).forEach(function(e){
+    if(e.dataset.tr===undefined){var h=e.innerHTML.trim();if(!T[h])return;e.dataset.tr=h;}
+    e.innerHTML=l==='en'?T[e.dataset.tr]:e.dataset.tr;
+  });
+  document.title=l==='en'?'BlokNavi™ – Regional Block Guide':'BlokNavi™ – Rejyonel Blok Rehberi';
+}
+var l;try{l=localStorage.getItem('bn-lang')}catch(x){}
+if(!l)l=/^tr/i.test(navigator.language||'tr')?'tr':'en';
+if(l==='en')apply('en');
+document.getElementById('lang').addEventListener('click',function(){
+  l=document.documentElement.lang==='en'?'tr':'en';apply(l);try{localStorage.setItem('bn-lang',l)}catch(x){}
+});
+})();
+</script>
 </body>
 </html>
