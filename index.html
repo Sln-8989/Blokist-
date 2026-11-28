@@ -1,309 +1,142 @@
-<!doctype html><html lang="tr"><head><meta charset=utf8><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B6E7F" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15242B" media="(prefers-color-scheme: dark)"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BlokNavi"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.appfoot{margin:26px 0 90px;text-align:center;font-size:13px;color:var(--muted)}.appfoot a{color:inherit}</style></head><body>
-<title>BlokNavi – Rejyonel Blok Rehberi</title>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlokNavi™ – Rejyonel Blok Rehberi</title>
+<meta name="description" content="Cerrahiye göre rejyonel blok seçimi, doz ve güvenlik bilgisi, ultrason üzerinde animasyonlu blok çizimleri. Çevrimdışı çalışır.">
+<link rel="icon" href="icon.png">
+<script>try{if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)location.replace("/app/")}catch(e){}</script>
 <style>
-/* Düzen: solda girdi paneli (masaüstünde yapışkan), sağda canlı çıktı; telefonda tek sütun. Palet: ameliyathane örtüsü yeşil-mavisi, nötr gri-teal; doku renkleri şematik çizimler için ayrı token. */
-:root{
-  --bg:#F2F6F6; --surface:#FFFFFF; --fg:#16232A; --muted:#58696F; --line:#D3DDDF;
-  --accent:#0B6E7F; --accent-ink:#FFFFFF; --soft:#E6F0F1;
-  --rec:#1B7443; --rec-bg:#E3F3EA; --opt:#8F5A00; --opt-bg:#FBEFD6; --no:#A92F2A; --no-bg:#FBE6E4; --na:#58696F; --na-bg:#E9EEEF;
-  --t-skin:#E9CDBB; --t-fat:#F4E6BC; --t-musc:#DB918A; --t-musc2:#C97A72; --t-peri:#F1E4DF; --t-bone:#E6E0CC; --t-lung:#D4E6EF; --t-csf:#CDE5F1; --t-lig:#E2C26A;
-  --t-vessel:#C0392B; --t-vein:#3C6FB0; --t-nerve:#E5B93A; --t-la:#1FA3BD;
-  --font-head:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E181D; --surface:#15242B; --fg:#E5EEF0; --muted:#9AADB4; --line:#27383F;
-  --accent:#4FC1D4; --accent-ink:#06222A; --soft:#1B2E36;
-  --rec:#6FD39B; --rec-bg:#16352A; --opt:#EBB45A; --opt-bg:#38300F; --no:#F29A94; --no-bg:#3C1E1D; --na:#9AADB4; --na-bg:#1F3039;
-  --t-skin:#5D4639; --t-fat:#5A4F2D; --t-musc:#7C403C; --t-musc2:#6C3532; --t-peri:#4A3C39; --t-bone:#8B8672; --t-lung:#2B3E48; --t-csf:#294757; --t-lig:#9B8335;
-  --t-vessel:#E0665A; --t-vein:#6FA0DE; --t-nerve:#F0CF5F; --t-la:#3DD0E8; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E181D; --surface:#15242B; --fg:#E5EEF0; --muted:#9AADB4; --line:#27383F;
-  --accent:#4FC1D4; --accent-ink:#06222A; --soft:#1B2E36;
-  --rec:#6FD39B; --rec-bg:#16352A; --opt:#EBB45A; --opt-bg:#38300F; --no:#F29A94; --no-bg:#3C1E1D; --na:#9AADB4; --na-bg:#1F3039;
-  --t-skin:#5D4639; --t-fat:#5A4F2D; --t-musc:#7C403C; --t-musc2:#6C3532; --t-peri:#4A3C39; --t-bone:#8B8672; --t-lung:#2B3E48; --t-csf:#294757; --t-lig:#9B8335;
-  --t-vessel:#E0665A; --t-vein:#6FA0DE; --t-nerve:#F0CF5F; --t-la:#3DD0E8; color-scheme:dark}
+:root{--bg:#F2F6F6;--surface:#FFF;--fg:#16232A;--muted:#58696F;--line:#D3DDDF;--accent:#0B6E7F;--soft:#E6F0F1;--rec:#1B7443;--rec-bg:#E3F3EA;--opt:#8F5A00;--opt-bg:#FBEFD6}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-body);padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1120px;margin:0 auto}
-h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0}
-h1{font-size:26px;letter-spacing:-.01em}
-h2{font-size:17px}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
-header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
-nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:10px}
-nav button{font:500 14px var(--font-body);border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:7px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.notice{border:1px solid var(--line);background:var(--surface);border-left:4px solid var(--opt);padding:10px 14px;border-radius:8px;font-size:13px;color:var(--muted);margin-bottom:18px}
-.notice b{color:var(--fg)}
-.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.inputs{display:flex;flex-direction:column;gap:14px}
-@media (min-width:861px){.inputs{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
-label,.lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:5px}
-select,input[type=datetime-local],input[type=search]{width:100%;font:15px var(--font-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
-select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.checks{display:flex;flex-direction:column;gap:7px}
-.checks label{display:flex;gap:9px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14px;font-weight:400;color:var(--fg);margin:0;cursor:pointer}
-.checks input{margin-top:3px;accent-color:var(--accent)}
-.out{display:flex;flex-direction:column;gap:16px;min-width:0}
-.sec-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
-.src{font-size:12px;color:var(--muted)}
-.src a,.notes a{color:var(--accent)}
-.opt-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
-.opt{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
-.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
-.chip.rec{color:var(--rec);background:var(--rec-bg)}
-.chip.opt{color:var(--opt);background:var(--opt-bg)}
-.chip.no{color:var(--no);background:var(--no-bg)}
-.chip.na{color:var(--na);background:var(--na-bg)}
-.opt .nm{font-weight:600}
-.opt .tag{font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
-.opt .why{color:var(--muted);font-size:13px;grid-column:2}
-.opt .ac,.opt .cm{grid-column:2;font-size:13px;background:var(--soft);border-radius:6px;padding:6px 9px;margin-top:2px}
-.opt .cm{background:var(--opt-bg)}
-.opt .ac b,.opt .cm b{font-weight:600}
-.opt .ev{grid-column:2;font-size:12px;font-weight:600;color:var(--accent)}
-.chip.top{color:var(--accent-ink);background:var(--accent);margin-left:6px}
-.grp{font-size:14px;margin:16px 0 8px}
-.play{grid-column:2;justify-self:start;font:500 13px var(--font-body);color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:7px;padding:4px 10px;cursor:pointer}
-.play[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
-.anim{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:6px}
-.fig{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);min-width:0}
-.fig svg{display:block;width:100%;height:auto;border-radius:6px}
-.fig .ft{font-weight:600;font-size:13px;margin:0 0 6px}
-.fig .fc{font-size:12px;color:var(--muted);margin:6px 0 0}
-.leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
-.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
-.fig .lb{font:600 10px var(--font-body);fill:var(--fg);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
-.t-skin{fill:var(--t-skin)}.t-fat{fill:var(--t-fat)}.t-musc{fill:var(--t-musc)}.t-musc2{fill:var(--t-musc2)}.t-peri{fill:var(--t-peri)}.t-bone{fill:var(--t-bone)}.t-lung{fill:var(--t-lung)}.t-csf{fill:var(--t-csf)}.t-lig{fill:var(--t-lig)}
-.t-vessel{fill:var(--t-vessel)}.t-vein{fill:var(--t-vein)}.t-nerve{fill:var(--t-nerve)}
-.fas{stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 3;opacity:.55}
-.rootl{stroke:var(--t-nerve);stroke-width:2;fill:none;stroke-linecap:round}
-.nd{stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;fill:none;stroke-dashoffset:0;animation:nd 7s ease-in-out infinite}
-.la{fill:var(--t-la);opacity:.75;transform-box:fill-box;transform-origin:center;animation:la 7s ease-in-out infinite}
-@keyframes nd{0%{stroke-dashoffset:var(--len);opacity:1}35%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes la{0%,38%{transform:scale(.05);opacity:0}45%{opacity:.75}68%,92%{transform:scale(1);opacity:.75}100%{transform:scale(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){.nd{animation:none}.la{animation:none}}
-.fig svg.sch{background:#FFFDF8}
-.sch .t-skin{fill:#F6D9C6;stroke:#9a6b52;stroke-width:.6}.sch .t-fat{fill:#FFF6DC}.sch .t-peri{fill:#F7EEE9;stroke:#9a8a84;stroke-width:.6}.sch .t-lung{fill:#E3F0F7;stroke:#7ea3b8;stroke-width:.8}.sch .t-csf{fill:#DDEFF8;stroke:#6f9bb5;stroke-width:.8}
-.sch .t-musc{fill:url(#pmf);stroke:#7A2620;stroke-width:1}.sch .t-musc2{fill:url(#pmf2);stroke:#7A2620;stroke-width:1}
-.sch .t-bone{fill:#F2ECDD;stroke:#4a4436;stroke-width:1.2}.sch .t-lig{fill:#F3E6BD;stroke:#8a6d1f;stroke-width:.9}
-.sch .t-nerve{fill:url(#pnv);stroke:#2b2b2b;stroke-width:1.1}.sch .rootl{stroke:#8A8A8A}
-.sch .t-vessel{fill:#fff;stroke:#D0251B;stroke-width:2.4}.sch .t-vein{fill:#fff;stroke:#2B5BB5;stroke-width:2.4}
-.sch .la{fill:#2ECC40;opacity:.82;animation:none;transform:none}.sch .nd{animation:none;stroke:#111;stroke-dashoffset:0}
-.sch rect,.sch ellipse,.sch path,.sch circle{filter:url(#skt)}
-.sch .lb{fill:#1b1b1b;stroke:#FFFDF8}.sch .t-cart{fill:#DCE6EA;stroke:#6f8a96;stroke-width:1}.sch .czpl{stroke:#6f9bb5;stroke-width:2.4}.sch .fas{stroke:#333}
-.usgsv .und{animation:und 6s ease-in-out infinite}.usgsv .undt{animation:undt 6s linear infinite}.usgsv .ula{transform-box:fill-box;transform-origin:center;animation:ula 6s ease-in-out infinite}
-@keyframes und{0%{stroke-dashoffset:var(--len)}38%,100%{stroke-dashoffset:0}}
-@keyframes undt{0%,37%{opacity:0}38%,100%{opacity:1}}
-@keyframes ula{0%,40%{transform:scale(.06);opacity:0}46%{opacity:1}74%,100%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.usgsv .und,.usgsv .undt,.usgsv .ula{animation:none}}
-
-details{border:1px dashed var(--line);border-radius:9px;padding:8px 12px}
-details summary{cursor:pointer;font-size:13px;color:var(--muted)}
-details .opt-list{margin-top:10px}
-.kv{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 14px;font-size:14px;margin:0}
-@media (max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}}
-.kv dt{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
-.kv dd{margin:0}
-.big{font-family:var(--font-head);font-size:20px;font-variant-numeric:tabular-nums}
-ul.notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
-.empty{color:var(--muted);font-size:14px;padding:6px 0;margin:0}
-.flag{font-size:12px;color:var(--opt)}
-.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-@media (max-width:700px){.filters{grid-template-columns:minmax(0,1fr)}}
-.refs{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
-.ref{border:1px solid var(--line);border-radius:9px;padding:10px 12px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px}
-.ref .yr{font-family:var(--font-head);font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
-.ref .t{font-weight:600;overflow-wrap:anywhere}
-.ref .m{font-size:12px;color:var(--muted);grid-column:2;overflow-wrap:anywhere}
-.ref .m a{color:var(--accent)}
-.stat{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-bottom:12px}
-.stat b{color:var(--fg);font-variant-numeric:tabular-nums}
-.tbl{overflow-x:auto;margin-bottom:14px}
-table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
-td.c{text-align:center;white-space:nowrap}
-.me td{background:var(--soft);font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.card{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
-.card h3{font-size:15px;margin-bottom:2px}
-.card .sub{font-size:12px;color:var(--muted);margin-bottom:8px}
-.card dl{margin:0;display:grid;grid-template-columns:minmax(0,90px) minmax(0,1fr);gap:4px 10px;font-size:13px}
-.card dt{color:var(--muted)}.card dd{margin:0;overflow-wrap:anywhere}
-.v{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-.v .d{grid-column:2;font-size:13px;color:var(--muted)}
-[hidden]{display:none!important}
-.jump{display:none}
-/* Telefon düzeni: altta sekme çubuğu, büyük dokunma alanları, iOS'ta yakınlaştırmayı önleyen 16px girişler */
-@media (max-width:700px){
-  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-  header{margin-bottom:10px}
-  h1{font-size:22px}
-  header p{font-size:13px}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:50;border-radius:0;margin:0;padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(0,0,0,.10);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
-  nav button{min-height:48px;font-size:14px;padding:6px 4px;border-radius:9px}
-  nav button[aria-selected="true"]{background:var(--soft);color:var(--accent);box-shadow:none}
-  select,input[type=datetime-local],input[type=search]{font-size:16px;min-height:46px}
-  .checks{gap:2px}
-  .checks label{min-height:42px;align-items:center;font-size:15px}
-  .checks input{width:22px;height:22px;margin-top:0;flex:none}
-  .play{min-height:44px;padding:8px 14px;font-size:14px}
-  .panel{padding:14px}
-  .notice{font-size:12px;padding:9px 12px}
-  .opt{padding:12px}
-  .src a,.notes a{display:inline-block;padding:2px 0}
-  .chip{white-space:normal;max-width:100%}
-  .panel{overflow-wrap:anywhere}
-  .jump{display:block;width:100%;min-height:48px;font:600 15px var(--font-body);color:var(--accent-ink);background:var(--accent);border:0;border-radius:10px;cursor:pointer}
-}
-
-/* Erişilebilirlik ve dokunma (UI/UX denetimi, 22 Kasım 2026) */
-:root{--field-line:#7D8F95}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--field-line:#62777F}}
-:root[data-theme="dark"]{--field-line:#62777F}
-select,input[type=datetime-local],input[type=search]{border-color:var(--field-line)}
-details summary{min-height:44px;display:flex;align-items:center}
-.src a,.notes a{display:inline-block;padding-block:3px}
-/* Dokunmatik ekranlı tablet ve yatay telefon: telefonla aynı dokunma alanları */
-@media (pointer:coarse){
-  nav button{min-height:48px}
-  select,input[type=datetime-local],input[type=search]{font-size:16px;min-height:46px}
-  .checks{gap:2px}
-  .checks label{min-height:44px;align-items:center}
-  .checks input{width:22px;height:22px;margin-top:0;flex:none}
-  .play{min-height:44px;padding:8px 14px;font-size:14px}
-}
-@media (max-width:700px){.checks label{min-height:44px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.subtitle{margin:2px 0 0;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
-@media (max-width:700px){.subtitle{font-size:13px}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+a{color:var(--accent)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--fg)}
+.logo img{width:32px;height:32px;border-radius:8px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent);font-size:16px;cursor:pointer}
+.btn-p{background:var(--accent);color:#fff}
+.btn-s{background:transparent;color:var(--accent)}
+.btn-sm{padding:8px 14px;font-size:14px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.hero{padding:64px 0 48px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 16px}
+.hero p{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 28px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;min-width:140px}
+.stat b{display:block;font-size:26px;color:var(--accent)}
+.stat span{font-size:14px;color:var(--muted)}
+section{padding:48px 0}
+h2{font-size:28px;margin:0 0 24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.price{max-width:420px;margin:0 auto;background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:30px;text-align:center}
+.price .amt{font-size:44px;font-weight:800;margin:6px 0}
+.price .amt small{font-size:18px;font-weight:500;color:var(--muted)}
+.price ul{text-align:left;padding:0;list-style:none;margin:20px 0}
+.price li{padding:6px 0 6px 28px;position:relative}
+.price li::before{content:"✓";position:absolute;left:4px;color:var(--rec);font-weight:700}
+.badge{display:inline-block;background:var(--rec-bg);color:var(--rec);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+.warn{background:var(--opt-bg);color:var(--opt);border-radius:12px;padding:16px 20px;font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
+footer a{margin:0 8px}
 </style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="/"><img src="icon.png" alt="">BlokNavi™</a>
+  <a class="btn btn-p btn-sm" href="/app/">Uygulamayı aç</a>
+</div></header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="pmf" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="7" height="7" fill="#E27D74"/><path d="M0 1.7H7M0 5.2H7" stroke="#B0433B" stroke-width=".8"/></pattern><pattern id="pmf2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><rect width="7" height="7" fill="#D3645C"/><path d="M0 1.7H7M0 5.2H7" stroke="#9C3730" stroke-width=".8"/></pattern><pattern id="pnv" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#EEEEEE"/><circle cx="2.5" cy="2.5" r="1.15" fill="#8C8C8C"/></pattern><filter id="skt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>BlokNavi</h1>
-      <p class="subtitle">Rejyonel Blok Rehberi</p>
-      <p>Kesi yeri, açık/kapalı yaklaşım, hasta faktörleri ve antitrombotik ilaca göre nöroaksiyel ve periferik blok seçeneklerini kaynaklarıyla gösterir.</p>
-    </div>
-    <nav role="tablist" aria-label="Bölümler">
-      <button role="tab" id="tab-guide" aria-selected="true" aria-controls="view-guide" tabindex="0">Karar rehberi</button>
-      <button role="tab" id="tab-dose" aria-selected="false" aria-controls="view-dose" tabindex="-1">Dozlar</button>
-      <button role="tab" id="tab-safe" aria-selected="false" aria-controls="view-safe" tabindex="-1">Güvenlik</button>
-      <button role="tab" id="tab-ver" aria-selected="false" aria-controls="view-ver" tabindex="-1">Doğrulama kaydı</button>
-    </nav>
-  </header>
-
-  <div class="notice"><b>Yalnızca hekim kullanımı için.</b> Klinik yargının yerini tutmaz ve tıbbi cihaz olarak kayıtlı değildir. İçerik, geliştirici anestezi hekimi tarafından kaynaklarıyla hazırlanıp kontrol edilmiştir; her öneriyi uygulamadan önce bağlı kaynağından doğrulayın. Kurallar aşağıda adı geçen kılavuz özetlerinden alınmıştır; hangilerinin nasıl doğrulandığı "Doğrulama kaydı" sekmesindedir. Kapsanmayan cerrahi, ilaç ve hasta durumları için kural gösterilmez. Blok animasyonları şematiktir ve anatomik atlas yerine geçmez.</div>
-  <p class="src" id="datameta" style="margin:-10px 0 18px"></p>
-
-  <section id="view-guide" class="grid" role="tabpanel" aria-labelledby="tab-guide">
-    <div class="panel inputs">
-      <div class="row2">
-        <div>
-          <label for="reg">Kesi yeri</label>
-          <select id="reg">
-            <option value="thorax">Toraks</option>
-            <option value="breast">Meme</option>
-            <option value="upper">Üst batın</option>
-            <option value="lower">Alt batın (kolorektal)</option>
-            <option value="groin">Kasık</option>
-            <option value="pelvis">Pelvis (jinekoloji, üroloji, obstetri)</option>
-            <option value="ue">Üst ekstremite</option>
-            <option value="limb" selected>Alt ekstremite</option>
-            <option value="spine">Omurga (posterior lomber)</option>
-          </select>
-        </div>
-        <div>
-          <label for="appr">Yaklaşım</label>
-          <select id="appr">
-            <option value="open" selected>Açık</option>
-            <option value="closed">Kapalı (laparoskopik, torakoskopik, video-yardımlı)</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label for="proc">Cerrahi</label>
-        <select id="proc"></select>
-      </div>
-      <div>
-        <label for="acg">Antitrombotik ilaç</label>
-        <select id="acg"></select>
-      </div>
-      <div class="row2">
-        <div>
-          <label for="crcl">Kreatinin klirensi</label>
-          <select id="crcl">
-            <option value="ge50">≥50 ml/dk</option>
-            <option value="30-49">30–49 ml/dk</option>
-            <option value="lt30">&lt;30 ml/dk</option>
-          </select>
-        </div>
-        <div>
-          <label for="last">Son doz zamanı</label>
-          <input type="datetime-local" id="last">
-        </div>
-      </div>
-      <div>
-        <span class="lbl">Hasta faktörleri</span>
-        <div class="checks">
-          <label><input type="checkbox" id="c-osa"> Obstrüktif uyku apnesi</label>
-          <label><input type="checkbox" id="c-copd"> KOAH / ciddi akciğer hastalığı</label>
-          <label><input type="checkbox" id="c-as"> Orta–ağır aort stenozu</label>
-          <label><input type="checkbox" id="c-card"> Diğer kardiyak hastalık (kalp yetmezliği, koroner arter hastalığı vb.)</label>
-          <label><input type="checkbox" id="c-sten"> Orta–ağır spinal stenoz</label>
-          <label><input type="checkbox" id="c-neuro"> Önceden var olan nörolojik hastalık</label>
-          <label><input type="checkbox" id="c-sed"> Erişkin, derin sedasyon/anestezi altında blok planı</label>
-          <label><input type="checkbox" id="c-hypo"> Uzun süreli düşük tansiyon riski</label>
-          <label><input type="checkbox" id="c-anem"> Oksijen taşıma kapasitesi azalmış (ör. ağır anemi)</label>
-        </div>
-      </div>
-      <button type="button" class="jump" id="jump">Önerileri gör ↓</button>
-    </div>
-
-    <div class="out">
-      <div class="panel" id="p-block"></div>
-      <div class="panel" id="p-acg"></div>
-      <div class="panel" id="p-comorb"></div>
-      <div class="panel">
-        <h2>Dayanak kaynaklar</h2>
-        <ul class="notes" id="srclist" style="margin-top:10px"></ul>
-      </div>
-      <div class="panel" id="p-img"></div>
-      <div class="panel" id="p-png"></div>
-      <div class="panel" id="p-fib"></div>
-      <div class="panel" id="p-crd"></div>
-      <div class="panel" id="p-tfb"></div>
-      <div class="panel" id="p-new"></div>
-      <div class="panel" id="p-grk"></div>
-      <div class="panel" id="p-foot"></div>
-      <div class="panel" id="p-orig"></div>
-    </div>
-  </section>
-
-  <section id="view-dose" role="tabpanel" aria-labelledby="tab-dose" hidden>
-    <div class="panel" id="p-dose"></div>
-  </section>
-  <section id="view-safe" role="tabpanel" aria-labelledby="tab-safe" hidden>
-    <div class="panel" id="p-safe"></div>
-  </section>
-  <section id="view-ver" role="tabpanel" aria-labelledby="tab-ver" hidden>
-    <div class="panel">
-      <div class="sec-h"><h2>Doğrulama kaydı</h2><span class="src">Son kontrol: 21 Kasım 2026 · PubMed eşleştirmesi ve kılavuz kontrolü; ilk kayıtlar 18 Kasım 2026</span></div>
-      <ul class="opt-list" id="verlist"></ul>
-    </div>
-  </section>
-  <footer class="appfoot"><a href="gizlilik.html">Gizlilik politikası</a> · <a href="mailto:iletisim@bloknavi.com?subject=BlokNavi%20-%20%C4%B0leti%C5%9Fim">İletişim</a> · <a href="mailto:iletisim@bloknavi.com?subject=BlokNavi%20-%20Hata%20bildirimi&body=Cerrahi%2Fblok%3A%0AHatal%C4%B1%20bilgi%3A%0ADo%C4%9Frusu%20ve%20kayna%C4%9F%C4%B1%3A%0A">Hata bildir</a> · Sürüm 1.5.0</footer>
-
+<main>
+<div class="w hero">
+  <h1>Doğru cerrahi için doğru blok,<br>aynı ekranda.</h1>
+  <p>BlokNavi; cerrahiye göre rejyonel blok seçeneklerini, kanıt düzeyini, doz ve güvenlik bilgisini ve ultrason üzerinde animasyonlu blok çizimlerini bir arada sunan bir karar destek rehberidir.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="/app/">7 gün ücretsiz dene</a>
+    <a class="btn btn-s" href="#fiyat">Fiyatı gör</a>
+  </div>
+  <div class="note">Kredi kartı gerekmez · İnternetsiz çalışır</div>
+  <div class="stats">
+    <div class="stat"><b>28</b><span>cerrahi girişim</span></div>
+    <div class="stat"><b>38</b><span>blok çizimi</span></div>
+    <div class="stat"><b>📴</b><span>internetsiz çalışır</span></div>
+  </div>
 </div>
 
-<script src="app.js"></script>
+<section><div class="w">
+  <h2>Neler var?</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🧭</div><h3>Karar rehberi</h3><p>Cerrahiyi seç; önerilen, seçenek olabilecek ve önerilmeyen blokları kanıt düzeyiyle birlikte gör.</p></div>
+    <div class="card"><div class="ic">🖥️</div><h3>Ultrason animasyonu</h3><p>Her blok için kesit çizimi ve USG görüntüsü üzerinde iğne ile lokal anestezik yayılım animasyonu.</p></div>
+    <div class="card"><div class="ic">💉</div><h3>Doz sekmesi</h3><p>Lokal anesteziklerin maksimum dozları, ürün bilgisi ve kılavuz kaynaklarıyla.</p></div>
+    <div class="card"><div class="ic">🛡️</div><h3>Güvenlik</h3><p>LAST, antitrombotik ilaçlar ve eşlik eden hastalıklarda dikkat edilecekler, ayrı sekmede.</p></div>
+    <div class="card"><div class="ic">📚</div><h3>Kaynaklı içerik</h3><p>PROSPECT, ASRA, ESRA önerileri ve PubMed yayınları; her öneride kaynak bağlantısı.</p></div>
+    <div class="card"><div class="ic">📴</div><h3>Çevrimdışı</h3><p>Ana ekrana ekle; ameliyathanede internet olmasa da çalışır.</p></div>
+  </div>
+</div></section>
 
-<script>(function(){var j=document.getElementById("jump");if(j)j.addEventListener("click",function(){var t=document.getElementById("p-block");if(t)t.scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"start"})})})();</script>
-</body></html>
+<section><div class="w">
+  <h2>Nasıl kullanılır?</h2>
+  <div class="steps">
+    <div class="step"><h3>Cerrahiyi seç</h3><p>Bölgeye ya da ada göre ara.</p></div>
+    <div class="step"><h3>Seçenekleri karşılaştır</h3><p>Önerilen blokları, kanıt düzeyini ve notları incele.</p></div>
+    <div class="step"><h3>Bloğu gözden geçir</h3><p>Çizim, USG animasyonu, doz ve güvenlik bilgisine bak.</p></div>
+  </div>
+</div></section>
+
+<section id="fiyat"><div class="w">
+  <h2>Fiyat</h2>
+  <div class="price">
+    <span class="badge">7 gün ücretsiz</span>
+    <div class="amt">999 TL <small>/ yıl</small></div>
+    <div style="color:var(--muted)">Aylık yaklaşık 83 TL</div>
+    <ul>
+      <li>Tüm cerrahiler ve blok önerileri</li>
+      <li>Tüm çizimler ve USG animasyonları</li>
+      <li>Doz ve güvenlik sekmeleri</li>
+      <li>Yıl içindeki tüm içerik güncellemeleri</li>
+      <li>Telefon, tablet ve bilgisayarda kullanım</li>
+    </ul>
+    <a class="btn btn-p" href="/app/" style="width:100%">Ücretsiz denemeyi başlat</a>
+    <div class="note"><a class="btn btn-s btn-sm" aria-disabled="true">Abone ol · Yakında</a></div>
+  </div>
+</div></section>
+
+<section><div class="w" style="max-width:760px">
+  <h2>Sık sorulan sorular</h2>
+  <details><summary>Deneme bitince ne olur?</summary><p>7 gün sonra içeriğe erişim için yıllık abonelik gerekir. Deneme kendiliğinden ücretli aboneliğe dönüşmez.</p></details>
+  <details><summary>İnternet olmadan çalışır mı?</summary><p>Evet. Uygulamayı ana ekrana ekledikten sonra internetsiz kullanabilirsin.</p></details>
+  <details><summary>İçerik nereden geliyor?</summary><p>PROSPECT, ASRA, ESRA önerileri, ilaç ürün bilgileri ve hakemli yayınlardan. Her önerinin yanında kaynağı yer alır.</p></details>
+  <details><summary>Hangi cihazlarda kullanabilirim?</summary><p>Güncel tarayıcısı olan her telefon, tablet ve bilgisayarda.</p></details>
+  <details><summary>Aboneliği iptal edebilir miyim?</summary><p>Evet. Yenileme dönemi gelmeden iptal edersen bir sonraki yıl için ücret alınmaz.</p></details>
+</div></section>
+
+<section><div class="w" style="max-width:760px">
+  <div class="warn"><b>Önemli:</b> BlokNavi bir karar destek ve eğitim aracıdır; klinik değerlendirmenin, kurum protokollerinin ve hekim kararının yerini tutmaz. Doz ve teknik bilgileri uygulamadan önce güncel kaynaklarla doğrulayın.</div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  © 2026 BlokNavi™ ·
+  <a href="gizlilik.html">Gizlilik</a>
+  <a href="#">Mesafeli satış sözleşmesi</a>
+  <a href="#">İade koşulları</a>
+  <a href="mailto:iletisim@bloknavi.com">İletişim</a>
+</div></footer>
+</body>
+</html>
