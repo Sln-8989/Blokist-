@@ -368,9 +368,11 @@ function APP(D){
     var a=current(), el=$('p-acg');
     if(!a||a.id==='none'){el.innerHTML='<h2>Antitrombotik rehberi</h2><p class="empty">İlaç seçildiğinde nöroaksiyel ve blok için aralıklar burada görünür.</p>';return}
     var r=acgFor(a), last=$('last').value, when='';
+    var uy=a.a5Uyari&&a.a5Uyari[$('crcl').value];
     if(last){var d=new Date(last);if(!isNaN(d)){var e1=new Date(d.getTime()+r.h[0]*36e5),e2=new Date(d.getTime()+r.h[1]*36e5);
-      when='<dt>En erken zaman</dt><dd><span class="big">'+(r.h[0]===r.h[1]?fmt(e1):fmt(e1)+' – '+fmt(e2))+'</span><br><span class="src">Yalnızca zaman koşulu. Laboratuvar ve klinik koşullar ayrıca sağlanmalıdır.</span></dd>'}}
+      when='<dt>En erken zaman</dt><dd><span class="big">'+(r.h[0]===r.h[1]?fmt(e1):fmt(e1)+' – '+fmt(e2))+'</span><br><span class="src">Yalnızca zaman koşulu. Laboratuvar ve klinik koşullar ayrıca sağlanmalıdır.</span>'+(uy?'<br><b style="color:var(--no)">Yukarıdaki ASRA uyarısı ayrıca geçerlidir.</b>':'')+'</dd>'}}
     el.innerHTML='<div class="sec-h"><h2>Antitrombotik: '+esc(a.label)+'</h2><span class="src">'+src(ESAIC)+'</span></div>'+
+      (uy?'<div role="alert" style="border:1px solid var(--no);border-left-width:4px;background:var(--no-bg);color:var(--no);border-radius:8px;padding:10px 14px;margin-bottom:14px"><b>ASRA uyarısı</b><br>'+esc(uy)+'</div>':'')+
       '<dl class="kv"><dt>Nöroaksiyel</dt><dd><span class="big">'+(a.h[1]===0?'0 saat':hspan(r))+'</span><br>'+esc(a.txt)+'</dd>'+a5html(a)+derHtml(a)+
       (r.renal?'<dt>Böbrek uyarısı</dt><dd>'+esc(a.renal)+'</dd>':(a.renal?'<dt>Böbrek</dt><dd class="src">Seçili klirenste ek ayar yok. '+esc(a.renal)+'</dd>':''))+
       '<dt>Derin blok</dt><dd>'+esc(NX_COMMON)+'</dd><dt>Yüzeysel blok</dt><dd>'+esc(SUP[a.cls])+'</dd>'+

@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "antitrombotik",
   "aciklama": "Antitrombotik ilaç aralıkları, böbrek ayarı ve izlem kuralları",
-  "surum": "1.0.0",
-  "tarih": "2026-11-19",
+  "surum": "1.1.0",
+  "tarih": "2026-11-29",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-11-21",
   "durum": "onaylandı",
-  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı."
+  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0 (29 Kasım 2026): dabigatran ve KrKl <30 ml/dk için ASRA kısıtlaması ve yüksek doz dabigatranda KrKl 30–49 için 120 saat uyarısı eklendi (birincil metinden)."
  },
  "data": {
   "NX_COMMON": "Derin pleksus ve derin periferik bloklar nöroaksiyel önerilere göre yönetilir (1C; antiplateletlerde 2C).",
@@ -264,7 +264,11 @@
      48
     ],
     "txt": "Son alım en az 48 saat önce (R4, 1C).",
-    "after": "Sonraki doz postoperatif kılavuza göre; kateter varsa çıkarıldıktan sonra (R4, 1C)."
+    "after": "Sonraki doz postoperatif kılavuza göre; kateter varsa çıkarıldıktan sonra (R4, 1C).",
+    "a5Uyari": {
+     "lt30": "KrKl <30 ml/dk: ASRA 5. baskıda dabigatran plazma düzeyi ölçülüp 30 ng/ml altında bulunmadıkça nöroaksiyel veya derin pleksus/periferik blok yapılmaması önerilir (derece IIC). 48 saat beklemek tek başına yeterli değildir."
+    },
+    "renal": "ESAIC/ESRA 2022: eliminasyon bozukluğunda (ör. böbrek yetmezliği) ilaç düzeyi ölçümü düşünülebilir (R28, 2C)."
    },
    {
     "id": "doac_hi",
@@ -275,7 +279,11 @@
      72
     ],
     "txt": "Son alım en az 72 saat önce (R4, 1C). Yüksek doz dabigatranda KrKl <50, yüksek doz doğrudan Xa inhibitöründe KrKl <30 ml/dk ise hedef laboratuvar değerine ulaşılmışsa ilerlenebilir (1C/2C).",
-    "after": "Sonraki doz postoperatif kılavuza göre; kateter varsa çıkarıldıktan sonra (R4, 1C)."
+    "after": "Sonraki doz postoperatif kılavuza göre; kateter varsa çıkarıldıktan sonra (R4, 1C).",
+    "a5Uyari": {
+     "lt30": "İlaç dabigatran ise, KrKl <30 ml/dk: ASRA 5. baskıda dabigatran plazma düzeyi ölçülüp 30 ng/ml altında bulunmadıkça nöroaksiyel veya derin pleksus/periferik blok yapılmaması önerilir (derece IIC). 72 saat beklemek tek başına yeterli değildir.",
+     "30-49": "İlaç dabigatran ise, KrKl 30–49 ml/dk: ASRA 5. baskı girişimden önce 120 saat kesilmesini önerir; 120 saatten erken ise dabigatran plazma düzeyine bakılması düşünülür, 30 ng/ml altı kabul edilebilir (derece IIC). 72 saat beklemek tek başına yeterli değildir."
+    }
    },
    {
     "g": "Trombolitikler"
@@ -396,11 +404,15 @@
     "th": 1
    },
    "dab_lo": {
-    "t": "En az 48 saat. İğne/kateter, ilk postoperatif dozdan en az 6 saat önce çıkarılır.",
+    "t": "En az 48 saat. İğne/kateter, ilk postoperatif dozdan en az 6 saat önce çıkarılır. KrKl 30 ml/dk altında ise: dabigatran plazma düzeyi ölçülüp 30 ng/ml altında bulunmadıkça nöroaksiyel veya derin pleksus/periferik blok yapılmaması önerilir (derece IIC).",
     "g": "Koşullu öneri · düşük kesinlik",
     "e": "Zayıf",
     "th": 1,
     "x": [
+     {
+      "t": "Kopp ve ark., ASRA 5. baskı, birincil metin (dabigatran bölümü)",
+      "u": "https://rapm.bmj.com/content/early/2025/01/21/rapm-2024-105766"
+     },
      {
       "t": "Gist, Regional Anesthesia Updates 2026 (CU Anschutz sunumu): DOAK ve düzey eşikleri",
       "u": "https://medschool.cuanschutz.edu/docs/librariesprovider54/conferences-courses/regional-anesthesia-updates---gist.pdf?sfvrsn=8eaba5b4_0"
@@ -414,11 +426,15 @@
     "th": 1
    },
    "doac_hi": {
-    "t": "Apiksaban, edoksaban, rivaroksaban: en az 72 saat. Dabigatran: KrKl 50 ml/dk ve üzerinde 72 saat, 30–49 ml/dk ise 120 saat. İğne/kateter, ilk postoperatif dozdan en az 24 saat önce çıkarılır.",
+    "t": "Apiksaban, edoksaban, rivaroksaban: en az 72 saat. Dabigatran: KrKl 50 ml/dk ve üzerinde 72 saat, 30–49 ml/dk ise 120 saat. Dabigatran ve KrKl 30 ml/dk altında ise: dabigatran plazma düzeyi ölçülüp 30 ng/ml altında bulunmadıkça nöroaksiyel veya derin pleksus/periferik blok yapılmaması önerilir (derece IIC). İğne/kateter, ilk postoperatif dozdan en az 24 saat önce çıkarılır.",
     "g": "Koşullu öneri · düşük kesinlik",
     "e": "Zayıf",
     "th": 1,
     "x": [
+     {
+      "t": "Kopp ve ark., ASRA 5. baskı, birincil metin (dabigatran bölümü)",
+      "u": "https://rapm.bmj.com/content/early/2025/01/21/rapm-2024-105766"
+     },
      {
       "t": "Gist, Regional Anesthesia Updates 2026 (CU Anschutz sunumu): DOAK ve düzey eşikleri",
       "u": "https://medschool.cuanschutz.edu/docs/librariesprovider54/conferences-courses/regional-anesthesia-updates---gist.pdf?sfvrsn=8eaba5b4_0"
