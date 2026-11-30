@@ -80,7 +80,7 @@ function APP(D){
   function N(x1,y1,x2,y2){var L=Math.round(Math.hypot(x2-x1,y2-y1));return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;opacity:.4"/><line class="nd" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-dasharray="'+L+'" style="--len:'+L+'"/>'}
   function LA(cx,cy,rx,ry){return '<ellipse class="la" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'"/>'}
   var SW={bone:'t-bone',peri:'t-peri',fat:'t-fat',musc:'t-musc2',lung:'t-lung',csf:'t-csf',lig:'t-lig',vessel:'t-vessel',vein:'t-vein',nerve:'t-nerve',la:'t-la'};
-  var SWC={cart:'#DCE6EA',bone:'#F2ECDD',peri:'#F7EEE9',fat:'#FFF6DC',musc:'#D3645C',lung:'#E3F0F7',csf:'#DDEFF8',lig:'#F3E6BD',vessel:'#D0251B',vein:'#2B5BB5',nerve:'#BDBDBD',la:'#2ECC40'};
+  var SWC={cart:'#DCE6EA',bone:'#F2ECDD',peri:'#F7EEE9',fat:'#FFF6DC',musc:'#C8553D',lung:'#E3F0F7',csf:'#DDEFF8',lig:'#F3E6BD',vessel:'#F0141E',vein:'#1F6FFF',nerve:'#BDBDBD',la:'#2ECC40'};
   function leg(items){return '<div class="leg">'+items.map(function(i){return '<span><i style="background:'+(SWC[i[0]]||'var(--'+SW[i[0]]+')')+'"></i>'+i[1]+'</span>'}).join('')+'<span><i style="background:#111"></i>iğne</span></div>'}
   function fig(title,svgInner,caption,legend){return '<div class="fig"><p class="ft">'+title+'</p><svg class="sch" viewBox="0 0 420 220" role="img" aria-label="'+title+' şematik çizimi">'+svgInner+'</svg>'+leg(legend)+'<p class="fc">'+caption+'</p></div>'}
   var ANIM={
@@ -667,7 +667,7 @@ function APP(D){
       c:'Lineer prob, spina skapula üzerinde koronal; medial solda. İğne in-plane lateralden fossa tabanına; LA supraspinatus ile kemik arasında yayılır.'},
     cpb:{t:'Klavipektoral fasyal plan bloğu',tu:'Klavipektoral fasyal plan bloğu',o:['kaudal','kranial'],
       el:[fatTop(40),['band','m',40,62],['ell','m2',80,150,84,40],['ell','m',356,148,70,34],['rbone',210,132,58,40],['ell','m2',206,196,40,10],['line','fs','M140 116Q210 82 280 116']],
-      la:'M146 114Q210 80 274 114Q210 98 146 114Z',nd:[8,52,176,104],
+      la:'M152 108Q210 50 268 108Q210 80 152 108Z',nd:[8,52,180,90],
       lb:[[8,54,'Platisma'],[80,154,'Pektoralis majör','middle'],[356,152,'Deltoid / trapez','middle'],[210,150,'Klavikula','middle'],[206,214,'Subklavius','middle'],[300,98,'Klavipektoral fasya'],[150,104,'LA','end']],
       cap:'Klavikulanın kısa ekseninde kesit; kırık hattının medial ve lateralinde ayrı ayrı yapılır. Klavipektoral fasya klavikulanın üst yüzeyini sarar; iğne kemiğe değene dek ilerler, enjektat fasya ile periost arasında yayılır. Deri için ayrıca supraklaviküler sinir bloğu gerekebilir.',
       c:'Lineer prob, klavikulanın kısa ekseninde; kaudal solda. Klavikula parlak kavisli çizgi ve akustik gölge. İğne in-plane kaudalden kemiğe; LA fasya ile periost arasında kemiğin üst yüzeyine yayılır.'},
@@ -766,7 +766,7 @@ function APP(D){
       c:'Lineer veya konveks prob, iliak krista üstünde transvers; anterior solda, QL sağda. Üç kas katmanı ve TA aponeurozu görülür. İğne in-plane anteriordan; LA transversus abdominis ile transversalis fasya arasında mercek biçiminde yayılır, fasyayı ve retroperitoneal yağı aşağı iter.'},
     sifib:{t:'Fasya iliaka bloğu (suprainguinal)',tu:'Suprainguinal fasya iliaka, sagital oblik',o:KR,
       el:[fatTop(26),['path','m','M0 26L176 26Q160 48 0 62Z'],['path','m2','M0 62Q160 48 176 28L190 34Q168 72 0 98Z'],['path','m','M420 26L232 26Q248 52 420 70Z'],
-        ['path','m2','M0 124Q200 98 420 88L420 220L0 220Z'],['bone','M300 220Q312 176 360 168Q404 166 420 184',300,420],['line','fs','M0 122Q200 96 420 86'],['ell','a',70,112,8,7]],
+        ['path','m2','M0 124Q48 122 96 120Q222 128 336 92Q380 89 420 88L420 220L0 220Z'],['bone','M300 220Q312 176 360 168Q404 166 420 184',300,420],['line','fs','M0 122Q200 96 420 86'],['ell','a',70,112,8,7]],
       la:'M96 120Q210 100 336 92Q222 128 96 120Z',nd:[412,44,268,104],
       lb:[[8,46,'İç oblik'],[8,82,'Transversus abd.'],[412,46,'Sartorius','end'],[200,150,'İliakus kası','middle'],[364,190,'AİİS','middle'],[70,134,'DSİA','middle'],[250,82,'Fasya iliaka','middle'],[200,126,'LA','middle']],
       cap:'İnguinal ligamentin hemen üstünde, SİAS medialinde sagital oblik kesit; kranial solda. İç oblik ve transversus abdominis kranialden, sartorius kaudalden gelip papyon (kum saati) görüntüsü oluşturur; derinde iliakus kası ve onu örten fasya iliaka, kaudalde AİİS görülür. Derin sirkumfleks iliak arter (DSİA) fasya iliakanın hemen üstünde bir işarettir. İğne kaudalden kraniale ilerler; enjektat fasya iliaka ile iliakus arasında kraniale, iliak fossaya yayılır.',
@@ -785,7 +785,7 @@ function APP(D){
       c:'Konveks prob, pubik ramusa paralel transvers oblik; lateral solda. İğne in-plane lateralden kemiğe; LA psoas tendonunu kemikten kaldırarak yayılır.'},
     fib:{t:'Fasya iliaka bloğu (infrainguinal)',tu:'Fasya iliaka bloğu, inguinal transvers',o:LAT,
       el:[fatTop(30),['line','fs','M0 40H420'],['ell','m',80,64,80,20],['line','fs','M0 90Q200 84 330 92'],['ell','m2',190,144,200,50],['ell','a',350,74,13,12],['ell','v',392,80,16,10],['ell','n',302,98,16,6]],
-      la:'M60 92Q190 80 300 96Q190 106 60 92Z',nd:[8,40,180,92],
+      la:'M60 90Q190 76 300 94Q190 98 60 90Z',nd:[8,40,180,90],
       lb:[[30,36,'Fasya lata'],[80,68,'Sartorius','middle'],[24,86,'Fasya iliaka'],[190,148,'İliak kas','middle'],[350,58,'FA','middle'],[392,64,'FV','middle'],[302,116,'FS','middle']],
       cap:'Kasıkta enine kesit. Enjektat fasya iliaka ile iliak kas arasında lateralden mediale, femoral sinire doğru yayılır. Suprainguinal yaklaşımda prob inguinal ligamentin üstünde sagitaldir.',
       c:'Lineer prob, kasıkta transvers; lateral solda. İğne in-plane lateralden fasya iliakayı geçer; LA fasya altında mediale yayılır.'},
@@ -901,13 +901,13 @@ function APP(D){
     if(e[0]==='ell')return '<ellipse cx="'+e[2]+'" cy="'+e[3]+'" rx="'+e[4]+'" ry="'+e[5]+'"'+a+'/>';
     if(e[0]==='path')return '<path d="'+e[2]+'"'+a+'/>';return ''}
   function czBoneD(e,sk){var b=(sk&&e[4])?e[4]:220;return e[0]==='bone'?e[1]+'L'+e[3]+' '+b+'L'+e[2]+' '+b+'Z':''}
-  function czSk(s){var o=R(0,0,420,220,'t-fat')+R(0,0,420,8,'t-skin'),late='';
+  function czSk(s){var o=R(0,0,420,220,'t-fat')+R(0,0,420,8,'t-skin'),bn='',ln='',late='';
     s.el.forEach(function(e){var k=e[1];
-      if(e[0]==='bone'){o+='<path d="'+czBoneD(e,1)+'" class="t-bone"/>';return}
-      if(e[0]==='rbone'){o+=E(e[1],e[2],e[3],e[4],'t-bone');return}
-      if(e[0]==='line'){o+='<path d="'+e[2]+'" fill="none" class="'+(k==='pl'?'czpl':'fas')+'"/>';return}
+      if(e[0]==='bone'){bn+='<path d="'+czBoneD(e,1)+'" class="t-bone"/>';return}
+      if(e[0]==='rbone'){bn+=E(e[1],e[2],e[3],e[4],'t-bone');return}
+      if(e[0]==='line'){ln+='<path d="'+e[2]+'" fill="none" class="'+(k==='pl'?'czpl':'fas')+'"/>';return}
       var sh=czShape(e,CZK[k][0]);if(k==='n'||k==='a'||k==='v')late+=sh;else o+=sh});
-    if(s.la)o+='<path class="la" d="'+s.la+'"/>';
+    o+=ln;if(s.la)o+='<path class="la" d="'+s.la+'"/>';o+=bn;
     o+=late+(s.nd?N(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+s.lb.map(function(l){return T(l[0],l[1],l[2],l[3])}).join('')+T(8,215,s.o[0])+T(412,215,s.o[1],'end');
     var seen={},lg=[];s.el.forEach(function(e){var k=e[0]==='bone'||e[0]==='rbone'?'b':e[0]==='line'?(e[1]==='pl'?'lu':''):e[1];if(k&&k!=='f'&&!seen[CZLEG[k]]){seen[CZLEG[k]]=1;lg.push([CZLEG[k],(s.leg&&s.leg[k])||CZK[k][1]])}});
     if(s.la)lg.push(['la','lokal anestezik']);
@@ -925,7 +925,7 @@ function APP(D){
       base+=czShape(e,'',CZU[k]||sg(60))});
     var la=s.la?'<path class="ula" d="'+s.la+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>':'';
     var tk='';for(var y=20;y<220;y+=20)tk+='<circle cx="414" cy="'+y+'" r="'+(y%100?1:1.8)+'" fill="#bbb"/>';
-    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+sharp+la+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,212,s.o[0])+sT(406,212,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
+    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,212,s.o[0])+sT(406,212,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
   var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
   function usgLinks(k){var a=USGFIG[k];if(!a)return usgSim(k);return usgSim(k)+'<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
@@ -990,6 +990,15 @@ function APP(D){
   function renderSafe(){
     $('p-dose').innerHTML='<div class="sec-h"><h2>Lokal anestezik en yüksek dozları</h2><span class="src">Erişkin, tek doz. Yaşlı, kırılgan, gebe ve organ yetmezliği olan hastada ve çoklu blokta daha düşük doz hedefleyin.</span></div>'+safeList(D.DOSE||[]);
     $('p-safe').innerHTML='<div class="sec-h"><h2>Güvenlik</h2><span class="src">Toplam doz, LAST tedavisi, enjeksiyon basıncı ve kompartman sendromu.</span></div>'+safeList(D.SAFE||[])}
+  function closeZoom(){var o=document.getElementById('zoomv');if(o){o.remove();if(closeZoom.ret)try{closeZoom.ret.focus()}catch(x){}}}
+  document.addEventListener('click',function(e){
+    var z=e.target.closest&&e.target.closest('#zoomv');if(z){closeZoom();return}
+    var sv=e.target.closest&&e.target.closest('.fig svg');if(!sv)return;
+    var o=document.createElement('div');o.id='zoomv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',(sv.getAttribute('aria-label')||'Çizim')+' (büyütülmüş)');
+    var b=document.createElement('button');b.type='button';b.className='zx';b.textContent='Kapat ✕';o.appendChild(b);var zf=document.createElement('div');zf.className='fig zf';zf.appendChild(sv.cloneNode(true));o.appendChild(zf);
+    closeZoom.ret=sv;document.body.appendChild(o);b.focus();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeZoom()});
   showMeta(D.__meta);
   fillProc();renderAll();renderSafe();
 
