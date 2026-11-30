@@ -328,7 +328,7 @@ function APP(D){
     return {t:'Derece verilmemiş',r:4};
   }
   function item(o,a,pk,top){
-    var it=o.it,key=pk+':'+o.ix,ak=it.anim||[],uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0}),hasA=(ak.length||uk.length)&&(it.s==='rec'||it.s==='opt'),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
+    var it=o.it,key=pk+':'+o.ix,ak=(it.anim||[]).filter(function(k){return !(k==='fib'&&/uprainguinal/i.test(it.n))}),uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0&&!(k==='fib'&&/uprainguinal/i.test(it.n))}),hasA=(ak.length||uk.length)&&(it.s==='rec'||it.s==='opt'),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
     return '<li class="opt"><span class="chip '+it.s+'">'+ST[it.s]+'</span><div><span class="nm">'+esc(it.n)+'</span><span class="tag">'+TECH[it.tech]+'</span>'+(top?'<span class="chip top">en güçlü kanıt</span>':'')+'</div><div class="ev">Kanıt düzeyi: '+esc(o.ev.t)+'</div><div class="why">'+esc(it.w)+'</div>'+
       (it.s==='rec'||it.s==='opt'?acLine(it,a):'')+cmLines(it)+
       (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.map(function(k){return ANIM[k]()+usgLinks(k)}).concat(uk.map(function(k){return (ANIM[k]?ANIM[k]():'')+usgLinks(k)})).join('')+'</div>':''):'')+'</li>';
@@ -566,7 +566,7 @@ function APP(D){
       b:sSk()+sL('M60 70Q160 60 240 76',1.5,180)+sLen(146,240,146,10)+'<ellipse cx="192" cy="132" rx="16" ry="6" fill="'+sg(210)+'"/>'+sVes(264,74,13,12,1)+sNerve(228,90,9,6)+sN(8,30,176,146),
       l:sT(52,120,'AİİS','middle')+sT(286,136,'İPE','middle')+sT(150,96,'İliopsoas','middle')+sT(192,122,'Psoas tendonu','middle')+sT(264,56,'FA','middle')+sT(228,106,'FS','middle')+sT(200,176,'LA','middle')}
   });
-  var USGRX=[['mtapa',/M-TAPA/],['rifpb',/ektointerkostal|RIFPB/i],['rsb',/ektus kılıf/i],['eoi',/\bEOI\b|xternal oblique intercostal/i],['spsip',/SPSIP/],['rib',/omboid interkostal|\(RIB\)/i],['pecs',/PECS|nterpektoral|pektoserratus|Torasik duvar/i],['sap',/erratus anterior/i],['ql1',/uadratus lumborum|\bQL\b/i],['ql2',/uadratus lumborum|\bQL\b/i],['ql3',/uadratus lumborum|\bQL\b/i],['tfpb',/ransversalis fasya|TFPB/i],['peng',/PENG/],['isb',/nterskalen/i],['scb',/upraklaviküler (brakiyal|blok)|interskalen, supraklaviküler/i],['icb',/nfraklavik/i],['axb',/ksiller brakiyal|infraklaviküler, aksiller/i],['ssn',/uprascapular/i],['esp',/\bESP\b(?! ile)|rector spinae/i],['tap',/\bTAP\b/],['pvb',/aravertebral(?! blokla)/i],['fib',/fas(i)?ya iliaka/i],['acb',/d+uktör kanal/i],['pop',/opliteal (siyatik|\+ safen)/i],['saphen',/afen (sinir|blok)|[±+] safen/i],['ipack',/IPACK/i],['ii',/lioinguinal|liohipogastrik/i],['sgb',/tellat/i],['shp',/hipogastrik pleksus/i]];
+  var USGRX=[['mtapa',/M-TAPA/],['rifpb',/ektointerkostal|RIFPB/i],['rsb',/ektus kılıf/i],['eoi',/\bEOI\b|xternal oblique intercostal/i],['spsip',/SPSIP/],['rib',/omboid interkostal|\(RIB\)/i],['pecs',/PECS|nterpektoral|pektoserratus|Torasik duvar/i],['sap',/erratus anterior/i],['ql1',/uadratus lumborum|\bQL\b/i],['ql2',/uadratus lumborum|\bQL\b/i],['ql3',/uadratus lumborum|\bQL\b/i],['tfpb',/ransversalis fasya|TFPB/i],['peng',/PENG/],['isb',/nterskalen/i],['scb',/upraklaviküler (brakiyal|blok)|interskalen, supraklaviküler/i],['icb',/nfraklavik/i],['axb',/ksiller brakiyal|infraklaviküler, aksiller/i],['ssn',/^(?!.*nterior suprascapular).*uprascapular/i],['ssna',/nterior suprascapular/i],['axn',/ksiller sinir blo|\+ aksiller sinir/i],['esp',/\bESP\b(?! ile)|rector spinae/i],['tap',/\bTAP\b/],['pvb',/aravertebral(?! blokla)/i],['fib',/fas(i)?ya iliaka/i],['acb',/d+uktör kanal(?!ın proksimali)/i],['pop',/opliteal(?! siyatiğe ek)/i],['saphen',/afen (sinir|blok)|[±+] safen/i],['ipack',/IPACK/i],['ii',/lioinguinal|liohipogastrik/i],['sgb',/tellat/i],['shp',/hipogastrik pleksus/i]];
   Object.assign(USGS,{
     ccb:{t:'Kostoklaviküler blok',c:'Lineer prob, klavikulanın hemen altında ona paralel, hafif sefalad eğik; lateral solda. Üç kord subklavius ile serratus anterior arasında, aksiller arterin lateralinde küme halinde; iğne in-plane lateralden kümenin ortasına, LA üç kordu birlikte sarar.',
       a:sB(6,24,46)+sB(24,220,56)+sB(24,64,82)+sStr(24,64,104)+'<ellipse cx="232" cy="74" rx="72" ry="11" fill="'+sg(78)+'"/>'+sB(140,164,76)+sStr(140,164,96)+sB(170,220,30),
@@ -597,7 +597,7 @@ function APP(D){
       b:sSk()+sL('M0 32H320',1.6,185)+sL('M112 52Q114 100 112 146',1.2,170)+sL('M212 52Q214 92 214 132',1.2,170)+sLA('M106 60Q120 98 106 140Q100 98 106 60Z')+sN(314,26,112,96),
       l:sT(12,190,'SP','middle')+sT(66,100,'Multifidus','middle')+sT(162,96,'Longissimus','middle')+sT(262,90,'İliokostalis','middle')+sT(160,28,'Torakolomber fasya','middle')+sT(160,180,'Lamina / TP','middle')+sT(100,150,'LA','end')}
   });
-  USGRX.push(['ccb',/ostoklaviküler/i],['cpb',/lavipektoral/i],['ftb',/emoral üçgen/i],['gnb',/enikülar/i],['fnb',/emoral sinir bloğu|emoral \+ siyatik/i],['ankle',/^Ayak bileği bloğu/],['tlip',/TLIP/]);
+  USGRX.push(['ccb',/ostoklaviküler/i],['cpb',/lavipektoral/i],['ftb',/emoral üçgen/i],['gnb',/enikülar/i],['fnb',/emoral (sinir )?blo|emoral \+ siyatik/i],['ankle',/^Ayak bileği bloğu/],['tlip',/TLIP/]);
   function usgKeys(n){return USGRX.filter(function(r){return r[1].test(n)}).map(function(r){return r[0]})}
   function usgRow(n,ph){var rk=Object.keys(USGMAP).filter(function(k){return USGMAP[k]===n});usgKeys(n).forEach(function(k){if(rk.indexOf(k)<0)rk.push(k)});return rk.length?'<div class="anim">'+rk.map(usgSim).join('')+'</div>':ph}
   Object.assign(USGS,{
@@ -742,18 +742,20 @@ function APP(D){
   function CZDATA2(){
     var LAT=['lateral','medial'],MED=['medial','lateral'],KR=['kranial','kaudal'];
     function fatTop(y){return ['band','f',8,y]}
-    function QL(){return [fatTop(22),['path','m','M0 22L150 22Q190 34 210 56L0 48Z'],['path','m2','M0 48L210 56Q190 66 0 76Z'],['path','m','M0 76Q190 66 214 62Q190 84 0 100Z'],['path','m','M200 22L420 22L420 52Q320 46 210 40Z'],['ell','m2',300,104,74,32],['ell','m',294,170,64,30],['path','m','M370 54L420 54L420 140Q392 126 370 54Z'],['ell','p',100,166,80,30],['line','fs','M0 102Q190 86 226 98Q236 132 244 164'],['bone','M352 150L420 150',352,420]]}
-    var QLL=[[8,40,'Dış oblik'],[8,64,'İç oblik'],[8,90,'Transversus abd.'],[412,40,'Latissimus dorsi','end'],[300,108,'QL','middle'],[294,174,'Psoas','middle'],[412,110,'ESK','end'],[386,168,'TP','middle'],[100,170,'Böbrek','middle']];
+    function QL(){return [fatTop(22),['path','m','M0 22L170 22Q200 30 216 46L0 48Z'],['path','m2','M0 48L216 46Q198 60 0 74Z'],['path','m','M0 74Q170 64 216 58L224 70Q170 84 0 96Z'],['path','m','M200 22L420 22L420 52Q330 44 232 40Z'],
+      ['ell','p',96,168,82,30],['ell','m',256,170,46,28],['ell','m',390,106,44,46],['bone','M302 154Q360 144 420 148',302,420],['ell','m2',300,98,56,26],
+      ['line','fs','M216 64Q238 72 246 90'],['line','fs','M0 102Q180 92 244 100'],['line','fs','M248 88Q300 62 352 76']]}
+    var QLL=[[8,40,'Dış oblik'],[8,64,'İç oblik'],[8,90,'Transversus abd.'],[412,40,'Latissimus dorsi','end'],[300,102,'QL','middle'],[256,174,'Psoas','middle'],[390,110,'ESK','middle'],[372,172,'TP','middle'],[96,172,'Böbrek','middle']];
     return {
-    ql1:{t:'QL1 (lateral kuadratus lumborum)',tu:'QL1',o:['lateral (anterior)','posterior'],el:QL(),la:'M206 92Q232 86 236 104Q224 116 208 108Z',nd:[8,30,214,98],lb:QLL,
+    ql1:{t:'QL1 (lateral kuadratus lumborum)',tu:'QL1',o:['lateral (anterior)','posterior'],el:QL(),la:'M226 98Q246 86 260 100Q248 114 230 108Z',nd:[8,30,236,100],lb:QLL,
       cap:'İliak krista üzerinde flankta enine kesit. Enjektat QL kasının anterolateral kenarına, transversus abdominis aponeurozu ile transversalis fasya arasına verilir.',
       c:'Konveks prob, iliak krista üzerinde transvers; lateral solda, posterior sağda. İğne in-plane anterolateralden; LA QL kasının anterolateral kenarında.'},
-    ql2:{t:'QL2 (posterior kuadratus lumborum)',tu:'QL2',o:['lateral (anterior)','posterior'],el:QL(),la:'M248 72Q300 62 352 74Q300 84 248 72Z',nd:[8,26,262,72],lb:QLL,
+    ql2:{t:'QL2 (posterior kuadratus lumborum)',tu:'QL2',o:['lateral (anterior)','posterior'],el:QL(),la:'M262 76Q306 60 352 74Q306 84 262 76Z',nd:[8,26,286,72],lb:QLL,
       cap:'Flankta enine kesit. Enjektat QL kasının posterior yüzeyine, QL ile latissimus dorsi ve erector spinae arasındaki torakolomber fasya katmanına verilir.',
       c:'Konveks prob, flankta transvers; lateral solda. İğne in-plane anterolateralden; LA QL kasının posterior yüzeyinde yayılır.'},
-    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M248 138Q296 128 344 140Q296 150 248 138Z',nd:[412,60,296,138],lb:QLL,
-      cap:'Flankta L4 düzeyinde enine kesit. İğne posteriordan QL kasını geçer; enjektat QL ile psoas arasına verilir.',
-      c:'Konveks prob, flankta transvers, L4; posterior sağda. Transvers çıkıntı, QL, psoas ve ESK yonca biçimi. İğne in-plane posteriordan QL\'yi geçer; LA QL ile psoas arasında.'},
+    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M244 134Q284 120 322 130Q286 146 244 134Z',nd:[412,62,284,130],lb:QLL,
+      cap:'Flankta L4 düzeyinde enine kesit. İğne posteriordan QL kasını geçer; enjektat QL ile psoas arasına, transvers çıkıntının ucuna yakın verilir.',
+      c:'Konveks prob, flankta transvers, L4; posterior sağda. Transvers çıkıntı sapı, QL, psoas ve ESK yonca (shamrock) biçimi. İğne in-plane posteriordan QL\'yi geçer; LA QL ile psoas arasında.'},
     tfpb:{t:'Transversalis fasya plan bloğu (TFPB)',tu:'TFPB, iliak krista üzeri transvers',o:['lateral (anterior)','posterior'],
       el:[fatTop(24),['path','m','M0 24L300 24Q322 30 334 42L0 48Z'],['path','m2','M0 48L334 42Q300 60 0 74Z'],['path','m','M0 74Q160 66 236 70L246 84Q160 90 0 96Z'],['path','m','M330 24L420 24L420 66Q378 58 338 46Z'],
         ['path','f','M0 102Q200 94 300 100Q334 110 344 150L0 150Z'],['path','p','M0 150L344 150Q330 186 322 220L0 220Z'],['ell','m2',378,124,48,36],
@@ -796,7 +798,7 @@ function APP(D){
     acb:{t:'Aduktör kanal bloğu',tu:'Aduktör kanal bloğu, orta uyluk',o:LAT,
       el:[fatTop(30),['ell','m',232,62,112,30],['ell','m2',80,142,92,56],['ell','m',362,148,70,58],['rbone',120,198,60,26],['ell','a',240,124,13,12],['ell','v',262,148,13,9],['ell','n',216,112,6,5]],
       la:'M198 108Q236 96 272 112Q262 136 222 136Q196 130 198 108Z',nd:[8,48,212,110],
-      lb:[[232,58,'Sartorius','middle'],[80,146,'Vastus medialis','middle'],[362,152,'Adduktor longus / magnus','middle'],[120,214,'Femur','middle'],[206,106,'SS','end'],[256,120,'FA'],[278,152,'FV']],
+      lb:[[232,58,'Sartorius','middle'],[80,146,'Vastus medialis','middle'],[362,152,'Adduktor longus','middle'],[120,214,'Femur','middle'],[206,106,'SS','end'],[256,120,'FA'],[278,152,'FV']],
       cap:'Uyluk ortasında enine kesit. Sartorius altındaki kanalda femoral arter, ven ve arterin lateralinde safen sinir bulunur. Enjektat sartorius altında arterin çevresinde yayılır.',
       c:'Lineer prob, uyluk ortasında transvers; lateral solda. İğne in-plane lateralden sartorius altına; LA arterin lateralinden kanal içinde yayılır.'},
     ftb:{t:'Femoral üçgen bloğu',tu:'Femoral üçgen bloğu',o:LAT,
@@ -814,7 +816,7 @@ function APP(D){
     pop:{t:'Popliteal siyatik sinir bloğu',tu:'Popliteal siyatik blok, bifurkasyon',o:LAT,
       el:[fatTop(30),['ell','m',72,94,82,40],['ell','m2',350,94,74,42],['bone','M60 196Q210 180 360 196',60,360],['ell','v',206,140,12,8],['ell','a',220,162,11,10],['ell','n',182,92,10,8],['ell','n',214,90,12,9]],
       la:'M154 92Q194 60 238 86Q242 116 196 120Q154 116 154 92Z',nd:[8,46,194,80],
-      lb:[[72,98,'Biseps femoris','middle'],[350,98,'Semimembranöz / semitendinöz','middle'],[182,76,'OPS','middle'],[214,74,'TS','middle'],[222,138,'PV'],[236,166,'PA'],[210,212,'Femur','middle']],
+      lb:[[72,98,'Biseps femoris','middle'],[350,98,'Semimembranöz','middle'],[182,76,'OPS','middle'],[214,74,'TS','middle'],[222,138,'PV'],[236,166,'PA'],[210,212,'Femur','middle']],
       cap:'Popliteal kıvrımın 3–5 cm proksimalinde, bifurkasyon düzeyinde enine kesit. Tibial ve ortak peroneal sinir arter ve venin yüzeyelinde, Vloka (paranöral) kılıfı içindedir. İğne lateralden; enjektat kılıf içinde iki siniri ayırarak çevreler.',
       c:'Lineer prob, popliteal fossada transvers; lateral solda. İğne in-plane lateralden iki sinir arasına; LA kılıf içinde sinirleri ayırır.'},
     ipack:{t:'IPACK bloğu',tu:'IPACK bloğu, femur kondilleri düzeyi',o:MED,
@@ -869,6 +871,18 @@ function APP(D){
       lb:[[8,48,'FCR / PL / FCU'],[110,102,'FDS','middle'],[300,104,'FDS','middle'],[210,154,'FDP','middle'],[210,114,'MS','middle'],[52,198,'Radius','middle'],[368,200,'Ulna','middle']],
       cap:'Önkol ortasında enine kesit. Median sinir yüzeyel (FDS) ve derin (FDP) fleksörler arasındaki fasyal planda seyreder. Ulnar sinir ulnar arterin ulnar tarafında, FCU altında; radial sinirin yüzeyel dalı radial arterin radial tarafında, brakioradialis altındadır. Her sinire 3–5 mL ayrı ayrı verilir.',
       c:'Lineer prob, önkol ortasında enine; radial solda. Median sinir FDS ile FDP arasında bal peteği görünümünde, arter eşliği yok. İğne in-plane; LA siniri çevreler. Ulnar ve radial sinir aynı düzeyde, kendi arterlerinin yanında ayrıca bloke edilir.'},
+    ssna:{t:'Suprascapular sinir bloğu (anterior, supraklaviküler)',tu:'Anterior suprascapular blok, supraklaviküler fossa',o:['lateral','medial'],
+      el:[['band','f',8,26],['ell','m',150,50,92,12],['ell','m2',300,150,86,36],['bone','M200 214Q300 196 420 206',200,420],['ell','a',176,86,6,5],['ell','n',126,82,7,6],['ell','n',248,98,9,8],['ell','n',268,90,9,8],['ell','n',264,112,9,8]],
+      la:'M98 82Q126 66 158 80Q128 98 98 82Z',nd:[8,40,122,80],
+      lb:[[150,46,'Omohyoid','middle'],[126,104,'SSS','middle'],[186,82,'TSA'],[268,76,'Üst trunkus','middle'],[300,154,'Orta skalen','middle'],[330,206,'1. kaburga','middle']],
+      cap:'Supraklaviküler fossada, klavikulanın hemen üstünde enine oblik kesit; lateral solda. Suprascapular sinir üst trunkustan ayrılıp omohyoid kasının altında laterale, suprascapular çentiğe doğru seyreder; pleksustan ayrı, küçük yuvarlak bir yapıdır. Enjektat omohyoidin altında siniri sarar. Transvers servikal artere (TSA) dikkat.',
+      c:'Lineer prob, supraklaviküler fossada; lateral solda. Suprascapular sinir pleksustan laterale doğru izlenir, omohyoid altında. İğne in-plane lateralden; LA siniri omohyoid altında sarar. Damarlar Doppler ile kontrol edilir.'},
+    axn:{t:'Aksiller sinir bloğu (posterior, kuadrilateral aralık)',tu:'Aksiller sinir bloğu, posterior kol',o:['kranial','kaudal'],
+      el:[['band','f',8,26],['band','m',26,92],['ell','m2',100,122,96,22],['bone','M150 182Q270 150 420 158',150,420],['ell','a',240,146,8,7],['ell','n',214,150,7,5]],
+      la:'M186 148Q238 130 286 146Q236 162 186 148Z',nd:[412,40,256,144],
+      lb:[[8,60,'Deltoid'],[100,126,'Teres minör','middle'],[300,190,'Humerus cerrahi boynu','middle'],[214,166,'AS','middle'],[252,140,'PSHA']],
+      cap:'Kolun posteriorunda, humerus cerrahi boynu düzeyinde sagital kesit; kranial solda. Aksiller sinir posterior sirkumfleks humeral arterle (PSHA) birlikte kuadrilateral aralıktan çıkar ve deltoidin derininde humerus boynunu sarar. Enjektat deltoid ile humerus arasında, arterin çevresine verilir.',
+      c:'Lineer prob, kolun posteriorunda sagital, akromiyonun altında; kranial solda. PSHA Doppler ile bulunur, aksiller sinir yanındadır. İğne in-plane kaudalden; LA arterin çevresinde, deltoidin derininde yayılır.'},
     uas:{t:'Kolda seçici sinir blokları (kol orta–üst 1/3)',tu:'Kol orta–üst 1/3, transvers',o:['lateral','medial'],
       el:[['band','f',8,26],['ell','m',140,64,140,36],['ell','m2',100,150,120,40],['rbone',150,196,56,22],['ell','a',300,96,12,11],['ell','v',330,108,10,7],['ell','n',282,84,8,6],['ell','n',326,84,7,5],['ell','n',356,72,5,4]],
       la:'M264 88Q300 66 344 84Q348 118 304 122Q264 116 264 88Z',nd:[412,40,330,86],
