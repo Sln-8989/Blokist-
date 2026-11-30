@@ -754,9 +754,21 @@ function APP(D){
     ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M248 138Q296 128 344 140Q296 150 248 138Z',nd:[412,60,296,138],lb:QLL,
       cap:'Flankta L4 düzeyinde enine kesit. İğne posteriordan QL kasını geçer; enjektat QL ile psoas arasına verilir.',
       c:'Konveks prob, flankta transvers, L4; posterior sağda. Transvers çıkıntı, QL, psoas ve ESK yonca biçimi. İğne in-plane posteriordan QL\'yi geçer; LA QL ile psoas arasında.'},
-    tfpb:{t:'Transversalis fasya plan bloğu (TFPB)',tu:'TFPB',o:['lateral (anterior)','posterior'],el:QL(),la:'M150 98Q186 90 220 100Q186 110 150 98Z',nd:[8,40,176,100],lb:QLL,
-      cap:'İliak krista üzerinde enine kesit. Enjektat transversus abdominis ile transversalis fasya arasına, kasın aponeuroza dönüştüğü yerin yakınına verilir.',
-      c:'Lineer veya konveks prob, iliak krista üzerinde transvers; lateral solda. İğne in-plane; LA transversus abdominis ile transversalis fasya arasında.'},
+    tfpb:{t:'Transversalis fasya plan bloğu (TFPB)',tu:'TFPB, iliak krista üzeri transvers',o:['lateral (anterior)','posterior'],
+      el:[fatTop(24),['path','m','M0 24L300 24Q322 30 334 42L0 48Z'],['path','m2','M0 48L334 42Q300 60 0 74Z'],['path','m','M0 74Q160 66 236 70L246 84Q160 90 0 96Z'],['path','m','M330 24L420 24L420 66Q378 58 338 46Z'],
+        ['path','f','M0 102Q200 94 300 100Q334 110 344 150L0 150Z'],['path','p','M0 150L344 150Q330 186 322 220L0 220Z'],['ell','m2',378,124,48,36],
+        ['line','fs','M236 76Q300 80 346 94'],['line','fs','M0 100Q200 92 300 98Q338 106 350 132']],
+      la:'M172 98Q226 84 280 97Q230 114 172 98Z',nd:[8,32,214,95],
+      lb:[[8,40,'Dış oblik'],[8,64,'İç oblik'],[8,88,'Transversus abd.'],[300,72,'TA aponeurozu','middle'],[412,42,'Latissimus','end'],[378,128,'QL','middle'],[60,114,'Transversalis fasya'],[150,138,'Retroperitoneal yağ','middle'],[150,190,'Periton / barsak','middle'],[288,96,'LA']],
+      cap:'İliak kristanın hemen üstünde, orta–arka aksiller hatta enine kesit; anterior solda. Transversus abdominis kası posteriora doğru incelip aponeuroza döner; transversalis fasya kasın derininde, retroperitoneal yağın üstünde ince parlak bir çizgidir. İğne anteriordan posteriora ilerler; enjektat kasın aponeuroza döndüğü yerin yakınında, transversus abdominis ile transversalis fasya arasına verilir ve fasyayı aşağı iter. Hedef T12–L1 sinirlerinin (iliohipogastrik, ilioinguinal) proksimal seyridir.',
+      c:'Lineer veya konveks prob, iliak krista üstünde transvers; anterior solda, QL sağda. Üç kas katmanı ve TA aponeurozu görülür. İğne in-plane anteriordan; LA transversus abdominis ile transversalis fasya arasında mercek biçiminde yayılır, fasyayı ve retroperitoneal yağı aşağı iter.'},
+    sifib:{t:'Fasya iliaka bloğu (suprainguinal)',tu:'Suprainguinal fasya iliaka, sagital oblik',o:KR,
+      el:[fatTop(26),['path','m','M0 26L176 26Q160 48 0 62Z'],['path','m2','M0 62Q160 48 176 28L190 34Q168 72 0 98Z'],['path','m','M420 26L232 26Q248 52 420 70Z'],
+        ['path','m2','M0 124Q200 98 420 88L420 220L0 220Z'],['bone','M300 220Q312 176 360 168Q404 166 420 184',300,420],['line','fs','M0 122Q200 96 420 86'],['ell','a',70,112,8,7]],
+      la:'M96 120Q210 100 336 92Q222 128 96 120Z',nd:[412,44,268,104],
+      lb:[[8,46,'İç oblik'],[8,82,'Transversus abd.'],[412,46,'Sartorius','end'],[200,150,'İliakus kası','middle'],[364,190,'AİİS','middle'],[70,134,'DSİA','middle'],[250,82,'Fasya iliaka','middle'],[200,126,'LA','middle']],
+      cap:'İnguinal ligamentin hemen üstünde, SİAS medialinde sagital oblik kesit; kranial solda. İç oblik ve transversus abdominis kranialden, sartorius kaudalden gelip papyon (kum saati) görüntüsü oluşturur; derinde iliakus kası ve onu örten fasya iliaka, kaudalde AİİS görülür. Derin sirkumfleks iliak arter (DSİA) fasya iliakanın hemen üstünde bir işarettir. İğne kaudalden kraniale ilerler; enjektat fasya iliaka ile iliakus arasında kraniale, iliak fossaya yayılır.',
+      c:'Lineer prob, SİAS medialinde inguinal ligamente dik sagital oblik; kranial solda. AİİS görülene dek mediale kaydırılır; papyon görüntüsü ve DSİA doğrular. İğne in-plane kaudalden; LA fasya iliakayı iliakustan ayırarak kraniale yayılır. Enjeksiyon sırasında prob basıncı azaltılır.'},
     ii:{t:'İlioinguinal / iliohipogastrik blok',tu:'İlioinguinal / iliohipogastrik blok',o:['medial','lateral (SİAS)'],
       el:[fatTop(40),['band','m',40,66],['band','m2',66,104],['band','m',104,124],['line','fs','M0 126H340'],['band','p',127,220],['bone','M340 80Q380 58 420 56',340,420],['ell','a',316,110,4,3],['ell','n',262,104,7,5],['ell','n',292,104,7,5]],
       la:'M210 104Q262 90 318 104Q262 116 210 104Z',nd:[8,8,232,100],
@@ -900,7 +912,7 @@ function APP(D){
     var la=s.la?'<path class="ula" d="'+s.la+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>':'';
     var tk='';for(var y=20;y<220;y+=20)tk+='<circle cx="414" cy="'+y+'" r="'+(y%100?1:1.8)+'" fill="#bbb"/>';
     return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+sharp+la+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,212,s.o[0])+sT(406,212,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
-  var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/]);
+  var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
   function usgLinks(k){var a=USGFIG[k];if(!a)return usgSim(k);return usgSim(k)+'<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
   USGIMG.forEach(function(b){var q=USGGOOG[b[0]]||(b[0]+' ultrasound guided block needle');b[1].push(['Google Görseller araması: '+b[0]+' (USG ve iğne görüntüsü; görsel hakkı sahibine ait olabilir, kaynak ve lisansı doğrulamadan kopyalamayın)','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)])});
