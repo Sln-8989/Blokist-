@@ -320,7 +320,17 @@ function APP(D){
     if(on('copd')&&(it.tech==='periph'||it.tech==='plane')&&/interskalen|supraklav|infraklav|kostoklav|aksiller/i.test(it.n))o+='<div class="cm"><b>KOAH:</b> diyafram tutulumu riskini düşünün.</div>';
     return o;
   }
-  var openAnim={};
+  var openAnim={}, cmpPos={};
+  /* Aynı koordinatlı etiketli çizim ve USG benzetimini üst üste koyan karşılaştırma kaydırıcısı */
+  function inner(h){var a=h.indexOf('<svg'),b=h.indexOf('</svg>')+6;return {svg:h.slice(a,b),after:h.slice(b)}}
+  function blockFig(k,key){
+    if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
+    var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
+    return '<div class="fig cmpfig"><p class="ft">'+s.t+'</p><div class="cmp" style="--pos:'+p+'%">'+us.svg+sk.svg+'<span class="cmpline" aria-hidden="true"></span></div>'+
+      '<input type="range" class="cmprange" min="0" max="100" step="1" value="'+p+'" data-id="'+id+'" aria-label="'+s.t+': USG görünümü ile etiketli çizim arasında kaydır">'+
+      '<div class="cmpbtns"><button type="button" class="cmpbtn" data-v="100">USG görünümü</button><button type="button" class="cmpbtn" data-v="0">Etiketli çizim</button></div>'+
+      sk.after.replace(/<\/div>$/,'')+'<p class="fc">USG: '+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'+usgReal(k);
+  }
   function evOf(it){
     if(it.ev)return {t:it.ev,r:it.er==null?4:it.er};
     var m=/derece ([A-D])\b/.exec(it.n+' '+it.w);
@@ -331,7 +341,7 @@ function APP(D){
     var it=o.it,key=pk+':'+o.ix,ak=(it.anim||[]).filter(function(k){return !(k==='fib'&&/uprainguinal/i.test(it.n))}),uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0&&!(k==='fib'&&/uprainguinal/i.test(it.n))}),hasA=(ak.length||uk.length)&&(it.s==='rec'||it.s==='opt'),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
     return '<li class="opt"><span class="chip '+it.s+'">'+ST[it.s]+'</span><div><span class="nm">'+esc(it.n)+'</span><span class="tag">'+TECH[it.tech]+'</span>'+(top?'<span class="chip top">en güçlü kanıt</span>':'')+'</div><div class="ev">Kanıt düzeyi: '+esc(o.ev.t)+'</div><div class="why">'+esc(it.w)+'</div>'+
       (it.s==='rec'||it.s==='opt'?acLine(it,a):'')+cmLines(it)+
-      (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.map(function(k){return ANIM[k]()+usgLinks(k)}).concat(uk.map(function(k){return (ANIM[k]?ANIM[k]():'')+usgLinks(k)})).join('')+'</div>':''):'')+'</li>';
+      (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.concat(uk).map(function(k){return blockFig(k,key)}).join('')+'</div>':''):'')+'</li>';
   }
   function group(list,title,pk,a){
     if(!list.length)return '';
@@ -928,7 +938,8 @@ function APP(D){
     return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,212,s.o[0])+sT(406,212,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
   var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
-  function usgLinks(k){var a=USGFIG[k];if(!a)return usgSim(k);return usgSim(k)+'<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
+  function usgReal(k){var a=USGFIG[k];if(!a)return '';return '<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
+  function usgLinks(k){return usgSim(k)+usgReal(k)}
   USGIMG.forEach(function(b){var q=USGGOOG[b[0]]||(b[0]+' ultrasound guided block needle');b[1].push(['Google Görseller araması: '+b[0]+' (USG ve iğne görüntüsü; görsel hakkı sahibine ait olabilir, kaynak ve lisansı doğrulamadan kopyalamayın)','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)])});
   function renderImg(){
     $('p-img').innerHTML='<h2>USG ve Doppler görüntüleri</h2><p class="src" style="margin:6px 0 10px">Görüntüler sayfaya gömülmedi: yapıt dış sunuculardan resim yükleyemez ve şekillerin çoğu yayıncı lisansına tabidir. "USG şekli" ile başlayan bağlantılar doğrudan ilgili makale şekline gider. Telifli ve kaynaksız görüntü eklemedim, Bloklar için eklenen gri tonlu çizimler özgün şematik USG benzetimleridir, gerçek hasta görüntüsü değildir. Her blok için doldurulacak bir yuva ve PubMed Central\'daki ilgili makalelere bağlantı var. Şekil kullanımı için lisansı (CC BY, CC BY-NC vb.) makale sayfasında doğrulayın veya kendi/izinli görüntülerinizi yükleyin. Doppler ayrımı (damar yapıları) için notlar görüntü sahibi tarafından girilmelidir.</p>'+
@@ -971,9 +982,17 @@ function APP(D){
 
   ['reg','appr'].forEach(function(id){$(id).addEventListener('change',function(){fillProc();renderAll()})});
   ['proc','acg','crcl','last'].concat(COMIDS.map(function(c){return 'c-'+c})).forEach(function(id){$(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll)});
+  /* Şema açılınca ekrana getir; düğmenin odağını koru */
+  function showFig(k){var b=$('p-block').querySelector('.play[data-k="'+k+'"]');if(!b)return;
+    var d=b.closest('details');if(d)d.open=true;
+    try{b.focus({preventScroll:true})}catch(x){}
+    if(openAnim[k])b.scrollIntoView({block:'start',behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  function setCmp(r,v){r.value=v;cmpPos[r.getAttribute('data-id')]=+v;r.parentNode.querySelector('.cmp').style.setProperty('--pos',v+'%')}
+  $('p-block').addEventListener('input',function(e){if(e.target.classList.contains('cmprange'))setCmp(e.target,e.target.value)});
+  $('p-block').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.cmpbtn');if(c)setCmp(c.closest('.cmpfig').querySelector('.cmprange'),c.getAttribute('data-v'))});
   $('p-block').addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.play');if(!b)return;
-    var k=b.getAttribute('data-k');openAnim[k]=!openAnim[k];renderBlock();
+    var k=b.getAttribute('data-k');openAnim[k]=!openAnim[k];renderBlock();showFig(k);
   });
 
   /* ---------- Sekmeler ---------- */

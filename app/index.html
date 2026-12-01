@@ -78,6 +78,13 @@ select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px 
 .anim{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:6px}
 .fig{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);min-width:0}
 .fig svg{display:block;width:100%;height:auto;border-radius:6px}
+.cmpfig{grid-column:1/-1;max-width:640px}
+.cmp{position:relative}
+.cmp svg.sch{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--pos))}
+.cmpline{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--accent);box-shadow:0 0 0 1px #fff;pointer-events:none}
+.cmprange{display:block;width:100%;min-height:44px;margin:2px 0 0;accent-color:var(--accent);touch-action:pan-y}
+.cmpbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cmpbtn{flex:1;min-height:44px;font:500 14px var(--font-body);color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:7px;padding:6px 10px;cursor:pointer}
 .fig .ft{font-weight:600;font-size:13px;margin:0 0 6px}
 .fig .fc{font-size:12px;color:var(--muted);margin:6px 0 0}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--muted)}
