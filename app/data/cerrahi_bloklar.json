@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.5.0",
-  "tarih": "2026-11-28",
+  "surum": "1.6.0",
+  "tarih": "2026-12-03",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
-  "kontrol_tarihi": "2026-11-28",
+  "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "1.2.0: Omuz: PROSPECT TSA 2026 notları; prostatektomi: PROSPECT 2021 (laparoskopik/robotik TAP ilk tercih, açıkta IV lidokain); kolesistektomi: PROSPECT 2024 RSB notu ve QL önerilmez. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: klavikula, diz artroskopisi/ÖÇB, halluks valgus, amputasyon ve lomber omurga cerrahisi eklendi; omuzda supraklaviküler satırı düzeltildi, kostoklaviküler eklendi; TKA'ya femoral üçgen ve genikülar blok, ele WALANT eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı ve ayak bileği artroskopisi eklendi; el-önkola distal radius, WALANT, önkol ve kol düzeyi bloklar eklendi. Geliştirici hekim onayı (2026-11-28)."
+  "not": "1.2.0: Omuz: PROSPECT TSA 2026 notları; prostatektomi: PROSPECT 2021 (laparoskopik/robotik TAP ilk tercih, açıkta IV lidokain); kolesistektomi: PROSPECT 2024 RSB notu ve QL önerilmez. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: klavikula, diz artroskopisi/ÖÇB, halluks valgus, amputasyon ve lomber omurga cerrahisi eklendi; omuzda supraklaviküler satırı düzeltildi, kostoklaviküler eklendi; TKA'ya femoral üçgen ve genikülar blok, ele WALANT eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı ve ayak bileği artroskopisi eklendi; el-önkola distal radius, WALANT, önkol ve kol düzeyi bloklar eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): majör meme cerrahisinde RIB hekim kararıyla \"isteğe bağlı\" seçeneğe alındı (Altıparmak 2020 RCT); PROSPECT 2026'nın önermediği notu öğe açıklamasında."
  },
  "data": {
   "PROC": {
@@ -385,7 +385,8 @@
      "gk_p32536425",
      "gk_breast",
      "sps_koksal",
-     "sps_arik"
+     "sps_arik",
+     "rib_alt2020"
     ],
     "items": [
      {
@@ -446,6 +447,14 @@
       "ev": "Zayıf · olgu serileri ve olgu bildirimleri",
       "er": 3,
       "w": "Yüksek riskli hastalarda sedasyonla cerrahi anestezi sağlandı; aksilla ve pektoral bölge için brakiyal pleksus bloğu eklendi. Mastektomi sonrası kontraktür rekonstrüksiyonunda supraklaviküler blok PECS I'e alternatif olarak bildirildi."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Romboid interkostal blok (RIB)",
+      "ev": "Güçlü · randomize çalışma (tek merkez)",
+      "er": 0,
+      "w": "Modifiye radikal mastektomide 30 mL %0,25 bupivakain ile QoR-40 puanı daha yüksek, 24 saat morfin tüketimi daha düşük (Altıparmak ve ark., Reg Anesth Pain Med 2020;45:277-282, doi:10.1136/rapm-2019-101114). Dikkat: PROSPECT 2026 güncellemesi RIB'i yetersiz kanıt nedeniyle önermiyor; hekim tercihine bağlı seçenek olarak gösterilir."
      },
      {
       "s": "rec",
@@ -510,7 +519,7 @@
      {
       "s": "no",
       "tech": "plane",
-      "n": "Tek doz pektoserratus bloğu tek başına, romboid interkostal blok, parasternal interkostal kombinasyonları",
+      "n": "Tek doz pektoserratus bloğu tek başına, parasternal interkostal kombinasyonları",
       "w": "Yetersiz kanıt."
      },
      {
