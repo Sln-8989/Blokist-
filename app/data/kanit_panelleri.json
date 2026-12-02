@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kanit_panelleri",
   "aciklama": "Blok bazlı kanıt panelleri",
-  "surum": "1.0.2",
-  "tarih": "2026-11-21",
+  "surum": "1.1.0",
+  "tarih": "2026-12-03",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
-  "kontrol_tarihi": "2026-11-21",
+  "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.0.1: M-TAPA dermatom ifadesi kapsam derlemesine göre düzeltildi. 1.0.2: SPSIP randomize çalışmaları eklendi."
+  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.0.1: M-TAPA dermatom ifadesi kapsam derlemesine göre düzeltildi. 1.0.2: SPSIP randomize çalışmaları eklendi. 1.1.0 (3 Aralık 2026): romboid interkostal blok paneli eklendi."
  },
  "data": {
   "DER": {
@@ -165,6 +165,37 @@
       "Tek başına cerrahi anestezi (romboid interkostal ile)",
       "Zayıf · olgu bildirimi",
       "sps_riss"
+     ]
+    ]
+   ],
+   [
+    "Romboid interkostal blok (RIB)",
+    "Elsharkawy ve ark. 2016'da tanımladı. Skapulanın medial kenarı ile omurga arasında, T5–T6 düzeyinde; enjektat romboid majör ile interkostal kaslar arasındaki plana verilir ve hemitoraksın ön ve arka yüzüne analjezi amaçlanır. Serratus altı plan bloğuyla birleştirilmiş hali RISS olarak bildirildi. PROSPECT 2026 majör meme cerrahisi güncellemesi RIB'i yetersiz kanıt nedeniyle önermiyor; aşağıdaki RCT tek merkezlidir.",
+    [
+     [
+      "Modifiye radikal mastektomi (30 mL %0,25 bupivakain): QoR-40 daha yüksek, 24 saat morfin tüketimi daha düşük",
+      "Güçlü · RCT (tek merkez)",
+      "rib_alt2020"
+     ],
+     [
+      "Göğüs duvarı ve üst karın: abdominal cerrahi, kaburga kırığı, göğüs tüpü ağrısı (RISS)",
+      "Zayıf · kadavra + retrospektif seri (15 hasta)",
+      "rib_els2018"
+     ],
+     [
+      "Majör abdominal cerrahi, bilateral RISS",
+      "Zayıf · olgu serisi (21 hasta)",
+      "rib_els2020"
+     ],
+     [
+      "Bebekte çoklu kaburga kırığı (T4–T8) ve göğüs tüpü",
+      "Zayıf · olgu bildirimi (1)",
+      "rib_inf2021"
+     ],
+     [
+      "İlk tanım",
+      "Tanım · mektup",
+      "rib_els2016"
      ]
     ]
    ]

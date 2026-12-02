@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "usg_baglantilari",
   "aciklama": "Gerçek USG görüntüsü bağlantıları (makale şekilleri)",
-  "surum": "1.1.0",
-  "tarih": "2026-11-21",
+  "surum": "1.2.0",
+  "tarih": "2026-12-03",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
-  "kontrol_tarihi": "2026-11-21",
+  "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0: diz altı (popliteal, safen) ve IPACK USG görselleri eklendi."
+  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0: diz altı (popliteal, safen) ve IPACK USG görselleri eklendi. 1.2.0: RIB için iki açık erişim makale bağlantısı eklendi."
  },
  "data": {
   "USGIMG": [
@@ -155,6 +155,14 @@
      [
       "RIB ve paravertebral blok, VATS",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC11475136/"
+     ],
+     [
+      "RISS blok olgu serisi, teknik ve USG anlatımı (PMC açık erişim)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7714629/"
+     ],
+     [
+      "Bebekte RIB, kaburga kırığı (PMC açık erişim)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053695/"
      ]
     ]
    ],

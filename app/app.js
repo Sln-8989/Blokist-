@@ -705,12 +705,12 @@ function APP(D){
       lb:[[8,62,'Erector spinae'],[60,160,'TP','middle'],[330,124,'İç interkostal membran','middle'],[330,170,'Plevra','middle'],[188,150,'PVA']],
       cap:'İnterkostal aralıkta enine kesit, medial solda. Paravertebral aralık transvers çıkıntının ucu, iç interkostal membran ve plevra arasındaki üçgendir. İğne lateralden membranı geçer; enjektat aralığı doldurup plevrayı aşağı iter.',
       c:'Lineer prob, transvers interkostal; medial solda. İğne in-plane lateralden; LA paravertebral aralıkta plevrayı aşağı iterken görülür.'},
-    rib:{t:'Romboid interkostal blok',tu:'Romboid interkostal blok (RIB)',o:['medial (skapula)','lateral'],
-      el:[fatTop(26),['band','m',26,52],['band','m2',52,84],['rbone',130,112,60,16],['rbone',320,112,60,16],['path','m','M190 102L260 102L260 132L190 132Z'],['line','pl','M190 138Q225 134 260 136']],
-      la:'M100 90Q220 80 330 90Q220 100 100 90Z',nd:[412,30,232,90],
-      lb:[[8,44,'Trapez'],[8,74,'Romboid majör'],[130,132,'Kaburga','middle'],[320,132,'Kaburga','middle'],[225,114,'İK','middle'],[225,150,'Plevra','middle']],
-      cap:'Skapulanın medial kenarı ile omurga arasında oblik kesit. Enjektat romboid majör ile interkostal kaslar arasındaki planda yayılır.',
-      c:'Lineer prob, skapula medial kenarı ile omurga arasında oblik. İğne in-plane; LA romboid ile interkostal kaslar arasında yayılır.'},
+    rib:{t:'Romboid interkostal blok',tu:'Romboid interkostal blok (RIB), oblik sagital',o:KR,
+      el:[fatTop(26),['band','m',26,52],['band','m2',52,84],['rbone',90,112,62,16],['rbone',310,112,62,16],['path','m','M152 102L248 102L248 132L152 132Z'],['line','pl','M152 138Q200 134 248 136']],
+      la:'M60 90Q200 80 360 90Q200 100 60 90Z',nd:[8,30,170,90],
+      lb:[[8,44,'Trapez'],[8,74,'Romboid majör'],[90,134,'Kaburga','middle'],[310,134,'Kaburga','middle'],[200,120,'İK','middle'],[200,152,'Plevra','middle'],[300,86,'LA','middle']],
+      cap:'Skapulanın medial kenarı ile omurga arasında, T5–T6 düzeyinde oblik sagital kesit; kranial solda. Yüzeyden derine trapez, romboid majör, interkostal kaslar ve kaburgalar; kaburgalar arasında plevra görülür. İğne kranialden kaudale ilerler; enjektat romboid majör ile interkostal kaslar arasındaki planda kaburgalar boyunca yayılır.',
+      c:'Lineer prob, skapula medial kenarının medialinde oblik sagital; kranial solda. Kaburgalar parlak kavis ve akustik gölge, aralarında plevra kayan parlak çizgi. İğne in-plane kranialden; LA romboid majör ile interkostal kaslar arasında, kaburgaların üstünde yayılır.'},
     spsip:{t:'SPSIP bloğu',tu:'SPSIP bloğu',o:KR,
       el:[fatTop(26),['band','m',26,50],['band','m2',50,76],['band','m',76,96],['rbone',160,124,60,16],['rbone',350,124,60,16],['path','m2','M220 114L290 114L290 144L220 144Z'],['line','pl','M220 150Q255 146 290 148']],
       la:'M120 102Q220 92 320 102Q220 112 120 102Z',nd:[412,40,250,102],
@@ -977,7 +977,7 @@ function APP(D){
     $('p-grk').innerHTML='<h2>Yavuz Gürkan (Koç Üniversitesi) yayınları ve güncel blok yazıları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: "Gurkan Y", "Gürkan Yavuz" ve "Yavuz Gürkan" yazar aramaları ve Koç Üniversitesi bağlantılı sorgu; DOI\'si olmayan kayıtlar (PMC tam metni de yoksa) alınmadı; yalnızca ilk adı Yavuz olan veya ters yazımlı kayıtlar alındı (eski dönem çoğunlukla Kocaeli Üniversitesi). Mektup ve başyazılar yalnız başlık düzeyinde, diğerleri özet düzeyinde okundu; tam metin okunmadı. Ad benzerliği olabilir. Kanıt etiketi sayfadaki kurala göre; olgu bildirimleri Zayıf.</p>'+
       order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(r[2])+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderNew(){
-    $('p-new').innerHTML='<h2>Yeni nesil fasiyal plan blokları: Tulgar ve Çiftçi yayınları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması, yazar adlarıyla. Çalışmaların çoğu bloğu geliştiren grubundan çıkıyor; bağımsız tekrar bu taramada bulunmadı. Kanıt etiketi sayfadaki kurala göre (RCT ve meta-analiz Güçlü, olgu bildirimi ve küçük seri Zayıf).</p>'+
+    $('p-new').innerHTML='<h2>Yeni nesil fasiyal plan blokları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması, yazar adlarıyla (M-TAPA, RIFPB ve SPSIP için Tulgar ve Çiftçi; RIB için Elsharkawy ve Altıparmak). Çalışmaların çoğu bloğu geliştiren gruptan çıkıyor. Kanıt etiketi sayfadaki kurala göre (RCT ve meta-analiz Güçlü, olgu bildirimi ve küçük seri Zayıf).</p>'+
       NEWB.map(function(b){return '<h3 class="grp">'+esc(b[0])+'</h3><p class="src">'+esc(b[1])+'</p><ul class="notes">'+b[2].map(function(r){return '<li><b>'+esc(r[0])+'</b> <span class="chip na">'+esc(r[1])+'</span><br>'+src(PRO[r[2]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderAll(){renderImg();renderCrd();renderFib();renderPng();renderTfb();renderGrk();renderNew();renderBlock();renderAcg();renderCom();renderSrc();renderFoot();renderOrig()}
 
