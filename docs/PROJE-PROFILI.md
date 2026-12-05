@@ -1,0 +1,15 @@
+# Proje profili — BlokNavi (Rejyonel Blok Rehberi)
+
+- Repo / varsayılan dal / görünürlük: Sln-8989/Blokist- · main · public
+- Canlı adres(ler): https://www.bloknavi.com/ (tanıtım) · https://www.bloknavi.com/app/ (uygulama)
+- Yayın: GitHub Pages, özel alan adı `CNAME` = www.bloknavi.com; main'e gelen değişiklik otomatik yayınlanır.
+- Yığın: derleme yok, salt statik PWA. Kök `index.html` (tanıtım), `gizlilik.html`, eski kök service worker'ı kaldıran `sw.js`. Uygulama `app/`: `index.html`, `app.js`, `sw.js`, `manifest.webmanifest`, `icon.png`.
+- Test: otomatik test yok. Yerel sunucu + Playwright duman testi: tanıtım sayfası, /app/ açılışı, tüm kesi yeri/yaklaşım/cerrahi kombinasyonları, kaynak bağlantıları, çevrimdışı açılış, zayıf bağlantı (veri isteği takılınca ≤3 sn'de önbellekten içerik).
+- Veri katmanı ve içerik: `app/data/*.json` (kaynaklar, cerrahi_bloklar, antitrombotik, komorbidite, kanit_panelleri, usg_baglantilari, dogrulama), her biri `{_meta, data}`; `_meta` sürüm, tarih, hazırlayan, kontrol eden, kontrol tarihi, durum, değişiklik notu taşır.
+- Sayfalar / sekmeler: Karar rehberi, Dozlar, Güvenlik, Doğrulama kaydı (alt gezinme), kanıt panelleri (Gürkan, PENG, TFPB, FIB, kardiyak, yeni nesil bloklar), USG görüntü bağlantıları.
+- Blok kartı: öneri düzeyi, kanıt düzeyi, gerekçe, **kaynaklar** (öneri kaynağı = cerrahinin kılavuzu + adı blokla eşleşen ek kaynaklar; bu blokla ilgili literatür = kanıt panelleri ve USG bağlantılarından, önce cerrahiyle ilgili güçlü/orta kanıt), animasyon düğmesi.
+- Ortak stil ve tasarım dili: `app/index.html` içi CSS değişkenli tema (`--bg`, `--surface`, `--fg`, `--muted`, `--accent` #0B6E7F; öneri düzeyleri `--rec`/`--opt`/`--no`/`--na`), açık ve koyu tema, sistem yazı tipleri; okunacak en küçük yazı 13 px, dokunma alanı ≥44 px.
+- Önbellek / sürüm: `app/sw.js` kabuk önbelleği; `index.html`, `app.js` veya ikonlar değişince `KABUK_SURUMU` (rbr-kabuk-N) artırılır. JSON ağdan önce, 3 sn zaman aşımıyla önbellek yedeği. Yeni sürüm kurulunca "Yeni sürüm hazır · Yenile" bildirimi.
+- Çevrimdışı sınır: tanıtım sayfası ve gizlilik sayfası uygulama kapsamı (/app/) dışında; çevrimdışıyken bu bağlantılar not gösterir.
+- Kaynak ve içerik kaydı: `app/data/kaynaklar.json` + "Doğrulama kaydı" sekmesi.
+- Projeye özgü kurallar: kullanıcı hazırlayan ilk hekimdir, ikinci kontrol uygulamayı kullanan hekimdir; kaynakça uygulamada kalır, rakip analizi ve referans veri seti uygulama dışında; blok çizimleri tek tip anatomik eskiz üslubunda, iğne/LA animasyonu USG üzerinde; içerik 6 ayda bir ve kılavuz yenilendiğinde güncellenir; ad "BlokNavi – Rejyonel Blok Rehberi".

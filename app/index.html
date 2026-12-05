@@ -203,6 +203,16 @@ label,.lbl,.src,.chip,.opt .tag,.opt .ev,.fig .fc,.leg,.kv dt,.flag,.ref .m,.car
 .src a,.notes li a{display:inline-flex;align-items:center;min-height:44px}
 .appfoot a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 a:active,button:active,summary:active{opacity:.85}
+/* Blok kartında kaynaklar ve bildirimler */
+.opt .refs{grid-column:2;font-size:13px;border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.opt .refs ul{margin:4px 0 0;padding-left:18px}
+.opt .refs li{margin:2px 0}
+.opt .refs a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.opt .refs .rc{color:var(--muted)}
+.opt .refs details{border:0;padding:0;margin-top:2px}
+@media (prefers-reduced-motion:no-preference){.opt{animation:bnIn .28s ease-out both}@keyframes bnIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+#upd,#offmsg{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--fg);color:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#upd button{margin-left:8px;min-height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);font:600 15px var(--font-body)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="pmf" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="7" height="7" fill="#C8553D"/><path d="M0 1.7H7M0 5.2H7" stroke="#8A3320" stroke-width=".9"/></pattern><pattern id="pmf2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><rect width="7" height="7" fill="#B9492F"/><path d="M0 1.7H7M0 5.2H7" stroke="#7C2C1A" stroke-width=".9"/></pattern><pattern id="pnv" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#EEEEEE"/><circle cx="2.5" cy="2.5" r="1.15" fill="#8C8C8C"/></pattern><filter id="skt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
