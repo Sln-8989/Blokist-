@@ -1,7 +1,7 @@
 /* Uygulama kabuğu önbellekte tutulur (internetsiz çalışır).
    İçerik (data/*.json) önce ağdan istenir, ağ yoksa önbellekten gelir; böylece içerik güncellemesi için bu dosyayı değiştirmek gerekmez.
    index.html, app.js veya ikonlar değişince KABUK_SURUMU'nu artırın. */
-var KABUK_SURUMU = 'rbr-kabuk-37';
+var KABUK_SURUMU = 'rbr-kabuk-38';
 var ICERIK = 'rbr-icerik';
 var DATA = ['kaynaklar','cerrahi_bloklar','antitrombotik','komorbidite','kanit_panelleri','usg_baglantilari','dogrulama'].map(function (f) { return 'data/' + f + '.json'; });
 var KABUK = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon.png', '../gizlilik.html'];
@@ -23,9 +23,18 @@ self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.indexOf('/data/') !== -1) {
-    e.respondWith(fetch(e.request).then(function (r) {
-      var kopya = r.clone(); caches.open(ICERIK).then(function (c) { c.put(e.request, kopya); }); return r;
-    }).catch(function () { return caches.match(e.request); }));
+    // Önce ağ; zayıf bağlantıda 3 sn içinde yanıt gelmezse önbellekteki içerik gösterilir (ağ yanıtı gelince önbellek yine güncellenir).
+    var ag = fetch(e.request).then(function (r) {
+      if (r && r.ok) { var kopya = r.clone(); caches.open(ICERIK).then(function (c) { c.put(e.request, kopya); }); }
+      return r;
+    });
+    e.respondWith(new Promise(function (resolve) {
+      var bitti = false, bitir = function (r) { if (!bitti && r) { bitti = true; resolve(r); } };
+      var t = setTimeout(function () { caches.match(e.request).then(bitir); }, 3000);
+      ag.then(function (r) { clearTimeout(t); bitir(r); }).catch(function () {
+        clearTimeout(t); caches.match(e.request).then(function (r) { bitir(r || Response.error()); });
+      });
+    }));
     return;
   }
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (r) { return r || fetch(e.request); }));

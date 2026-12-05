@@ -337,10 +337,38 @@ function APP(D){
     if(m){var L=m[1];return {t:'PROSPECT derece '+L,r:'ABCD'.indexOf(L)}}
     return {t:'Derece verilmemiş',r:4};
   }
+  /* Blok kartında kaynaklar: önerinin dayandığı kılavuz + bu bloğa ait literatür (kanıt panellerinden). */
+  var STR=function(l){l=String(l||'');return /^Güçlü/.test(l)?0:/^Orta/.test(l)?1:/^Zayıf/.test(l)?2:3};
+  function linkOf(t,u){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t)}
+  function hit(txt,keys){return usgKeys(txt).some(function(k){return keys.indexOf(k)>=0})}
+  var STOP={'cerrahi':1,'cerrahisi':1,'majör':1,'minör':1,'açık':1,'kapalı':1,'onarımı':1,'ameliyatı':1,'veya':1,'güncelleme':1,'özeti':1,'özet':1};
+  function procWords(name){return String(name||'').replace(/\([^)]*\)/g,' ').toLocaleLowerCase('tr').split(/[^a-zçğıöşü]+/i).filter(function(w){return w.length>=4&&!STOP[w]})}
+  function blockRefs(n,pname){
+    var keys=usgKeys(n),out=[],seen={},pw=procWords(pname);if(!keys.length)return out;
+    var rel=function(c){c=String(c||'').toLocaleLowerCase('tr');return pw.some(function(w){return c.indexOf(w)>=0})?0:1};
+    function add(ctx,lbl,id,rt){var r=PRO[id];if(!r||!r.u||seen[r.u])return;seen[r.u]=1;out.push({c:ctx,l:lbl,t:r.t,u:r.u,r:STR(lbl),p:rel((rt==null?ctx:rt)+' '+r.t)})}
+    [['peng',PGB],['tfpb',TFB],['fib',FIBD]].forEach(function(p){if(keys.indexOf(p[0])>=0&&p[1])p[1].forEach(function(r){add(r[0],r[2],r[3])})});
+    (NEWB||[]).forEach(function(b){if(hit(b[0],keys))(b[2]||[]).forEach(function(r){add(r[0],r[1],r[2])})});
+    (CRD||[]).forEach(function(r){if(hit(r[0]+' '+r[1],keys))add(r[0],r[2],r[3],r[0]+' '+r[1])});
+    /* Gürkan panelindeki grup başlıkları geniştir (ör. "(meme)" altında lomber çalışma); ilgi sırası makalenin kendi özetiyle belirlenir, başlık gösterilmez. */
+    (GRK||[]).forEach(function(r){if(hit(r[0]+' '+r[1],keys))add('',r[2],r[3],r[1])});
+    (USGIMG||[]).forEach(function(g){if(hit(g[0],keys))(g[1]||[]).forEach(function(l){if(!seen[l[1]]){seen[l[1]]=1;out.push({c:'',l:'',t:l[0],u:l[1],r:3,p:rel(l[0])})}})});
+    var top=function(o){return o.p===0&&o.r<=1?0:1};return out.sort(function(x,y){return top(x)-top(y)||x.r-y.r||x.p-y.p});
+  }
+  function refsHtml(it,pk,key){
+    var s=PROC[pk];if(!s)return '';
+    var keys=usgKeys(it.n),g=[s.src,s.src2].filter(Boolean).map(function(k){return PRO[k]}).concat((s.srcx||[]).map(function(k){return PRO[k]}).filter(function(r){return r&&keys.length&&hit(r.t,keys)})).filter(Boolean);
+    var gu={};g.forEach(function(r){gu[r.u]=1});var L=blockRefs(it.n,s.name).filter(function(r){return !gu[r.u]}),li=function(r){return '<li>'+linkOf(r.t,r.u)+(r.c||r.l?' <span class="rc">'+esc([r.c,r.l].filter(Boolean).join(' · '))+'</span>':'')+'</li>'};
+    return '<div class="refs" aria-label="Bu bloğun kaynakları">'+
+      (g.length?'<div class="refs-g"><b>Öneri kaynağı</b><ul>'+g.map(function(r){return '<li>'+linkOf(r.t,r.u)+'</li>'}).join('')+'</ul></div>':'')+
+      (L.length?'<div class="refs-l"><b>Bu blokla ilgili literatür</b> <span class="rc">(önce bu cerrahiyle ilgili güçlü/orta kanıt, sonra kanıt gücüne göre; tümü bu cerrahiye özgü olmayabilir)</span><ul>'+L.slice(0,3).map(li).join('')+'</ul>'+
+        (L.length>3?'<details><summary>'+(L.length-3)+' kaynak daha</summary><ul>'+L.slice(3).map(li).join('')+'</ul></details>':'')+'</div>':'')+
+      '</div>';
+  }
   function item(o,a,pk,top){
     var it=o.it,key=pk+':'+o.ix,ak=(it.anim||[]).filter(function(k){return !(k==='fib'&&/uprainguinal/i.test(it.n))}),uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0&&!(k==='fib'&&/uprainguinal/i.test(it.n))}),hasA=(ak.length||uk.length)&&(it.s==='rec'||it.s==='opt'),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
     return '<li class="opt"><span class="chip '+it.s+'">'+ST[it.s]+'</span><div><span class="nm">'+esc(it.n)+'</span><span class="tag">'+TECH[it.tech]+'</span>'+(top?'<span class="chip top">en güçlü kanıt</span>':'')+'</div><div class="ev">Kanıt düzeyi: '+esc(o.ev.t)+'</div><div class="why">'+esc(it.w)+'</div>'+
-      (it.s==='rec'||it.s==='opt'?acLine(it,a):'')+cmLines(it)+
+      (it.s==='rec'||it.s==='opt'?acLine(it,a):'')+cmLines(it)+refsHtml(it,pk,key)+
       (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.concat(uk).map(function(k){return blockFig(k,key)}).join('')+'</div>':''):'')+'</li>';
   }
   function group(list,title,pk,a){
@@ -1028,5 +1056,6 @@ function APP(D){
   var D={__meta:[]};arr.forEach(function(x){D.__meta.push(x._meta);for(var k in x.data)D[k]=x.data[k]});
   APP(D);
 }).catch(function(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;color:#A92F2A">İçerik dosyası yüklenemedi: '+e.message+'. Uygulamayı bir web sunucusu üzerinden açın.</p>')});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.Capacitor){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.Capacitor){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had){had=true;return}var b=document.getElementById('upd');if(b)return;b=document.createElement('div');b.id='upd';b.setAttribute('role','status');b.innerHTML='Yeni sürüm hazır. <button type="button">Yenile</button>';b.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(b)});setInterval(function(){reg.update().catch(function(){})},36e5)}).catch(function(){})})}
+/* Çevrimdışıyken uygulama dışındaki sayfalara (ana sayfa, gizlilik) giden bağlantılar hata sayfası yerine not gösterir. */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||navigator.onLine)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname.indexOf('/app/')===0)return;e.preventDefault();var n=document.getElementById('offmsg');if(!n){n=document.createElement('div');n.id='offmsg';n.setAttribute('role','status');document.body.appendChild(n)}n.textContent='İnternet bağlantısı yok: bu sayfa açılamıyor. Uygulama çevrimdışı çalışmaya devam ediyor.';clearTimeout(n._t);n._t=setTimeout(function(){n.remove()},5000)});
