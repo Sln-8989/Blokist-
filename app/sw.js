@@ -1,10 +1,10 @@
 /* Uygulama kabuğu önbellekte tutulur (internetsiz çalışır).
    İçerik (data/*.json) önce ağdan istenir, ağ yoksa önbellekten gelir; böylece içerik güncellemesi için bu dosyayı değiştirmek gerekmez.
    index.html, app.js veya ikonlar değişince KABUK_SURUMU'nu artırın. */
-var KABUK_SURUMU = 'rbr-kabuk-38';
+var KABUK_SURUMU = 'rbr-kabuk-39';
 var ICERIK = 'rbr-icerik';
 var DATA = ['kaynaklar','cerrahi_bloklar','antitrombotik','komorbidite','kanit_panelleri','usg_baglantilari','dogrulama'].map(function (f) { return 'data/' + f + '.json'; });
-var KABUK = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon.png', '../gizlilik.html'];
+var KABUK = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(Promise.all([
