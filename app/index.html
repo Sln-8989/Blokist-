@@ -335,6 +335,7 @@ a:active,button:active,summary:active{opacity:.85}
 
 </div>
 
+<script src="i18n-ui.js"></script><script src="i18n.js"></script>
 <script src="app.js"></script>
 <script>
 (function(){
@@ -349,16 +350,13 @@ a:active,button:active,summary:active{opacity:.85}
   if(!btn) return;
   btn.addEventListener("click",function(){
     var proc=selText("proc");
-    var subject="BlokNavi - Hata bildirimi - "+proc;
-    var body=
-      "Cerrahi: "+proc+"\n"+
-      "Sekme: "+activeTab()+"\n"+
-      "Antitrombotik seçimi: "+selText("acg")+"\n"+
-      "Veri sürümü: "+dataVer()+"\n"+
-      "Cihaz: "+navigator.userAgent+"\n\n"+
-      "Hatalı olduğunu düşündüğünüz bilgi:\n\n\n"+
-      "Doğrusu ve kaynağı (kılavuz / PubMed / DOI bağlantısı):\n\n\n"+
-      "(Lütfen hasta kimlik bilgisi yazmayın.)";
+    var en=window.BN_LANG==='en';
+    var subject=(en?"BlokNavi - Error report - ":"BlokNavi - Hata bildirimi - ")+proc;
+    var body=en?
+      ("Surgery: "+proc+"\n"+"Tab: "+activeTab()+"\n"+"Antithrombotic: "+selText("acg")+"\n"+"Data version: "+dataVer()+"\n"+"Device: "+navigator.userAgent+"\n\n"+
+       "Information you believe is wrong:\n\n\n"+"Correct information and source (guideline / PubMed / DOI link):\n\n\n"+"(Please do not include patient identifiers.)"):
+      ("Cerrahi: "+proc+"\n"+"Sekme: "+activeTab()+"\n"+"Antitrombotik seçimi: "+selText("acg")+"\n"+"Veri sürümü: "+dataVer()+"\n"+"Cihaz: "+navigator.userAgent+"\n\n"+
+       "Hatalı olduğunu düşündüğünüz bilgi:\n\n\n"+"Doğrusu ve kaynağı (kılavuz / PubMed / DOI bağlantısı):\n\n\n"+"(Lütfen hasta kimlik bilgisi yazmayın.)");
     location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   });
 })();

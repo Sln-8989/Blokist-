@@ -1,0 +1,239 @@
+{
+ "_meta": {
+  "dosya": "komorbidite",
+  "aciklama": "Patient factor (comorbidity) warnings",
+  "surum": "1.1.0",
+  "tarih": "2026-11-28",
+  "hazirlayan": "Developer anesthesiologist (preparation and first check)",
+  "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
+  "kontrol_tarihi": "2026-11-28",
+  "durum": "onaylandı",
+  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0: safety section added, consisting of local anesthetic dose limits, LAST treatment, injection pressure and compartment syndrome notes. Developer physician approval (2026-11-28): bupivacaine 2.5 mg/kg, ropivacaine 3 mg/kg, lidocaine 5–7 mg/kg added as maximum doses. Doses and safety information moved to separate tabs."
+ },
+ "data": {
+  "COM": {
+   "osa": {
+    "n": "Sleep apnea",
+    "scope": "all",
+    "src": {
+     "t": "ASA practice guideline: perioperative management of patients with obstructive sleep apnea (Anesthesiology 2014;120:268–286)",
+     "u": "https://guidelinecentral.com/guideline/8780"
+    },
+    "t": "For peripheral procedures, major conduction anesthesia (spinal/epidural) should be considered. For superficial procedures, local anesthesia or peripheral nerve block, ± moderate sedation, should be considered. If the airway may be mechanically compromised, general anesthesia with a secure airway is preferred over deep sedation without a secure airway. Regional analgesia should be considered to reduce or avoid systemic opioids; if a neuraxial opioid is added, the benefit should be weighed against the risk of respiratory depression from rostral spread. During moderate sedation, ventilation is monitored with capnography if possible. Suitability for outpatient care should be determined preoperatively. Evidence grades are not given in the source summary."
+   },
+   "copd": {
+    "n": "COPD / lung disease",
+    "scope": "all",
+    "src": {
+     "t": "NYSORA: Regional anesthesia and systemic disease (secondary source; last modified March 2026)",
+     "u": "https://nysora.com/regional-anesthesia/topics/sub-specialties/comorbidities/regional-anesthesia-systemic-disease/"
+    },
+    "t": "Secondary source (not a guideline). Neuraxial techniques have been associated with fewer postoperative pulmonary complications than general anesthesia; thoracic epidural slightly reduces vital capacity and FEV1. Interscalene block frequently causes hemidiaphragmatic paralysis (about a 27% fall in FVC and FEV1); reducing the volume lessens but does not abolish the effect. Axillary block spares the diaphragm, infraclavicular usually spares it, and supraclavicular carries a higher risk of paralysis. In severe lung disease, continuous catheters should be used with caution, especially if the patient is going home with a catheter. Paravertebral and intercostal blocks have been preferred for thoracotomy and rib fractures."
+   },
+   "as": {
+    "n": "Aortic stenosis",
+    "scope": "nx",
+    "src": {
+     "t": "NYSORA: Aortic stenosis (secondary source; last modified June 2026)",
+     "u": "https://nysora.com/anesthesia/aortic-stenosis/"
+    },
+    "t": "Secondary source (not a guideline). In a 2024 systematic review (61 studies, more than 3,200 patients) the most common complication was hypotension requiring vasopressors, and no intraoperative cardiovascular collapse was reported; the authors state that aortic stenosis should not be considered an absolute contraindication to neuraxial anesthesia and that careful patient selection and invasive monitoring are required in severe or symptomatic patients. In 2025, a retrospective series of 35 patients used low-dose isobaric spinal. Management principles: preload, afterload, contractility, heart rate and rhythm, blood pressure."
+   },
+   "card": {
+    "n": "Other cardiac disease",
+    "scope": "all",
+    "src": null,
+    "t": "No verified block rule was added for heart failure, coronary artery disease and pacemakers. Neuraxial sympathectomy lowers mean arterial pressure (NYSORA, secondary source). If anticoagulants or antiplatelets are used, the intervals above apply."
+   },
+   "sten": {
+    "n": "Spinal stenosis",
+    "scope": "nx",
+    "src": {
+     "t": "ASRA second practice advisory: neurological complications (Neal et al., Reg Anesth Pain Med 2015;40:401–430)",
+     "u": "https://doi.org/10.1097/AAP.0000000000000286"
+    },
+    "t": "Moderate–severe spinal stenosis is associated with neuraxial complications. Take particular care in non-neutral surgical positions or if spinal cord perfusion pressure is threatened."
+   },
+   "neuro": {
+    "n": "Neurological disease",
+    "scope": "all",
+    "src": {
+     "t": "ASRA second practice advisory: neurological complications (Neal et al., Reg Anesth Pain Med 2015;40:401–430)",
+     "u": "https://doi.org/10.1097/AAP.0000000000000286"
+    },
+    "t": "Evidence is scarce in pre-existing neurological disease; the panel relied mainly on expert opinion. Use of regional anesthesia requires a patient-by-patient benefit/risk analysis."
+   },
+   "sed": {
+    "n": "Block under sedation/anesthesia",
+    "scope": "all",
+    "src": {
+     "t": "ASRA second practice advisory: neurological complications (Neal et al., Reg Anesth Pain Med 2015;40:401–430)",
+     "u": "https://doi.org/10.1097/AAP.0000000000000286"
+    },
+    "t": "In adults, regional anesthesia should not routinely be performed in patients under anesthesia or deep sedation. Pediatric registry data suggest that in children this practice does not produce an injury rate above the historical adult expectation."
+   },
+   "hypo": {
+    "n": "Risk of low blood pressure",
+    "scope": "nx",
+    "src": {
+     "t": "ASRA second practice advisory: neurological complications (Neal et al., Reg Anesth Pain Med 2015;40:401–430)",
+     "u": "https://doi.org/10.1097/AAP.0000000000000286"
+    },
+    "t": "The lower limit of spinal cord blood flow autoregulation may be 60–65 mmHg rather than the traditional 50 mmHg; some patients cannot tolerate prolonged \"low normal\" pressure. Mean arterial pressure should not fall 25–30% below baseline, and such a fall should not persist."
+   },
+   "anem": {
+    "n": "Reduced O₂-carrying capacity",
+    "scope": "nx",
+    "src": {
+     "t": "ASRA second practice advisory: neurological complications (Neal et al., Reg Anesth Pain Med 2015;40:401–430)",
+     "u": "https://doi.org/10.1097/AAP.0000000000000286"
+    },
+    "t": "Conditions that reduce oxygen-carrying capacity may increase risk during blood pressure management in neuraxial block."
+   }
+  },
+  "FOOT": [
+   [
+    [
+     "asa_hi"
+    ],
+    "High-dose aspirin: ESAIC/ESRA says 3–7 days (or normal platelet function) for 200 mg/day; the ASRA 5th edition adapted text says \"no mandatory waiting time\" for aspirin/NSAIDs, and no dose distinction could be read."
+   ],
+   [
+    [
+     "tica",
+     "clop",
+     "pras"
+    ],
+    "P2Y12 inhibitors: the intervals for ticagrelor (5 days) and clopidogrel (5–7 days) are the same. Prasugrel: ESAIC 7 days, ASRA 7–10 days; ASRA says not to leave a catheter in place with prasugrel. After the procedure: ESAIC says at least 24 hours for ticagrelor and prasugrel, without delay for clopidogrel 75 mg and at least 2 days for 300 mg; ASRA says 6 hours after catheter removal if a loading dose is to be given and notes that with clopidogrel without a loading dose the catheter may be kept for 1–2 days."
+   ],
+   [
+    [
+     "war",
+     "acen",
+     "phen"
+    ],
+    "Vitamin K antagonists: ESAIC requires INR within the local normal range (regardless of target INR) and a 5-day wait for warfarin; ASRA requires 5 days and adds an INR threshold below 1.5 for catheter removal and withholding or reducing the dose with a catheter in place when INR is above 3. No values could be read in the ASRA text for acenocoumarol and phenprocoumon."
+   ],
+   [
+    [
+     "ufh_iv",
+     "ufh_lo",
+     "ufh_sc"
+    ],
+    "Unfractionated heparin: for IV, ESAIC at least 6 hours (aPTT/anti-Xa/ACT normal), ASRA 4–6 hours; ASRA delays heparin at least 1 hour after needle placement, ESAIC accepts 1 hour in vascular surgery after benefit/risk analysis. SC low dose: ESAIC 4 hours, ASRA 4–6 hours. SC high dose: ESAIC 12 hours; ASRA 12 hours (7,500–10,000 U twice daily or at most 20,000 U per day) and 24 hours (more than 10,000 U per dose or more than 20,000 U per day)."
+   ],
+   [
+    [
+     "lmwh_lo",
+     "lmwh_hi"
+    ],
+    "LMWH: the intervals are the same (low dose 12, high dose 24 hours). ESAIC adds halving the dose or extending the interval to 24/48 hours with CrCl below 30 ml/min and an anti-Xa target ≤0.1 IU/ml at high dose; this renal adjustment and a level target for LMWH could not be read in the ASRA adapted text. The timing of the first postoperative dose is in the ASRA text (12/24 hours) but could not be read in the ESAIC summary. Nephrology and pharmacology sources for renal function are in the LMWH panel."
+   ],
+   [
+    [
+     "fon_lo"
+    ],
+    "Fondaparinux low dose (2.5 mg/day): ESAIC 36 hours (72 hours or 1.5 mg with CrCl below 50 ml/min); ASRA 36 (young) – 42 hours (elderly), at least 58 hours in moderate renal impairment, and no neuraxial or deep blocks in severe renal impairment."
+   ],
+   [
+    [
+     "fon_hi"
+    ],
+    "Fondaparinux high dose: ESAIC does not recommend neuraxial procedures (if unavoidable, calibrated anti-Xa ≤0.1 IU/ml and 4 days); ASRA gives at least 70 hours (young) or 105 hours (elderly) for 5–10 mg/day."
+   ],
+   [
+    [
+     "riv_lo",
+     "api_lo",
+     "dab_lo",
+     "edo_lo",
+     "doac_hi"
+    ],
+    "DOACs: the low-dose intervals (rivaroxaban/edoxaban 24, 30 hours if CrCl <30; apixaban 36; dabigatran 48) and the high-dose 72 hours are the same in both guidelines. For high-dose dabigatran, ESAIC says one may proceed with CrCl <50 if the target laboratory value is reached; ASRA says 120 hours with CrCl 30–49. Catheter removal: ESAIC defers the next dose until after catheter removal; ASRA requires removal at least 6 hours (low dose) or 24 hours (high dose) before the first postoperative dose. The residual level threshold (30 ng/ml; anti-Xa 0.1 IU/ml) comes from ASRA. The Appendix II table of the adapted text gives dabigatran 34–52 hours (low dose) and 72–110 hours (high dose, depending on CrCl); because this contradicts the main text, the main-text values were used."
+   ],
+   [
+    [
+     "lysis"
+    ],
+    "Thrombolytics: no numerical value could be read in the ESAIC/ESRA summary; ASRA says at least 48 hours, 10 days after a non-compressible vessel puncture, and neurological monitoring for at least 48 hours."
+   ],
+   [
+    [],
+    "General: ESAIC manages deep plexus and deep peripheral blocks according to the neuraxial intervals (1C); ASRA also treats neuraxial and deep plexus blocks together, and no block-by-block list could be read. Monitoring: ESAIC at least 24 hours after the procedure; ASRA at least 48 hours after catheter removal with warfarin. Both guidelines use \"low/high dose\" terminology."
+   ],
+   [
+    [],
+    "The recommendation and certainty labels in the ASRA rows were taken from the adapted text; the adapting board may have changed the labels. Of the numbers, only high-dose DOAC (72 hours), dabigatran 120 hours and the residual level threshold agree with a second source."
+   ]
+  ],
+  "SAFE": [
+   [
+    "Total mg calculation",
+    "Bilateral and multiple blocks, catheter infusions and the surgeon's infiltration add to the total dose. Small body size and sarcopenia increase risk; in recent cases symptoms start later (US, infiltration and infusions) and some events occur outside the operating room.",
+    "last_adv"
+   ],
+   [
+    "LAST treatment (ASRA 2020)",
+    "Call for help and the lipid kit. 100% oxygen, avoid hyperventilation. Benzodiazepine for seizures; avoid large doses of propofol in hemodynamically unstable patients. In cardiac arrest, epinephrine <1 µg/kg; avoid vasopressin, calcium channel blockers, beta blockers and local anesthetics. If there is no response, alert a cardiopulmonary bypass center.",
+    "last_chk"
+   ],
+   [
+    "Lipid emulsion 20% (ASRA 2020)",
+    ">70 kg: 100 mL bolus over 2–3 minutes, then 200–250 mL over 15–20 minutes. ≤70 kg: 1.5 mL/kg (lean body weight) bolus over 2–3 minutes, then 0.25 mL/kg/min. If circulation does not improve, repeat the bolus 1–2 times and double the infusion; continue for at least 10 minutes after stability. Upper limit about 12 mL/kg.",
+    "last_chk"
+   ],
+   [
+    "Injection pressure",
+    "Opening injection pressure ≥15 psi consistently indicated needle-nerve contact in interscalene block (35 of 36 injections); not starting injection at this threshold and repositioning the needle prevented injection during contact. This is a small observational study.",
+    "oip"
+   ],
+   [
+    "Risk of compartment syndrome",
+    "In lower leg trauma, the guideline accepts low-concentration blocks without adjuvants with appropriate monitoring; it recommends avoiding dense, long blocks that clearly outlast surgery, explaining and documenting the risk to the patient, and regular objective monitoring. If your institutional protocol excludes preoperative blocks, follow it.",
+    "tib_acs_gl"
+   ]
+  ],
+  "DOSE": [
+   [
+    "The dose limit is not a single number",
+    "The maximum recommended dose varies with the injection site and the patient's age, organ function and pregnancy. At large doses, adding epinephrine (2.5–5 µg/mL) is recommended if not contraindicated. Reduce repeated doses and infusions in renal, hepatic and cardiac disease.",
+    "la_maxdose"
+   ],
+   [
+    "Bupivacaine",
+    "Maximum dose: without epinephrine 2.5 mg/kg (at most 175 mg), with epinephrine 3 mg/kg (at most 225 mg); a total of 400 mg in 24 hours should not be exceeded. The mg limits and 400 mg are from the product information; the mg/kg values are not in the product information and vary between sources (2–3.5 mg/kg).",
+    "sp_bupi"
+   ],
+   [
+    "Ropivacaine",
+    "Maximum dose: 3 mg/kg (at most 200 mg without epinephrine, at most 250 mg with epinephrine).",
+    "la_rev18"
+   ],
+   [
+    "Lidocaine",
+    "Maximum dose: without epinephrine 5 mg/kg, with epinephrine 7 mg/kg (at most 500 mg). The absolute limit without epinephrine is 350 mg in the review and 300 mg in the product information; use the lower one.",
+    "la_rev18"
+   ],
+   [
+    "Bupivacaine product information",
+    "For peripheral blocks, a single dose of at most 175 mg (without epinephrine) and 225 mg (with epinephrine); at most 400 mg in 24 hours. The product information gives no mg/kg limit.",
+    "lbl_bupi"
+   ],
+   [
+    "Ropivacaine product information (US)",
+    "For brachial plexus block, 35–50 mL of 0.5% (175–250 mg) or 10–40 mL of 0.75% (75–300 mg); a total of 770 mg over 24 hours for block + postoperative infusion was well tolerated.",
+    "lbl_ropi"
+   ],
+   [
+    "Ropivacaine product information (EU)",
+    "Dose recommendations for major nerve blocks are given only for brachial plexus block; lower doses may be needed for other major blocks; a total of 675 mg over 24 hours was well tolerated.",
+    "lbl_ropi_eu"
+   ],
+   [
+    "Lidocaine product information",
+    "Lidocaine with epinephrine 7 mg/kg in healthy adults, generally 500 mg total; in the tables for infiltration and blocks without epinephrine, the total dose is at most 300 mg.",
+    "lbl_lido"
+   ]
+  ]
+ }
+}
