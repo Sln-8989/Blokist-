@@ -299,6 +299,7 @@ a:active,button:active,summary:active{opacity:.85}
     </div>
 
     <div class="out">
+      <div style="text-align:right;margin:8px 0"><button type="button" id="report-err" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--opt);font-weight:600;font-size:14px;cursor:pointer">⚠️ Bu içerikte hata bildir</button></div>
       <div class="panel" id="p-block"></div>
       <div class="panel" id="p-acg"></div>
       <div class="panel" id="p-comorb"></div>
@@ -335,6 +336,33 @@ a:active,button:active,summary:active{opacity:.85}
 </div>
 
 <script src="app.js"></script>
+<script>
+(function(){
+  var MAIL="info@bloknavi.com";
+  function selText(id){var s=document.getElementById(id);
+    return (s&&s.selectedIndex>=0&&s.options[s.selectedIndex])?s.options[s.selectedIndex].text.trim():"-";}
+  function activeTab(){var t=document.querySelector('[role="tab"][aria-selected="true"]');
+    return t?t.textContent.trim():"-";}
+  function dataVer(){var m=document.getElementById("datameta");
+    return m?m.textContent.replace(/\s+/g," ").trim().slice(0,160):"-";}
+  var btn=document.getElementById("report-err");
+  if(!btn) return;
+  btn.addEventListener("click",function(){
+    var proc=selText("proc");
+    var subject="BlokNavi - Hata bildirimi - "+proc;
+    var body=
+      "Cerrahi: "+proc+"\n"+
+      "Sekme: "+activeTab()+"\n"+
+      "Antitrombotik seçimi: "+selText("acg")+"\n"+
+      "Veri sürümü: "+dataVer()+"\n"+
+      "Cihaz: "+navigator.userAgent+"\n\n"+
+      "Hatalı olduğunu düşündüğünüz bilgi:\n\n\n"+
+      "Doğrusu ve kaynağı (kılavuz / PubMed / DOI bağlantısı):\n\n\n"+
+      "(Lütfen hasta kimlik bilgisi yazmayın.)";
+    location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  });
+})();
+</script>
 
 <script>(function(){var j=document.getElementById("jump");if(j)j.addEventListener("click",function(){var t=document.getElementById("p-block");if(t)t.scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth",block:"start"})})})();</script>
 </body></html>
