@@ -57,6 +57,7 @@ function APP(D){
   function fnRefs(id){var n=[];FOOT.forEach(function(f,i){if(f[0].indexOf(id)>=0)n.push(i+1)});return n.length?'<br><span class="src">Dipnot: '+n.join(', ')+'</span>':''}
   function a5html(a){
     var x=A5[a.id];
+    if(x&&x.none)return '<dt>ASRA 5. baskı (2025)</dt><dd>'+esc(x.t)+'<br><span class="chip na">Ayrı süre önerisi yok</span>'+fnRefs(a.id)+'<br><span class="src">İki kılavuz arasında fark varsa karar hekime aittir.</span></dd>';
     if(!x)return '<dt>ASRA 5. baskı</dt><dd class="src">Bu ilaç için okunan metinde ayrı değer bulunamadı; yalnızca ESAIC/ESRA gösteriliyor.</dd>';
     return '<dt>ASRA 5. baskı (2025)</dt><dd>'+esc(x.t)+'<br><span class="chip '+(EVCH[x.e]||'na')+'">'+(x.e==='?'?'Kesinlik okunamadı':'Kanıt gücü: '+x.e)+'</span> <span class="src">ASRA etiketi: '+esc(x.g)+'</span>'+(x.th?'<br><span class="src">'+esc(A5TH)+'</span>':'')+'<br><span class="src">Okunan metin: '+src(EGY)+'. Ek doğrulama: '+(x.x?x.x.map(src).join(' · '):'yok (yalnızca uyarlama metni)')+'.</span>'+fnRefs(a.id)+'<br><span class="src">İki kılavuz arasında fark varsa karar hekime aittir.</span></dd>';
   }
@@ -310,8 +311,11 @@ function APP(D){
     if(!a||a.id==='none')return '';
     if(it.tech==='infil'||it.tech==='other')return '<div class="ac"><b>Antitrombotik:</b> kaynakta bu seçenek için kural verilmemiş.</div>';
     var r=acgFor(a);
-    if(it.tech==='neuraxial')return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> nöroaksiyel için '+(a.h[1]===0?'ek bekleme yok':hspan(r))+'. '+(a.id==='fon_hi'?'Önerilmez.':'')+'</div>';
-    return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> derin blok ise nöroaksiyel aralık ('+(a.h[1]===0?'ek bekleme yok':hspan(r))+'); yüzeysel blok ise: '+esc(SUP[a.cls])+' <span class="flag">Bu bloğun derin/yüzeysel sınıfı kaynak özetinde belirtilmedi; ESAIC/ESRA tablosundan doğrulayın.</span></div>';
+    /* ASRA uyarısı (ör. yüksek doz dabigatran, KrKl 30–49 için 120 saat) süre gösterilen her yerde görünür. */
+    var uy=a.a5Uyari&&a.a5Uyari[$('crcl').value];
+    var uyH=uy?'<div class="flag" role="alert" style="color:var(--no)"><b>ASRA uyarısı:</b> '+esc(uy)+'</div>':'';
+    if(it.tech==='neuraxial')return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> nöroaksiyel için '+(a.h[1]===0?'ek bekleme yok':hspan(r))+'. '+(a.id==='fon_hi'?'Önerilmez.':'')+uyH+'</div>';
+    return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> derin blok ise nöroaksiyel aralık ('+(a.h[1]===0?'ek bekleme yok':hspan(r))+'); yüzeysel blok ise: '+esc(SUP[a.cls])+' <span class="flag">Bu bloğun derin/yüzeysel sınıfı kaynak özetinde belirtilmedi; ESAIC/ESRA tablosundan doğrulayın.</span>'+uyH+'</div>';
   }
   function cmLines(it){
     var o='';

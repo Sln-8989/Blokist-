@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "antitrombotik",
   "aciklama": "Antithrombotic drug intervals, renal adjustment and monitoring rules",
-  "surum": "1.1.0",
-  "tarih": "2026-11-29",
+  "surum": "1.2.0",
+  "tarih": "2026-12-06",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-11-21",
   "durum": "onaylandı",
-  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0 (29 November 2026): ASRA restriction for dabigatran with CrCl <30 ml/min and a 120-hour warning for high-dose dabigatran with CrCl 30–49 added (from the primary text)."
+  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0 (29 November 2026): ASRA restriction for dabigatran with CrCl <30 ml/min and a 120-hour warning for high-dose dabigatran with CrCl 30–49 added (from the primary text). 1.2.0 (6 December 2026): high-dose aspirin label corrected to ≥200 mg/day (ESAIC/ESRA R16); ASRA row for low-dose edoxaban corrected to \"no separate interval recommendation\"; the ASRA dabigatran warning is also shown on the block card. Developer physician approval."
  },
  "data": {
   "NX_COMMON": "Deep plexus and deep peripheral blocks are managed according to the neuraxial recommendations (1C; 2C for antiplatelets).",
@@ -36,7 +36,7 @@
    {
     "id": "asa_hi",
     "cls": "ap",
-    "label": "Aspirin high dose (200 mg/day)",
+    "label": "Aspirin high dose (≥200 mg/day)",
     "h": [
      72,
      168
@@ -419,12 +419,7 @@
      }
     ]
    },
-   "edo_lo": {
-    "t": "No separate value could be read for low-dose edoxaban; 72 hours at high dose.",
-    "g": "Kesinlik okunamadı",
-    "e": "?",
-    "th": 1
-   },
+   "edo_lo": {"t": "The ASRA 5th edition gives no separate interval recommendation for low-dose edoxaban; the interval shown is from ESAIC/ESRA. 72 hours for high dose.", "g": "—", "e": "?", "none": 1},
    "doac_hi": {
     "t": "Apixaban, edoxaban, rivaroxaban: at least 72 hours. Dabigatran: 72 hours with CrCl 50 ml/min or above, 120 hours with 30–49 ml/min. Dabigatran with CrCl below 30 ml/min: neuraxial or deep plexus/peripheral blocks are not recommended unless the dabigatran plasma level is measured and found below 30 ng/ml (grade IIC). The needle/catheter is removed at least 24 hours before the first postoperative dose.",
     "g": "Conditional recommendation · low certainty",
