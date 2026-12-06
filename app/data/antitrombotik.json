@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "antitrombotik",
   "aciklama": "Antitrombotik ilaç aralıkları, böbrek ayarı ve izlem kuralları",
-  "surum": "1.1.0",
-  "tarih": "2026-11-29",
+  "surum": "1.2.0",
+  "tarih": "2026-12-06",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-11-21",
   "durum": "onaylandı",
-  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0 (29 Kasım 2026): dabigatran ve KrKl <30 ml/dk için ASRA kısıtlaması ve yüksek doz dabigatranda KrKl 30–49 için 120 saat uyarısı eklendi (birincil metinden)."
+  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0 (29 Kasım 2026): dabigatran ve KrKl <30 ml/dk için ASRA kısıtlaması ve yüksek doz dabigatranda KrKl 30–49 için 120 saat uyarısı eklendi (birincil metinden). 1.2.0 (6 Aralık 2026): yüksek doz aspirin etiketi ≥200 mg/gün olarak düzeltildi (ESAIC/ESRA R16); düşük doz edoksaban için ASRA satırı \"ayrı süre önerisi yok\" olarak düzeltildi; ASRA dabigatran uyarısı blok kartında da gösteriliyor. Geliştirici hekim onayı."
  },
  "data": {
   "NX_COMMON": "Derin pleksus ve derin periferik bloklar nöroaksiyel önerilere göre yönetilir (1C; antiplateletlerde 2C).",
@@ -36,7 +36,7 @@
    {
     "id": "asa_hi",
     "cls": "ap",
-    "label": "Aspirin yüksek doz (200 mg/gün)",
+    "label": "Aspirin yüksek doz (≥200 mg/gün)",
     "h": [
      72,
      168
@@ -419,12 +419,7 @@
      }
     ]
    },
-   "edo_lo": {
-    "t": "Düşük doz edoksaban için ayrı değer okunamadı; yüksek dozda 72 saat.",
-    "g": "Kesinlik okunamadı",
-    "e": "?",
-    "th": 1
-   },
+   "edo_lo": {"t": "ASRA 5. baskı düşük doz edoksaban için ayrı süre önerisi vermiyor; gösterilen süre ESAIC/ESRA'ya aittir. Yüksek doz için 72 saat.", "g": "—", "e": "?", "none": 1},
    "doac_hi": {
     "t": "Apiksaban, edoksaban, rivaroksaban: en az 72 saat. Dabigatran: KrKl 50 ml/dk ve üzerinde 72 saat, 30–49 ml/dk ise 120 saat. Dabigatran ve KrKl 30 ml/dk altında ise: dabigatran plazma düzeyi ölçülüp 30 ng/ml altında bulunmadıkça nöroaksiyel veya derin pleksus/periferik blok yapılmaması önerilir (derece IIC). İğne/kateter, ilk postoperatif dozdan en az 24 saat önce çıkarılır.",
     "g": "Koşullu öneri · düşük kesinlik",
