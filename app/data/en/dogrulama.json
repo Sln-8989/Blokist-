@@ -1,0 +1,142 @@
+{
+ "_meta": {
+  "dosya": "dogrulama",
+  "aciklama": "Verification log",
+  "surum": "1.1.0",
+  "tarih": "2026-11-21",
+  "hazirlayan": "Developer anesthesiologist (preparation and first check)",
+  "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
+  "kontrol_tarihi": "2026-11-21",
+  "durum": "onaylandı",
+  "not": "PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
+ },
+ "data": {
+  "VER": [
+   [
+    "ok",
+    "Source citations (21 November 2026)",
+    "351 PubMed records and 371 source rows were matched with PubMed; first-author labels were corrected or added (Gürkan's author position noted), one journal name (Air Med J) and one year (Kaya 2013) were corrected. ESRA PROSPECT and AAHKS links were opened and verified."
+   ],
+   [
+    "ok",
+    "PROSPECT updates (21 November 2026)",
+    "Recommendations for total shoulder arthroplasty 2026 (Mrazek et al.), radical prostatectomy 2021 (Lemoine et al.; TAP first choice for laparoscopic/robotic), open colorectal 2024 (Uten et al.) and open liver resection 2021 (Dieu et al.) were processed from the PubMed abstracts; rectus sheath and QL notes for laparoscopic cholecystectomy were added according to PROSPECT 2024."
+   ],
+   [
+    "x",
+    "Checking method",
+    "The content was prepared and checked by the developer anesthesiologist. The second check is the physician using the app verifying each recommendation against its linked source."
+   ],
+   [
+    "ok",
+    "ESAIC/ESRA citation",
+    "Kietaibl S, Ferrandis R, Godier A et al. Eur J Anaesthesiol 2022;39(2):100–132, doi 10.1097/EJA.0000000000001600. Two different copies (SFAI and ESRA hosting) were confirmed to be the same guideline."
+   ],
+   [
+    "ok",
+    "DOAC intervals",
+    "The R4 text was read with verbatim quotation: at low dose rivaroxaban and edoxaban at least 24 hours, apixaban 36 hours, dabigatran 48 hours; with CrCl <30 ml/min rivaroxaban/edoxaban at least 30 hours; at high dose at least 72 hours. Consistent with Table 3. Note: the table in the ESRA hosting was extracted garbled; 24 hours was seen for dabigatran in one fragment but was not used because its context could not be interpreted."
+   ],
+   [
+    "part",
+    "LMWH, heparin, fondaparinux, antiplatelets",
+    "The first reading was from the R-numbered text and the second from Table 3, and the values agree: LMWH 12/24 hours (24/48 if CrCl <30), unfractionated heparin SC low 4 hours, high 6 (IV) and 12 (SC) hours, fondaparinux low dose 36 hours (72 if CrCl <50), P2Y12 5/5/7 days. For aspirin >200 mg the text gives 3–7 days, while the table gives objectively normal platelet function as an alternative; both are shown. Some table cells could not be read."
+   ],
+   [
+    "part",
+    "Warfarin and vitamin K antagonists",
+    "INR within the normal range and 5 days (warfarin), 3 days (acenocoumarol), 7 days (phenprocoumon) were read from the text. Table extraction gave no additional waiting time."
+   ],
+   [
+    "no",
+    "Thrombolytics, NSAIDs, cilostazol, dipyridamole",
+    "No numerical interval could be extracted from the ESAIC summaries; not included in the guide."
+   ],
+   [
+    "ok",
+    "Monitoring and additional notes (R21, R36, R39, R40)",
+    "Read verbatim from the second half of the guideline and added to the \"Monitoring and additional notes\" section."
+   ],
+   [
+    "ok",
+    "ASRA 5th edition citation",
+    "Kopp SL, Vandermeulen E, McBane RD, Perlas A, Leffert L, Horlocker T. Reg Anesth Pain Med 2025; rapm-2024-105766 (ESRA newsletter). The shift to low/high-dose terminology, individualized DOAC intervals, drug-specific tests, the neuraxial vs deep plexus distinction and the emphasis on P2Y12 were confirmed by the newsletter."
+   ],
+   [
+    "part",
+    "ASRA 5th edition numerical intervals and grades",
+    "CORRECTION: the page from which the numbers were read is not ASRA itself but the \"Edition 2026\" text adapted from the ASRA 5th edition by the Egyptian Board of Anesthesia (its heading cites Kopp et al. 2025 as the adapted source). The primary text (PMID 39880411) could not be opened; the abstract page gave no abstract either. Values consistent with secondary sources: high-dose DOAC 72 hours, dabigatran 120 hours for CrCl 30–49, residual level threshold 30 ng/ml and anti-Xa 0.1 IU/ml (Gist presentation, NYSORA summary, PMC13481510). All other numbers (LMWH, heparin, antiplatelets, warfarin, fondaparinux, thrombolytics) rely only on the adapted text, and the adapter may have changed the labels. The ESRA newsletter and news sites give no numbers. No values could be read for low-dose edoxaban or for acenocoumarol/phenprocoumon. Compare with the original tables."
+   ],
+   [
+    "part",
+    "LMWH and the kidney: nephrology and pharmacology sources",
+    "9 sources were found in PubMed and their abstracts read (full texts not read). Only one (Lim 2006) is a meta-analysis of observational studies, none is randomized; most are reviews. The CrCl 30 ml/min threshold is consistent with the sources. Evidence for renal adjustment at prophylactic doses is weak or absent; in moderate renal impairment (30–50) there is a bleeding signal at therapeutic doses but it is borderline after adjustment. No study directly examining neuraxial timing was found."
+   ],
+   [
+    "x",
+    "Evidence strength labels (Strong/Moderate/Weak)",
+    "Evidence strength rule: Strong = randomized trial, systematic review or what ASRA calls \"high certainty\"; Moderate = prospective cohort or series of more than 1,000 patients; Weak = case report, small series, expert opinion or what ASRA calls \"low certainty\". These three levels are my own mapping; ASRA's own labels are shown separately."
+   ],
+   [
+    "x",
+    "Differences between the ASRA 5th edition and ESAIC/ESRA",
+    "Examples: fondaparinux low dose ESAIC 36 hours, ASRA 36–42 hours; at high dose ESAIC does not recommend neuraxial, ASRA gives 70–105 hours; needle/catheter removal time in ASRA for DOACs is 6 hours (low dose) or 24 hours (high dose). All differences are in the footnotes at the end of the page; which to follow is the physician's decision."
+   ],
+   [
+    "x",
+    "ASRA 4th edition (2018)",
+    "The citation Horlocker et al. RAPM 2018;43(3):263–309 was taken from a news article. The same text says \"26–30 hours\" for apixaban; it was not used because it is secondary and could not be compared with the primary source. The interventional guideline in the same issue (Narouze et al., pp. 225–262) is dated 2018; ASRA's Coags app page cites the 2nd edition of the interventional guideline (2022) as its basis."
+   ],
+   [
+    "ok",
+    "PROSPECT summaries",
+    "The TKA, hip fracture, cesarean, thoracotomy, VATS, breast (2019; used for minor surgery), laparoscopic cholecystectomy, open inguinal hernia, laparoscopic hysterectomy and radical prostatectomy summaries were read verbatim. The hysterectomy and prostatectomy summaries give no year; the \"not recommended\" list of the thoracotomy summary could not be read because it is presented as an image."
+   ],
+   [
+    "x",
+    "Open colon, open hysterectomy, liver",
+    "No PROSPECT summary was found or read; not added."
+   ],
+   [
+    "ok",
+    "2026 updates: hip arthroplasty and major breast",
+    "The summary PDFs of both were read (Carella et al. and Desai et al., Anaesthesia 2026). The summaries give no GRADE letters; the wording \"high/moderate evidence\" and \"strong/weak recommendation\" was taken as is. The breast update replaced the 2019 summary for major surgery. In the hip summary the text says \"may be considered\" for LIA while the table says \"strong\"; both are shown. The publisher pages could not be opened; the citations are from search results."
+   ],
+   [
+    "ok",
+    "Laparoscopic colorectal (PROSPECT 2024) and the AAHKS TKA guideline (2022)",
+    "The summaries were read. The colorectal summary gives no grades and does not name truncal blocks separately. The AAHKS guideline has strong/moderate/limited recommendation levels; the 2025 date on the page is the upload date, publication was 2022."
+   ],
+   [
+    "part",
+    "Ranking of evidence levels",
+    "Each source uses its own scale; the page maps them approximately (A or high-strong at the top). For summaries that give no grade (thoracotomy, cesarean, hip fracture, cholecystectomy, colorectal, TKA PROSPECT) the ranking follows the source order, as noted on the page. This mapping requires physician review."
+   ],
+   [
+    "ok",
+    "Sleep apnea (ASA 2014)",
+    "The guideline summary in Anesthesiology 2014;120:268–286 was read. The summary gives no evidence grades."
+   ],
+   [
+    "part",
+    "COPD and aortic stenosis",
+    "Only NYSORA pages (a secondary source) were read. The 2024 systematic review page cited for aortic stenosis could not be opened, so it was not verified directly; the numbers are as reported by NYSORA."
+   ],
+   [
+    "no",
+    "Other cardiac disease",
+    "No sources were found for heart failure, coronary artery disease and pacemakers; no rule was added."
+   ],
+   [
+    "x",
+    "Animations",
+    "These are original schematic drawings; they are not to scale and have not undergone physician review. They should not be used in place of an atlas or ultrasound images for teaching technique."
+   ],
+   [
+    "x",
+    "General limitation",
+    "The summaries were passed through a reading tool; the original guideline tables should be compared by eye before any clinical decision."
+   ]
+  ]
+ }
+}

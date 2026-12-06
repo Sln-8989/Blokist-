@@ -1,0 +1,1886 @@
+{
+ "_meta": {
+  "dosya": "cerrahi_bloklar",
+  "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
+  "surum": "1.6.0",
+  "tarih": "2026-12-03",
+  "hazirlayan": "Developer anesthesiologist (preparation and first check)",
+  "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
+  "kontrol_tarihi": "2026-12-03",
+  "durum": "onaylandı",
+  "not": "1.2.0: Shoulder: PROSPECT TSA 2026 notes; prostatectomy: PROSPECT 2021 (TAP first choice in laparoscopic/robotic, IV lidocaine in open); cholecystectomy: PROSPECT 2024 RSB note and QL not recommended. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: clavicle, knee arthroscopy/ACL, hallux valgus, amputation and lumbar spine surgery added; supraclavicular row corrected for the shoulder, costoclavicular added; femoral triangle and genicular blocks added to TKA, WALANT added to the hand. Developer physician approval (2026-11-28). 1.5.0: femoral shaft fracture and ankle arthroscopy added; distal radius, WALANT, forearm and arm-level blocks added to hand-forearm. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): RIB moved to \"optional\" by physician decision in major breast surgery (Altıparmak 2020 RCT); the note that PROSPECT 2026 does not recommend it is in the item description."
+ },
+ "data": {
+  "PROC": {
+   "thor": {
+    "name": "Open thoracotomy",
+    "reg": "thorax",
+    "ap": "open",
+    "src": "thor",
+    "items": [
+     {
+      "s": "na",
+      "tech": "periph",
+      "n": "Interscalene, supraclavicular and infraclavicular brachial plexus blocks",
+      "w": "No comparative evidence for thoracotomy analgesia was found in this search (PubMed title/abstract)."
+     },
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural analgesia (local anesthetic + lipophilic opioid)",
+      "w": "First line. Compared with catheter paravertebral block, neither was found superior; the choice is left to the physician and patient.",
+      "anim": [
+       "epidural"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Catheter paravertebral block",
+      "w": "First line. Recommended at the same level as thoracic epidural.",
+      "anim": [
+       "pvb"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Erector spinae plane, rhomboid intercostal or intercostal nerve block",
+      "w": "If thoracic epidural and paravertebral block cannot be performed. The three are considered roughly equivalent; choice according to physician and patient preference.",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Acupuncture or cryoanalgesia",
+      "w": "If no regional analgesia can be performed; low level of evidence."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Serratus anterior plan bloğu",
+      "w": "Inconsistent evidence."
+     }
+    ]
+   },
+   "vats": {
+    "name": "Video-assisted thoracoscopic surgery (VATS)",
+    "reg": "thorax",
+    "ap": "closed",
+    "src": "vats",
+    "srcx": [
+     "gk_vats_rib",
+     "gk_vats_sps",
+     "sps_tech",
+     "sps_vats",
+     "th_sgb",
+     "sps_dogan",
+     "sps_avci"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Stellate ganglion block (visceral pain, elderly patients)",
+      "ev": "Strong · randomized trial (single, 77 patients)",
+      "er": 0,
+      "w": "Added to a modified intercostal block, intraoperative remifentanil was reduced (300 vs 710 μg); 48-hour sufentanil consumption was similar, and the difference in movement pain at 24 hours was small (4 vs 4, P=0.01)."
+     },
+     {
+      "s": "na",
+      "tech": "periph",
+      "n": "Interscalene, supraclavicular and infraclavicular brachial plexus blocks",
+      "w": "No comparative evidence for VATS analgesia was found in this search."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Romboid interkostal blok (RIB)",
+      "ev": "Strong · randomized trial (single)",
+      "er": 0,
+      "w": "Similar analgesic efficacy to paravertebral block; may be considered as an alternative."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "SPSIP block (comparison with paravertebral block)",
+      "ev": "Strong · randomized trials (2; 60 and 70 patients)",
+      "er": 0,
+      "w": "Similar to paravertebral block in two randomized trials: in 60 patients, 24-hour opioid use (oral morphine equivalent SPSIP 66.8 mg, paravertebral 77.2 mg; difference not significant), pain and side effects were similar; in 70 patients, pain scores were lower in the paravertebral group only at hour 1, while 24-hour tramadol (SPSIP 150 mg, paravertebral 220 mg; difference not significant) and quality of recovery were similar. According to the authors it may be simpler to perform."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "SPSIP (serratus posterior superior intercostal plane) block",
+      "ev": "Moderate · randomized trial (small, 24 patients), technical report and letter to the editor",
+      "er": 1,
+      "w": "In a randomized trial versus IV PCA alone (24 patients), 24-hour pain scores were lower; tramadol SPSIP 58 mg, control 144 mg. The technical report described C7–T7 dye spread in cadavers and C3–T7/T10 dermatomal block in 5 patients with myofascial pain. Comparison with paravertebral block is in a separate item."
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Paravertebral block (single shot or catheter)",
+      "w": "Recommended for efficacy (grade A, both forms).",
+      "anim": [
+       "pvb"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Erector spinae plan bloğu",
+      "ev": "Grade A (single shot) / B (catheter)",
+      "er": 0,
+      "w": "Should be considered as an alternative.",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Serratus anterior plan bloğu",
+      "ev": "Grade A (single shot) / D (catheter)",
+      "er": 0,
+      "w": "Second option."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural block",
+      "w": "Less invasive techniques with fewer side effects have been shown not to be inferior."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Intercostal nerve block",
+      "w": "No procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Wound infiltration",
+      "w": "Limited procedure-specific evidence."
+     }
+    ]
+   },
+   "shoulder": {
+    "name": "Shoulder arthroscopy and arthroplasty (orthopedics; upper limb)",
+    "reg": "ue",
+    "ap": "both",
+    "src": "tsa26",
+    "srcx": [
+     "ul_isb_adj",
+     "ul_isb_lb",
+     "ul_iai",
+     "ul_pai",
+     "ul_psn",
+     "ul_ssn_an",
+     "gk_p36567542",
+     "gk_p36514616",
+     "gk_p36847326",
+     "sh_scb_ma1",
+     "sh_scb_ma2",
+     "sh_hdp_ma",
+     "sh_nma26",
+     "sh_ccb_rct",
+     "sh_ccb_vol"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Interscalene brachial plexus block (single shot)",
+      "ev": "Strong · meta-analyses (15 + 7 RCTs)",
+      "er": 0,
+      "w": "In arthroscopic shoulder surgery, better pain scores at 2, 4 and 24 hours than intra-articular infiltration, with similar opioid use; analgesic use, pain and side effects similar to periarticular infiltration. Because of the risk of phrenic nerve palsy and hoarseness, diaphragm-sparing options are being studied. PROSPECT (total shoulder arthroplasty, 2026): interscalene block with a single-shot long-acting local anesthetic is recommended; if contraindicated or expertise is lacking, local infiltration analgesia is a reasonable alternative; evidence for continuous catheters is conflicting. In a meta-analysis of diaphragm-sparing techniques (28 RCTs), extrafascial injection, low concentration and supraclavicular block reduced hemidiaphragmatic paralysis; the effect of low volume is not established."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Adjuvants for interscalene block: dexamethasone and/or dexmedetomidine",
+      "ev": "Strong · network meta-analysis (25 studies, 2,194 patients)",
+      "er": 0,
+      "w": "All prolonged analgesia; IV dexamethasone + dexmedetomidine was longest (mean difference 22.1 hours), perineural dexamethasone alone 9.9 hours."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Bupivacaine + liposomal bupivacaine for interscalene block",
+      "ev": "Strong · meta-analysis (7 RCTs)",
+      "er": 0,
+      "w": "Lower pain on postoperative day 2 and lower opioid use on day 3; more hoarseness on day 1, similar respiratory complications. PROSPECT (total shoulder arthroplasty, 2026) does not recommend liposomal bupivacaine in interscalene block (conflicting evidence)."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Suprascapular + axillary nerve block (diaphragm-sparing option)",
+      "ev": "Strong · meta-analysis (9 RCTs, 543 patients)",
+      "er": 0,
+      "w": "Better pain control at 6–48 hours than suprascapular block alone; compared with interscalene, similar pain and satisfaction with less dyspnea (RR 0.25)."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Costoclavicular brachial plexus block (diaphragm-sparing option)",
+      "w": "In arthroscopic rotator cuff repair, hemidiaphragmatic paralysis 5.9% vs 84.4% with interscalene; similar opioid use (66 patients). No difference in analgesia or diaphragmatic effect between 20 mL and 40 mL; visible supraclavicular spread was the only factor associated with pain. May be considered in patients with limited respiratory reserve; evidence is based on a few small studies.",
+      "ev": "Strong · randomized trials (small, single center)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Anterior suprascapular nerve block (studies by Gürkan et al.)",
+      "ev": "Strong · randomized trial (single center) and dose-finding study",
+      "er": 0,
+      "w": "Compared with interscalene, lower pain at 24 hours and better preserved diaphragmatic movement; no diaphragmatic paralysis with 0.5% bupivacaine 6 mL or less."
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Intra-articular or periarticular infiltration analgesia",
+      "ev": "Strong · meta-analyses",
+      "er": 0,
+      "w": "Reduced 24-hour morphine use compared with systemic analgesia (intra-articular -30.9 mg, periarticular -38.0 mg) and reduced nausea; opioid use similar to interscalene."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Posterior suprascapular nerve block (landmark, alone)",
+      "ev": "Strong · meta-analysis (10 studies, 700 patients)",
+      "er": 0,
+      "w": "Statistically significant but clinically unimportant difference versus control (24-hour morphine 11.4 mg); favourable for nausea and satisfaction. Alone it does not provide clinically adequate analgesia."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Supraclavicular brachial plexus block (diaphragm-sparing alternative)",
+      "w": "Non-inferior to interscalene for 24-hour opioid use and pain; less respiratory dysfunction (OR 0.08), Horner syndrome and minor block complications (Hussain 2020). In another meta-analysis hemidiaphragmatic paralysis RR 0.56, evidence \"insufficient for a definitive conclusion\" (Schubert 2019). In a network meta-analysis (63 RCTs), interscalene block was again the most consistent at reducing opioid use. See the separate row for infraclavicular block.",
+      "ev": "Strong · meta-analyses (15 and 12 studies)",
+      "er": 0
+     }
+    ]
+   },
+   "hand_forearm": {
+    "name": "Forearm, wrist and hand surgery; elbow (orthopedics; upper limb)",
+    "reg": "ue",
+    "ap": "open",
+    "src": "ul_axil",
+    "srcx": [
+     "ul_axil",
+     "gk_p23364778",
+     "gk_p23549315",
+     "gk_p37493484",
+     "gk_p28111732",
+     "gk_p25551815",
+     "ctr_walant",
+     "dr_ra_ma",
+     "dr_walant",
+     "fa_mid",
+     "ua_sel"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Supraclavicular brachial plexus block (US)",
+      "ev": "Strong · meta-analysis (28 RCTs) and randomized trial",
+      "er": 0,
+      "w": "Rate of adequate surgical anesthesia similar to axillary block (RR 0.94). In the randomized trial by Gürkan et al., block characteristics were similar to the infraclavicular approach; transient Horner syndrome (16.3%) and paresthesia in the supraclavicular group."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Infraclavicular brachial plexus block (US; coracoid or lateral sagittal)",
+      "ev": "Strong · meta-analysis (28 RCTs) and randomized trials",
+      "er": 0,
+      "w": "Slightly higher rate of adequate surgical anesthesia than axillary block (RR 0.92) and shorter performance time. Coracoid and lateral sagittal approaches are similarly effective; 4 vascular punctures were reported with the lateral sagittal approach."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Axillary brachial plexus block (US)",
+      "ev": "Strong · meta-analysis (28 RCTs)",
+      "er": 0,
+      "w": "May be preferred over supraclavicular and infraclavicular blocks in patients with concerns about block-related side effects; onset time similar. Heterogeneity between studies is high; the choice should be individualized to the patient and operator."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Infraclavicular approach when diaphragmatic paralysis is a risk",
+      "ev": "Weak · case report",
+      "er": 3,
+      "w": "In a patient with pneumonectomy, blocks causing diaphragmatic paralysis were avoided for elbow surgery and an infraclavicular block was chosen."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Awake hand surgery with infraclavicular block (including children) and simultaneous blocks in two limbs",
+      "ev": "Weak · case series (5) and case report",
+      "er": 3,
+      "w": "In 5 children, surgical anesthesia was achieved without deep sedation; blocks could be performed in two separate limbs with low-dose local anesthetic."
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "WALANT (wide awake, local anesthesia, no tourniquet) for carpal tunnel release",
+      "w": "Lower intraoperative pain and higher satisfaction than other techniques; operating time generally no different (longer in open surgery), side effects similar and rare. An option for short hand surgery that does not require a plexus block.",
+      "ev": "Strong · meta-analysis (8 RCTs)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Distal radius fracture: brachial plexus block (versus general anesthesia)",
+      "w": "Compared with general anesthesia, lower pain at 2 hours and less total opioid and nausea-vomiting; no difference in pain after 12 hours. Higher opioid use on the first day after discharge (rebound pain): plan regular analgesia before the block wears off.",
+      "ev": "Strong · meta-analysis (4 RCTs, 248 patients)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "WALANT for distal radius fracture fixation",
+      "w": "Non-inferior to regional and general anesthesia; conversion to general anesthesia 1.2% with WALANT vs 6.5% with regional anesthesia. Blood loss on average 8.6 mL higher (clinical relevance doubtful).",
+      "ev": "Moderate · meta-analysis (6 studies, 410 patients)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Mid-forearm median, ulnar and radial nerve blocks (added to plexus block or as rescue)",
+      "w": "Forearm blocks (ropivacaine 0.75%) added to a short-acting supraclavicular block reduced the rate of moderate-to-severe pain (33% vs 86%) without prolonging motor block.",
+      "ev": "Strong · randomized trial (small, 30 patients)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Selective nerve blocks in the arm (alternative to axillary block)",
+      "w": "Less and shorter motor block at the elbow than axillary block, similar analgesia, higher satisfaction.",
+      "ev": "Strong · randomized trial (small, 24 patients)",
+      "er": 0
+     }
+    ]
+   },
+   "breast_major": {
+    "name": "Major oncological breast surgery (2026 update)",
+    "reg": "breast",
+    "ap": "open",
+    "src": "breast26",
+    "srcx": [
+     "br_isb_rct",
+     "br_multi_rct",
+     "br_c1",
+     "br_c2",
+     "br_c3",
+     "br_c4",
+     "br_c5",
+     "sps_breast",
+     "gk_p31280100",
+     "gk_p29980005",
+     "gk_p31736025",
+     "gk_p32536425",
+     "gk_breast",
+     "sps_koksal",
+     "sps_arik",
+     "rib_alt2020"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "SPSIP (serratus posterior superior intercostal plane) block",
+      "ev": "Moderate · randomized trials (2; 60 and 50 patients) and case series",
+      "er": 1,
+      "w": "Compared with standard analgesia (60 patients), less tramadol in the first 12 and 24 hours, less intraoperative remifentanil and nausea-vomiting, better quality of recovery; pain scores differed only at hour 0. Compared with ESP block (50 patients), pain scores were similar and 24-hour tramadol was lower in the SPSIP group (SPSIP 82.4 mg, ESP 137.6 mg). Not a PROSPECT recommendation."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "ESP block (randomized trials by Gürkan et al.: single- and two-level injection)",
+      "ev": "Strong · randomized trials (3, single center)",
+      "er": 0,
+      "w": "In breast surgery, 24-hour morphine use was reduced versus control (75% with two-level injection); ESP and PVB were similar for pain and opioid use, PVB was superior for pain in the first hours. In most, no difference in NRS.",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Seroma reduction with paravertebral block (mastectomy + axillary dissection)",
+      "ev": "Strong · randomized trial (single)",
+      "er": 0,
+      "w": "24-hour morphine 5.6 vs 16.6 mg; seroma volume reduced. Pain scores similar."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Awake breast surgery with multiple chest wall blocks",
+      "ev": "Weak · case report",
+      "er": 3,
+      "w": "Provided surgical anesthesia except for the skin incision; a single block was not enough."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Interscalene brachial plexus block (with general anesthesia, modified radical mastectomy)",
+      "ev": "Strong · randomized trial (single, 60 patients)",
+      "er": 0,
+      "w": "Lower 24-hour morphine use than control (5 vs 22 mg), lower pain scores and nausea. Horner syndrome in 2 patients."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Multiple blocks: intercostal + interscalene brachial plexus + supraclavicular nerve (alternative to general anesthesia)",
+      "ev": "Strong · randomized trial (single, 80 patients)",
+      "er": 0,
+      "w": "In modified radical mastectomy, anesthesia and analgesia non-inferior to general anesthesia; fewer side effects and less analgesic use."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Paravertebral/epidural + interscalene or supraclavicular brachial plexus combinations (primary anesthesia, awake mastectomy)",
+      "ev": "Weak · case series and case reports",
+      "er": 3,
+      "w": "Surgical anesthesia with sedation was achieved in high-risk patients; a brachial plexus block was added for the axilla and pectoral region. In post-mastectomy contracture reconstruction, supraclavicular block was reported as an alternative to PECS I."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Romboid interkostal blok (RIB)",
+      "ev": "Strong · randomized trial (single center)",
+      "er": 0,
+      "w": "In modified radical mastectomy, 30 mL 0.25% bupivacaine gave a higher QoR-40 score and lower 24-hour morphine use (Altıparmak et al., Reg Anesth Pain Med 2020;45:277-282, doi:10.1136/rapm-2019-101114). Note: the PROSPECT 2026 update does not recommend RIB because of insufficient evidence; it is shown as an option at the physician's discretion."
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Single-shot thoracic paravertebral block",
+      "ev": "High evidence · Strong recommendation",
+      "er": 0,
+      "w": "The technique with the highest level of evidence in the update. Considered equivalent to the techniques below.",
+      "anim": [
+       "pvb"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Single-shot interpectoral + pectoserratus plane block (PECS)",
+      "ev": "Moderate evidence · Strong recommendation",
+      "er": 1,
+      "w": "One of the techniques considered equivalent."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Single-shot superficial serratus anterior plane block",
+      "ev": "Moderate evidence · Strong recommendation",
+      "er": 1,
+      "w": "One of the techniques considered equivalent."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Single-shot deep serratus anterior plane block",
+      "ev": "Moderate evidence · Strong recommendation",
+      "er": 1,
+      "w": "One of the techniques considered equivalent."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Single-shot erector spinae plane block",
+      "ev": "Moderate evidence · Weak recommendation",
+      "er": 2,
+      "w": "One of the techniques considered equivalent; strength of recommendation lower than the others.",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Single-shot local infiltration analgesia",
+      "ev": "Moderate evidence · Weak recommendation",
+      "er": 2,
+      "w": "May be added to regional techniques (good practice statement)."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Single-shot intertransverse process block",
+      "w": "Inconsistent evidence."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Single-shot pectoserratus block alone, parasternal intercostal combinations",
+      "w": "Insufficient evidence."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Stellate ganglion block",
+      "w": "No evidence."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Continuous blocks (interpectoral, interpectoral + pectoserratus, superficial serratus)",
+      "w": "Insufficient or inconsistent evidence."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Continuous wound catheter; bupivacaine via drain",
+      "w": "No or inconsistent evidence."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Perineural adjuvants (dexamethasone, dexmedetomidine, ketamine, magnesium, morphine, fentanyl, clonidine, neostigmine, tramadol, ketorolac)",
+      "w": "Insufficient or inconsistent evidence; safety concerns for some."
+     }
+    ]
+   },
+   "breast_minor": {
+    "name": "Minor breast surgery (lumpectomy, partial mastectomy; PROSPECT 2019)",
+    "reg": "breast",
+    "ap": "open",
+    "src": "breast",
+    "srcx": [
+     "gk_p31280100",
+     "gk_p29980005",
+     "gk_p31736025"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "ESP or thoracic paravertebral block (regional option)",
+      "ev": "Strong · randomized trials (mixed breast surgery, single center)",
+      "er": 0,
+      "w": "Not a PROSPECT 2019 recommendation; opioid use was reduced in the studies by Gürkan et al.",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Local anesthetic wound infiltration (grade A)",
+      "w": "Should be considered for minor and moderately invasive procedures."
+     }
+    ]
+   },
+   "chole": {
+    "name": "Laparoscopic cholecystectomy",
+    "reg": "upper",
+    "ap": "closed",
+    "src": "chole",
+    "srcx": [
+     "gk_chole",
+     "mt_ma",
+     "mt_li",
+     "mt_eoib",
+     "rifpb_rct"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Rectus sheath block (non-inferior to ESP)",
+      "ev": "Moderate · comparative study (randomization not stated)",
+      "er": 1,
+      "w": "Equivalent to ESP block for 24-hour opioid use; VAS, rescue analgesia, shoulder pain and nausea similar."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "M-TAPA (modified thoracoabdominal nerve block, perichondrial approach)",
+      "ev": "Strong · meta-analysis (6 studies: 4 RCTs, 2 observational; 350 patients) and randomized trials",
+      "er": 0,
+      "w": "Compared with control (sham, placebo or no block), 24-hour opioid use, pain scores at 12 and 24 hours, nausea-vomiting and the need for rescue analgesia were reduced (meta-analysis). Superior to local infiltration in randomized trials; compared with EOI block, lower pain in the first 2 hours and similar at 24 hours. The investigator who described the block is among the authors of the randomized trials and the meta-analysis; a scoping review showed no clear superiority over TAP block."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Rectointercostal fascial plane block (RIFPB; T6–T9)",
+      "ev": "Strong · randomized trial (single)",
+      "er": 0,
+      "w": "Need for rescue analgesia 17.9% vs 55.3% with control, lower pain scores in the first 12 hours, less nausea-vomiting and pruritus."
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Port-site wound infiltration or intraperitoneal local anesthetic",
+      "w": "Long-acting local anesthetic, before incision if possible. For intraperitoneal use, low concentration and high volume are recommended; giving both together is not recommended because of toxicity."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plan bloğu",
+      "w": "Second line, because of the risk of systemic toxicity and the expertise required. May be useful in repeat surgery, chronic opioid use, chronic pain or high pain responders.",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP bloğu",
+      "w": "Second line in the same way as ESP.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Rectus sheath block",
+      "w": "Insufficient evidence."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Quadratus lumborum block",
+      "w": "Insufficient evidence (PROSPECT 2024)."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Paravertebral blok",
+      "w": "Risk of side effects."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Spinal or epidural anesthesia",
+      "w": "Risk of side effects."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Preoperative intraperitoneal local anesthetic; low-concentration mixtures",
+      "w": "Insufficient evidence."
+     }
+    ]
+   },
+   "hernia": {
+    "name": "Inguinal hernia repair (open)",
+    "reg": "groin",
+    "ap": "open",
+    "src": "hernia",
+    "srcx": [
+     "tf_h1",
+     "tf_h2"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "ev": "Strong · randomized trial (comparison with ESP and QL)",
+      "er": 0,
+      "w": "Less tramadol at 24 hours than ESP block; pain similar to QL block, with QL longer-acting in one study. Not a PROSPECT recommendation in this summary."
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Local infiltration and/or regional analgesia (grade A)",
+      "w": "Ilioinguinal/iliohypogastric block or TAP block; before or during surgery.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Field block (ilioinguinal/iliohypogastric), with or without wound infiltration (grade A)",
+      "w": "As the sole anesthetic or in addition to general anesthesia."
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Local anesthesia as the sole anesthetic",
+      "w": "If the surgeon is experienced and patient selection is appropriate. In a meta-analysis, shorter operating room time and less urinary retention than neuraxial; similar patient satisfaction. No grade was given for this statement."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia",
+      "w": "Effective but relatively invasive, with potential for complications."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Paravertebral blok",
+      "w": "Effective but relatively invasive, with potential for complications."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Psoas block",
+      "w": "No procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Infiltration with extended-release bupivacaine, NSAIDs, clonidine, ketamine or opioids; topical extended-release local anesthetic",
+      "w": "Limited procedure-specific evidence."
+     },
+     {
+      "s": "na",
+      "tech": "neuraxial",
+      "n": "Spinal anesthesia",
+      "w": "No separate recommendation in the summary; only a comparator in the meta-analysis."
+     }
+    ]
+   },
+   "lhyst": {
+    "name": "Laparoscopic hysterectomy",
+    "reg": "pelvis",
+    "ap": "closed",
+    "src": "lhyst",
+    "srcx": [
+     "gk_gyn"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Rectus sheath block (robotic gynecological surgery)",
+      "ev": "Weak · retrospective study",
+      "er": 3,
+      "w": "A reduction in opioid use was reported; the authors recommended a randomized trial."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia",
+      "w": "Reduces pain (level of evidence 1) but should be considered as a rescue intervention (grade D).",
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "TAP blocks",
+      "w": "Procedure-specific evidence inconsistent (grade D)."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Port-site wound infiltration",
+      "w": "No procedure-specific evidence (grade D)."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Intraperitoneal local anesthetic",
+      "w": "Not recommended (grade A)."
+     }
+    ]
+   },
+   "colo_open": {
+    "name": "Open colorectal surgery",
+    "reg": "lower",
+    "ap": "open",
+    "src": "colo_open_pro",
+    "src2": "colo",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural analgesia",
+      "w": "PROSPECT (open colorectal, 2024 update): first choice; started during surgery and continued postoperatively. Together with paracetamol and, in colonic surgery, a COX-2 inhibitor or NSAID.",
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Bilateral TAP block (if epidural cannot be used)",
+      "ev": "Strong · systematic review (mixed open + laparoscopic)",
+      "er": 0,
+      "w": "PROSPECT 2024: if epidural cannot be used, IV lidocaine or bilateral TAP block is recommended. Systematic review: reduces opioid requirement and pain at rest in the first 24 hours; no separate analysis specific to open surgery, so the evidence is indirect. No difference in total in-hospital opioid use or length of stay.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Continuous postoperative preperitoneal local anesthetic infusion (if epidural cannot be used)",
+      "w": "One of the PROSPECT 2024 alternatives."
+     },
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Intravenous lidocaine (if epidural cannot be used)",
+      "w": "PROSPECT 2024: local anesthetics should not be given by two different routes at the same time (e.g. IV lidocaine + TAP); dosing and monitoring should be careful because of the risk of toxicity."
+     }
+    ],
+    "srcx": [
+     "colo_open_ma"
+    ]
+   },
+   "hyst_open": {
+    "name": "Abdominal hysterectomy, open (no PROSPECT summary; systematic review)",
+    "reg": "pelvis",
+    "ap": "open",
+    "src": "hyst_nma",
+    "src2": "shp",
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plan bloğu",
+      "ev": "Strong · network meta-analysis (36 RCTs)",
+      "er": 0,
+      "w": "Superior for morphine use, nausea-vomiting and time to first analgesic request; heterogeneity and indirect comparisons present.",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Quadratus lumborum block",
+      "ev": "Strong · network meta-analysis (36 RCTs)",
+      "er": 0,
+      "w": "Superior to placebo for time to first analgesic request and pain at rest."
+     },
+     {
+      "s": "opt",
+      "tech": "other",
+      "n": "Süperior hipogastrik pleksus bloğu (intraoperatif)",
+      "ev": "Strong · meta-analysis (small: 210 patients)",
+      "er": 0,
+      "w": "Reduces pain scores, opioid use and time to mobilization; no major side effects reported. Small sample."
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "TAP block and wound infiltration",
+      "w": "Most studies examined these two techniques; direct comparisons are few. The network meta-analysis suggests other techniques may be superior."
+     }
+    ]
+   },
+   "upper_open": {
+    "name": "Open upper abdominal surgery and liver resection (PROSPECT 2021 for liver resection; other data mostly laparoscopic/donor)",
+    "reg": "upper",
+    "ap": "open",
+    "src": "liv_pro",
+    "src2": "liv_tap",
+    "srcx": [
+     "liv_eoi",
+     "gk_riup",
+     "gk_donor",
+     "liv_tx",
+     "rsb_tap",
+     "mtapa_gyn",
+     "mtapa_rev",
+     "mt_lt",
+     "mt_lt2",
+     "tx_rev"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural analgesia (continuous; open liver resection)",
+      "w": "PROSPECT (open liver resection, 2021): thoracic epidural or bilateral oblique subcostal TAP block is recommended together with paracetamol and NSAIDs; systemic opioids for rescue.",
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Bilateral oblique subcostal TAP block",
+      "ev": "Strong · randomized trial (donor hepatectomy) / Weak · before-and-after (transplant)",
+      "er": 0,
+      "w": "PROSPECT (open liver resection, 2021): recommended as an alternative to thoracic epidural. In donor hepatectomy it reduced pain scores and opioid use (first 24 hours). In liver transplantation, 48-hour opioid use was 50 mg instead of 74 mg, with no difference in pain scores. Data are from laparoscopic donor and transplant patients; indirect for open resection."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Bilateral rectointercostal plane block (midline upper abdominal laparotomy)",
+      "ev": "Weak · case observation",
+      "er": 3,
+      "w": "Case-based observation in midline upper abdominal laparotomy; no data specific to liver resection."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "M-TAPA (liver transplant recipients)",
+      "ev": "Weak · case reports (pediatric transplant 2 cases; adult simultaneous liver transplant + CABG 1 case)",
+      "er": 3,
+      "w": "Postoperative analgesia with bilateral M-TAPA in 2 pediatric cases; in the adult case, M-TAPA + pectointercostal block was used in intensive care as rescue analgesia. There is a narrative review of regional techniques in transplantation (weak in terms of level of evidence). No data for resection."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "External oblique intercostal (EOI) bloğu",
+      "ev": "Strong · randomized trial (single, living donor)",
+      "er": 0,
+      "w": "24-hour morphine use and pain scores similar to subcostal TAP; no block complications. No difference was found in a single trial; equivalence is not proven."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Rectus sheath + TAP block (single puncture)",
+      "ev": "Strong · randomized trial (58 patients, laparoscopic upper abdominal)",
+      "er": 0,
+      "w": "Covered the incision area; pain at rest and on coughing lower than in the TAP and control groups. No liver-specific rectus sheath data were found; only this laparoscopic upper abdominal study exists."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "M-TAPA (modified thoracoabdominal nerves block, perichondrial)",
+      "ev": "Weak · small observational series (10 patients) and scoping review",
+      "er": 3,
+      "w": "Analgesia in the Th8–11 dermatomes in open gynecological surgery (10 patients, cadaver dye spread). Scoping review: mostly laparoscopic cholecystectomy, no clear superiority over TAP block shown. No data for liver resection."
+     },
+     {
+      "s": "no",
+      "tech": "other",
+      "n": "Paravertebral block, quadratus lumborum block, intrathecal morphine, continuous wound infusion (liver resection)",
+      "w": "PROSPECT 2021: limited procedure-specific evidence; not recommended. No evidence was found for IV lidocaine, ketamine, dexamethasone and gabapentinoids."
+     }
+    ]
+   },
+   "prost_open": {
+    "name": "Radical prostatectomy (open)",
+    "reg": "pelvis",
+    "ap": "open",
+    "src": "prost21",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Continuous intravenous lidocaine (open surgery)",
+      "w": "PROSPECT 2021 update: reduced pain scores in open prostatectomy; should be considered."
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Wound infiltration at the end of surgery (grade B)",
+      "w": "Long-acting local anesthetic preferred over short-acting ones (grade D)."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia",
+      "w": "Although procedure-specific level 1 evidence shows benefit, the risk/benefit balance is unfavourable (grade D)."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal opioid anesthesia and analgesia",
+      "w": "Although procedure-specific level 1 evidence shows benefit, the risk/benefit balance is unfavourable (grade B).",
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "TAP blocks",
+      "w": "Conflicting evidence in open surgery (PROSPECT 2021 update)."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Continuous local anesthetic wound infusion",
+      "w": "No analgesic efficacy (grade B)."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Wound infiltration with magnesium sulfate",
+      "w": "Limited procedure-specific evidence (grade D)."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Paravertebral analgesia",
+      "w": "Limited procedure-specific evidence (grade D)."
+     }
+    ],
+    "srcx": [
+     "prost"
+    ]
+   },
+   "prost_vats": {
+    "name": "Radical prostatectomy (video-assisted)",
+    "reg": "pelvis",
+    "ap": "closed",
+    "src": "prost21",
+    "srcx": [
+     "prost",
+     "gk_prost"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Bilateral TAP block (at the end of surgery)",
+      "w": "PROSPECT 2021 update: first-choice regional analgesia technique in laparoscopic/robotic radical prostatectomy; reduced pain scores in robotic procedures.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Rectus sheath block (robot-assisted prostatectomy)",
+      "ev": "Strong · randomized trial (single)",
+      "er": 0,
+      "w": "Reduced postoperative opioid use and urethral catheter pain. The PROSPECT summary may not have evaluated this method separately; it is not a guideline recommendation."
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Port-site infiltration at the end of surgery (grade B)",
+      "w": "Long-acting local anesthetic preferred over short-acting ones (grade D)."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia",
+      "w": "Unfavourable risk/benefit balance (grade D)."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal opioid anesthesia and analgesia",
+      "w": "Unfavourable risk/benefit balance (grade B).",
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Continuous local anesthetic wound infusion",
+      "w": "No analgesic efficacy (grade B)."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Paravertebral analgesia",
+      "w": "Limited procedure-specific evidence (grade D)."
+     }
+    ]
+   },
+   "cs": {
+    "name": "Cesarean delivery",
+    "reg": "pelvis",
+    "ap": "open",
+    "src": "cs",
+    "srcx": [
+     "tf_ma1",
+     "tf_ma2",
+     "tf_ma3"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "ev": "Strong · meta-analyses (3) and many randomized trials; mixed results",
+      "er": 0,
+      "w": "Opioid use and rescue analgesia are reduced, effect on pain scores inconsistent. No difference versus wound infiltration in one study; results variable in comparisons with posterior TAP and anterior QL. See the TFPB panel for a detailed list."
+     },
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Preoperative intrathecal long-acting opioid (morphine 50–100 µg or diamorphine 300 µg)",
+      "w": "The summary table states \"up to 300 µg\" for diamorphine.",
+      "anim": [
+       "spinal"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane or nerve block: quadratus lumborum, TAP, erector spinae, ilioinguinal/iliohypogastric, transversalis fascia plane",
+      "w": "The blocks are considered equally effective; the treating anesthetist makes the choice.",
+      "anim": [
+       "tap",
+       "esp"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Wound infiltration (single shot) or continuous wound infusion",
+      "w": "Should be considered if neuraxial long-acting opioid is not used."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Epidural morphine or diamorphine 2–3 mg",
+      "w": "May be used as an alternative if epidural is the primary anesthetic technique.",
+      "anim": [
+       "epidural"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal dexmedetomidine",
+      "w": "Inconsistent evidence and concern about adverse effects."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal naloxone; epidural esketamine (postoperative)",
+      "w": "No evidence."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural, patient-controlled epidural analgesia, programmed intermittent epidural bolus",
+      "w": "No evidence."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Dexmedetomidine or dexamethasone adjuvant in the block",
+      "w": "Limited evidence."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Liposomal bupivacaine; intraperitoneal local anesthetic",
+      "w": "Inconsistent or insufficient evidence."
+     }
+    ]
+   },
+   "tka": {
+    "name": "Total knee arthroplasty",
+    "reg": "limb",
+    "ap": "open",
+    "src": "tka",
+    "src2": "aahks",
+    "srcx": [
+     "f24",
+     "f25",
+     "f26",
+     "f28",
+     "ipack_ma",
+     "ipack_nma",
+     "tka_ftb_ma",
+     "tka_gnb_ma",
+     "tka_nma24"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Adductor canal block (single shot, preoperative)",
+      "ev": "AAHKS 2022: strong recommendation (29 RCTs; reduces pain and opioids) · PROSPECT: no grade given",
+      "er": 0,
+      "w": "Provides analgesia similar to femoral block; better preserves quadriceps function.",
+      "anim": [
+       "acb"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Periarticular local infiltration analgesia (intraoperative)",
+      "ev": "AAHKS 2022: moderate recommendation (no difference from single-shot adductor canal; combining the two may reduce pain) · PROSPECT: no grade given",
+      "er": 1,
+      "w": "Preferred approach together with adductor canal block."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Continuous adductor canal block",
+      "ev": "AAHKS 2022: moderate recommendation",
+      "er": 1,
+      "w": "May reduce pain and opioid use without increasing adverse events (AAHKS 1F). No separate recommendation in the PROSPECT summary."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Femoral triangle block (proximal to the adductor canal)",
+      "w": "No difference in pain at 6, 12 and 24 hours versus adductor canal block; movement pain at 48 hours favoured the adductor canal. Quadriceps strength results are conflicting (3 studies favour the adductor canal, 1 study the femoral triangle). A large volume may spread to the femoral nerve and cause quadriceps weakness. No separate recommendation in the PROSPECT and AAHKS summaries.",
+      "ev": "Moderate · meta-analysis (6 RCTs, 452 patients)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Intrathecal morphine 100 µg",
+      "w": "Only in admitted patients and if surgery is under spinal anesthesia; if adductor block and infiltration are not possible. Not suitable for outpatient TKA. Pruritus, nausea and urinary retention may occur.",
+      "anim": [
+       "spinal"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Fascia iliaca block (TKA/THA meta-analyses)",
+      "ev": "Strong · meta-analysis",
+      "er": 0,
+      "w": "In meta-analyses, analgesia equivalent to femoral nerve block (3 meta-analyses) and reduced pain and morphine at 12–24 hours in joint arthroplasty; evidence quality limited. No separate TKA recommendation in the PROSPECT and AAHKS summaries; interpret with caution because femoral block is not recommended owing to functional recovery."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Femoral sinir bloğu",
+      "w": "Negative effect on functional recovery."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Sciatic nerve block",
+      "w": "Negative effect on functional recovery."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia",
+      "w": "Possible side effects that hinder rapid recovery."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Continuous infiltration / continuous intra-articular infusion",
+      "w": "Inconsistent benefit and concern about infection."
+     },
+     {
+      "s": "na",
+      "tech": "neuraxial",
+      "n": "Spinal versus general anesthesia",
+      "w": "No direct recommendation in the summary."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "IPACK block (added to adductor canal block)",
+      "ev": "Moderate · meta-analysis (19 RCTs) · AAHKS 2022: limited recommendation",
+      "er": 1,
+      "w": "Not in the PROSPECT summary. AAHKS: may reduce pain but does not reduce opioid use. In a meta-analysis (19 RCTs, 1,702 patients) no difference in pain scores or opioid use; better range of motion and walking distance. In a network meta-analysis, continuous adductor canal + IPACK was the most likely best option for walking distance."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Genicular nerve block (alone or added to adductor canal block)",
+      "w": "Reduced early pain (hours 4–24); no difference in opioid use or knee flexion, complications not assessed. In a network meta-analysis, continuous adductor canal + genicular (± IPACK) were the most likely best options for pain at rest and on movement. Not in the PROSPECT and AAHKS summaries.",
+      "ev": "Moderate · meta-analysis (6 RCTs, 335 patients) and network meta-analysis",
+      "er": 0
+     }
+    ]
+   },
+   "tha": {
+    "name": "Total hip arthroplasty (2026 update)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "tha",
+    "srcx": [
+     "pg_t1",
+     "pg_t2",
+     "pg_t3",
+     "pg_t4",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f19",
+     "f20",
+     "f22"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "PENG bloğu",
+      "ev": "Strong · randomized trials (mixed results)",
+      "er": 0,
+      "w": "No consistent benefit in a pilot study versus surgical infiltration or in a study adding iliohypogastric block; benefit in a study of surgeon-administered PENG + infiltration. 10 mL and 20 mL non-inferior; higher volume not superior. Not a PROSPECT recommendation; details in the PENG panel."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Single-shot suprainguinal fascia iliaca block",
+      "ev": "High evidence · Strong recommendation",
+      "er": 0,
+      "w": "Recommended as an effective component of multimodal analgesia.",
+      "anim": [
+       "fib"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Preoperative single-shot PENG block",
+      "ev": "High evidence · Strong recommendation",
+      "er": 0,
+      "w": "Motor-sparing alternative; similar efficacy."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Low-dose intrathecal morphine (0.1 mg or less)",
+      "ev": "High evidence · Strong recommendation",
+      "er": 0,
+      "w": "May be considered if spinal anesthesia was used for surgery; the summary table also states the inpatient condition.",
+      "anim": [
+       "spinal"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Single-shot local infiltration analgesia (LIA)",
+      "ev": "High evidence · Strong recommendation",
+      "er": 0,
+      "w": "If regional blocks cannot be performed or are contraindicated. The summary text says \"may be considered\"; its table says \"strong\"."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Quadratus lumborum block (anterior, posterior/lateral and continuous)",
+      "w": "Procedure-specific evidence for the anterior approach but with side effects; no procedure-specific evidence for the others."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Lumbar plexus block",
+      "w": "Procedure-specific evidence but with side effects."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Fascia iliaca block (meta-analysis evidence, outside PROSPECT)",
+      "ev": "Strong · meta-analysis (mixed results)",
+      "er": 0,
+      "w": "Versus placebo, pain and opioid use were reduced at 12 and 24 hours (7 RCTs); in one meta-analysis total analgesic use was reduced up to 48 hours but pain/nausea were not, and muscle weakness was reported. See the panel for comparisons with QLB, ESP, PENG and lumbar plexus. Single-shot suprainguinal FIB is the block separately recommended in PROSPECT 2021."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Infrainguinal fascia iliaca, postoperative PENG, iliopsoas, circumpsoas, obturator, lateral femoral cutaneous block",
+      "w": "No or limited procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Paravertebral blok",
+      "w": "No procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Lumbar erector spinae plane block",
+      "w": "Inconsistent procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "LIA adjuvants, LIA + block combination, continuous LIA",
+      "w": "Inconsistent or insufficient evidence; possible side effects with continuous LIA."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal dexmedetomidine, intrathecal oxytocin",
+      "w": "Limited or none."
+     }
+    ]
+   },
+   "colo_lap": {
+    "name": "Laparoscopic colorectal surgery",
+    "reg": "lower",
+    "ap": "closed",
+    "src": "colo",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Port-site wound infiltration",
+      "w": "Recommended despite inconsistent evidence because of simplicity and low cost."
+     },
+     {
+      "s": "na",
+      "tech": "neuraxial",
+      "n": "Intrathecal morphine",
+      "w": "No consensus was reached in the vote; no recommendation was made.",
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Intraperitoneal local anesthetic",
+      "w": "Inconsistent evidence; may be used if basic analgesia or IV lidocaine cannot be given."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia",
+      "w": "Requires a thorough risk-benefit assessment."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "Truncal blocks (TAP, ESP, quadratus lumborum, rectus sheath not named separately)",
+      "w": "Procedure-specific evidence inconsistent."
+     }
+    ]
+   },
+   "hip": {
+    "name": "Hip fracture surgery",
+    "reg": "limb",
+    "ap": "open",
+    "src": "hip",
+    "srcx": [
+     "pg_ma1",
+     "pg_ma2",
+     "pg_ma3",
+     "f1",
+     "f2",
+     "f3",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f12"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "PENG block (pericapsular nerve group; with LFCN if needed)",
+      "ev": "Strong · meta-analyses (3) and randomized trials",
+      "er": 0,
+      "w": "Better early analgesia and motor sparing than fascia iliaca block (meta-analyses); early pain favours it over femoral nerve block but block duration is short. Heterogeneity high, few studies. Not the recommendation in the PROSPECT summary; details in the PENG panel."
+     },
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Spinal anesthesia or general anesthesia",
+      "w": "The choice depends on factors other than pain. Spinal may provide better pain control in the early postoperative period.",
+      "anim": [
+       "spinal"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Single-shot femoral block (including 3-in-1) or single-shot fascia iliaca block, preoperative",
+      "w": "Suprainguinal fascia iliaca block is preferred over infrainguinal. The choice between femoral and fascia iliaca depends on local experience and institutional preference.",
+      "anim": [
+       "fib"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Continuous catheter",
+      "w": "Catheters should not be used except in special situations."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Fascia iliaca block: meta-analysis evidence (preoperative, emergency department, prehospital)",
+      "ev": "Strong · meta-analyses (most with low evidence quality)",
+      "er": 0,
+      "w": "Preoperative FIB showed better analgesia on movement than opioids, reduced pain and opioid use up to 4 hours, shorter time to spinal, reduced delirium in the elderly (in those without cognitive impairment) and reduced pain prehospital. Evidence on mortality and length of stay is insufficient. PENG may be superior to FIB in the first hour."
+     },
+     {
+      "s": "no",
+      "tech": "plane",
+      "n": "PENG block (preoperative)",
+      "w": "Limited procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Local infiltration analgesia (intraoperative)",
+      "w": "Inconsistent evidence."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Dexmedetomidine or clonidine adjuvant in the block",
+      "w": "Limited or no procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural anesthesia and analgesia",
+      "w": "Limited procedure-specific evidence."
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural adjuvant drugs",
+      "w": "No procedure-specific evidence and increased risks."
+     },
+     {
+      "s": "na",
+      "tech": "neuraxial",
+      "n": "Intrathecal morphine",
+      "w": "Not evaluated in this patient group.",
+      "opi": 1
+     }
+    ]
+   },
+   "ankle": {
+    "name": "Ankle fracture and distal tibia/fibula surgery (ORIF; no PROSPECT summary; randomized trials)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "ank_ananke",
+    "srcx": [
+     "ank_saph",
+     "ank_cont_ma",
+     "ank_cont_rct",
+     "ank_adj",
+     "ank_sa_cohort",
+     "ank_sa_nsqip",
+     "ank_comb_sr",
+     "tib_acs_gl"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Popliteal sciatic + saphenous nerve block (primary anesthesia or analgesia)",
+      "ev": "Strong · randomized trial (150 patients)",
+      "er": 0,
+      "w": "Better combined pain and opioid score than spinal anesthesia (PIOC −26.5% vs +54.3%); 99% of patients (90% with spinal) would choose the same method again. Marked rebound pain was seen as the block wore off: plan regular analgesia before the block ends."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Saphenous nerve block (added to popliteal sciatic)",
+      "ev": "Strong · randomized trial (small, 18 patients)",
+      "er": 0,
+      "w": "Marked pain in 8 of 9 patients in the placebo group versus 1 in the saphenous block group; pain in the saphenous territory began within 30 minutes after surgery."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Continuous popliteal sciatic catheter",
+      "ev": "Strong · meta-analysis (5 RCTs) and randomized trial (50 patients)",
+      "er": 0,
+      "w": "Lower pain scores at 24 and 48 hours than single shot; in ankle fracture, rebound pain and oral analgesic requirement in the first 72 hours were reduced. Pump and catheter problems are common (leakage 13.9%)."
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "IV dexamethasone (± dexmedetomidine) with popliteal + saphenous block",
+      "ev": "Strong · randomized trial (120 patients)",
+      "er": 0,
+      "w": "Duration of analgesia 870 min with placebo, 1,400 min with dexamethasone and 1,572 min with dexamethasone + dexmedetomidine; no additional benefit of adding dexmedetomidine was shown."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Spinal anesthesia",
+      "ev": "Weak · retrospective cohorts",
+      "er": 3,
+      "anim": [
+       "spinal"
+      ],
+      "w": "Lower opioid use in the first 48 hours than general anesthesia (−13.7 mg) and less nausea-vomiting (586 patients); in a large database, length of stay was 0.5 days longer (841 matched spinal and 3,364 general anesthesia patients). In the randomized trial the pain profile was worse than with peripheral block."
+     }
+    ]
+   },
+   "tibia": {
+    "name": "Tibial shaft fracture, intramedullary nailing (no PROSPECT summary; guideline and studies)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "tib_acs_gl",
+    "srcx": [
+     "tib_sa_rct",
+     "tib_pnb_retro"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Peripheral nerve block, e.g. popliteal sciatic ± saphenous (low concentration, no adjuvants)",
+      "ev": "Weak · consensus guideline (based on case reports) and retrospective study",
+      "er": 2,
+      "w": "According to the guideline, low-concentration single-shot or continuous peripheral blocks without adjuvants were not associated with delayed diagnosis of compartment syndrome when monitoring was appropriate and effective. In a retrospective study (76 patients), less intraoperative opioid and no missed compartment syndrome. The guideline and study summary do not specify the block type."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Spinal anesthesia",
+      "ev": "Strong · randomized trial (small, 50 patients)",
+      "er": 0,
+      "anim": [
+       "spinal"
+      ],
+      "w": "Absolute compartment pressures similar to general anesthesia; delta pressure (diastolic pressure − compartment pressure) higher in the spinal group (mean 6.4 mmHg). No compartment syndrome in the spinal group; 3 patients in the general anesthesia group required fasciotomy. Pain and opioid use similar."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Dense, long-lasting blocks clearly exceeding the duration of surgery (neuraxial or peripheral)",
+      "w": "Guideline: should be avoided because they may mask the signs of compartment syndrome. The method should be explained to at-risk patients and verbal consent recorded; monitoring at set intervals by trained staff and an objective scoring chart are recommended."
+     }
+    ]
+   },
+   "clavicle": {
+    "name": "Clavicle fracture surgery (no PROSPECT summary; meta-analysis)",
+    "reg": "ue",
+    "ap": "open",
+    "src": "cl_cpb_ma",
+    "srcx": [],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Klavipektoral fasyal plan bloğu",
+      "w": "Lower pain at 2 and 6 hours than no block and superficial cervical plexus block, similar to interscalene; no difference at 12 and 24 hours. Opioid use reduced and time to first rescue analgesia prolonged; diaphragmatic movement preserved. Few studies and different comparator blocks.",
+      "ev": "Moderate · meta-analysis (6 RCTs, 320 patients; moderate-to-low certainty of evidence)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Interscalene block (± superficial cervical plexus)",
+      "w": "Early pain similar to clavipectoral block, but carries a risk of phrenic nerve palsy; a diaphragm-sparing technique should be preferred in patients with limited respiratory reserve.",
+      "ev": "Moderate · comparator arm in a meta-analysis",
+      "er": 0
+     }
+    ]
+   },
+   "acl": {
+    "name": "Knee arthroscopy and anterior cruciate ligament reconstruction (no PROSPECT summary; network meta-analyses)",
+    "reg": "limb",
+    "ap": "closed",
+    "src": "acl_nma23",
+    "srcx": [
+     "acl_nma21",
+     "acl_nma26"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Femoral + sciatic nerve block (single shot)",
+      "w": "All regional techniques are superior to systemic analgesia, with no significant differences between them; femoral + sciatic had the highest probability for 24-hour opioid use and pain area. It is likely to impair postoperative function.",
+      "ev": "Strong · network meta-analyses (57 and 31 RCTs)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Femoral nerve block (single shot or continuous)",
+      "w": "Pain and 24-hour opioid use reduced versus placebo (−30 mg oral morphine equivalent). Continuous femoral block reduced opioid side effects the most; consider quadriceps weakness and fall risk.",
+      "ev": "Strong · network meta-analyses",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Adductor canal block (± graft-site infiltration or IPACK)",
+      "w": "In one network meta-analysis, adductor canal block alone was weak for analgesia; in another, block efficacy was similar. Adding graft-site infiltration lowered pain at 24 hours; adding IPACK prolonged time to first analgesic request.",
+      "ev": "Moderate · network meta-analyses (conflicting results)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Intra-articular or local infiltration analgesia",
+      "w": "Intra-articular injection of bupivacaine + adjuvant reduced pain and opioid use for up to 12 hours; local infiltration was the most likely best option for functional recovery but was found weak for analgesia alone.",
+      "ev": "Strong · network meta-analyses",
+      "er": 0
+     }
+    ]
+   },
+   "forefoot": {
+    "name": "Hallux valgus and forefoot surgery (PROSPECT 2026)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "hv_pro26",
+    "src2": "hv_pro20",
+    "srcx": [],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Ankle block",
+      "w": "The current PROSPECT recommends ankle block as first choice, together with paracetamol, an NSAID or COX-2 inhibitor and systemic dexamethasone.",
+      "ev": "PROSPECT 2026: first choice",
+      "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Wound infiltration (alternative to ankle block)",
+      "w": "Recommended if ankle block cannot be performed.",
+      "ev": "PROSPECT 2026: alternative",
+      "er": 1
+     },
+     {
+      "s": "na",
+      "tech": "periph",
+      "n": "Popliteal sciatic block (single shot)",
+      "w": "No study meeting the PROSPECT 2020 criteria was found (broad surgical scope or no control group without a block); no recommendation was made."
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Continuous popliteal sciatic block, plantar compartment block",
+      "w": "PROSPECT 2026: no evidence."
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Perineural magnesium, liposomal bupivacaine",
+      "w": "PROSPECT 2026: insufficient evidence."
+     }
+    ]
+   },
+   "amput": {
+    "name": "Lower limb amputation (no PROSPECT summary; retrospective studies)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "amp_ma",
+    "srcx": [
+     "amp_pnb"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Regional anesthesia (neuraxial or peripheral block) versus general anesthesia",
+      "w": "Respiratory failure (OR 1.38) and sepsis (OR 1.21) more frequent with general anesthesia; no difference in 30-day mortality, cardiac events or pneumonia. Observational data: confounding cannot be excluded.",
+      "ev": "Weak · meta-analysis of retrospective studies (10 studies, 81,736 patients)",
+      "er": 2
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Peripheral nerve block (e.g. popliteal or proximal sciatic + saphenous/femoral)",
+      "w": "A block added to general anesthesia reduced opioid requirement and operating time; no significant difference in the incidence of phantom pain. It has not been shown to prevent phantom pain.",
+      "ev": "Weak · retrospective study (179 patients)",
+      "er": 2
+     }
+    ]
+   },
+   "spine_lumbar": {
+    "name": "Posterior lumbar spine surgery (laminectomy; PROSPECT 2021 and meta-analyses)",
+    "reg": "spine",
+    "ap": "open",
+    "src": "sp_pro21",
+    "srcx": [
+     "sp_esp_ma",
+     "sp_esp_ma2",
+     "sp_tlip_ma",
+     "sp_esptlip"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Local anesthetic instillation or infiltration into the wound (before closure)",
+      "w": "PROSPECT 2021 recommends it for laminectomy, together with paracetamol and an NSAID or COX-2 inhibitor, with opioids for rescue.",
+      "ev": "PROSPECT 2021: recommended",
+      "er": 1
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plane (ESP) block, bilateral",
+      "w": "24-hour opioid use reduced versus control (−14.6 mg morphine equivalent), favourable for pain up to 48 hours, nausea-vomiting and satisfaction; heterogeneity high. Opioid reduction is greater when the block is performed at the incision level. Not included in the PROSPECT 2021 laminectomy recommendations.",
+      "ev": "Moderate · meta-analyses (12 and 32 RCTs; low evidence quality)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Thoracolumbar interfascial plane (TLIP) block, bilateral",
+      "w": "Compared with control, pain at rest and on movement up to 24 hours, patient-controlled analgesia use and nausea were reduced. In direct comparison with ESP (5 RCTs), no difference in pain or opioid use. Not included in the PROSPECT 2021 laminectomy recommendations.",
+      "ev": "Moderate · meta-analysis (9 RCTs, 618 patients)",
+      "er": 0
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal opioid; gabapentinoids",
+      "w": "PROSPECT 2021: may be effective but not recommended because of significant risks."
+     }
+    ]
+   },
+   "femur_shaft": {
+    "name": "Femoral shaft fracture (no PROSPECT summary; network meta-analysis and randomized trials)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "fs_nma25",
+    "srcx": [
+     "fs_fnb04"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "PENG block (for positioning before spinal)",
+      "w": "The most likely best option for pain during positioning, positioning quality, time to spinal and satisfaction. Most studies are of hip fracture; evidence specific to femoral shaft fracture is limited.",
+      "ev": "Strong · network meta-analysis (23 RCTs; hip and femoral shaft fracture combined)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Fasya iliaka bloğu",
+      "w": "The most likely best option for reducing postoperative morphine use; second to PENG for positioning analgesia.",
+      "ev": "Strong · network meta-analysis (23 RCTs)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Femoral nerve block (for positioning before spinal)",
+      "w": "In femoral shaft fracture, lower pain in the sitting position than IV fentanyl (VAS 0.5 vs 3), shorter time to spinal and better positioning quality. Causes quadriceps weakness.",
+      "ev": "Strong · randomized trial (small, 20 patients) and network meta-analysis",
+      "er": 0
+     }
+    ]
+   },
+   "ankle_arth": {
+    "name": "Ankle arthroscopy and hindfoot surgery (no PROSPECT summary; randomized trial)",
+    "reg": "limb",
+    "ap": "closed",
+    "src": "aa_acb",
+    "srcx": [],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Popliteal sciatic + adductor canal (saphenous) block",
+      "w": "In ankle arthroscopy, Achilles and medial ankle surgery, pain scores non-inferior to femoral + sciatic block; quadriceps strength preserved (dynamometer at 30 minutes 34 vs 1.7). An alternative to femoral block to reduce fall risk.",
+      "ev": "Strong · randomized trial (60 patients)",
+      "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Femoral nerve + sciatic nerve block",
+      "w": "Effective but with marked quadriceps weakness; adductor canal block provides similar analgesia.",
+      "ev": "Strong · comparator arm in a randomized trial",
+      "er": 0
+     }
+    ]
+   }
+  }
+ }
+}

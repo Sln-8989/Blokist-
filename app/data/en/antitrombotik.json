@@ -1,0 +1,554 @@
+{
+ "_meta": {
+  "dosya": "antitrombotik",
+  "aciklama": "Antithrombotic drug intervals, renal adjustment and monitoring rules",
+  "surum": "1.1.0",
+  "tarih": "2026-11-29",
+  "hazirlayan": "Developer anesthesiologist (preparation and first check)",
+  "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
+  "kontrol_tarihi": "2026-11-21",
+  "durum": "onaylandı",
+  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0 (29 November 2026): ASRA restriction for dabigatran with CrCl <30 ml/min and a 120-hour warning for high-dose dabigatran with CrCl 30–49 added (from the primary text)."
+ },
+ "data": {
+  "NX_COMMON": "Deep plexus and deep peripheral blocks are managed according to the neuraxial recommendations (1C; 2C for antiplatelets).",
+  "CATH": "Similar intervals apply to catheter insertion and removal (R36, 1C). Catheter removal also counts as a procedure.",
+  "AFTER_NA": "Post-procedure dose timing is not in the extracted summary; see the source table.",
+  "ACG": [
+   {
+    "id": "none",
+    "label": "Not on antithrombotics"
+   },
+   {
+    "g": "Antiplatelet"
+   },
+   {
+    "id": "asa_lo",
+    "cls": "ap",
+    "label": "Aspirin low dose (<200 mg/day)",
+    "h": [
+     0,
+     0
+    ],
+    "txt": "No additional waiting (0 hours). Not a contraindication if the benefit/risk analysis is favourable; single-shot spinal is preferred (R16, 1C).",
+    "after": "Next dose at the routine time."
+   },
+   {
+    "id": "asa_hi",
+    "cls": "ap",
+    "label": "Aspirin high dose (200 mg/day)",
+    "h": [
+     72,
+     168
+    ],
+    "txt": "At least 3 days (with a normal platelet count) to 7 days after the last dose (R16, 1C). As an alternative, the table states objectively normal platelet function.",
+    "after": "Next high dose at least 6 hours later (2C)."
+   },
+   {
+    "id": "tica",
+    "cls": "ap",
+    "label": "Ticagrelor",
+    "h": [
+     120,
+     120
+    ],
+    "txt": "At least 5 days after the last dose, regardless of dose (R17, 1C).",
+    "after": "At least 24 hours. If a catheter is in place, next dose after removal (R17, 2C)."
+   },
+   {
+    "id": "clop",
+    "cls": "ap",
+    "label": "Clopidogrel",
+    "h": [
+     120,
+     168
+    ],
+    "txt": "5–7 days after the last dose, regardless of dose (R17, 1C).",
+    "after": "Without delay if 75 mg; at least 2 days if 300 mg. If a catheter is in place, after removal (R17, 2C)."
+   },
+   {
+    "id": "pras",
+    "cls": "ap",
+    "label": "Prasugrel",
+    "h": [
+     168,
+     168
+    ],
+    "txt": "7 days after the last dose, regardless of dose (R17, 1C).",
+    "after": "At least 24 hours. If a catheter is in place, after removal (R17, 2C)."
+   },
+   {
+    "g": "Vitamin K antagonists"
+   },
+   {
+    "id": "war",
+    "cls": "vka",
+    "label": "Warfarin / fluindione",
+    "h": [
+     120,
+     120
+    ],
+    "txt": "INR must have returned to the local laboratory normal range, regardless of the target INR (R1, 1C). Last dose 5 days before (R1, 2C).",
+    "after": "Next dose according to the postoperative VTE/therapeutic guideline. If a catheter is in place, after removal; low-dose LMWH is acceptable in the interim (R1, 1C/2C)."
+   },
+   {
+    "id": "acen",
+    "cls": "vka",
+    "label": "Acenocoumarol",
+    "h": [
+     72,
+     72
+    ],
+    "txt": "INR must be within the local normal range (R1, 1C). Last dose 3 days before (R1, 2C).",
+    "after": "Same as warfarin: next dose according to the postoperative guideline; if a catheter is in place, after removal."
+   },
+   {
+    "id": "phen",
+    "cls": "vka",
+    "label": "Phenprocoumon",
+    "h": [
+     168,
+     168
+    ],
+    "txt": "INR must be within the local normal range (R1, 1C). Last dose 7 days before (R1, 2C).",
+    "after": "Same as warfarin: next dose according to the postoperative guideline; if a catheter is in place, after removal."
+   },
+   {
+    "g": "Heparins"
+   },
+   {
+    "id": "ufh_lo",
+    "cls": "xa",
+    "label": "Unfractionated heparin SC low dose (≤200 IU/kg/day)",
+    "h": [
+     4,
+     4
+    ],
+    "txt": "Last dose at least 4 hours before (R10, 1C).",
+    "after": "Post-procedure dose timing is not in the extracted summary; see the source table."
+   },
+   {
+    "id": "ufh_iv",
+    "cls": "xa",
+    "label": "Unfractionated heparin IV high dose",
+    "h": [
+     6,
+     6
+    ],
+    "txt": "At least 6 hours before. aPTT, anti-Xa or ACT must be within the local normal range (R10, 2C). In vascular surgery, 1 hour may be acceptable after benefit/risk analysis.",
+    "after": "Post-procedure dose timing is not in the extracted summary; see the source table."
+   },
+   {
+    "id": "ufh_sc",
+    "cls": "xa",
+    "label": "Unfractionated heparin SC high dose",
+    "h": [
+     12,
+     12
+    ],
+    "txt": "At least 12 hours before. aPTT, anti-Xa or ACT must be within the local normal range (R10, 2C).",
+    "after": "Post-procedure dose timing is not in the extracted summary; see the source table."
+   },
+   {
+    "id": "lmwh_lo",
+    "cls": "xa",
+    "label": "LMWH low dose (enoxaparin ≤40 mg/day or anti-Xa ≤50 IU/kg/day)",
+    "h": [
+     12,
+     12
+    ],
+    "hRenal": [
+     24,
+     24
+    ],
+    "txt": "Last dose at least 12 hours before (R7, 1C).",
+    "renal": "If CrCl <30 ml/min, halve the dose or extend the interval to 24 hours (R7, 1C).",
+    "after": "Post-procedure dose timing is not in the extracted summary; see the source table."
+   },
+   {
+    "id": "lmwh_hi",
+    "cls": "xa",
+    "label": "LMWH high dose (>50 IU anti-Xa/kg/day)",
+    "h": [
+     24,
+     24
+    ],
+    "hRenal": [
+     48,
+     48
+    ],
+    "txt": "Last dose at least 24 hours before (R7, 1C). Anti-Xa target ≤0.1 IU/ml (R25, 2C).",
+    "renal": "If CrCl <30 ml/min, halve the dose or extend the interval to 48 hours (R7, 1C).",
+    "after": "Post-procedure dose timing is not in the extracted summary; see the source table."
+   },
+   {
+    "id": "fon_lo",
+    "cls": "xa",
+    "label": "Fondaparinux low dose (2.5 mg/day)",
+    "h": [
+     36,
+     36
+    ],
+    "hRenal": [
+     72,
+     72
+    ],
+    "renalLt50": true,
+    "txt": "Last dose at least 36 hours before (R13, 1C).",
+    "renal": "If CrCl <50 ml/min, at least 72 hours or reduce the dose to 1.5 mg/day (R13, 1C).",
+    "after": "Post-procedure dose timing is not in the extracted summary; see the source table."
+   },
+   {
+    "id": "fon_hi",
+    "cls": "xa",
+    "label": "Fondaparinux high dose (>2.5 mg/day)",
+    "h": [
+     96,
+     96
+    ],
+    "txt": "Neuraxial procedures are not recommended (R13, 1C). If unavoidable, proceed if calibrated anti-Xa is normal (≤0.1 IU/ml); a 4-day interval is recommended (1C/2C).",
+    "after": "Post-procedure dose timing is not in the extracted summary; see the source table."
+   },
+   {
+    "g": "Direct oral anticoagulants (DOACs)"
+   },
+   {
+    "id": "riv_lo",
+    "cls": "xa",
+    "label": "Rivaroxaban low dose",
+    "h": [
+     24,
+     24
+    ],
+    "hRenal": [
+     30,
+     30
+    ],
+    "txt": "Last dose at least 24 hours before (R4, 1C).",
+    "renal": "If CrCl <30 ml/min, at least 30 hours (R4, 1C).",
+    "after": "Next dose according to the postoperative guideline; if a catheter is in place, after removal (R4, 1C)."
+   },
+   {
+    "id": "edo_lo",
+    "cls": "xa",
+    "label": "Edoxaban low dose",
+    "h": [
+     24,
+     24
+    ],
+    "hRenal": [
+     30,
+     30
+    ],
+    "txt": "Last dose at least 24 hours before (R4, 1C).",
+    "renal": "If CrCl <30 ml/min, at least 30 hours (R4, 1C).",
+    "after": "Next dose according to the postoperative guideline; if a catheter is in place, after removal (R4, 1C)."
+   },
+   {
+    "id": "api_lo",
+    "cls": "xa",
+    "label": "Apixaban low dose",
+    "h": [
+     36,
+     36
+    ],
+    "txt": "Last dose at least 36 hours before (R4, 1C).",
+    "after": "Next dose according to the postoperative guideline; if a catheter is in place, after removal (R4, 1C)."
+   },
+   {
+    "id": "dab_lo",
+    "cls": "xa",
+    "label": "Dabigatran low dose",
+    "h": [
+     48,
+     48
+    ],
+    "txt": "Last dose at least 48 hours before (R4, 1C).",
+    "after": "Next dose according to the postoperative guideline; if a catheter is in place, after removal (R4, 1C).",
+    "a5Uyari": {
+     "lt30": "CrCl <30 ml/min: the ASRA 5th edition recommends against neuraxial or deep plexus/peripheral blocks unless the dabigatran plasma level is measured and found below 30 ng/ml (grade IIC). Waiting 48 hours alone is not sufficient."
+    },
+    "renal": "ESAIC/ESRA 2022: drug level measurement may be considered in impaired elimination (e.g. renal failure) (R28, 2C)."
+   },
+   {
+    "id": "doac_hi",
+    "cls": "xa",
+    "label": "DOAC high dose (any)",
+    "h": [
+     72,
+     72
+    ],
+    "txt": "Last dose at least 72 hours before (R4, 1C). With CrCl <50 for high-dose dabigatran or CrCl <30 ml/min for a high-dose direct Xa inhibitor, proceed once the target laboratory value is reached (1C/2C).",
+    "after": "Next dose according to the postoperative guideline; if a catheter is in place, after removal (R4, 1C).",
+    "a5Uyari": {
+     "lt30": "If the drug is dabigatran with CrCl <30 ml/min: the ASRA 5th edition recommends against neuraxial or deep plexus/peripheral blocks unless the dabigatran plasma level is measured and found below 30 ng/ml (grade IIC). Waiting 72 hours alone is not sufficient.",
+     "30-49": "If the drug is dabigatran with CrCl 30–49 ml/min: the ASRA 5th edition recommends stopping it 120 hours before the procedure; if earlier than 120 hours, checking the dabigatran plasma level is considered, and below 30 ng/ml is acceptable (grade IIC). Waiting 72 hours alone is not sufficient."
+    }
+   },
+   {
+    "g": "Thrombolytics"
+   },
+   {
+    "id": "lysis",
+    "cls": "th",
+    "label": "Thrombolytic / fibrinolytic therapy",
+    "h": [
+     48,
+     48
+    ],
+    "txt": "No numerical value could be read from the ESAIC/ESRA summary. The 48 hours shown is from the ASRA 5th edition (adapted text), footnote 9.",
+    "after": "For post-procedure timing, see the ASRA row."
+   }
+  ],
+  "SUP": {
+   "vka": "May proceed regardless of INR (R3, 2C).",
+   "xa": "May proceed at any dose; next dose at the routine time (R6/R9/R12/R15, 2C).",
+   "th": "No value could be read from the ESAIC/ESRA summary; see the ASRA row.",
+   "ap": "May proceed after careful benefit/risk analysis; next dose at the routine time (R18, 2C)."
+  },
+  "MONITOR": [
+   "After the procedure, regular assessment by trained staff for at least 24 hours; longer in high-risk patients (R40). In patients receiving anticoagulants or antiplatelets after the procedure, monitoring may be extended until after 2–3 doses. If indicated, surgical decompression should be performed within 6 hours.",
+   "After a bloody puncture (R39) the interval to the next drug dose may be extended; the source text states avoidance for 1–2 hours for low-dose heparin and 6–12 hours for full heparinization.",
+   "For short-acting drugs (R21), wait 4–5 half-lives (e.g. argatroban 4 hours, prostacyclin 1 hour). Before catheter removal, stop tirofiban for 8 hours and cangrelor for 3 hours.",
+   "Avoiding perioperative use of antithrombotics together with NSAIDs and tricyclic antidepressants is recommended."
+  ],
+  "EV_RULE": "Evidence strength rule: Strong = randomized trial, systematic review or what ASRA calls \"high certainty\"; Moderate = prospective cohort or series of more than 1,000 patients; Weak = case report, small series, expert opinion or what ASRA calls \"low certainty\". These three levels are my own mapping; ASRA's own labels are shown separately.",
+  "A5TH": "If the residual DOAC level is below 30 ng/ml or anti-Xa is 0.1 IU/ml or lower, it may be acceptable even before the interval has elapsed (conditional · low certainty; ASRA states that measuring this is not mandatory).",
+  "A5": {
+   "asa_lo": {
+    "t": "No mandatory waiting time.",
+    "g": "Strong recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "asa_hi": {
+    "t": "No mandatory waiting time.",
+    "g": "Strong recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "tica": {
+    "t": "At least 5 days. If a loading dose is to be given after catheter removal, wait 6 hours.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "clop": {
+    "t": "5–7 days. If no loading dose was given, the catheter may be kept for 1–2 days; loading dose 6 hours after catheter removal.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "pras": {
+    "t": "7–10 days. Do not leave a catheter in place.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "war": {
+    "t": "Stopped 5 days before the procedure. The catheter is removed while INR is below 1.5; if INR is above 3 with a catheter in place, the dose is withheld or reduced. Neurological monitoring for at least 48 hours after catheter removal.",
+    "g": "5 days: strong recommendation · moderate certainty; INR threshold: conditional recommendation · low certainty",
+    "e": "Orta"
+   },
+   "ufh_iv": {
+    "t": "IV infusion stopped at least 4–6 hours before; heparin delayed at least 1 hour after needle placement.",
+    "g": "Strong recommendation · high certainty",
+    "e": "Güçlü"
+   },
+   "ufh_lo": {
+    "t": "SC low dose: at least 4–6 hours after the last dose. With postoperative low-dose heparin, the catheter is removed 4–6 hours after a dose.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "ufh_sc": {
+    "t": "At least 12 hours (7,500–10,000 U twice daily or at most 20,000 U per day); at least 24 hours (more than 10,000 U per dose or more than 20,000 U per day).",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "lmwh_lo": {
+    "t": "At least 12 hours. First postoperative dose at least 12 hours after needle/catheter placement (if twice daily, 4 hours after catheter removal; if once daily, the catheter is removed 12 hours after the last dose).",
+    "g": "Strong recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "lmwh_hi": {
+    "t": "At least 24 hours. First dose at least 24 hours after needle/catheter placement; in surgery without high bleeding risk, restart after 24 hours.",
+    "g": "Strong recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "fon_lo": {
+    "t": "36 hours (young) – 42 hours (elderly); at least 58 hours in moderate renal impairment; no neuraxial or deep blocks in severe renal impairment. The catheter is removed at least 6 hours before the first postoperative dose.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "fon_hi": {
+    "t": "For 5–10 mg/day, at least 70 hours (young) or 105 hours (elderly).",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf"
+   },
+   "lysis": {
+    "t": "At least 48 hours before needle placement; avoid for 10 days after a non-compressible vessel puncture; neurological monitoring (e.g. every 2 hours) for at least 48 hours after the last dose.",
+    "g": "Strong recommendation · high certainty (low certainty for monitoring)",
+    "e": "Güçlü"
+   },
+   "riv_lo": {
+    "t": "At least 24 hours (30 hours if CrCl below 30 ml/min). The needle/catheter is removed at least 6 hours before the first postoperative dose.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf",
+    "th": 1,
+    "x": [
+     {
+      "t": "Gist, Regional Anesthesia Updates 2026 (CU Anschutz presentation): DOACs and level thresholds",
+      "u": "https://medschool.cuanschutz.edu/docs/librariesprovider54/conferences-courses/regional-anesthesia-updates---gist.pdf?sfvrsn=8eaba5b4_0"
+     }
+    ]
+   },
+   "api_lo": {
+    "t": "At least 36 hours. The needle/catheter is removed at least 6 hours before the first postoperative dose.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf",
+    "th": 1
+   },
+   "dab_lo": {
+    "t": "At least 48 hours. The needle/catheter is removed at least 6 hours before the first postoperative dose. If CrCl is below 30 ml/min: neuraxial or deep plexus/peripheral blocks are not recommended unless the dabigatran plasma level is measured and found below 30 ng/ml (grade IIC).",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf",
+    "th": 1,
+    "x": [
+     {
+      "t": "Kopp et al., ASRA 5th edition, primary text (dabigatran section)",
+      "u": "https://rapm.bmj.com/content/early/2025/01/21/rapm-2024-105766"
+     },
+     {
+      "t": "Gist, Regional Anesthesia Updates 2026 (CU Anschutz presentation): DOACs and level thresholds",
+      "u": "https://medschool.cuanschutz.edu/docs/librariesprovider54/conferences-courses/regional-anesthesia-updates---gist.pdf?sfvrsn=8eaba5b4_0"
+     }
+    ]
+   },
+   "edo_lo": {
+    "t": "No separate value could be read for low-dose edoxaban; 72 hours at high dose.",
+    "g": "Kesinlik okunamadı",
+    "e": "?",
+    "th": 1
+   },
+   "doac_hi": {
+    "t": "Apixaban, edoxaban, rivaroxaban: at least 72 hours. Dabigatran: 72 hours with CrCl 50 ml/min or above, 120 hours with 30–49 ml/min. Dabigatran with CrCl below 30 ml/min: neuraxial or deep plexus/peripheral blocks are not recommended unless the dabigatran plasma level is measured and found below 30 ng/ml (grade IIC). The needle/catheter is removed at least 24 hours before the first postoperative dose.",
+    "g": "Conditional recommendation · low certainty",
+    "e": "Zayıf",
+    "th": 1,
+    "x": [
+     {
+      "t": "Kopp et al., ASRA 5th edition, primary text (dabigatran section)",
+      "u": "https://rapm.bmj.com/content/early/2025/01/21/rapm-2024-105766"
+     },
+     {
+      "t": "Gist, Regional Anesthesia Updates 2026 (CU Anschutz presentation): DOACs and level thresholds",
+      "u": "https://medschool.cuanschutz.edu/docs/librariesprovider54/conferences-courses/regional-anesthesia-updates---gist.pdf?sfvrsn=8eaba5b4_0"
+     },
+     {
+      "t": "NYSORA: DOAC management (summary of the ASRA 2025 update)",
+      "u": "https://nysora.com/education-news/managing-doacs-for-neuraxial-and-nerve-block-procedures/"
+     },
+     {
+      "t": "PMC13481510: antithrombotic guideline adherence study (ASRA 2025 level thresholds)",
+      "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13481510/"
+     }
+    ]
+   }
+  },
+  "CASES": [
+   [
+    "Less than 60 minutes between heparin administration and lumbar puncture is listed as a risk factor for hematoma.",
+    "Zayıf",
+    "expert opinion"
+   ],
+   [
+    "About half of spinal hematomas associated with IV heparinization were noticed at catheter removal (Vandermeulen series).",
+    "Zayıf",
+    "case series"
+   ],
+   [
+    "With SC heparin there are only 5 case reports of neuraxial hematoma; 10 published series covering more than 12,000 patients reported no complications.",
+    "Orta",
+    "large patient series and case reports"
+   ],
+   [
+    "Bloody or traumatic puncture has been associated with about half of spinal hematomas; there are no clinical data supporting mandatory cancellation of surgery for this reason.",
+    "Zayıf",
+    "case reports"
+   ],
+   [
+    "Estimated neuraxial hematoma rate: epidural about 1/1,528, spinal about 1/3,610 (Ho et al.).",
+    "Zayıf",
+    "estimate based on case counts"
+   ],
+   [
+    "With high-dose enoxaparin, anti-Xa remained elevated in about 60% of patients 24 hours after the last dose (19-patient quality improvement study).",
+    "Zayıf",
+    "small observational study"
+   ],
+   [
+    "In a prospective study of 103 patients, anti-Xa fell below 0.2 IU/ml at 31.5 hours (2023).",
+    "Orta",
+    "prospective cohort"
+   ]
+  ],
+  "RENAL": [
+   {
+    "e": "Orta",
+    "a": "Lim et al., Ann Intern Med 2006;144:673-684",
+    "k": "Meta-analysis of observational studies (18 studies; 12 studies, 4,971 patients for bleeding). With CrCl 30 ml/min or below, standard therapeutic-dose enoxaparin gave higher anti-Xa and more frequent major bleeding (8.3% vs 2.4%; OR 3.88). No increase was found with empirically reduced doses (0.9% vs 1.9%; OR 0.58, wide confidence interval). Data for prophylactic doses are insufficient. The authors note that the data are observational and confounding cannot be excluded.",
+    "d": "10.7326/0003-4819-144-9-200605020-00011"
+   },
+   {
+    "e": "Zayıf",
+    "a": "DeCarolis et al., Arch Intern Med 2012;172:1713-1718",
+    "k": "Retrospective, 164 patients, therapeutic-dose enoxaparin. Major bleeding 22.0% in moderate renal impairment (CrCl 30–50) vs 5.7% with normal renal function (unadjusted OR 4.7). After risk adjustment OR 3.9 (confidence interval 0.97–15.6, p=0.055), i.e. borderline significance. Dose adjustment is not recommended at the moderate stage; the authors call for further studies.",
+    "d": "10.1001/2013.jamainternmed.369"
+   },
+   {
+    "e": "Zayıf",
+    "a": "Nutescu et al., Ann Pharmacother 2009;43:1064-1083",
+    "k": "Review and expert opinion. In most patients the standard dose can be used without monitoring. With CrCl below 30 ml/min (Cockcroft-Gault), the dose of some LMWHs should be adjusted or unfractionated heparin used; LMWHs differ in accumulation. Anti-Xa monitoring should be considered in severe renal impairment and in moderate impairment with use longer than 10 days (chromogenic method, calibrated to the specific LMWH).",
+    "d": "10.1345/aph.1L194"
+   },
+   {
+    "e": "Zayıf",
+    "a": "Clark, Thromb Res 2008;123 Suppl 1:S58-61",
+    "k": "Review. There is evidence of accumulation for enoxaparin but not for tinzaparin. Data supporting the widespread use of empirical or anti-Xa-guided dose adjustment for enoxaparin are insufficient. For VTE treatment with CrCl below 30 ml/min, unfractionated heparin is a reasonable option.",
+    "d": "10.1016/j.thromres.2008.08.005"
+   },
+   {
+    "e": "Zayıf",
+    "a": "Lim, Intern Emerg Med 2008;3:319-323",
+    "k": "Review. Accumulation and bleeding risk are greatest with therapeutic doses at CrCl below 30 ml/min. Prophylactic doses do not appear to increase bleeding risk, but this has not been evaluated in a large study. Higher-molecular-weight LMWHs may accumulate less.",
+    "d": "10.1007/s11739-008-0164-9"
+   },
+   {
+    "e": "Zayıf",
+    "a": "Saltiel, J Pharm Pract 2010;23:205-209",
+    "k": "Review. LMWH clearance falls, half-life lengthens and anti-Xa rises in severe CKD. The ACCP 2008 consensus proposes 5 approaches to LMWH dosing in severe CKD; the article discusses enoxaparin, dalteparin and tinzaparin separately.",
+    "d": "10.1177/0897190010362175"
+   },
+   {
+    "e": "Zayıf",
+    "a": "Leung and MacRae, J Nephrol 2019;32:719-731 (nephrology)",
+    "k": "Nephrology review. Unfractionated heparin and renally dosed LMWH can be used safely in acute coronary syndrome in non-end-stage CKD. The two are similar for thromboprophylaxis in CKD and dialysis. DOACs should be used with caution in stages 4–5 and on dialysis.",
+    "d": "10.1007/s40620-019-00592-4"
+   },
+   {
+    "e": "Zayıf",
+    "a": "Janus et al., J Mal Vasc 2016;41:389-395 (nephrology department)",
+    "k": "Review. Anticoagulant pharmacokinetics change in VTE patients with CKD; because of the risk of overdose and bleeding, renal function should be screened and the dose changed if necessary.",
+    "d": "10.1016/j.jmv.2016.09.001"
+   },
+   {
+    "e": "Zayıf",
+    "a": "Parul et al., Healthcare (Basel) 2025;13(12):1373",
+    "k": "Critical review. In CKD stages 4–5, LMWH doses should be adjusted because clearance is reduced; unfractionated heparin is preferred in stages 4–5 and on dialysis. The authors highlight the lack of comprehensive guidelines for CKD and dialysis and the need for randomized trials.",
+    "d": "10.3390/healthcare13121373"
+   },
+   {
+    "e": "Dolaylı",
+    "a": "Awdishu et al., Am J Health Syst Pharm 2025;82:660-671 (KDIGO 2024 summary)",
+    "k": "Pharmacist summary of the KDIGO 2024 CKD guideline: validated GFR equations should be used for drug dosing, with cystatin C added in some patients. It contains no separate recommendation for LMWH; it reminds that the difference between CrCl (Cockcroft-Gault) and eGFR may affect dosing.",
+    "d": "10.1093/ajhp/zxaf044"
+   }
+  ],
+  "RENAL_NOTE": "Only the PubMed abstracts were read, not the full texts. None of the sources read directly examines the timing of neuraxial procedures; they provide data on anti-Xa kinetics, bleeding and dose adjustment. The ESAIC/ESRA renal row (with CrCl below 30 ml/min, halve the dose or use a 24/48-hour interval) is consistent with the CrCl 30 threshold of these sources, but no study directly validating the extended interval was found."
+ }
+}

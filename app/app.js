@@ -1052,7 +1052,7 @@ function APP(D){
 
 
 }
-(window.__DATA?Promise.resolve(window.__DATA):Promise.all(DATA_FILES.map(function(f){return fetch('data/'+f+'.json').then(function(r){if(!r.ok)throw new Error(f);return r.json()})}))).then(function(arr){
+(window.__DATA?Promise.resolve(window.__DATA):Promise.all(DATA_FILES.map(function(f){return fetch((window.BN_LANG==='en'?'data/en/':'data/')+f+'.json').then(function(r){if(!r.ok)throw new Error(f);return r.json()})}))).then(function(arr){
   var D={__meta:[]};arr.forEach(function(x){D.__meta.push(x._meta);for(var k in x.data)D[k]=x.data[k]});
   APP(D);
 }).catch(function(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;color:#A92F2A">İçerik dosyası yüklenemedi: '+e.message+'. Uygulamayı bir web sunucusu üzerinden açın.</p>')});

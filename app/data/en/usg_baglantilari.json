@@ -1,0 +1,309 @@
+{
+ "_meta": {
+  "dosya": "usg_baglantilari",
+  "aciklama": "Links to real ultrasound images (article figures)",
+  "surum": "1.2.0",
+  "tarih": "2026-12-03",
+  "hazirlayan": "Developer anesthesiologist (preparation and first check)",
+  "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
+  "kontrol_tarihi": "2026-12-03",
+  "durum": "onaylandı",
+  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0: below-knee (popliteal, saphenous) and IPACK ultrasound images added. 1.2.0: two open-access article links added for RIB."
+ },
+ "data": {
+  "USGIMG": [
+   [
+    "ESP (erector spinae plan)",
+    [
+     [
+      "Comparison of ESP and rectus sheath (laparoscopic cholecystectomy)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11894234/"
+     ],
+     [
+      "Effect of ESP block on arterial grafts in CABG",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10357865/"
+     ]
+    ]
+   ],
+   [
+    "TAP / subkostal TAP",
+    [
+     [
+      "Rectus sheath + TAP, single puncture (upper abdomen)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854179/"
+     ],
+     [
+      "Comparison of posterior TAP and TFP",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11033914/"
+     ]
+    ]
+   ],
+   [
+    "Rektus kılıf bloğu",
+    [
+     [
+      "Robot-assisted prostatectomy, RCT",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11049694/"
+     ],
+     [
+      "Robotic gynecological surgery",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11521072/"
+     ]
+    ]
+   ],
+   [
+    "Quadratus lumborum (QL)",
+    [
+     [
+      "QL blocks: fascial pathways and coverage (review)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12900237/"
+     ]
+    ]
+   ],
+   [
+    "Transversalis fasya plan bloğu (TFPB)",
+    [
+     [
+      "TFPB, pediatric ureteroneocystostomy",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8980289/"
+     ],
+     [
+      "TFP and transmuscular QL, inguinal hernia",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8019963/"
+     ],
+     [
+      "Pre-emptive TFPB, pediatric herniorrhaphy",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342840/"
+     ],
+     [
+      "Injectate spread, preliminary anatomical study",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12998043/"
+     ],
+     [
+      "TFP + TAP, open hernia repair (case)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13038726/"
+     ]
+    ]
+   ],
+   [
+    "PENG",
+    [
+     [
+      "PENG and fascia iliaca block (emergency, hip fracture)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12614414/"
+     ],
+     [
+      "PENG in pediatric hip and pelvic surgery (educational review)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11559181/"
+     ],
+     [
+      "Beyond the PENG block (review)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9361223/"
+     ],
+     [
+      "Femoral neck fracture, preoperative rehabilitation (case series)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11467497/"
+     ]
+    ]
+   ],
+   [
+    "M-TAPA",
+    [
+     [
+      "M-TAPA, 5 patients, dermatomes and volumes",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10440489/"
+     ],
+     [
+      "M-TAPA scoping review",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11681740/"
+     ],
+     [
+      "M-TAPA (perichondrial approach), open gynecological surgery, observational pilot",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9010447/"
+     ]
+    ]
+   ],
+   [
+    "Rektointerkostal fasiyal plan bloğu (RIFPB)",
+    [
+     [
+      "RIFPB, laparoscopic cholecystectomy RCT",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13369221/"
+     ],
+     [
+      "Rectointercostal + TFP, pediatric kidney transplantation",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13529071/"
+     ]
+    ]
+   ],
+   [
+    "SPSIP",
+    [
+     [
+      "SPSIP, technical report",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9985818/"
+     ],
+     [
+      "SPSIP, minimally invasive cardiac surgery (3 cases)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834728/"
+     ]
+    ]
+   ],
+   [
+    "Romboid interkostal blok (RIB) / paravertebral",
+    [
+     [
+      "RIB and paravertebral block, VATS",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11475136/"
+     ],
+     [
+      "RISS block case series, technique and ultrasound description (PMC open access)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7714629/"
+     ],
+     [
+      "RIB in an infant, rib fractures (PMC open access)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9053695/"
+     ]
+    ]
+   ],
+   [
+    "EOI (external oblique intercostal)",
+    [
+     [
+      "Comparison of M-TAPA and EOI",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12072493/"
+     ]
+    ]
+   ],
+   [
+    "Suprascapular sinir bloğu",
+    [
+     [
+      "Anterior approach for shoulder pain after thoracic surgery",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10081138/"
+     ],
+     [
+      "Hemiplegic shoulder pain, repeated SSB, RCT",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12908827/"
+     ]
+    ]
+   ],
+   [
+    "Lumbosacral plexus block",
+    [
+     [
+      "Combined lumbar-sacral plexus block, hip fracture (FSHD)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10901043/"
+     ]
+    ]
+   ],
+   [
+    "Chest wall fascial plane blocks (general)",
+    [
+     [
+      "Review for breast, thoracic and cardiac surgery",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822337/"
+     ],
+     [
+      "Fascial plane blocks as the main anesthetic",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12007856/"
+     ]
+    ]
+   ],
+   [
+    "Popliteal sciatic and saphenous nerve blocks (below-knee surgery)",
+    [
+     [
+      "Popliteal sciatic block, US-guided simulation training (Adv Simul 2025)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12607028/"
+     ],
+     [
+      "US-guided saphenous nerve block distal to the adductor canal, case and review (Indian J Orthop 2019)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6394177/"
+     ]
+    ]
+   ],
+   [
+    "IPACK bloğu",
+    [
+     [
+      "Periarticular injection, IPACK and peripheral blocks in TKA, review (Perioper Med 2023)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10652613/"
+     ],
+     [
+      "IPACK + multimodal analgesia, systematic review and meta-analysis (Arch Orthop Trauma Surg 2023)",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10449984/"
+     ]
+    ]
+   ]
+  ],
+  "USGGOOG": {
+   "Brakiyal pleksus: interskalen, supraklaviküler, infraklaviküler, aksiller": "interscalene supraclavicular infraclavicular axillary block ultrasound needle in-plane",
+   "Suprascapular sinir bloğu": "suprascapular nerve block ultrasound needle"
+  },
+  "USGFIG": {
+   "esp": [
+    [
+     "ESP, T4: needle advancement and spread under the ESM (Perioper Med 2022, Figure 1)",
+     "https://perioperativemedicinejournal.biomedcentral.com/articles/10.1186/s13741-022-00278-9/figures/1"
+    ],
+    [
+     "ESP, T12–L1: transverse processes and ESM (BMC Anesthesiol 2023, Figure 1)",
+     "https://bmcanesthesiol.biomedcentral.com/articles/10.1186/s12871-023-02271-1/figures/1"
+    ],
+    [
+     "ESP, T2–T3: needle and lifting of the ESM (JA Clin Rep 2023, Figure 1)",
+     "https://jaclinicalreports.springeropen.com/articles/10.1186/s40981-023-00641-9/figures/1"
+    ]
+   ],
+   "tap": [
+    [
+     "TAP: external oblique, internal oblique, transversus and needle tip (J Pain Res 2013, Figure 1)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704406/figure/f1-jpr-6-493"
+    ]
+   ],
+   "fib": [
+    [
+     "Fascia iliaca: POCUS approach, hip fracture (Radiol Case Rep 2023)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9925860"
+    ],
+    [
+     "Fascia iliaca compartment block, sonoanatomy (Radiopaedia)",
+     "https://radiopaedia.org/articles/fascia-iliaca-compartment-block-ultrasound"
+    ]
+   ],
+   "acb": [
+    [
+     "Adductor canal: sonoanatomy, perivascular spread, catheter (Ain-Shams J Anesthesiol 2020, Figure 2)",
+     "https://asja.springeropen.com/articles/10.1186/s42077-020-00101-x/figures/2"
+    ]
+   ],
+   "pvb": [
+    [
+     "Thoracic paravertebral: transverse and parasagittal scans, SCTL (Korean J Anesthesiol 2022, Figure 3)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9346276/figure/f3-kja-22138"
+    ],
+    [
+     "Before and after TPVB, displacement of the pleura (Insights Imaging 2021, Figure 1)",
+     "https://insightsimaging.springeropen.com/articles/10.1186/s13244-021-01151-x/figures/1"
+    ]
+   ],
+   "spinal": [
+    [
+     "Lumbar spine sagittal views, parasagittal oblique window (Korean J Anesthesiol 2020, review)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7724125"
+    ]
+   ],
+   "epidural": [
+    [
+     "Neuraxial ultrasound: parasagittal oblique and transverse views (Curr Anesthesiol Rep 2021)",
+     "https://link.springer.com/article/10.1007/s40140-021-00456-3"
+    ],
+    [
+     "Lumbar spine sagittal views (Korean J Anesthesiol 2020, review)",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7724125"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,1753 @@
+{
+ "_meta": {
+  "dosya": "kaynaklar",
+  "aciklama": "Source citations and links",
+  "surum": "1.6.0",
+  "tarih": "2026-12-03",
+  "hazirlayan": "Developer anesthesiologist (preparation and first check)",
+  "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
+  "kontrol_tarihi": "2026-12-03",
+  "durum": "onaylandı",
+  "not": "1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed)."
+ },
+ "data": {
+  "ESAIC": {
+   "t": "Joint ESAIC/ESRA guideline: regional anesthesia in patients taking antithrombotic drugs (Kietaibl et al., Eur J Anaesthesiol 2022;39(2):100–132)",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/34980845/"
+  },
+  "ASRA_NEURO": {
+   "t": "ASRA second practice advisory: neurological complications (Neal et al., Reg Anesth Pain Med 2015;40:401–430)",
+   "u": "https://doi.org/10.1097/AAP.0000000000000286"
+  },
+  "ASA_OSA": {
+   "t": "ASA practice guideline: perioperative management of patients with obstructive sleep apnea (Anesthesiology 2014;120:268–286)",
+   "u": "https://guidelinecentral.com/guideline/8780"
+  },
+  "NYS_SYS": {
+   "t": "NYSORA: Regional anesthesia and systemic disease (secondary source; last modified March 2026)",
+   "u": "https://nysora.com/regional-anesthesia/topics/sub-specialties/comorbidities/regional-anesthesia-systemic-disease/"
+  },
+  "NYS_AS": {
+   "t": "NYSORA: Aortic stenosis (secondary source; last modified June 2026)",
+   "u": "https://nysora.com/anesthesia/aortic-stenosis/"
+  },
+  "PRO": {
+   "mt_ma": {
+    "t": "Meta-analysis, Minerva Anestesiol 2025 (De Cassai et al.): M-TAPA in laparoscopic cholecystectomy, 6 studies (4 RCTs), 350 patients",
+    "u": "https://doi.org/10.23736/S0375-9393.24.18490-8"
+   },
+   "mt_li": {
+    "t": "Randomized trial, J Anesth 2023 (Güngör, Çiftçi et al.): M-TAPA and local infiltration, laparoscopic cholecystectomy, 60 patients",
+    "u": "https://doi.org/10.1007/s00540-022-03158-0"
+   },
+   "mt_eoib": {
+    "t": "Randomized trial, J Clin Med 2025 (Çiftçi, Alver et al.): M-TAPA and EOI block, laparoscopic cholecystectomy, 60 patients",
+    "u": "https://doi.org/10.3390/jcm14093050"
+   },
+   "mt_tapp": {
+    "t": "Randomized trial, Braz J Anesthesiol 2023 (Alver, Çiftçi et al.): M-TAPA after laparoscopic inguinal hernia (TAPP), 60 patients",
+    "u": "https://doi.org/10.1016/j.bjane.2023.05.001"
+   },
+   "mt_series": {
+    "t": "Case series, Turk J Anaesthesiol Reanim 2023 (Çiftçi et al.): M-TAPA, 5 patients, dermatome assessment",
+    "u": "https://doi.org/10.4274/TJAR.2022.221042"
+   },
+   "mt_derm": {
+    "t": "Observational study, Minerva Anestesiol 2024 (Genç, Tulgar et al.): sensory block spread of EOI and M-TAPA, 24 patients",
+    "u": "https://doi.org/10.23736/S0375-9393.24.18213-2"
+   },
+   "mt_lt": {
+    "t": "Case report, Minerva Anestesiol 2026 (Alver, Çiftçi et al.): pediatric liver transplantation, bilateral M-TAPA, 2 cases",
+    "u": "https://doi.org/10.23736/S0375-9393.26.20037-8"
+   },
+   "mt_lt2": {
+    "t": "Case report, Turk J Anaesthesiol Reanim 2026 (Akın et al.): M-TAPA + pectointercostal block in intensive care after simultaneous liver transplantation + CABG",
+    "u": "https://doi.org/10.4274/TJAR.2025.252133"
+   },
+   "tx_rev": {
+    "t": "Narrative review, Turk J Anaesthesiol Reanim 2026 (De Cassai et al.): regional techniques in liver and kidney transplantation",
+    "u": "https://doi.org/10.4274/TJAR.2026.262509"
+   },
+   "rifpb_rct": {
+    "t": "Randomized trial, Surg Endosc 2026 (Danışan et al.): rectointercostal fascial plane block, laparoscopic cholecystectomy, 77 patients",
+    "u": "https://doi.org/10.1007/s00464-026-12787-5"
+   },
+   "medipol": {
+    "t": "Case series, A A Pract 2024 (Çiftçi, Ömür et al.): Medipol combination (rectointercostal + pectointercostal), cardiac surgery, 15 cases",
+    "u": "https://doi.org/10.1213/XAA.0000000000001794"
+   },
+   "sps_tech": {
+    "t": "Technical report, Cureus 2023 (Tulgar, Çiftçi et al.): description of the SPSIP block, cadaver study and patient observations",
+    "u": "https://doi.org/10.7759/cureus.34582"
+   },
+   "sps_breast": {
+    "t": "Case series, Minerva Anestesiol 2023 (Çiftçi, Alver et al.): SPSIP block, breast surgery, 3 cases",
+    "u": "https://doi.org/10.23736/S0375-9393.23.17432-3"
+   },
+   "sps_card": {
+    "t": "Case series, Korean J Anesthesiol 2024 (Bilal, Çiftçi et al.): SPSIP block, minimally invasive cardiac surgery, 3 cases",
+    "u": "https://doi.org/10.4097/kja.23542"
+   },
+   "sps_vats": {
+    "t": "Letter to the editor, Minerva Anestesiol 2024 (Çiftçi, Alver et al.): SPSIP, thoracoscopic and shoulder surgery",
+    "u": "https://doi.org/10.23736/S0375-9393.23.17827-8"
+   },
+   "sps_scol": {
+    "t": "Case report, Minerva Anestesiol 2025 (Bilal, Çiftçi et al.): SPSIP + quadroiliac plane block, scoliosis surgery",
+    "u": "https://doi.org/10.23736/S0375-9393.24.18759-7"
+   },
+   "sps_riss": {
+    "t": "Case report, Minerva Anestesiol 2025 (Bilal, Çiftçi et al.): SPSIP + rhomboid intercostal block, sole anesthetic for scapular surgery",
+    "u": "https://doi.org/10.23736/S0375-9393.25.18863-9"
+   },
+   "liv_tap": {
+    "t": "Randomized trial, Reg Anesth Pain Med 2025 (Kang et al.): TAP block + intrathecal morphine in laparoscopic living donor hepatectomy (80 patients)",
+    "u": "https://doi.org/10.1136/rapm-2025-106943"
+   },
+   "liv_eoi": {
+    "t": "Randomized trial, J Clin Anesth 2025 (Sahin et al.): comparison of EOI and subcostal TAP block in living liver donors",
+    "u": "https://doi.org/10.1016/j.jclinane.2025.111971"
+   },
+   "liv_tx": {
+    "t": "Before-and-after study, Reg Anesth Pain Med 2023 (Assefi et al.): subcostal TAP block in liver transplantation (210 patients)",
+    "u": "https://doi.org/10.1136/rapm-2022-103705"
+   },
+   "rsb_tap": {
+    "t": "Randomized trial, BMC Anesthesiol 2024 (Yu et al.): single-puncture rectus sheath + TAP block in laparoscopic upper abdominal surgery (58 patients)",
+    "u": "https://doi.org/10.1186/s12871-024-02444-6"
+   },
+   "mtapa_gyn": {
+    "t": "Observational pilot, BMC Anesthesiol 2022 (Tanaka et al.): M-TAPA in open gynecological surgery (10 patients) and cadaver study",
+    "u": "https://doi.org/10.1186/s12871-022-01652-2"
+   },
+   "mtapa_rev": {
+    "t": "Scoping review, BMC Anesthesiol 2024 (Tanaka et al.): M-TAPA",
+    "u": "https://doi.org/10.1186/s12871-024-02878-y"
+   },
+   "nosrc": {
+    "t": "No source found (PubMed search, 18 November 2026)",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/"
+   },
+   "colo_open_ma": {
+    "t": "Viderman et al., Front Med 2021: TAP block in colorectal surgery, meta-analysis (8 RCTs, 615 patients; laparoscopic and open mixed; PubMed 35295183)",
+    "u": "https://doi.org/10.3389/fmed.2021.802039"
+   },
+   "hyst_nma": {
+    "t": "Tsai et al., Pain Physician 2022: single-injection regional techniques in total abdominal hysterectomy, network meta-analysis (36 RCTs; PubMed 36375182)",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/36375182/"
+   },
+   "shp": {
+    "t": "Salem et al., Medicina 2023: superior hypogastric plexus block in abdominal hysterectomy, meta-analysis (4 RCTs + 1 non-randomized, 210 patients)",
+    "u": "https://doi.org/10.3390/medicina59050893"
+   },
+   "tka": {
+    "t": "PROSPECT: total knee arthroplasty summary (2020)",
+    "u": "https://esraeurope.org/wp-content/uploads/2022/09/Summary-recommendations_TKA_2020-EN.pdf"
+   },
+   "hip": {
+    "t": "PROSPECT: hip fracture surgery summary (2023)",
+    "u": "https://esraeurope.org/wp-content/uploads/2024/03/Summary-recommendations_Hip-fracture-surgery_2023_EN.pdf"
+   },
+   "cs": {
+    "t": "PROSPECT: elective cesarean delivery, update (Crowe et al., Anaesthesia 2026;81:819–839, doi 10.1111/anae.70141)",
+    "u": "https://esraeurope.org/wp-content/uploads/2026/03/Summary-recommendations_Caesarean-section_EN.pdf"
+   },
+   "thor": {
+    "t": "PROSPECT: open thoracotomy 2025 (Lemoine et al., Anaesthesia 2026;81:541–555, doi 10.1111/anae.70123)",
+    "u": "https://esraeurope.org/?p=45328"
+   },
+   "vats": {
+    "t": "PROSPECT: video-assisted thoracoscopic surgery summary (2021)",
+    "u": "https://esraeurope.org/wp-content/uploads/2021/11/Summary-recommendations_VATS_2021_EN_FINAL.pdf"
+   },
+   "breast": {
+    "t": "PROSPECT: oncological breast surgery (Jacobs et al., Anaesthesia 2020;75:664–673; superseded by the 2026 update)",
+    "u": "https://esraeurope.org/wp-content/uploads/2020/04/Summary-recommendations_Breast-surgery_2019_English.pdf"
+   },
+   "chole": {
+    "t": "PROSPECT: laparoscopic cholecystectomy, update (Bourgeois et al., Eur J Anaesthesiol 2024;41:841–855, doi 10.1097/EJA.0000000000002047)",
+    "u": "https://esraeurope.org/wp-content/uploads/2024/08/Summary-recommendations_Lap-cholecystectomy-EN.pdf"
+   },
+   "hernia": {
+    "t": "PROSPECT: inguinal hernia repair summary (2019, open only)",
+    "u": "https://esraeurope.org/wp-content/uploads/2020/08/Summary-recommendations_Hernia-repair_2019_ENG.pdf"
+   },
+   "lhyst": {
+    "t": "PROSPECT: laparoscopic hysterectomy (Lirk et al., Reg Anesth Pain Med 2019;44:425–436, doi 10.1136/rapm-2018-100024)",
+    "u": "https://esraeurope.org/wp-content/uploads/2019/04/Summary-recommendations_Laparoscopic-hysterectomy-EN.pdf"
+   },
+   "prost": {
+    "t": "PROSPECT: radical prostatectomy, earlier summary (open and video-assisted; partly changed by the 2021 update)",
+    "u": "https://esraeurope.org/wp-content/uploads/2019/03/Summary-recommendations-Radical-Prostatectomy_ENG.pdf"
+   },
+   "breast26": {
+    "t": "PROSPECT: major oncological breast surgery, update (Desai et al., Anaesthesia 2026;81:1710–1730, doi 10.1111/anae.70313)",
+    "u": "https://esraeurope.org/wp-content/uploads/2026/08/Summary-recommendations_Oncological-breast-surgery-update_EN_FINAL.pdf"
+   },
+   "tha": {
+    "t": "PROSPECT: total hip arthroplasty, update (Carella et al., Anaesthesia 2026, doi 10.1111/anae.70299)",
+    "u": "https://esraeurope.org/wp-content/uploads/2026/07/Summary-recommendations_THA-update_EN_FINAL.pdf"
+   },
+   "colo": {
+    "t": "PROSPECT: laparoscopic colorectal surgery (Lirk et al., Eur J Anaesthesiol 2024;41:161-173; literature search January 2022)",
+    "u": "https://esraeurope.org/wp-content/uploads/2024/04/Summary-recommendations_Laparoscopic-colorectal-surgery_EN.pdf"
+   },
+   "aahks": {
+    "t": "AAHKS/ASRA/AAOS clinical practice guideline: regional nerve blocks in primary TKA (Fillingham et al., J Arthroplasty 2022;37:1691-1696)",
+    "u": "https://www.aahks.org/wp-content/uploads/2025/10/Regional-Nerve-Blocks-in-Primary-Total-Knee-Arthroplasty-AAHKS-Clinical-Practice-Guideline-003.pdf"
+   },
+   "ank_ananke": {
+    "t": "Randomized trial, Br J Anaesth 2021 (AnAnkle; Sort et al.): popliteal sciatic + saphenous block anesthesia versus spinal anesthesia in acute ankle fracture, 150 patients",
+    "u": "https://doi.org/10.1016/j.bja.2020.12.037"
+   },
+   "ank_saph": {
+    "t": "Randomized trial, Reg Anesth Pain Med 2018 (Bjørn et al.): adding saphenous block to popliteal sciatic in major ankle surgery, 18 patients",
+    "u": "https://doi.org/10.1097/AAP.0000000000000764"
+   },
+   "ank_cont_ma": {
+    "t": "Meta-analysis, BMC Musculoskelet Disord 2019 (Ma et al.): continuous versus single-shot popliteal sciatic block in foot and ankle surgery, 5 RCTs",
+    "u": "https://doi.org/10.1186/s12891-019-2822-7"
+   },
+   "ank_cont_rct": {
+    "t": "Randomized trial, J Orthop Trauma 2015 (Ding et al.): continuous versus single-shot popliteal sciatic block in ankle fracture, 50 patients",
+    "u": "https://doi.org/10.1097/BOT.0000000000000374"
+   },
+   "ank_adj": {
+    "t": "Randomized trial, Anesthesiology 2024 (Maagaard et al.): IV dexamethasone ± dexmedetomidine with popliteal + saphenous block, 120 patients",
+    "u": "https://doi.org/10.1097/ALN.0000000000004977"
+   },
+   "ank_sa_cohort": {
+    "t": "Retrospective cohort, Acta Anaesthesiol Scand 2021 (Lehto et al.): spinal versus general anesthesia in ankle fracture, 586 patients",
+    "u": "https://doi.org/10.1111/aas.13845"
+   },
+   "ank_sa_nsqip": {
+    "t": "Retrospective (NSQIP), J Foot Ankle Surg 2021 (Vora et al.): spinal versus general anesthesia in ankle ORIF, 4,205 matched patients",
+    "u": "https://doi.org/10.1053/j.jfas.2020.08.035"
+   },
+   "ank_comb_sr": {
+    "t": "Systematic review, J Foot Ankle Surg 2021 (Gianakos et al.): combined lower limb blocks in foot and ankle surgery, 28 studies",
+    "u": "https://doi.org/10.1053/j.jfas.2020.08.026"
+   },
+   "tib_acs_gl": {
+    "t": "Guideline, Anaesthesia 2021 (Association of Anaesthetists; Nathanson et al.): regional analgesia in lower leg trauma and the risk of acute compartment syndrome",
+    "u": "https://doi.org/10.1111/anae.15504"
+   },
+   "tib_sa_rct": {
+    "t": "Randomized trial, Acta Anaesthesiol Scand 2025 (Lehto et al.): spinal versus general anesthesia in tibial shaft fracture, compartment pressure, 50 patients",
+    "u": "https://doi.org/10.1111/aas.70111"
+   },
+   "tib_pnb_retro": {
+    "t": "Retrospective study, Injury 2024 (Ganta et al.): peripheral block versus general anesthesia for intramedullary nailing of low-energy tibial shaft fractures, 76 patients",
+    "u": "https://doi.org/10.1016/j.injury.2024.111636"
+   },
+   "ipack_ma": {
+    "t": "Meta-analysis, J Orthop 2026 (Vazquez et al.): IPACK block in TKA, 19 RCTs, 1,702 patients",
+    "u": "https://doi.org/10.1016/j.jor.2025.10.026"
+   },
+   "ipack_nma": {
+    "t": "Network meta-analysis, Arch Orthop Trauma Surg 2024 (Wang et al.): peripheral blocks in TKA, 30 studies",
+    "u": "https://doi.org/10.1007/s00402-024-05507-y"
+   },
+   "sps_dogan": {
+    "t": "Randomized trial, Braz J Anesthesiol 2025 (Doğan et al.): SPSIP and thoracic paravertebral block in VATS, 70 patients",
+    "u": "https://doi.org/10.1016/j.bjane.2025.844647"
+   },
+   "sps_avci": {
+    "t": "Randomized trial, Indian J Anaesth 2023 (Avcı et al.): SPSIP versus IV PCA alone in VATS, 24 patients",
+    "u": "https://doi.org/10.4103/ija.ija_589_23"
+   },
+   "sps_koksal": {
+    "t": "Randomized trial, BMC Anesthesiol 2025 (Köksal et al.): SPSIP versus standard analgesia in oncoplastic breast surgery, 60 patients",
+    "u": "https://doi.org/10.1186/s12871-025-03092-0"
+   },
+   "sps_arik": {
+    "t": "Randomized trial, BMC Anesthesiol 2025 (Arık et al.): SPSIP and ESP block in breast surgery, 50 patients",
+    "u": "https://doi.org/10.1186/s12871-025-03531-y"
+   },
+   "tsa26": {
+    "t": "PROSPECT, Anaesthesia 2026 (Mrazek et al.): pain management after total shoulder arthroplasty, 30 RCTs + 7 systematic reviews; single-shot interscalene block recommended, LIA an alternative",
+    "u": "https://doi.org/10.1111/anae.70427"
+   },
+   "prost21": {
+    "t": "PROSPECT: radical prostatectomy, update (Lemoine et al., Anaesth Crit Care Pain Med 2021;40:100922, doi 10.1016/j.accpm.2021.100922): TAP block is the first-choice regional technique in laparoscopic/robotic prostatectomy; IV lidocaine and wound infiltration in open surgery",
+    "u": "https://doi.org/10.1016/j.accpm.2021.100922"
+   },
+   "colo_open_pro": {
+    "t": "PROSPECT, Eur J Anaesthesiol 2024 (Uten et al.): open colorectal surgery update; thoracic epidural first choice, otherwise IV lidocaine, bilateral TAP or preperitoneal infusion",
+    "u": "https://doi.org/10.1097/EJA.0000000000001978"
+   },
+   "liv_pro": {
+    "t": "PROSPECT, Reg Anesth Pain Med 2021 (Dieu et al.): open liver resection; thoracic epidural or bilateral oblique subcostal TAP, 31 RCTs + 3 systematic reviews",
+    "u": "https://doi.org/10.1136/rapm-2020-101933"
+   },
+   "last_adv": {
+    "t": "Practice advisory, Reg Anesth Pain Med 2018 (ASRA; Neal et al.): local anesthetic systemic toxicity (LAST), third advisory",
+    "u": "https://doi.org/10.1097/AAP.0000000000000720"
+   },
+   "last_chk": {
+    "t": "Checklist, Reg Anesth Pain Med 2021 (ASRA; Neal et al.): LAST checklist, 2020 version",
+    "u": "https://doi.org/10.1136/rapm-2020-101986"
+   },
+   "la_maxdose": {
+    "t": "Review, Reg Anesth Pain Med 2004 (Rosenberg et al.): maximum recommended doses of local anesthetics, a multifactorial concept",
+    "u": "https://doi.org/10.1016/j.rapm.2004.08.003"
+   },
+   "lbl_bupi": {
+    "t": "Product information (US, DailyMed): Marcaine / Marcaine with Epinephrine (bupivacaine), 2026",
+    "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=67578b56-7540-487e-1fba-481255620e78"
+   },
+   "lbl_ropi": {
+    "t": "Product information (US, DailyMed): Naropin (ropivacaine), 2026",
+    "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a2f1f6d-026f-4f39-aee0-5b75b8eb5c02"
+   },
+   "lbl_ropi_eu": {
+    "t": "Product information (UK, eMC): ropivacaine 7.5 and 10 mg/mL",
+    "u": "https://www.medicines.org.uk/emc/medicine/7290"
+   },
+   "lbl_lido": {
+    "t": "Product information (Pfizer): lidocaine hydrochloride, maximum recommended doses",
+    "u": "https://pfizermedicalinformation.com/lidocaine/dosage-admin"
+   },
+   "oip": {
+    "t": "Observational study, Anesthesiology 2014 (Gadsden et al.): opening injection pressure and needle-nerve contact, US-guided interscalene block",
+    "u": "https://doi.org/10.1097/ALN.0000000000000133"
+   },
+   "sh_scb_ma1": {
+    "t": "Systematic review and meta-analysis, Anesth Analg 2020 (Hussain et al.): supraclavicular versus interscalene block for shoulder surgery, 15 studies, 1,065 patients",
+    "u": "https://doi.org/10.1213/ANE.0000000000004692"
+   },
+   "sh_scb_ma2": {
+    "t": "Systematic review and meta-analysis, Eur J Anaesthesiol 2019 (Schubert et al.): interscalene versus supraclavicular block for shoulder surgery, 12 studies",
+    "u": "https://doi.org/10.1097/EJA.0000000000000988"
+   },
+   "sh_hdp_ma": {
+    "t": "Systematic review and meta-analysis, J Clin Anesth 2025 (Oliver-Fornies et al.): hemidiaphragmatic paralysis after brachial plexus blocks for shoulder surgery, 28 RCTs",
+    "u": "https://doi.org/10.1016/j.jclinane.2025.111874"
+   },
+   "sh_nma26": {
+    "t": "Network meta-analysis, Am J Sports Med 2026 (Hurley et al.): nerve blocks in shoulder arthroscopy, 63 RCTs, 4,235 patients",
+    "u": "https://doi.org/10.1177/03635465261462708"
+   },
+   "sh_ccb_rct": {
+    "t": "Randomized trial, Korean J Anesthesiol 2025 (Lee et al.): costoclavicular versus interscalene block in shoulder surgery, hemidiaphragmatic paralysis, 66 patients",
+    "u": "https://doi.org/10.4097/kja.24595"
+   },
+   "sh_ccb_vol": {
+    "t": "Randomized trial, Korean J Anesthesiol 2024 (Jo et al.): 20 versus 40 mL costoclavicular block in arthroscopic shoulder surgery",
+    "u": "https://doi.org/10.4097/kja.23260"
+   },
+   "tka_ftb_ma": {
+    "t": "Meta-analysis, BMC Anesthesiol 2025 (Bai et al.): femoral triangle and adductor canal block in TKA, 6 RCTs, 452 patients",
+    "u": "https://doi.org/10.1186/s12871-025-03073-3"
+   },
+   "tka_gnb_ma": {
+    "t": "Systematic review and meta-analysis, Medicine 2025 (Chang et al.): genicular nerve block in TKA, 6 RCTs, 335 patients",
+    "u": "https://doi.org/10.1097/MD.0000000000044362"
+   },
+   "tka_nma24": {
+    "t": "Network meta-analysis, Arch Orthop Trauma Surg 2024 (Wang et al.): peripheral nerve blocks in TKA, 30 studies",
+    "u": "https://doi.org/10.1007/s00402-024-05507-y"
+   },
+   "cl_cpb_ma": {
+    "t": "Meta-analysis, Trauma Surg Acute Care Open 2026 (Mueed et al.): clavipectoral fascial plane block in clavicle fracture surgery, 6 RCTs, 320 patients",
+    "u": "https://doi.org/10.1136/tsaco-2025-002227"
+   },
+   "acl_nma23": {
+    "t": "Network meta-analysis, Anaesthesia 2023 (Hussain et al.): regional techniques in anterior cruciate ligament reconstruction, 57 RCTs, 4,069 patients",
+    "u": "https://doi.org/10.1111/anae.15873"
+   },
+   "acl_nma21": {
+    "t": "Network meta-analysis, Arthroscopy 2021 (Davey et al.): pain management after anterior cruciate ligament reconstruction, 74 RCTs",
+    "u": "https://doi.org/10.1016/j.arthro.2021.01.023"
+   },
+   "acl_nma26": {
+    "t": "Network meta-analysis, BMC Anesthesiol 2026 (Xu et al.): regional and local techniques in anterior cruciate ligament reconstruction, 31 studies, 2,470 patients",
+    "u": "https://doi.org/10.1186/s12871-026-04387-6"
+   },
+   "hv_pro26": {
+    "t": "PROSPECT update, Eur J Anaesthesiol 2026 (Wust et al.): pain management after hallux valgus repair, 17 RCTs + 7 systematic reviews",
+    "u": "https://doi.org/10.1097/EJA.0000000000002302"
+   },
+   "hv_pro20": {
+    "t": "PROSPECT, Reg Anesth Pain Med 2020 (Korwin-Kochanowska et al.): pain management after hallux valgus repair",
+    "u": "https://doi.org/10.1136/rapm-2020-101479"
+   },
+   "sp_pro21": {
+    "t": "PROSPECT, Eur Spine J 2021 (Peene et al.): pain management after laminectomy, 39 RCTs",
+    "u": "https://doi.org/10.1007/s00586-020-06661-8"
+   },
+   "sp_esp_ma": {
+    "t": "Systematic review and meta-analysis, J Clin Anesth 2022 (Oh et al.): ESP block in lumbar spine surgery, 12 RCTs, 665 patients",
+    "u": "https://doi.org/10.1016/j.jclinane.2022.110647"
+   },
+   "sp_esp_ma2": {
+    "t": "Systematic review and meta-analysis, World Neurosurg X 2024 (Muthu et al.): bilateral ESP block in lumbar spine surgery, 32 RCTs",
+    "u": "https://doi.org/10.1016/j.wnsx.2024.100360"
+   },
+   "sp_tlip_ma": {
+    "t": "Meta-analysis, Pain Physician 2021 (Hu et al.): TLIP block in lumbar spine surgery, 9 RCTs, 618 patients",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/34704718/"
+   },
+   "sp_esptlip": {
+    "t": "Meta-analysis, Global Spine J 2025 (Khor et al.): comparison of ESP and TLIP block in lumbar spine surgery, 5 RCTs, 432 patients",
+    "u": "https://doi.org/10.1177/21925682241266518"
+   },
+   "amp_ma": {
+    "t": "Systematic review and meta-analysis, J Vasc Surg 2023 (Mufarrih et al.): general versus regional anesthesia in lower limb amputation, 10 retrospective studies, 81,736 patients",
+    "u": "https://doi.org/10.1016/j.jvs.2022.10.005"
+   },
+   "amp_pnb": {
+    "t": "Retrospective study, J Pain Res 2026 (Onyewu et al.): peripheral nerve block in lower limb amputation, 179 patients",
+    "u": "https://doi.org/10.2147/JPR.S588924"
+   },
+   "ctr_walant": {
+    "t": "Systematic review and meta-analysis, J Orthop Surg Res 2026 (Chou et al.): WALANT in carpal tunnel release, 8 RCTs",
+    "u": "https://doi.org/10.1186/s13018-026-06974-2"
+   },
+   "la_rev18": {
+    "t": "Review, Local Reg Anesth 2018 (El-Boghdadly et al.): local anesthetic systemic toxicity, current perspectives (table of maximum recommended doses)",
+    "u": "https://doi.org/10.2147/LRA.S154512"
+   },
+   "sp_bupi": {
+    "t": "StatPearls, NCBI Bookshelf 2026 (McAllister and Patel): bupivacaine",
+    "u": "https://www.ncbi.nlm.nih.gov/books/NBK532883/"
+   },
+   "fs_nma25": {
+    "t": "Network meta-analysis, Medicine 2025 (Liu et al.): analgesic strategies before spinal in hip and femoral shaft fracture, 23 RCTs, 1,359 patients",
+    "u": "https://doi.org/10.1097/MD.0000000000044794"
+   },
+   "fs_fnb04": {
+    "t": "Randomized trial, Anesth Analg 2004 (Sia et al.): femoral nerve block versus IV fentanyl for spinal positioning in femoral shaft fracture, 20 patients",
+    "u": "https://doi.org/10.1213/01.ANE.0000134812.00471.44"
+   },
+   "dr_ra_ma": {
+    "t": "Meta-analysis, J Pers Med 2023 (Roh et al.): regional versus general anesthesia in distal radius fracture surgery, 4 RCTs, 248 patients",
+    "u": "https://doi.org/10.3390/jpm13111543"
+   },
+   "dr_walant": {
+    "t": "Systematic review and meta-analysis, Surgeon 2023 (Rigney et al.): WALANT, general and regional anesthesia in distal radius fixation, 6 studies, 410 patients",
+    "u": "https://doi.org/10.1016/j.surge.2022.01.006"
+   },
+   "fa_mid": {
+    "t": "Randomized trial, Clin Ther 2018 (Bao et al.): mid-forearm nerve block (ropivacaine 0.75%) in hand and wrist surgery, 30 patients",
+    "u": "https://doi.org/10.1016/j.clinthera.2018.04.018"
+   },
+   "ua_sel": {
+    "t": "Randomized trial, BMC Anesthesiol 2018 (Zhu et al.): selective nerve blocks in the arm versus axillary block, elbow motor function, 24 patients",
+    "u": "https://doi.org/10.1186/s12871-018-0584-7"
+   },
+   "aa_acb": {
+    "t": "Randomized trial, Medicine 2016 (Joe et al.): adductor canal or femoral nerve block + sciatic block in hindfoot and ankle surgery, 60 patients",
+    "u": "https://doi.org/10.1097/MD.0000000000005758"
+   }
+  },
+  "ASRA5SRC": {
+   "t": "ASRA evidence-based guideline, 5th edition (Kopp et al., Reg Anesth Pain Med 2025, PMID 39880411, doi 10.1136/rapm-2024-105766); the primary text could not be read",
+   "u": "https://pubmed.ncbi.nlm.nih.gov/39880411/"
+  },
+  "EGY": {
+   "t": "Egyptian Board of Anesthesia: guideline adapted from the ASRA 5th edition (\"Edition 2026\"); the text from which the numbers on the page were read, not the primary source",
+   "u": "https://lms.ehc.gov.eg/lms/mod/book/tool/print/index.php?id=742"
+  },
+  "GIST": {
+   "t": "Gist, Regional Anesthesia Updates 2026 (CU Anschutz presentation): DOACs and level thresholds",
+   "u": "https://medschool.cuanschutz.edu/docs/librariesprovider54/conferences-courses/regional-anesthesia-updates---gist.pdf?sfvrsn=8eaba5b4_0"
+  },
+  "NYSDOAC": {
+   "t": "NYSORA: DOAC management (summary of the ASRA 2025 update)",
+   "u": "https://nysora.com/education-news/managing-doacs-for-neuraxial-and-nerve-block-procedures/"
+  },
+  "PMCLLM": {
+   "t": "PMC13481510: antithrombotic guideline adherence study (ASRA 2025 level thresholds)",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13481510/"
+  },
+  "ESRANEWS": {
+   "t": "ESRA newsletter: introduction of the ASRA 5th edition (terminology change; no numbers)",
+   "u": "https://esraeurope.org/newsletter/article-posts/block-and-load-the-asras-regional-anesthesia-in-the-patient-receiving-antithrombotic-or-thrombolytic-therapy-5th-edition/"
+  },
+  "GRKSRC": {
+   "gk_chole": [
+    "Comparative study, Ulus Travma Acil Cerrahi Derg 2025 (Manıcı et al.; senior author Gürkan): ESP and rectus sheath block, laparoscopic cholecystectomy",
+    "https://doi.org/10.14744/tjtes.2024.77756"
+   ],
+   "gk_vats_rib": [
+    "Randomized trial, Diagnostics 2024 (Manici et al.; Gürkan co-author): rhomboid intercostal block and paravertebral block, VATS",
+    "https://doi.org/10.3390/diagnostics14192129"
+   ],
+   "gk_vats_sps": [
+    "Randomized trial, J Cardiothorac Vasc Anesth 2026 (Manici et al.; senior author Gürkan): paravertebral block and SPSIP, VATS, 60 patients",
+    "https://doi.org/10.1053/j.jvca.2026.06.023"
+   ],
+   "gk_prost": [
+    "Randomized trial, Medicine 2024 (Coşarcan et al.; Gürkan co-author): rectus sheath block, robot-assisted prostatectomy",
+    "https://doi.org/10.1097/MD.0000000000037975"
+   ],
+   "gk_gyn": [
+    "Retrospective study, Medicine 2024 (Manici et al.; senior author Gürkan): rectus sheath block, robotic gynecological surgery",
+    "https://doi.org/10.1097/MD.0000000000040176"
+   ],
+   "gk_riup": [
+    "Case observation, Minerva Anestesiol 2026 (Mendes et al.; senior author Gürkan): bilateral rectointercostal plane block, midline upper abdominal laparotomy",
+    "https://doi.org/10.23736/S0375-9393.25.19622-3"
+   ],
+   "gk_bypass": [
+    "Case report, A A Pract 2025 (Mendes et al.; senior author Gürkan): rectointercostal block, gastric bypass",
+    "https://doi.org/10.1213/XAA.0000000000002100"
+   ],
+   "gk_tep": [
+    "Minerva Anestesiol 2026 (Mendes et al.; senior author Gürkan): rectointercostal plane block, preperitoneal eTEP umbilical hernia repair",
+    "https://doi.org/10.23736/S0375-9393.25.19781-2"
+   ],
+   "gk_wilms": [
+    "Case report, Minerva Anestesiol 2026 (Gökkaya et al.; senior author Gürkan): catheter rectointercostal block, pediatric right nephrectomy",
+    "https://doi.org/10.23736/S0375-9393.26.19969-6"
+   ],
+   "gk_nefr": [
+    "Randomized trial, Minerva Anestesiol 2024 (Özkalayci et al.; senior author Gürkan): ESP block, hand-assisted laparoscopic donor nephrectomy",
+    "https://doi.org/10.23736/S0375-9393.23.17706-6"
+   ],
+   "gk_donor": [
+    "Transplant Proc 2023 (Akbulut et al.; senior author Gürkan): anesthetic management in laparoscopic donor hepatectomy",
+    "https://doi.org/10.1016/j.transproceed.2023.01.033"
+   ],
+   "gk_cabg": [
+    "Turk Gogus Kalp Damar Cerrahisi Derg 2023 (Darçın et al.; senior author Gürkan): effect of ESP block on arterial grafts in CABG",
+    "https://doi.org/10.5606/tgkdc.dergisi.2023.24089"
+   ],
+   "gk_breast": [
+    "Case report, Turk J Anaesthesiol Reanim 2023 (Gürkan et al.): multiple chest wall blocks in awake breast surgery",
+    "https://doi.org/10.4274/TJAR.2023.231472"
+   ],
+   "gk_flail": [
+    "Case report, A A Pract 2026 (Gorgulu et al.; senior author Gürkan): parasternal intercostal block catheter, flail chest",
+    "https://doi.org/10.1213/XAA.0000000000002132"
+   ],
+   "gk_hsp": [
+    "Randomized trial, Medicine 2026 (Dogan et al.; senior author Gürkan): repeated suprascapular nerve block, hemiplegic shoulder pain",
+    "https://doi.org/10.1097/MD.0000000000047547"
+   ],
+   "gk_sa": [
+    "Case report, Agri 2023 (Yörükoğlu et al.; Gürkan co-author): suprascapular and axillary block, shoulder arthroplasty",
+    "https://doi.org/10.14744/agri.2021.77527"
+   ],
+   "gk_fshd": [
+    "Case series, A A Pract 2023 (Gürkan et al.): ESP block, scapulothoracic arthrodesis",
+    "https://doi.org/10.1213/XAA.0000000000001662"
+   ],
+   "gk_dsn": [
+    "Case report, A A Pract 2024 (Gürkan et al.): dorsal scapular and long thoracic nerve block",
+    "https://doi.org/10.1213/XAA.0000000000001765"
+   ],
+   "gk_spr": [
+    "Case report, Agri 2025 (Gürkan et al.): ESP block, Sprengel deformity",
+    "https://doi.org/10.14744/agri.2022.55631"
+   ],
+   "gk_sesp": [
+    "Case report, Agri 2026 (Manici et al.; senior author Gürkan): sacral ESP block, coccygectomy",
+    "https://doi.org/10.5606/agri.2026.47"
+   ],
+   "gk_2in1": [
+    "Minerva Anestesiol 2025 (Mendes et al.; senior author Gürkan): two-in-one block, congenital hip dysplasia",
+    "https://doi.org/10.23736/S0375-9393.25.19381-4"
+   ],
+   "gk_hip": [
+    "Case report, Turk J Anaesthesiol Reanim 2024 (Manici et al.; senior author Gürkan): lumbar-sacral plexus block, hip fracture",
+    "https://doi.org/10.4274/TJAR.2024.231471"
+   ],
+   "gk_scalp": [
+    "Case report, A A Pract 2025 (Mendes et al.; senior author Gürkan): forehead excision with scalp nerve blocks",
+    "https://doi.org/10.1213/XAA.0000000000002039"
+   ],
+   "gk_rev1": [
+    "Narrative review, J Anesth Analg Crit Care 2025 (Dost et al.; Gürkan co-author): chest wall fascial plane blocks",
+    "https://doi.org/10.1186/s44158-025-00328-w"
+   ],
+   "gk_rev2": [
+    "Narrative review, Saudi J Anaesth 2025 (Tulgar et al.; senior author Gürkan): fascial plane blocks as the main anesthetic",
+    "https://doi.org/10.4103/sja.sja_844_24"
+   ],
+   "gk_rev3": [
+    "Narrative review, Agri 2026 (Erdoğan et al.; senior author Gürkan): regional anesthesia in shoulder surgery",
+    "https://doi.org/10.5606/agri.2026.196"
+   ],
+   "gk_rev4": [
+    "Narrative review, J Int Med Res 2026 (Ahiskalioglu et al.; senior author Gürkan): diaphragm-sparing shoulder anesthesia",
+    "https://doi.org/10.1177/03000605261492573"
+   ],
+   "gk_tek": [
+    "Commentary, Minerva Anestesiol 2025 (Mendes et al.; senior author Gürkan): infraspinatus-teres minor interfascial block",
+    "https://doi.org/10.23736/S0375-9393.25.19331-0"
+   ],
+   "gk_ed": [
+    "Opinion article, Turk J Anaesthesiol Reanim 2023 (Gürkan et al.): Future of Regional Anaesthesia: A Block for Everyone",
+    "https://doi.org/10.5152/TJAR.2023.22101"
+   ],
+   "gk_p31280100": [
+    "J Clin Anesth 2020 (Gürkan et al.): Erector spinae plane block and thoracic paravertebral block for breast surgery compared to IV-morphine: A rand",
+    "https://doi.org/10.1016/j.jclinane.2019.06.036"
+   ],
+   "gk_p29980005": [
+    "J Clin Anesth 2018 (Gürkan et al.): Ultrasound guided erector spinae plane block reduces postoperative opioid consumption following breast surgery",
+    "https://doi.org/10.1016/j.jclinane.2018.06.033"
+   ],
+   "gk_p31736025": [
+    "Agri 2019 (Aksu et al.; senior author Gürkan): Analgesic effect of the bi-level injection erector spinae plane block after breast surgery: A randomized contr",
+    "https://doi.org/10.14744/agri.2019.61687"
+   ],
+   "gk_p32536425": [
+    "Braz J Anesthesiol 2020 (Kuş et al.; senior author Gürkan): [The effect of thoracic paravertebral block on seroma reduction in breast surgery - a randomized controlled tr",
+    "https://doi.org/10.1016/j.bjan.2019.12.015"
+   ],
+   "gk_p28631050": [
+    "J Clin Monit Comput 2018 (Dundar et al.; Gürkan co-author): Analgesia nociception index (ani) monitoring in patients with thoracic paravertebral block: a randomized contr",
+    "https://doi.org/10.1007/s10877-017-0036-9"
+   ],
+   "gk_p26356102": [
+    "Agri 2015 (Kuş et al.; Gürkan co-author): [Our ultrasound-guided paravertebral block experiences in thoracic surgery]",
+    "https://doi.org/10.5505/agri.2015.59885"
+   ],
+   "gk_p33927930": [
+    "Cureus 2021 (Coşarcan et al.; Gürkan co-author): Analgesic Effect of Dual Injection Technique for the Erector Spinae Plane Block in Beating Heart Coronary By-P",
+    "https://doi.org/10.7759/cureus.14122"
+   ],
+   "gk_p33751203": [
+    "J Anesth 2021 (Yörükoğlu et al.; senior author Gürkan): Erector spinae block for postoperative pain management in lumbar disc hernia repair",
+    "https://doi.org/10.1007/s00540-021-02920-0"
+   ],
+   "gk_p35703518": [
+    "Eurasian J Med 2022 (Selvi et al.; senior author Gürkan): Quadrant and Dermatomal Analysis of Sensorial Block in Ultrasound- Guided Erector Spinae Plane Block",
+    "https://doi.org/10.5152/eurasianjmed.2022.21151"
+   ],
+   "gk_p33061562": [
+    "Local Reg Anesth 2020 (Tulgar et al.; senior author Gürkan): Anesthetic Techniques: Focus on Lumbar Erector Spinae Plane Block",
+    "https://doi.org/10.2147/LRA.S233274"
+   ],
+   "gk_p31695476": [
+    "J Pain Res 2019 (Tulgar et al.; senior author Gürkan): Efficacy of bilateral erector spinae plane block in the management of pain: current insights",
+    "https://doi.org/10.2147/JPR.S182128"
+   ],
+   "gk_p34671963": [
+    "Agri 2021 (Coşarcan et al.; senior author Gürkan): [Ultrasound guided thoracic wall blocks]",
+    "https://doi.org/10.14744/agri.2021.43827"
+   ],
+   "gk_p31326113": [
+    "Braz J Anesthesiol 2019 (Aksu, Gürkan): [Do we still need central blocks while we have erector spinae plane block? Case of 2.5 month old infant]",
+    "https://doi.org/10.1016/j.bjan.2018.12.008"
+   ],
+   "gk_p31602352": [
+    "Cureus 2019 (Aksu, Gurkan): Defining the Indications and Levels of Erector Spinae Plane Block in Pediatric Patients: A Retrospective Study",
+    "https://doi.org/10.7759/cureus.5348"
+   ],
+   "gk_p30851499": [
+    "J Clin Anesth 2019 (Aksu et al.; senior author Gürkan): Erector Spinae Plane Block vs Quadratus Lumborum Block for pediatric lower abdominal surgery: A double blinded",
+    "https://doi.org/10.1016/j.jclinane.2019.03.006"
+   ],
+   "gk_p28759502": [
+    "Reg Anesth Pain Med 2017 (Öksüz et al.; Gürkan co-author): Quadratus Lumborum Block Versus Transversus Abdominis Plane Block in Children Undergoing Low Abdominal Surgery",
+    "https://doi.org/10.1097/AAP.0000000000000645"
+   ],
+   "gk_p31736019": [
+    "Agri 2019 (Gürkan et al.): [Quadratus lumborum block for both cholecystectomy and right-sided nephrectomy]",
+    "https://doi.org/10.5505/agri.2017.24392"
+   ],
+   "gk_p31736020": [
+    "Agri 2019 (Öksüz et al.; Gürkan co-author): Ultrasound-guided quadratus lumborum block for postoperative analgesia in a pediatric patient",
+    "https://doi.org/10.5505/agri.2017.05935"
+   ],
+   "gk_p27033707": [
+    "J Clin Monit Comput 2017 (Gürkan et al.): One operator's experience of ultrasound guided lumbar plexus block for paediatric hip surgery",
+    "https://doi.org/10.1007/s10877-016-9869-x"
+   ],
+   "gk_p40454702": [
+    "A A Pract 2025 (Mendes et al.; senior author Gürkan): Sacral Erector Spinae Plane Block for Hypospadias Surgery in a Patient With Denys-Drash Syndrome: A Case Repor",
+    "https://doi.org/10.1213/XAA.0000000000001989"
+   ],
+   "gk_p30992405": [
+    "Reg Anesth Pain Med 2019 (Aksu, Gürkan): Suprainguinal fascia iliaca block for pediatric hip surgeries",
+    "https://doi.org/10.1136/rapm-2019-100520"
+   ],
+   "gk_p37052159": [
+    "Agri 2023 (Gürkan et al.): Suprainguinal fascia iliaca block for distal femur tumor surgery",
+    "https://doi.org/10.14744/agri.2022.37029"
+   ],
+   "gk_p36301290": [
+    "Turk J Anaesthesiol Reanim 2022 (Gürkan et al.): Lumbar Plexus Block Performance for Femur Fracture for a Hamamy Syndrome Patient",
+    "https://doi.org/10.5152/TJAR.2022.21095"
+   ],
+   "gk_p24481582": [
+    "Agri 2014 (Salvız et al.; Gürkan co-author): Ultrasound-guided psoas compartment block and general anesthesia for arthroscopic knee surgery: a case report",
+    "https://doi.org/10.5505/agri.2014.30633"
+   ],
+   "gk_p30995327": [
+    "Agri 2019 (Tor Kılıç, Gürkan): [Hematoma of thight as popliteal block complication]",
+    "https://doi.org/10.5505/agri.2017.35693"
+   ],
+   "gk_p27225611": [
+    "Agri 2016 (Aksu et al.; Gürkan co-author): [Ultrasound-guided obturator block experience from past year at Kocaeli University Hospital]",
+    "https://doi.org/10.5505/agri.2015.02360"
+   ],
+   "gk_p31276108": [
+    "Turk J Anaesthesiol Reanim 2019 (Gürkan et al.): The Effect of Ibuprofen on Postoperative Opioid Consumption Following Total Hip Replacement Surgery",
+    "https://doi.org/10.5152/TJAR.2018.48265"
+   ],
+   "gk_p36847326": [
+    "Turk J Anaesthesiol Reanim 2023 (Manici et al.; senior author Gürkan): Anterior Approach to Suprascapular Nerve Block Provides Effective Analgesia for Shoulder Pain Following Thorac",
+    "https://doi.org/10.5152/TJAR.2023.21502"
+   ],
+   "gk_p36514616": [
+    "Cureus 2022 (Coşarcan et al.; Gürkan co-author): The Minimum Effective Analgesic Volume of 0.5% Bupivacaine for Ultrasound-Guided Anterior Suprascapular Nerve ",
+    "https://doi.org/10.7759/cureus.31350"
+   ],
+   "gk_p36567542": [
+    "Acta Orthop Traumatol Turc 2022 (Doğan et al.; Gürkan co-author): Comparison of anterior suprascapular nerve block versus interscalane nerve block in terms of diaphragm paralys",
+    "https://doi.org/10.5152/j.aott.2022.22044"
+   ],
+   "gk_p34476141": [
+    "Cureus 2021 (Coşarcan et al.; Gürkan co-author): Could Interscalene Block Possibly be Protective Against Cerebral Ischemia During Shoulder Surgery in a Beach C",
+    "https://doi.org/10.7759/cureus.16773"
+   ],
+   "gk_p37493484": [
+    "Agri 2023 (Karakaya et al.; senior author Gürkan): [Infraclavicular block for elbow surgery in a patient with pneumonectomy: Case report]",
+    "https://doi.org/10.14744/agri.2021.68726"
+   ],
+   "gk_p36511498": [
+    "Turk J Anaesthesiol Reanim 2022 (Gürkan et al.): Regional Anaesthesia in the Post-COVID Era",
+    "https://doi.org/10.5152/TJAR.2022.21433"
+   ],
+   "gk_p25551815": [
+    "Agri 2014 (Gürkan et al.): Ultrasound-guided infraclavicular and sciatic block for a patient who had surgery simultaneously for syndactil",
+    "https://doi.org/10.5505/agri.2014.50490"
+   ],
+   "gk_p28111732": [
+    "Agri 2016 (Yanal et al.; Gürkan co-author): Awake hand surgery under ultrasound-guided infraclavicular block is possible for cooperative children",
+    "https://doi.org/10.5505/agri.2015.09327"
+   ],
+   "gk_p23549315": [
+    "Acta Orthop Traumatol Turc 2013 (Acar et al.; Gürkan co-author): Coracoid versus lateral sagittal infraclavicular block",
+    "https://doi.org/10.3944/aott.2013.2615"
+   ],
+   "gk_p23364778": [
+    "Agri 2012 (Gürkan et al.): [Comparison of ultrasound-guided supraclavicular and infraclavicular approaches for brachial plexus blockade]",
+    "https://doi.org/10.5505/agri.2012.38247"
+   ],
+   "gk_p23397432": [
+    "J Clin Monit Comput 2013 (Kus et al.; Gürkan co-author): Usefulness of perfusion index to detect the effect of brachial plexus block",
+    "https://doi.org/10.1007/s10877-013-9439-4"
+   ],
+   "gk_p34874137": [
+    "Minerva Anestesiol 2021 (Karakaya et al.; senior author Gürkan): Assessment of sciatic nerve block success with elastography: new perspective for the nerve blocks",
+    "https://doi.org/10.23736/S0375-9393.21.15819-5"
+   ],
+   "gk_p25344881": [
+    "J Clin Monit Comput 2015 (Gürkan et al.): Ultrasound guided bilateral cervical plexus block reduces postoperative opioid consumption following thyroid s",
+    "https://doi.org/10.1007/s10877-014-9635-x"
+   ],
+   "gk_p32297963": [
+    "Agri 2020 (Türkyılmaz et al.; senior author Gürkan): [Superficial cervical plexus block in ear surgery: A case report]",
+    "https://doi.org/10.5505/agri.2018.45762"
+   ],
+   "gk_p31433895": [
+    "Paediatr Anaesth 2019 (Aksu et al.; senior author Gürkan): Ultrasound-guided dorsal penile nerve block vs neurostimulator-guided pudendal nerve block in children undergo",
+    "https://doi.org/10.1111/pan.13727"
+   ],
+   "gk_p26822137": [
+    "Can J Anaesth 2016 (Gürkan et al.): Ultrasonography-guided penile block for adult penile surgery",
+    "https://doi.org/10.1007/s12630-016-0596-z"
+   ],
+   "gk_p32789823": [
+    "Agri 2020 (Cesur et al.; Gürkan co-author): [Surgical anesthesia using ultrasound-guided penile nerve block for adult hemophilia patient]",
+    "https://doi.org/10.5505/agri.2018.27676"
+   ],
+   "gk_p29738062": [
+    "Agri 2018 (Türkyılmaz et al.; Gürkan co-author): [Ultrasound-guided penile nerve block for pediatric hypospadias surgery]",
+    "https://doi.org/10.5505/agri.2016.70446"
+   ],
+   "gk_p24264554": [
+    "Agri 2013 (Balaban et al.; Gürkan co-author): Monoplegia after combined spinal epidural anesthesia",
+    "https://doi.org/10.5505/agri.2013.48568"
+   ],
+   "gk_p39431676": [
+    "Agri 2024 (Manici et al.; senior author Gürkan): Cranial nerve palsies following neuraxial blocks",
+    "https://doi.org/10.14744/agri.2024.69345"
+   ],
+   "gk_p41733562": [
+    "Minerva Anestesiol 2026 (Erdoğan et al.; senior author Gürkan): Comparison of two epidural space identification methods in orthopedic surgery: spring-loaded syringe versus lo",
+    "https://doi.org/10.23736/S0375-9393.26.19916-7"
+   ],
+   "gk_p12456454": [
+    "Anesth Analg 2002 (Gürkan et al.): Prophylactic ondansetron reduces the incidence of intrathecal fentanyl-induced pruritus",
+    "https://doi.org/10.1097/00000539-200212000-00054"
+   ],
+   "gk_p16952814": [
+    "Reg Anesth Pain Med 2006 (Gürkan et al.): Effect of preoperative epidural morphine administration on desflurane requirements during gynecologic surgery",
+    "https://doi.org/10.1016/j.rapm.2006.03.010"
+   ],
+   "gk_p28439439": [
+    "Turk J Anaesthesiol Reanim 2017 (Gürkan et al.): Fascial Plane Blocks in Regional Anaesthesia and New Approaches",
+    "https://doi.org/10.5152/TJAR.2017.040401"
+   ],
+   "gk_p36283714": [
+    "Reg Anesth Pain Med 2022 (Ashken et al.; Gürkan co-author): Recommendations for anatomical structures to identify on ultrasound for the performance of intermediate and ad",
+    "https://doi.org/10.1136/rapm-2022-103738"
+   ],
+   "gk_p42664388": [
+    "Turk J Anaesthesiol Reanim 2026 (De Cassai et al.; senior author Gürkan): Regional Anaesthesia Techniques in Liver and Kidney Transplantation: A Narrative Review in Donors and Recipien",
+    "https://doi.org/10.4274/TJAR.2026.262509"
+   ],
+   "gk_p36625187": [
+    "Agri 2023 (Araz et al.; Gürkan co-author): Artificial-coloring in ultrasound-guided regional anesthesia",
+    "https://doi.org/10.14744/agri.2021.25826"
+   ],
+   "gk_p38239125": [
+    "Agri 2024 (Manici et al.; senior author Gürkan): Rib tip technique (RTT) to rhomboid block: A novel approach",
+    "https://doi.org/10.14744/agri.2023.39112"
+   ],
+   "gk_p39869533": [
+    "Anesth Analg 2025 (Gürkan et al.): Anatomical Variation of the Interscalene Brachial Plexus Block: Clinical Importance and Alternative Approach",
+    "https://doi.org/10.1213/ANE.0000000000007393"
+   ],
+   "gk_p25205412": [
+    "Agri 2014 (Gürkan et al.): [Changing trends and regional anesthesia practices in Turkey]",
+    "https://doi.org/10.5505/agri.2014.26056"
+   ],
+   "gk_p37587728": [
+    "Turk J Anaesthesiol Reanim 2023 (Tulgar et al.; senior author Gürkan): Social Media Use Amongst Regional Anaesthesia and Pain Practitioners and Residents: Standardization and Ethica",
+    "https://doi.org/10.4274/TJAR.2023.231211"
+   ],
+   "gk_p41116734": [
+    "Turk J Anaesthesiol Reanim 2026 (Söğüt et al.; senior author Gürkan): Current Trends in Anaesthesia Monitoring: A Survey Study",
+    "https://doi.org/10.4274/TJAR.2025.251987"
+   ],
+   "gk_p36511494": [
+    "Turk J Anaesthesiol Reanim 2022 (Selvi et al.; senior author Gürkan): Translation and Validation of the Turkish Version of the Quality of Postoperative Recovery Score QoR-15: A Mul",
+    "https://doi.org/10.5152/TJAR.2022.21417"
+   ],
+   "gk_p38994752": [
+    "Turk J Anaesthesiol Reanim 2024 (Manici et al.; Gürkan co-author): The Ventilatory Changes of Pediatric Peroral Endoscopic Myotomy Patients",
+    "https://doi.org/10.4274/TJAR.2024.241609"
+   ],
+   "gk_p38414151": [
+    "Turk J Anaesthesiol Reanim 2024 (Söğüt et al.; senior author Gürkan): Visual Evaluation of Plethysmographic Waveforms: Introducing the Simple Systolic Ratio as an Indicator of Flui",
+    "https://doi.org/10.4274/TJAR.2024.231452"
+   ],
+   "gk_p38863292": [
+    "Ulus Travma Acil Cerrahi Derg 2024 (Manici et al.; Gürkan co-author): Anesthesiological and surgical perspectives on using 8 mmHg versus 12 mmHg pneumoperitoneum pressures during r",
+    "https://doi.org/10.14744/tjtes.2024.78617"
+   ],
+   "gk_p23417581": [
+    "J Clin Monit Comput 2013 (Berk et al.; Gürkan co-author): Ultrasound-guided radial arterial cannulation: long axis/in-plane versus short axis/out-of-plane approaches?",
+    "https://doi.org/10.1007/s10877-013-9437-6"
+   ],
+   "gk_p12641684": [
+    "Paediatr Anaesth 2003 (Gürkan et al.): Effects of halothane and sevoflurane on QT dispersion in paediatric patients",
+    "https://doi.org/10.1046/j.1460-9592.2003.01041.x"
+   ],
+   "gk_p16930785": [
+    "Br J Oral Maxillofac Surg 2007 (Garip et al.; Gürkan co-author): A comparison of midazolam and midazolam with remifentanil for patient-controlled sedation during operations on",
+    "https://doi.org/10.1016/j.bjoms.2006.06.002"
+   ],
+   "gk_p16598973": [
+    "J Pediatr Ophthalmol Strabismus 2006 (Karabas et al.; Gürkan co-author): Probing for nasolacrimal duct obstruction using intranasal midazolam sedation as an alternative to general ane",
+    "https://doi.org/10.3928/0191-3913-20060301-05"
+   ],
+   "gk_p27366393": [
+    "Turk J Anaesthesiol Reanim 2014 (Aksu et al.; Gürkan co-author): Survey on Postoperative Hypothermia Incidence In Operating Theatres of Kocaeli University",
+    "https://doi.org/10.5152/TJAR.2014.15010"
+   ],
+   "gk_p27366424": [
+    "Turk J Anaesthesiol Reanim 2014 (Kuş et al.; Gürkan co-author): The Role of Preoperative Evaluation for Congenital Methemoglobinemia",
+    "https://doi.org/10.5152/TJAR.2014.82335"
+   ],
+   "gk_p39145586": [
+    "A A Pract 2024 (Gürkan et al.): In Response",
+    "https://doi.org/10.1213/XAA.0000000000001836"
+   ],
+   "gk_p32179624": [
+    "Reg Anesth Pain Med 2020 (Coşarcan et al.; Gürkan co-author): Response to comments on our letter",
+    "https://doi.org/10.1136/rapm-2020-101352"
+   ],
+   "gk_p33486316": [
+    "J Clin Anesth 2021 (Gürkan et al.): Rhomboid intercostal block for scapulothoracic arthrodesis",
+    "https://doi.org/10.1016/j.jclinane.2021.110168"
+   ],
+   "gk_p32665453": [
+    "Reg Anesth Pain Med 2021 (Coşarcan et al.; Gürkan co-author): Anterior suprascapular block may not avoid diaphragmatic paralysis",
+    "https://doi.org/10.1136/rapm-2020-101714"
+   ],
+   "gk_p31729011": [
+    "Acta Anaesthesiol Scand 2020 (Coşarcan et al.; Gürkan co-author): Targeted modification of erector spinae plane block",
+    "https://doi.org/10.1111/aas.13508"
+   ],
+   "gk_p35193970": [
+    "Reg Anesth Pain Med 2022 (Ahmed et al.; Gürkan co-author): Recommendations for effective documentation in regional anesthesia: an expert panel Delphi consensus",
+    "https://doi.org/10.1136/rapm-2021-103136"
+   ],
+   "gk_p35384003": [
+    "J Ultrasound Med 2023 (Tulgar et al.; senior author Gürkan): Incidentally Identified Posterior Intercostal Artery on the Interfascial Plane Between Transverse Pr",
+    "https://doi.org/10.1002/jum.15986"
+   ],
+   "gk_p32522864": [
+    "Reg Anesth Pain Med 2021 (Coşarcan et al.; Gürkan co-author): Time for reappraisal: in the light of scientific data",
+    "https://doi.org/10.1136/rapm-2020-101712"
+   ],
+   "gk_p33011667": [
+    "J Clin Anesth 2021 (Manici et al.; senior author Gürkan): Rhomboid block contributes to relieving postoperative thoracotomy pain",
+    "https://doi.org/10.1016/j.jclinane.2020.110075"
+   ],
+   "gk_p33199377": [
+    "Reg Anesth Pain Med 2021 (Gürkan et al.): Erector spinae plane block RIP block or not?",
+    "https://doi.org/10.1136/rapm-2020-102195"
+   ],
+   "gk_p33568503": [
+    "Reg Anesth Pain Med 2021 (Tulgar et al.; senior author Gürkan): Lumbar erector spinae plane block: a miracle or self-persuasion?",
+    "https://doi.org/10.1136/rapm-2020-102336"
+   ],
+   "gk_p33011669": [
+    "J Clin Anesth 2021 (Gürkan et al.): Bilateral rhomboid block may provide complete pain relief following bilateral breast surgery",
+    "https://doi.org/10.1016/j.jclinane.2020.110064"
+   ],
+   "gk_p31857373": [
+    "Reg Anesth Pain Med 2020 (Coşarcan et al.; senior author Gürkan): Superior costotransverse ligament is the main actor in permeability between the layers? Target-speci",
+    "https://doi.org/10.1136/rapm-2019-101031"
+   ],
+   "gk_p31672784": [
+    "Reg Anesth Pain Med 2020 (Özkalaycı et al.; Gürkan co-author): Erector spinae plane block for peroral endoscopic myotomy analgesia in pediatric patients",
+    "https://doi.org/10.1136/rapm-2019-101005"
+   ],
+   "gk_p32120193": [
+    "J Clin Anesth 2020 (Kuş et al.; senior author Gürkan): Response to Dr. Hamilton regarding the concerns about anatomical nomenclature of erector spinae plan",
+    "https://doi.org/10.1016/j.jclinane.2020.109756"
+   ],
+   "gk_p41380956": [
+    "J Shoulder Elbow Surg 2026 (Dogan et al.; senior author Gürkan): Letter to the Editor regarding Burns et al: \"Use of tranexamic acid reduces opioid consumption after",
+    "https://doi.org/10.1016/j.jse.2025.11.004"
+   ],
+   "gk_p33549953": [
+    "J Clin Anesth 2021 (Manici et al.; Gürkan co-author): Erector Spinae Plane Block for videothoracoscopic left pleurectomy decortication and hyperthermic in",
+    "https://doi.org/10.1016/j.jclinane.2021.110182"
+   ],
+   "gk_p31501248": [
+    "Reg Anesth Pain Med 2020 (Tulgar et al.; senior author Gürkan): Should erector spinae plane block applications be standardized or should we revise nomenclature?",
+    "https://doi.org/10.1136/rapm-2019-100910"
+   ],
+   "gk_p31263935": [
+    "Aesthetic Plast Surg 2019 (Oğuz et al.; Gürkan co-author): Ultrasound-Guided Bilateral Erector Spinae Plane Block versus Tumescent Anesthesia for Postoperative",
+    "https://doi.org/10.1007/s00266-019-01437-y"
+   ],
+   "gk_p32593034": [
+    "J Clin Anesth 2020 (Tulgar et al.; senior author Gürkan): Interfascial plane blocks as shortcut alternatives for regional anesthesia and pain management for S",
+    "https://doi.org/10.1016/j.jclinane.2020.109948"
+   ],
+   "gk_p30787685": [
+    "Saudi J Anaesth 2019 (Aksu, Gürkan): Erector spinae plane block: New block with great expectations",
+    "https://doi.org/10.4103/sja.SJA_564_18"
+   ],
+   "gk_p31333359": [
+    "Saudi J Anaesth 2019 (Aksu, Gürkan): Erector spinae plane block: Safety in altered anatomy",
+    "https://doi.org/10.4103/sja.SJA_247_19"
+   ],
+   "gk_p16490111": [
+    "Paediatr Anaesth 2006 (Gürkan et al.): Anesthesia for Seckel syndrome",
+    "https://doi.org/10.1111/j.1460-9592.2005.01798.x"
+   ],
+   "gk_p29452332": [
+    "Anaesth Crit Care Pain Med 2019 (Cesur et al.; senior author Gürkan): Ultrasound-guided erector spinae plane block provides effective perioperative analgesia and anaesthe",
+    "https://doi.org/10.1016/j.accpm.2018.01.002"
+   ],
+   "gk_p30408620": [
+    "J Clin Anesth 2019 (Aksu, Gürkan): Aksu approach for lumbar erector spinae plane block for pediatric surgeries",
+    "https://doi.org/10.1016/j.jclinane.2018.10.043"
+   ],
+   "gk_p30689136": [
+    "J Clin Monit Comput 2019 (Yörükoğlu et al.; senior author Gürkan): Bilateral erector spinae plane block with single injection",
+    "https://doi.org/10.1007/s10877-018-00247-y"
+   ],
+   "gk_p31203111": [
+    "J Clin Anesth 2020 (Aksu, Gürkan): Sacral Erector Spinae Plane Block with longitudinal midline approach: Could it be the new era for pe",
+    "https://doi.org/10.1016/j.jclinane.2019.06.007"
+   ],
+   "gk_p29883967": [
+    "J Clin Anesth 2018 (Yörükoğlu, Gürkan): Combined quadratus lumborum block and lumbar plexus block for a pediatric patient undergoing Ilizaro",
+    "https://doi.org/10.1016/j.jclinane.2018.06.002"
+   ],
+   "gk_p30560411": [
+    "Can J Anaesth 2019 (Gürkan et al.): Iliac crest bone graft donor site analgesia: a new indication for erector spinae plane block",
+    "https://doi.org/10.1007/s12630-018-01276-6"
+   ],
+   "gk_p29274546": [
+    "J Clin Anesth 2018 (Aksu, Gürkan): Ultrasound guided erector spinae block for postoperative analgesia in pediatric nephrectomy surgerie",
+    "https://doi.org/10.1016/j.jclinane.2017.12.021"
+   ],
+   "gk_p30496919": [
+    "J Clin Anesth 2019 (Aksu, Gürkan): Erector spinae plane block: A new indication with a new approach and a recommendation to reduce the ",
+    "https://doi.org/10.1016/j.jclinane.2018.11.007"
+   ],
+   "gk_p29630940": [
+    "Anaesth Crit Care Pain Med 2019 (Aksu, Gürkan): Ultrasound-guided bilateral erector spinae plane block could provide effective postoperative analges",
+    "https://doi.org/10.1016/j.accpm.2018.03.008"
+   ],
+   "gk_p29927855": [
+    "Reg Anesth Pain Med 2018 (Öksüz, Gürkan): Reply to Drs Nee and McDonnell",
+    "https://doi.org/10.1097/AAP.0000000000000811"
+   ],
+   "gk_p29414626": [
+    "J Clin Anesth 2018 (Aksu, Gürkan): Ultrasound guided quadratus lumborum block for postoperative analgesia in pediatric ambulatory ingui",
+    "https://doi.org/10.1016/j.jclinane.2018.02.002"
+   ],
+   "gk_p29980003": [
+    "J Clin Anesth 2018 (Aksu, Gürkan): Opioid sparing effect of Erector Spinae Plane block for pediatric bilateral inguinal hernia surgerie",
+    "https://doi.org/10.1016/j.jclinane.2018.06.048"
+   ],
+   "gk_p14570694": [
+    "Anesth Analg 2003 (Gürkan et al.): Epidural catheterization in general anesthesia",
+    "https://doi.org/10.1213/01.ANE.0000077666.77618.82"
+   ],
+   "gk_p16324044": [
+    "Paediatr Anaesth 2005 (Yilmaz et al.; Gürkan co-author): Laryngeal mask airway-guided fiberoptic tracheal intubation in a 1200-gm infant with difficult airway",
+    "https://doi.org/10.1111/j.1460-9592.2005.01724.x"
+   ],
+   "gk_p16430428": [
+    "Paediatr Anaesth 2006 (Culha et al.; Gürkan co-author): Anesthesia management of a child with adrenoleukodystrophy",
+    "https://doi.org/10.1111/j.1460-9592.2005.01781.x"
+   ],
+   "gk_p19921391": [
+    "J Anesth 2009 (Tekin et al.; Gürkan co-author): Ultrasound-guided bilateral transversus abdominis plane block in a 2-month-old infant",
+    "https://doi.org/10.1007/s00540-009-0802-z"
+   ],
+   "gk_p20400016": [
+    "J Clin Anesth 2010 (Seyidov et al.; Gürkan co-author): Failed tracheal intubation with the LMA CTrach in a patient with an oral mass",
+    "https://doi.org/10.1016/j.jclinane.2009.07.006"
+   ],
+   "gk_p21935821": [
+    "Agri 2011 (Gürkan et al.): Bilateral transversus abdominus plane block for incisional hernia repair",
+    "https://doi.org/10.5505/agri.2011.04706"
+   ],
+   "gk_p22865494": [
+    "Agri 2012 (Çiftçioğlu et al.; Gürkan co-author): [Ultrasound guided multiple peripheral nerve blocks in a high-risk patient]",
+    "https://doi.org/10.5505/agri.2012.18291"
+   ],
+   "gk_p22865523": [
+    "Agri 2012 (Gürkan et al.): Can we use \"coin sign\" image to predict block success after performance of sciatic nerve block?",
+    "https://doi.org/10.5505/agri.2012.96636"
+   ],
+   "gk_p23313290": [
+    "J Cardiothorac Vasc Anesth 2013 (Kus et al.; Gürkan co-author): Pleural puncture and intrathoracic catheter placement during ultrasound guided paravertebral block",
+    "https://doi.org/10.1053/j.jvca.2012.10.018"
+   ],
+   "gk_p23364784": [
+    "Agri 2012 (Kılıçaslan et al.; Gürkan co-author): [A brachial plexus variation identified during ultrasound-guided interscalene block]",
+    "https://doi.org/10.5505/agri.2012.34966"
+   ],
+   "gk_p23958073": [
+    "J Cardiothorac Vasc Anesth 2014 (Kus et al.; Gürkan co-author): A comparison of the EZ-Blocker with a Cohen Flex-Tip blocker for one-lung ventilation",
+    "https://doi.org/10.1053/j.jvca.2013.02.006"
+   ],
+   "gk_p23965190": [
+    "J Clin Anesth 2013 (Kus et al.; Gürkan co-author): Sequential lung isolation using a bronchial blocker (EZ-Blocker) for bilateral dorsal sympathectomy",
+    "https://doi.org/10.1016/j.jclinane.2013.03.011"
+   ],
+   "gk_p24632572": [
+    "Eur J Anaesthesiol 2014 (Kus et al.; Gürkan co-author): The LMA-Supreme versus the I-gel in simulated difficult airway in children: a randomised study",
+    "https://doi.org/10.1097/EJA.0000000000000062"
+   ],
+   "gk_p25207012": [
+    "Balkan Med J 2012 (Hoşten et al.; Gürkan co-author): Comparison of the Laryngeal Mask Airway (CTrach) and Direct Coupled Interface-Video Laryngoscope for endotrach",
+    "https://doi.org/10.5152/balkanmedj.2012.025"
+   ],
+   "gk_p27366421": [
+    "Turk J Anaesthesiol Reanim 2014 (Kuş et al.; Gürkan co-author): Management of Difficult Airway in a Failed Intubation with Videolaryngoscopy in an Infant Patient",
+    "https://doi.org/10.5152/TJAR.2014.65365"
+   ],
+   "gk_p30551009": [
+    "J Clin Anesth 2019 (Aksu, Gürkan): Response to Dr. Ueshima et al. about erector spinae plane block use in breast cancer surgery",
+    "https://doi.org/10.1016/j.jclinane.2018.11.005"
+   ],
+   "gk_p30772820": [
+    "Reg Anesth Pain Med 2019 (Aksu, Gürkan): Response to Dr De Cassai about \"Aksu Approach\"",
+    "https://doi.org/10.1136/rapm-2019-100400"
+   ],
+   "gk_p31112868": [
+    "J Clin Anesth 2019 (İçli et al.; Gürkan co-author): Pleth Variable Index in infants undergoing myelomeningocele repair",
+    "https://doi.org/10.1016/j.jclinane.2019.05.018"
+   ],
+   "gk_p38239119": [
+    "Agri 2024 (Manici et al.; senior author Gürkan): Ultrasound-guided greater auricular nerve block for surgical anesthesia of the external ear",
+    "https://doi.org/10.14744/agri.2022.93798"
+   ],
+   "gk_p42319076": [
+    "Turk J Anaesthesiol Reanim 2026 (Akbulut et al.; senior author Gürkan): Anaesthetic Management of Hermansky-Pudlak Syndrome with Major Hemorrhage: Based on a Case Report",
+    "https://doi.org/10.4274/TJAR.2026.252131"
+   ]
+  },
+  "ULSRC": {
+   "ul_isb_lb": [
+    "Systematic review and meta-analysis, BMC Anesthesiol 2025 (Han et al.): bupivacaine + liposomal bupivacaine, interscalene block, shoulder surgery",
+    "https://doi.org/10.1186/s12871-025-03494-0"
+   ],
+   "ul_isb_adj": [
+    "Network meta-analysis, Front Med 2023 (Wei et al.): dexamethasone and dexmedetomidine adjuvants in interscalene block, arthroscopic shoulder",
+    "https://doi.org/10.3389/fmed.2023.1159216"
+   ],
+   "ul_iai": [
+    "Meta-analysis, Anaesthesia 2021 (Yung et al.): intra-articular infiltration analgesia in arthroscopic shoulder surgery",
+    "https://doi.org/10.1111/anae.15172"
+   ],
+   "ul_pai": [
+    "Meta-analysis, Anaesthesia 2020 (Yung et al.): periarticular infiltration analgesia in shoulder surgery",
+    "https://doi.org/10.1111/anae.14996"
+   ],
+   "ul_psn": [
+    "Meta-analysis, Anaesthesia 2020 (Cho et al.): posterior suprascapular nerve block in shoulder surgery",
+    "https://doi.org/10.1111/anae.14858"
+   ],
+   "ul_ssn_an": [
+    "Meta-analysis, Int J Surg 2021 (Zhao et al.): suprascapular + axillary nerve block, arthroscopic shoulder",
+    "https://doi.org/10.1016/j.ijsu.2021.106111"
+   ],
+   "ul_axil": [
+    "Systematic review and meta-analysis, J Clin Med 2024 (Nijs et al.): axillary block and other regional techniques, distal upper limb",
+    "https://doi.org/10.3390/jcm13113185"
+   ],
+   "br_isb_rct": [
+    "Randomized trial, J Anesth 2013 (Kaya et al.): interscalene block, modified radical mastectomy",
+    "https://doi.org/10.1007/s00540-013-1647-z"
+   ],
+   "br_multi_rct": [
+    "Randomized trial, Medicine 2021 (Du et al.): modified radical mastectomy with intercostal + interscalene + supraclavicular nerve blocks",
+    "https://doi.org/10.1097/MD.0000000000024786"
+   ],
+   "br_c1": [
+    "Case series (10), World J Clin Cases 2022 (Hu et al.): thoracic paravertebral + interscalene block, mastectomy",
+    "https://doi.org/10.12998/wjcc.v10.i17.5741"
+   ],
+   "br_c2": [
+    "Case report, Med Arch 2023 (AlBassam): paravertebral + interscalene block, mastectomy",
+    "https://doi.org/10.5455/medarh.2023.77.326-328"
+   ],
+   "br_c3": [
+    "Case series, A A Pract 2022 (Surya et al.): thoracic epidural + supraclavicular brachial plexus + supraclavicular nerve block, mastectomy",
+    "https://doi.org/10.1213/XAA.0000000000001591"
+   ],
+   "br_c4": [
+    "Case report, Anaesth Rep 2026 (Harling et al.): paravertebral + pecto-intercostal + supraclavicular brachial plexus block, awake mastectomy",
+    "https://doi.org/10.1002/anr3.70048"
+   ],
+   "br_c5": [
+    "Case letter, J Clin Anesth 2018 (Osaka, Morita): supraclavicular brachial plexus block, post-mastectomy contracture reconstruction",
+    "https://doi.org/10.1016/j.jclinane.2018.01.010"
+   ],
+   "th_sgb": [
+    "Randomized trial, Int J Surg 2024 (Xiang et al.): stellate ganglion block, VATS lung surgery",
+    "https://doi.org/10.1097/JS9.0000000000001867"
+   ],
+   "rib_els2016": [
+    "Elsharkawy et al., Rhomboid intercostal block, Anaesthesia 2016;71:856-857 (first description, letter)",
+    "https://doi.org/10.1111/anae.13498"
+   ],
+   "rib_els2018": [
+    "Elsharkawy et al., RISS block: cadaveric and clinical evaluation, Reg Anesth Pain Med 2018;43:745-751",
+    "https://doi.org/10.1097/AAP.0000000000000824"
+   ],
+   "rib_alt2020": [
+    "Altıparmak et al., US-guided RIB in breast cancer surgery: a randomized controlled trial, Reg Anesth Pain Med 2020;45:277-282",
+    "https://doi.org/10.1136/rapm-2019-101114"
+   ],
+   "rib_els2020": [
+    "Elsharkawy et al., RISS block: case series (abdominal surgery), Korean J Anesthesiol 2020;73:550-556 (PMC open access)",
+    "https://doi.org/10.4097/kja.19479"
+   ],
+   "rib_inf2021": [
+    "Altıparmak et al., RIB for analgesia of multiple rib fractures in an infant, Turk J Anaesthesiol Reanim 2021;49:417-419 (PMC open access)",
+    "https://doi.org/10.5152/TJAR.2021.541"
+   ]
+  },
+  "TFBSRC": {
+   "tf_ma1": [
+    "Meta-analysis, Minerva Anestesiol 2025 (Tutar et al.): TFPB after cesarean delivery, meta-analysis of RCTs",
+    "https://doi.org/10.23736/S0375-9393.25.19105-0"
+   ],
+   "tf_ma2": [
+    "Meta-analysis and trial sequential analysis, Minerva Anestesiol 2025 (Dost et al.): TFPB after cesarean delivery",
+    "https://doi.org/10.23736/S0375-9393.25.18771-3"
+   ],
+   "tf_ma3": [
+    "Systematic review and meta-analysis, Indian J Anaesth 2023 (Nair et al.): ultrasound-guided TFPB",
+    "https://doi.org/10.4103/ija.ija_43_23"
+   ],
+   "tf_sr": [
+    "Systematic review, Anesth Pain Med 2026 (Bahr et al.): TFPB and TAP block, cesarean delivery",
+    "https://doi.org/10.17085/apm.26626"
+   ],
+   "tf_nma": [
+    "Network meta-analysis, Int J Surg 2025 (Jing et al.): analgesic methods after cesarean delivery",
+    "https://doi.org/10.1097/JS9.0000000000002352"
+   ],
+   "tf_r1": [
+    "Randomized trial, J Clin Anesth 2020 (Serifsoy, Tulgar et al.): TFPB, cesarean delivery",
+    "https://doi.org/10.1016/j.jclinane.2019.06.025"
+   ],
+   "tf_r2": [
+    "Randomized trial, Eur J Anaesthesiol 2020 (Aydın et al.): spinal anesthesia and TFPB, cesarean delivery",
+    "https://doi.org/10.1097/EJA.0000000000001222"
+   ],
+   "tf_r3": [
+    "Randomized trial, Anaesthesia 2024 (Baghirzada et al.): TFPB after cesarean delivery with intrathecal morphine",
+    "https://doi.org/10.1111/anae.16173"
+   ],
+   "tf_r4": [
+    "Randomized trial, Indian J Anaesth 2022 (Chilkoti et al.): TFPB and wound infiltration, cesarean delivery",
+    "https://doi.org/10.4103/ija.ija_173_22"
+   ],
+   "tf_r5": [
+    "Randomized trial, Eur J Anaesthesiol 2024 (Pinarbaşi et al.): TFPB and TAP block, cesarean delivery",
+    "https://doi.org/10.1097/EJA.0000000000002041"
+   ],
+   "tf_r6": [
+    "Randomized trial, BMC Anesthesiol 2025 (Cadirci et al.; senior author Ahıskalıoğlu): intrathecal morphine and the TAP + TFP combination",
+    "https://doi.org/10.1186/s12871-025-03559-0"
+   ],
+   "tf_r7": [
+    "Randomized trial, J Pain Res 2026 (Wang et al.): intrathecal hydromorphone and TFPB",
+    "https://doi.org/10.2147/JPR.S651135"
+   ],
+   "tf_r8": [
+    "Randomized trial, BMC Anesthesiol 2023 (Bilgin et al.): TFPB and anterior QL block, cesarean delivery",
+    "https://doi.org/10.1186/s12871-023-02206-w"
+   ],
+   "tf_r9": [
+    "Randomized trial, Rev Assoc Med Bras 2026 (Teomete et al.): TFPB and wound infiltration, cesarean delivery",
+    "https://doi.org/10.1590/1806-9282.20260662"
+   ],
+   "tf_r10": [
+    "Double-blind study, Indian J Anaesth 2023 (Sripriya et al.): TFP and posterior TAP block, cesarean delivery",
+    "https://doi.org/10.4103/ija.ija_931_22"
+   ],
+   "tf_o1": [
+    "Prospective observational study, Healthcare 2026 (Ötügen et al.): TFP and TAP block, repeat cesarean delivery",
+    "https://doi.org/10.3390/healthcare14172682"
+   ],
+   "tf_o2": [
+    "Prospective observational cohort, J Clin Med 2026 (Tamdogan, Yilmaz): TFPB and intrathecal morphine, cesarean delivery",
+    "https://doi.org/10.3390/jcm15114157"
+   ],
+   "tf_o3": [
+    "Observational study, J Coll Physicians Surg Pak 2024 (Akdag et al.): intrathecal morphine and regional techniques, cesarean delivery",
+    "https://doi.org/10.29271/jcpsp.2024.12.1411"
+   ],
+   "tf_c1": [
+    "Case report, J Clin Anesth 2018 (Tulgar, Serifsoy): TFPB, cesarean delivery",
+    "https://doi.org/10.1016/j.jclinane.2018.04.006"
+   ],
+   "tf_p1": [
+    "Randomized trial, Cir Cir 2024 (Ahiskalioglu et al.): TFP block in pediatric inguinal herniotomy",
+    "https://doi.org/10.24875/CIRU.24000008"
+   ],
+   "tf_p2": [
+    "Randomized trial, Korean J Anesthesiol 2021 (Abdelbaser et al.): pre-emptive TFP block, pediatric herniorrhaphy",
+    "https://doi.org/10.4097/kja.20601"
+   ],
+   "tf_p3": [
+    "Randomized trial, BMC Anesthesiol 2023 (Abdelbaser et al.): TFP and lateral QL block, pediatric herniotomy",
+    "https://doi.org/10.1186/s12871-023-02043-x"
+   ],
+   "tf_p4": [
+    "Randomized trial, Ir J Med Sci 2025 (Caglar et al.): surgeon-guided TFPB, pediatric appendectomy",
+    "https://doi.org/10.1007/s11845-025-04088-y"
+   ],
+   "tf_p5": [
+    "Randomized trial, BMJ Open 2021 (Huang et al.): QLB III and TFPB, pediatric hip dysplasia",
+    "https://doi.org/10.1136/bmjopen-2020-038992"
+   ],
+   "tf_p6": [
+    "Comparative observational study, BMC Anesthesiol 2025 (İrban, Aksu): TFP and TAP block, pediatric lower abdominal surgery",
+    "https://doi.org/10.1186/s12871-025-03023-z"
+   ],
+   "tf_p7": [
+    "Korean J Anesthesiol 2022 (Peksöz et al.): TFP block in pediatric ureteroneocystostomy",
+    "https://doi.org/10.4097/kja.21425"
+   ],
+   "tf_p8": [
+    "Case report, J Clin Anesth 2019 (Ahıskalıoğlu et al.): pediatric TFPB",
+    "https://doi.org/10.1016/j.jclinane.2018.12.046"
+   ],
+   "tf_p9": [
+    "Case report, Turk J Anaesthesiol Reanim 2026 (Özen et al.): combined rectointercostal and TFP blocks, pediatric kidney transplantation",
+    "https://doi.org/10.4274/TJAR.2026.262447"
+   ],
+   "tf_h1": [
+    "Randomized trial, Korean J Anesthesiol 2024 (Çelik et al.): TFPB and ESP block, open inguinal hernia",
+    "https://doi.org/10.4097/kja.23404"
+   ],
+   "tf_h2": [
+    "Randomized trial, Korean J Pain 2021 (Fouad et al.): TFP and transmuscular QL block, inguinal hernia",
+    "https://doi.org/10.3344/kjp.2021.34.2.201"
+   ],
+   "tf_h3": [
+    "Comparative study, J Pharm Bioallied Sci 2025 (Naveenkumar et al.): TFP and QL block, inguinal hernia",
+    "https://doi.org/10.4103/jpbs.jpbs_1882_24"
+   ],
+   "tf_h4": [
+    "Case report, Hernia 2026 (Tamdogan): open inguinal hernia repair under combined TFP and TAP blocks",
+    "https://doi.org/10.1007/s10029-026-03628-4"
+   ],
+   "tf_x1": [
+    "Randomized trial, BMC Anesthesiol 2023 (Celik et al.): TFPB in varicocelectomy",
+    "https://doi.org/10.1186/s12871-023-02009-z"
+   ],
+   "tf_x2": [
+    "Randomized trial, BMC Anesthesiol 2022 (Tian et al.): ropivacaine concentrations in TFP block, laparotomy",
+    "https://doi.org/10.1186/s12871-022-01595-8"
+   ],
+   "tf_x3": [
+    "Clinical study, J Pain Res 2025 (Zhang et al.): TFPB and intravenous lidocaine, gynecological surgery",
+    "https://doi.org/10.2147/JPR.S537190"
+   ],
+   "tf_x4": [
+    "Case report, Saudi J Anaesth 2020 (Singh et al.): TFP block, iliac crest graft harvest",
+    "https://doi.org/10.4103/sja.SJA_403_19"
+   ],
+   "tf_x5": [
+    "Case report, Clin Case Rep 2022 (Harbell et al.): liposomal bupivacaine followed by epidural bupivacaine, hemipelvectomy",
+    "https://doi.org/10.1002/ccr3.6417"
+   ],
+   "tf_x6": [
+    "Erratum, A A Pract 2026 (Şimşek et al.): TFPB case series in iliac graft excision",
+    "https://doi.org/10.1213/XAA.0000000000002151"
+   ],
+   "tf_x7": [
+    "Letter, J Anesth Analg Crit Care 2026 (Ciftci et al.): injectate spread during TFPB",
+    "https://doi.org/10.1186/s44158-026-00375-x"
+   ]
+  },
+  "PGBSRC": {
+   "pg_ma1": [
+    "Meta-analysis, Arch Orthop Trauma Surg 2025 (Reysner et al.): PENG block in hip surgery, functional recovery and pain",
+    "https://doi.org/10.1007/s00402-025-05825-9"
+   ],
+   "pg_ma2": [
+    "Systematic review and meta-analysis, Medicine 2026 (Wang et al.): PENG + LFCN and fascia iliaca block, hip surgery",
+    "https://doi.org/10.1097/MD.0000000000051547"
+   ],
+   "pg_ma3": [
+    "Meta-analysis, Braz J Anesthesiol 2023 (Andrade et al.): PENG and fascia iliaca block, hip surgery",
+    "https://doi.org/10.1016/j.bjane.2023.07.007"
+   ],
+   "pg_r1": [
+    "Randomized trial, Clin J Pain 2026 (Liu et al.): PENG and femoral nerve block, hip fracture",
+    "https://doi.org/10.1097/AJP.0000000000001406"
+   ],
+   "pg_r2": [
+    "Randomized trial, Emerg Med J 2026 (Sri-On et al.): PENG and intravenous morphine, hip fracture",
+    "https://doi.org/10.1136/emermed-2025-215388"
+   ],
+   "pg_r3": [
+    "Randomized trial, Anaesthesia 2025 (Di Pietro et al.): PENG and fascia iliaca block, hip fracture",
+    "https://doi.org/10.1111/anae.16695"
+   ],
+   "pg_c1": [
+    "Technical description and case series, Reg Anesth Pain Med 2018 (Girón-Arango et al.): PENG block, hip fracture",
+    "https://doi.org/10.1097/AAP.0000000000000847"
+   ],
+   "pg_c2": [
+    "Case series, Korean J Anesthesiol 2024 (Jin et al.): preoperative rehabilitation in femoral neck fracture",
+    "https://doi.org/10.4097/kja.24232"
+   ],
+   "pg_c3": [
+    "Case report, Can J Anaesth 2025 (Endersby et al.): PENG cryoneurolysis, hip fracture",
+    "https://doi.org/10.1007/s12630-024-02902-2"
+   ],
+   "pg_c4": [
+    "Case report, Clin Case Rep 2024 (Suwal et al.): PENG, pathological fracture fixation",
+    "https://doi.org/10.1002/ccr3.9374"
+   ],
+   "pg_c5": [
+    "Case report, Clin Pract Cases Emerg Med 2025 (Thomas et al.): PENG, reduction of a prosthetic hip",
+    "https://doi.org/10.5811/cpcem.21137"
+   ],
+   "pg_v1": [
+    "Review, Reg Anesth Pain Med 2025 (Girón-Arango, Peng): the PENG block, the last 5 years",
+    "https://doi.org/10.1136/rapm-2024-105427"
+   ],
+   "pg_v2": [
+    "Narrative review, Turk J Anaesthesiol Reanim 2022 (Teles et al.): beyond the PENG block",
+    "https://doi.org/10.5152/TJAR.2021.21230"
+   ],
+   "pg_t1": [
+    "Randomized trial, Reg Anesth Pain Med 2021 (Aliste et al.): PENG and suprainguinal fascia iliaca block, THA",
+    "https://doi.org/10.1136/rapm-2021-102997"
+   ],
+   "pg_t2": [
+    "Randomized pilot study, Anaesthesiol Intensive Ther 2026 (Collange et al.): PENG and infiltration, THA",
+    "https://doi.org/10.5114/ait/241655"
+   ],
+   "pg_t3": [
+    "Randomized trial, A A Pract 2026 (Fellert et al.): PENG and iliohypogastric block, THA",
+    "https://doi.org/10.1213/XAA.0000000000002267"
+   ],
+   "pg_t4": [
+    "Randomized trial, Hip Int 2026 (Van Praet et al.): surgeon-administered PENG and infiltration, bilateral THA",
+    "https://doi.org/10.1177/11207000261441293"
+   ],
+   "pg_t5": [
+    "Randomized trial, BMC Anesthesiol 2026 (Perek et al.): PENG and inflammatory indices, THA",
+    "https://doi.org/10.1186/s12871-026-04084-4"
+   ],
+   "pg_t6": [
+    "Randomized trial, BMC Anesthesiol 2026: PENG 10 mL and 20 mL, THA",
+    "https://doi.org/10.1186/s12871-026-03923-8"
+   ],
+   "pg_t7": [
+    "Randomized trial, PLoS One 2026 (Wang et al.): high-volume versus conventional-volume PENG, THA",
+    "https://doi.org/10.1371/journal.pone.0343615"
+   ],
+   "pg_t8": [
+    "Randomized trial, Pain Physician 2026: local anesthetic concentration in PENG block for THA",
+    "https://pubmed.ncbi.nlm.nih.gov/42263308/"
+   ],
+   "pg_t9": [
+    "Randomized trial, PLoS One 2026 (Sun et al.): two ropivacaine concentrations in PENG block, THA",
+    "https://doi.org/10.1371/journal.pone.0348565"
+   ],
+   "pg_p1": [
+    "Case report, BMC Anesthesiol 2026 (Kızılışık, Kızılışık): PENG and LFCN block, pediatric femoral neck",
+    "https://doi.org/10.1186/s12871-026-03899-5"
+   ],
+   "pg_p2": [
+    "Case series, Cureus 2025 (Bunnell, Smith): PENG in pediatric hip surgery",
+    "https://doi.org/10.7759/cureus.78996"
+   ],
+   "pg_p3": [
+    "Case report, Cureus 2026 (Muawad et al.): combined PENG and ilioinguinal-iliohypogastric block",
+    "https://doi.org/10.7759/cureus.103768"
+   ],
+   "pg_p4": [
+    "Educational review, J Pain Res 2024 (Elhamrawy et al.): PENG in pediatric patients",
+    "https://doi.org/10.2147/JPR.S481273"
+   ],
+   "pg_o1": [
+    "Case series, J Pain Symptom Manage 2026 (Pérez-Moreno et al.): PENG phenol neurolysis",
+    "https://doi.org/10.1016/j.jpainsymman.2025.12.012"
+   ],
+   "pg_o2": [
+    "Case report, BMJ Case Rep 2025 (Tan et al.): bilateral PENG and epidural",
+    "https://doi.org/10.1136/bcr-2025-265325"
+   ],
+   "pg_o3": [
+    "Case report, Rev Esp Anestesiol Reanim 2024 (Server et al.): continuous PENG",
+    "https://doi.org/10.1016/j.redare.2024.02.020"
+   ],
+   "pg_o4": [
+    "Case report, Cureus 2025 (Taşkın et al.): PENG catheter, rehabilitation",
+    "https://doi.org/10.7759/cureus.76935"
+   ],
+   "pg_o5": [
+    "Randomized trial, BMC Anesthesiol 2026 (Hassan et al.): PENG and interscalene block, shoulder arthroscopy",
+    "https://doi.org/10.1186/s12871-026-04038-w"
+   ]
+  },
+  "CRDSRC": {
+   "c_esp1": [
+    "Systematic review and meta-analysis, J Card Surg 2022 (King et al.): ESP for sternotomy",
+    "https://doi.org/10.1111/jocs.17005"
+   ],
+   "c_esp2": [
+    "Systematic review and meta-analysis, J Cardiothorac Vasc Anesth 2024 (Greene et al.): clinical outcomes of ESP in sternotomy",
+    "https://doi.org/10.1053/j.jvca.2023.12.014"
+   ],
+   "c_esp3": [
+    "Systematic review and meta-analysis, J Cardiothorac Vasc Anesth 2024 (Wang et al.): US-guided ESP in adult sternotomy",
+    "https://doi.org/10.1053/j.jvca.2024.05.019"
+   ],
+   "c_esp4": [
+    "Meta-analysis, Curr Probl Cardiol 2025 (Sandeep et al.): ESP for pain after cardiac surgery",
+    "https://doi.org/10.1016/j.cpcardiol.2025.103098"
+   ],
+   "c_esp5": [
+    "Systematic review and meta-analysis, Ann Card Anaesth 2023 (Nair et al.): ESP in cardiac surgery",
+    "https://doi.org/10.4103/aca.aca_148_22"
+   ],
+   "c_esp6": [
+    "RCT, Gen Thorac Cardiovasc Surg 2024 (Demir et al.): ESP in CABG, local anesthetic volume",
+    "https://doi.org/10.1007/s11748-023-01953-4"
+   ],
+   "c_esp7": [
+    "RCT, J Coll Physicians Surg Pak 2024 (Disikirik et al.): ESP in coronary surgery",
+    "https://doi.org/10.29271/jcpsp.2024.02.129"
+   ],
+   "c_esp8": [
+    "RCT, J Clin Anesth 2023 (Hoogma et al.): ESP after robot-assisted CABG",
+    "https://doi.org/10.1016/j.jclinane.2023.111088"
+   ],
+   "c_esp9": [
+    "RCT, J Clin Anesth 2022 (Karacaer et al.): bilateral ESP in pediatric cardiac surgery",
+    "https://doi.org/10.1016/j.jclinane.2022.110797"
+   ],
+   "c_esp10": [
+    "RCT, Anesth Pain Med 2022 (Ali Gado et al.): ESP in children undergoing cardiac surgery via sternotomy",
+    "https://doi.org/10.5812/aapm-123723"
+   ],
+   "c_esp11": [
+    "Case, Rev Esp Anestesiol Reanim 2022 (Alonso Tuñón et al.): ESP for left ventricular assist device (LVAD) implantation",
+    "https://doi.org/10.1016/j.redare.2021.10.004"
+   ],
+   "c_esp12": [
+    "BMJ Open 2026 (Dost et al.): comparison of SPIP and ESP after cardiac surgery",
+    "https://doi.org/10.1136/bmjopen-2026-127382"
+   ],
+   "c_ttp1": [
+    "Meta-analysis, Int J Surg 2023 (Xue et al.): TTP in cardiac surgery",
+    "https://doi.org/10.1097/JS9.0000000000000470"
+   ],
+   "c_ttp2": [
+    "Meta-analysis, J Cardiothorac Vasc Anesth 2024 (Cui et al.): TTP in pediatric cardiac surgery",
+    "https://doi.org/10.1053/j.jvca.2024.02.016"
+   ],
+   "c_ttp3": [
+    "RCT, J Pain Res 2022 (Hamed et al.): bilateral TTP after open cardiac surgery",
+    "https://doi.org/10.2147/JPR.S355231"
+   ],
+   "c_ttp4": [
+    "RCT, J Cardiothorac Vasc Anesth 2020 (Zhang et al.): bilateral TTP in pediatric open cardiac surgery",
+    "https://doi.org/10.1053/j.jvca.2020.02.005"
+   ],
+   "c_ttp5": [
+    "Case series, Turk J Anaesthesiol Reanim 2022 (Walian et al.): hemodynamic response to median sternotomy and TTP",
+    "https://doi.org/10.5152/TJAR.2022.21196"
+   ],
+   "c_ttp6": [
+    "Case, Ann Card Anaesth 2024 (Singh et al.): continuous bilateral TTP in a patient with scoliosis",
+    "https://doi.org/10.4103/aca.aca_47_23"
+   ],
+   "c_ttp7": [
+    "Dose study, J Pain Res 2025 (Sun et al.): median effective volume of ropivacaine for bilateral TTP in open cardiac surgery",
+    "https://doi.org/10.2147/JPR.S537002"
+   ],
+   "c_ttp8": [
+    "Complication case, Ann Card Anaesth 2024 (Varsha et al.): puncture of a dilated right ventricle during TTP",
+    "https://doi.org/10.4103/aca.aca_61_23"
+   ],
+   "c_spip1": [
+    "RCT, Br J Anaesth 2025 (Demarquette et al.): superficial and deep parasternal blocks, sternotomy",
+    "https://doi.org/10.1016/j.bja.2025.05.043"
+   ],
+   "c_spip2": [
+    "Systematic review and meta-analysis, Can J Anaesth 2024 (Cameron et al.): SPIP in cardiac surgery",
+    "https://doi.org/10.1007/s12630-024-02726-0"
+   ],
+   "c_spip3": [
+    "RCT, Reg Anesth Pain Med 2025 (Simon et al.): SPIP + liposomal bupivacaine, opioid use not significantly reduced (negative result)",
+    "https://doi.org/10.1136/rapm-2025-106952"
+   ],
+   "c_prosp": [
+    "PROSPECT, Eur J Anaesthesiol 2023 (Maeßen et al.): pain management after median sternotomy",
+    "https://doi.org/10.1097/EJA.0000000000001881"
+   ],
+   "c_peng1": [
+    "RCT, Clin Res Cardiol 2025 (Gul et al.): PENG block in TAVI, fentanyl use",
+    "https://doi.org/10.1007/s00392-025-02815-0"
+   ],
+   "c_peng2": [
+    "Case (2 patients), A A Pract 2023 (Gul et al.): PENG block in TAVI",
+    "https://doi.org/10.1213/XAA.0000000000001743"
+   ],
+   "c_fib": [
+    "RCT, Circ J 2024 (Kinoshita et al.): fascia iliaca block during conscious sedation for TAVI, remifentanil requirement",
+    "https://doi.org/10.1253/circj.CJ-22-0580"
+   ],
+   "c_sap1": [
+    "RCT, BMC Anesthesiol 2025 (Xiao et al.): serratus plane block after transapical TAVI",
+    "https://doi.org/10.1186/s12871-025-03528-7"
+   ],
+   "c_sap2": [
+    "Letter, J Cardiothorac Surg 2023 (Peng et al.): serratus anterior plane block for transapical TAVI",
+    "https://doi.org/10.1186/s13019-023-02125-4"
+   ]
+  },
+  "FIBSRC": {
+   "f1": [
+    "Systematic review, Br J Anaesth 2018 (Steenberg, Møller): FICB in preoperative hip fracture",
+    "https://doi.org/10.1016/j.bja.2017.12.042"
+   ],
+   "f2": [
+    "Meta-analysis, Minerva Anestesiol 2019 (Fadhlillah et al.): single-injection FIB in hip fracture",
+    "https://doi.org/10.23736/S0375-9393.19.13535-3"
+   ],
+   "f3": [
+    "Meta-analysis, Am J Emerg Med 2021 (Makkar et al.): FIB for hip fracture in the emergency department (trial sequential analysis)",
+    "https://doi.org/10.1016/j.ajem.2021.09.038"
+   ],
+   "f4": [
+    "Meta-analysis, Medicine 2019 (Hong, Ma): FICB for pain after hip fracture",
+    "https://doi.org/10.1097/MD.0000000000016157"
+   ],
+   "f5": [
+    "Meta-analysis, J Am Acad Orthop Surg 2022 (Baker et al.): FICB and mortality in hip fracture",
+    "https://doi.org/10.5435/JAAOS-D-21-00561"
+   ],
+   "f6": [
+    "Systematic review and meta-analysis, Int J Orthop Trauma Nurs 2024 (Duan et al.): FICB and delirium in hip surgery",
+    "https://doi.org/10.1016/j.ijotn.2024.101122"
+   ],
+   "f7": [
+    "Meta-analysis, Prehosp Disaster Med 2023 (Slade et al.): prehospital FICB",
+    "https://doi.org/10.1017/S1049023X23000298"
+   ],
+   "f8": [
+    "Systematic review, Front Med 2025 (Liu et al.): FICB and IV analgesia, geriatric hip fracture",
+    "https://doi.org/10.3389/fmed.2025.1611618"
+   ],
+   "f9": [
+    "Network meta-analysis, Ann Emerg Med 2024 (Hayashi et al.): peripheral nerve blocks in hip fracture",
+    "https://doi.org/10.1016/j.annemergmed.2024.01.024"
+   ],
+   "f10": [
+    "Meta-analysis, BMC Anesthesiol 2026 (Wang et al.): FICB for pain after hip fracture",
+    "https://doi.org/10.1186/s12871-026-03892-y"
+   ],
+   "f11": [
+    "Systematic review, Am J Emerg Med 2025 (Dolstra et al.): PENG, FICB, femoral nerve block",
+    "https://doi.org/10.1016/j.ajem.2025.06.009"
+   ],
+   "f12": [
+    "RCT, Anaesthesia 2025 (Di Pietro et al.): PENG and FIB, hip fracture",
+    "https://doi.org/10.1111/anae.16695"
+   ],
+   "f13": [
+    "Meta-analysis, Int J Surg 2019 (Gao et al.): FICB after THA",
+    "https://doi.org/10.1016/j.ijsu.2019.03.014"
+   ],
+   "f14": [
+    "Meta-analysis, Int J Surg 2019 (Cai et al.): efficacy of FICB after THA",
+    "https://doi.org/10.1016/j.ijsu.2018.12.012"
+   ],
+   "f15": [
+    "Systematic review and meta-analysis, Medicine 2023 (Zhang et al.): US-guided FICB in THA",
+    "https://doi.org/10.1097/MD.0000000000036145"
+   ],
+   "f16": [
+    "Meta-analysis, BMC Anesthesiol 2024 (Eshag et al.): FICB after THA",
+    "https://doi.org/10.1186/s12871-024-02476-y"
+   ],
+   "f17": [
+    "Network meta-analysis, Br J Anaesth 2025 (Lee et al.): primary THA",
+    "https://doi.org/10.1016/j.bja.2025.04.019"
+   ],
+   "f18": [
+    "PROSPECT, Anaesthesia 2021 (Anger et al.): THA",
+    "https://doi.org/10.1111/anae.15498"
+   ],
+   "f19": [
+    "Meta-analysis, Medicine 2024 (Guo et al.): FIB and QL, hip arthroplasty",
+    "https://doi.org/10.1097/MD.0000000000038247"
+   ],
+   "f20": [
+    "Meta-analysis, Minerva Anestesiol 2026 (DE Donato et al.): ESP and FIB, hip arthroplasty",
+    "https://doi.org/10.23736/S0375-9393.25.19244-4"
+   ],
+   "f21": [
+    "Meta-analysis, Braz J Anesthesiol 2023 (Andrade et al.): PENG and FICB",
+    "https://doi.org/10.1016/j.bjane.2023.07.007"
+   ],
+   "f22": [
+    "RCT, Reg Anesth Pain Med 2021 (Aliste et al.): PENG and suprainguinal FIB, THA",
+    "https://doi.org/10.1136/rapm-2021-102997"
+   ],
+   "f23": [
+    "Meta-analysis, Medicine 2025 (Wu et al.): lumbar plexus and FIB",
+    "https://doi.org/10.1097/MD.0000000000043744"
+   ],
+   "f24": [
+    "Meta-analysis, Medicine 2017 (Wang et al.): femoral nerve block and FIB",
+    "https://doi.org/10.1097/MD.0000000000007382"
+   ],
+   "f25": [
+    "Meta-analysis, Medicine 2021 (Fan et al.): femoral nerve block and FIB",
+    "https://doi.org/10.1097/MD.0000000000025450"
+   ],
+   "f26": [
+    "Meta-analysis, Medicine 2017 (Zhang et al.): FIB in joint arthroplasty",
+    "https://doi.org/10.1097/MD.0000000000006592"
+   ],
+   "f27": [
+    "Prospective study, J Clin Med 2023 (Kefeli Çelik et al.): suprainguinal FIB in knee arthroplasty",
+    "https://doi.org/10.3390/jcm12186076"
+   ],
+   "f28": [
+    "RCT, BMC Anesthesiol 2023 (Chen et al.): modified high FICB in arthroscopic knee surgery",
+    "https://doi.org/10.1186/s12871-023-02361-0"
+   ],
+   "f29": [
+    "Case, Reg Anesth Pain Med 1997 (Longo, Williams): FIB catheter after bilateral TKA",
+    "https://doi.org/10.1016/s1098-7339(97)80014-4"
+   ],
+   "f30": [
+    "Systematic review, Am J Sports Med 2021 (Smith et al.): FIB after hip arthroscopy",
+    "https://doi.org/10.1177/0363546521996713"
+   ],
+   "f31": [
+    "RCT, Am J Sports Med 2020 (Glomset et al.): US-guided FIB after hip arthroscopy",
+    "https://doi.org/10.1177/0363546519898205"
+   ],
+   "f32": [
+    "RCT, Pain Res Manag 2024 (Mirkheshti et al.): QL and FICB in acetabular surgery",
+    "https://doi.org/10.1155/2024/3720344"
+   ],
+   "f33": [
+    "RCT, Anaesthesiol Intensive Ther 2024 (Ali et al.): positioning with suprainguinal FIB in acetabular surgery",
+    "https://doi.org/10.5114/ait.2024.138554"
+   ],
+   "f34": [
+    "RCT, J Burn Care Res 2021 (Town et al.): donor-site pain in burns",
+    "https://doi.org/10.1093/jbcr/irab021"
+   ],
+   "f35": [
+    "Study, Pain Rep 2025 (Abdelgalil et al.): suprainguinal FIB and lumbar ESP in oncological thigh surgery",
+    "https://doi.org/10.1097/PR9.0000000000001334"
+   ],
+   "f36": [
+    "Study, J Cardiothorac Vasc Anesth 2025 (Liu et al.): FICB and sciatic block in CLTI",
+    "https://doi.org/10.1053/j.jvca.2025.08.009"
+   ],
+   "f37": [
+    "Case, BMJ Case Rep 2024 (Seidler et al.): above-knee amputation on ECMO",
+    "https://doi.org/10.1136/bcr-2024-259987"
+   ],
+   "f38": [
+    "RCT, 2011 (Wang et al.): FICB in developmental dysplasia of the hip surgery",
+    "https://pubmed.ncbi.nlm.nih.gov/22321931/"
+   ],
+   "f39": [
+    "RCT, J Clin Anesth 2011 (Kim et al.): FICB and emergence agitation in children",
+    "https://doi.org/10.1016/j.jclinane.2010.08.007"
+   ],
+   "f40": [
+    "Study, Front Pediatr 2021 (Quan et al.): psoas compartment and suprainguinal FICB",
+    "https://doi.org/10.3389/fped.2021.801409"
+   ],
+   "f41": [
+    "Case, Air Med J 2023 (Reid et al.): prehospital pediatric FIB",
+    "https://doi.org/10.1016/j.amj.2022.09.008"
+   ],
+   "f42": [
+    "Case, Eur J Anaesthesiol 2006 (Minville et al.): femoral fracture, 6 years old",
+    "https://doi.org/10.1017/S0265021506271126"
+   ],
+   "f43": [
+    "Case, Anesth Analg 2005 (Ion et al.): FIB in an infant with arthrogryposis",
+    "https://doi.org/10.1213/01.ANE.0000138036.83973.9A"
+   ],
+   "f44": [
+    "Meta-analysis, J Anesth 2023 (Farag et al.): PENG and early postoperative analgesia",
+    "https://doi.org/10.1007/s00540-022-03129-5"
+   ],
+   "f45": [
+    "Meta-analysis, Medicine 2026 (Wang et al.): PENG + LFCN and FICB",
+    "https://doi.org/10.1097/MD.0000000000051547"
+   ],
+   "f46": [
+    "RCT, J Clin Anesth 2026 (Miao et al.): obturator nerve involvement after suprainguinal FICB",
+    "https://doi.org/10.1016/j.jclinane.2026.112193"
+   ]
+  }
+ }
+}
