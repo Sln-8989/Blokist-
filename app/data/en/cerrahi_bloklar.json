@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.6.0",
-  "tarih": "2026-12-03",
+  "surum": "1.6.1",
+  "tarih": "2026-12-06",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "1.2.0: Shoulder: PROSPECT TSA 2026 notes; prostatectomy: PROSPECT 2021 (TAP first choice in laparoscopic/robotic, IV lidocaine in open); cholecystectomy: PROSPECT 2024 RSB note and QL not recommended. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: clavicle, knee arthroscopy/ACL, hallux valgus, amputation and lumbar spine surgery added; supraclavicular row corrected for the shoulder, costoclavicular added; femoral triangle and genicular blocks added to TKA, WALANT added to the hand. Developer physician approval (2026-11-28). 1.5.0: femoral shaft fracture and ankle arthroscopy added; distal radius, WALANT, forearm and arm-level blocks added to hand-forearm. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): RIB moved to \"optional\" by physician decision in major breast surgery (Altıparmak 2020 RCT); the note that PROSPECT 2026 does not recommend it is in the item description."
+  "not": "1.2.0: Shoulder: PROSPECT TSA 2026 notes; prostatectomy: PROSPECT 2021 (TAP first choice in laparoscopic/robotic, IV lidocaine in open); cholecystectomy: PROSPECT 2024 RSB note and QL not recommended. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: clavicle, knee arthroscopy/ACL, hallux valgus, amputation and lumbar spine surgery added; supraclavicular row corrected for the shoulder, costoclavicular added; femoral triangle and genicular blocks added to TKA, WALANT added to the hand. Developer physician approval (2026-11-28). 1.5.0: femoral shaft fracture and ankle arthroscopy added; distal radius, WALANT, forearm and arm-level blocks added to hand-forearm. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): RIB moved to \"optional\" by physician decision in major breast surgery (Altıparmak 2020 RCT); the note that PROSPECT 2026 does not recommend it is in the item description. 1.6.1 (6 December 2026): PROSPECT 2026 condition added to fascial plane/nerve blocks in cesarean delivery (alternative when long-acting neuraxial opioids are not used); developer physician approval."
  },
  "data": {
   "PROC": {
@@ -1111,7 +1111,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Fascial plane or nerve block: quadratus lumborum, TAP, erector spinae, ilioinguinal/iliohypogastric, transversalis fascia plane",
-      "w": "The blocks are considered equally effective; the treating anesthetist makes the choice.",
+      "w": "These blocks may be considered as an alternative when long-acting neuraxial opioids are not used. The blocks are considered equally effective; the treating anesthetist makes the choice.",
       "anim": [
        "tap",
        "esp"

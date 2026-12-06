@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.6.0",
-  "tarih": "2026-12-03",
+  "surum": "1.6.1",
+  "tarih": "2026-12-06",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "1.2.0: Omuz: PROSPECT TSA 2026 notları; prostatektomi: PROSPECT 2021 (laparoskopik/robotik TAP ilk tercih, açıkta IV lidokain); kolesistektomi: PROSPECT 2024 RSB notu ve QL önerilmez. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: klavikula, diz artroskopisi/ÖÇB, halluks valgus, amputasyon ve lomber omurga cerrahisi eklendi; omuzda supraklaviküler satırı düzeltildi, kostoklaviküler eklendi; TKA'ya femoral üçgen ve genikülar blok, ele WALANT eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı ve ayak bileği artroskopisi eklendi; el-önkola distal radius, WALANT, önkol ve kol düzeyi bloklar eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): majör meme cerrahisinde RIB hekim kararıyla \"isteğe bağlı\" seçeneğe alındı (Altıparmak 2020 RCT); PROSPECT 2026'nın önermediği notu öğe açıklamasında."
+  "not": "1.2.0: Omuz: PROSPECT TSA 2026 notları; prostatektomi: PROSPECT 2021 (laparoskopik/robotik TAP ilk tercih, açıkta IV lidokain); kolesistektomi: PROSPECT 2024 RSB notu ve QL önerilmez. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: klavikula, diz artroskopisi/ÖÇB, halluks valgus, amputasyon ve lomber omurga cerrahisi eklendi; omuzda supraklaviküler satırı düzeltildi, kostoklaviküler eklendi; TKA'ya femoral üçgen ve genikülar blok, ele WALANT eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı ve ayak bileği artroskopisi eklendi; el-önkola distal radius, WALANT, önkol ve kol düzeyi bloklar eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): majör meme cerrahisinde RIB hekim kararıyla \"isteğe bağlı\" seçeneğe alındı (Altıparmak 2020 RCT); PROSPECT 2026'nın önermediği notu öğe açıklamasında. 1.6.1 (6 Aralık 2026): sezaryende fasiyal plan/sinir bloklarına PROSPECT 2026 koşulu eklendi (uzun etkili nöroaksiyel opioid kullanılmadığında alternatif); geliştirici hekim onayı."
  },
  "data": {
   "PROC": {
@@ -1111,7 +1111,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Fasiyal plan veya sinir bloğu: kuadratus lumborum, TAP, erector spinae, ilioinguinal/iliohipogastrik, transversalis fasya planı",
-      "w": "Bloklar eşit etkili kabul edilmiştir; seçimi tedavi eden anestezist yapar.",
+      "w": "Uzun etkili nöroaksiyel opioid kullanılmadığında bu bloklar alternatif olarak değerlendirilebilir. Bloklar eşit etkili kabul edilmiştir; seçimi tedavi eden anestezist yapar.",
       "anim": [
        "tap",
        "esp"
