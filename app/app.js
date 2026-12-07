@@ -958,7 +958,7 @@ function APP(D){
       if(e[0]==='line'){ln+='<path d="'+e[2]+'" fill="none" class="'+(k==='pl'?'czpl':'fas')+'"/>';return}
       var sh=czShape(e,CZK[k][0]);if(k==='n'||k==='a'||k==='v')late+=sh;else o+=sh});
     o+=ln;if(s.la)o+='<path class="la" d="'+s.la+'"/>';o+=bn;
-    o+=late+(s.nd?N(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+s.lb.map(function(l){return T(l[0],l[1],l[2],l[3])}).join('')+T(8,215,s.o[0])+T(412,215,s.o[1],'end');
+    o+=late+(s.nd?N(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+s.lb.map(function(l){return T(l[0],l[1],l[2],l[3])}).join('')+T(8,20,s.o[0])+T(412,20,s.o[1],'end');
     var seen={},lg=[];s.el.forEach(function(e){var k=e[0]==='bone'||e[0]==='rbone'?'b':e[0]==='line'?(e[1]==='pl'?'lu':''):e[1];if(k&&k!=='f'&&!seen[CZLEG[k]]){seen[CZLEG[k]]=1;lg.push([CZLEG[k],(s.leg&&s.leg[k])||CZK[k][1]])}});
     if(s.la)lg.push(['la','lokal anestezik']);
     return '<div class="fig"><p class="ft">'+s.t+'</p><svg class="sch" viewBox="0 0 420 220" role="img" aria-label="'+s.t+' şematik kesit çizimi">'+o+'</svg>'+leg(lg)+'<p class="fc">'+s.cap+'</p></div>'}
@@ -975,7 +975,7 @@ function APP(D){
       base+=czShape(e,'',CZU[k]||sg(60))});
     var la=s.la?'<path class="ula" d="'+s.la+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>':'';
     var tk='';for(var y=20;y<220;y+=20)tk+='<circle cx="414" cy="'+y+'" r="'+(y%100?1:1.8)+'" fill="#bbb"/>';
-    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,212,s.o[0])+sT(406,212,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
+    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,19,s.o[0])+sT(404,19,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
   var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i],['lfcn',/LFCN|ateral femoral kutan/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
   function usgReal(k){var a=USGFIG[k];if(!a)return '';return '<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
