@@ -123,7 +123,7 @@ function APP(D){
     var cy=tipY, rx=tipY>130?46:56, ry=tipY>130?17:6;
     return fig(title,inner+LA(200,cy,rx,ry)+N(200,8,200,tipY),'Orta hat, sagital şematik görünüm. '+cap,[['bone','spinöz çıkıntı / lamina'],['peri','interspinöz bağ'],['lig','ligamentum flavum'],['fat','epidural boşluk'],['csf','BOS'],['nerve','sinir kökleri'],la]);
   }
-  var ANAME={sgb:'Stellat ganglion',shp:'Süperior hipogastrik pleksus',ii:'İlioinguinal/iliohipogastrik',pop:'Popliteal siyatik',saphen:'Safen',ipack:'IPACK',esp:'ESP',tap:'TAP',fib:'Fasya iliaka',acb:'Aduktör kanal',spinal:'Spinal',epidural:'Epidural',pvb:'Paravertebral'};
+  var ANAME={sgb:'Stellat ganglion',shp:'Süperior hipogastrik pleksus',ii:'İlioinguinal/iliohipogastrik',pop:'Popliteal siyatik',saphen:'Safen',ipack:'IPACK',esp:'ESP',tap:'TAP',fib:'Fasya iliaka',lfcn:'LFKS',acb:'Aduktör kanal',spinal:'Spinal',epidural:'Epidural',pvb:'Paravertebral'};
   /* ---------- Ek blok animasyonları (şematik) ---------- */
   function T(x,y,s,a){return '<text x="'+x+'" y="'+y+'" class="lb"'+(a?' text-anchor="'+a+'"':'')+'>'+s+'</text>'}
   function SK(f){return B(18,26,'t-skin','Cilt')+B(26,f||40,'t-fat','Deri altı')}
@@ -926,6 +926,13 @@ function APP(D){
       lb:[[8,60,'Deltoid'],[100,126,'Teres minör','middle'],[300,190,'Humerus cerrahi boynu','middle'],[214,166,'AS','middle'],[252,140,'PSHA']],
       cap:'Kolun posteriorunda, humerus cerrahi boynu düzeyinde sagital kesit; kranial solda. Aksiller sinir posterior sirkumfleks humeral arterle (PSHA) birlikte kuadrilateral aralıktan çıkar ve deltoidin derininde humerus boynunu sarar. Enjektat deltoid ile humerus arasında, arterin çevresine verilir.',
       c:'Lineer prob, kolun posteriorunda sagital, akromiyonun altında; kranial solda. PSHA Doppler ile bulunur, aksiller sinir yanındadır. İğne in-plane kaudalden; LA arterin çevresinde, deltoidin derininde yayılır.'},
+    lfcn:{t:'Lateral femoral kutanöz sinir (LFKS) bloğu',tu:'LFKS bloğu, SİAS distalinde transvers',o:['lateral','medial'],
+      el:[['band','f',8,30],['line','fs','M0 40Q210 34 420 40'],['path','m','M0 44L150 44Q178 54 184 78Q166 100 0 108Z'],['path','m','M420 44L252 44Q226 54 220 76Q238 100 420 106Z'],
+        ['line','fs','M150 44Q202 40 252 44'],['line','fs','M0 112Q200 92 420 110'],['path','m2','M0 116Q200 98 420 114L420 220L0 220Z'],['ell','n',196,62,6,5],['ell','n',208,78,5,4]],
+      la:'M176 56Q202 46 230 56Q228 84 206 92Q184 86 176 56Z',nd:[8,26,190,62],leg:{n:'lateral femoral kutanöz sinir'},
+      lb:[[8,36,'Fasya lata'],[80,80,'TFL','middle'],[340,78,'Sartorius','middle'],[216,60,'LFKS'],[210,160,'Rektus femoris / iliopsoas','middle'],[232,94,'LA']],
+      cap:'SİAS\'in hemen distalinde enine kesit; lateral solda. LFKS, tensor fasya lata (TFL) ile sartorius arasında, fasya latanın iki katının oluşturduğu yağ dolu yassı tünelde seyreder; dallanması kişiden kişiye değişir. Enjektat bu tünelin içinde siniri çevreler (Nielsen ve ark., Reg Anesth Pain Med 2018).',
+      c:'Lineer prob, SİAS distalinde enine; lateral solda. TFL ile sartorius arasındaki yağ dolu tünelde sinir küçük hipoekoik nokta(lar) olarak görülür. İğne in-plane lateralden tünele; iğne ucu izlenerek LA tünel boyunca yayılır.'},
     uas:{t:'Kolda seçici sinir blokları (kol orta–üst 1/3)',tu:'Kol orta–üst 1/3, transvers',o:['lateral','medial'],
       el:[['band','f',8,26],['ell','m',140,64,140,36],['ell','m2',100,150,120,40],['rbone',150,196,56,22],['ell','a',300,96,12,11],['ell','v',330,108,10,7],['ell','n',282,84,8,6],['ell','n',326,84,7,5],['ell','n',356,72,5,4]],
       la:'M264 88Q300 66 344 84Q348 118 304 122Q264 116 264 88Z',nd:[412,70,316,100],
@@ -969,7 +976,7 @@ function APP(D){
     var la=s.la?'<path class="ula" d="'+s.la+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>':'';
     var tk='';for(var y=20;y<220;y+=20)tk+='<circle cx="414" cy="'+y+'" r="'+(y%100?1:1.8)+'" fill="#bbb"/>';
     return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,212,s.o[0])+sT(406,212,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
-  var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i]);
+  var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i],['lfcn',/LFCN|ateral femoral kutan/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
   function usgReal(k){var a=USGFIG[k];if(!a)return '';return '<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
   function usgLinks(k){return usgSim(k)+usgReal(k)}
