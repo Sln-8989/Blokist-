@@ -908,7 +908,7 @@ function APP(D){
   }
   function CZDATA3(){
     return {
-    fam:{t:'Önkol ortası blokları (median, ulnar, radial)',tu:'Önkol ortası, median sinir',o:['radial','ulnar'],
+    fam:{t:'Önkol ortası blokları (median, ulnar, radial)',tu:'Önkol ortası, median sinir',o:['radial (lateral)','ulnar (medial)'],
       el:[['band','f',8,26],['path','m','M0 26L420 26L420 70L0 70Z'],['ell','m2',110,98,104,26],['ell','m',300,96,110,28],['line','fs','M60 124Q210 116 360 124'],['ell','m2',210,158,200,24],['rbone',40,186,52,22],['rbone',380,188,52,22],['ell','n',210,122,13,6]],
       la:'M180 122Q210 110 242 122Q210 134 180 122Z',nd:[8,40,192,120],
       lb:[[8,48,'FCR / PL / FCU'],[110,102,'FDS','middle'],[300,104,'FDS','middle'],[210,162,'FDP','middle'],[210,114,'MS','middle'],[52,198,'Radius','middle'],[368,200,'Ulna','middle']],
