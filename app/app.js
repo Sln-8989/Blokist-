@@ -789,13 +789,13 @@ function APP(D){
       ['line','fs','M216 64Q238 72 246 90'],['line','fs','M0 102Q180 92 244 100'],['line','fs','M248 88Q300 62 352 76']]}
     var QLL=[[8,40,'Dış oblik'],[8,64,'İç oblik'],[8,90,'Transversus abd.'],[412,40,'Latissimus dorsi','end'],[300,102,'QL','middle'],[256,174,'Psoas','middle'],[390,110,'ESK','middle'],[372,172,'TP','middle'],[96,172,'Böbrek','middle']];
     return {
-    ql1:{t:'QL1 (lateral kuadratus lumborum)',tu:'QL1',o:['lateral (anterior)','posterior'],el:QL(),la:'M226 98Q246 86 260 100Q248 114 230 108Z',nd:[8,30,236,100],lb:QLL,
-      cap:'İliak krista üzerinde flankta enine kesit. Enjektat QL kasının anterolateral kenarına, transversus abdominis aponeurozu ile transversalis fasya arasına verilir.',
+    ql1:{t:'QL1 (lateral kuadratus lumborum)',tu:'QL1',o:['lateral (anterior)','posterior'],el:QL(),la:'M148 90Q196 84 238 88Q242 82 252 77Q257 75 259 78Q252 83 248 90Q244 96 247 106Q255 116 270 121Q282 124 292 127Q284 131 270 129Q254 126 243 115Q236 104 200 99Q170 96 148 93Z',nd:[8,30,240,98],lb:QLL,
+      cap:'İliak krista üzerinde flankta enine kesit. Enjektat QL kasının anterolateral kenarına, transversus abdominis aponeurozu ile transversalis fasya arasına verilir. Enjektat bu noktadan transversalis fasya boyunca anteriora ve QL\'nin lateral kenarı boyunca derine yayılır.',
       c:'Konveks prob, iliak krista üzerinde transvers; lateral solda, posterior sağda. İğne in-plane anterolateralden; LA QL kasının anterolateral kenarında.'},
-    ql2:{t:'QL2 (posterior kuadratus lumborum)',tu:'QL2',o:['lateral (anterior)','posterior'],el:QL(),la:'M258 63Q306 50 354 61Q306 70 258 63Z',nd:[8,26,286,61],lb:QLL,
+    ql2:{t:'QL2 (posterior kuadratus lumborum)',tu:'QL2',o:['lateral (anterior)','posterior'],el:QL(),la:'M252 81Q272 66 300 63Q332 64 356 84Q332 74 300 72Q272 74 252 81Z',nd:[8,26,290,67],lb:QLL,
       cap:'Flankta enine kesit. Enjektat QL kasının posterior yüzeyine, QL ile latissimus dorsi ve erector spinae arasındaki torakolomber fasya katmanına verilir.',
       c:'Konveks prob, flankta transvers; lateral solda. İğne in-plane anterolateralden; LA QL kasının posterior yüzeyinde yayılır.'},
-    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M244 134Q284 120 322 130Q286 146 244 134Z',nd:[412,62,284,130],lb:QLL,
+    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M246 112Q270 124 300 126Q326 124 340 116Q336 128 310 134Q280 140 256 136Q244 128 246 112Z',nd:[412,62,296,130],lb:QLL,
       cap:'Flankta L4 düzeyinde enine kesit. İğne posteriordan QL kasını geçer; enjektat QL ile psoas arasına, transvers çıkıntının ucuna yakın verilir.',
       c:'Konveks prob, flankta transvers, L4; posterior sağda. Transvers çıkıntı sapı, QL, psoas ve ESK yonca (shamrock) biçimi. İğne in-plane posteriordan QL\'yi geçer; LA QL ile psoas arasında.'},
     tfpb:{t:'Transversalis fasya plan bloğu (TFPB)',tu:'TFPB, iliak krista üzeri transvers',o:['lateral (anterior)','posterior'],
@@ -958,7 +958,7 @@ function APP(D){
       if(e[0]==='line'){ln+='<path d="'+e[2]+'" fill="none" class="'+(k==='pl'?'czpl':'fas')+'"/>';return}
       var sh=czShape(e,CZK[k][0]);if(k==='n'||k==='a'||k==='v')late+=sh;else o+=sh});
     o+=ln;if(s.la)o+='<path class="la" d="'+s.la+'"/>';o+=bn;
-    o+=late+(s.nd?N(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+s.lb.map(function(l){return T(l[0],l[1],l[2],l[3])}).join('')+T(8,20,s.o[0])+T(412,20,s.o[1],'end');
+    o+=late+(s.nd?N(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+s.lb.map(function(l){return T(l[0],l[1],l[2],l[3])}).join('')+T(8,20,s.o[0])+T(412,20,s.o[1],'end')+mlBadge(s,false);
     var seen={},lg=[];s.el.forEach(function(e){var k=e[0]==='bone'||e[0]==='rbone'?'b':e[0]==='line'?(e[1]==='pl'?'lu':''):e[1];if(k&&k!=='f'&&!seen[CZLEG[k]]){seen[CZLEG[k]]=1;lg.push([CZLEG[k],(s.leg&&s.leg[k])||CZK[k][1]])}});
     if(s.la)lg.push(['la','lokal anestezik']);
     return '<div class="fig"><p class="ft">'+s.t+'</p><svg class="sch" viewBox="0 0 420 220" role="img" aria-label="'+s.t+' şematik kesit çizimi">'+o+'</svg>'+leg(lg)+'<p class="fc">'+s.cap+'</p></div>'}
@@ -975,7 +975,13 @@ function APP(D){
       base+=czShape(e,'',CZU[k]||sg(60))});
     var la=s.la?'<path class="ula" d="'+s.la+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>':'';
     var tk='';for(var y=20;y<220;y+=20)tk+='<circle cx="414" cy="'+y+'" r="'+(y%100?1:1.8)+'" fill="#bbb"/>';
-    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,19,s.o[0])+sT(404,19,s.o[1],'end')+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
+    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,19,s.o[0])+sT(404,19,s.o[1],'end')+mlBadge(s,true)+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
+  // Medial–lateral göstergesi: köşelerde medial/lateral yazamayan kesitler için (sagital, derinlik ekseni medial–lateral olanlar)
+  var MLB={kr:['medial–lateral: kesite dik','medial–lateral: out of plane'],ds:['yüzeyel: medial · derin: lateral','superficial: medial · deep: lateral'],dm:['derin: medial','deep: medial']};
+  function mlType(s){var o=(s.o||[]).join(' ');if(s.ml)return s.ml;if(/kranial/.test(o))return 'kr';if(/^lateral \(anterior\)/.test((s.o||[])[0]))return 'dm';if(/^(anterior|proksimal)$/.test((s.o||[])[0]))return 'ds';return ''}
+  function mlBadge(s,us){var k=mlType(s);if(!k)return '';var t=MLB[k][0],w=Math.max(t.length,MLB[k][1].length)*5.1+30,x0=210-w/2,c=us?'#ffe680':'#0B6E7F';
+    var ic=k==='kr'?'<circle cx="'+(x0+11)+'" cy="15" r="4.2" fill="none" stroke="'+c+'" stroke-width="1.4"/><circle cx="'+(x0+11)+'" cy="15" r="1.4" fill="'+c+'"/>':'<path d="M'+(x0+11)+' 10.5V19M'+(x0+8)+' 16.2L'+(x0+11)+' 19.4L'+(x0+14)+' 16.2" fill="none" stroke="'+c+'" stroke-width="1.4" stroke-linecap="round"/>';
+    return '<g class="mlb"><rect x="'+x0+'" y="7" width="'+w+'" height="16" rx="8" fill="'+(us?'rgba(0,0,0,.55)':'rgba(255,255,255,.88)')+'" stroke="'+c+'" stroke-width=".8"/>'+ic+'<text x="'+(x0+20)+'" y="18.4" font-size="9" font-weight="600" font-family="Inter,sans-serif" fill="'+c+'">'+t+'</text></g>'}
   var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i],['lfcn',/LFCN|ateral femoral kutan/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
   function usgReal(k){var a=USGFIG[k];if(!a)return '';return '<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
