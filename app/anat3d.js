@@ -29,6 +29,17 @@ var SRC = {
   diwan: { a: 'Diwan S ve ark. J Anesth 2024;38:445-54', d: '10.1007/s00540-024-03333-5' },
   balocco: { a: 'Balocco AL ve ark. Reg Anesth Pain Med 2025;50:588-91', d: '10.1136/rapm-2024-105459' },
   gautier: { a: 'Gautier P ve ark. Reg Anesth Pain Med 2026', d: '10.1136/rapm-2026-107853' },
+  blanco13: { a: 'Blanco R ve ark. Anaesthesia 2013;68:1107-13', d: '10.1111/anae.12344' },
+  pangth: { a: 'Pangthipampai P ve ark. J Clin Anesth 2025;101:111718', d: '10.1016/j.jclinane.2024.111718' },
+  elsh16: { a: 'Elsharkawy H ve ark. Anaesthesia 2016;71:856-7', d: '10.1111/anae.13498' },
+  tulgar23: { a: 'Tulgar S ve ark. Cureus 2023;15:e34582', d: '10.7759/cureus.34582' },
+  tanaka24: { a: 'Tanaka N ve ark. BMC Anesthesiol 2024;24:478', d: '10.1186/s12871-024-02878-y' },
+  elsh21: { a: 'Elsharkawy H ve ark. Pain Med 2021;22:2436-42', d: '10.1093/pm/pnab296' },
+  tulgar23b: { a: 'Tulgar S ve ark. J Clin Anesth 2023;89:111163', d: '10.1016/j.jclinane.2023.111163' },
+  hebbard09: { a: 'Hebbard PD. Can J Anaesth 2009;56:618-20', d: '10.1007/s12630-009-9110-1' },
+  hand15: { a: 'Hand WR ve ark. Can J Anaesth 2015;62:1196-200', d: '10.1007/s12630-015-0431-y' },
+  dam17: { a: 'Dam M ve ark. Anesth Analg 2017;125:303-12', d: '10.1213/ANE.0000000000001922' },
+  adhik17: { a: 'Adhikary SD ve ark. Anaesthesia 2017;72:73-9', d: '10.1111/anae.13647' },
   asia: { a: 'ASIA/ISCoS – ISNCSCI (anahtar kaslar / key muscles)', u: 'https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/' }
 };
 function srcHtml(k) {
@@ -292,6 +303,9 @@ function makeProc(k) {
 
 /* ---------- Blok prob yerleşimi ---------- */
 /* p: gövde yüzey noktası (y, th), ax: prob uzun ekseni ('tr' transvers | 'sag' sagital | açı), nd: iğne giriş ucu (+1/-1 uzun eksen boyunca) */
+/* Etki alanı yardımcıları. a: gövde açısı (0 ön orta hat, -90 sağ orta aksiller hat, ±180 arka orta hat); bil: iki taraflı */
+function ang(p) { return Math.atan2(p.x, p.z) * 180 / Math.PI; }
+function AR(o) { return function (p, pt) { if (!pt.trunk) return o.limb ? o.limb(p, pt) : 0; var a = ang(p); if (o.bil) a = -Math.abs(a); if (o.y0 != null && (p.y < o.y0 || p.y > o.y1)) return 0; if (a < o.a0 || a > o.a1) return 0; if (o.d0 != null && a >= o.d0 && a <= o.d1) return 1; return o.w != null ? o.w : 1; }; }
 var BLK = {
   tap: {
     t: { tr: 'TAP bloğu (orta aksiller hat) – prob yerleşimi', en: 'TAP block (mid-axillary) – probe placement' },
@@ -358,6 +372,167 @@ var BLK = {
       d: { tr: 'Hedef sinirler: interkostobrakiyal (T2) ve 3.–6. interkostal sinirlerin lateral kutanöz dalları; etki posterior aksiller hattan meme hizasına (midklaviküler hat) kadar yan-ön göğüs duvarı, aksilla ve kolun iç yüzüdür (sol). Sternuma yakın ön kutanöz dallar genellikle etkilenmez.', en: 'Target nerves: intercostobrachial (T2) and the lateral cutaneous branches of intercostals III–VI; the effect covers the lateral-anterior chest wall from the posterior axillary line to the breast (mid-clavicular line), the axilla and inner arm (left). Anterior cutaneous branches near the sternum are usually spared.' },
       m: { tr: 'Motor etki: pektoral sinirler (pektoralis major/minör, C5–T1) ve uzun torasik sinir (serratus anterior, C5–C7) hedeflenir.', en: 'Motor effect: the pectoral nerves (pectoralis major/minor, C5–T1) and the long thoracic nerve (serratus anterior, C5–C7) are targeted.' } },
     s: ['blanco', 'woodworth']
+  },
+  sap: {
+    t: { tr: 'Serratus anterior plan bloğu – prob yerleşimi', en: 'Serratus anterior plane block – probe placement' },
+    pose: 'supine', armUp: -1, y: 1.27, th: -90, ax: 'sag', nd: 1, side: -1, cam: [-0.85, 0.5, 0.1],
+    lm: [{ y: 1.27, th: -88, n: { tr: '5. kaburga, orta aksiller hat', en: '5th rib, mid-axillary line' } }, { y: 1.40, th: -75, n: { tr: 'Aksilla', en: 'Axilla' } }],
+    lines: [{ y0: 1.38, y1: 1.10, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
+    steps: { tr: ['Hasta sırtüstü (veya lateral), kol abdüksiyonda.', 'Orta aksiller hatta 4.–5. kaburga belirlenir.', 'Lineer prob sagital konur; latissimus dorsi, serratus anterior ve kaburgalar görülür.', 'İğne in-plane, kranialden kaudale; lokal anestezik serratus anteriorun üstüne (yüzeyel) veya altına (derin) verilir.'], en: ['Patient supine (or lateral) with the arm abducted.', 'Identify the 4th–5th rib in the mid-axillary line.', 'Place a linear probe sagittally; latissimus dorsi, serratus anterior and the ribs are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given superficial or deep to serratus anterior.'] },
+    eff: { hi: range('T2', 'T9'), em: range('T3', 'T7'), area: AR({ a0: -150, a1: -20, d0: -125, d1: -55, w: 0.6 }),
+      d: { tr: 'Gönüllülerde hemitoraksta uzun süreli parestezi sağlamıştır. Etki interkostal sinirlerin lateral kutanöz dalları boyunca yan göğüs duvarında yoğundur, öne doğru azalır. Arka göğüs (dorsal dallar) ve sternuma yakın ön kutanöz dallar genellikle korunur.', en: 'In volunteers it produced long-lasting paraesthesia of the hemithorax. The effect is dense over the lateral chest wall along the lateral cutaneous branches of the intercostal nerves and fades anteriorly. The posterior chest (dorsal rami) and the anterior cutaneous branches near the sternum are usually spared.' },
+      m: { tr: 'Motor etki: belirgin değildir; uzun torasik sinir (serratus anterior) etkilenebilir.', en: 'Motor effect: not significant; the long thoracic nerve (serratus anterior) may be affected.' } },
+    s: ['blanco13']
+  },
+  pvb: {
+    t: { tr: 'Torasik paravertebral blok – prob yerleşimi', en: 'Thoracic paravertebral block – probe placement' },
+    pose: 'prone', armUp: -1, labTh: -150, y: 1.395, th: -168, ax: 'sag', nd: 1, side: -1, cam: [-0.45, 0.8, -0.35],
+    lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.405, th: 180, n: { tr: 'T4 spinöz çıkıntı', en: 'T4 spinous process' } }],
+    lines: [{ y0: 1.47, y1: 1.15, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
+    steps: { tr: ['Hasta oturur ya da yüzüstü yatar.', 'C7\'den sayılarak T4 düzeyi bulunur.', 'Lineer prob orta hattın 2,5 cm lateralinde parasagital konur; transvers çıkıntılar, süperior kostotransvers ligaman ve plevra görülür.', 'İğne in-plane kranialden kaudale; uç ligaman ile plevra arasındaki paravertebral aralığa ulaşır, enjeksiyonla plevra aşağı itilir.'], en: ['Patient sitting or prone.', 'Count down from C7 to T4.', 'Place a linear probe parasagittally 2.5 cm lateral to the midline; transverse processes, the superior costotransverse ligament and pleura are seen.', 'Needle in-plane cranial to caudal; the tip reaches the paravertebral space between the ligament and pleura, and injection pushes the pleura down.'] },
+    eff: { hi: range('T2', 'T7'), em: range('T3', 'T6'), area: AR({ a0: -180.5, a1: 2, d0: -180.5, d1: -110, w: 0.7 }),
+      d: { tr: 'Dorsal ve ventral dallar birlikte bloke olur: tek taraflı segmenter bant sırttan ön orta hatta kadar uzanır. Tek enjeksiyonda MRG\'de interkostal, paravertebral ve epidural alana yayılım tutarlıdır, ancak duyu bloğu değişkendir ve arkada öndekinden daha geniştir; olguların %30\'unda karşı tarafa yayılım olmuştur.', en: 'Dorsal and ventral rami are blocked together: a unilateral segmental band from the back to the anterior midline. After a single injection MRI shows consistent spread to the intercostal, paravertebral and epidural spaces, but sensory block is variable and wider posteriorly than anteriorly; contralateral spread occurred in 30%.' },
+      m: { tr: 'Motor etki: interkostal ve paraspinal kaslar; sempatik zincir etkilenebilir (hipotansiyon).', en: 'Motor effect: intercostal and paraspinal muscles; the sympathetic chain may be affected (hypotension).' } },
+    s: ['pangth']
+  },
+  rib: {
+    t: { tr: 'Romboid interkostal blok – prob yerleşimi', en: 'Rhomboid intercostal block – probe placement' },
+    pose: 'prone', armUp: -1, labTh: -140, y: 1.36, th: -150, ax: 'sag', nd: 1, side: -1, cam: [-0.5, 0.8, -0.3],
+    lm: [{ y: 1.385, th: 180, n: { tr: 'T5 spinöz çıkıntı', en: 'T5 spinous process' } }, { y: 1.33, th: -150, n: { tr: 'Skapula alt açısı (≈T7)', en: 'Inferior scapular angle (≈T7)' } }],
+    lines: [{ y0: 1.47, y1: 1.15, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
+    steps: { tr: ['Hasta yüzüstü veya oturur, kol önde (skapula laterale açılır).', 'Skapula medial kenarı ile omurga arası, T5–T6 düzeyi belirlenir.', 'Lineer prob oblik sagital konur; trapez, romboid majör, interkostal kaslar, kaburgalar ve plevra görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik romboid majör ile interkostal kaslar arasına verilir.'], en: ['Patient prone or sitting, arm forward (scapula moves laterally).', 'Identify the space between the medial scapular border and the spine at T5–T6.', 'Place a linear probe obliquely sagittal; trapezius, rhomboid major, intercostal muscles, ribs and pleura are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given between rhomboid major and the intercostal muscles.'] },
+    eff: { flat: 1, area: AR({ a0: -180.5, a1: -40, y0: 1.18, y1: 1.43, d0: -180.5, d1: -110, w: 0.55 }),
+      d: { tr: 'Fasya bloğudur: lokal anestezik romboid kas altında kaburgalar boyunca yayılır ve interkostal sinirlerin dallarına ulaşır. Etki arka göğüste yoğun, yana doğru değişkendir. Kesin dermatom aralığı için gönüllü verisi sınırlıdır; tanımlayıcı bildirim kaynak olarak verilmiştir.', en: 'A fascial plane block: local anaesthetic spreads along the ribs beneath the rhomboid and reaches branches of the intercostal nerves. The effect is dense over the posterior chest and variable laterally. Volunteer data on exact dermatomes are limited; the original description is cited.' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['elsh16']
+  },
+  spsip: {
+    t: { tr: 'SPSIP bloğu – prob yerleşimi', en: 'SPSIP block – probe placement' },
+    pose: 'prone', armUp: -1, labTh: -140, y: 1.43, th: -150, ax: 'sag', nd: -1, side: -1, cam: [-0.5, 0.8, -0.3],
+    lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.43, th: -148, n: { tr: '2.–3. kaburga, skapula medial kenarı', en: '2nd–3rd rib, medial scapular border' } }],
+    lines: [{ y0: 1.47, y1: 1.20, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
+    steps: { tr: ['Hasta yüzüstü veya oturur.', 'Skapula medial kenarında 2.–3. kaburga belirlenir.', 'Lineer prob oblik konur; trapez, romboid, serratus posterior superior ve kaburgalar görülür.', 'İğne in-plane kaudalden kraniale; kaburgaya temas edilir, lokal anestezik serratus posterior superior ile interkostal kaslar arasına verilir.'], en: ['Patient prone or sitting.', 'Identify the 2nd–3rd rib at the medial border of the scapula.', 'Place a linear probe obliquely; trapezius, rhomboid, serratus posterior superior and ribs are seen.', 'Needle in-plane caudal to cranial; contact the rib and give local anaesthetic between serratus posterior superior and the intercostal muscles.'] },
+    eff: { hi: ['C3', 'C4'].concat(range('T2', 'T10')), em: range('T2', 'T7'), area: AR({ a0: -180.5, a1: 2, d0: -180.5, d1: -100, w: 0.6 }),
+      d: { tr: 'Kadavrada boya C7–T7 arasında yayılmış; hastalarda ense, omuz ve hemitoraksta C3–T10 arasında dermatomal blok bildirilmiştir. Etki arkada yoğun, yana ve öne doğru değişkendir.', en: 'In a cadaver dye spread from C7 to T7; in patients, dermatomal block from C3 to T10 over the back of the neck, shoulder and hemithorax was reported. The effect is dense posteriorly and variable laterally and anteriorly.' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['tulgar23']
+  },
+  mtapa: {
+    t: { tr: 'M-TAPA – prob yerleşimi', en: 'M-TAPA – probe placement' },
+    pose: 'supine', y: 1.15, th: -38, ax: 'sag', nd: 1, side: 0, cam: [-0.4, 0.85, 0.3],
+    lm: [{ y: 1.17, th: -30, n: { tr: '10. kosta kıkırdağı (kosta kenarı)', en: '10th costal cartilage (costal margin)' } }, { y: 1.20, th: 0, n: { tr: 'Ksifoid', en: 'Xiphoid' } }],
+    steps: { tr: ['Hasta sırtüstü; blok her iki tarafa yapılır.', 'Kosta kenarında 10. kosta kıkırdağı belirlenir.', 'Lineer prob kıkırdağın alt kenarında sagital konur; kıkırdak, transversus abdominis ve kıkırdağın alt yüzü görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik kıkırdağın alt yüzüne, transversus abdominis ile arasına verilir.'], en: ['Patient supine; the block is done on both sides.', 'Identify the 10th costal cartilage at the costal margin.', 'Place a linear probe sagittally at the lower border of the cartilage; the cartilage, transversus abdominis and the undersurface of the cartilage are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given on the undersurface of the cartilage, between it and transversus abdominis.'] },
+    eff: { hi: range('T7', 'T11'), area: AR({ bil: 1, a0: -95, a1: 0.5, d0: -40, d1: 0.5, w: 0.5 }),
+      d: { tr: 'Ağırlıkla T7–T11 ön kutanöz dallar (koyu, iki taraflı); T8–T10 lateral kutanöz dallar daha az tutarlıdır (açık).', en: 'Mainly the T7–T11 anterior cutaneous branches (dark, bilateral); the T8–T10 lateral cutaneous branches are less consistent (light).' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['tanaka24']
+  },
+  eoi: {
+    t: { tr: 'EOI bloğu – prob yerleşimi', en: 'EOI block – probe placement' },
+    pose: 'supine', armUp: -1, y: 1.22, th: -58, ax: 'sag', nd: 1, side: -1, cam: [-0.6, 0.75, 0.2],
+    lm: [{ y: 1.22, th: -55, n: { tr: '6. kaburga, ön aksiller hat', en: '6th rib, anterior axillary line' } }, { y: 1.17, th: -30, n: { tr: 'Kosta kenarı', en: 'Costal margin' } }],
+    lines: [{ y0: 1.35, y1: 1.05, th: -60, n: { tr: 'Ön aksiller hat', en: 'Anterior axillary line' } }],
+    steps: { tr: ['Hasta sırtüstü.', 'Ön aksiller hat ile midklaviküler hat arasında 6. kaburga belirlenir.', 'Lineer prob parasagital oblik konur; eksternal oblik kas ve altında 6.–7. kaburgalar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik eksternal oblik ile kaburgalar/interkostal kaslar arasına verilir.'], en: ['Patient supine.', 'Identify the 6th rib between the anterior axillary and mid-clavicular lines.', 'Place a linear probe parasagittally oblique; external oblique and the 6th–7th ribs beneath it are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given between external oblique and the ribs/intercostal muscles.'] },
+    eff: { hi: range('T6', 'T10'), area: AR({ a0: -100, a1: 2, d0: -100, d1: -20, w: 0.7 }),
+      d: { tr: 'Kadavrada T7–T10 interkostal sinirlerin hem lateral hem ön dalları boyanmış; hastalarda ön aksiller hatta T6–T10, orta hatta T6–T9 dermatomal blok bildirilmiştir.', en: 'In cadavers both lateral and anterior branches of the T7–T10 intercostal nerves were stained; in patients dermatomal block of T6–T10 at the anterior axillary line and T6–T9 at the midline was reported.' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['elsh21']
+  },
+  rifpb: {
+    t: { tr: 'RIFPB – prob yerleşimi', en: 'RIFPB – probe placement' },
+    pose: 'supine', y: 1.185, th: -12, ax: 'sag', nd: 1, side: 0, cam: [-0.3, 0.85, 0.35],
+    lm: [{ y: 1.20, th: 0, n: { tr: 'Ksifoid', en: 'Xiphoid' } }, { y: 1.19, th: -14, n: { tr: '7.–8. kosta kıkırdakları', en: '7th–8th costal cartilages' } }],
+    steps: { tr: ['Hasta sırtüstü; sternotomide her iki tarafa yapılır.', 'Ksifoidin yanında 7.–8. kosta kıkırdakları belirlenir.', 'Lineer prob parasagital konur; rektus abdominis ve kıkırdaklar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik rektus abdominis ile kosta kıkırdakları arasına verilir.'], en: ['Patient supine; for sternotomy it is done on both sides.', 'Identify the 7th–8th costal cartilages beside the xiphoid.', 'Place a linear probe parasagittally; rectus abdominis and the cartilages are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given between rectus abdominis and the costal cartilages.'] },
+    eff: { hi: range('T6', 'T9'), area: AR({ bil: 1, a0: -30, a1: 0.5 }),
+      d: { tr: 'Hedef alt sternum ve ksifoid çevresindeki ön kutanöz dallardır (yaklaşık T6–T9, iki taraflı); sternotomi kesisinin alt kısmı ve dren yerleri için tanımlanmıştır. Tanımlayıcı bildirim kaynak olarak verilmiştir.', en: 'The target is the anterior cutaneous branches around the lower sternum and xiphoid (about T6–T9, bilateral); described for the lower part of the sternotomy incision and drain sites. The original description is cited.' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['tulgar23b']
+  },
+  rsb: {
+    t: { tr: 'Rektus kılıf bloğu – prob yerleşimi', en: 'Rectus sheath block – probe placement' },
+    pose: 'supine', y: 1.035, th: -22, ax: 'tr', nd: -1, side: 0, cam: [-0.3, 0.85, 0.4],
+    lm: [{ y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
+    steps: { tr: ['Hasta sırtüstü; orta hat kesisinde her iki tarafa yapılır.', 'Umbilikus düzeyinde rektus kası belirlenir.', 'Lineer prob transvers konur; rektus abdominis ve arka rektus kılıfı görülür.', 'İğne in-plane lateralden mediale; lokal anestezik rektus kası ile arka kılıf arasına verilir (epigastrik damarlara dikkat).'], en: ['Patient supine; for a midline incision it is done on both sides.', 'Identify the rectus muscle at the level of the umbilicus.', 'Place a linear probe transversely; rectus abdominis and the posterior rectus sheath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given between the rectus muscle and the posterior sheath (beware the epigastric vessels).'] },
+    eff: { hi: range('T9', 'T11'), area: AR({ bil: 1, a0: -28, a1: 0.5 }),
+      d: { tr: 'Ön kutanöz dallar rektus kılıfında bloke olur: umbilikus çevresinde, orta hatta iki taraflı dar bir alan (yaklaşık T9–T11). Lateral karın duvarı etkilenmez.', en: 'Anterior cutaneous branches are blocked in the rectus sheath: a narrow bilateral midline area around the umbilicus (about T9–T11). The lateral abdominal wall is not affected.' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['lee']
+  },
+  ql2: {
+    t: { tr: 'QL2 (posterior kuadratus lumborum) – prob yerleşimi', en: 'QL2 (posterior quadratus lumborum) – probe placement' },
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075, th: -135, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }],
+    steps: { tr: ['Hasta lateral dekübitusta, blok tarafı üstte.', 'İliak krista ile 12. kosta arasında posterior aksiller hat belirlenir.', 'Konveks prob transvers konur; QL kası, latissimus dorsi ve torakolomber fasya görülür.', 'İğne in-plane anteriordan posteriora; lokal anestezik QL\'nin arka yüzüne, QL ile latissimus/ESK arasındaki torakolomber fasya katmanına verilir.'], en: ['Patient in lateral decubitus, block side up.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely; QL, latissimus dorsi and the thoracolumbar fascia are seen.', 'Needle in-plane anterior to posterior; local anaesthetic is given on the posterior surface of QL, in the thoracolumbar fascia layer between QL and latissimus/ESM.'] },
+    eff: { flat: 1, area: AR({ a0: -150, a1: 0, y0: 0.9, y1: 1.16, d0: -150, d1: -45, w: 0.6 }),
+      d: { tr: 'Fasya bloğudur: lokal anestezik QL\'nin arka yüzü boyunca torakolomber fasyada açılır. Etki ipsilateral anterolateral karın duvarındadır (yaklaşık T7–L1, değişken); gönüllü dermatom verisi sınırlıdır.', en: 'A fascial plane block: local anaesthetic opens along the posterior surface of QL in the thoracolumbar fascia. The effect is on the ipsilateral anterolateral abdominal wall (about T7–L1, variable); volunteer dermatome data are limited.' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['elsh']
+  },
+  ql3: {
+    t: { tr: 'QL3 (transmüsküler, shamrock) – prob yerleşimi', en: 'QL3 (transmuscular, shamrock) – probe placement' },
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.06, th: -135, ax: 'tr', nd: -1, side: -1, cam: [-0.45, 0.85, 0.3],
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }],
+    lm: [{ y: 1.10, th: 180, n: { tr: 'L3 spinöz çıkıntı', en: 'L3 spinous process' } }],
+    steps: { tr: ['Hasta lateral dekübitusta, blok tarafı üstte.', 'İliak krista üzerinde posterior aksiller hat belirlenir.', 'Konveks prob transvers konur ve mediale yönlendirilir; yonca (shamrock): transvers çıkıntı sapı, önde psoas, uçta QL, arkada ESK.', 'İğne in-plane posteriordan, QL kasını geçerek; lokal anestezik QL ile psoas arasındaki fasya planına verilir.'], en: ['Patient in lateral decubitus, block side up.', 'Identify the posterior axillary line above the iliac crest.', 'Place a curvilinear probe transversely and aim medially; shamrock: transverse process stem, psoas anterior, QL at the tip, ESM posterior.', 'Needle in-plane from posterior through QL; local anaesthetic is given into the fascial plane between QL and psoas.'] },
+    eff: { hi: range('T9', 'L1'), em: range('T10', 'T12'), area: AR({ a0: -180.5, a1: 1, d0: -150, d1: -40, w: 0.65 }),
+      d: { tr: 'Enjektat QL ile psoas arasında açılır, QL1 alanını da kapsar ve kraniale torasik paravertebral alana yayılır. L2 seviyesindeki gönüllü çalışmasında duyu alanı ağırlıkla T9–L1\'dir. Subkostal, iliohipogastrik ve ilioinguinal sinirler her olguda boyanmış; paravertebral yayılım nedeniyle alan arkadan öne, orta hatta kadar uzanabilir (açık).', en: 'The injectate opens between QL and psoas, also covers the QL1 area and spreads cranially into the thoracic paravertebral space. In a volunteer study at L2 the sensory area was mainly T9–L1. The subcostal, iliohypogastric and ilioinguinal nerves were stained in every case; owing to paravertebral spread the area may extend from the back to the anterior midline (light).' },
+      m: { tr: 'Motor etki: lomber pleksusa yayılım olursa kalça fleksiyonu veya kuadriseps zayıflayabilir (bir kadavra çalışmasında lomber pleksus üst dalları %70 boyanmıştır).', en: 'Motor effect: if spread reaches the lumbar plexus, hip flexion or the quadriceps may weaken (upper lumbar plexus branches were stained in 70% in one cadaver study).' } },
+    s: ['dam17', 'adhik17', 'lu']
+  },
+  tfpb: {
+    t: { tr: 'TFPB – prob yerleşimi', en: 'TFPB – probe placement' },
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.07, th: -115, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    lm: [{ y: 1.03, th: -100, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
+    lines: [{ y0: 1.25, y1: 0.93, th: -110, n: { tr: 'Orta–arka aksiller hat', en: 'Mid-to-posterior axillary line' } }],
+    steps: { tr: ['Hasta lateral dekübitusta (veya sırtüstü, kalça altına destek).', 'İliak kristanın hemen üstünde orta–arka aksiller hat belirlenir.', 'Prob transvers konur; transversus abdominisin aponevroza döndüğü yer ve altındaki transversalis fasya görülür.', 'İğne in-plane anteriordan posteriora; lokal anestezik transversus abdominis ile transversalis fasya arasına verilir.'], en: ['Patient in lateral decubitus (or supine with support under the hip).', 'Identify the mid-to-posterior axillary line just above the iliac crest.', 'Place the probe transversely; the point where transversus abdominis becomes aponeurosis and the transversalis fascia beneath are seen.', 'Needle in-plane anterior to posterior; local anaesthetic is given between transversus abdominis and the transversalis fascia.'] },
+    eff: { hi: ['T12', 'L1'], area: AR({ a0: -130, a1: 0, y0: 0.86, y1: 1.02, d0: -130, d1: -30, w: 0.6 }),
+      d: { tr: 'Hedef T12–L1 sinirlerinin (iliohipogastrik, ilioinguinal) proksimal seyridir: alt karın duvarı, kasık ve lateral kalçanın üst kısmı. Tanımlayıcı bildirim kaynak olarak verilmiştir.', en: 'The target is the proximal course of the T12–L1 nerves (iliohypogastric, ilioinguinal): lower abdominal wall, groin and upper lateral hip. The original description is cited.' },
+      m: { tr: 'Motor etki: alt karın duvarı kasları (internal oblik, transversus abdominis) etkilenebilir.', en: 'Motor effect: the lower abdominal wall muscles (internal oblique, transversus abdominis) may be affected.' } },
+    s: ['hebbard09']
+  },
+  ii: {
+    t: { tr: 'İlioinguinal / iliohipogastrik blok – prob yerleşimi', en: 'Ilioinguinal / iliohypogastric block – probe placement' },
+    pose: 'supine', y: 0.97, th: -48, ax: 'tr', nd: 1, side: -1, cam: [-0.4, 0.85, 0.4],
+    lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
+    curves: [{ pts: [['s', 0.965, -55], ['s', 1.0, -28], ['s', 1.03, 0]], n: { tr: 'SİAS–umbilikus hattı', en: 'ASIS–umbilicus line' }, c: 0xffffff, at: 1 }],
+    steps: { tr: ['Hasta sırtüstü.', 'SİAS ile umbilikus arasındaki hat belirlenir.', 'Lineer prob bu hatta, SİAS\'in hemen medialinde konur; üç kas katmanı ve iç oblik ile transversus arasındaki iki sinir görülür.', 'İğne in-plane medialden laterale; lokal anestezik iç oblik ile transversus abdominis arasına, sinirlerin çevresine verilir.'], en: ['Patient supine.', 'Identify the line between the ASIS and the umbilicus.', 'Place a linear probe on this line just medial to the ASIS; three muscle layers and the two nerves between internal oblique and transversus are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given between internal oblique and transversus abdominis around the nerves.'] },
+    eff: { hi: ['T12', 'L1'], area: AR({ a0: -75, a1: 0, y0: 0.86, y1: 0.99, limb: function (p, pt) { return pt.leg === 'thigh' && pt.side === -1 && p.x > -0.09 && p.z > -0.02 && p.y > 0.78 ? 0.6 : 0; } }),
+      d: { tr: 'İliohipogastrik (suprapubik bölge) ve ilioinguinal (kasık, uyluğun üst-iç yüzü, genital bölge) sinirlerinin alanı; T12–L1.', en: 'The territory of the iliohypogastric (suprapubic area) and ilioinguinal (groin, upper medial thigh, genital area) nerves; T12–L1.' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['lee']
+  },
+  tlip: {
+    t: { tr: 'TLIP bloğu – prob yerleşimi', en: 'TLIP block – probe placement' },
+    pose: 'prone', y: 1.10, th: -168, ax: 'tr', nd: 1, side: 0, labTh: -175, cam: [-0.3, 0.85, -0.35],
+    lm: [{ y: 1.10, th: 180, n: { tr: 'L3 spinöz çıkıntı', en: 'L3 spinous process' } }, { y: 1.06, th: -120, n: { tr: 'İliak krista (L4)', en: 'Iliac crest (L4)' } }],
+    lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
+    steps: { tr: ['Hasta yüzüstü; orta hat kesisinde iki taraflı yapılır.', 'L3 düzeyi belirlenir.', 'Prob orta hattın 2–3 cm lateralinde transvers konur; multifidus, longissimus ve iliokostalis görülür.', 'İğne in-plane lateralden mediale; lokal anestezik multifidus ile longissimus arasına (klasik) veya longissimus ile iliokostalis arasına (modifiye) verilir.'], en: ['Patient prone; for a midline incision it is done on both sides.', 'Identify the L3 level.', 'Place the probe transversely 2–3 cm lateral to the midline; multifidus, longissimus and iliocostalis are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given between multifidus and longissimus (classic) or between longissimus and iliocostalis (modified).'] },
+    eff: { flat: 1, area: AR({ bil: 1, a0: -180.5, a1: -140, y0: 1.06, y1: 1.165 }),
+      d: { tr: 'Hedef torakolomber sinirlerin dorsal dallarıdır: anestezi alanı enjeksiyon yerinin çevresinde, kraniale ortalama 6,5 cm ve kaudale 3,9 cm uzanır ve orta hattı kapsar (iki taraflı).', en: 'The target is the dorsal rami of the thoracolumbar nerves: the anaesthetic area surrounds the injection site, extends on average 6.5 cm cranially and 3.9 cm caudally and covers the midline (bilateral).' },
+      m: { tr: 'Motor etki: paraspinal kaslar (dorsal dallar).', en: 'Motor effect: paraspinal muscles (dorsal rami).' } },
+    s: ['hand15']
+  },
+  epidural: {
+    t: { tr: 'Lomber epidural – prob yerleşimi', en: 'Lumbar epidural – probe placement' },
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.115, th: -172, ax: 'sag', nd: -1, side: 0, labTh: -100, cam: [-0.5, 0.8, 0.2],
+    lm: [{ y: 1.06, th: -125, n: { tr: 'İliak krista (L4, Tuffier hattı)', en: 'Iliac crest (L4, Tuffier line)' } }, { y: 1.10, th: 180, n: { tr: 'L3 spinöz çıkıntı', en: 'L3 spinous process' } }],
+    lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
+    steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'İliak kristaları birleştiren Tuffier hattı (≈L4) ve L2–L3/L3–L4 aralığı belirlenir.', 'Prob paramedian sagital oblik konur; laminalar, ligamentum flavum–dura birleşimi ve ön kompleks görülür.', 'İğne paramedian yaklaşımla kaudalden kraniale ve mediale ilerletilir; direnç kaybıyla epidural aralığa ulaşılır.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line joining the iliac crests (≈L4) and the L2–L3/L3–L4 interspace.', 'Place the probe paramedian sagittal oblique; laminae, the ligamentum flavum–dura complex and the anterior complex are seen.', 'Advance the needle paramedian, caudal to cranial and medially; the epidural space is reached by loss of resistance.'] },
+    eff: { hi: range('T10', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5 }),
+      d: { tr: 'Etki iki taraflı segmenter banttır; yayılım enjeksiyon seviyesi, hacim ve hasta özelliklerine bağlıdır. Şekilde doğum analjezisi için tipik hedef olan T10–L1 gösterilmiştir.', en: 'The effect is a bilateral segmental band; spread depends on the injection level, volume and patient factors. The figure shows T10–L1, the typical target for labour analgesia.' },
+      m: { tr: 'Motor etki: konsantrasyona bağlı; düşük konsantrasyonda bacak gücü büyük ölçüde korunur.', en: 'Motor effect: concentration dependent; at low concentration leg strength is largely preserved.' } },
+    s: ['lee']
+  },
+  spinal: {
+    t: { tr: 'Spinal anestezi – prob yerleşimi', en: 'Spinal anaesthesia – probe placement' },
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.085, th: -172, ax: 'sag', nd: -1, side: 0, labTh: -60, cam: [-0.5, 0.8, 0.2],
+    lm: [{ y: 1.06, th: -125, n: { tr: 'İliak krista (L4, Tuffier hattı)', en: 'Iliac crest (L4, Tuffier line)' } }],
+    lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
+    steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'Tuffier hattı (≈L4) ile L3–L4 aralığı belirlenir; konus medüllaris nedeniyle L2–L3\'ün altı seçilir.', 'Prob paramedian sagital oblik konur; ligamentum flavum–dura ve ön kompleks görülür, derinlik ölçülür.', 'İğne orta hattan veya paramedian ilerletilir; BOS gelince ilaç verilir.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line (≈L4) and the L3–L4 interspace; below L2–L3 is chosen because of the conus medullaris.', 'Place the probe paramedian sagittal oblique; the ligamentum flavum–dura and the anterior complex are seen and depth is measured.', 'Advance the needle midline or paramedian; inject when CSF appears.'] },
+    eff: { hi: range('T4', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5, limb: function (p, pt) { return pt.leg ? 1 : 0; } }),
+      d: { tr: 'İki taraflı duyu ve motor blok: alt gövde ve iki bacak. Şekilde sezaryen için önerilen T4 üst seviyesi gösterilmiştir; seviye ilaç dozu, barisite ve pozisyona bağlıdır.', en: 'Bilateral sensory and motor block: lower trunk and both legs. The figure shows the T4 upper level recommended for caesarean section; the level depends on dose, baricity and position.' },
+      m: { tr: 'Motor etki: iki bacakta tam veya kısmi motor blok (L2–S1).', en: 'Motor effect: complete or partial motor block of both legs (L2–S1).' } },
+    s: ['hoyle']
   }
 };
 
@@ -546,9 +721,9 @@ function build(S) {
   var caps = null; if (eff && eff.capsule) { caps = new THREE.Mesh(new THREE.SphereGeometry(0.036, 24, 16), new THREE.MeshStandardMaterial({ color: 0x2fb7c9, emissive: 0x0b6e7f, transparent: true, opacity: 0.75 })); caps.position.set(-0.09, 0.885, 0.01); caps.visible = false; body.add(caps); label(V(-0.05, 0.86, 0.1), L === 'en' ? 'Anterior hip capsule' : 'Anterior kalça kapsülü', 'd').grp = effG; }
   if (S.kind === 'b') {
     (spec.curves || []).forEach(function (c) { var pts = densify(c.pts).map(ptOf).map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); }); var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, c.w || 0.0028, 8, false), new THREE.MeshStandardMaterial({ color: c.c || 0xffe680, emissive: 0x332200 })); lmG.add(m); var mq = ptOf(c.pts[c.at == null ? 1 : c.at]); var lb = label(mq.p.clone().addScaledVector(mq.n, 0.02), t(c.n), c.red ? 'm' : ''); lb.grp = lmG; });
-    (spec.lm || []).forEach(function (l) { var s = surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshStandardMaterial({ color: l.red ? 0xd03030 : 0xffe680, emissive: l.red ? 0x501010 : 0x554400 })); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), l.red ? 'm' : '').grp = lmG; });
+    (spec.lm || []).forEach(function (l) { var s = l.at ? ptOf(l.at) : surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshStandardMaterial({ color: l.red ? 0xd03030 : 0xffe680, emissive: l.red ? 0x501010 : 0x554400 })); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), l.red ? 'm' : '').grp = lmG; });
     (spec.lines || []).forEach(function (l) { var pts = []; for (var y = l.y0; y >= l.y1; y -= 0.02) pts.push(surf(y, l.th, 0.004).p); lmG.add(tube(pts, 0.0018, 0x9fe0ea, 0.9)); label(surf((l.y0 + l.y1) / 2 + 0.08, l.th, 0.02).p, t(l.n)).grp = lmG; });
-    P0 = surf(spec.y, spec.th, 0); P1 = spec.slide ? surf(spec.slide.y, spec.slide.th, 0) : null;
+    P0 = spec.at ? ptOf0(spec.at) : surf(spec.y, spec.th, 0); P1 = spec.slide ? surf(spec.slide.y, spec.slide.th, 0) : null;
     function axisFor(sp, kind) {
       var n = sp.n, up = V(0, 1, 0), tng = V(0, 1, 0).cross(n).normalize(); // transvers teğet
       if (kind === 'tr') return tng;
