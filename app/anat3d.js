@@ -24,6 +24,10 @@ var SRC = {
   zhang: { a: 'Zhang J ve ark. BMC Anesthesiol 2020;20:88', d: '10.1186/s12871-020-01002-0' },
   sorenstua: { a: 'Sørenstua M ve ark. Reg Anesth Pain Med 2023;48:74-9', d: '10.1136/rapm-2022-104012' },
   chin: { a: 'Chin KJ, El-Boghdadly K. Can J Anaesth 2021;68:387-408', d: '10.1007/s12630-020-01875-2' },
+  kim: { a: 'Kim JY ve ark. Anesth Analg 2023;136:597-604', d: '10.1213/ANE.0000000000006364' },
+  diwan: { a: 'Diwan S ve ark. J Anesth 2024;38:445-54', d: '10.1007/s00540-024-03333-5' },
+  balocco: { a: 'Balocco AL ve ark. Reg Anesth Pain Med 2025;50:588-91', d: '10.1136/rapm-2024-105459' },
+  gautier: { a: 'Gautier P ve ark. Reg Anesth Pain Med 2026', d: '10.1136/rapm-2026-107853' },
   asia: { a: 'ASIA/ISCoS – ISNCSCI (anahtar kaslar / key muscles)', u: 'https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/' }
 };
 function srcHtml(k) {
@@ -328,10 +332,10 @@ var BLK = {
     curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, c: 0xd03030, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
     steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
-    eff: { capsule: 1, area: function (p, pt) { var c = V(-0.09, 0.89, 0.1), d = Math.hypot(p.x - c.x, p.y - c.y); if (p.z < 0.0 || p.x > -0.02) return 0; if (d < 0.055) return 1; if (pt.leg === 'thigh' && pt.side === -1 && p.y > 0.66) return 0.45; return 0; }, flat: 1,
-      d2: 1, d: { tr: 'Hedef, kalça eklem kapsülünün anterior duyusal dallarıdır (femoral, aksesuar obturator); belirgin cilt anestezisi beklenmez. Koyu alan: derindeki anterior kapsülün cilde izdüşümü (etkinin hedefi). Açık alan: yayılım femoral ve obturator sinir dallarına ulaşırsa ön-iç uyluğa uzanabilen değişken alan.', en: 'The target is the anterior sensory articular branches of the hip capsule (femoral, accessory obturator); no significant skin anaesthesia is expected. Dark area: skin projection of the deep anterior capsule (the target). Light area: variable spread to the anteromedial thigh if femoral and obturator branches are reached.' },
-      m: { tr: 'Motor etki: amaç motor dalları korumaktır; yayılım femoral sinir motor dallarına ulaşırsa diz ekstansiyonu (L3, kuadriseps) zayıflayabilir.', en: 'Motor effect: the aim is to spare motor branches; if spread reaches femoral motor branches, knee extension (L3, quadriceps) may weaken.' } },
-    s: ['giron', 'short']
+    eff: { capsule: 1, endCam: [0.05, 1.0, 0.12], endDist: 0.75, area: function (p, pt) { var c = V(-0.09, 0.89, 0.1), d = Math.hypot(p.x - c.x, p.y - c.y); if (p.z < 0.0 || p.x > -0.02) return 0; if (d < 0.055) return 1; if (pt.leg === 'thigh' && pt.side === -1) return 0.45; if (pt.leg === 'lower' && pt.side === -1 && p.x > -0.1 && p.y > 0.06) return 0.3; return 0; }, flat: 1,
+      d2: 1, d: { tr: 'Hedef, femoral (ve varsa aksesuar obturator) sinirin anterior kalça kapsülüne giden dallarıdır; bu dallar iliopsoas kasının içinde ve epimizyumu boyunca seyreder. Görüntüleme ve kadavra çalışmalarında enjektat ağırlıkla iliopsoas kompartmanında kalır; kapsüle yayılım az ve tutarsızdır, obturator sinir genellikle boyanmaz. Koyu alan: hedefin cilde izdüşümü. Açık alan (değişken, hacimle artar): femoral sinirin kendisi de boyanırsa ön uyluk ve safen sinir alanı (diz içi ve bacağın iç yüzü); kadavra çalışmasında femoral sinir 20 mL\'de olguların yarısında, 30 mL\'de hepsinde boyanmıştır. Obturator sinirin ön dalı ve LFKS daha az sıklıkla etkilenir.', en: 'The target is the branches of the femoral (and, when present, accessory obturator) nerve to the anterior hip capsule; they run within and along the epimysium of the iliopsoas. Imaging and cadaver studies show the injectate mainly stays in the iliopsoas compartment, with little and inconsistent spread to the capsule; the obturator nerve is usually not stained. Dark area: skin projection of the target. Light area (variable, increases with volume): if the femoral nerve itself is reached, the anterior thigh and saphenous territory (medial knee and leg); in a cadaver study the femoral nerve was stained in half of the 20 mL and all of the 30 mL specimens. The anterior branch of the obturator nerve and the LFCN are involved less often.' },
+      m: { tr: 'Motor etki: PENG motor koruyucu olarak tanımlanmıştır, ancak kadavra verisi 20–30 mL\'de bunu desteklemez; femoral sinir boyanırsa kuadriseps (L3, diz ekstansiyonu) zayıflayabilir. Erken mobilizasyon gerekiyorsa düşük hacim tercih edilebilir.', en: 'Motor effect: PENG was described as motor-sparing, but cadaver data at 20–30 mL do not support this; if the femoral nerve is stained, the quadriceps (L3, knee extension) may weaken. A lower volume may be preferred when early mobilisation is needed.' } },
+    s: ['giron', 'short', 'kim', 'diwan', 'balocco', 'gautier']
   },
   pecs: {
     t: { tr: 'PECS II – prob yerleşimi', en: 'PECS II – probe placement' },
@@ -442,7 +446,7 @@ function build(S) {
     else body.add(m);
     meshes.push(m);
   });
-  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(0x2fb7c9), FLAT2 = new THREE.Color(0x0b6e7f);
+  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(0x19c9e0), FLAT2 = new THREE.Color(0x0796ab);
   function paint(time) {
     var lvls = Object.keys(hiSet).map(function (k) { return LI[k]; }).sort(function (a, b) { return a - b; });
     meshes.forEach(function (m) {
@@ -450,7 +454,7 @@ function build(S) {
       for (var i = 0; i < lev.length; i++) {
         var lv = lev[i], name = LV[lv], c = skin.clone(), am = g.userData.am[i], on = hiSet[name] && (!side || sxa[i] === side) && lvls.indexOf(lv) < S.reveal && am;
         if (S.mode === 'all') c.lerp(lvColor(lv), 0.75);
-        else if (eff) { if (am && (eff.flat || hiSet[name]) && (!side || sxa[i] === side) && S.reveal > 0) c.lerp(emSet[name] && am === 1 ? FLAT2 : FLAT, (emSet[name] && am === 1 ? 0.85 : 0.6) * am); }
+        else if (eff) { if (am && (eff.flat || hiSet[name]) && (!side || sxa[i] === side) && S.reveal > 0) c.lerp(am === 1 && (emSet[name] || eff.d2) ? FLAT2 : FLAT, am === 1 ? (emSet[name] || eff.d2 ? 0.88 : 0.7) : 0.55); }
         else if (on) c.lerp(emSet[name] && Object.keys(emSet).length < Object.keys(hiSet).length ? FLAT2 : FLAT, 0.7);
         col.setXYZ(i, c.r, c.g, c.b);
       }
@@ -467,7 +471,7 @@ function build(S) {
   root.updateMatrixWorld(true);
   if (pose !== 'stand') {
     var bb = new THREE.Box3().setFromObject(body), bs = bb.getSize(V(0, 0, 0)), bc = bb.getCenter(V(0, 0, 0));
-    var tbl = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.62, bs.x + 0.12), 0.05, bs.z + 0.25), new THREE.MeshStandardMaterial({ color: 0x5d7480, roughness: 0.8 }));
+    var tbl = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.62, bs.x + 0.12), 0.05, bs.z + 0.25), new THREE.MeshStandardMaterial({ color: 0x3a3f44, roughness: 0.85 }));
     tbl.position.set(bc.x, bb.min.y - 0.026, bc.z); scene.add(tbl);
     var base = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0x3b4a52 })); base.position.set(bc.x, bb.min.y - 0.3, bc.z); scene.add(base);
     S.bodyC = bc;
@@ -659,7 +663,7 @@ function build(S) {
       if (step !== lastStep) { lastStep = step; stepsEl.forEach(function (li, i) { li.className = i === step ? 'on' : ''; }); cap.textContent = (step + 1) + '. ' + spec.steps[L][step]; }
       var pw = worldOf(sp.p);
       if (!S.manual) { var zk = ez((T - 3) / 2.6), bc2 = S.bodyC || pw; tgt = bc2.clone().lerp(pw, zk); dist = 2.5 + (home.dist - 2.5) * zk; yaw = home.yaw; pitch = home.pitch + 0.25 * (1 - zk);
-        if (eff && eff.endCam && T > 13) { var ek = ez((T - 13) / 1.6), ed = V(eff.endCam[0], eff.endCam[1], eff.endCam[2]).normalize(), ey = Math.atan2(ed.x, ed.z), dy = ey - home.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw = home.yaw + dy * ek; pitch = home.pitch + (Math.asin(ed.y) - home.pitch) * ek; dist = home.dist + 0.45 * ek; } }
+        if (eff && eff.endCam && T > 13) { var ek = ez((T - 13) / 1.6), ed = V(eff.endCam[0], eff.endCam[1], eff.endCam[2]).normalize(), ey = Math.atan2(ed.x, ed.z), dy = ey - home.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw = home.yaw + dy * ek; pitch = home.pitch + (Math.asin(ed.y) - home.pitch) * ek; dist = home.dist + (eff.endDist || 0.45) * ek; } }
       else tgt = pw;
       S.pip = T >= 6.2 ? { p: pw, n: sp.n.clone().transformDirection(body.matrixWorld) } : null;
     }
