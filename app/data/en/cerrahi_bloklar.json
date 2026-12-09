@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.6.1",
+  "surum": "1.7.0",
   "tarih": "2026-12-09",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "QL block added as an optional choice for 6 surgeries (meta-analyses/RCTs, outside PROSPECT)."
+  "not": "Mid-abdomen region added: laparoscopic cholecystectomy (also listed under upper abdomen) and laparoscopic appendectomy (meta-analysis, scoping review)."
  },
  "data": {
   "PROC": {
@@ -580,7 +580,7 @@
    },
    "chole": {
     "name": "Laparoscopic cholecystectomy",
-    "reg": "upper",
+    "reg": "mid",
     "ap": "closed",
     "src": "chole",
     "srcx": [
@@ -677,7 +677,8 @@
       "ev": "Moderate · network meta-analysis",
       "er": 1
      }
-    ]
+    ],
+    "reg2": "upper"
    },
    "hernia": {
     "name": "Inguinal hernia repair (open)",
@@ -1926,6 +1927,40 @@
       "w": "Effective but with marked quadriceps weakness; adductor canal block provides similar analgesia.",
       "ev": "Strong · comparator arm in a randomized trial",
       "er": 0
+     }
+    ]
+   },
+   "appy": {
+    "name": "Laparoscopic appendectomy (no PROSPECT summary; meta-analysis)",
+    "reg": "mid",
+    "ap": "closed",
+    "src": "appy",
+    "src2": "appy2",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Port-site wound infiltration or intraperitoneal local anaesthetic",
+      "ev": "Moderate · scoping review and meta-analysis",
+      "er": 1,
+      "w": "Intraperitoneal local anaesthetic should be considered in laparoscopic appendectomy (scoping review). Port-site infiltration is the standard comparator in randomised trials. Avoid giving both at high doses because of toxicity."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP block",
+      "ev": "Weak · meta-analysis (4 RCTs, 233 patients; low to very low certainty)",
+      "er": 2,
+      "w": "Compared with port-site infiltration, lower total opioid use (mean −4.5 mg morphine equivalents) and lower pain scores at 4, 6 and 12 h; no difference at 1–2 h or pooled over the first 24 h. No difference in length of stay or nausea and vomiting. An older scoping review reported that TAP block did not significantly reduce pain.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Quadratus lumborum or erector spinae plane block",
+      "w": "Not enough randomised trials specific to laparoscopic appendectomy; not evaluated."
      }
     ]
    }

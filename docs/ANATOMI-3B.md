@@ -21,7 +21,7 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 |---|---|
 | Kesi ve dermatom | 28 cerrahinin tamamında var (`INC`, `PX`) |
 | Ayrıntılı innervasyon metni | 3 cerrahide var: cs, tha, breast_major (`PROC`) |
-| Prob yerleşimi | 44 blokun tamamında var (`BLK`, 2026-12-09) |
+| Prob yerleşimi | 49 blokun tamamında var (`BLK`, 2026-12-09); cerrahi listesindeki her blok satırında, önerilmeyenler dahil, 3B düğmesi var |
 | Literatür | Her blokun etki alanı PubMed'de kontrol edildi; kaynaklar aşağıda ve uygulamada DOI bağlantısıyla |
 
 ## Tasarım kuralları
@@ -229,3 +229,24 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 - RSB, QL2, RIB, RIFPB, TFPB, aksiller, önkol ve kol blokları için gönüllü duyu haritası bulunamadı; alan sinir anatomisine (Lee 2008 dermatomları) ve tanımlayıcı bildirimlere dayanır, metinde belirtilir.
 - IPACK kaynağı yenidoğan kadavra pilot çalışmasıdır; erişkin verisi bulunduğunda güncellenmelidir.
 - Epidural/spinal seviyesi doza ve pozisyona bağlıdır; şekil tipik bir örnektir.
+
+## Tam tarama ve Orta batın (2026-12-09, ikinci geçiş)
+
+Kullanıcı: "Çoğu blokta 3B yok, olanların bazılarında etki alanı yok; tüm bloklardan yeniden geç. Orta batın sekmesi yok mu? Kolesistektomi, apendektomi ekle."
+
+- Tarama: tarayıcıda 31 cerrahinin her blok satırı açılıp 3B düğmesi sayıldı. Eksikler giderildi: SHP, interkostal sinir bloğu, ITP, lomber pleksus (psoas), siyatik (subgluteal), epidural ve spinal satırları, distal radius pleksus bloğu, femoral + siyatik, amputasyonda rejyonel anestezi. Artık 3B düğmesi olmayan satırlar yalnız blok olmayanlar (infiltrasyon, IV lidokain, adjuvanlar, WALANT).
+- Önerilmeyen ve değerlendirilmeyen bloklarda da animasyon ve 3B açılır; öneri düzeyi etiketi değişmez.
+- Etki alanı görünürlüğü: etki alanı kameraya bakmıyorsa (ör. lateralden yapılan TFPB'de öndeki T12–L1, arkadan yapılan epiduralde öndeki bant) animasyon sonunda kamera otomatik olarak alana döner (`autoEnd`).
+- Telefonda eski sürüm: GitHub Pages CDN eski `app.js` verebildiği için betikler `?v=` sürümüyle yükleniyor; `KABUK_SURUMU` ile birlikte artırılır.
+- Yeni bölge: "Orta batın (kolesistektomi, apendektomi)". Laparoskopik kolesistektomi hem Orta batın hem Üst batın altında listelenir (`reg2`).
+- Laparoskopik apendektomi (PROSPECT özeti yok): port yeri/intraperitoneal LA önerilir (Hamill 2017 kapsam derlemesi, 10.1007/s00464-016-5274-2); TAP isteğe bağlı (Ammeter 2026 meta-analiz, 4 RCT, 10.1007/s00464-026-12683-y; düşük kesinlik); QL/ESP değerlendirilmedi. 3B kesi: umbilikus, suprapubik, sol alt kadran portları, iki taraflı dermatom.
+
+### Yeni bloklar
+
+| Blok | Pozisyon / prob | Etki alanı | Kaynak |
+|---|---|---|---|
+| SHP (intraoperatif) | Cerrahi, sakral promontoryum; prob yok | Visseral (pelvik) ağrı, alt karına yansıyan bölge | Salem 2023, 10.3390/medicina59050893 |
+| İnterkostal | Lateral, kaburga açısı, sagital | Her seviyede arkadan ön orta hatta bant; paravertebral sızma | Ohgoshi 2018, 10.1186/s40981-018-0204-z |
+| ITP | Yüzüstü, transvers çıkıntılar arası | PVB benzeri, daha değişken | Pangthipampai 2025 |
+| Lomber pleksus (Shamrock) | Lateral, konveks, L4 | Femoral + LFKS + obturator, L1–L4; ED50 20,4 mL | Sauter 2015, 10.1097/EJA.0000000000000265 |
+| Siyatik (subgluteal) | Yüzüstü, trokanter–tüberosite | Diz altı (safen hariç) + ayak; uyluk arkası değişken | He 2023, 10.1186/s12871-023-02332-5 |

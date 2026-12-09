@@ -22,6 +22,7 @@ function APP(D){
   var EMPTY={
     'thorax-open':'',
     'lower-open':'Açık kolorektal cerrahi için özet okunmadı (PROSPECT 2016 açık kolorektal özeti mevcut).',
+    'mid-open':'Açık apendektomi ve açık kolesistektomi için özet henüz eklenmedi.',
     'upper-open':'Açık üst batın cerrahisi için özet henüz eklenmedi. PROSPECT açık karaciğer rezeksiyonu özeti (2019) mevcut ama okunmadı.',
     'groin-closed':'PROSPECT 2019 herni özeti yalnızca açık inguinal onarımı kapsar. Laparoskopik herni için özet bulunmadı.',
     'breast-closed':'Kapalı meme cerrahisi için özet bulunmadı.',
@@ -298,7 +299,7 @@ function APP(D){
   });
   function current(){var id=acgSel.value;return ACG.filter(function(a){return a.id===id})[0]}
   function acgFor(a){var c=$('crcl').value;var renal=a.renal&&(a.renalLt50?(c!=='ge50'):(c==='lt30'));return {h:renal&&a.hRenal?a.hRenal:a.h,renal:renal}}
-  function procList(){var r=$('reg').value,p=$('appr').value;return Object.keys(PROC).filter(function(k){return PROC[k].reg===r&&(PROC[k].ap===p||PROC[k].ap==='both')})}
+  function procList(){var r=$('reg').value,p=$('appr').value;return Object.keys(PROC).filter(function(k){return (PROC[k].reg===r||PROC[k].reg2===r)&&(PROC[k].ap===p||PROC[k].ap==='both')})}
   function fillProc(){
     var sel=$('proc'),l=procList();sel.textContent='';
     if(!l.length){var o=document.createElement('option');o.value='';o.textContent='Özet henüz eklenmedi';sel.appendChild(o);return}
@@ -328,7 +329,7 @@ function APP(D){
   /* Aynı koordinatlı etiketli çizim ve USG benzetimini üst üste koyan karşılaştırma kaydırıcısı */
   function inner(h){var a=h.indexOf('<svg'),b=h.indexOf('</svg>')+6;return {svg:h.slice(a,b),after:h.slice(b)}}
   var A3T=Date.now();
-  var A3P={thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
+  var A3P={appy:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
   function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
     b.disabled=true;import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2])}).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
@@ -376,7 +377,7 @@ function APP(D){
       '</div>';
   }
   function item(o,a,pk,top){
-    var it=o.it,key=pk+':'+o.ix,ak=(it.anim||[]).filter(function(k){return !(k==='fib'&&/uprainguinal/i.test(it.n))}),uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0&&!(k==='fib'&&/uprainguinal/i.test(it.n))}),hasA=(ak.length||uk.length)&&(it.s==='rec'||it.s==='opt'),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
+    var it=o.it,key=pk+':'+o.ix,ak=(it.anim||[]).filter(function(k){return !(k==='fib'&&/uprainguinal/i.test(it.n))}),uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0&&!(k==='fib'&&/uprainguinal/i.test(it.n))}),hasA=(ak.length||uk.length),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
     return '<li class="opt"><span class="chip '+it.s+'">'+ST[it.s]+'</span><div><span class="nm">'+esc(it.n)+'</span><span class="tag">'+TECH[it.tech]+'</span>'+(top?'<span class="chip top">en güçlü kanıt</span>':'')+'</div><div class="ev">Kanıt düzeyi: '+esc(o.ev.t)+'</div><div class="why">'+esc(it.w)+'</div>'+
       (it.s==='rec'||it.s==='opt'?acLine(it,a):'')+cmLines(it)+refsHtml(it,pk,key)+
       (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.concat(uk).map(function(k){return blockFig(k,key)}).join('')+'</div>':''):'')+'</li>';
@@ -646,7 +647,7 @@ function APP(D){
       b:sSk()+sL('M0 32H320',1.6,185)+sL('M112 52Q114 100 112 146',1.2,170)+sL('M212 52Q214 92 214 132',1.2,170)+sLA('M106 60Q120 98 106 140Q100 98 106 60Z')+sN(314,26,112,96),
       l:sT(12,190,'SP','middle')+sT(66,100,'Multifidus','middle')+sT(162,96,'Longissimus','middle')+sT(262,90,'İliokostalis','middle')+sT(160,28,'Torakolomber fasya','middle')+sT(160,180,'Lamina / TP','middle')+sT(100,150,'LA','end')}
   });
-  USGRX.push(['ccb',/ostoklaviküler/i],['cpb',/lavipektoral/i],['ftb',/emoral üçgen/i],['gnb',/enikülar/i],['fnb',/emoral (sinir )?blo|emoral \+ siyatik/i],['ankle',/^Ayak bileği bloğu/],['tlip',/TLIP/]);
+  USGRX.push(['ccb',/ostoklaviküler/i],['cpb',/lavipektoral/i],['ftb',/emoral üçgen/i],['gnb',/enikülar/i],['fnb',/emoral (sinir )?blo|emoral \+ siyatik/i],['ankle',/^Ayak bileği bloğu/],['icb',/radius kırığı: brakiyal pleksus/i],['axb',/radius kırığı: brakiyal pleksus/i],['fnb',/emoral sinir \+ siyatik/i],['pop',/emoral sinir \+ siyatik|öroaksiyel veya periferik blok/i],['spinal',/öroaksiyel veya periferik blok/i],['epidural',/pidural(?!.*(adjuvan|esketamin|deksmedetomidin))/i],['spinal',/\bSpinal\b|\bspinal (anestezi|ile)|ntratekal (morfin|opioid)/i],['icnb',/nterkostal sinir bloğu/i],['itp',/ntertransvers/i],['lpb',/umbar pleksus|soas bloğu/i],['sci',/^Siyatik sinir bloğu|siyatik sinir bloğu$/i],['tlip',/TLIP/]);
   function usgKeys(n){return USGRX.filter(function(r){return r[1].test(n)}).map(function(r){return r[0]})}
   function usgRow(n,ph){var rk=Object.keys(USGMAP).filter(function(k){return USGMAP[k]===n});usgKeys(n).forEach(function(k){if(rk.indexOf(k)<0)rk.push(k)});return rk.length?'<div class="anim">'+rk.map(usgSim).join('')+'</div>':ph}
   Object.assign(USGS,{
