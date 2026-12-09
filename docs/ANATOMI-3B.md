@@ -82,6 +82,13 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
   - Tutarlı etki koyu, değişken yayılım açık renktedir.
   - Bağlamdaki cerrahinin kesi yeri gösterilir.
 - **PENG (literatür):** Enjektat ağırlıkla iliopsoas kompartmanında kalır; kapsüle yayılım az, obturator sinir genellikle etkilenmez. Femoral sinir hacme bağlı olarak tutulabilir (kadavra: 20 mL'de yarısı, 30 mL'de hepsi). Bu nedenle açık alan ön uyluk ve safen alanıdır. Motor koruma 20–30 mL'de garanti değildir.
+- **QL3 (transmusküler, literatür):**
+  - **Görüntü:** Prob flankta, iliak krista üzerinde, posterior aksiller hatta transvers konur. Görüntüde yonca (shamrock) işareti görülür.
+  - **İğne:** Posteriordan QL'yi geçer; ucu QL ile psoas arasındaki fasyalar arası plandadır.
+  - **Yayılım (Dam 2017):** Enjektat bu planda kraniale, arkuat ligamanların arkasından torasik paravertebral alana ve interkostal aralıklara uzanır. Somatik sinirleri ve torasik sempatik zinciri sarar.
+  - **Etkilenen sinirler:** Diyaframın altında subkostal, iliohipogastrik ve ilioinguinal sinirler her olguda boyanır. Genitofemoral ve LFKS değişken, lomber pleksus boyanmaz. Adhikary 2017 çalışmasında lomber paravertebral yayılım %63, lomber pleksus üst dalları %70 bulunmuştur; çalışmalar arasında fark vardır.
+  - **2B çizim:** LA, transvers çıkıntı ucunun önünde QL–psoas arasında kama/tabaka biçimindedir.
+  - **3B için kural:** Etki alanı ipsilateral torakolomber dermatomlarda gösterilir; transmusküler QL'de duyu alanı L2'de T9–L1'dir (Lu 2019). Paravertebral yayılım nedeniyle bu alan arkadan öne, orta hatta kadar uzanabilir.
 - **Derin hedefli blokların izdüşümü:** PENG gibi bloklarda cilt anestezisi beklenmez. Hedef yapının (anterior kalça kapsülü) cilde izdüşümü koyu boyanır; olası dal yayılımı açık renktedir.
 
 ## Kaynaklar (PubMed'de doğrulandı)
@@ -105,6 +112,8 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
 - Diwan 2024, PENG ± SIFI (kadavra): 10.1007/s00540-024-03333-5
 - Balocco 2025, PENG 3B BT: 10.1136/rapm-2024-105459
 - Gautier 2026, PENG anatomik temel: 10.1136/rapm-2026-107853
+- Dam 2017, transmusküler QL yayılım yolu: 10.1213/ANE.0000000000001922
+- Adhikary 2017, transmusküler QL BT/diseksiyon: 10.1111/anae.13647
 - ISNCSCI (ASIA)
 
 Not: `PX` içindeki kısa kutanöz sinir notları standart anatomi bilgisidir. Kullanıcı ilk kontrol eden hekim olarak bunları gözden geçirir.
