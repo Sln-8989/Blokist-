@@ -23,6 +23,7 @@ var SRC = {
   lu: { a: 'Lu Y ve ark. Minerva Anestesiol 2019;85:1273-80', d: '10.23736/S0375-9393.19.13656-5' },
   zhang: { a: 'Zhang J ve ark. BMC Anesthesiol 2020;20:88', d: '10.1186/s12871-020-01002-0' },
   sorenstua: { a: 'Sørenstua M ve ark. Reg Anesth Pain Med 2023;48:74-9', d: '10.1136/rapm-2022-104012' },
+  chin: { a: 'Chin KJ, El-Boghdadly K. Can J Anaesth 2021;68:387-408', d: '10.1007/s12630-020-01875-2' },
   asia: { a: 'ASIA/ISCoS – ISNCSCI (anahtar kaslar / key muscles)', u: 'https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/' }
 };
 function srcHtml(k) {
@@ -95,6 +96,11 @@ function buildBody() {
   // boyun, baş
   parts.push({ g: limb(V(0, 1.47, -0.005), V(0, 1.58, 0), 0.058, 0.052), f: function (p) { return p.y > 1.53 ? 'C3' : 'C4'; } });
   parts.push({ g: ball(V(0, 1.665, 0.005), 0.105, 0.86, 1.08, 0.98), f: function (p) { return (p.z < -0.02 || p.y < 1.60 && p.z < 0.03) ? 'C2' : 'V'; } });
+  // burun: hastanın yüzünün hangi yöne baktığı (supin/prone) anlaşılsın
+  (function () { var ng = new THREE.ConeGeometry(0.016, 0.035, 12); ng.rotateX(Math.PI / 2); ng.translate(0, 1.655, 0.108); parts.push({ g: ng, f: function () { return 'V'; } }); })();
+  // sırt işaretleri: spinöz çıkıntılar ve skapulalar (hastanın sırtı/önü ayırt edilsin)
+  for (var vy = 1.46; vy > 0.96; vy -= 0.035) (function (yy) { var q = surf(yy, 180, -0.004).p; parts.push({ g: ball(q, 0.009, 1, 0.8, 0.9), trunk: 1, f: trunkLv }); })(vy);
+  [-1, 1].forEach(function (sd) { var q = surf(1.32, 150 * sd, -0.012).p; var sg = ball(V(0, 0, 0), 1, 0.055, 0.075, 0.016); sg.rotateY(0.45 * sd); sg.translate(q.x, q.y, q.z); parts.push({ g: sg, trunk: 1, f: trunkLv }); });
   // omuzlar
   [-1, 1].forEach(function (sd) { parts.push({ g: ball(V(0.185 * sd, 1.43, -0.005), 0.062), f: function (p) { return p.y > 1.445 ? 'C4' : 'C5'; }, side: sd, arm: 1 }); });
   // kollar (anatomik pozisyon, avuç önde)
@@ -306,11 +312,11 @@ var BLK = {
     pose: 'prone', labTh: -150, y: 1.33, th: -168, ax: 'sag', nd: 1, side: -1, cam: [-0.45, 0.8, -0.35],
     lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.335, th: 180, n: { tr: 'T5 spinöz çıkıntı', en: 'T5 spinous process' } }, { y: 1.22, th: -150, n: { tr: 'Skapula alt açısı (≈T7)', en: 'Inferior scapular angle (≈T7)' } }],
     lines: [{ y0: 1.47, y1: 1.05, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
-    steps: { tr: ['Hasta oturur ya da yüzüstü yatar.', 'C7\'den aşağı sayılarak T5 spinöz çıkıntısı bulunur.', 'Lineer prob orta hattın yaklaşık 3 cm lateralinde parasagital yerleştirilir; T5 transvers çıkıntısı ve üzerindeki erector spinae görülür.', 'İğne in-plane, kranialden kaudale ilerletilir; uç transvers çıkıntının üzerinde, erector spinae\'nin derinindedir.'], en: ['Patient sitting or prone.', 'Count down from C7 to the T5 spinous process.', 'Place a linear probe parasagittally about 3 cm lateral to the midline; the T5 transverse process with erector spinae above it is seen.', 'Advance the needle in-plane cranial to caudal; the tip lies on the transverse process, deep to erector spinae.'] },
-    eff: { hi: range('T4', 'T11'), em: range('T6', 'T9'), area: function (p) { var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return a < -118 || a > 175; },
-      d: { tr: 'T5 seviyesindeki gönüllü çalışmasında soğuk duyu kaybı T6–T9\'da (koyu), azalma T4–T11\'de yoğunlaşmış; ipsilateral arka göğüste kalmış, posterior aksiller hattı geçmemiştir. MRG çalışmasında yayılım ve duyu kaybı çok değişkendir; bazı kişilerde ön tarafa da uzanır.', en: 'In a T5 volunteer study, cold sensory loss concentrated at T6–T9 (dark) and reduction at T4–T11, on the ipsilateral posterior thorax, not crossing the posterior axillary line. An MRI study found highly variable spread and sensory loss, extending anteriorly in some volunteers.' },
+    steps: { tr: ['Hasta yüzüstü (prone) yatar ya da oturur; blok sırttan, dorsal yüzeyden yapılır.', 'C7\'den aşağı sayılarak T5 spinöz çıkıntısı bulunur.', 'Lineer prob orta hattın yaklaşık 3 cm lateralinde parasagital yerleştirilir; T5 transvers çıkıntısı ve üzerindeki erector spinae görülür.', 'İğne in-plane, kranialden kaudale ilerletilir; uç transvers çıkıntının üzerinde, erector spinae\'nin derinindedir.'], en: ['Patient prone or sitting; the block is performed from the back (dorsal surface).', 'Count down from C7 to the T5 spinous process.', 'Place a linear probe parasagittally about 3 cm lateral to the midline; the T5 transverse process with erector spinae above it is seen.', 'Advance the needle in-plane cranial to caudal; the tip lies on the transverse process, deep to erector spinae.'] },
+    eff: { hi: range('T4', 'T11'), em: range('T6', 'T9'), area: function (p) { var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (a < -118 || a > 175) ? 1 : (a < -20 ? 0.45 : 0); },
+      d: { tr: 'Blok sırttan (dorsal yüzeyden) yapılır. Dorsal dallar tutarlı olarak etkilenir: arka göğüs koyu boyalıdır (T5 gönüllü çalışmasında duyu kaybı T6–T9, azalma T4–T11). Yayılım ventral dallara (interkostal sinirlere) ulaştığında etki göğüs duvarı boyunca laterale ve öne, hilal biçiminde uzanır; bu kısım açık renkle gösterilmiştir ve kişiden kişiye değişkendir.', en: 'The block is performed from the back (dorsal surface). Dorsal rami are consistently involved: the posterior thorax is shaded dark (T5 volunteer study: loss T6–T9, reduction T4–T11). When spread reaches the ventral rami (intercostal nerves), the effect extends laterally and anteriorly around the chest wall in a crescent; this part is shown lighter and varies between individuals.' },
       m: { tr: 'Motor etki: spinal sinirlerin dorsal dalları bloke olur (paraspinal kaslar); ekstremite kas gücü etkilenmez.', en: 'Motor effect: dorsal rami of the spinal nerves are blocked (paraspinal muscles); limb strength is not affected.' } },
-    s: ['forero', 'zhang', 'sorenstua']
+    s: ['forero', 'chin', 'zhang', 'sorenstua']
   },
   peng: {
     t: { tr: 'PENG bloğu – prob yerleşimi', en: 'PENG block – probe placement' },
@@ -402,7 +408,7 @@ function build(S) {
       var sx = pt.side || (p.x > 0.01 ? 1 : (p.x < -0.01 ? -1 : 0));
       var c = cent[lv] || (cent[lv] = { s: V(0, 0, 0), n: 0, ty: 0, tn: 0 }); if (!side || sx === side || !sx) { if (pt.trunk) { c.ty += p.y; c.tn++; } else if (!(pt.arm && armUp)) { c.n++; if (!c.f || p.z > c.f.z) c.f = p.clone(); } }
       g.userData.sx = g.userData.sx || []; g.userData.sx[i] = sx;
-      g.userData.am = g.userData.am || []; g.userData.am[i] = eff && eff.area ? (pt.trunk && eff.area(p) ? 1 : 0) : 1;
+      g.userData.am = g.userData.am || []; g.userData.am[i] = eff && eff.area ? (pt.trunk ? +eff.area(p) || 0 : 0) : 1;
     }
     g.setAttribute('lev', new THREE.BufferAttribute(lev, 1)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     var m = new THREE.Mesh(g, mat);
@@ -422,7 +428,7 @@ function build(S) {
       for (var i = 0; i < lev.length; i++) {
         var lv = lev[i], name = LV[lv], c = skin.clone(), am = g.userData.am[i], on = hiSet[name] && (!side || sxa[i] === side) && lvls.indexOf(lv) < S.reveal && am;
         if (S.mode === 'all') c.lerp(lvColor(lv), 0.75);
-        else if (eff) { if (am && (eff.flat || hiSet[name]) && (!side || sxa[i] === side) && S.reveal > 0) c.lerp(emSet[name] ? FLAT2 : FLAT, emSet[name] ? 0.85 : 0.6); }
+        else if (eff) { if (am && (eff.flat || hiSet[name]) && (!side || sxa[i] === side) && S.reveal > 0) c.lerp(emSet[name] && am === 1 ? FLAT2 : FLAT, (emSet[name] && am === 1 ? 0.85 : 0.6) * am); }
         else if (on) c.lerp(emSet[name] && Object.keys(emSet).length < Object.keys(hiSet).length ? FLAT2 : FLAT, 0.7);
         col.setXYZ(i, c.r, c.g, c.b);
       }
