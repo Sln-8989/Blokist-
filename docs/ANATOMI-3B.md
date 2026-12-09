@@ -10,7 +10,9 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 4. QL ve PENG'de hasta pozisyonu ve prob pozisyonu açıkça anlaşılmalı.
 5. Üslup: 3B, döndürülebilir maket. Dil: Türkçe ve İngilizce.
 6. Görsel referans Anatomy Learning 3D atlas uygulamasıdır. Bu ticari bir uygulama olduğu için modelleri kopyalanmaz; konum ve şekil karşılaştırması için kullanılır.
-7. Animasyonda OpenMontage çekim dili, arayüzde UI/UX Pro Max kuralları uygulanır.
+7. Her blokta etki alanı (dermatom) ve miyotom / motor etki gösterilir; kaynakta dermatomal olmayan alan (TAP) düz renkle, dermatomal olanlar bantla boyanır.
+8. İğne yönü her blokta kendi tanımlayıcı kaynağına göredir (ör. PENG lateralden mediale).
+9. Animasyonda OpenMontage çekim dili, arayüzde UI/UX Pro Max kuralları uygulanır.
 
 ## Kapsam ve durum
 
@@ -53,13 +55,17 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 - Forero 2016, ESP: 10.1097/AAP.0000000000000451
 - Girón-Arango 2018, PENG: 10.1097/AAP.0000000000000847
 - Blanco 2012, PECS II: 10.1016/j.redar.2012.07.003
+- Støving 2015, TAP duyusal alan ve motor etki: 10.1097/AAP.0000000000000252
+- Lu 2019, transmusküler QL dermatomları: 10.23736/S0375-9393.19.13656-5
+- Zhang 2020, ESP T5 duyusal alan: 10.1186/s12871-020-01002-0
+- Sørenstua 2023, ESP MRG yayılımı: 10.1136/rapm-2022-104012
 - ISNCSCI (ASIA)
 
 Not: `PX` içindeki kısa kutanöz sinir notları standart anatomi bilgisidir. Kullanıcı ilk kontrol eden hekim olarak bunları gözden geçirir.
 
 ## Yeni blok ekleme
 
-1. `BLK` içine bir kayıt ekle. Alanlar: `pose`, `y`/`th`, `ax`, `nd`, `side`, `cam`, `lm`, `lines`/`curves`, `steps{tr,en}`, `s`.
+1. `BLK` içine bir kayıt ekle (`eff`: hi/em/area/flat + d/m metinleri zorunlu). Alanlar: `pose`, `y`/`th`, `ax`, `nd`, `side`, `cam`, `lm`, `lines`/`curves`, `steps{tr,en}`, `s`.
 2. `app.js` içindeki `A3B` listesine anahtarı ekle.
 3. `i18n` gerekmez; metinler TR/EN olarak `anat3d.js` içindedir.
 4. `KABUK_SURUMU` değerini artır.
