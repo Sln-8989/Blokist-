@@ -81,6 +81,7 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
 - **Kural:** Her blokta ve cerrahide boyanan alan bu gerçek hizaya göre çevrelenir.
   - Tutarlı etki koyu, değişken yayılım açık renktedir.
   - Bağlamdaki cerrahinin kesi yeri gösterilir.
+- **PENG (literatür):** Enjektat ağırlıkla iliopsoas kompartmanında kalır; kapsüle yayılım az, obturator sinir genellikle etkilenmez. Femoral sinir hacme bağlı olarak tutulabilir (kadavra: 20 mL'de yarısı, 30 mL'de hepsi). Bu nedenle açık alan ön uyluk ve safen alanıdır. Motor koruma 20–30 mL'de garanti değildir.
 - **Derin hedefli blokların izdüşümü:** PENG gibi bloklarda cilt anestezisi beklenmez. Hedef yapının (anterior kalça kapsülü) cilde izdüşümü koyu boyanır; olası dal yayılımı açık renktedir.
 
 ## Kaynaklar (PubMed'de doğrulandı)
@@ -100,6 +101,10 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
 - Zhang 2020, ESP T5 duyusal alan: 10.1186/s12871-020-01002-0
 - Chin ve El-Boghdadly 2021, ESP mekanizması: 10.1007/s12630-020-01875-2
 - Sørenstua 2023, ESP MRG yayılımı: 10.1136/rapm-2022-104012
+- Kim 2023, PENG hacim–yayılım (kadavra): 10.1213/ANE.0000000000006364
+- Diwan 2024, PENG ± SIFI (kadavra): 10.1007/s00540-024-03333-5
+- Balocco 2025, PENG 3B BT: 10.1136/rapm-2024-105459
+- Gautier 2026, PENG anatomik temel: 10.1136/rapm-2026-107853
 - ISNCSCI (ASIA)
 
 Not: `PX` içindeki kısa kutanöz sinir notları standart anatomi bilgisidir. Kullanıcı ilk kontrol eden hekim olarak bunları gözden geçirir.
