@@ -87,7 +87,11 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
   - **İğne:** Posteriordan QL'yi geçer; ucu QL ile psoas arasındaki fasyalar arası plandadır.
   - **Yayılım (Dam 2017):** Enjektat bu planda kraniale, arkuat ligamanların arkasından torasik paravertebral alana ve interkostal aralıklara uzanır. Somatik sinirleri ve torasik sempatik zinciri sarar.
   - **Etkilenen sinirler:** Diyaframın altında subkostal, iliohipogastrik ve ilioinguinal sinirler her olguda boyanır. Genitofemoral ve LFKS değişken, lomber pleksus boyanmaz. Adhikary 2017 çalışmasında lomber paravertebral yayılım %63, lomber pleksus üst dalları %70 bulunmuştur; çalışmalar arasında fark vardır.
-  - **2B çizim:** LA, transvers çıkıntı ucunun önünde QL–psoas arasında kama/tabaka biçimindedir.
+  - **2B çizim (kullanıcı, 2026-12-09):**
+    - Shamrock korunur.
+    - LA, transvers çıkıntı ucunun önünde QL–psoas arasında kama biçiminde başlar. QL'nin ön-lateral yüzünü boşluk bırakmadan sarar ve transversalis fasya boyunca öne uzanır.
+    - Böylece QL3, QL1'in kapsadığı alanı da içerir.
+    - Dayanak: Adhikary 2017 çalışmasında enjektat olguların %50'sinde laterale, transversus abdominise yayılmıştır.
   - **3B için kural:** Etki alanı ipsilateral torakolomber dermatomlarda gösterilir; transmusküler QL'de duyu alanı L2'de T9–L1'dir (Lu 2019). Paravertebral yayılım nedeniyle bu alan arkadan öne, orta hatta kadar uzanabilir.
 - **Derin hedefli blokların izdüşümü:** PENG gibi bloklarda cilt anestezisi beklenmez. Hedef yapının (anterior kalça kapsülü) cilde izdüşümü koyu boyanır; olası dal yayılımı açık renktedir.
 
