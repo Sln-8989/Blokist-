@@ -250,3 +250,9 @@ Kullanıcı: "Çoğu blokta 3B yok, olanların bazılarında etki alanı yok; t�
 | ITP | Yüzüstü, transvers çıkıntılar arası | PVB benzeri, daha değişken | Pangthipampai 2025 |
 | Lomber pleksus (Shamrock) | Lateral, konveks, L4 | Femoral + LFKS + obturator, L1–L4; ED50 20,4 mL | Sauter 2015, 10.1097/EJA.0000000000000265 |
 | Siyatik (subgluteal) | Yüzüstü, trokanter–tüberosite | Diz altı (safen hariç) + ayak; uyluk arkası değişken | He 2023, 10.1186/s12871-023-02332-5 |
+
+## Ön yüz dermatom hizası düzeltmesi ve orta hat kesisinde iki taraflı blok (2026-12-09)
+
+- Kullanıcı isteği: umbilikus T10 olmalı. Ön yüz sınırları (`DA`) bir bant aşağı kaydırıldı: T2 1,37 · T3 1,32 · T4 1,27 · T5 1,23 · T6 1,19 · T7 1,15 · T8 1,11 · T9 1,065 · T10 1,015 · T11 0,97 · T12 0,93 · L1 0,89. Artık meme başı T4, ksifoid T6, umbilikus T10, kasık L1 bandındadır (Lee 2008 yüzey işaretleri). Arka yüz (`DP`) değişmedi. Tüm cerrahi ve blok boyamaları bu haritayı kullanır.
+- Blok bir cerrahiden açıldığında kesi orta hattaysa (sezaryen Pfannenstiel, orta hat laparotomi) karın duvarı blokları (TAP, QL1–3, TFPB, İİ/İH, ESP, EOI) iki taraflı gösterilir (`BILOK`, `bilSpec`); metne "iki tarafa da yapılır" notu eklenir. Yan kesilerde blok kesi tarafına aynalanır (önceki kural).
+- Sezaryende TFPB hem ayrı satır (isteğe bağlı; Dost 2025 ve Tutar 2025 meta-analizleri) hem fasiyal plan blokları satırında 3B ile açılır; Pfannenstiel kesisi ve iki taraflı T12–L1 etkisiyle.

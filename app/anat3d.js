@@ -91,7 +91,8 @@ function surf(y, th, off) {
 /* Gövde dermatomu (y yüksekliğine göre; arka bölgede alt gövde sakral) */
 /* Gövde dermatomları (Lee 2008'den basitleştirilmiş). Önde yüzey işaretleri (T4 meme başı, T6 ksifoid, T10 umbilikus, L1 kasık),
    arkada omurga seviyeleri (C7 ≈ 1,47; skapula alt açısı T7 ≈ 1,33; T12 ≈ 1,19; iliak krista ≈ L4). Bantlar yandan eğimle birleşir. */
-var DA = { T2: 1.42, T3: 1.37, T4: 1.32, T5: 1.27, T6: 1.23, T7: 1.19, T8: 1.15, T9: 1.11, T10: 1.065, T11: 1.015, T12: 0.97, L1: 0.93 };
+/* Ön yüz alt sınırları (2026-12-09 düzeltme): meme başı T4, ksifoid T6, umbilikus T10, kasık L1 bantlarının içine düşer */
+var DA = { T2: 1.37, T3: 1.32, T4: 1.27, T5: 1.23, T6: 1.19, T7: 1.15, T8: 1.11, T9: 1.065, T10: 1.015, T11: 0.97, T12: 0.93, L1: 0.89 };
 var DP = { T2: 1.455, T3: 1.43, T4: 1.405, T5: 1.38, T6: 1.355, T7: 1.33, T8: 1.305, T9: 1.28, T10: 1.25, T11: 1.22, T12: 1.19, L1: 1.16, L2: 1.13, L3: 1.10, L4: 1.06, L5: 1.02, S1: 0.985, S2: 0.0 };
 var DORD = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2'];
 function trunkLv(p) {
@@ -878,11 +879,20 @@ function mirrorSpec(sp) {
   if (sp.eff) { m.eff = Object.assign({}, sp.eff); if (sp.eff.area) m.eff.area = function (p, pt) { return sp.eff.area(V(-p.x, p.y, p.z), Object.assign({}, pt, { side: neg(pt.side) })); }; if (sp.eff.endCam) m.eff.endCam = [-sp.eff.endCam[0], sp.eff.endCam[1], sp.eff.endCam[2]]; }
   m.mirrored = 1; return m;
 }
+/* Orta hat kesisinde (sezaryen, orta hat laparotomi) karın duvarı blokları iki taraflı yapılır */
+var BILOK = { tap: 1, ql1: 1, ql2: 1, ql3: 1, tfpb: 1, ii: 1, esp: 1, eoi: 1, sap: 0 };
+function bilSpec(sp) {
+  var m = Object.assign({}, sp), a = sp.eff && sp.eff.area; m.side = 0; m.bil = 1;
+  if (sp.eff) { m.eff = Object.assign({}, sp.eff);
+    if (a) m.eff.area = function (p, pt) { return Math.max(+a(p, pt) || 0, +a(V(-p.x, p.y, p.z), Object.assign({}, pt, { side: pt.side ? -pt.side : pt.side })) || 0); };
+    var d0 = sp.eff.d || { tr: '', en: '' }; m.eff.d = { tr: d0.tr + ' Orta hat kesisinde blok iki tarafa da yapılır; şekilde etki iki taraflı, prob tek tarafta gösterilmiştir.', en: d0.en + ' With a midline incision the block is done on both sides; the effect is shown bilaterally and the probe on one side.' }; }
+  return m;
+}
 function incSide(k) { var ic = INC[k]; if (!ic) return 0; var mx = 0, n = 0; ic.forEach(function (i) { (i.line || i.port).forEach(function (q) { mx += ptOf(q).p.x; n++; }); }); mx /= n; return Math.abs(mx) > 0.03 ? (mx > 0 ? 1 : -1) : 0; }
 
 export function open(kind, key, ctx) {
   var spec = kind === 'p' ? (PROC[key] || makeProc(key)) : BLK[key]; if (!spec) return;
-  if (kind === 'b' && ctx) { var cs = incSide(ctx); if (cs && spec.side && cs !== spec.side) spec = mirrorSpec(spec); }
+  if (kind === 'b' && ctx) { var cs = incSide(ctx); if (cs && spec.side && cs !== spec.side) spec = mirrorSpec(spec); else if (!cs && spec.side && BILOK[key]) spec = bilSpec(spec); }
   close();
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t(spec.t));
