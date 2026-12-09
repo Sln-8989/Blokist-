@@ -44,6 +44,32 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
   - Etiketler birbirinin üstüne binmez; vücudun arkasında kalan etiketler gizlenir.
 - **Uyarı metni:** Her pencerede "Şematik maket … Hekim kararı esastır" notu bulunur.
 
+## Etki alanı ilkesi (kullanıcı, 2026-12-09)
+
+Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki alanı yalnız iğnenin girdiği bölge değildir. Bloke edilen sinirlerin anatomik seyri takip edilir ve sinirin ulaştığı tüm alan taranır. Örneğin sırttan başlayan interkostal sinir ön göğüse, sternum hizasına kadar gider.
+
+- **Ayrım:** Hangi dalların bloke olduğu ayrı ayrı belirtilir:
+  - dorsal dal (sırt),
+  - ventral dal / interkostal sinirin tamamı,
+  - lateral kutanöz dal,
+  - ön kutanöz dal.
+- **Gösterim:**
+  - Tutarlı etki koyu, değişken yayılım açık renkle gösterilir.
+  - Etiket yalnız boyalı alan için tek aralıktır (ör. "T7–T11").
+  - Landmark'lar etiketleriyle olduğu gibi kalır.
+- **Fasya bloğu ile perinöral/pleksus bloğunun yayılımı farklıdır:**
+  - Fasya bloğunda (QL, TAP, ESP, PECS) LA fasya boyunca, o fasyanın ayırdığı kaslar arasında boylu boyunca açılır.
+  - Pleksus bloğunda (supraklaviküler, interskalen vb.) LA kas aralarındaki pleksus/sinir demetinin çevresini sarar.
+  - 2B çizimlerde ve 3B'de bu ayrım korunur.
+- **Cerrahi bağlam:**
+  - Blok, bir cerrahinin seçenek listesinden açıldıysa o cerrahinin kesi yeri de makette gösterilir.
+  - Kesi tek taraflıysa blok o tarafa aynalanır (ör. sol meme → sol ESP).
+- **Örnek:** ESP sırttan (yüzüstü/oturur) yapılır. Etkisi:
+  - arkada koyu (dorsal dallar),
+  - interkostal seyir boyunca yana ve öne, orta hatta kadar yarım ay (ventral dallar, değişken).
+
+  Sırtüstü yapılan göğüs blokları (parasternal bloklar, serratus vb.) ayrı bloklardır.
+
 ## Kaynaklar (PubMed'de doğrulandı)
 
 - Lee 2008, dermatomlar: 10.1002/ca.20636
@@ -59,6 +85,7 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 - Støving 2015, TAP duyusal alan ve motor etki: 10.1097/AAP.0000000000000252
 - Lu 2019, transmusküler QL dermatomları: 10.23736/S0375-9393.19.13656-5
 - Zhang 2020, ESP T5 duyusal alan: 10.1186/s12871-020-01002-0
+- Chin ve El-Boghdadly 2021, ESP mekanizması: 10.1007/s12630-020-01875-2
 - Sørenstua 2023, ESP MRG yayılımı: 10.1136/rapm-2022-104012
 - ISNCSCI (ASIA)
 
