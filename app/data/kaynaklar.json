@@ -3,7 +3,7 @@
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
   "surum": "1.6.0",
-  "tarih": "2026-12-03",
+  "tarih": "2026-12-09",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
@@ -439,6 +439,34 @@
    "aa_acb": {
     "t": "Randomize çalışma, Medicine 2016 (Joe ve ark.): arka ayak ve ayak bileği cerrahisinde aduktör kanal veya femoral sinir bloğu + siyatik blok, 60 hasta",
     "u": "https://doi.org/10.1097/MD.0000000000005758"
+   },
+   "ql_chole": {
+    "t": "Ağ meta-analizi, Korean J Anesthesiol 2023: laparoskopik kolesistektomide tek seferlik bölgesel anestezi teknikleri",
+    "u": "https://doi.org/10.4097/kja.22366"
+   },
+   "ql_lhyst": {
+    "t": "Meta-analiz, J Minim Invasive Gynecol 2025: total laparoskopik histerektomide QL bloğu",
+    "u": "https://doi.org/10.1016/j.jmig.2025.03.012"
+   },
+   "ql_colo": {
+    "t": "Meta-analiz, J Pain Res 2025: kolorektal cerrahide QL bloğu",
+    "u": "https://doi.org/10.2147/JPR.S542830"
+   },
+   "ql_colap": {
+    "t": "Meta-analiz, Tech Coloproctol 2026: laparoskopik kolorektal cerrahide QL ve TAP",
+    "u": "https://doi.org/10.1007/s10151-026-03405-6"
+   },
+   "ql_prost": {
+    "t": "Randomize çalışma, Anaesthesiol Intensive Ther 2025: laparoskopik prostatektomide ESP ve QL",
+    "u": "https://doi.org/10.5114/ait/210670"
+   },
+   "ql_prost2": {
+    "t": "Randomize çalışma, EXCLI J 2022: minimal invaziv prostatektomide posterior QL",
+    "u": "https://doi.org/10.17179/excli2021-4615"
+   },
+   "ql_hernia": {
+    "t": "Meta-analiz, World J Surg 2024: inguinal hernide QL ve TAP",
+    "u": "https://doi.org/10.1002/wjs.12064"
    }
   },
   "ASRA5SRC": {

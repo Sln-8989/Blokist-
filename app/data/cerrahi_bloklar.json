@@ -3,12 +3,12 @@
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
   "surum": "1.6.1",
-  "tarih": "2026-12-06",
+  "tarih": "2026-12-09",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "1.2.0: Omuz: PROSPECT TSA 2026 notları; prostatektomi: PROSPECT 2021 (laparoskopik/robotik TAP ilk tercih, açıkta IV lidokain); kolesistektomi: PROSPECT 2024 RSB notu ve QL önerilmez. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: klavikula, diz artroskopisi/ÖÇB, halluks valgus, amputasyon ve lomber omurga cerrahisi eklendi; omuzda supraklaviküler satırı düzeltildi, kostoklaviküler eklendi; TKA'ya femoral üçgen ve genikülar blok, ele WALANT eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı ve ayak bileği artroskopisi eklendi; el-önkola distal radius, WALANT, önkol ve kol düzeyi bloklar eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): majör meme cerrahisinde RIB hekim kararıyla \"isteğe bağlı\" seçeneğe alındı (Altıparmak 2020 RCT); PROSPECT 2026'nın önermediği notu öğe açıklamasında. 1.6.1 (6 Aralık 2026): sezaryende fasiyal plan/sinir bloklarına PROSPECT 2026 koşulu eklendi (uzun etkili nöroaksiyel opioid kullanılmadığında alternatif); geliştirici hekim onayı."
+  "not": "QL bloğu isteğe bağlı seçenek olarak 6 cerrahiye eklendi (meta-analiz/RCT, PROSPECT dışı)."
  },
  "data": {
   "PROC": {
@@ -668,6 +668,14 @@
       "tech": "infil",
       "n": "Cerrahi öncesi intraperitoneal lokal anestezik; düşük konsantrasyonlu karışımlar",
       "w": "Yetersiz kanıt."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (bilateral; PROSPECT dışı)",
+      "w": "Ağ meta-analizinde intraoperatif opioid kullanımını, postoperatif ağrıyı ve bulantı-kusmayı azaltan en etkili tek seferlik bloklar arasında yer aldı (paravertebral, ESP ve TAP ile birlikte). PROSPECT önerisi değildir.",
+      "ev": "Orta · ağ meta-analizi",
+      "er": 1
      }
     ]
    },
@@ -739,6 +747,14 @@
       "tech": "neuraxial",
       "n": "Spinal anestezi",
       "w": "Özette ayrı öneri yok; yalnızca metaanalizde karşılaştırıcı."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (PROSPECT dışı)",
+      "w": "Meta-analizde QL, TAP bloğuna göre ağrıyı daha çok azaltabildi; opioid tüketimine etkisi belirsiz.",
+      "ev": "Orta · meta-analiz",
+      "er": 1
      }
     ]
    },
@@ -785,6 +801,14 @@
       "tech": "infil",
       "n": "İntraperitoneal lokal anestezik",
       "w": "Önerilmez (derece A)."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (PROSPECT dışı)",
+      "w": "Meta-analizde opioid tüketimi ve bazı zaman noktalarında ağrı azaldı; ancak yalnızca 2. saatte hareketle ağrı klinik anlamlı eşiği aştı, bulantı-kusma değişmedi. Klinik yararı sınırlıdır.",
+      "ev": "Orta · meta-analiz",
+      "er": 1
      }
     ]
    },
@@ -826,6 +850,14 @@
       "tech": "other",
       "n": "İntravenöz lidokain (epidural uygulanamıyorsa)",
       "w": "PROSPECT 2024: lokal anestezikler aynı anda iki farklı yolla verilmemeli (örneğin IV lidokain + TAP); toksisite riski nedeniyle doz ve izlem dikkatli olmalı."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (PROSPECT dışı)",
+      "w": "Kolorektal cerrahi meta-analizinde hareketle ağrıyı azalttı; istirahat ağrısı, opioid tüketimi ve komplikasyonlarda anlamlı fark yoktu.",
+      "ev": "Orta · meta-analiz",
+      "er": 1
      }
     ],
     "srcx": [
@@ -1075,6 +1107,14 @@
       "tech": "periph",
       "n": "Paravertebral analjezi",
       "w": "Prosedüre özgü kanıt sınırlı (derece D)."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (bilateral; PROSPECT dışı)",
+      "w": "Bir randomize çalışmada bilateral QL ile ESP benzer etkili analjezi sağladı; başka bir randomize çalışmada bilateral posterior QL opioid tüketimini azaltmadı. Kanıt çelişkilidir.",
+      "ev": "Zayıf · çelişkili RCT",
+      "er": 2
      }
     ]
    },
@@ -1438,6 +1478,14 @@
       "tech": "plane",
       "n": "Gövde blokları (TAP, ESP, kuadratus lumborum, rektus kılıfı ayrı ayrı adlandırılmamış)",
       "w": "Prosedüre özgü kanıt tutarsız."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (PROSPECT dışı meta-analiz)",
+      "w": "PROSPECT gövde blokları için prosedüre özgü kanıtı tutarsız bulmuştur. Sonraki meta-analizde QL, TAP bloğuna göre daha fazla opioid tasarrufu ve daha düşük ağrı (istirahat ve hareket) sağladı; yan etkileri artırmadı.",
+      "ev": "Orta · meta-analiz",
+      "er": 1
      }
     ]
    },

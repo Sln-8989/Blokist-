@@ -3,7 +3,7 @@
   "dosya": "kanit_panelleri",
   "aciklama": "Block-based evidence panels",
   "surum": "1.1.0",
-  "tarih": "2026-12-03",
+  "tarih": "2026-12-09",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
@@ -196,6 +196,47 @@
       "First description",
       "Description · letter",
       "rib_els2016"
+     ]
+    ]
+   ],
+   [
+    "Quadratus lumborum block (QL)",
+    "T(7)–L1 anterolateral abdominal wall; cranial paravertebral spread with QL3",
+    [
+     [
+      "Laparoscopic cholecystectomy",
+      "Moderate · network meta-analysis",
+      "ql_chole"
+     ],
+     [
+      "Laparoscopic hysterectomy",
+      "Moderate · meta-analysis",
+      "ql_lhyst"
+     ],
+     [
+      "Open colorectal surgery",
+      "Moderate · meta-analysis",
+      "ql_colo"
+     ],
+     [
+      "Laparoscopic colorectal surgery",
+      "Moderate · meta-analysis",
+      "ql_colap"
+     ],
+     [
+      "Radical prostatectomy (video-assisted)",
+      "Weak · RCT",
+      "ql_prost"
+     ],
+     [
+      "Radical prostatectomy (video-assisted)",
+      "Weak · RCT (negative)",
+      "ql_prost2"
+     ],
+     [
+      "Inguinal hernia repair",
+      "Moderate · meta-analysis",
+      "ql_hernia"
      ]
     ]
    ]

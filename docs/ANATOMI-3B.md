@@ -21,7 +21,7 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 |---|---|
 | Kesi ve dermatom | 28 cerrahinin tamamında var (`INC`, `PX`) |
 | Ayrıntılı innervasyon metni | 3 cerrahide var: cs, tha, breast_major (`PROC`) |
-| Prob yerleşimi | 5 blokta var: tap, ql1, esp, peng, pecs (`BLK`) |
+| Prob yerleşimi | 6 blokta var: tap, ql1, esp, peng, pecs1, pecs2 (`BLK`) |
 | Kalan bloklar | Yaklaşık 75 blok, aynı kalıpla eklenecek |
 
 ## Tasarım kuralları
@@ -112,6 +112,7 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
 - Elsharkawy 2019, QL: 10.1097/ALN.0000000000002524
 - Forero 2016, ESP: 10.1097/AAP.0000000000000451
 - Girón-Arango 2018, PENG: 10.1097/AAP.0000000000000847
+- Blanco 2011, PECS I: 10.1111/j.1365-2044.2011.06838.x
 - Blanco 2012, PECS II: 10.1016/j.redar.2012.07.003
 - Støving 2015, TAP duyusal alan ve motor etki: 10.1097/AAP.0000000000000252
 - Lu 2019, transmusküler QL dermatomları: 10.23736/S0375-9393.19.13656-5
@@ -134,3 +135,30 @@ Not: `PX` içindeki kısa kutanöz sinir notları standart anatomi bilgisidir. K
 2. `app.js` içindeki `A3B` listesine anahtarı ekle.
 3. `i18n` gerekmez; metinler TR/EN olarak `anat3d.js` içindedir.
 4. `KABUK_SURUMU` değerini artır.
+
+## PECS I ve PECS II ayrımı (2026-12-09)
+
+- **PECS I (`pecs1`):**
+  - Prob klavikula lateral 1/3'ü altında, 3. kaburga düzeyinde konur.
+  - LA pektoralis majör ile minör arasına (interpektoral) verilir.
+  - Hedef medial ve lateral pektoral sinirlerdir. Bunlar cildi innerve etmez, bu yüzden dermatom boyanmaz; pektoralis majör izdüşümü koyu gösterilir.
+- **PECS II (`pecs2`):**
+  - PECS I'e ek olarak 3.–4. kaburgada, pektoralis minör ile serratus anterior arasına ikinci enjeksiyon yapılır.
+  - Etki alanı lateral kutanöz dallar T2–T6 ve aksilladır.
+- **2B çizimler ayrıdır** (CZ `pecs1`, `pecs2`). "İnterpektoral + pektoserratus" seçeneği iki çizimi birlikte gösterir.
+
+## QL bloğunun diğer cerrahilerde isteğe bağlı seçenek olması (2026-12-09)
+
+QL, PROSPECT dışı meta-analiz ve randomize çalışmalara dayanarak "isteğe bağlı" olarak eklendi:
+
+| Cerrahi | Bulgu | Kaynak |
+|---|---|---|
+| Laparoskopik kolesistektomi | Ağ meta-analizi: en etkili bloklar arasında | 10.4097/kja.22366 |
+| Laparoskopik histerektomi | Meta-analiz: klinik yarar sınırlı | 10.1016/j.jmig.2025.03.012 |
+| Açık kolorektal | Meta-analiz: hareketle ağrı azalır | 10.2147/JPR.S542830 |
+| Laparoskopik kolorektal | Meta-analiz: QL, TAP'tan iyi; PROSPECT gövde blokları için tutarsız demiştir | 10.1007/s10151-026-03405-6 |
+| Robotik/laparoskopik prostatektomi | RCT'ler çelişkili | 10.5114/ait/210670; 10.17179/excli2021-4615 |
+| İnguinal herni | Meta-analiz: QL, TAP'tan daha çok ağrı azaltabilir | 10.1002/wjs.12064 |
+
+- Sezaryen ve açık histerektomide QL zaten vardı.
+- Total kalça artroplastisinde PROSPECT QL'yi önermediği için o kayıt "önerilmez" olarak kalır.

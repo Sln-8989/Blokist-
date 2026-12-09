@@ -3,7 +3,7 @@
   "dosya": "kaynaklar",
   "aciklama": "Source citations and links",
   "surum": "1.6.0",
-  "tarih": "2026-12-03",
+  "tarih": "2026-12-09",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
@@ -439,6 +439,34 @@
    "aa_acb": {
     "t": "Randomized trial, Medicine 2016 (Joe et al.): adductor canal or femoral nerve block + sciatic block in hindfoot and ankle surgery, 60 patients",
     "u": "https://doi.org/10.1097/MD.0000000000005758"
+   },
+   "ql_chole": {
+    "t": "Network meta-analysis, Korean J Anesthesiol 2023: single-shot regional techniques in laparoscopic cholecystectomy",
+    "u": "https://doi.org/10.4097/kja.22366"
+   },
+   "ql_lhyst": {
+    "t": "Meta-analysis, J Minim Invasive Gynecol 2025: QL block for total laparoscopic hysterectomy",
+    "u": "https://doi.org/10.1016/j.jmig.2025.03.012"
+   },
+   "ql_colo": {
+    "t": "Meta-analysis, J Pain Res 2025: QL block in colorectal surgery",
+    "u": "https://doi.org/10.2147/JPR.S542830"
+   },
+   "ql_colap": {
+    "t": "Meta-analysis, Tech Coloproctol 2026: QL vs TAP in laparoscopic colorectal surgery",
+    "u": "https://doi.org/10.1007/s10151-026-03405-6"
+   },
+   "ql_prost": {
+    "t": "Randomized trial, Anaesthesiol Intensive Ther 2025: ESP and QL in laparoscopic prostatectomy",
+    "u": "https://doi.org/10.5114/ait/210670"
+   },
+   "ql_prost2": {
+    "t": "Randomized trial, EXCLI J 2022: posterior QL in minimally invasive prostatectomy",
+    "u": "https://doi.org/10.17179/excli2021-4615"
+   },
+   "ql_hernia": {
+    "t": "Meta-analysis, World J Surg 2024: QL vs TAP in inguinal hernia repair",
+    "u": "https://doi.org/10.1002/wjs.12064"
    }
   },
   "ASRA5SRC": {
