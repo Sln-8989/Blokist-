@@ -3,7 +3,7 @@
   "dosya": "kanit_panelleri",
   "aciklama": "Blok bazlı kanıt panelleri",
   "surum": "1.1.0",
-  "tarih": "2026-12-03",
+  "tarih": "2026-12-09",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
@@ -196,6 +196,47 @@
       "İlk tanım",
       "Tanım · mektup",
       "rib_els2016"
+     ]
+    ]
+   ],
+   [
+    "Kuadratus lumborum bloğu (QL)",
+    "T(7)–L1 anterolateral karın duvarı; QL3'te kraniale paravertebral yayılım",
+    [
+     [
+      "Laparoskopik kolesistektomi",
+      "Orta · ağ meta-analizi",
+      "ql_chole"
+     ],
+     [
+      "Laparoskopik histerektomi",
+      "Orta · meta-analiz",
+      "ql_lhyst"
+     ],
+     [
+      "Açık kolorektal cerrahi",
+      "Orta · meta-analiz",
+      "ql_colo"
+     ],
+     [
+      "Laparoskopik kolorektal cerrahi",
+      "Orta · meta-analiz",
+      "ql_colap"
+     ],
+     [
+      "Radikal prostatektomi (video-yardımlı)",
+      "Zayıf · RCT",
+      "ql_prost"
+     ],
+     [
+      "Radikal prostatektomi (video-yardımlı)",
+      "Zayıf · RCT (olumsuz)",
+      "ql_prost2"
+     ],
+     [
+      "İnguinal herni onarımı",
+      "Orta · meta-analiz",
+      "ql_hernia"
      ]
     ]
    ]

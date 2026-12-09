@@ -18,6 +18,7 @@ var SRC = {
   elsh: { a: 'Elsharkawy H, El-Boghdadly K, Barrington M. Anesthesiology 2019;130:322-35', d: '10.1097/ALN.0000000000002524' },
   forero: { a: 'Forero M ve ark. Reg Anesth Pain Med 2016;41:621-7', d: '10.1097/AAP.0000000000000451' },
   giron: { a: 'Girón-Arango L ve ark. Reg Anesth Pain Med 2018;43:859-63', d: '10.1097/AAP.0000000000000847' },
+  blanco11: { a: 'Blanco R. Anaesthesia 2011;66:847-8', d: '10.1111/j.1365-2044.2011.06838.x' },
   blanco: { a: 'Blanco R, Fajardo M, Parras Maldonado T. Rev Esp Anestesiol Reanim 2012;59:470-5', d: '10.1016/j.redar.2012.07.003' },
   stoving: { a: 'Støving K ve ark. Reg Anesth Pain Med 2015;40:355-62', d: '10.1097/AAP.0000000000000252' },
   lu: { a: 'Lu Y ve ark. Minerva Anestesiol 2019;85:1273-80', d: '10.23736/S0375-9393.19.13656-5' },
@@ -337,7 +338,17 @@ var BLK = {
       m: { tr: 'Motor etki: PENG motor koruyucu olarak tanımlanmıştır, ancak kadavra verisi 20–30 mL\'de bunu desteklemez; femoral sinir boyanırsa kuadriseps (L3, diz ekstansiyonu) zayıflayabilir. Erken mobilizasyon gerekiyorsa düşük hacim tercih edilebilir.', en: 'Motor effect: PENG was described as motor-sparing, but cadaver data at 20–30 mL do not support this; if the femoral nerve is stained, the quadriceps (L3, knee extension) may weaken. A lower volume may be preferred when early mobilisation is needed.' } },
     s: ['giron', 'short', 'kim', 'diwan', 'balocco', 'gautier']
   },
-  pecs: {
+  pecs1: {
+    t: { tr: 'PECS I – prob yerleşimi', en: 'PECS I – probe placement' },
+    pose: 'supine', armUp: 1, y: 1.375, th: 38, ax: 'pecs', nd: -1, side: 1, cam: [0.4, 0.85, 0.35],
+    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.345, th: 48, n: { tr: '3. kaburga', en: '3rd rib' } }],
+    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü, korakoid çıkıntı ve 3. kaburga belirlenir.', 'Lineer prob klavikulanın altında oblik konur; pektoralis majör, minör ve aralarındaki torakoakromiyal arterin pektoral dalı görülür.', 'İğne in-plane, mediokranialden laterokaudale; lokal anestezik pektoralis majör ile minör arasına (interpektoral plan) verilir.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle, the coracoid process and the 3rd rib.', 'Place a linear probe obliquely below the clavicle; pectoralis major, minor and the pectoral branch of the thoracoacromial artery between them are seen.', 'Needle in-plane, medio-cranial to latero-caudal; local anaesthetic is given between pectoralis major and minor (interpectoral plane).'] },
+    eff: { flat: 1, d2: 1, area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (p.y > 1.24 && p.y < 1.43 && a > 8 && a < 75) ? 1 : 0; },
+      d: { tr: 'Hedef medial ve lateral pektoral sinirlerdir; bunlar motor ve derin duyu sinirleridir, cildi innerve etmez. Bu yüzden dermatom boyanmaz. Koyu alan pektoralis majörün göğüs duvarındaki izdüşümüdür, yani etkinin hedefi. Göğüs kaslarının gerilmesine bağlı ağrıda (ekspander, subpektoral protez) kullanılır.', en: 'The targets are the medial and lateral pectoral nerves, which are motor and deep sensory nerves and do not supply the skin, so no dermatome is shaded. The dark area is the projection of pectoralis major on the chest wall, i.e. the target. Used for pain from stretching of the chest muscles (expanders, subpectoral implants).' },
+      m: { tr: 'Motor etki: pektoralis majör ve minör (medial ve lateral pektoral sinirler, C5–T1).', en: 'Motor effect: pectoralis major and minor (medial and lateral pectoral nerves, C5–T1).' } },
+    s: ['blanco11', 'woodworth']
+  },
+  pecs2: {
     t: { tr: 'PECS II – prob yerleşimi', en: 'PECS II – probe placement' },
     pose: 'supine', armUp: 1, y: 1.375, th: 38, ax: 'pecs', nd: -1, side: 1, slide: { y: 1.30, th: 62 }, cam: [0.4, 0.85, 0.35],
     lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.29, th: 66, n: { tr: '4. kosta, ön aksiller hat', en: '4th rib, anterior axillary line' } }],
