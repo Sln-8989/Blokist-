@@ -21,8 +21,8 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 |---|---|
 | Kesi ve dermatom | 28 cerrahinin tamamında var (`INC`, `PX`) |
 | Ayrıntılı innervasyon metni | 3 cerrahide var: cs, tha, breast_major (`PROC`) |
-| Prob yerleşimi | 6 blokta var: tap, ql1, esp, peng, pecs1, pecs2 (`BLK`) |
-| Kalan bloklar | Yaklaşık 75 blok, aynı kalıpla eklenecek |
+| Prob yerleşimi | 44 blokun tamamında var (`BLK`, 2026-12-09) |
+| Literatür | Her blokun etki alanı PubMed'de kontrol edildi; kaynaklar aşağıda ve uygulamada DOI bağlantısıyla |
 
 ## Tasarım kuralları
 
@@ -131,10 +131,11 @@ Not: `PX` içindeki kısa kutanöz sinir notları standart anatomi bilgisidir. K
 
 ## Yeni blok ekleme
 
-1. `BLK` içine bir kayıt ekle (`eff`: hi/em/area/flat + d/m metinleri zorunlu). Alanlar: `pose`, `y`/`th`, `ax`, `nd`, `side`, `cam`, `lm`, `lines`/`curves`, `steps{tr,en}`, `s`.
-2. `app.js` içindeki `A3B` listesine anahtarı ekle.
-3. `i18n` gerekmez; metinler TR/EN olarak `anat3d.js` içindedir.
-4. `KABUK_SURUMU` değerini artır.
+1. Önce PubMed'de etki yayılım alanını kontrol et (gönüllü duyu haritası, MRG/kadavra yayılımı, motor etki). Veri yoksa bunu metinde açıkça yaz.
+2. `BLK` içine bir kayıt ekle (`eff`: hi/em/area/flat + d/m metinleri zorunlu). Alanlar: `pose`, `y`/`th` (gövde) veya `at` (uzuv/boyun noktası), `ax`, `nd`, `side`, `peri`, `cam`, `lm`, `lines`/`curves`, `steps{tr,en}`, `s`.
+3. `app.js` içindeki `A3B` listesine anahtarı ekle.
+4. `i18n` gerekmez; metinler TR/EN olarak `anat3d.js` içindedir.
+5. `KABUK_SURUMU` değerini artır.
 
 ## PECS I ve PECS II ayrımı (2026-12-09)
 
@@ -162,3 +163,69 @@ QL, PROSPECT dışı meta-analiz ve randomize çalışmalara dayanarak "isteğe 
 
 - Sezaryen ve açık histerektomide QL zaten vardı.
 - Total kalça artroplastisinde PROSPECT QL'yi önermediği için o kayıt "önerilmez" olarak kalır.
+
+## Bütün bloklar: 3B kurgu ve etki alanları (2026-12-09)
+
+Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra 3B animasyon bu belgedeki kurallara göre kurulur (gerçek pozisyon ve masa, prob yüzü deriye tam oturur ve sap 90°, landmarklar etiketli, geniş plan → landmark → prob → iğne → LA, üstten küçük görünüm, koyu = tutarlı, açık = değişken, tek aralık etiketi, gerçek dermatom hizası, motor etki metni, TR/EN, DOI).
+
+### Motor eklentileri
+
+- `at`: uzuv/boyun noktası (`['l', seg, sd, t, açı]`, seg: arm, fore, thigh, leg, neck; açı 0 ön, 90 lateral, -90 medial, 180 arka). Nokta, kol abdüksiyonu ve bacak fleksiyonu uygulanmış gövdeye taşınır (`posed`).
+- `ax: 'long' | 'cross'`: prob uzuv eksenine paralel ya da dik.
+- `peri: 1`: pleksus/perinöral blok, LA iğne ucunda siniri saran yuvarlak bulut olarak açılır. Fasya bloklarında LA fasya boyunca yassı yayılır.
+- `AR({...})` gövde, `LB(sd, bölgeler)` uzuv etki alanı yardımcılarıdır. İki taraflı bloklarda `side: 0`, `bil: 1`.
+- Eklem bölgesi hedefleyen bloklarda (SSN, IPACK, genikülar) deri bloğu beklenmez; alan "Etki alanı" olarak işaretlenir ve metinde belirtilir. SGB sempatik bloktur, duyu dermatomu çizilmez.
+
+### Blok tablosu
+
+| Blok | Pozisyon / prob | İğne | Etki alanı (koyu / açık) | Kaynak |
+|---|---|---|---|---|
+| SAP | Sırtüstü, orta aksiller hat 5. kaburga, sagital | Kranial→kaudal | Lateral göğüs T3–T7 / T2–T9, ön ve arka korunur | Blanco 2013 |
+| PVB | Yüzüstü, T4 parasagital | Kranial→kaudal | Arka T3–T6 / ön orta hatta kadar T2–T7; %30 karşı taraf | Pangthipampai 2025 |
+| RIB | Yüzüstü, skapula medial kenarı T5–6 | Kranial→kaudal | Arka göğüs / lateral değişken (fasya) | Elsharkawy 2016 |
+| SPSIP | Yüzüstü, 2.–3. kaburga | Kaudal→kranial | C3–C4 + T2–T10, arkada yoğun | Tulgar 2023 |
+| M-TAPA | Sırtüstü, 10. kosta kıkırdağı, iki taraflı | Kranial→kaudal | Ön T7–T11 / lateral T8–T10 | Tanaka 2024 |
+| EOI | Sırtüstü, 6. kaburga ön aksiller hat | Kranial→kaudal | T6–T10 (orta hatta T6–T9) | Elsharkawy 2021 |
+| RIFPB | Sırtüstü, 7.–8. kıkırdak, iki taraflı | Kranial→kaudal | Alt sternum T6–T9 | Tulgar 2023 (mektup) |
+| RSB | Sırtüstü, umbilikus, iki taraflı | Lateral→medial | Orta hat T9–T11 | Lee 2008 |
+| QL2 | Lateral, konveks, transvers | Ön→arka | Anterolateral karın (fasya, değişken) | Elsharkawy 2019 |
+| QL3 | Lateral, konveks, shamrock | Arka→ön, QL içinden | T9–L1, QL1'i kapsar; paravertebral yayılımla arkadan öne | Dam 2017, Adhikary 2017, Lu 2019 |
+| TFPB | Lateral, iliak krista üstü | Ön→arka | T12–L1 alt karın/kasık | Hebbard 2009 |
+| İİ/İH | Sırtüstü, SİAS–umbilikus hattı | Medial→lateral | T12–L1 kasık, uyluk üst-iç | Lee 2008 |
+| TLIP | Yüzüstü, L3, iki taraflı | Lateral→medial | Enjeksiyon çevresi, kraniale ~6,5 cm, kaudale ~3,9 cm, orta hattı kapsar | Hand 2015 |
+| Epidural | Lateral, L3–4 paramedian sagital oblik | Kaudal→kranial | İki taraflı T10–L1 (doğum örneği) | Lee 2008 |
+| Spinal | Lateral, L3–4 | Kaudal→kranial | İki taraflı T4 ve altı, iki bacak | Hoyle 2008 |
+| İSB | Sırtüstü, boyun C6, transvers | Lateral→medial | Omuz + kol lateral C5–C6 / C4, radyal önkol; frenik parezi | Renes 2009, Kim 2019 |
+| Supraklaviküler | Klavikula üstü, paralel | Lateral→medial | Kol–el C5–T1 / omuz, iç üst kol korunur | Tran 2017 |
+| İnfraklaviküler | Kol 90° abdüksiyon, korakoid medial, sagital | Kranial→kaudal | Kol–el C5–T1, iç üst kol korunur | Tran 2017 |
+| Kostoklaviküler | Klavikula orta altı, paralel | Lateral→medial | Kol–el C5–T1 | Sala-Blanch 2016 |
+| Aksiller | Aksilla, kola dik | In-plane | Dirsek altı C6–T1 / kol | Lee 2008 |
+| SSN (posterior) | Yüzüstü/oturur, supraspinöz fossa | Medial→lateral | Omuz eklemi arka-üst (eklem alanı) | Tran 2017 |
+| SSN (anterior) | Supraklaviküler, omohyoid altı | Lateral→medial | Omuz eklemi; frenik tutulum daha sık | Tran 2017 |
+| Aksiller sinir | Yüzüstü, kuadrangüler aralık, humerusa paralel | Kaudal→kranial | Deltoid derisi C5 + eklem | Tran 2017 |
+| Klavipektoral | Klavikula üzeri, sagital | Kaudal→kranial | Klavikula ön-üst periost/kaslar (fasya) | Labandeyra 2024 |
+| Stellat | Boyun C6 transvers | Lateral→medial | Sempatik: baş-boyun-kol (Horner) | Narouze 2014 |
+| Önkol ortası | Önkol volar, transvers | In-plane | El ve bilek C6–C8 | Lee 2008 |
+| Kolda seçici | Kol orta-üst 1/3 medial, transvers | In-plane | Önkol ve el C6–C8 | Lee 2008 |
+| Fasya iliaka (infrainguinal) | İnguinal ligaman altı lateral 1/3 | Lateral→medial | Ön uyluk / lateral, medial değişken (tam blok %30) | Vermeylen 2019 |
+| Fasya iliaka (suprainguinal) | SİAS medial, sagital oblik | Kaudal→kranial | Ön+medial+lateral uyluk (%80), obturatora yayılım 8/10 | Vermeylen 2019 |
+| Femoral | İnguinal kıvrım, arter laterali | Lateral→medial | Ön uyluk, diz önü, medial bacak L2–L4; kuadriseps | Lee 2008, Sørensen 2026 |
+| Femoral üçgen | Uyluk orta-proksimal, sartorius altı | Lateral→medial | Safen L3–L4 / diz medial kadranları | Tran 2018 |
+| Adduktör kanal | Uyluk distal yarı | Lateral→medial | Safen L3–L4 / diz medial | Tran 2018 |
+| Safen | Diz altı medial, ven yanında | In-plane | Medial bacak–bilek L4 | Delbos 2019 |
+| Popliteal siyatik | Yüzüstü, kıvrımın 5–10 cm üstü | Lateral→medial | Diz altı arka-lateral + ayak L5–S2; medial (safen) korunur | Karmakar 2021 |
+| IPACK | Yüzüstü, kondil düzeyi | Medial→lateral | Diz arka kapsülü (eklem alanı) | Govender-Davies 2024 |
+| Genikülar | Diz, koronal, periost | Periosta | Diz ön kapsülü 4 kadran (eklem alanı) | Tran 2018 |
+| Ayak bileği | Medial malleol arkası (+ diğer 4 sinir) | In-plane | Ayağın tamamı L4–S1 | Delbos 2019 |
+| LFKS | SİAS medial-inferior, sartorius üstü | In-plane | Uyluk orta-lateral şerit / geniş değişken alan | Gupta 2017 |
+
+### Ek kaynaklar (PubMed)
+
+- Blanco 2013 — 10.1111/anae.12344 · Pangthipampai 2025 — 10.1016/j.jclinane.2024.111718 · Elsharkawy 2016 — 10.1111/anae.13498 · Tulgar 2023 — 10.7759/cureus.34582 · Tanaka 2024 — 10.1186/s12871-024-02878-y · Elsharkawy 2021 — 10.1093/pm/pnab296 · Tulgar 2023b — 10.1016/j.jclinane.2023.111163 · Hebbard 2009 — 10.1007/s12630-009-9110-1 · Hand 2015 — 10.1007/s12630-015-0431-y · Dam 2017 — 10.1213/ANE.0000000000001922 · Adhikary 2017 — 10.1111/anae.13647
+- Renes 2009 — 10.1097/AAP.0b013e3181b49256 · Kim 2019 — 10.1097/ALN.0000000000002841 · Tran 2017 — 10.1097/AAP.0000000000000529 · Sala-Blanch 2016 — 10.1097/AAP.0000000000000393 · Labandeyra 2024 — 10.1016/j.jclinane.2024.111469 · Narouze 2014 — 10.1007/s11916-014-0424-5 · Vermeylen 2019 — 10.1136/rapm-2018-100092 · Sørensen 2026 — 10.1136/rapm-2025-106557 · Tran 2018 — 10.1097/AAP.0000000000000778 · Delbos 2019 — 10.1016/j.bpa.2019.05.002 · Karmakar 2021 — 10.1136/rapm-2020-101709 · Govender-Davies 2024 — 10.5115/acb.23.274 · Gupta 2017 — PMID 28853117
+
+### Bilinen sınırlamalar
+
+- RSB, QL2, RIB, RIFPB, TFPB, aksiller, önkol ve kol blokları için gönüllü duyu haritası bulunamadı; alan sinir anatomisine (Lee 2008 dermatomları) ve tanımlayıcı bildirimlere dayanır, metinde belirtilir.
+- IPACK kaynağı yenidoğan kadavra pilot çalışmasıdır; erişkin verisi bulunduğunda güncellenmelidir.
+- Epidural/spinal seviyesi doza ve pozisyona bağlıdır; şekil tipik bir örnektir.
