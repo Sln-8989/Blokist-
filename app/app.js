@@ -327,7 +327,12 @@ function APP(D){
   var openAnim={}, cmpPos={};
   /* Aynı koordinatlı etiketli çizim ve USG benzetimini üst üste koyan karşılaştırma kaydırıcısı */
   function inner(h){var a=h.indexOf('<svg'),b=h.indexOf('</svg>')+6;return {svg:h.slice(a,b),after:h.slice(b)}}
-  function blockFig(k,key){
+  var A3P={cs:1,tha:1,breast_major:1},A3B={tap:1,ql1:1,esp:1,peng:1,pecs:1};
+  function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
+    b.disabled=true;import('./anat3d.js').then(function(m){m.open(v[0],v[1])}).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
+  function blockFig(k,key){return blockFig0(k,key)+(A3B[k]?a3dBtn('b',k,'3B prob yerleşimi'):'')}
+  function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
     var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
     return '<div class="fig cmpfig"><p class="ft">'+s.t+'</p><div class="cmp" style="--pos:'+p+'%">'+us.svg+sk.svg+'<span class="cmpline" aria-hidden="true"></span></div>'+
@@ -396,6 +401,7 @@ function APP(D){
     var rest=all.filter(function(o){return !(o.it.s==='rec'||o.it.s==='opt')});
     var nx=good.filter(function(o){return o.it.tech==='neuraxial'}), pr=good.filter(function(o){return o.it.tech!=='neuraxial'});
     el.innerHTML='<div class="sec-h"><h2>Blok seçenekleri: '+esc(s.name)+'</h2><span class="src">'+src(PRO[s.src])+(s.src2?' · '+src(PRO[s.src2]):'')+(s.srcx||[]).map(function(k){return ' · '+src(PRO[k])}).join('')+'</span></div>'+
+      (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+
       '<p class="src" style="margin:0">Sıralama: önce kaynağın önerisi, sonra kaynağın kendi kanıt düzeyi. Farklı ölçekler (A–D; yüksek/orta kanıt ve güçlü/zayıf öneri; AAHKS güçlü/orta/sınırlı) yaklaşık eşlenmiştir.</p>'+
       group(nx,'Nöroaksiyel seçenekler',k,a)+group(pr,'Periferik blok, plan bloğu ve infiltrasyon',k,a)+
       (!good.length?'<p class="empty">Bu cerrahi için önerilen veya isteğe bağlı bir seçenek yok.</p>':'')+
@@ -1037,7 +1043,7 @@ function APP(D){
   $('p-block').addEventListener('input',function(e){if(e.target.classList.contains('cmprange'))setCmp(e.target,e.target.value)});
   $('p-block').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.cmpbtn');if(c)setCmp(c.closest('.cmpfig').querySelector('.cmprange'),c.getAttribute('data-v'))});
   $('p-block').addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('.play');if(!b)return;
+    var b=e.target.closest&&e.target.closest('.play');if(!b||b.hasAttribute('data-a3d'))return;
     var k=b.getAttribute('data-k');openAnim[k]=!openAnim[k];renderBlock();showFig(k);
   });
 
