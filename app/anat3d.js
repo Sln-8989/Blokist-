@@ -59,7 +59,8 @@ var TB = [[1.42, 'C4'], [1.37, 'T2'], [1.32, 'T3'], [1.27, 'T4'], [1.23, 'T5'], 
 function trunkLv(p) {
   if (p.y > 1.42) return p.y > 1.50 ? 'C3' : 'C4';
   if (p.y < 0.93 && p.z < -0.02) return Math.abs(p.x) < 0.05 ? 'S3' : (p.y > 0.90 ? 'L1' : 'S2');
-  for (var i = 0; i < TB.length; i++) if (p.y > TB[i][0]) return TB[i][1];
+  var post = (1 - Math.cos(Math.atan2(p.x, p.z))) / 2, y = p.y - 0.045 * post;
+  for (var i = 0; i < TB.length; i++) if (y > TB[i][0]) return TB[i][1];
   return 'L1';
 }
 
@@ -413,7 +414,7 @@ function build(S) {
     else body.add(m);
     meshes.push(m);
   });
-  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(0x2fb7c9);
+  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(0x2fb7c9), FLAT2 = new THREE.Color(0x0b6e7f);
   function paint(time) {
     var lvls = Object.keys(hiSet).map(function (k) { return LI[k]; }).sort(function (a, b) { return a - b; });
     meshes.forEach(function (m) {
@@ -421,8 +422,8 @@ function build(S) {
       for (var i = 0; i < lev.length; i++) {
         var lv = lev[i], name = LV[lv], c = skin.clone(), am = g.userData.am[i], on = hiSet[name] && (!side || sxa[i] === side) && lvls.indexOf(lv) < S.reveal && am;
         if (S.mode === 'all') c.lerp(lvColor(lv), 0.75);
-        else if (eff && eff.flat) { if (am && (!side || sxa[i] === side) && S.reveal > 0) c.lerp(FLAT, 0.6); }
-        else if (on) c.lerp(lvColor(lv), emSet[name] ? 0.95 : 0.7);
+        else if (eff) { if (am && (eff.flat || hiSet[name]) && (!side || sxa[i] === side) && S.reveal > 0) c.lerp(emSet[name] ? FLAT2 : FLAT, emSet[name] ? 0.85 : 0.6); }
+        else if (on) c.lerp(emSet[name] && Object.keys(emSet).length < Object.keys(hiSet).length ? FLAT2 : FLAT, 0.7);
         col.setXYZ(i, c.r, c.g, c.b);
       }
       col.needsUpdate = true;
@@ -475,7 +476,25 @@ function build(S) {
 
   // dermatom etiketleri
   var dLabels = [], effG = { visible: S.kind !== 'b' };
-  Object.keys(hiSet).forEach(function (n) { var c = cent[LI[n]]; if (!c) return; var p; if (c.tn > 30) p = surf(c.ty / c.tn, spec.labTh != null ? spec.labTh : (side ? side * 62 : -28), 0.02).p; else if (c.n) p = c.f.clone().add(V(0, 0, 0.01)); else return; var lb = label(p, n, 'd', 1); lb.fix = 1; if (S.kind === 'b') lb.grp = effG; dLabels.push(lb); });
+  function runs(set) { var ix = Object.keys(set).map(function (n) { return LI[n]; }).sort(function (a, b) { return a - b; }), out = [], cur = null; ix.forEach(function (i) { if (cur && i === cur[cur.length - 1] + 1) cur.push(i); else { cur = [i]; out.push(cur); } }); return out; }
+  function rangeLabel(r, suffix) {
+    var inR = {}, any = r === 'area'; if (!any) r.forEach(function (i) { inR[i] = 1; });
+    var sum = V(0, 0, 0), cnt = 0, pts = [], inv = new THREE.Matrix4().copy(body.matrixWorld).invert();
+    meshes.forEach(function (m) { var g = m.geometry, ps = g.attributes.position, lev = g.attributes.lev.array, sxa = g.userData.sx, am = g.userData.am; m.updateMatrixWorld(true);
+      for (var i = 0; i < lev.length; i += 2) if ((any || inR[lev[i]]) && am[i] && (!side || sxa[i] === side)) { var q = V(ps.getX(i), ps.getY(i), ps.getZ(i)).applyMatrix4(m.matrixWorld).applyMatrix4(inv); sum.add(q); cnt++; pts.push(q); } });
+    if (!cnt) return; sum.multiplyScalar(1 / cnt);
+    var pref = S.kind === 'b' ? P0n.clone() : (incN || V(0, 0, 1)), best = null, bs = -1e9;
+    pts.forEach(function (q) { if (Math.abs(q.y - sum.y) > 0.035) return; var sc = q.x * pref.x + q.z * pref.z; if (sc > bs) { bs = sc; best = q; } });
+    if (!best) best = pts[0];
+    var txt = any ? (L === 'en' ? 'Area of effect' : 'Etki alanı') : LV[r[0]] + (r.length > 1 ? '–' + LV[r[r.length - 1]] : '') + (suffix || '');
+    var lb = label(best.clone().multiplyScalar(1.0), txt, 'd', 1); lb.fix = 1; if (S.kind === 'b') lb.grp = effG; dLabels.push(lb);
+  }
+  body.updateMatrixWorld(true);
+  var P0n = S.kind === 'b' ? surf(spec.y, spec.th, 0).n : null, incN = null;
+  if (incPts.length) { incN = V(0, 0, 0); incPts.forEach(function (q) { incN.add(q.n); }); incN.normalize(); if (Math.abs(incN.x) + Math.abs(incN.z) < 0.2) incN = V(0, 0, 1); }
+  runs(hiSet).forEach(function (r) { rangeLabel(r); }); if (eff && eff.flat) rangeLabel('area');
+  var emDiff = Object.keys(emSet).some(function (n) { return !hiSet[n]; }) || Object.keys(emSet).length < Object.keys(hiSet).length;
+  if (emDiff && Object.keys(emSet).length) runs(emSet).forEach(function (r) { rangeLabel(r, S.kind === 'b' ? (L === 'en' ? ' (dense)' : ' (yoğun)') : (L === 'en' ? ' (incision)' : ' (kesi)')); });
   (spec.mark || []).forEach(function (mk) { var pts = []; var yy = { T4: 1.295 }[mk.lv]; for (var a = -80; a <= 80; a += 8) pts.push(surf(yy, a, 0.004).p); tube(pts, 0.0025, 0xffe680, 1); label(surf(yy, -60, 0.02).p, 'T4 – ' + (L === 'en' ? 'neuraxial target' : 'nöroaksiyel hedef'), 'd'); });
 
   // blok: landmark, prob, iğne
