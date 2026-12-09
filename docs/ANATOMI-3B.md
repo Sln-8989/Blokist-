@@ -88,7 +88,13 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
   - **Yayılım (Dam 2017):** Enjektat bu planda kraniale, arkuat ligamanların arkasından torasik paravertebral alana ve interkostal aralıklara uzanır. Somatik sinirleri ve torasik sempatik zinciri sarar.
   - **Etkilenen sinirler:** Diyaframın altında subkostal, iliohipogastrik ve ilioinguinal sinirler her olguda boyanır. Genitofemoral ve LFKS değişken, lomber pleksus boyanmaz. Adhikary 2017 çalışmasında lomber paravertebral yayılım %63, lomber pleksus üst dalları %70 bulunmuştur; çalışmalar arasında fark vardır.
   - **2B çizim (kullanıcı, 2026-12-09):**
-    - Shamrock korunur.
+    - Shamrock birebir taklit edilir (Børglum yaklaşımı; Dam 2017 ve Wang 2023 şekil tarifi, PMC10506336 Şekil 3). Ayrı `QLS()` geometrisi kullanılır:
+      - Prob flankta, posterior aksiller hatta transvers konur; ışın mediale yönelir.
+      - Görüntüde üst deri (lateral), sol anterior, sağ posterior tarafıdır.
+      - Transvers çıkıntı omur gövdesinden yüzeye doğru uzanan sapı oluşturur.
+      - QL sapın ucunda (anterolateralde), psoas önde, ESK arkada yer alır; böbrek ve periton anterolateraldedir.
+      - Karın duvarı kasları (EO, İO, TA) aponevrozla QL'nin lateral ucuna doğru incelir.
+    - İğne posteriordan latissimusun altından QL'yi geçer; ucu QL ile psoas arasındadır.
     - LA, transvers çıkıntı ucunun önünde QL–psoas arasında kama biçiminde başlar. QL'nin alt (ön) yüzünün tamamını medialden lateral kenarına kadar boşluk bırakmadan sarar (kas boyunca yayılım) ve transversalis fasya boyunca öne uzanır.
     - Böylece QL3, QL1'in kapsadığı alanı da içerir.
     - Dayanak: Adhikary 2017 çalışmasında enjektat olguların %50'sinde laterale, transversus abdominise yayılmıştır.
