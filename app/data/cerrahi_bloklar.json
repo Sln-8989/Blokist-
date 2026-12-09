@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.6.1",
+  "surum": "1.7.0",
   "tarih": "2026-12-09",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "QL bloğu isteğe bağlı seçenek olarak 6 cerrahiye eklendi (meta-analiz/RCT, PROSPECT dışı)."
+  "not": "Orta batın bölgesi eklendi: laparoskopik kolesistektomi (üst batında da listelenir) ve laparoskopik apendektomi (meta-analiz, kapsam derlemesi)."
  },
  "data": {
   "PROC": {
@@ -580,7 +580,7 @@
    },
    "chole": {
     "name": "Laparoskopik kolesistektomi",
-    "reg": "upper",
+    "reg": "mid",
     "ap": "closed",
     "src": "chole",
     "srcx": [
@@ -677,7 +677,8 @@
       "ev": "Orta · ağ meta-analizi",
       "er": 1
      }
-    ]
+    ],
+    "reg2": "upper"
    },
    "hernia": {
     "name": "İnguinal herni onarımı (açık)",
@@ -1926,6 +1927,40 @@
       "w": "Etkili ama kuadriseps güçsüzlüğü belirgin; aduktör kanal bloğu benzer analjezi sağlar.",
       "ev": "Güçlü · randomize çalışmada karşılaştırma kolu",
       "er": 0
+     }
+    ]
+   },
+   "appy": {
+    "name": "Laparoskopik apendektomi (PROSPECT özeti yok; meta-analiz)",
+    "reg": "mid",
+    "ap": "closed",
+    "src": "appy",
+    "src2": "appy2",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Port yeri yara infiltrasyonu veya intraperitoneal lokal anestezik",
+      "ev": "Orta · kapsam derlemesi ve meta-analiz",
+      "er": 1,
+      "w": "İntraperitoneal lokal anestezik laparoskopik apendektomide düşünülmelidir (kapsam derlemesi). Port yeri infiltrasyonu randomize çalışmalarda standart karşılaştırma koludur. İkisini birlikte yüksek dozda vermekten toksisite nedeniyle kaçının."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP bloğu",
+      "ev": "Zayıf · meta-analiz (4 RCT, 233 hasta; düşük–çok düşük kesinlik)",
+      "er": 2,
+      "w": "Port yeri infiltrasyonuna göre toplam opioid tüketimi az (ortalama −4,5 mg morfin eşdeğeri), 4, 6 ve 12. saat ağrı skorları düşük; 1–2. saatte ve ilk 24 saatin toplamında fark yok. Hastanede kalış ve bulantı-kusmada fark yok. Daha eski bir kapsam derlemesi TAP bloğunun ağrıyı anlamlı azaltmadığını bildirmiştir.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Quadratus lumborum veya erector spinae plan bloğu",
+      "w": "Laparoskopik apendektomiye özgü yeterli randomize çalışma bulunamadı; değerlendirilmedi."
      }
     ]
    }
