@@ -791,7 +791,14 @@ function APP(D){
   function CZDATA2(){
     var LAT=['lateral','medial'],MED=['medial','lateral'],KR=['kranial','kaudal'];
     function fatTop(y){return ['band','f',8,y]}
-    function QL(){return [fatTop(22),['path','m','M0 22L170 22Q200 30 216 46L0 48Z'],['path','m2','M0 48L216 46Q198 60 0 74Z'],['path','m','M0 74Q170 64 216 58L224 70Q170 84 0 96Z'],['path','m','M200 22L420 22L420 52Q330 44 232 40Z'],
+    /* QL3 transmüsküler, shamrock görünümü (Børglum; Dam 2017; Wang 2023): prob flankta posterior aksiller hatta transvers, ışın mediale.
+     Üst = deri (lateral), sol = anterior, sağ = posterior. Transvers çıkıntı (sap) omur gövdesinden yüzeye uzanır; ucunda QL, önde psoas, arkada ESK. */
+  function QLS(){return [fatTop(8),['path','m','M0 26L150 26Q160 30 164 36L0 40Z'],['path','m2','M0 40L164 36Q166 42 160 46L0 54Z'],['path','m','M0 54L160 46Q158 52 152 58L0 66Z'],['path','m','M178 8L420 8L420 26Q300 28 186 24Z'],
+    ['ell','p',46,102,40,28],['ell','m',120,152,48,36],['ell','m',332,124,72,50],['ell','m',212,82,55,27],
+    ['bone','M146 204Q160 190 186 188L199 150L203 122Q207 114 212 121L224 160L242 186Q272 188 300 198L312 206',146,312],
+    ['line','fs','M152 58Q156 68 158 78'],['line','fs','M0 72Q100 70 157 82']]}
+  var QLSL=[[8,36,'Dış oblik'],[8,50,'İç oblik'],[8,64,'Transversus abd.'],[412,40,'Latissimus dorsi','end'],[212,86,'QL','middle'],[110,160,'Psoas','middle'],[340,128,'ESK','middle'],[232,146,'TP'],[230,212,'Omur gövdesi','middle'],[46,105,'Böbrek','middle']];
+  function QL(){return [fatTop(22),['path','m','M0 22L170 22Q200 30 216 46L0 48Z'],['path','m2','M0 48L216 46Q198 60 0 74Z'],['path','m','M0 74Q170 64 216 58L224 70Q170 84 0 96Z'],['path','m','M200 22L420 22L420 52Q330 44 232 40Z'],
       ['ell','p',96,168,82,30],['ell','m',256,170,46,28],['ell','m',390,106,44,46],['bone','M302 154Q360 144 420 148',302,420],['ell','m2',300,98,56,26],
       ['line','fs','M216 64Q238 72 246 90'],['line','fs','M0 102Q180 92 244 100'],['line','fs','M248 88Q300 62 352 76']]}
     var QLL=[[8,40,'Dış oblik'],[8,64,'İç oblik'],[8,90,'Transversus abd.'],[412,40,'Latissimus dorsi','end'],[300,102,'QL','middle'],[256,174,'Psoas','middle'],[390,110,'ESK','middle'],[372,172,'TP','middle'],[96,172,'Böbrek','middle']];
@@ -802,7 +809,7 @@ function APP(D){
     ql2:{t:'QL2 (posterior kuadratus lumborum)',tu:'QL2',o:['lateral (anterior)','posterior'],el:QL(),la:'M248 88Q262 69 300 67Q340 69 356 88Q352 89 350 86Q338 73 300 72Q264 74 252 89Z',nd:[8,26,290,67],lb:QLL,
       cap:'Flankta enine kesit. Enjektat QL kasının posterior yüzeyine, QL ile latissimus dorsi ve erector spinae arasındaki torakolomber fasya katmanına verilir.',
       c:'Konveks prob, flankta transvers; lateral solda. İğne in-plane anterolateralden; LA QL kasının posterior yüzeyinde yayılır.'},
-    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M186 97Q216 96 244 97L251 112L258 116L265 119L272 122L279 123L286 124L293 125L300 125L307 125L314 124L321 123L328 122L335 119L342 116L349 112L356 99L356 104L349 117L342 123L335 128L328 132L321 135L314 137L307 139L300 141L293 143L286 144L279 144L272 141L265 137L258 132L251 125L244 104L236 104Q214 101 186 101Z',nd:[412,34,286,138],lb:QLL,
+    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QLS(),la:'M92 72Q130 71 157 81L158 88L166 97L173 102L181 105L188 107L196 109L203 110L211 110L219 110L226 109L234 108L241 106L249 103L256 99L264 92L264 96L256 103L249 107L241 111L234 114L226 116L219 119L211 123L203 127L196 128L188 126L181 124L173 121L166 116L158 95L154 88Q128 77 92 76Z',nd:[405,22,178,110],lb:QLSL,
       cap:'Flankta, iliak krista üzerinde posterior aksiller hatta enine kesit (yonca/shamrock: transvers çıkıntı sapı, önde psoas, üstte QL, arkada ESK). İğne posteriordan QL kasını geçer; uç QL ile psoas arasındaki fasyalar arası plandadır. Enjektat bu planda açılır; QL\'nin alt (ön) yüzünün tamamı boyunca, medialden lateral kenarına kadar sararak lateral kenarına ve transversalis fasya boyunca öne (QL1 alanına) uzanır, kraniale de arkuat ligamanların arkasından torasik paravertebral alana yayılır.',
       c:'Konveks prob, flankta transvers, iliak krista üzerinde posterior aksiller hat; posterior sağda. Transvers çıkıntı sapı, QL, psoas ve ESK yonca (shamrock) biçimi. İğne in-plane posteriordan QL\'yi geçer; LA QL ile psoas arasındaki fasya planında, transvers çıkıntı ucunun önünde açılır.'},
     tfpb:{t:'Transversalis fasya plan bloğu (TFPB)',tu:'TFPB, iliak krista üzeri transvers',o:['lateral (anterior)','posterior'],
