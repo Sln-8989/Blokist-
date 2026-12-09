@@ -327,7 +327,7 @@ function APP(D){
   var openAnim={}, cmpPos={};
   /* Aynı koordinatlı etiketli çizim ve USG benzetimini üst üste koyan karşılaştırma kaydırıcısı */
   function inner(h){var a=h.indexOf('<svg'),b=h.indexOf('</svg>')+6;return {svg:h.slice(a,b),after:h.slice(b)}}
-  var A3P={cs:1,tha:1,breast_major:1},A3B={tap:1,ql1:1,esp:1,peng:1,pecs:1};
+  var A3P={thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={tap:1,ql1:1,esp:1,peng:1,pecs:1};
   function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
     b.disabled=true;import('./anat3d.js').then(function(m){m.open(v[0],v[1])}).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});

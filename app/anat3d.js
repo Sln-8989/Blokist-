@@ -106,22 +106,55 @@ function buildBody() {
   [-1, 1].forEach(function (sd) {
     var Hp = V(0.088 * sd, 0.90, 0), K = V(0.098 * sd, 0.49, 0.012), A = V(0.10 * sd, 0.085, -0.005), T = V(0.105 * sd, 0.025, 0.15);
     function rel(p, P, Q) { var ax = Q.clone().sub(P), tt = p.clone().sub(P).dot(ax) / ax.lengthSq(), c = P.clone().addScaledVector(ax, tt), n = p.clone().sub(c).normalize(); return { t: tt, lat: n.x * sd, ant: n.z }; }
-    parts.push({ g: limb(Hp, K, 0.085, 0.056), side: sd, f: function (p) { var r = rel(p, Hp, K); if (r.ant < -0.35) return r.t < 0.12 && r.lat > 0 ? 'L2' : 'S2'; if (r.t < 0.14) return r.lat > 0.3 ? 'L1' : (r.lat < -0.4 ? 'L2' : 'L1'); return r.t < 0.6 ? 'L2' : 'L3'; } });
-    parts.push({ g: ball(K, 0.057), side: sd, f: function () { return 'L3'; } });
-    parts.push({ g: limb(K, A, 0.056, 0.036), side: sd, f: function (p) { var r = rel(p, K, A); if (r.t < 0.08) return 'L3'; if (r.ant < -0.3) return r.lat > 0 ? 'S1' : 'S2'; return r.lat < -0.15 ? 'L4' : 'L5'; } });
-    parts.push({ g: ball(A, 0.037), side: sd, f: function (p) { return (p.x - A.x) * sd < -0.01 ? 'L4' : (p.z < -0.01 ? 'S1' : 'L5'); } });
+    parts.push({ g: limb(Hp, K, 0.085, 0.056), side: sd, leg: 'thigh', f: function (p) { var r = rel(p, Hp, K); if (r.ant < -0.35) return r.t < 0.12 && r.lat > 0 ? 'L2' : 'S2'; if (r.t < 0.14) return r.lat > 0.3 ? 'L1' : (r.lat < -0.4 ? 'L2' : 'L1'); return r.t < 0.6 ? 'L2' : 'L3'; } });
+    parts.push({ g: ball(K, 0.057), side: sd, leg: 'thigh', f: function () { return 'L3'; } });
+    parts.push({ g: limb(K, A, 0.056, 0.036), side: sd, leg: 'lower', f: function (p) { var r = rel(p, K, A); if (r.t < 0.08) return 'L3'; if (r.ant < -0.3) return r.lat > 0 ? 'S1' : 'S2'; return r.lat < -0.15 ? 'L4' : 'L5'; } });
+    parts.push({ g: ball(A, 0.037), side: sd, leg: 'lower', f: function (p) { return (p.x - A.x) * sd < -0.01 ? 'L4' : (p.z < -0.01 ? 'S1' : 'L5'); } });
     var fg = ball(V(0, 0, 0), 1, 0.042, 0.042, 0.12); fg.translate(A.x + 0.002 * sd, 0.045, 0.055);
-    parts.push({ g: fg, side: sd, f: function (p) { var u = (p.x - A.x) * sd; if (u < -0.018) return 'L4'; if (u > 0.018 || p.z < 0.0 || p.y < 0.02) return 'S1'; return 'L5'; } });
+    parts.push({ g: fg, side: sd, leg: 'lower', f: function (p) { var u = (p.x - A.x) * sd; if (u < -0.018) return 'L4'; if (u > 0.018 || p.z < 0.0 || p.y < 0.02) return 'S1'; return 'L5'; } });
   });
   return parts;
 }
+
+
+/* Uzuv yüzeyinde nokta: seg = arm|fore|thigh|leg, sd -1 sağ / +1 sol, t 0→1 proksimalden distale, ang 0 ön, 90 lateral, -90 medial, 180 arka */
+function segDef(seg, sd) {
+  var S = V(0.20 * sd, 1.43, -0.005), E = V(0.245 * sd, 1.15, -0.01), W = V(0.275 * sd, 0.905, 0.02);
+  var Hp = V(0.088 * sd, 0.90, 0), K = V(0.098 * sd, 0.49, 0.012), A = V(0.10 * sd, 0.085, -0.005);
+  return { arm: [S, E, 0.050, 0.040], fore: [E, W, 0.040, 0.030], thigh: [Hp, K, 0.085, 0.056], leg: [K, A, 0.056, 0.036] }[seg];
+}
+function limbPt(seg, sd, tt, ang, off) {
+  var d = segDef(seg, sd), A = d[0], B = d[1], ax = B.clone().sub(A), len = ax.length(); ax.normalize();
+  var ant = V(0, 0, 1).sub(ax.clone().multiplyScalar(ax.z)).normalize();
+  var lx = V(sd, 0, 0); var lat = lx.sub(ax.clone().multiplyScalar(ax.dot(lx))).sub(ant.clone().multiplyScalar(ant.dot(lx))).normalize();
+  var a = ang * Math.PI / 180, n = ant.clone().multiplyScalar(Math.cos(a)).add(lat.multiplyScalar(Math.sin(a))).normalize();
+  var r = d[2] + (d[3] - d[2]) * tt + (off == null ? 0.003 : off);
+  return { p: A.clone().addScaledVector(ax, len * tt).addScaledVector(n, r), n: n };
+}
+/* Ayak: u 0 topuk → 1 parmak, ang 0 sırt, 90 lateral, -90 medial, 180 taban */
+function footPt(sd, u, ang) {
+  var c = V(0.10 * sd + 0.002 * sd, 0.045, 0.055), z = c.z + (u * 2 - 1) * 0.12 * 0.92, f = Math.sqrt(Math.max(0, 1 - Math.pow((z - c.z) / 0.12, 2)));
+  var a = ang * Math.PI / 180, n = V(Math.sin(a) * sd, Math.cos(a), 0);
+  return { p: V(c.x + Math.sin(a) * sd * (0.042 * f + 0.003), c.y + Math.cos(a) * (0.042 * f + 0.003), z), n: n };
+}
+/* Nokta tanımı: ['s',y,th] gövde · ['l',seg,sd,t,ang] uzuv · ['f',sd,u,ang] ayak */
+function brOff(y, th) { var dy = (y - 1.27) / 0.062, dx = (th - 32) * Math.PI / 180 * 0.17 / 0.068, k = 1 - dy * dy - dx * dx; return k > 0 ? 0.05 * Math.sqrt(k) - 0.004 : 0.004; }
+function ptOf(q) { var r = ptOf0(q); r.k = q[0]; return r; }
+function ptOf0(q) { return q[0] === 's' ? surf(q[1], q[2], q[3] === 'br' ? brOff(q[1], q[2]) : 0.004) : q[0] === 'l' ? limbPt(q[1], q[2], q[3], q[4]) : footPt(q[1], q[2], q[3]); }
+function interp(a, b, k) {
+  if (a[0] !== b[0]) return k < 0.5 ? a : b;
+  if (a[0] === 's') return ['s', a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  if (a[0] === 'l') return a[1] === b[1] ? ['l', a[1], a[2], a[3] + (b[3] - a[3]) * k, a[4] + (b[4] - a[4]) * k] : (k < 0.5 ? a : b);
+  return ['f', a[1], a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k];
+}
+function densify(pts) { var o = []; for (var i = 0; i < pts.length - 1; i++) for (var k = 0; k < 6; k++) o.push(interp(pts[i], pts[i + 1], k / 6)); o.push(pts[pts.length - 1]); return o; }
 
 /* ---------- Cerrahi içerikleri ---------- */
 var PROC = {
   cs: {
     t: { tr: 'Sezaryen – anatomi ve innervasyon', en: 'Caesarean section – anatomy and innervation' },
     hi: range('T6', 'L1'), em: range('T11', 'L1'), mark: [{ lv: 'T4', tx: { tr: 'Nöroaksiyel blok için önerilen üst seviye: T4', en: 'Recommended upper level for neuraxial block: T4' } }], side: 0,
-    org: ['uterus', 'bladder', 'pfann'],
+    org: ['uterus', 'bladder'],
     sec: [
       { h: { tr: 'Kesi ve dermatomlar', en: 'Incision and dermatomes' }, b: { tr: 'Pfannenstiel kesisi pubis üstündedir ve alt karın derisinde ağırlıkla T11–L1 dermatomlarına düşer (vurgulu bantlar). Anterolateral karın duvarı ve parietal periton T6–L1 segmentlerinden (interkostal, subkostal, iliohipogastrik ve ilioinguinal sinirler) innerve olur.', en: 'The Pfannenstiel incision lies above the pubis, mainly within the T11–L1 dermatomes (highlighted bands). The anterolateral abdominal wall and parietal peritoneum are supplied by T6–L1 (intercostal, subcostal, iliohypogastric and ilioinguinal nerves).' }, s: ['lee'] },
       { h: { tr: 'Organ (visseral) innervasyon', en: 'Visceral innervation' }, b: { tr: 'Uterus gövdesinin visseral afferentleri sempatik liflerle T10–L1 segmentlerine, serviks ve alt segment pelvik splanknik sinirlerle S2–S4\'e ulaşır. Periton ve uterus manipülasyonu nedeniyle nöroaksiyel blok için ders kitaplarının önerdiği üst seviye zamanla T4\'e yükselmiştir.', en: 'Visceral afferents from the uterine body travel with sympathetic fibres to T10–L1; the cervix and lower segment are supplied via pelvic splanchnic nerves (S2–S4). Because of peritoneal and uterine handling, the textbook-recommended upper level for neuraxial block has risen to T4.' }, s: ['hoyle'] },
@@ -130,7 +163,7 @@ var PROC = {
   },
   tha: {
     t: { tr: 'Total kalça artroplastisi – anatomi ve innervasyon', en: 'Total hip arthroplasty – anatomy and innervation' },
-    hi: range('L1', 'L3'), em: ['L2'], side: -1, org: ['hip', 'fn', 'on', 'sn', 'lat_inc'],
+    hi: range('L1', 'L3'), em: ['L2'], side: -1, org: ['hip', 'fn', 'on', 'sn'],
     sec: [
       { h: { tr: 'Eklem kapsülü', en: 'Joint capsule' }, b: { tr: 'Anterior kapsül femoral ve obturator sinir dallarından, bazı kişilerde aksesuar obturator sinirden innerve olur; femoral dallar AIIS ile iliopubik eminens arasından geçer (PENG hedefi). Sistematik derlemede kapsülün başlıca innervasyonu kuadratus femoris siniri ve obturator sinirdir; dağılım kişiden kişiye çok değişkendir.', en: 'The anterior capsule is supplied by femoral and obturator nerve branches and, in some people, the accessory obturator nerve; femoral branches pass between the AIIS and the iliopubic eminence (the PENG target). A systematic review found the nerve to quadratus femoris and the obturator nerve to be the main supply, with high variability.' }, s: ['short', 'tomlinson'] },
       { h: { tr: 'Kesi ve dermatomlar', en: 'Incision and dermatomes' }, b: { tr: 'Lateral/posterolateral kesi lateral kalça ve uylukta ağırlıkla L1–L3 dermatomlarına düşer (vurgulu, sağ taraf). Posterior uyluk S2 dermatomudur.', en: 'A lateral/posterolateral incision lies mainly within the L1–L3 dermatomes of the lateral hip and thigh (highlighted, right side). The posterior thigh is S2.' }, s: ['lee'] },
@@ -147,6 +180,96 @@ var PROC = {
   }
 };
 
+
+/* ---------- Cerrahi kesiler (tüm cerrahiler) ----------
+   line: kesi hattı · port: trokar/portal noktaları. Sağ = th<0 / sd -1, sol = th>0 / sd +1 */
+function ell(yc, thc, ry, rth, a0, a1, n, br) { var o = []; for (var i = 0; i <= n; i++) { var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; o.push(['s', yc + ry * Math.sin(a), thc + rth * Math.cos(a), br ? 'br' : 0]); } return o; }
+var INC = {
+  thor: [{ line: [['s', 1.30, -150], ['s', 1.27, -125], ['s', 1.25, -100], ['s', 1.25, -75]], n: { tr: 'Posterolateral torakotomi (5. interkostal aralık)', en: 'Posterolateral thoracotomy (5th intercostal space)' } }],
+  vats: [{ port: [['s', 1.24, -92], ['s', 1.17, -100], ['s', 1.30, -78]], n: { tr: 'VATS portları (lateral göğüs duvarı)', en: 'VATS ports (lateral chest wall)' } }],
+  shoulder: [{ line: [['s', 1.415, -52], ['l', 'arm', -1, 0.08, -20], ['l', 'arm', -1, 0.30, -15]], n: { tr: 'Deltopektoral kesi', en: 'Deltopectoral incision' } }, { port: [['l', 'arm', -1, 0.02, 175], ['l', 'arm', -1, 0.02, 40]], n: { tr: 'Artroskopi portalları', en: 'Arthroscopy portals' } }],
+  hand_forearm: [{ line: [['l', 'fore', -1, 0.55, -10], ['l', 'fore', -1, 0.75, -15], ['l', 'fore', -1, 0.95, -15]], n: { tr: 'Volar önkol kesisi (distal radius)', en: 'Volar forearm incision (distal radius)' } }],
+  breast_major: [{ line: ell(1.27, 32, 0.066, 30, 0, 360, 36).concat([['s', 1.30, 62], ['s', 1.34, 88]]), n: { tr: 'Mastektomi (eliptik) ve aksiller uzantı', en: 'Mastectomy (elliptical) with axillary extension' } }],
+  breast_minor: [{ line: [['s', 1.305, 30, 'br'], ['s', 1.31, 38, 'br'], ['s', 1.305, 46, 'br']], n: { tr: 'Üst dış kadran kurvilineer kesi', en: 'Upper outer quadrant curvilinear incision' } }],
+  chole: [{ port: [['s', 1.025, 0], ['s', 1.19, 0], ['s', 1.13, -40], ['s', 1.08, -70]], n: { tr: 'Laparoskopi portları', en: 'Laparoscopic ports' } }],
+  hernia: [{ line: [['s', 0.935, -58], ['s', 0.918, -40], ['s', 0.900, -22]], n: { tr: 'İnguinal kesi (inguinal ligamana paralel)', en: 'Inguinal incision (parallel to the inguinal ligament)' } }],
+  lhyst: [{ port: [['s', 1.035, 0], ['s', 0.96, -55], ['s', 0.96, 55], ['s', 0.92, 0]], n: { tr: 'Laparoskopi portları', en: 'Laparoscopic ports' } }],
+  colo_open: [{ line: [['s', 1.17, 0], ['s', 1.03, 4], ['s', 0.92, 0]], n: { tr: 'Orta hat laparotomi', en: 'Midline laparotomy' } }],
+  hyst_open: [{ line: [['s', 0.905, -30], ['s', 0.90, 0], ['s', 0.905, 30]], n: { tr: 'Pfannenstiel kesisi', en: 'Pfannenstiel incision' } }],
+  upper_open: [{ line: [['s', 1.12, -85], ['s', 1.145, -50], ['s', 1.17, -15], ['s', 1.17, 15], ['s', 1.15, 40]], n: { tr: 'Sağ subkostal (Kocher / çatı) kesi', en: 'Right subcostal (Kocher / rooftop) incision' } }],
+  prost_open: [{ line: [['s', 1.01, 0], ['s', 0.92, 0]], n: { tr: 'Alt orta hat kesisi', en: 'Lower midline incision' } }],
+  prost_vats: [{ port: [['s', 1.06, 0], ['s', 1.03, -45], ['s', 1.03, 45], ['s', 1.01, -75], ['s', 1.01, 75], ['s', 1.09, -25]], n: { tr: 'Robotik/laparoskopik portlar', en: 'Robotic/laparoscopic ports' } }],
+  cs: [{ line: [['s', 0.905, -30], ['s', 0.90, 0], ['s', 0.905, 30]], n: { tr: 'Pfannenstiel', en: 'Pfannenstiel' } }],
+  tka: [{ line: [['l', 'thigh', -1, 0.82, 0], ['l', 'thigh', -1, 0.98, 0], ['l', 'leg', -1, 0.06, 0], ['l', 'leg', -1, 0.14, -5]], n: { tr: 'Ön orta hat diz kesisi', en: 'Anterior midline knee incision' } }],
+  tha: [{ line: [['l', 'thigh', -1, 0.0, 120], ['l', 'thigh', -1, 0.12, 100], ['l', 'thigh', -1, 0.28, 90]], n: { tr: 'Lateral/posterolateral kesi', en: 'Lateral/posterolateral incision' } }],
+  colo_lap: [{ port: [['s', 1.035, 0], ['s', 0.97, -50], ['s', 1.08, -45], ['s', 0.97, 50]], n: { tr: 'Laparoskopi portları', en: 'Laparoscopic ports' } }, { line: [['s', 0.905, -18], ['s', 0.90, 0], ['s', 0.905, 18]], n: { tr: 'Çıkarım kesisi', en: 'Extraction incision' } }],
+  hip: [{ line: [['l', 'thigh', -1, 0.04, 95], ['l', 'thigh', -1, 0.30, 92]], n: { tr: 'Lateral proksimal uyluk kesisi', en: 'Lateral proximal thigh incision' } }],
+  ankle: [{ line: [['l', 'leg', -1, 0.72, 100], ['l', 'leg', -1, 0.97, 110]], n: { tr: 'Lateral (fibula) kesi', en: 'Lateral (fibular) incision' } }, { line: [['l', 'leg', -1, 0.90, -80], ['l', 'leg', -1, 0.99, -85]], n: { tr: 'Medial malleol kesisi', en: 'Medial malleolar incision' } }],
+  tibia: [{ line: [['l', 'leg', -1, 0.03, 0], ['l', 'leg', -1, 0.12, 0]], n: { tr: 'İnfrapatellar giriş kesisi', en: 'Infrapatellar entry incision' } }, { port: [['l', 'leg', -1, 0.88, -70], ['l', 'leg', -1, 0.20, -60]], n: { tr: 'Kilitleme vidaları', en: 'Locking screws' } }],
+  clavicle: [{ line: [['s', 1.445, -12], ['s', 1.445, -30], ['s', 1.44, -48]], n: { tr: 'Klavikula üzeri kesi', en: 'Incision over the clavicle' } }],
+  acl: [{ port: [['l', 'leg', -1, 0.04, 35], ['l', 'leg', -1, 0.04, -35]], n: { tr: 'Artroskopi portalları', en: 'Arthroscopy portals' } }, { line: [['l', 'leg', -1, 0.12, -30], ['l', 'leg', -1, 0.22, -35]], n: { tr: 'Greft alma (anteromedial tibia)', en: 'Graft harvest (anteromedial tibia)' } }],
+  forefoot: [{ line: [['f', -1, 0.70, -80], ['f', -1, 0.88, -80]], n: { tr: 'Medial 1. MTF kesisi', en: 'Medial 1st MTP incision' } }],
+  amput: [{ line: [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360].map(function (a) { return ['l', 'leg', -1, 0.38, a - 180]; }), n: { tr: 'Diz altı amputasyon seviyesi', en: 'Below-knee amputation level' } }],
+  spine_lumbar: [{ line: [['s', 1.02, 180], ['s', 0.92, 180]], n: { tr: 'Posterior lomber orta hat kesisi', en: 'Posterior lumbar midline incision' } }],
+  femur_shaft: [{ line: [['s', 0.93, -128], ['l', 'thigh', -1, 0.02, 115]], n: { tr: 'Trokanter üstü giriş kesisi', en: 'Entry incision above the trochanter' } }, { port: [['l', 'thigh', -1, 0.85, 90], ['l', 'thigh', -1, 0.9, 88]], n: { tr: 'Distal kilitleme', en: 'Distal locking' } }],
+  ankle_arth: [{ port: [['l', 'leg', -1, 0.96, 35], ['l', 'leg', -1, 0.96, -35]], n: { tr: 'Anteromedial ve anterolateral portallar', en: 'Anteromedial and anterolateral portals' } }]
+};
+/* Cerrahi başlıkları ve kısa notlar (pilot dışındakiler) */
+var PX = {
+  thor: [{ tr: 'Açık torakotomi', en: 'Open thoracotomy' }, { tr: 'Göğüs duvarı interkostal sinirlerden (ön ve lateral kutanöz dallar) innerve olur.', en: 'The chest wall is supplied by the intercostal nerves (anterior and lateral cutaneous branches).' }],
+  vats: [{ tr: 'VATS', en: 'VATS' }, { tr: 'Port yerleri interkostal sinirlerin lateral kutanöz dalları bölgesindedir.', en: 'Port sites lie in the territory of the lateral cutaneous branches of the intercostal nerves.' }],
+  shoulder: [{ tr: 'Omuz cerrahisi', en: 'Shoulder surgery' }, { tr: 'Omuz üstü supraklaviküler sinirler (C3–C4), lateral deltoid bölgesi üst lateral brakiyal kutanöz sinir (C5) alanıdır.', en: 'The top of the shoulder is supplied by the supraclavicular nerves (C3–C4); the lateral deltoid region by the upper lateral brachial cutaneous nerve (C5).' }],
+  hand_forearm: [{ tr: 'Önkol, el bileği ve el cerrahisi', en: 'Forearm, wrist and hand surgery' }, { tr: 'Volar önkol derisi lateral (C6) ve medial (T1/C8) antebrakiyal kutanöz sinirlerden innerve olur.', en: 'Volar forearm skin is supplied by the lateral (C6) and medial (T1/C8) antebrachial cutaneous nerves.' }],
+  breast_minor: [{ tr: 'Minör meme cerrahisi', en: 'Minor breast surgery' }, { tr: 'Meme derisi T2–T6 interkostal sinirlerin dallarındandır.', en: 'Breast skin is supplied by branches of the T2–T6 intercostal nerves.' }],
+  chole: [{ tr: 'Laparoskopik kolesistektomi', en: 'Laparoscopic cholecystectomy' }, { tr: 'Port yerleri ön karın duvarındadır (T6–T10 interkostal ve subkostal sinirler).', en: 'Port sites lie on the anterior abdominal wall (T6–T10 intercostal and subcostal nerves).' }],
+  hernia: [{ tr: 'İnguinal herni onarımı (açık)', en: 'Open inguinal hernia repair' }, { tr: 'Kesi bölgesi iliohipogastrik ve ilioinguinal (T12–L1) ile genitofemoral sinir alanındadır.', en: 'The incision lies in the territory of the iliohypogastric and ilioinguinal (T12–L1) and genitofemoral nerves.' }],
+  lhyst: [{ tr: 'Laparoskopik histerektomi', en: 'Laparoscopic hysterectomy' }, { tr: 'Port yerleri alt ön karın duvarındadır.', en: 'Port sites lie on the lower anterior abdominal wall.' }],
+  colo_open: [{ tr: 'Açık kolorektal cerrahi', en: 'Open colorectal surgery' }, { tr: 'Orta hat kesisi her iki taraftan ön kutanöz dallarla (T7–L1) innerve olur.', en: 'A midline incision is supplied bilaterally by anterior cutaneous branches (T7–L1).' }],
+  hyst_open: [{ tr: 'Açık abdominal histerektomi', en: 'Open abdominal hysterectomy' }, { tr: 'Pfannenstiel kesisi alt karın derisindedir (T11–L1).', en: 'The Pfannenstiel incision lies on the lower abdominal skin (T11–L1).' }],
+  upper_open: [{ tr: 'Açık üst batın / karaciğer rezeksiyonu', en: 'Open upper abdominal / liver resection' }, { tr: 'Subkostal kesi alt interkostal ve subkostal sinirleri (yaklaşık T7–T11) keser.', en: 'A subcostal incision crosses the lower intercostal and subcostal nerves (about T7–T11).' }],
+  prost_open: [{ tr: 'Açık radikal prostatektomi', en: 'Open radical prostatectomy' }, { tr: 'Alt orta hat kesisi T10–L1 ön kutanöz dallarından innerve olur.', en: 'A lower midline incision is supplied by anterior cutaneous branches T10–L1.' }],
+  prost_vats: [{ tr: 'Robotik/laparoskopik radikal prostatektomi', en: 'Robotic/laparoscopic radical prostatectomy' }, { tr: 'Port yerleri umbilikus düzeyinde ön karın duvarındadır.', en: 'Port sites lie on the anterior abdominal wall at the umbilical level.' }],
+  tka: [{ tr: 'Total diz artroplastisi', en: 'Total knee arthroplasty' }, { tr: 'Ön diz derisi femoral sinirin ön kutanöz dalları ve safen sinirin infrapatellar dalından innerve olur.', en: 'Anterior knee skin is supplied by the anterior cutaneous branches of the femoral nerve and the infrapatellar branch of the saphenous nerve.' }],
+  colo_lap: [{ tr: 'Laparoskopik kolorektal cerrahi', en: 'Laparoscopic colorectal surgery' }, { tr: 'Port ve çıkarım kesileri ön karın duvarındadır.', en: 'Port and extraction incisions lie on the anterior abdominal wall.' }],
+  hip: [{ tr: 'Kalça kırığı cerrahisi', en: 'Hip fracture surgery' }, { tr: 'Lateral uyluk derisi ağırlıkla lateral femoral kutanöz sinirdendir (L2–L3).', en: 'Lateral thigh skin is mainly supplied by the lateral femoral cutaneous nerve (L2–L3).' }],
+  ankle: [{ tr: 'Ayak bileği kırığı cerrahisi', en: 'Ankle fracture surgery' }, { tr: 'Lateral kesi süperfisyal peroneal ve sural sinir, medial kesi safen sinir alanındadır.', en: 'The lateral incision lies in the superficial peroneal and sural nerve territory, the medial incision in the saphenous territory.' }],
+  tibia: [{ tr: 'Tibia çivileme', en: 'Tibial nailing' }, { tr: 'İnfrapatellar bölge safen sinirin infrapatellar dalı alanındadır.', en: 'The infrapatellar region is in the territory of the infrapatellar branch of the saphenous nerve.' }],
+  clavicle: [{ tr: 'Klavikula kırığı cerrahisi', en: 'Clavicle fracture surgery' }, { tr: 'Klavikula üzeri deri supraklaviküler sinirlerden (C3–C4) innerve olur.', en: 'Skin over the clavicle is supplied by the supraclavicular nerves (C3–C4).' }],
+  acl: [{ tr: 'Diz artroskopisi / ÖÇB', en: 'Knee arthroscopy / ACL' }, { tr: 'Portallar ve greft kesisi safen sinirin infrapatellar dalı yakınındadır.', en: 'Portals and the graft incision lie close to the infrapatellar branch of the saphenous nerve.' }],
+  forefoot: [{ tr: 'Halluks valgus ve ön ayak cerrahisi', en: 'Hallux valgus and forefoot surgery' }, { tr: 'Medial ayak kenarı safen sinir (L4) ve medial dorsal kutanöz dallar alanındadır.', en: 'The medial border of the foot is in the saphenous (L4) and medial dorsal cutaneous territory.' }],
+  amput: [{ tr: 'Alt ekstremite amputasyonu', en: 'Lower limb amputation' }, { tr: 'Diz altı seviyede safen, süperfisyal peroneal ve sural sinirler kesilir.', en: 'At below-knee level the saphenous, superficial peroneal and sural nerves are divided.' }],
+  spine_lumbar: [{ tr: 'Posterior lomber omurga cerrahisi', en: 'Posterior lumbar spine surgery' }, { tr: 'Orta hat derisi lomber spinal sinirlerin dorsal dallarından innerve olur.', en: 'Midline skin is supplied by the dorsal rami of the lumbar spinal nerves.' }],
+  femur_shaft: [{ tr: 'Femur cisim kırığı', en: 'Femoral shaft fracture' }, { tr: 'Giriş kesisi trokanter üstünde, distal vidalar lateral uylukta (LFKS alanı) yer alır.', en: 'The entry incision is above the trochanter; distal screws are in the lateral thigh (LFCN territory).' }],
+  ankle_arth: [{ tr: 'Ayak bileği artroskopisi', en: 'Ankle arthroscopy' }, { tr: 'Anterolateral portal süperfisyal peroneal sinire, anteromedial portal safen sinire yakındır.', en: 'The anterolateral portal is close to the superficial peroneal nerve, the anteromedial portal to the saphenous nerve.' }]
+};
+
+
+function lvRange(arr) {
+  var ix = arr.map(function (n) { return LI[n]; }).sort(function (a, b) { return a - b; }), out = [], st = null, pv = null;
+  ix.forEach(function (i) { if (st == null) { st = pv = i; return; } if (i === pv + 1) { pv = i; return; } out.push(st === pv ? LV[st] : LV[st] + '–' + LV[pv]); st = pv = i; });
+  if (st != null) out.push(st === pv ? LV[st] : LV[st] + '–' + LV[pv]); return out.join(', ');
+}
+var MYO = {
+  ue: { tr: 'ISNCSCI anahtar kasları: C5 dirsek fleksörleri, C6 el bileği ekstansörleri, C7 dirsek ekstansörleri, C8 parmak fleksörleri, T1 küçük parmak abdüktörü.', en: 'ISNCSCI key muscles: C5 elbow flexors, C6 wrist extensors, C7 elbow extensors, C8 finger flexors, T1 little finger abductors.' },
+  le: { tr: 'ISNCSCI anahtar kasları: L2 kalça fleksörleri, L3 diz ekstansörleri, L4 ayak bileği dorsifleksörleri, L5 uzun ayak başparmağı ekstansörleri, S1 ayak bileği plantar fleksörleri.', en: 'ISNCSCI key muscles: L2 hip flexors, L3 knee extensors, L4 ankle dorsiflexors, L5 long toe extensors, S1 ankle plantar flexors.' },
+  ab: { tr: 'Karın duvarı kasları (rektus, oblikler, transversus abdominis) T6–L1 ventral dallarından innerve olur.', en: 'Abdominal wall muscles (rectus, obliques, transversus abdominis) are supplied by ventral rami T6–L1.' },
+  th: { tr: 'İnterkostal kaslar ilgili seviyenin interkostal sinirinden innerve olur.', en: 'Intercostal muscles are supplied by the intercostal nerve of the same level.' },
+  sp: { tr: 'Paraspinal kaslar spinal sinirlerin dorsal dallarından innerve olur.', en: 'Paraspinal muscles are supplied by the dorsal rami of the spinal nerves.' }
+};
+var MYOK = { thor: 'th', vats: 'th', shoulder: 'ue', hand_forearm: 'ue', breast_minor: 'th', clavicle: 'ue', chole: 'ab', hernia: 'ab', lhyst: 'ab', colo_open: 'ab', hyst_open: 'ab', upper_open: 'ab', prost_open: 'ab', prost_vats: 'ab', colo_lap: 'ab', spine_lumbar: 'sp' };
+function makeProc(k) {
+  var px = PX[k]; if (!px || !INC[k]) return null;
+  var sp = {
+    auto: 1, org: k === 'breast_minor' ? ['breast'] : [], armUp: (k === 'thor' || k === 'vats') ? -1 : 0, t: { tr: px[0].tr + ' – kesi ve dermatomlar', en: px[0].en + ' – incision and dermatomes' },
+    sec: [
+      { h: { tr: 'Kesi yeri', en: 'Incision site' }, b: { tr: INC[k].map(function (i) { return i.n.tr; }).join('; ') + '. ' + px[1].tr, en: INC[k].map(function (i) { return i.n.en; }).join('; ') + '. ' + px[1].en }, s: [] },
+      { h: { tr: 'Kesi bölgesindeki dermatomlar', en: 'Dermatomes at the incision' }, b: null, s: ['lee'] },
+      { h: { tr: 'Miyotom', en: 'Myotomes' }, b: MYO[MYOK[k] || 'le'], s: MYOK[k] === 'ue' || !MYOK[k] ? ['asia'] : [] }
+    ]
+  };
+  return sp;
+}
+
 /* ---------- Blok prob yerleşimi ---------- */
 /* p: gövde yüzey noktası (y, th), ax: prob uzun ekseni ('tr' transvers | 'sag' sagital | açı), nd: iğne giriş ucu (+1/-1 uzun eksen boyunca) */
 var BLK = {
@@ -160,10 +283,11 @@ var BLK = {
   },
   ql1: {
     t: { tr: 'QL1 (lateral kuadratus lumborum) – prob yerleşimi', en: 'QL1 (lateral quadratus lumborum) – probe placement' },
-    pose: 'lateral', armUp: -1, armFlex: 1, y: 1.0, th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
-    lm: [{ y: 0.965, th: -118, n: { tr: 'İliak krista', en: 'Iliac crest' } }, { y: 1.10, th: -135, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1,
+    curves: [{ pts: [['s', 0.975, -70], ['s', 0.988, -110], ['s', 0.99, -140], ['s', 0.985, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.095, -105], ['s', 1.115, -140], ['s', 1.135, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }], y: 1.0, th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    lm: [{ y: 1.10, th: -135, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -118, n: { tr: 'Posterior aksiller hat', en: 'Posterior axillary line' } }],
-    steps: { tr: ['Hasta lateral dekübitusta, blok tarafı üstte.', 'İliak krista ile 12. kosta arası, posterior aksiller hat belirlenir.', 'Konveks prob iliak krista üzerinde transvers yerleştirilir; QL kası ve transversus abdominis aponevrozu görülür.', 'İğne in-plane, anteriordan posteriora; lokal anestezik QL\'nin anterolateral kenarına verilir.'], en: ['Patient in lateral decubitus, block side up.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely above the iliac crest; QL and the transversus abdominis aponeurosis are seen.', 'Needle in-plane, anterior to posterior; local anaesthetic is given at the anterolateral border of QL.'] },
+    steps: { tr: ['Hasta masada lateral dekübitusta yatar: blok tarafı (burada sağ) üstte, alttaki kol öne uzanmış, kalça ve dizler hafif fleksiyonda.', 'İliak krista ile 12. kosta arası, posterior aksiller hat belirlenir.', 'Konveks prob iliak krista üzerinde transvers yerleştirilir; QL kası ve transversus abdominis aponevrozu görülür.', 'İğne in-plane, anteriordan posteriora; lokal anestezik QL\'nin anterolateral kenarına verilir.'], en: ['Patient lies in lateral decubitus on the table: block side (here right) up, lower arm forward, hips and knees slightly flexed.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely above the iliac crest; QL and the transversus abdominis aponeurosis are seen.', 'Needle in-plane, anterior to posterior; local anaesthetic is given at the anterolateral border of QL.'] },
     s: ['elsh']
   },
   esp: {
@@ -176,9 +300,10 @@ var BLK = {
   },
   peng: {
     t: { tr: 'PENG bloğu – prob yerleşimi', en: 'PENG block – probe placement' },
-    pose: 'supine', y: 0.905, th: -33, ax: 'peng', nd: -1, side: -1, cam: [-0.35, 0.85, 0.4],
-    lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.872, th: -15, n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
-    steps: { tr: ['Hasta sırtüstü yatar.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient supine.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
+    pose: 'supine', y: 0.905, th: -33, ax: 'peng', nd: -1, side: -1,
+    curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, c: 0xd03030, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
+    lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
+    steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
     s: ['giron', 'short']
   },
   pecs: {
@@ -197,7 +322,7 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-hd{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid #26333a}' +
   '.a3d-hd h2{flex:1;margin:0;font-size:16px;font-weight:600}.a3d-x{min-width:44px;min-height:44px;border:0;border-radius:10px;background:#22313a;color:#fff;font-size:22px}' +
   '.a3d-cv{position:relative;flex:0 0 52vh;touch-action:none;background:radial-gradient(#22323a,#0f1418)}.a3d-cv canvas{display:block;width:100%;height:100%}' +
-  '.a3d-lb{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-120%);background:rgba(10,20,24,.82);border:1px solid #3d5560;color:#fff;font-size:12.5px;padding:2px 7px;border-radius:6px;white-space:nowrap}' +
+  '.a3d-pip{position:absolute;top:8px;right:8px;border:2px solid #7fd3df;border-radius:8px;pointer-events:none;box-sizing:border-box}.a3d-pip span{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:13px;color:#cfeff4;text-shadow:0 1px 2px #000}.a3d-lb{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-120%);background:rgba(10,20,24,.82);border:1px solid #3d5560;color:#fff;font-size:13px;padding:2px 7px;border-radius:6px;white-space:nowrap}' +
   '.a3d-lb.d{background:rgba(11,110,127,.9);border-color:#7fd3df}.a3d-lb.m{background:#a33;border-color:#f99}' +
   '.a3d-tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #26333a}.a3d-tb button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#eef3f5;font-size:14px}.a3d-tb button[aria-pressed=true]{background:#0B6E7F;border-color:#7fd3df}' +
   '.a3d-in{flex:1;overflow:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 16px)}.a3d-in h3{margin:14px 0 4px;font-size:15px;color:#9fe0ea}.a3d-in p{margin:0 0 6px}.a3d-in ol{margin:4px 0;padding-left:22px}.a3d-in li.on{color:#ffe680;font-weight:600}' +
@@ -206,7 +331,7 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
 
 var ST = null; // açık görüntüleyici durumu
 export function open(kind, key) {
-  var spec = kind === 'p' ? PROC[key] : BLK[key]; if (!spec) return;
+  var spec = kind === 'p' ? (PROC[key] || makeProc(key)) : BLK[key]; if (!spec) return;
   close();
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t(spec.t));
@@ -238,12 +363,20 @@ function build(S) {
 
   // gövde ve pozisyon grubu
   var root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
-  var hiSet = {}, emSet = {}, side = spec.side || 0;
+  var hiSet = {}, emSet = {}, side = spec.side || 0, PARTS = buildBody();
+  // kesiler: noktaları çöz, kesi altındaki dermatomları maketten bul
+  var incs = S.kind === 'p' ? (INC[S.key] || []) : [], incPts = [], incLv = {};
+  incs.forEach(function (ic) { ic.res = (ic.line ? densify(ic.line) : ic.port).map(ptOf); ic.res.forEach(function (q) { incPts.push(q); }); });
+  if (incPts.length) {
+    var allV = []; PARTS.forEach(function (pt) { var ps = pt.g.attributes.position; for (var i = 0; i < ps.count; i += 2) allV.push([ps.getX(i), ps.getY(i), ps.getZ(i), pt]); });
+    incPts.forEach(function (q) { var best = null, bd = 1e9; allV.forEach(function (v) { if (!!v[3].trunk !== (q.k === 's') && !(q.k === 's' && v[3].g === PARTS[1].g)) return; var d = (v[0] - q.p.x) * (v[0] - q.p.x) + (v[1] - q.p.y) * (v[1] - q.p.y) + (v[2] - q.p.z) * (v[2] - q.p.z); if (d < bd) { bd = d; best = v; } }); var lv = best[3].f(V(best[0], best[1], best[2])); incLv[lv] = 1; });
+    if (spec.auto) { var mx = 0; incPts.forEach(function (q) { mx += q.p.x; }); mx /= incPts.length; side = Math.abs(mx) > 0.03 ? (mx > 0 ? 1 : -1) : 0; spec.hi = Object.keys(incLv); spec.em = spec.hi; spec.side = side; }
+  }
   (spec.hi || []).forEach(function (n) { hiSet[n] = 1; }); (spec.em || []).forEach(function (n) { emSet[n] = 1; });
   var skin = new THREE.Color(0xe7c3a6), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, transparent: true, opacity: 1 });
-  var meshes = [], cent = {};
+  var meshes = [], cent = {}, legPiv = {};
   var armUp = spec.armUp;
-  buildBody().forEach(function (pt) {
+  PARTS.forEach(function (pt) {
     var g = pt.g, pos = g.attributes.position, n = pos.count, lev = new Float32Array(n), col = new Float32Array(n * 3);
     for (var i = 0; i < n; i++) {
       var p = V(pos.getX(i), pos.getY(i), pos.getZ(i)), lv = LI[pt.f(p)] || 0; lev[i] = lv;
@@ -253,7 +386,11 @@ function build(S) {
     }
     g.setAttribute('lev', new THREE.BufferAttribute(lev, 1)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     var m = new THREE.Mesh(g, mat);
-    if (pt.arm && armUp && pt.side === armUp) { var piv = new THREE.Group(); piv.position.set(0.19 * armUp, 1.43, 0); m.position.set(-0.19 * armUp, -1.43, 0); piv.add(m); if (spec.armFlex) piv.rotation.x = -1.45; else piv.rotation.z = 1.45 * armUp; body.add(piv); }
+    if (spec.legFlex && pt.leg) {
+      var sd = pt.side, hp = legPiv[sd];
+      if (!hp) { hp = legPiv[sd] = new THREE.Group(); hp.position.set(0.088 * sd, 0.90, 0); hp.rotation.x = -0.75; body.add(hp); var kp = new THREE.Group(); kp.position.set(0.01 * sd, -0.41, 0.012); kp.rotation.x = 1.15; hp.add(kp); hp.userData.k = kp; }
+      if (pt.leg === 'thigh') { m.position.set(-0.088 * sd, -0.90, 0); hp.add(m); } else { m.position.set(-0.098 * sd, -0.49, -0.012); hp.userData.k.add(m); }
+    } else if (pt.arm && armUp && pt.side === armUp) { var piv = new THREE.Group(); piv.position.set(0.19 * armUp, 1.43, 0); m.position.set(-0.19 * armUp, -1.43, 0); piv.add(m); if (spec.armFlex) piv.rotation.x = -1.45; else piv.rotation.z = 1.45 * armUp; body.add(piv); }
     else body.add(m);
     meshes.push(m);
   });
@@ -279,6 +416,13 @@ function build(S) {
   else if (pose === 'prone') { root.rotation.x = Math.PI / 2; root.position.set(0, 0.2, -0.9); }
   else if (pose === 'lateral') { root.rotation.set(-Math.PI / 2, 0, 0); root.rotateOnAxis(V(0, 1, 0), Math.PI / 2); root.position.set(0, 0.3, 0.9); }
   root.updateMatrixWorld(true);
+  if (pose !== 'stand') {
+    var bb = new THREE.Box3().setFromObject(body), bs = bb.getSize(V(0, 0, 0)), bc = bb.getCenter(V(0, 0, 0));
+    var tbl = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.62, bs.x + 0.12), 0.05, bs.z + 0.25), new THREE.MeshStandardMaterial({ color: 0x5d7480, roughness: 0.8 }));
+    tbl.position.set(bc.x, bb.min.y - 0.026, bc.z); scene.add(tbl);
+    var base = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0x3b4a52 })); base.position.set(bc.x, bb.min.y - 0.3, bc.z); scene.add(base);
+    S.bodyC = bc;
+  }
 
   // yapılar (organ, sinir, kesi)
   function tube(pts, r, color, op) { var cu = new THREE.CatmullRomCurve3(pts), m = new THREE.Mesh(new THREE.TubeGeometry(cu, 40, r, 8, false), new THREE.MeshStandardMaterial({ color: color, roughness: 0.5, transparent: op < 1, opacity: op || 1 })); body.add(m); return m; }
@@ -301,6 +445,13 @@ function build(S) {
     tdn: function () { tube([surf(1.42, 115, 0.004).p, surf(1.30, 125, 0.004).p, surf(1.15, 130, 0.004).p], 0.002, 0xf1c40f, 1); label(surf(1.15, 135, 0.03).p, L === 'en' ? 'Thoracodorsal n.' : 'Torakodorsal s.', 'd'); }
   };
   (spec.org || []).forEach(function (k) { if (ORG[k]) ORG[k](); });
+  var incMat = new THREE.MeshStandardMaterial({ color: 0xb3121f, emissive: 0x4a0008, roughness: 0.4 });
+  incs.forEach(function (ic) {
+    var pts = ic.res.map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); });
+    if (ic.line) { var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(20, pts.length * 3), 0.0032, 8, false), incMat); body.add(m); }
+    else pts.forEach(function (p) { var m = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 14, 10), incMat); m.position.copy(p); body.add(m); });
+    var mid = ic.res[Math.floor(ic.res.length / 2)]; label(mid.p.clone().addScaledVector(mid.n, 0.015), t(ic.n), 'm');
+  });
 
   // dermatom etiketleri
   var dLabels = [];
@@ -309,9 +460,11 @@ function build(S) {
 
   // blok: landmark, prob, iğne
   var probe = null, needle = null, la = null, P0 = null, P1 = null, ax0 = null, ax1 = null;
+  var lmG = new THREE.Group(); body.add(lmG);
   if (S.kind === 'b') {
-    (spec.lm || []).forEach(function (l) { var s = surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshStandardMaterial({ color: l.red ? 0xd03030 : 0xffe680, emissive: l.red ? 0x501010 : 0x554400 })); m.position.copy(s.p); body.add(m); label(s.p, t(l.n), l.red ? 'm' : ''); });
-    (spec.lines || []).forEach(function (l) { var pts = []; for (var y = l.y0; y >= l.y1; y -= 0.02) pts.push(surf(y, l.th, 0.004).p); tube(pts, 0.0018, 0x9fe0ea, 0.9); label(surf((l.y0 + l.y1) / 2 + 0.08, l.th, 0.02).p, t(l.n)); });
+    (spec.curves || []).forEach(function (c) { var pts = densify(c.pts).map(ptOf).map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); }); var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, c.w || 0.0028, 8, false), new THREE.MeshStandardMaterial({ color: c.c || 0xffe680, emissive: 0x332200 })); lmG.add(m); var mq = ptOf(c.pts[c.at == null ? 1 : c.at]); var lb = label(mq.p.clone().addScaledVector(mq.n, 0.02), t(c.n), c.red ? 'm' : ''); lb.grp = lmG; });
+    (spec.lm || []).forEach(function (l) { var s = surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshStandardMaterial({ color: l.red ? 0xd03030 : 0xffe680, emissive: l.red ? 0x501010 : 0x554400 })); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), l.red ? 'm' : '').grp = lmG; });
+    (spec.lines || []).forEach(function (l) { var pts = []; for (var y = l.y0; y >= l.y1; y -= 0.02) pts.push(surf(y, l.th, 0.004).p); lmG.add(tube(pts, 0.0018, 0x9fe0ea, 0.9)); label(surf((l.y0 + l.y1) / 2 + 0.08, l.th, 0.02).p, t(l.n)).grp = lmG; });
     P0 = surf(spec.y, spec.th, 0); P1 = spec.slide ? surf(spec.slide.y, spec.slide.th, 0) : null;
     function axisFor(sp, kind) {
       var n = sp.n, up = V(0, 1, 0), tng = V(0, 1, 0).cross(n).normalize(); // transvers teğet
@@ -343,11 +496,15 @@ function build(S) {
   var tgt = V(0, 0, 0), yaw = 0, pitch = 0.12, dist = 2.6;
   function worldOf(p) { return body.localToWorld(p.clone()); }
   if (S.kind === 'b') { tgt = worldOf(P0.p); var cdir = V(spec.cam[0], spec.cam[1], spec.cam[2]).normalize(); yaw = Math.atan2(cdir.x, cdir.z); pitch = Math.asin(cdir.y); dist = 0.85; }
-  else { tgt = V(0, 1.0, 0); if (S.key === 'cs' || S.key === 'tha') { tgt.y = 0.98; dist = 1.6; } if (S.key === 'breast_major') { dist = 1.3; yaw = 0.45; } if (S.key === 'tha') yaw = -0.7; }
-  if (S.kind === 'p' && S.key === 'breast_major') { tgt.set(0.08, 1.28, 0); }
+  else if (incPts.length) {
+    var cc = V(0, 0, 0), nn = V(0, 0, 0); incPts.forEach(function (q) { cc.add(q.p); nn.add(q.n); }); cc.multiplyScalar(1 / incPts.length); nn.normalize();
+    var spread = 0; incPts.forEach(function (q) { spread = Math.max(spread, q.p.distanceTo(cc)); });
+    tgt = cc; yaw = Math.atan2(nn.x, nn.z); pitch = Math.max(-0.5, Math.min(0.6, Math.asin(Math.max(-1, Math.min(1, nn.y))) + 0.12)); dist = Math.max(0.9, Math.min(2.0, 0.8 + spread * 5));
+    if (S.key === 'cs') { tgt.y = 1.02; dist = 1.6; }
+  } else { tgt = V(0, 1.0, 0); dist = 1.6; }
   var home = { yaw: yaw, pitch: pitch, dist: dist };
   var drag = null, autoRot = false;
-  R.domElement.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; R.domElement.setPointerCapture(e.pointerId); });
+  R.domElement.addEventListener('pointerdown', function (e) { S.manual = true; drag = { x: e.clientX, y: e.clientY }; R.domElement.setPointerCapture(e.pointerId); });
   R.domElement.addEventListener('pointermove', function (e) { if (!drag) return; yaw -= (e.clientX - drag.x) * 0.008; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; });
   R.domElement.addEventListener('pointerup', function () { drag = null; });
   R.domElement.addEventListener('wheel', function (e) { e.preventDefault(); dist = Math.max(0.35, Math.min(4, dist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
@@ -367,9 +524,9 @@ function build(S) {
     btn(L === 'en' ? 'All dermatomes' : 'Tüm dermatomlar', function (b) { S.mode = S.mode === 'all' ? 'hi' : 'all'; b.setAttribute('aria-pressed', S.mode === 'all' ? 'true' : 'false'); paint(); }, false);
     var seeB = btn(L === 'en' ? 'See-through' : 'Saydam', function (b) { var on = mat.opacity === 1; mat.opacity = on ? 0.42 : 1; mat.depthWrite = !on; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }, false); if (spec.org && spec.org.some(function (k) { return /uterus|hip/.test(k); })) seeB.click();
   } else {
-    btn(L === 'en' ? 'Replay' : 'Yeniden oynat', function () { S.t0 = performance.now(); });
-    btn(L === 'en' ? 'Reset view' : 'Görünümü sıfırla', function () { yaw = home.yaw; pitch = home.pitch; dist = home.dist; });
-    btn(L === 'en' ? 'Zoom out' : 'Uzaklaş', function () { dist = Math.min(4, dist * 1.6); });
+    btn(L === 'en' ? 'Replay' : 'Yeniden oynat', function () { S.t0 = performance.now(); S.manual = false; });
+    btn(L === 'en' ? 'Reset view' : 'Görünümü sıfırla', function () { yaw = home.yaw; pitch = home.pitch; dist = home.dist; S.manual = false; });
+    btn(L === 'en' ? 'Zoom out' : 'Uzaklaş', function () { S.manual = true; dist = Math.min(4, dist * 1.6); });
   }
   btn(L === 'en' ? 'Auto-rotate' : 'Otomatik döndür', function (b) { autoRot = !autoRot; b.setAttribute('aria-pressed', autoRot ? 'true' : 'false'); }, false);
 
@@ -378,6 +535,7 @@ function build(S) {
   var disc = L === 'en' ? 'Schematic model; not a real patient image. Dermatome borders vary between individuals and overlap. Clinical judgment prevails.' : 'Şematik maket; gerçek hasta görüntüsü değildir. Dermatom sınırları kişiden kişiye değişir ve örtüşür. Hekim kararı esastır.';
   if (S.kind === 'p') {
     h += '<p class="src">' + (L === 'en' ? 'Coloured bands: dermatomes related to this surgery (darker = incision). Drag to rotate, pinch to zoom.' : 'Renkli bantlar: bu cerrahiyle ilgili dermatomlar (koyu olanlar kesi bölgesi). Döndürmek için sürükleyin, yakınlaştırmak için iki parmak kullanın.') + '</p>';
+    if (spec.auto) spec.sec[1].b = { tr: 'Şematik haritada kesinin üzerine düştüğü dermatomlar: ' + lvRange(spec.hi) + (side ? (side < 0 ? ' (sağ)' : ' (sol)') : '') + '. Sınırlar kişiden kişiye değişir ve komşu segmentlerle örtüşür.', en: 'Dermatomes under the incision on the schematic map: ' + lvRange(spec.hi) + (side ? (side < 0 ? ' (right)' : ' (left)') : '') + '. Borders vary between individuals and overlap with adjacent segments.' };
     spec.sec.forEach(function (s) { h += '<h3>' + esc(t(s.h)) + '</h3><p>' + esc(t(s.b)) + '</p>'; });
   } else {
     h += '<h3>' + (L === 'en' ? 'Steps' : 'Adımlar') + '</h3><ol class="a3d-st">' + spec.steps[L].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
@@ -388,7 +546,11 @@ function build(S) {
   if (ks.indexOf('lee') < 0) ks.push('lee');
   h += '<h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul><p class="src">' + disc + '</p>';
   info.innerHTML = h;
-  var cap = null; if (S.kind === 'b') { cap = document.createElement('div'); cap.className = 'a3d-cap'; cv.appendChild(cap); }
+  var cap = null, pipBox = null, cam2 = new THREE.PerspectiveCamera(40, 1, 0.01, 5);
+  if (S.kind === 'b') {
+    cap = document.createElement('div'); cap.className = 'a3d-cap'; cap.setAttribute('aria-live', 'polite'); cv.appendChild(cap);
+    pipBox = document.createElement('div'); pipBox.className = 'a3d-pip'; pipBox.innerHTML = '<span>' + (L === 'en' ? 'Top view · cranial ↑' : 'Üstten görünüm · kranial ↑') + '</span>'; cv.appendChild(pipBox);
+  }
 
   // yeniden boyutlandırma
   function rs() { var w = cv.clientWidth, hh = cv.clientHeight; R.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); }
@@ -403,34 +565,53 @@ function build(S) {
     if (autoRot && !drag) yaw += 0.006;
     // cerrahi: dermatomları sırayla göster
     if (S.kind === 'p') { var rv = Math.floor(el / 0.35); if (rv !== lastRev && rv <= 30) { lastRev = rv; S.reveal = rv; paint(); } }
-    // blok animasyonu (12 sn döngü)
+    // blok animasyonu (16 sn döngü): genel plan → bölgeye yaklaşma → prob → iğne (OpenMontage çekim dili)
     if (S.kind === 'b') {
-      var T = el % 13, step = T < 2 ? 0 : T < 4 ? 1 : T < 7.5 ? 2 : 3;
-      var lift = T < 4 ? 0.25 : T < 5.5 ? 0.25 * (1 - (T - 4) / 1.5) : 0;
+      var T = el % 16, step = T < 3 ? 0 : T < 6 ? 1 : T < 10 ? 2 : 3;
+      function ez(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+      lmG.visible = T >= 3.3;
+      var lift = T < 6 ? 0.25 : 0.25 * (1 - ez((T - 6) / 1.5));
       var ax = ax1, sp = P0;
-      if (spec.ax === 'peng') { var f = Math.max(0, Math.min(1, (T - 5.8) / 1.5)); ax = ax0.clone().lerp(ax1, f).normalize(); }
-      if (P1) { var g2 = Math.max(0, Math.min(1, (T - 6) / 1.5)); sp = { p: P0.p.clone().lerp(P1.p, g2), n: P0.n.clone().lerp(P1.n, g2).normalize() }; }
-      placeProbe(sp, ax, lift); probe.visible = T >= 3.5 || step >= 2;
-      var nf = Math.max(0, Math.min(1, (T - 8) / 2.2));
-      needle.visible = nf > 0; la.visible = T > 10.2;
+      if (spec.ax === 'peng') { var f = ez((T - 7.8) / 1.5); ax = ax0.clone().lerp(ax1, f).normalize(); }
+      if (P1) { var g2 = ez((T - 8) / 1.5); sp = { p: P0.p.clone().lerp(P1.p, g2), n: P0.n.clone().lerp(P1.n, g2).normalize() }; }
+      placeProbe(sp, ax, lift); probe.visible = T >= 6;
+      var nf = Math.max(0, Math.min(1, (T - 10) / 2.2));
+      needle.visible = nf > 0; la.visible = T > 12.2;
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);
         var tip = sp.p.clone().addScaledVector(dir, 0.006).addScaledVector(sp.n, -0.018);
         var cur = start.clone().lerp(tip, nf), mid = start.clone().add(cur).multiplyScalar(0.5), len = start.distanceTo(cur) + 0.03;
         needle.position.copy(mid); needle.scale.set(1, len, 1);
         needle.quaternion.setFromUnitVectors(V(0, 1, 0), cur.clone().sub(start).normalize());
-        if (la.visible) { var k = Math.min(1, (T - 10.2) / 1.5); la.position.copy(tip); la.scale.set(0.006 + 0.03 * k, 0.003 + 0.004 * k, 0.006 + 0.03 * k); la.quaternion.setFromUnitVectors(V(0, 1, 0), sp.n); }
+        if (la.visible) { var k = Math.min(1, (T - 12.2) / 1.5); la.position.copy(tip); la.scale.set(0.006 + 0.03 * k, 0.003 + 0.004 * k, 0.006 + 0.03 * k); la.quaternion.setFromUnitVectors(V(0, 1, 0), sp.n); }
       }
       if (step !== lastStep) { lastStep = step; stepsEl.forEach(function (li, i) { li.className = i === step ? 'on' : ''; }); cap.textContent = (step + 1) + '. ' + spec.steps[L][step]; }
-      tgt = worldOf(sp.p);
+      var pw = worldOf(sp.p);
+      if (!S.manual) { var zk = ez((T - 3) / 2.6), bc2 = S.bodyC || pw; tgt = bc2.clone().lerp(pw, zk); dist = 2.5 + (home.dist - 2.5) * zk; yaw = home.yaw; pitch = home.pitch + 0.25 * (1 - zk); }
+      else tgt = pw;
+      S.pip = T >= 6.2 ? { p: pw, n: sp.n.clone().transformDirection(body.matrixWorld) } : null;
     }
     var cx = tgt.x + dist * Math.cos(pitch) * Math.sin(yaw), cy = tgt.y + dist * Math.sin(pitch), cz = tgt.z + dist * Math.cos(pitch) * Math.cos(yaw);
     cam.position.set(cx, cy, cz); cam.lookAt(tgt);
-    R.render(scene, cam);
+    var w0 = cv.clientWidth, h0 = cv.clientHeight;
+    R.setScissorTest(false); R.setViewport(0, 0, w0, h0); R.render(scene, cam);
+    if (S.kind === 'b') {
+      pipBox.style.display = S.pip ? '' : 'none';
+      if (S.pip) {
+        var iw = Math.round(Math.min(w0, h0) * 0.42), hd = worldOf(V(0, 1.6, 0)).sub(worldOf(V(0, 1.0, 0))).normalize();
+        cam2.position.copy(S.pip.p).addScaledVector(S.pip.n, 0.3); cam2.up.copy(hd); cam2.lookAt(S.pip.p);
+        probe.children[1].visible = probe.children[2].visible = false;
+        R.setScissorTest(true); R.setViewport(w0 - iw - 8, h0 - iw - 8, iw, iw); R.setScissor(w0 - iw - 8, h0 - iw - 8, iw, iw);
+        R.setClearColor(0x16242b, 1); R.clear(); R.render(scene, cam2); R.setClearColor(0x000000, 0); R.setScissorTest(false);
+        probe.children[1].visible = probe.children[2].visible = true;
+        pipBox.style.width = pipBox.style.height = iw + 'px';
+      }
+    }
     var w = cv.clientWidth, hh = cv.clientHeight; fr++;
     labels.forEach(function (o) {
       var wp = o.parent.localToWorld(o.p.clone()), v = wp.clone().project(cam);
       var toCam = cam.position.clone().sub(wp).normalize(), fwd = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+      if (o.grp && !o.grp.visible) fwd = false;
       o.d.style.display = fwd ? '' : 'none';
       o.d.style.left = ((v.x + 1) / 2 * w) + 'px'; o.d.style.top = ((1 - v.y) / 2 * hh) + 'px';
       if (fwd && o.occ && fr % 4 === 0) { ray.set(cam.position, wp.clone().sub(cam.position).normalize()); var hit = ray.intersectObjects(meshes, false)[0]; o.hid = hit && hit.distance < cam.position.distanceTo(wp) - 0.025; }
