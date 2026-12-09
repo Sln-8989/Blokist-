@@ -290,8 +290,8 @@ var BLK = {
     lm: [{ y: 1.14, th: -78, n: { tr: 'Kosta kenarı', en: 'Costal margin' } }, { y: 0.975, th: -95, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
     lines: [{ y0: 1.30, y1: 0.93, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
     steps: { tr: ['Hasta sırtüstü yatar.', 'Orta aksiller hatta kosta kenarı ile iliak krista arası belirlenir.', 'Lineer prob transvers konumda bu aralığa yerleştirilir; dış oblik, iç oblik ve transversus abdominis görülür.', 'İğne in-plane, anteriordan posteriora ilerletilir; uç iç oblik ile transversus abdominis arasındaki fasyal plandadır.'], en: ['Patient supine.', 'Identify the space between the costal margin and the iliac crest in the mid-axillary line.', 'Place a linear probe transversely in this space; external oblique, internal oblique and transversus abdominis are seen.', 'Advance the needle in-plane from anterior to posterior; the tip lies in the plane between internal oblique and transversus abdominis.'] },
-    eff: { area: function (p) { var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return p.y > 0.9 && p.y < 1.15 && a < -50 && a > -140; }, flat: 1,
-      d: { tr: 'Duyusal alan dermatomal değildir: ağırlıkla SİAS\'tan geçen dikey çizginin lateralindeki karın duvarı; orta hattı geçmez (gönüllü çalışması). Şekildeki alan bu tarife göre çizilmiştir.', en: 'The sensory area is not dermatomal: mainly the abdominal wall lateral to a vertical line through the ASIS; it does not cross the midline (volunteer study). The shaded area follows this description.' },
+    eff: { area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; if (p.y < 0.9 || p.y > 1.14 || a < -100 || a > 0) return 0; return a < -50 ? 1 : 0.6; }, flat: 1,
+      d: { tr: 'İğne orta aksiller hatta TAP planındaki sinirleri bloke eder; etki bu sinirlerin seyrini izleyerek öne, orta hatta doğru uzanır (açık renk: değişken). Duyusal alan dermatomal değildir: ağırlıkla SİAS\'tan geçen dikey çizginin lateralindeki karın duvarı; orta hattı geçmez (gönüllü çalışması). Şekildeki alan bu tarife göre çizilmiştir.', en: 'The needle blocks the nerves in the TAP plane at the mid-axillary line, so the effect follows their course forward towards the midline (lighter: variable). The sensory area is not dermatomal: mainly the abdominal wall lateral to a vertical line through the ASIS; it does not cross the midline (volunteer study). The shaded area follows this description.' },
       m: { tr: 'Motor etki: lateral karın duvarı kaslarında (eksternal/internal oblik, transversus abdominis; T7–L1 ventral dalları) belirgin gevşeme ölçülmüştür.', en: 'Motor effect: significant relaxation of the lateral abdominal wall muscles (external/internal oblique, transversus abdominis; ventral rami T7–L1) was measured.' } },
     s: ['hebbard', 'stoving']
   },
@@ -302,8 +302,8 @@ var BLK = {
     lm: [{ y: 1.10, th: -135, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -118, n: { tr: 'Posterior aksiller hat', en: 'Posterior axillary line' } }],
     steps: { tr: ['Hasta masada lateral dekübitusta yatar: blok tarafı (burada sağ) üstte, alttaki kol öne uzanmış, kalça ve dizler hafif fleksiyonda.', 'İliak krista ile 12. kosta arası, posterior aksiller hat belirlenir.', 'Konveks prob iliak krista üzerinde transvers yerleştirilir; QL kası ve transversus abdominis aponevrozu görülür.', 'İğne in-plane, anteriordan posteriora; lokal anestezik QL\'nin anterolateral kenarına verilir.'], en: ['Patient lies in lateral decubitus on the table: block side (here right) up, lower arm forward, hips and knees slightly flexed.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely above the iliac crest; QL and the transversus abdominis aponeurosis are seen.', 'Needle in-plane, anterior to posterior; local anaesthetic is given at the anterolateral border of QL.'] },
-    eff: { area: function (p) { var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return p.y > 0.9 && p.y < 1.13 && a < -45 && a > -150; }, flat: 1,
-      d: { tr: 'Lateral QL (QL1) için gönüllülerde dermatom haritası sınırlıdır; şekildeki alan ipsilateral anterolateral karın duvarını yaklaşık gösterir. Karşılaştırma için: transmusküler QL L2 seviyesinde ağırlıkla T9–L1, L4 seviyesinde T11–L1 dermatomlarını etkilemiştir.', en: 'Volunteer dermatome data for lateral QL (QL1) are limited; the shaded area approximates the ipsilateral anterolateral abdominal wall. For comparison: transmuscular QL at L2 mainly affected T9–L1 and at L4 T11–L1.' },
+    eff: { area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; if (p.y < 0.9 || p.y > 1.15 || a < -125 || a > 0) return 0; return a < -45 ? 1 : 0.6; }, flat: 1,
+      d: { tr: 'QL1 bir fasya bloğudur: lokal anestezik QL\'nin anterolateral kenarında transversalis fasya boyunca açılır ve bu fasyanın uzandığı kas aralarına yayılır; etki bu planda seyreden T(9)–L1 sinirlerinin ön karın duvarına uzanan seyrini izler. Lateral QL (QL1) için gönüllülerde dermatom haritası sınırlıdır; şekildeki alan ipsilateral anterolateral karın duvarını yaklaşık gösterir. Karşılaştırma için: transmusküler QL L2 seviyesinde ağırlıkla T9–L1, L4 seviyesinde T11–L1 dermatomlarını etkilemiştir.', en: 'QL1 is a fascial plane block: local anaesthetic opens along the transversalis fascia at the anterolateral border of QL and spreads between the muscles this fascia separates; the effect follows the course of the T(9)–L1 nerves in this plane to the anterior abdominal wall. Volunteer dermatome data for lateral QL (QL1) are limited; the shaded area approximates the ipsilateral anterolateral abdominal wall. For comparison: transmuscular QL at L2 mainly affected T9–L1 and at L4 T11–L1.' },
       m: { tr: 'Motor etki: enjeksiyon TAP ile komşu fasyal plandadır; lateral karın duvarı kaslarında gevşeme beklenebilir (TAP verisine dayalı çıkarım).', en: 'Motor effect: the injection lies in a plane adjacent to the TAP; relaxation of lateral abdominal wall muscles may be expected (inferred from TAP data).' } },
     s: ['elsh', 'lu']
   },
@@ -313,8 +313,8 @@ var BLK = {
     lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.335, th: 180, n: { tr: 'T5 spinöz çıkıntı', en: 'T5 spinous process' } }, { y: 1.22, th: -150, n: { tr: 'Skapula alt açısı (≈T7)', en: 'Inferior scapular angle (≈T7)' } }],
     lines: [{ y0: 1.47, y1: 1.05, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta yüzüstü (prone) yatar ya da oturur; blok sırttan, dorsal yüzeyden yapılır.', 'C7\'den aşağı sayılarak T5 spinöz çıkıntısı bulunur.', 'Lineer prob orta hattın yaklaşık 3 cm lateralinde parasagital yerleştirilir; T5 transvers çıkıntısı ve üzerindeki erector spinae görülür.', 'İğne in-plane, kranialden kaudale ilerletilir; uç transvers çıkıntının üzerinde, erector spinae\'nin derinindedir.'], en: ['Patient prone or sitting; the block is performed from the back (dorsal surface).', 'Count down from C7 to the T5 spinous process.', 'Place a linear probe parasagittally about 3 cm lateral to the midline; the T5 transverse process with erector spinae above it is seen.', 'Advance the needle in-plane cranial to caudal; the tip lies on the transverse process, deep to erector spinae.'] },
-    eff: { hi: range('T4', 'T11'), em: range('T6', 'T9'), area: function (p) { var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (a < -118 || a > 175) ? 1 : (a < -22 ? 0.8 : 0); }, endCam: [-0.8, 0.6, 0.1],
-      d: { tr: 'Blok sırttan (dorsal yüzeyden) yapılır. Dorsal dallar tutarlı olarak etkilenir: arka göğüs koyu boyalıdır (T5 gönüllü çalışmasında duyu kaybı T6–T9, azalma T4–T11). Yayılım ventral dallara (interkostal sinirlere) ulaştığında etki kaburgalar boyunca sırttan yana ve öne, meme hizasına kadar yarım ay biçiminde uzanır; bu kısım açık renkle gösterilmiştir ve kişiden kişiye değişkendir. Animasyonun sonunda kamera yana dönerek bu alanı gösterir.', en: 'The block is performed from the back (dorsal surface). Dorsal rami are consistently involved: the posterior thorax is shaded dark (T5 volunteer study: loss T6–T9, reduction T4–T11). When spread reaches the ventral rami (intercostal nerves), the effect extends along the ribs from the back around the side to the breast line in a half-moon shape; this part is shown lighter and varies between individuals. At the end of the animation the camera turns to the side to show this area.' },
+    eff: { hi: range('T4', 'T11'), em: range('T6', 'T9'), area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (a < -118 || a > 175) ? 1 : (a <= 2 ? 0.75 : 0); }, endCam: [-0.8, 0.6, 0.1],
+      d: { tr: 'Blok sırttan (dorsal yüzeyden) yapılır. Dorsal dallar tutarlı olarak etkilenir: arka göğüs koyu boyalıdır (T5 gönüllü çalışmasında duyu kaybı T6–T9, azalma T4–T11). Yayılım ventral dallara (interkostal sinirlere) ulaştığında etki bu sinirlerin seyrini izleyerek kaburgalar boyunca sırttan yana ve öne, ön orta hatta kadar yarım ay biçiminde uzanır; bu kısım açık renkle gösterilmiştir ve kişiden kişiye değişkendir. Animasyonun sonunda kamera yana dönerek bu alanı gösterir.', en: 'The block is performed from the back (dorsal surface). Dorsal rami are consistently involved: the posterior thorax is shaded dark (T5 volunteer study: loss T6–T9, reduction T4–T11). When spread reaches the ventral rami (intercostal nerves), the effect follows the course of these nerves along the ribs from the back around the side to the anterior midline in a half-moon shape; this part is shown lighter and varies between individuals. At the end of the animation the camera turns to the side to show this area.' },
       m: { tr: 'Motor etki: spinal sinirlerin dorsal dalları bloke olur (paraspinal kaslar); ekstremite kas gücü etkilenmez.', en: 'Motor effect: dorsal rami of the spinal nerves are blocked (paraspinal muscles); limb strength is not affected.' } },
     s: ['forero', 'chin', 'zhang', 'sorenstua']
   },
@@ -324,7 +324,7 @@ var BLK = {
     curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, c: 0xd03030, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
     steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
-    eff: { d: { tr: 'Hedef, kalça eklem kapsülünün anterior duyusal dallarıdır (femoral, aksesuar obturator); belirgin cilt anestezisi beklenmez, bu yüzden dermatom boyanmamıştır.', en: 'The target is the anterior sensory articular branches of the hip capsule (femoral, accessory obturator); no significant skin anaesthesia is expected, so no dermatome is shaded.' },
+    eff: { capsule: 1, d: { tr: 'Hedef, kalça eklem kapsülünün anterior duyusal dallarıdır (femoral, aksesuar obturator); belirgin cilt anestezisi beklenmez, bu yüzden dermatom boyanmamıştır.', en: 'The target is the anterior sensory articular branches of the hip capsule (femoral, accessory obturator); no significant skin anaesthesia is expected, so no dermatome is shaded.' },
       m: { tr: 'Motor etki: amaç motor dalları korumaktır; yayılım femoral sinir motor dallarına ulaşırsa diz ekstansiyonu (L3, kuadriseps) zayıflayabilir.', en: 'Motor effect: the aim is to spare motor branches; if spread reaches femoral motor branches, knee extension (L3, quadriceps) may weaken.' } },
     s: ['giron', 'short']
   },
@@ -334,8 +334,8 @@ var BLK = {
     lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.29, th: 66, n: { tr: '4. kosta, ön aksiller hat', en: '4th rib, anterior axillary line' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü ve korakoid çıkıntı belirlenir.', 'Lineer prob klavikulanın altında oblik konur (PECS I: pektoralis major ile minör arası), sonra inferolaterale kaydırılarak 3.–4. kosta ve serratus anterior görülür.', 'İğne in-plane, mediokranialden laterokaudale; ikinci enjeksiyon pektoralis minör ile serratus anterior arasına yapılır.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle and the coracoid process.', 'Place a linear probe obliquely below the clavicle (PECS I: between pectoralis major and minor), then slide inferolaterally to see the 3rd–4th ribs and serratus anterior.', 'Needle in-plane, medio-cranial to latero-caudal; the second injection goes between pectoralis minor and serratus anterior.'] },
     _note: { tr: 'Hedeflenen sinirler: pektoral sinirler, interkostobrakiyal sinir, 3.–6. interkostal sinirler ve uzun torasik sinir (vurgulu bantlar, sol).', en: 'Target nerves: pectoral nerves, intercostobrachial nerve, intercostals III–VI and the long thoracic nerve (highlighted bands, left).' },
-    eff: { hi: ['T2'].concat(range('T3', 'T6')),
-      d: { tr: 'Hedef sinirler: interkostobrakiyal (T2), 3.–6. interkostal sinirler; ön-lateral göğüs duvarı ve aksilla (sol, vurgulu bantlar).', en: 'Target nerves: intercostobrachial (T2) and intercostals III–VI; anterolateral chest wall and axilla (left, highlighted bands).' },
+    eff: { hi: ['T2'].concat(range('T3', 'T6')), area: function (p, pt) { if (!pt.trunk) return pt.arm ? 1 : 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return a > 18 && a < 125 ? 1 : 0; },
+      d: { tr: 'Hedef sinirler: interkostobrakiyal (T2) ve 3.–6. interkostal sinirlerin lateral kutanöz dalları; etki posterior aksiller hattan meme hizasına (midklaviküler hat) kadar yan-ön göğüs duvarı, aksilla ve kolun iç yüzüdür (sol). Sternuma yakın ön kutanöz dallar genellikle etkilenmez.', en: 'Target nerves: intercostobrachial (T2) and the lateral cutaneous branches of intercostals III–VI; the effect covers the lateral-anterior chest wall from the posterior axillary line to the breast (mid-clavicular line), the axilla and inner arm (left). Anterior cutaneous branches near the sternum are usually spared.' },
       m: { tr: 'Motor etki: pektoral sinirler (pektoralis major/minör, C5–T1) ve uzun torasik sinir (serratus anterior, C5–C7) hedeflenir.', en: 'Motor effect: the pectoral nerves (pectoralis major/minor, C5–T1) and the long thoracic nerve (serratus anterior, C5–C7) are targeted.' } },
     s: ['blanco', 'woodworth']
   }
@@ -354,8 +354,25 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}';
 
 var ST = null; // açık görüntüleyici durumu
-export function open(kind, key) {
+
+/* Bloğu karşı tarafa aynala (cerrahi kesi hangi taraftaysa blok o tarafta yapılır) */
+function mirPt(q) { return q[0] === 's' ? ['s', q[1], -q[2]].concat(q.slice(3)) : q[0] === 'l' ? ['l', q[1], -q[2], q[3], q[4]] : ['f', -q[1], q[2], q[3]]; }
+function mirrorSpec(sp) {
+  var m = Object.assign({}, sp), neg = function (v) { return v == null ? v : -v; };
+  m.th = -sp.th; m.side = neg(sp.side); m.armUp = neg(sp.armUp); m.labTh = neg(sp.labTh);
+  if (sp.cam) m.cam = [-sp.cam[0], sp.cam[1], sp.cam[2]];
+  if (sp.slide) m.slide = { y: sp.slide.y, th: -sp.slide.th };
+  m.lm = (sp.lm || []).map(function (l) { return Object.assign({}, l, { th: -l.th }); });
+  m.lines = (sp.lines || []).map(function (l) { return Object.assign({}, l, { th: -l.th }); });
+  m.curves = (sp.curves || []).map(function (c) { return Object.assign({}, c, { pts: c.pts.map(mirPt) }); });
+  if (sp.eff) { m.eff = Object.assign({}, sp.eff); if (sp.eff.area) m.eff.area = function (p, pt) { return sp.eff.area(V(-p.x, p.y, p.z), Object.assign({}, pt, { side: neg(pt.side) })); }; if (sp.eff.endCam) m.eff.endCam = [-sp.eff.endCam[0], sp.eff.endCam[1], sp.eff.endCam[2]]; }
+  m.mirrored = 1; return m;
+}
+function incSide(k) { var ic = INC[k]; if (!ic) return 0; var mx = 0, n = 0; ic.forEach(function (i) { (i.line || i.port).forEach(function (q) { mx += ptOf(q).p.x; n++; }); }); mx /= n; return Math.abs(mx) > 0.03 ? (mx > 0 ? 1 : -1) : 0; }
+
+export function open(kind, key, ctx) {
   var spec = kind === 'p' ? (PROC[key] || makeProc(key)) : BLK[key]; if (!spec) return;
+  if (kind === 'b' && ctx) { var cs = incSide(ctx); if (cs && spec.side && cs !== spec.side) spec = mirrorSpec(spec); }
   close();
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t(spec.t));
@@ -363,7 +380,7 @@ export function open(kind, key) {
     '<div class="a3d-cv"></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
   document.body.appendChild(ov); document.body.style.overflow = 'hidden';
   ov.querySelector('.a3d-x').onclick = close;
-  ST = { ov: ov, kind: kind, key: key, spec: spec, onkey: function (e) { if (e.key === 'Escape') close(); } };
+  ST = { ov: ov, kind: kind, key: key, ctx: ctx, spec: spec, onkey: function (e) { if (e.key === 'Escape') close(); } };
   document.addEventListener('keydown', ST.onkey);
   ov.querySelector('.a3d-x').focus();
   try { build(ST); } catch (e) { ov.querySelector('.a3d-cv').innerHTML = '<p class="a3d-err">' + (L === 'en' ? '3D view could not be started on this device.' : '3B görünüm bu cihazda başlatılamadı.') + '</p>'; console.warn(e); }
@@ -389,12 +406,12 @@ function build(S) {
   var root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
   var hiSet = {}, emSet = {}, side = spec.side || 0, PARTS = buildBody();
   // kesiler: noktaları çöz, kesi altındaki dermatomları maketten bul
-  var incs = S.kind === 'p' ? (INC[S.key] || []) : [], incPts = [], incLv = {};
+  var incs = S.kind === 'p' ? (INC[S.key] || []) : (INC[S.ctx] || []), incPts = [], incLv = {};
   incs.forEach(function (ic) { ic.res = (ic.line ? densify(ic.line) : ic.port).map(ptOf); ic.res.forEach(function (q) { incPts.push(q); }); });
   if (incPts.length) {
     var allV = []; PARTS.forEach(function (pt) { var ps = pt.g.attributes.position; for (var i = 0; i < ps.count; i += 2) allV.push([ps.getX(i), ps.getY(i), ps.getZ(i), pt]); });
     incPts.forEach(function (q) { var best = null, bd = 1e9; allV.forEach(function (v) { if (!!v[3].trunk !== (q.k === 's') && !(q.k === 's' && v[3].g === PARTS[1].g)) return; var d = (v[0] - q.p.x) * (v[0] - q.p.x) + (v[1] - q.p.y) * (v[1] - q.p.y) + (v[2] - q.p.z) * (v[2] - q.p.z); if (d < bd) { bd = d; best = v; } }); var lv = best[3].f(V(best[0], best[1], best[2])); incLv[lv] = 1; });
-    if (spec.auto) { var mx = 0; incPts.forEach(function (q) { mx += q.p.x; }); mx /= incPts.length; side = Math.abs(mx) > 0.03 ? (mx > 0 ? 1 : -1) : 0; spec.hi = Object.keys(incLv); spec.em = spec.hi; spec.side = side; }
+    if (spec.auto && S.kind === 'p') { var mx = 0; incPts.forEach(function (q) { mx += q.p.x; }); mx /= incPts.length; side = Math.abs(mx) > 0.03 ? (mx > 0 ? 1 : -1) : 0; spec.hi = Object.keys(incLv); spec.em = spec.hi; spec.side = side; }
   }
   var eff = S.kind === 'b' ? (spec.eff || {}) : null; if (eff) { spec.hi = eff.hi || []; spec.em = eff.em || []; }
   (spec.hi || []).forEach(function (n) { hiSet[n] = 1; }); (spec.em || []).forEach(function (n) { emSet[n] = 1; });
@@ -408,7 +425,7 @@ function build(S) {
       var sx = pt.side || (p.x > 0.01 ? 1 : (p.x < -0.01 ? -1 : 0));
       var c = cent[lv] || (cent[lv] = { s: V(0, 0, 0), n: 0, ty: 0, tn: 0 }); if (!side || sx === side || !sx) { if (pt.trunk) { c.ty += p.y; c.tn++; } else if (!(pt.arm && armUp)) { c.n++; if (!c.f || p.z > c.f.z) c.f = p.clone(); } }
       g.userData.sx = g.userData.sx || []; g.userData.sx[i] = sx;
-      g.userData.am = g.userData.am || []; g.userData.am[i] = eff && eff.area ? (pt.trunk ? +eff.area(p) || 0 : 0) : 1;
+      g.userData.am = g.userData.am || []; g.userData.am[i] = eff && eff.area ? (+eff.area(p, pt) || 0) : 1;
     }
     g.setAttribute('lev', new THREE.BufferAttribute(lev, 1)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     var m = new THREE.Mesh(g, mat);
@@ -506,6 +523,7 @@ function build(S) {
   // blok: landmark, prob, iğne
   var probe = null, needle = null, la = null, P0 = null, P1 = null, ax0 = null, ax1 = null;
   var lmG = new THREE.Group(); body.add(lmG);
+  var caps = null; if (eff && eff.capsule) { caps = new THREE.Mesh(new THREE.SphereGeometry(0.036, 24, 16), new THREE.MeshStandardMaterial({ color: 0x2fb7c9, emissive: 0x0b6e7f, transparent: true, opacity: 0.75 })); caps.position.set(-0.09, 0.885, 0.01); caps.visible = false; body.add(caps); label(V(-0.05, 0.86, 0.1), L === 'en' ? 'Anterior hip capsule' : 'Anterior kalça kapsülü', 'd').grp = effG; }
   if (S.kind === 'b') {
     (spec.curves || []).forEach(function (c) { var pts = densify(c.pts).map(ptOf).map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); }); var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, c.w || 0.0028, 8, false), new THREE.MeshStandardMaterial({ color: c.c || 0xffe680, emissive: 0x332200 })); lmG.add(m); var mq = ptOf(c.pts[c.at == null ? 1 : c.at]); var lb = label(mq.p.clone().addScaledVector(mq.n, 0.02), t(c.n), c.red ? 'm' : ''); lb.grp = lmG; });
     (spec.lm || []).forEach(function (l) { var s = surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshStandardMaterial({ color: l.red ? 0xd03030 : 0xffe680, emissive: l.red ? 0x501010 : 0x554400 })); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), l.red ? 'm' : '').grp = lmG; });
@@ -543,7 +561,7 @@ function build(S) {
   var tgt = V(0, 0, 0), yaw = 0, pitch = 0.12, dist = 2.6;
   function worldOf(p) { return body.localToWorld(p.clone()); }
   if (S.kind === 'b') { tgt = worldOf(P0.p); var cdir = V(spec.cam[0], spec.cam[1], spec.cam[2]).normalize(); yaw = Math.atan2(cdir.x, cdir.z); pitch = Math.asin(cdir.y); dist = 0.85; }
-  else if (incPts.length) {
+  else if (incPts.length && S.kind === 'p') {
     var cc = V(0, 0, 0), nn = V(0, 0, 0); incPts.forEach(function (q) { cc.add(q.p); nn.add(q.n); }); cc.multiplyScalar(1 / incPts.length); nn.normalize();
     var spread = 0; incPts.forEach(function (q) { spread = Math.max(spread, q.p.distanceTo(cc)); });
     tgt = cc; yaw = Math.atan2(nn.x, nn.z); pitch = Math.max(-0.5, Math.min(0.6, Math.asin(Math.max(-1, Math.min(1, nn.y))) + 0.12)); dist = Math.max(0.9, Math.min(2.0, 0.8 + spread * 5));
@@ -632,7 +650,7 @@ function build(S) {
         needle.quaternion.setFromUnitVectors(V(0, 1, 0), cur.clone().sub(start).normalize());
         if (la.visible) { var k = Math.min(1, (T - 12.2) / 1.5); la.position.copy(tip); la.scale.set(0.006 + 0.03 * k, 0.003 + 0.004 * k, 0.006 + 0.03 * k); la.quaternion.setFromUnitVectors(V(0, 1, 0), sp.n); }
       }
-      var rvB = T > 13 ? 99 : 0; effG.visible = T > 13; if (rvB !== S.reveal) { S.reveal = rvB; paint(); }
+      var rvB = T > 13 ? 99 : 0; effG.visible = T > 13; if (caps) caps.visible = T > 13; if (rvB !== S.reveal) { S.reveal = rvB; paint(); }
       if (step !== lastStep) { lastStep = step; stepsEl.forEach(function (li, i) { li.className = i === step ? 'on' : ''; }); cap.textContent = (step + 1) + '. ' + spec.steps[L][step]; }
       var pw = worldOf(sp.p);
       if (!S.manual) { var zk = ez((T - 3) / 2.6), bc2 = S.bodyC || pw; tgt = bc2.clone().lerp(pw, zk); dist = 2.5 + (home.dist - 2.5) * zk; yaw = home.yaw; pitch = home.pitch + 0.25 * (1 - zk);
