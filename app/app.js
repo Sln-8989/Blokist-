@@ -796,13 +796,13 @@ function APP(D){
       ['line','fs','M216 64Q238 72 246 90'],['line','fs','M0 102Q180 92 244 100'],['line','fs','M248 88Q300 62 352 76']]}
     var QLL=[[8,40,'Dış oblik'],[8,64,'İç oblik'],[8,90,'Transversus abd.'],[412,40,'Latissimus dorsi','end'],[300,102,'QL','middle'],[256,174,'Psoas','middle'],[390,110,'ESK','middle'],[372,172,'TP','middle'],[96,172,'Böbrek','middle']];
     return {
-    ql1:{t:'QL1 (lateral kuadratus lumborum)',tu:'QL1',o:['lateral (anterior)','posterior'],el:QL(),la:'M148 90Q196 84 238 88Q242 82 252 77Q257 75 259 78Q252 83 248 90Q244 96 247 106Q255 116 270 121Q282 124 292 127Q284 131 270 129Q254 126 243 115Q236 104 200 99Q170 96 148 93Z',nd:[8,30,240,98],lb:QLL,
+    ql1:{t:'QL1 (lateral kuadratus lumborum)',tu:'QL1',o:['lateral (anterior)','posterior'],el:QL(),la:'M110 94Q180 87 238 91Q246 95 250 104Q258 118 296 128Q298 132 292 132Q256 124 244 108Q240 99 232 97Q180 94 110 98ZM238 91Q246 84 254 77Q258 77 256 81Q249 87 243 94Z',nd:[8,30,240,98],lb:QLL,
       cap:'İliak krista üzerinde flankta enine kesit. Enjektat QL kasının anterolateral kenarına, transversus abdominis aponeurozu ile transversalis fasya arasına verilir. Enjektat bu noktadan transversalis fasya boyunca anteriora ve QL\'nin lateral kenarı boyunca derine yayılır.',
       c:'Konveks prob, iliak krista üzerinde transvers; lateral solda, posterior sağda. İğne in-plane anterolateralden; LA QL kasının anterolateral kenarında.'},
-    ql2:{t:'QL2 (posterior kuadratus lumborum)',tu:'QL2',o:['lateral (anterior)','posterior'],el:QL(),la:'M252 81Q272 66 300 63Q332 64 356 84Q332 74 300 72Q272 74 252 81Z',nd:[8,26,290,67],lb:QLL,
+    ql2:{t:'QL2 (posterior kuadratus lumborum)',tu:'QL2',o:['lateral (anterior)','posterior'],el:QL(),la:'M248 88Q262 69 300 67Q340 69 356 88Q352 89 350 86Q338 73 300 72Q264 74 252 89Z',nd:[8,26,290,67],lb:QLL,
       cap:'Flankta enine kesit. Enjektat QL kasının posterior yüzeyine, QL ile latissimus dorsi ve erector spinae arasındaki torakolomber fasya katmanına verilir.',
       c:'Konveks prob, flankta transvers; lateral solda. İğne in-plane anterolateralden; LA QL kasının posterior yüzeyinde yayılır.'},
-    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M246 112Q270 124 300 126Q326 124 340 116Q336 128 310 134Q280 140 256 136Q244 128 246 112Z',nd:[412,62,296,130],lb:QLL,
+    ql3:{t:'QL3 (transmüsküler kuadratus lumborum)',tu:'QL3',o:['lateral (anterior)','posterior'],el:QL(),la:'M252 116Q290 131 344 117Q344 121 340 122Q292 136 250 121Z',nd:[412,62,296,130],lb:QLL,
       cap:'Flankta L4 düzeyinde enine kesit. İğne posteriordan QL kasını geçer; enjektat QL ile psoas arasına, transvers çıkıntının ucuna yakın verilir.',
       c:'Konveks prob, flankta transvers, L4; posterior sağda. Transvers çıkıntı sapı, QL, psoas ve ESK yonca (shamrock) biçimi. İğne in-plane posteriordan QL\'yi geçer; LA QL ile psoas arasında.'},
     tfpb:{t:'Transversalis fasya plan bloğu (TFPB)',tu:'TFPB, iliak krista üzeri transvers',o:['lateral (anterior)','posterior'],
