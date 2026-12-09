@@ -291,7 +291,7 @@ var BLK = {
   },
   ql1: {
     t: { tr: 'QL1 (lateral kuadratus lumborum) – prob yerleşimi', en: 'QL1 (lateral quadratus lumborum) – probe placement' },
-    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1,
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1,
     curves: [{ pts: [['s', 0.975, -70], ['s', 0.988, -110], ['s', 0.99, -140], ['s', 0.985, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.095, -105], ['s', 1.115, -140], ['s', 1.135, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }], y: 1.0, th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
     lm: [{ y: 1.10, th: -135, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -118, n: { tr: 'Posterior aksiller hat', en: 'Posterior axillary line' } }],
@@ -314,7 +314,7 @@ var BLK = {
   },
   peng: {
     t: { tr: 'PENG bloğu – prob yerleşimi', en: 'PENG block – probe placement' },
-    pose: 'supine', y: 0.905, th: -33, ax: 'peng', nd: -1, side: -1,
+    pose: 'supine', cvx: 1, y: 0.905, th: -33, ax: 'peng', nd: -1, side: -1,
     curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, c: 0xd03030, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
     steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
@@ -517,7 +517,9 @@ function build(S) {
     ax0 = spec.ax === 'peng' ? axisFor(P0, 'tr') : ax1.clone();
     probe = new THREE.Group();
     var pm = new THREE.MeshStandardMaterial({ color: 0x2d3e48, roughness: 0.4, metalness: 0.2 });
-    var foot = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.016, 0.014), new THREE.MeshStandardMaterial({ color: 0x6fd0de, roughness: 0.3 })); foot.position.y = 0.008; probe.add(foot);
+    var cvx = spec.cvx, fg = new THREE.BoxGeometry(cvx ? 0.06 : 0.055, 0.016, 0.014, 16, 1, 1);
+    if (cvx) { var fp = fg.attributes.position; for (var i = 0; i < fp.count; i++) if (fp.getY(i) < 0) { var xx = fp.getX(i) / 0.03; fp.setY(i, fp.getY(i) - 0.007 * (1 - xx * xx)); } fg.computeVertexNormals(); }
+    var foot = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0x6fd0de, roughness: 0.3 })); foot.position.y = cvx ? 0.015 : 0.008; probe.add(foot); // tarama yüzü deriye temas eder
     var head = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.035, 0.02), pm); head.position.y = 0.033; probe.add(head);
     var hand = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.08, 16), pm); hand.position.y = 0.09; probe.add(hand);
     var mark = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 8), new THREE.MeshStandardMaterial({ color: 0xffe680, emissive: 0x665500 })); mark.position.set(0.032, 0.033, 0); probe.add(mark);
@@ -526,7 +528,7 @@ function build(S) {
     la = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({ color: 0x3fd07a, transparent: true, opacity: 0.6 })); body.add(la); la.visible = false;
   }
   function placeProbe(sp, ax, lift) {
-    var n = sp.n, x = ax.clone(), z = n.clone().cross(x).normalize();
+    var n = sp.n.clone().normalize(), x = ax.clone().sub(n.clone().multiplyScalar(n.dot(ax))).normalize(), z = x.clone().cross(n).normalize(); // sağ elli eksen: prob yüzü deriye tam oturur, sap deriye 90°
     var m = new THREE.Matrix4().makeBasis(x, n, z); probe.quaternion.setFromRotationMatrix(m);
     probe.position.copy(sp.p).addScaledVector(n, lift + 0.003);
   }
