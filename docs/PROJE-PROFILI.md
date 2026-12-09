@@ -13,3 +13,8 @@
 - Çevrimdışı sınır: tanıtım sayfası ve gizlilik sayfası uygulama kapsamı (/app/) dışında; çevrimdışıyken bu bağlantılar not gösterir.
 - Kaynak ve içerik kaydı: `app/data/kaynaklar.json` + "Doğrulama kaydı" sekmesi.
 - Projeye özgü kurallar: kullanıcı hazırlayan ilk hekimdir, ikinci kontrol uygulamayı kullanan hekimdir; kaynakça uygulamada kalır, rakip analizi ve referans veri seti uygulama dışında; blok çizimleri tek tip anatomik eskiz üslubunda, iğne/LA animasyonu USG üzerinde; içerik 6 ayda bir ve kılavuz yenilendiğinde güncellenir; ad "BlokNavi – Rejyonel Blok Rehberi".
+
+## 3B anatomi modülü (2026-12-09)
+- Ayrıntılar, kullanıcı istekleri, kaynaklar ve genişletme adımları: `docs/ANATOMI-3B.md`.
+- Kod `app/anat3d.js`; cerrahi düğmeleri `A3P`, blok düğmeleri `A3B` (app.js). three.js `app/vendor/`.
+- Kural: her cerrahide kesi yeri gösterilir; blok animasyonları geniş plan → yaklaşma → prob → iğne sırasıyla, üstten küçük görünümle.
