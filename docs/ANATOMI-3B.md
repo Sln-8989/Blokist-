@@ -70,6 +70,19 @@ Bloğun amacı kesi yeri ve çevresindeki ağrıyı gidermektir. Bu yüzden etki
 
   Sırtüstü yapılan göğüs blokları (parasternal bloklar, serratus vb.) ayrı bloklardır.
 
+### Dermatom hizası (gerçek anatomik postür)
+
+- **Önde yüzey işaretleri:** T4 meme başı, T6 ksifoid, T10 umbilikus, L1 kasık.
+- **Arkada omurga seviyeleri:**
+  - C7 ≈ 1,47, T5 ≈ 1,38, skapula alt açısı (T7) ≈ 1,33, T12 ≈ 1,19.
+  - İliak krista L4 hizasındadır.
+  - Bantlar yandan eğimle birleşir (`DA`/`DP`, `trunkLv`).
+- **Kontrol:** Torakal bir bant (ör. ESP'de T11) lombere ya da sakruma inmemeli. Lomber dermatomlar (L2 ve altı) yalnız arkada ve uylukta bulunur; karnın önü L1'de biter.
+- **Kural:** Her blokta ve cerrahide boyanan alan bu gerçek hizaya göre çevrelenir.
+  - Tutarlı etki koyu, değişken yayılım açık renktedir.
+  - Bağlamdaki cerrahinin kesi yeri gösterilir.
+- **Derin hedefli blokların izdüşümü:** PENG gibi bloklarda cilt anestezisi beklenmez. Hedef yapının (anterior kalça kapsülü) cilde izdüşümü koyu boyanır; olası dal yayılımı açık renktedir.
+
 ## Kaynaklar (PubMed'de doğrulandı)
 
 - Lee 2008, dermatomlar: 10.1002/ca.20636

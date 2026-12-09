@@ -56,15 +56,19 @@ function surf(y, th, off) {
   return { p: new THREE.Vector3(r[0] * s, y, r[1] * c).addScaledVector(n, off || 0), n: n };
 }
 /* Gövde dermatomu (y yüksekliğine göre; arka bölgede alt gövde sakral) */
-var TB = [[1.42, 'C4'], [1.37, 'T2'], [1.32, 'T3'], [1.27, 'T4'], [1.23, 'T5'], [1.19, 'T6'], [1.15, 'T7'], [1.11, 'T8'], [1.065, 'T9'], [1.015, 'T10'], [0.97, 'T11'], [0.93, 'T12'], [0.0, 'L1']];
+/* Gövde dermatomları (Lee 2008'den basitleştirilmiş). Önde yüzey işaretleri (T4 meme başı, T6 ksifoid, T10 umbilikus, L1 kasık),
+   arkada omurga seviyeleri (C7 ≈ 1,47; skapula alt açısı T7 ≈ 1,33; T12 ≈ 1,19; iliak krista ≈ L4). Bantlar yandan eğimle birleşir. */
+var DA = { T2: 1.42, T3: 1.37, T4: 1.32, T5: 1.27, T6: 1.23, T7: 1.19, T8: 1.15, T9: 1.11, T10: 1.065, T11: 1.015, T12: 0.97, L1: 0.93 };
+var DP = { T2: 1.455, T3: 1.43, T4: 1.405, T5: 1.38, T6: 1.355, T7: 1.33, T8: 1.305, T9: 1.28, T10: 1.25, T11: 1.22, T12: 1.19, L1: 1.16, L2: 1.13, L3: 1.10, L4: 1.06, L5: 1.02, S1: 0.985, S2: 0.0 };
+var DORD = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2'];
 function trunkLv(p) {
-  if (p.y > 1.42) return p.y > 1.50 ? 'C3' : 'C4';
-  if (p.y < 0.93 && p.z < -0.02) return Math.abs(p.x) < 0.05 ? 'S3' : (p.y > 0.90 ? 'L1' : 'S2');
-  var post = (1 - Math.cos(Math.atan2(p.x, p.z))) / 2, y = p.y - 0.045 * post;
-  for (var i = 0; i < TB.length; i++) if (y > TB[i][0]) return TB[i][1];
-  return 'L1';
+  if (p.y > 1.42 && p.z > -0.03) return p.y > 1.50 ? 'C3' : 'C4';
+  if (p.y > 1.47) return p.y > 1.50 ? 'C3' : 'C4';
+  var post = (1 - Math.cos(Math.atan2(p.x, p.z))) / 2, w = post * post * (3 - 2 * post);
+  if (w > 0.8 && Math.abs(p.x) < 0.035 && p.y < 0.95) return 'S3';
+  for (var i = 0; i < DORD.length; i++) { var k = DORD[i], a = DA[k] != null ? DA[k] : 0.0, b = DP[k], top = a + (b - a) * w; if (p.y > top) { if (DA[k] == null && w < 0.35) return 'L1'; return k === 'T2' && p.y > 1.42 ? 'C4' : k; } }
+  return 'S2';
 }
-
 function lathe(prof, seg) {
   var pts = prof.map(function (q) { return new THREE.Vector2(q[0], q[1]); });
   return new THREE.LatheGeometry(pts, seg || 28);
@@ -100,7 +104,7 @@ function buildBody() {
   (function () { var ng = new THREE.ConeGeometry(0.016, 0.035, 12); ng.rotateX(Math.PI / 2); ng.translate(0, 1.655, 0.108); parts.push({ g: ng, f: function () { return 'V'; } }); })();
   // sırt işaretleri: spinöz çıkıntılar ve skapulalar (hastanın sırtı/önü ayırt edilsin)
   for (var vy = 1.46; vy > 0.96; vy -= 0.035) (function (yy) { var q = surf(yy, 180, -0.004).p; parts.push({ g: ball(q, 0.009, 1, 0.8, 0.9), trunk: 1, f: trunkLv }); })(vy);
-  [-1, 1].forEach(function (sd) { var q = surf(1.32, 150 * sd, -0.012).p; var sg = ball(V(0, 0, 0), 1, 0.055, 0.075, 0.016); sg.rotateY(0.45 * sd); sg.translate(q.x, q.y, q.z); parts.push({ g: sg, trunk: 1, f: trunkLv }); });
+  [-1, 1].forEach(function (sd) { var q = surf(1.385, 150 * sd, -0.012).p; var sg = ball(V(0, 0, 0), 1, 0.055, 0.075, 0.016); sg.rotateY(0.45 * sd); sg.translate(q.x, q.y, q.z); parts.push({ g: sg, trunk: 1, f: trunkLv }); });
   // omuzlar
   [-1, 1].forEach(function (sd) { parts.push({ g: ball(V(0.185 * sd, 1.43, -0.005), 0.062), f: function (p) { return p.y > 1.445 ? 'C4' : 'C5'; }, side: sd, arm: 1 }); });
   // kollar (anatomik pozisyon, avuç önde)
@@ -196,7 +200,7 @@ var PROC = {
    line: kesi hattı · port: trokar/portal noktaları. Sağ = th<0 / sd -1, sol = th>0 / sd +1 */
 function ell(yc, thc, ry, rth, a0, a1, n, br) { var o = []; for (var i = 0; i <= n; i++) { var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; o.push(['s', yc + ry * Math.sin(a), thc + rth * Math.cos(a), br ? 'br' : 0]); } return o; }
 var INC = {
-  thor: [{ line: [['s', 1.30, -150], ['s', 1.27, -125], ['s', 1.25, -100], ['s', 1.25, -75]], n: { tr: 'Posterolateral torakotomi (5. interkostal aralık)', en: 'Posterolateral thoracotomy (5th intercostal space)' } }],
+  thor: [{ line: [['s', 1.365, -155], ['s', 1.33, -125], ['s', 1.30, -100], ['s', 1.285, -75]], n: { tr: 'Posterolateral torakotomi (5. interkostal aralık)', en: 'Posterolateral thoracotomy (5th intercostal space)' } }],
   vats: [{ port: [['s', 1.24, -92], ['s', 1.17, -100], ['s', 1.30, -78]], n: { tr: 'VATS portları (lateral göğüs duvarı)', en: 'VATS ports (lateral chest wall)' } }],
   shoulder: [{ line: [['s', 1.415, -52], ['l', 'arm', -1, 0.08, -20], ['l', 'arm', -1, 0.30, -15]], n: { tr: 'Deltopektoral kesi', en: 'Deltopectoral incision' } }, { port: [['l', 'arm', -1, 0.02, 175], ['l', 'arm', -1, 0.02, 40]], n: { tr: 'Artroskopi portalları', en: 'Arthroscopy portals' } }],
   hand_forearm: [{ line: [['l', 'fore', -1, 0.55, -10], ['l', 'fore', -1, 0.75, -15], ['l', 'fore', -1, 0.95, -15]], n: { tr: 'Volar önkol kesisi (distal radius)', en: 'Volar forearm incision (distal radius)' } }],
@@ -221,7 +225,7 @@ var INC = {
   acl: [{ port: [['l', 'leg', -1, 0.04, 35], ['l', 'leg', -1, 0.04, -35]], n: { tr: 'Artroskopi portalları', en: 'Arthroscopy portals' } }, { line: [['l', 'leg', -1, 0.12, -30], ['l', 'leg', -1, 0.22, -35]], n: { tr: 'Greft alma (anteromedial tibia)', en: 'Graft harvest (anteromedial tibia)' } }],
   forefoot: [{ line: [['f', -1, 0.70, -80], ['f', -1, 0.88, -80]], n: { tr: 'Medial 1. MTF kesisi', en: 'Medial 1st MTP incision' } }],
   amput: [{ line: [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360].map(function (a) { return ['l', 'leg', -1, 0.38, a - 180]; }), n: { tr: 'Diz altı amputasyon seviyesi', en: 'Below-knee amputation level' } }],
-  spine_lumbar: [{ line: [['s', 1.02, 180], ['s', 0.92, 180]], n: { tr: 'Posterior lomber orta hat kesisi', en: 'Posterior lumbar midline incision' } }],
+  spine_lumbar: [{ line: [['s', 1.12, 180], ['s', 1.02, 180]], n: { tr: 'Posterior lomber orta hat kesisi', en: 'Posterior lumbar midline incision' } }],
   femur_shaft: [{ line: [['s', 0.93, -128], ['l', 'thigh', -1, 0.02, 115]], n: { tr: 'Trokanter üstü giriş kesisi', en: 'Entry incision above the trochanter' } }, { port: [['l', 'thigh', -1, 0.85, 90], ['l', 'thigh', -1, 0.9, 88]], n: { tr: 'Distal kilitleme', en: 'Distal locking' } }],
   ankle_arth: [{ port: [['l', 'leg', -1, 0.96, 35], ['l', 'leg', -1, 0.96, -35]], n: { tr: 'Anteromedial ve anterolateral portallar', en: 'Anteromedial and anterolateral portals' } }]
 };
@@ -286,8 +290,8 @@ function makeProc(k) {
 var BLK = {
   tap: {
     t: { tr: 'TAP bloğu (orta aksiller hat) – prob yerleşimi', en: 'TAP block (mid-axillary) – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.055, th: -90, ax: 'tr', nd: 1, side: -1, cam: [-0.8, 0.55, 0.25],
-    lm: [{ y: 1.14, th: -78, n: { tr: 'Kosta kenarı', en: 'Costal margin' } }, { y: 0.975, th: -95, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
+    pose: 'supine', armUp: -1, y: 1.095, th: -90, ax: 'tr', nd: 1, side: -1, cam: [-0.8, 0.55, 0.25],
+    lm: [{ y: 1.16, th: -78, n: { tr: 'Kosta kenarı', en: 'Costal margin' } }, { y: 1.03, th: -95, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
     lines: [{ y0: 1.30, y1: 0.93, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
     steps: { tr: ['Hasta sırtüstü yatar.', 'Orta aksiller hatta kosta kenarı ile iliak krista arası belirlenir.', 'Lineer prob transvers konumda bu aralığa yerleştirilir; dış oblik, iç oblik ve transversus abdominis görülür.', 'İğne in-plane, anteriordan posteriora ilerletilir; uç iç oblik ile transversus abdominis arasındaki fasyal plandadır.'], en: ['Patient supine.', 'Identify the space between the costal margin and the iliac crest in the mid-axillary line.', 'Place a linear probe transversely in this space; external oblique, internal oblique and transversus abdominis are seen.', 'Advance the needle in-plane from anterior to posterior; the tip lies in the plane between internal oblique and transversus abdominis.'] },
     eff: { area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; if (p.y < 0.9 || p.y > 1.14 || a < -100 || a > 0) return 0; return a < -50 ? 1 : 0.6; }, flat: 1,
@@ -297,9 +301,9 @@ var BLK = {
   },
   ql1: {
     t: { tr: 'QL1 (lateral kuadratus lumborum) – prob yerleşimi', en: 'QL1 (lateral quadratus lumborum) – probe placement' },
-    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1,
-    curves: [{ pts: [['s', 0.975, -70], ['s', 0.988, -110], ['s', 0.99, -140], ['s', 0.985, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.095, -105], ['s', 1.115, -140], ['s', 1.135, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }], y: 1.0, th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
-    lm: [{ y: 1.10, th: -135, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075,
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }], th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    lm: [{ y: 1.14, th: -110, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -118, n: { tr: 'Posterior aksiller hat', en: 'Posterior axillary line' } }],
     steps: { tr: ['Hasta masada lateral dekübitusta yatar: blok tarafı (burada sağ) üstte, alttaki kol öne uzanmış, kalça ve dizler hafif fleksiyonda.', 'İliak krista ile 12. kosta arası, posterior aksiller hat belirlenir.', 'Konveks prob iliak krista üzerinde transvers yerleştirilir; QL kası ve transversus abdominis aponevrozu görülür.', 'İğne in-plane, anteriordan posteriora; lokal anestezik QL\'nin anterolateral kenarına verilir.'], en: ['Patient lies in lateral decubitus on the table: block side (here right) up, lower arm forward, hips and knees slightly flexed.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely above the iliac crest; QL and the transversus abdominis aponeurosis are seen.', 'Needle in-plane, anterior to posterior; local anaesthetic is given at the anterolateral border of QL.'] },
     eff: { area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; if (p.y < 0.9 || p.y > 1.15 || a < -125 || a > 0) return 0; return a < -45 ? 1 : 0.6; }, flat: 1,
@@ -309,8 +313,8 @@ var BLK = {
   },
   esp: {
     t: { tr: 'ESP bloğu (T5) – prob yerleşimi', en: 'ESP block (T5) – probe placement' },
-    pose: 'prone', armUp: -1, labTh: -150, y: 1.33, th: -168, ax: 'sag', nd: 1, side: -1, cam: [-0.45, 0.8, -0.35],
-    lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.335, th: 180, n: { tr: 'T5 spinöz çıkıntı', en: 'T5 spinous process' } }, { y: 1.22, th: -150, n: { tr: 'Skapula alt açısı (≈T7)', en: 'Inferior scapular angle (≈T7)' } }],
+    pose: 'prone', armUp: -1, labTh: -150, y: 1.375, th: -168, ax: 'sag', nd: 1, side: -1, cam: [-0.45, 0.8, -0.35],
+    lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.385, th: 180, n: { tr: 'T5 spinöz çıkıntı', en: 'T5 spinous process' } }, { y: 1.33, th: -150, n: { tr: 'Skapula alt açısı (≈T7)', en: 'Inferior scapular angle (≈T7)' } }],
     lines: [{ y0: 1.47, y1: 1.05, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta yüzüstü (prone) yatar ya da oturur; blok sırttan, dorsal yüzeyden yapılır.', 'C7\'den aşağı sayılarak T5 spinöz çıkıntısı bulunur.', 'Lineer prob orta hattın yaklaşık 3 cm lateralinde parasagital yerleştirilir; T5 transvers çıkıntısı ve üzerindeki erector spinae görülür.', 'İğne in-plane, kranialden kaudale ilerletilir; uç transvers çıkıntının üzerinde, erector spinae\'nin derinindedir.'], en: ['Patient prone or sitting; the block is performed from the back (dorsal surface).', 'Count down from C7 to the T5 spinous process.', 'Place a linear probe parasagittally about 3 cm lateral to the midline; the T5 transverse process with erector spinae above it is seen.', 'Advance the needle in-plane cranial to caudal; the tip lies on the transverse process, deep to erector spinae.'] },
     eff: { hi: range('T4', 'T11'), em: range('T6', 'T9'), area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (a < -118 || a > 175) ? 1 : (a <= 2 ? 0.75 : 0); }, endCam: [-0.8, 0.6, 0.1],
@@ -324,7 +328,8 @@ var BLK = {
     curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, c: 0xd03030, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
     steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
-    eff: { capsule: 1, d: { tr: 'Hedef, kalça eklem kapsülünün anterior duyusal dallarıdır (femoral, aksesuar obturator); belirgin cilt anestezisi beklenmez, bu yüzden dermatom boyanmamıştır.', en: 'The target is the anterior sensory articular branches of the hip capsule (femoral, accessory obturator); no significant skin anaesthesia is expected, so no dermatome is shaded.' },
+    eff: { capsule: 1, area: function (p, pt) { var c = V(-0.09, 0.89, 0.1), d = Math.hypot(p.x - c.x, p.y - c.y); if (p.z < 0.0 || p.x > -0.02) return 0; if (d < 0.055) return 1; if (pt.leg === 'thigh' && pt.side === -1 && p.y > 0.66) return 0.45; return 0; }, flat: 1,
+      d2: 1, d: { tr: 'Hedef, kalça eklem kapsülünün anterior duyusal dallarıdır (femoral, aksesuar obturator); belirgin cilt anestezisi beklenmez. Koyu alan: derindeki anterior kapsülün cilde izdüşümü (etkinin hedefi). Açık alan: yayılım femoral ve obturator sinir dallarına ulaşırsa ön-iç uyluğa uzanabilen değişken alan.', en: 'The target is the anterior sensory articular branches of the hip capsule (femoral, accessory obturator); no significant skin anaesthesia is expected. Dark area: skin projection of the deep anterior capsule (the target). Light area: variable spread to the anteromedial thigh if femoral and obturator branches are reached.' },
       m: { tr: 'Motor etki: amaç motor dalları korumaktır; yayılım femoral sinir motor dallarına ulaşırsa diz ekstansiyonu (L3, kuadriseps) zayıflayabilir.', en: 'Motor effect: the aim is to spare motor branches; if spread reaches femoral motor branches, knee extension (L3, quadriceps) may weaken.' } },
     s: ['giron', 'short']
   },
