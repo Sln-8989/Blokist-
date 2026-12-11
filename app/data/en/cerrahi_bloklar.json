@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.7.0",
+  "surum": "1.7.1",
   "tarih": "2026-12-09",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Mid-abdomen region added: laparoscopic cholecystectomy (also listed under upper abdomen) and laparoscopic appendectomy (meta-analysis, scoping review)."
+  "not": "TFPB (optional; single RCT) added to laparoscopic appendectomy."
  },
  "data": {
   "PROC": {
@@ -1957,11 +1957,26 @@
       ]
      },
      {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fascia plane block (TFPB)",
+      "ev": "Weak · single randomised trial (children, surgeon-performed under laparoscopic view) and a lower-abdominal surgery meta-analysis",
+      "er": 2,
+      "w": "In children undergoing laparoscopic appendectomy, laparoscopy-assisted TFPB reduced paracetamol requirement compared with trocar-site infiltration (36.7% vs 66.7%); pain scores were not statistically different. No randomised trial was found in adult laparoscopic appendectomy. Its T12–L1 territory covers the suprapubic and lower quadrant port sites but may not cover the umbilical port (T10).",
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
       "s": "na",
       "tech": "plane",
       "n": "Quadratus lumborum or erector spinae plane block",
       "w": "Not enough randomised trials specific to laparoscopic appendectomy; not evaluated."
      }
+    ],
+    "srcx": [
+     "tfpb_appy",
+     "tfpb_ma_lower"
     ]
    }
   }
