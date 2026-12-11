@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BlokNavi™ – Rejyonel Blok Rehberi</title>
-<meta name="description" content="Ücretsiz rejyonel blok rehberi: cerrahiye göre blok seçimi, doz ve güvenlik bilgisi, ultrason üzerinde animasyonlu blok çizimleri. Çevrimdışı çalışır.">
+<meta name="description" content="Ücretsiz rejyonel blok rehberi: cerrahiye göre blok seçimi, doz ve güvenlik bilgisi, ultrason üzerinde animasyonlu blok çizimleri, 3B robotik blok animasyonları ve 3B anatomi atlası. Çevrimdışı çalışır.">
 <link rel="icon" href="/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -13,45 +13,62 @@
 <meta name="theme-color" content="#0B6E7F">
 <script>try{if(!/[?&]ana=1/.test(location.search)&&((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone))location.replace("/app/")}catch(e){}</script>
 <style>
-:root{--bg:#F2F6F6;--surface:#FFF;--fg:#16232A;--muted:#58696F;--line:#D3DDDF;--accent:#0B6E7F;--soft:#E6F0F1;--rec:#1B7443;--rec-bg:#E3F3EA;--opt:#8F5A00;--opt-bg:#FBEFD6}
+:root{--bg:#F4F8FB;--surface:#FFF;--fg:#14222B;--muted:#4F616A;--line:#D9E2EA;--accent:#0B6E7F;--soft:#E6F0F1;--rec:#1B7443;--rec-bg:#E3F3EA;--opt:#8F5A00;--opt-bg:#FBEFD6;--ga:#0B6E7F;--gb:#4F46E5;--gc:#DB2777}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);line-height:1.55;min-height:100vh;
+  background:radial-gradient(1100px 620px at 8% -8%,#c9f4ea 0%,rgba(201,244,234,0) 62%),radial-gradient(900px 560px at 100% 4%,#dfe3ff 0%,rgba(223,227,255,0) 60%),radial-gradient(900px 640px at 40% 105%,#ffe1ee 0%,rgba(255,225,238,0) 62%),linear-gradient(180deg,#f2fbf9 0%,#f4f2ff 48%,#fff6ee 100%);background-attachment:fixed}
 a{color:var(--accent)}
-.w{max-width:1040px;margin:0 auto;padding:0 20px}
-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.74);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid rgba(180,195,215,.5)}
 header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--fg)}
 .logo img{width:32px;height:32px;border-radius:8px}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent);font-size:16px;cursor:pointer}
-.btn-p{background:var(--accent);color:#fff}
-.btn-s{background:transparent;color:var(--accent)}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--accent);font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn-p{background:linear-gradient(135deg,var(--ga),var(--gb));border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(79,70,229,.28)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(79,70,229,.34)}
+.btn-s{background:rgba(255,255,255,.85);color:var(--accent)}
 .btn-sm{padding:8px 14px;font-size:14px}
 .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
-.hero{padding:64px 0 48px;text-align:center}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 16px}
-.hero p{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 28px}
+.hero{padding:64px 0 44px;text-align:center}
+.hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.12;margin:0 0 18px;background:linear-gradient(90deg,#0B6E7F 0%,#4F46E5 55%,#BE185D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0 auto 28px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 20px;min-width:140px}
-.stat b{display:block;font-size:26px;color:var(--accent)}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.stat{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:16px;padding:14px 22px;min-width:150px;box-shadow:0 8px 24px rgba(30,41,59,.06);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--ga),var(--gb),var(--gc))}
+.stat b{display:block;font-size:28px;background:linear-gradient(90deg,var(--ga),var(--gb));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:14px;color:var(--muted)}
 section{padding:48px 0}
-h2{font-size:28px;margin:0 0 24px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:8px 0 6px;font-size:18px}
+h2{font-size:30px;margin:0 0 24px;text-align:center;color:#1e2a5a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px rgba(30,41,59,.06);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(30,41,59,.1)}
+.card h3{margin:10px 0 6px;font-size:18px}
 .card p{margin:0;color:var(--muted);font-size:15px}
-.ic{width:40px;height:40px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#ccfbf1,#99f6e4)}
+.card:nth-child(9n+2) .ic{background:linear-gradient(135deg,#e0e7ff,#c7d2fe)}.card:nth-child(9n+3) .ic{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}
+.card:nth-child(9n+4) .ic{background:linear-gradient(135deg,#fef3c7,#fde68a)}.card:nth-child(9n+5) .ic{background:linear-gradient(135deg,#dcfce7,#bbf7d0)}
+.card:nth-child(9n+6) .ic{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}.card:nth-child(9n+7) .ic{background:linear-gradient(135deg,#ffedd5,#fed7aa)}
+.card:nth-child(9n+8) .ic{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}.card:nth-child(9n+9) .ic{background:linear-gradient(135deg,#ffe4e6,#fecdd3)}
+.card.new{border-color:#c7d2fe;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(238,242,255,.9))}
+.card .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#3730a3;background:#e0e7ff;vertical-align:middle}
+.show{display:grid;grid-template-columns:1fr;gap:18px}@media (min-width:700px){.show{grid-template-columns:repeat(2,1fr)}}.shot:not(.wide) img{aspect-ratio:4/3;object-fit:cover}
+.shot{margin:0;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(30,41,59,.09)}
+.shot img{display:block;width:100%;height:auto;background:#141c22}
+.shot p{margin:0;padding:12px 16px 14px;font-size:15px;color:var(--muted)}
+.shot.wide{grid-column:1/-1}
+.small{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:18px;padding:24px 22px 22px;position:relative;box-shadow:0 8px 24px rgba(30,41,59,.06)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-15px;left:20px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--ga),var(--gb));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+details{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
 summary{font-weight:600;cursor:pointer}
 details p{color:var(--muted);margin:10px 0 0}
-.warn{background:var(--opt-bg);color:var(--opt);border-radius:12px;padding:16px 20px;font-size:15px}
-footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted);text-align:center}
+.warn{background:var(--opt-bg);color:var(--opt);border-radius:14px;padding:16px 20px;font-size:15px}
+footer{border-top:1px solid rgba(180,195,215,.6);padding:28px 0;font-size:14px;color:var(--muted);text-align:center;background:rgba(255,255,255,.55)}
 footer a{margin:0 8px}
+@media (prefers-reduced-motion:reduce){.btn,.card{transition:none}.card:hover,.btn-p:hover{transform:none}}
 
 /* UI/UX Pro Max denetimi (2026-11-30): dokunma alanı en az 44 px; görünüm korunur. */
 .logo{min-height:44px}
@@ -88,6 +105,9 @@ a:active,button:active,summary:active{opacity:.85}
 <section><div class="w">
   <h2>Neler var?</h2>
   <div class="grid">
+    <div class="card new"><div class="ic">🤖</div><h3>3B robotik animasyon</h3><p>Her blokta hasta pozisyonu, prob yeri, iğne ilerleyişi ve lokal anestezik yayılımı gövde modeli üzerinde adım adım.</p></div>
+    <div class="card new"><div class="ic">🫀</div><h3>3B anatomi atlası</h3><p>Gövde duvarı, alt ve üst ekstremite, kalça ve brakiyal pleksus: katmanları soy, kas ve sinirlere dokun, enine kesiti aç.</p></div>
+    <div class="card new"><div class="ic">🔀</div><h3>3B ve ultrason yan yana</h3><p>Prob ve iğne 3B'de ilerlerken aynı anda ultrason çiziminde iğne ve lokal anestezik görünür; katmanlar vücudun içinde açılır.</p></div>
     <div class="card"><div class="ic">🧭</div><h3>Karar rehberi</h3><p>Cerrahiyi seç; önerilen, seçenek olabilecek ve önerilmeyen blokları kanıt düzeyiyle birlikte gör.</p></div>
     <div class="card"><div class="ic">🖥️</div><h3>Ultrason animasyonu</h3><p>Her blok için kesit çizimi ve USG görüntüsü üzerinde iğne ile lokal anestezik yayılım animasyonu.</p></div>
     <div class="card"><div class="ic">💉</div><h3>Doz sekmesi</h3><p>Lokal anesteziklerin maksimum dozları, ürün bilgisi ve kılavuz kaynaklarıyla.</p></div>
@@ -98,11 +118,22 @@ a:active,button:active,summary:active{opacity:.85}
 </div></section>
 
 <section><div class="w">
+  <h2>3B robotik animasyon ve anatomi atlası</h2>
+  <div class="show">
+    <figure class="shot wide"><img src="img/3b-acb-usg.jpg" width="1100" height="396" loading="lazy" alt="Adduktör kanal bloğunun 3B robotik animasyonu ve yanında eşzamanlı ultrason çizimi"><p>Adduktör kanal bloğu: solda 3B robotik prob ve iğne, vücudun içinde kas, sinir ve damar katmanları; sağda eşzamanlı ultrason çizimi.</p></figure>
+    <figure class="shot wide"><img src="img/3b-isb-usg.jpg" width="1100" height="396" loading="lazy" alt="İnterskalen bloğun 3B animasyonu ve ultrason çizimi"><p>İnterskalen blok: hasta pozisyonu, prob yeri ve C5–C6 kökleri çevresinde lokal anestezik.</p></figure>
+    <figure class="shot"><img src="img/atlas-pleksus.jpg" width="550" height="550" loading="lazy" alt="Brakiyal pleksus 3B anatomi atlası"><p>3B anatomi atlası: katmanları soy, yapıya dokun; başlangıç, yapışma, sinir, işlev ve blokla ilişkisi açılır.</p></figure>
+    <figure class="shot"><img src="img/atlas-kesit.jpg" width="420" height="291" loading="lazy" alt="Kostoklaviküler aralığın enine kesit şeması"><p>Aynı modelden enine kesit: kostoklaviküler aralıkta kordlar ve lokal anestezik yeri.</p></figure>
+  </div>
+  <p class="small">Görüntüler uygulamanın kendi ekranlarıdır. Şematik modeldir; gerçek hasta görüntüsü değildir.</p>
+</div></section>
+
+<section><div class="w">
   <h2>Nasıl kullanılır?</h2>
   <div class="steps">
     <div class="step"><h3>Cerrahiyi seç</h3><p>Bölgeye ya da ada göre ara.</p></div>
     <div class="step"><h3>Seçenekleri karşılaştır</h3><p>Önerilen blokları, kanıt düzeyini ve notları incele.</p></div>
-    <div class="step"><h3>Bloğu gözden geçir</h3><p>Çizim, USG animasyonu, doz ve güvenlik bilgisine bak.</p></div>
+    <div class="step"><h3>Bloğu gözden geçir</h3><p>Çizim, USG ve 3B robotik animasyon, anatomi atlası, doz ve güvenlik bilgisine bak.</p></div>
   </div>
 </div></section>
 
@@ -133,7 +164,7 @@ a:active,button:active,summary:active{opacity:.85}
 </div></footer>
 <script>
 (function(){
-var T={"Ücretsiz kullan": "Use it free", "Ücretsiz · Kayıt gerekmez · İnternetsiz çalışır": "Free · No sign-up · Works offline", "Ücretli mi?": "Does it cost anything?", "Hayır. BlokNavi ücretsizdir; kayıt, üyelik veya kredi kartı gerekmez.": "No. BlokNavi is free; no sign-up, membership or credit card needed.", "Uygulamayı aç": "Open the app", "Doğru cerrahi için doğru blok,<br>aynı ekranda.": "The right block for the right surgery,<br>on one screen.", "BlokNavi; cerrahiye göre rejyonel blok seçeneklerini, kanıt düzeyini, doz ve güvenlik bilgisini ve ultrason üzerinde animasyonlu blok çizimlerini bir arada sunan bir karar destek rehberidir.": "BlokNavi is a decision-support guide that brings together procedure-specific regional block options, levels of evidence, dosing and safety information, and animated block drawings on ultrasound.", "cerrahi girişim": "surgical procedures", "blok çizimi": "block drawings", "internetsiz çalışır": "works offline", "Neler var?": "What's inside?", "Karar rehberi": "Decision guide", "Cerrahiyi seç; önerilen, seçenek olabilecek ve önerilmeyen blokları kanıt düzeyiyle birlikte gör.": "Pick a procedure and see recommended, optional and not-recommended blocks with their level of evidence.", "Ultrason animasyonu": "Ultrasound animation", "Her blok için kesit çizimi ve USG görüntüsü üzerinde iğne ile lokal anestezik yayılım animasyonu.": "For every block: a cross-section drawing and an animation of needle and local anesthetic spread on the ultrasound image.", "Doz sekmesi": "Dosing tab", "Lokal anesteziklerin maksimum dozları, ürün bilgisi ve kılavuz kaynaklarıyla.": "Maximum doses of local anesthetics, with product labels and guideline sources.", "Güvenlik": "Safety", "LAST, antitrombotik ilaçlar ve eşlik eden hastalıklarda dikkat edilecekler, ayrı sekmede.": "LAST, antithrombotic drugs and comorbidity considerations, in a separate tab.", "Kaynaklı içerik": "Referenced content", "PROSPECT, ASRA, ESRA önerileri ve PubMed yayınları; her öneride kaynak bağlantısı.": "PROSPECT, ASRA and ESRA recommendations and PubMed publications, with a source link for every recommendation.", "Çevrimdışı": "Offline", "Ana ekrana ekle; ameliyathanede internet olmasa da çalışır.": "Add it to your home screen; it works in the OR even without internet.", "Nasıl kullanılır?": "How it works", "Cerrahiyi seç": "Choose the procedure", "Bölgeye ya da ada göre ara.": "Search by region or name.", "Seçenekleri karşılaştır": "Compare the options", "Önerilen blokları, kanıt düzeyini ve notları incele.": "Review recommended blocks, evidence level and notes.", "Bloğu gözden geçir": "Review the block", "Çizim, USG animasyonu, doz ve güvenlik bilgisine bak.": "Check the drawing, ultrasound animation, dosing and safety information.", "Sık sorulan sorular": "Frequently asked questions", "İnternet olmadan çalışır mı?": "Does it work without internet?", "Evet. Uygulamayı ana ekrana ekledikten sonra internetsiz kullanabilirsin.": "Yes. Once added to your home screen, you can use it offline.", "İçerik nereden geliyor?": "Where does the content come from?", "PROSPECT, ASRA, ESRA önerileri, ilaç ürün bilgileri ve hakemli yayınlardan. Her önerinin yanında kaynağı yer alır.": "From PROSPECT, ASRA and ESRA recommendations, drug product labels and peer-reviewed publications. Each recommendation shows its source.", "Hangi cihazlarda kullanabilirim?": "Which devices can I use?", "Güncel tarayıcısı olan her telefon, tablet ve bilgisayarda.": "Any phone, tablet or computer with an up-to-date browser.", "Uygulama hangi dilde?": "What language is the app in?", "<b>Önemli:</b> BlokNavi bir karar destek ve eğitim aracıdır; klinik değerlendirmenin, kurum protokollerinin ve hekim kararının yerini tutmaz. Doz ve teknik bilgileri uygulamadan önce güncel kaynaklarla doğrulayın.": "<b>Important:</b> BlokNavi is a decision-support and educational tool; it does not replace clinical judgment, institutional protocols or the physician's decision. Verify dosing and technical details against current sources before use.", "Gizlilik": "Privacy", "İletişim": "Contact", "Ücretsiz ve hekim katkısıyla gelişir": "Free, and improved by physicians", "BlokNavi'yi ücretsiz sunuyoruz. Her öneri kaynağına bağlı; yanlış veya eskimiş bir bilgi görürsen uygulamadaki \"Bu içerikte hata bildir\" düğmesiyle ya da <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a> adresine yazarak bildir; kontrol edip güncelleriz.": "BlokNavi is free. Every recommendation links to its source; if you spot something wrong or outdated, report it with the \"Report an error\" button in the app or by writing to <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a>, and we will check and update it.", "Soru, öneri veya hata bildirimi için: <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a>": "Questions, suggestions or error reports: <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a>"};
+var T={"Ücretsiz kullan": "Use it free", "Ücretsiz · Kayıt gerekmez · İnternetsiz çalışır": "Free · No sign-up · Works offline", "Ücretli mi?": "Does it cost anything?", "Hayır. BlokNavi ücretsizdir; kayıt, üyelik veya kredi kartı gerekmez.": "No. BlokNavi is free; no sign-up, membership or credit card needed.", "Uygulamayı aç": "Open the app", "Doğru cerrahi için doğru blok,<br>aynı ekranda.": "The right block for the right surgery,<br>on one screen.", "BlokNavi; cerrahiye göre rejyonel blok seçeneklerini, kanıt düzeyini, doz ve güvenlik bilgisini ve ultrason üzerinde animasyonlu blok çizimlerini bir arada sunan bir karar destek rehberidir.": "BlokNavi is a decision-support guide that brings together procedure-specific regional block options, levels of evidence, dosing and safety information, and animated block drawings on ultrasound.", "cerrahi girişim": "surgical procedures", "blok çizimi": "block drawings", "internetsiz çalışır": "works offline", "Neler var?": "What's inside?", "Karar rehberi": "Decision guide", "Cerrahiyi seç; önerilen, seçenek olabilecek ve önerilmeyen blokları kanıt düzeyiyle birlikte gör.": "Pick a procedure and see recommended, optional and not-recommended blocks with their level of evidence.", "Ultrason animasyonu": "Ultrasound animation", "Her blok için kesit çizimi ve USG görüntüsü üzerinde iğne ile lokal anestezik yayılım animasyonu.": "For every block: a cross-section drawing and an animation of needle and local anesthetic spread on the ultrasound image.", "Doz sekmesi": "Dosing tab", "Lokal anesteziklerin maksimum dozları, ürün bilgisi ve kılavuz kaynaklarıyla.": "Maximum doses of local anesthetics, with product labels and guideline sources.", "Güvenlik": "Safety", "LAST, antitrombotik ilaçlar ve eşlik eden hastalıklarda dikkat edilecekler, ayrı sekmede.": "LAST, antithrombotic drugs and comorbidity considerations, in a separate tab.", "Kaynaklı içerik": "Referenced content", "PROSPECT, ASRA, ESRA önerileri ve PubMed yayınları; her öneride kaynak bağlantısı.": "PROSPECT, ASRA and ESRA recommendations and PubMed publications, with a source link for every recommendation.", "Çevrimdışı": "Offline", "Ana ekrana ekle; ameliyathanede internet olmasa da çalışır.": "Add it to your home screen; it works in the OR even without internet.", "Nasıl kullanılır?": "How it works", "Cerrahiyi seç": "Choose the procedure", "Bölgeye ya da ada göre ara.": "Search by region or name.", "Seçenekleri karşılaştır": "Compare the options", "Önerilen blokları, kanıt düzeyini ve notları incele.": "Review recommended blocks, evidence level and notes.", "Bloğu gözden geçir": "Review the block", "Sık sorulan sorular": "Frequently asked questions", "İnternet olmadan çalışır mı?": "Does it work without internet?", "Evet. Uygulamayı ana ekrana ekledikten sonra internetsiz kullanabilirsin.": "Yes. Once added to your home screen, you can use it offline.", "İçerik nereden geliyor?": "Where does the content come from?", "PROSPECT, ASRA, ESRA önerileri, ilaç ürün bilgileri ve hakemli yayınlardan. Her önerinin yanında kaynağı yer alır.": "From PROSPECT, ASRA and ESRA recommendations, drug product labels and peer-reviewed publications. Each recommendation shows its source.", "Hangi cihazlarda kullanabilirim?": "Which devices can I use?", "Güncel tarayıcısı olan her telefon, tablet ve bilgisayarda.": "Any phone, tablet or computer with an up-to-date browser.", "Uygulama hangi dilde?": "What language is the app in?", "<b>Önemli:</b> BlokNavi bir karar destek ve eğitim aracıdır; klinik değerlendirmenin, kurum protokollerinin ve hekim kararının yerini tutmaz. Doz ve teknik bilgileri uygulamadan önce güncel kaynaklarla doğrulayın.": "<b>Important:</b> BlokNavi is a decision-support and educational tool; it does not replace clinical judgment, institutional protocols or the physician's decision. Verify dosing and technical details against current sources before use.", "Gizlilik": "Privacy", "İletişim": "Contact", "Ücretsiz ve hekim katkısıyla gelişir": "Free, and improved by physicians", "BlokNavi'yi ücretsiz sunuyoruz. Her öneri kaynağına bağlı; yanlış veya eskimiş bir bilgi görürsen uygulamadaki \"Bu içerikte hata bildir\" düğmesiyle ya da <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a> adresine yazarak bildir; kontrol edip güncelleriz.": "BlokNavi is free. Every recommendation links to its source; if you spot something wrong or outdated, report it with the \"Report an error\" button in the app or by writing to <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a>, and we will check and update it.", "Soru, öneri veya hata bildirimi için: <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a>": "Questions, suggestions or error reports: <a href=\"mailto:info@bloknavi.com?subject=BlokNavi%20-%20Geri%20bildirim\">info@bloknavi.com</a>", "Çizim, USG ve 3B robotik animasyon, anatomi atlası, doz ve güvenlik bilgisine bak.": "Look at the drawing, ultrasound and 3D robotic animation, anatomy atlas, dose and safety information.", "3B robotik animasyon": "3D robotic animation", "Her blokta hasta pozisyonu, prob yeri, iğne ilerleyişi ve lokal anestezik yayılımı gövde modeli üzerinde adım adım.": "For every block, patient position, probe placement, needle advance and local anaesthetic spread step by step on a body model.", "3B anatomi atlası": "3D anatomy atlas", "Gövde duvarı, alt ve üst ekstremite, kalça ve brakiyal pleksus: katmanları soy, kas ve sinirlere dokun, enine kesiti aç.": "Trunk wall, lower and upper limb, hip and brachial plexus: peel the layers, tap muscles and nerves, open the cross-section.", "3B ve ultrason yan yana": "3D and ultrasound side by side", "Prob ve iğne 3B'de ilerlerken aynı anda ultrason çiziminde iğne ve lokal anestezik görünür; katmanlar vücudun içinde açılır.": "As the probe and needle move in 3D, the needle and local anaesthetic appear on the ultrasound drawing at the same time; anatomy layers open inside the body.", "3B robotik animasyon ve anatomi atlası": "3D robotic animation and anatomy atlas", "Adduktör kanal bloğu: solda 3B robotik prob ve iğne, vücudun içinde kas, sinir ve damar katmanları; sağda eşzamanlı ultrason çizimi.": "Adductor canal block: on the left the 3D robotic probe and needle with muscle, nerve and vessel layers inside the body; on the right the synchronised ultrasound drawing.", "İnterskalen blok: hasta pozisyonu, prob yeri ve C5–C6 kökleri çevresinde lokal anestezik.": "Interscalene block: patient position, probe placement and local anaesthetic around the C5–C6 roots.", "3B anatomi atlası: katmanları soy, yapıya dokun; başlangıç, yapışma, sinir, işlev ve blokla ilişkisi açılır.": "3D anatomy atlas: peel the layers and tap a structure to see its origin, insertion, nerve, action and relation to blocks.", "Aynı modelden enine kesit: kostoklaviküler aralıkta kordlar ve lokal anestezik yeri.": "Cross-section from the same model: the cords and the local anaesthetic site in the costoclavicular space.", "Görüntüler uygulamanın kendi ekranlarıdır. Şematik modeldir; gerçek hasta görüntüsü değildir.": "Images are the app's own screens. Schematic model; not real patient images."};
 var sel='h1,h2,h3,p,a,span,li,summary,.note,.warn';
 function apply(l){
   document.documentElement.lang=l;
