@@ -63,6 +63,8 @@ var SRC = {
   vasques19: { a: 'Vasques F ve ark. Minerva Anestesiol 2019;85:15-20', d: '10.23736/S0375-9393.18.12479-5' },
   dost25: { a: 'Dost B ve ark. Minerva Anestesiol 2025;91:564-72', d: '10.23736/S0375-9393.25.18771-3' },
   caglar25: { a: 'Caglar O ve ark. Ir J Med Sci 2025;194:2377-82', d: '10.1007/s11845-025-04088-y' },
+  chin17: { a: 'Chin KJ ve ark. Reg Anesth Pain Med 2017;42:133-83', d: '10.1097/AAP.0000000000000545' },
+  rozen08: { a: 'Rozen WM ve ark. Clin Anat 2008;21:325-33', d: '10.1002/ca.20621' },
   asia: { a: 'ASIA/ISCoS – ISNCSCI (anahtar kaslar / key muscles)', u: 'https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/' }
 };
 function srcHtml(k) {
@@ -1257,3 +1259,6 @@ function build(S) {
   }
   S.raf = requestAnimationFrame(loop);
 }
+
+/* Atlas modülü (atlas3d.js) için ortak yardımcılar */
+export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock };

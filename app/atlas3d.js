@@ -1,0 +1,328 @@
+/* BlokNavi – 3B anatomi atlası (karın duvarı pilotu)
+   Kendi şematik modelimiz: katman katman diseksiyon, kas işlevi, kompartman/plan, sinir seyri ve enine kesit.
+   Gövde yüzeyi anat3d.js içindeki surf() ile aynıdır; katmanlar yüzeyden içe doğru ofsetle çizilir.
+   Kaynaklar: Rozen 2008 (sinir seyri), Chin 2017 (karın duvarı blokları), standart anatomi (Gray's Anatomy for Students). */
+import { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, openBlock } from './anat3d.js';
+
+var EN = L === 'en';
+function tx(tr, en) { return EN ? en : tr; }
+
+/* ---------- Katmanlar (sağ taraf açıları negatif; sol tarafa aynalanır) ---------- */
+/* seg: [th0, th1, tip]  tip m = kas, a = aponeuroz ; off: yüzeyden içe derinlik (m) */
+var LAY = [
+  { k: 'skin', n: { tr: 'Deri', en: 'Skin' } },
+  { k: 'fat', n: { tr: 'Cilt altı yağ (Camper/Scarpa)', en: 'Subcutaneous fat (Camper/Scarpa)' }, off: 0.004, y: [0.885, 1.235], seg: [[-178, 0, 'f']], col: 0xf0cf7a, op: 0.55 },
+  { k: 'eo', n: { tr: 'Dış oblik kas', en: 'External oblique' }, off: 0.009, y: [0.90, 1.215], seg: [[-150, -17, 'm'], [-17, -0.5, 'a']], col: 0xb4473f, fib: [1, -1] },
+  { k: 'ra', n: { tr: 'Rektus abdominis', en: 'Rectus abdominis' }, off: 0.0125, y: [0.895, 1.225], seg: [[-13, -2, 'm']], col: 0xa63a35, fib: [0, 1], thick: 1 },
+  { k: 'io', n: { tr: 'İç oblik kas', en: 'Internal oblique' }, off: 0.0145, y: [0.905, 1.18], seg: [[-145, -18, 'm'], [-18, -0.5, 'a']], col: 0xc2594d, fib: [1, 1] },
+  { k: 'ta', n: { tr: 'Transversus abdominis', en: 'Transversus abdominis' }, off: 0.0195, y: [0.91, 1.19], seg: [[-152, -126, 'a'], [-126, -22, 'm'], [-22, -0.5, 'a']], col: 0xcf6b5c, fib: [1, 0] },
+  { k: 'tf', n: { tr: 'Transversalis fasya', en: 'Transversalis fascia' }, off: 0.0225, y: [0.90, 1.20], seg: [[-162, -0.5, 'fs']], col: 0xf4f4f0, op: 0.5 },
+  { k: 'per', n: { tr: 'Periton', en: 'Peritoneum' }, off: 0.0255, y: [0.90, 1.20], seg: [[-150, -0.5, 'p']], col: 0xe7b3b3, op: 0.35 },
+  { k: 'esm', n: { tr: 'Erector spinae', en: 'Erector spinae' }, off: 0.008, y: [0.97, 1.32], seg: [[-178, -158, 'm']], col: 0xa8413a, fib: [0, 1] },
+  { k: 'ql', n: { tr: 'Kuadratus lumborum', en: 'Quadratus lumborum' }, off: 0.034, y: [1.0, 1.19], seg: [[-157, -138, 'm']], col: 0x9c3e38, fib: [0, 1] }
+];
+var RISE = { fat: 1, eo: 1, io: 1, ta: 1, tf: 1, per: 1 }; /* arkada kaburgalar boyunca katmanlar yukarı uzanır */
+var GROUPS = [
+  { k: 'skin', n: { tr: 'Deri', en: 'Skin' }, ls: ['skin'] },
+  { k: 'fat', n: { tr: 'Yağ', en: 'Fat' }, ls: ['fat'] },
+  { k: 'eo', n: { tr: 'Dış oblik', en: 'Ext. oblique' }, ls: ['eo'] },
+  { k: 'ra', n: { tr: 'Rektus', en: 'Rectus' }, ls: ['ra'] },
+  { k: 'io', n: { tr: 'İç oblik', en: 'Int. oblique' }, ls: ['io'] },
+  { k: 'ta', n: { tr: 'Transversus', en: 'Transversus' }, ls: ['ta'] },
+  { k: 'tf', n: { tr: 'Transversalis f.', en: 'Transversalis f.' }, ls: ['tf'] },
+  { k: 'per', n: { tr: 'Periton', en: 'Peritoneum' }, ls: ['per'] },
+  { k: 'post', n: { tr: 'Sırt kasları, QL', en: 'Back muscles, QL' }, ls: ['esm', 'ql'] },
+  { k: 'nv', n: { tr: 'Sinirler', en: 'Nerves' }, ls: ['nv'] },
+  { k: 'bone', n: { tr: 'Kemik', en: 'Bone' }, ls: ['bone'] },
+  { k: 'art', n: { tr: 'Arter', en: 'Artery' }, ls: ['art'] }
+];
+/* Diseksiyon sırası: yüzeyden derine */
+var PEEL = ['skin', 'fat', 'eo', 'ra', 'io', 'ta', 'tf', 'per'];
+
+/* ---------- Yapı bilgileri ---------- */
+var GRAY = { tr: 'Standart anatomi (Gray\'s Anatomy for Students, 4. baskı)', en: 'Standard anatomy (Gray\'s Anatomy for Students, 4th ed.)' };
+var INFO = {
+  skin: { o: null, d: { tr: 'Karın derisi segmenter olarak T6–L1 sinirlerinin ön ve lateral kutanöz dallarından innerve olur: ksifoid T6, umbilikus T10, kasık L1.', en: 'Abdominal skin is supplied segmentally by the anterior and lateral cutaneous branches of T6–L1: xiphoid T6, umbilicus T10, groin L1.' }, s: ['rozen08'] },
+  fat: { d: { tr: 'Yüzeyel yağlı (Camper) ve derin membranöz (Scarpa) katman. Kalınlığı USG\'de derinliği belirler; bloklar bu katmanın altında yapılır.', en: 'Superficial fatty (Camper) and deep membranous (Scarpa) layers. Its thickness sets the depth on ultrasound; the blocks lie beneath it.' } },
+  eo: { org: { tr: '5.–12. kaburgaların dış yüzü', en: 'External surfaces of ribs 5–12' }, ins: { tr: 'Linea alba, pubik tüberkül, iliak kristanın ön yarısı (alt kenarı inguinal ligamanı oluşturur)', en: 'Linea alba, pubic tubercle, anterior half of the iliac crest (its lower border forms the inguinal ligament)' }, inn: { tr: 'T7–T11 torakoabdominal sinirler ve subkostal sinir (T12)', en: 'T7–T11 thoracoabdominal nerves and subcostal nerve (T12)' }, act: { tr: 'Karın içeriğini sıkıştırır; iki taraflı kasılınca gövdeyi öne büker; tek taraflı kasılınca gövdeyi karşı tarafa döndürür ve aynı tarafa yan büker.', en: 'Compresses the abdominal contents; bilaterally flexes the trunk; unilaterally rotates the trunk to the opposite side and bends it to the same side.' }, fibTx: { tr: 'Lifler aşağı ve içe ("eller cepte" yönü).', en: 'Fibres run downwards and medially ("hands in pockets").' }, blk: { tr: 'TAP ve EOI bloklarında en yüzeyel kas katmanıdır; EOI bloğu bu kasın altına yapılır.', en: 'The most superficial muscle layer in TAP and EOI blocks; the EOI block is placed beneath this muscle.' } },
+  io: { org: { tr: 'Torakolomber fasya, iliak kristanın ön 2/3\'ü, inguinal ligamanın lateral yarısı', en: 'Thoracolumbar fascia, anterior two-thirds of the iliac crest, lateral half of the inguinal ligament' }, ins: { tr: '10.–12. kaburgaların alt kenarı, linea alba, konjoint tendonla pubik krista', en: 'Inferior borders of ribs 10–12, linea alba, pubic crest via the conjoint tendon' }, inn: { tr: 'T7–T12, L1 (iliohipogastrik ve ilioinguinal)', en: 'T7–T12, L1 (iliohypogastric and ilioinguinal)' }, act: { tr: 'Karın içeriğini sıkıştırır; gövdeyi öne büker; tek taraflı kasılınca gövdeyi aynı tarafa döndürür.', en: 'Compresses the abdominal contents; flexes the trunk; unilaterally rotates the trunk to the same side.' }, fibTx: { tr: 'Lifler yukarı ve içe; dış oblik liflerine dik.', en: 'Fibres run upwards and medially, perpendicular to the external oblique.' }, blk: { tr: 'TAP planı bu kasın altındadır (iç oblik ile transversus arası). İliohipogastrik ve ilioinguinal sinirler SİAS\'in medialinde bu kası deler.', en: 'The TAP plane lies beneath this muscle (between internal oblique and transversus). The iliohypogastric and ilioinguinal nerves pierce it medial to the ASIS.' } },
+  ta: { org: { tr: '7.–12. kosta kıkırdaklarının iç yüzü, torakolomber fasya, iliak krista, inguinal ligamanın lateral 1/3\'ü', en: 'Internal surfaces of costal cartilages 7–12, thoracolumbar fascia, iliac crest, lateral third of the inguinal ligament' }, ins: { tr: 'Linea alba, konjoint tendonla pubik krista', en: 'Linea alba, pubic crest via the conjoint tendon' }, inn: { tr: 'T7–T12, L1', en: 'T7–T12, L1' }, act: { tr: 'Karın içeriğini sıkıştırır, karın içi basıncı artırır (öksürük, ıkınma); gövdeyi hareket ettirmez, korse gibi sarar.', en: 'Compresses the abdominal contents and raises intra-abdominal pressure (cough, straining); it does not move the trunk but wraps it like a corset.' }, fibTx: { tr: 'Lifler yataydır.', en: 'Fibres are horizontal.' }, blk: { tr: 'Arkada kas sonlanıp aponeuroza döner ve torakolomber fasyaya katılır. TFPB\'de iğne ucu kasın bittiği bu uca getirilir; LA kasın ucundan itibaren TA aponeurozu ile transversalis fasya arasına verilir. Önde rektus kılıfının arka yaprağına katılır.', en: 'Posteriorly the muscle ends and becomes aponeurosis, joining the thoracolumbar fascia. In TFPB the needle tip is brought to this end of the muscle; LA is given from the muscle\'s end between the TA aponeurosis and the transversalis fascia. Anteriorly it joins the posterior layer of the rectus sheath.' } },
+  ra: { org: { tr: 'Pubik simfiz ve pubik krista', en: 'Pubic symphysis and pubic crest' }, ins: { tr: 'Ksifoid çıkıntı ve 5.–7. kosta kıkırdakları', en: 'Xiphoid process and costal cartilages 5–7' }, inn: { tr: 'T6–L1 segmentleri (L1\'den sabit bir dal)', en: 'Segments T6–L1 (a constant branch from L1)' }, act: { tr: 'Gövdeyi öne büker (fleksiyon), pelvisi stabilize eder, karın içeriğini sıkıştırır.', en: 'Flexes the trunk, stabilises the pelvis and compresses the abdominal contents.' }, fibTx: { tr: 'Lifler dikeydir; üç tendinöz kesi ile bölünür.', en: 'Fibres are vertical, divided by three tendinous intersections.' }, blk: { tr: 'Rektus kılıf bloğunda LA kas ile arka kılıf arasına verilir; ön kutanöz dallar burada kılıfa girer. Arkuat hattın altında arka kılıf yoktur, yalnız transversalis fasya kalır.', en: 'In the rectus sheath block LA is given between the muscle and the posterior sheath, where the anterior cutaneous branches enter. Below the arcuate line there is no posterior sheath, only the transversalis fascia.' }, s: ['rozen08'] },
+  tf: { d: { tr: 'Transversus abdominisin derin yüzünü örten ince fasya (kadavrada 0,1–0,2 mm). Arkada QL\'nin önünden geçer. TFPB ve QL3\'te LA bu fasyanın çevresinde yayılır; LA büyük olasılıkla retroperitoneal aralıktan fasyayı geçerek T12–L1 sinirlerine ulaşır.', en: 'A thin fascia covering the deep surface of transversus abdominis (0.1–0.2 mm in cadavers). Posteriorly it passes in front of QL. In TFPB and QL3 local anaesthetic spreads around this fascia; it most likely reaches the T12–L1 nerves by crossing it from the retroperitoneal space.' }, s: ['vasques19', 'chin17'] },
+  per: { d: { tr: 'Parietal periton somatik olarak karın duvarı sinirlerinden (T6–L1) innerve olur; visseral periton otonomiktir. Karın duvarı blokları visseral ağrıyı engellemez.', en: 'The parietal peritoneum is supplied somatically by the abdominal wall nerves (T6–L1); the visceral peritoneum is autonomic. Abdominal wall blocks do not prevent visceral pain.' }, s: ['chin17'] },
+  esm: { org: { tr: 'Sakrum, iliak krista, lomber ve torasik spinöz çıkıntılar', en: 'Sacrum, iliac crest, lumbar and thoracic spinous processes' }, ins: { tr: 'Kaburgalar, transvers ve spinöz çıkıntılar, oksiput', en: 'Ribs, transverse and spinous processes, occiput' }, inn: { tr: 'Spinal sinirlerin dorsal dalları', en: 'Dorsal rami of the spinal nerves' }, act: { tr: 'Omurgayı ekstansiyona getirir ve postürü korur.', en: 'Extends the spine and maintains posture.' }, fibTx: { tr: 'Lifler dikeydir.', en: 'Fibres are vertical.' }, blk: { tr: 'ESP bloğunda LA bu kasın derinine, transvers çıkıntı üzerine verilir.', en: 'In the ESP block local anaesthetic is given deep to this muscle, on the transverse process.' } },
+  ql: { org: { tr: 'İliak krista ve iliolomber ligaman', en: 'Iliac crest and iliolumbar ligament' }, ins: { tr: '12. kaburga ve L1–L4 transvers çıkıntıları', en: '12th rib and L1–L4 transverse processes' }, inn: { tr: 'T12–L4 ventral dalları', en: 'Ventral rami T12–L4' }, act: { tr: 'Gövdeyi aynı tarafa yan büker; inspirasyonda 12. kaburgayı sabitler; iki taraflı kasılınca lomber ekstansiyona yardım eder.', en: 'Bends the trunk to the same side, fixes the 12th rib during inspiration and assists lumbar extension bilaterally.' }, fibTx: { tr: 'Lifler dikey-oblik.', en: 'Fibres are vertical to oblique.' }, blk: { tr: 'QL1 kasın lateraline (TA aponeurozunun ucuna), QL2 arkasına, QL3 (transmüsküler) kas ile psoas arasına yapılır.', en: 'QL1 is placed lateral to the muscle (at the end of the TA aponeurosis), QL2 behind it and QL3 (transmuscular) between it and psoas.' }, s: ['chin17'] },
+  nv: { d: { tr: 'T7–T11 torakoabdominal sinirler interkostal aralıktan çıkıp iç oblik ile transversus arasındaki TAP planında öne ilerler, rektus kılıfına girer ve ön kutanöz dal verir. Orta aksiller hat civarında lateral kutanöz dal verir (orta aksiller TAP bloğu bu dalları çoğu zaman kaçırır). Sinirler TAP planında birbirleriyle geniş bağlantı yapar; umbilikus her zaman T10 dalı alır. İliohipogastrik ve ilioinguinal sinirler (L1) iliak kristanın üstünde TA\'yı deler, SİAS\'in medialinde iç obliği deler.', en: 'The T7–T11 thoracoabdominal nerves leave the intercostal spaces, run forward in the TAP plane between internal oblique and transversus, enter the rectus sheath and give anterior cutaneous branches. Around the mid-axillary line they give lateral cutaneous branches (often missed by a mid-axillary TAP block). The nerves communicate widely within the TAP plane; the umbilicus always receives a T10 branch. The iliohypogastric and ilioinguinal nerves (L1) pierce TA above the iliac crest and internal oblique medial to the ASIS.' }, s: ['rozen08', 'chin17'] },
+  bone: { d: { tr: 'Kosta kenarı (7.–10. kıkırdaklar), iliak krista, SİAS, pubik tüberkül ve inguinal ligaman: karın duvarı bloklarının yüzey işaretleri.', en: 'Costal margin (cartilages 7–10), iliac crest, ASIS, pubic tubercle and inguinal ligament: the surface landmarks of abdominal wall blocks.' } },
+  art: { d: { tr: 'Derin inferior epigastrik arter rektus kasının arkasında yukarı çıkar ve süperior epigastrik arterle birleşir; rektus kılıf bloğunda iğne bu arterden uzak tutulur. Derin sirkumfleks iliak arter TAP planında iliak kristaya paralel seyreder.', en: 'The deep inferior epigastric artery ascends behind the rectus muscle and joins the superior epigastric artery; the needle is kept away from it in the rectus sheath block. The deep circumflex iliac artery runs in the TAP plane parallel to the iliac crest.' }, s: ['rozen08'] }
+};
+
+/* Blok planları: LA nerede açılır (3B ve kesitte yeşil) */
+var BLOCKS = {
+  tap: { n: { tr: 'TAP (lateral)', en: 'TAP (lateral)' }, th: [-112, -72], off: 0.017, y: [0.985, 1.06], d: { tr: 'LA iç oblik ile transversus abdominis arasında (TAP planı), orta aksiller hatta açılır; T10–T12 ön dalları, lateral kutanöz dalları çoğu zaman korur.', en: 'LA opens between internal oblique and transversus abdominis (TAP plane) at the mid-axillary line; anterior branches of T10–T12, often sparing the lateral cutaneous branches.' } },
+  rsb: { n: { tr: 'Rektus kılıf', en: 'Rectus sheath' }, th: [-12, -4], off: 0.0205, y: [1.0, 1.075], d: { tr: 'LA rektus kası ile arka rektus kılıfı arasında; ön kutanöz dallar (orta hat).', en: 'LA between the rectus muscle and the posterior rectus sheath; anterior cutaneous branches (midline).' } },
+  tfpb: { n: { tr: 'TFPB', en: 'TFPB' }, th: [-136, -120], off: 0.0212, y: [1.005, 1.065], d: { tr: 'İğne ucu transversus abdominis kasının bittiği uca getirilir; LA kasın ucundan itibaren TA aponeurozu ile transversalis fasya arasında açılır (T12–L1).', en: 'The needle tip is brought to the end of transversus abdominis; LA opens from the muscle\'s end between the TA aponeurosis and the transversalis fascia (T12–L1).' } },
+  ql1: { n: { tr: 'QL1', en: 'QL1' }, th: [-142, -134], off: 0.03, y: [1.02, 1.10], d: { tr: 'LA QL\'nin lateral kenarında, TA aponeurozunun ucunda.', en: 'LA at the lateral border of QL, at the end of the TA aponeurosis.' } },
+  ql2: { n: { tr: 'QL2', en: 'QL2' }, th: [-158, -146], off: 0.027, y: [1.02, 1.12], d: { tr: 'LA QL\'nin arka yüzünde, torakolomber fasyada.', en: 'LA on the posterior surface of QL, in the thoracolumbar fascia.' } },
+  ql3: { n: { tr: 'QL3', en: 'QL3' }, th: [-158, -146], off: 0.043, y: [1.02, 1.12], d: { tr: 'LA QL ile psoas arasında (transmüsküler).', en: 'LA between QL and psoas (transmuscular).' } },
+  ii: { n: { tr: 'İİ/İH', en: 'II/IH' }, th: [-56, -40], off: 0.017, y: [0.94, 0.975], d: { tr: 'LA SİAS\'in medialinde iç oblik ile transversus arasında; iliohipogastrik ve ilioinguinal sinirler (L1).', en: 'LA medial to the ASIS between internal oblique and transversus; iliohypogastric and ilioinguinal nerves (L1).' } }
+};
+var BLK3D = { tap: 'tap', rsb: 'rsb', tfpb: 'tfpb', ql1: 'ql1', ql2: 'ql2', ql3: 'ql3', ii: 'ii' };
+
+/* Sinir seyri: ön (DA) ve arka (DP) seviye orta noktaları */
+var NV = [['T7', 1.17, 1.318], ['T8', 1.13, 1.293], ['T9', 1.088, 1.265], ['T10', 1.04, 1.235], ['T11', 0.992, 1.205], ['T12', 0.95, 1.175]];
+
+var CSSA = '.atl-ch{display:flex;flex-wrap:wrap;gap:6px}.atl-ch button{min-height:44px}.atl-row{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap}.atl-row label{font-size:14px}.atl-row input[type=range]{flex:1;min-width:140px;height:44px}' +
+  '.atl-sec svg{width:100%;height:auto;background:#10181c;border-radius:10px}.atl-sec text{font:12px system-ui,sans-serif;fill:#eef3f5}.atl-tbl{width:100%;border-collapse:collapse;margin:4px 0 8px}.atl-tbl th{text-align:left;color:#9fe0ea;font-weight:600;padding:4px 8px 4px 0;vertical-align:top;width:32%}.atl-tbl td{padding:4px 0}' +
+  '.atl-note{font-size:13px;color:#a9b8bf}';
+
+var AS = null;
+export function openAtlas(key, blk) {
+  closeAtlas();
+  if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
+  if (!document.getElementById('atl-css')) { var s2 = document.createElement('style'); s2.id = 'atl-css'; s2.textContent = CSSA; document.head.appendChild(s2); }
+  var title = tx('3B atlas: karın duvarı katmanları', '3D atlas: abdominal wall layers');
+  var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
+  ov.innerHTML = '<div class="a3d-hd"><h2>' + esc(title) + '</h2><button type="button" class="a3d-x" aria-label="' + tx('Kapat', 'Close') + '">×</button></div><div class="a3d-cv"></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
+  document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+  AS = { ov: ov, onkey: function (e) { if (e.key === 'Escape') closeAtlas(); } };
+  ov.querySelector('.a3d-x').onclick = closeAtlas; document.addEventListener('keydown', AS.onkey); ov.querySelector('.a3d-x').focus();
+  try { buildAtlas(AS, blk); } catch (e) { ov.querySelector('.a3d-cv').innerHTML = '<p class="a3d-err">' + tx('3B görünüm bu cihazda başlatılamadı.', '3D view could not be started on this device.') + '</p>'; console.warn(e); }
+}
+export function closeAtlas() {
+  if (!AS) return; var s = AS; AS = null; cancelAnimationFrame(s.raf); if (s.ro) s.ro.disconnect();
+  document.removeEventListener('keydown', s.onkey);
+  if (s.R) { s.R.dispose(); s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  s.ov.remove(); document.body.style.overflow = '';
+}
+
+function buildAtlas(S, preBlk) {
+  var cv = S.ov.querySelector('.a3d-cv'), tb = S.ov.querySelector('.a3d-tb'), inf = S.ov.querySelector('.a3d-in');
+  var R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); cv.appendChild(R.domElement); S.R = R;
+  var scene = new THREE.Scene(); S.scene = scene; var cam = new THREE.PerspectiveCamera(30, 1, 0.02, 20);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); var dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(1, 2, 2); scene.add(dl); var dl2 = new THREE.DirectionalLight(0xffffff, 0.5); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+  var body = new THREE.Group(); scene.add(body);
+  var groups = {}; function grp(k) { if (!groups[k]) { groups[k] = new THREE.Group(); body.add(groups[k]); } return groups[k]; }
+  var pick = [];
+
+  /* deri: mevcut gövde */
+  R.localClippingEnabled = true;
+  var clipBand = [new THREE.Plane(V(0, 1, 0), -1.235), new THREE.Plane(V(0, -1, 0), 0.885)];
+  var skinMat = new THREE.MeshStandardMaterial({ color: 0xe7c3a6, roughness: 0.75, clipIntersection: true });
+  buildBody().forEach(function (pt) { var m = new THREE.Mesh(pt.g, skinMat); m.userData.k = 'skin'; grp('skin').add(m); if (pt.trunk) pick.push(m); });
+
+  /* katman yamaları */
+  function patch(L0, th0, th1, tip, sd) {
+    var ny = 26, nt = Math.max(4, Math.ceil(Math.abs(th1 - th0) / 3)), pos = [], idx = [];
+    for (var j = 0; j <= ny; j++) for (var i = 0; i <= nt; i++) {
+      var thr = th0 + (th1 - th0) * i / nt, top = L0.y[1] + (RISE[L0.k] && thr < -90 ? Math.min(0.11, (-90 - thr) / 70 * 0.11) : 0), y = L0.y[0] + (top - L0.y[0]) * j / ny, th = thr * sd;
+      var off = L0.off; if (L0.thick) { var u = (i / nt - 0.5) * 2; off = L0.off - 0.003 * (1 - u * u); }
+      var p = surf(y, th, -off).p; pos.push(p.x, p.y, p.z);
+    }
+    for (var j2 = 0; j2 < ny; j2++) for (var i2 = 0; i2 < nt; i2++) { var a = j2 * (nt + 1) + i2, b = a + 1, c = a + nt + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    var col = new THREE.Color(L0.col); if (tip === 'a') col.lerp(new THREE.Color(0xf3eee4), 0.72);
+    var m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, roughness: tip === 'a' ? 0.4 : 0.7, side: THREE.DoubleSide, transparent: L0.op != null, opacity: L0.op != null ? L0.op : 1, depthWrite: L0.op == null }));
+    m.userData.k = L0.k; m.userData.tip = tip; grp(L0.k).add(m); pick.push(m); return m;
+  }
+  /* kas lifleri: kısa çizgi dokusu */
+  var fibLines = {};
+  function fibers(L0, th0, th1, sd) {
+    if (!L0.fib) return; var pts = [], h = L0.fib[0], v = L0.fib[1], n = Math.hypot(h, v) || 1; h /= n; v /= n;
+    for (var y = L0.y[0] + 0.012; y < L0.y[1] + 0.1; y += 0.014) for (var th = th0 + 2; th < th1 - 1; th += 4.2) { var topF = L0.y[1] + (RISE[L0.k] && th < -90 ? Math.min(0.11, (-90 - th) / 70 * 0.11) : 0); if (y > topF - 0.006) continue;
+      var r = tp(y)[0], dth = h * 0.009 / r * 180 / Math.PI, dy = v * 0.009;
+      var a = surf(y - dy, (th - dth) * sd, -L0.off + 0.0012).p, b = surf(y + dy, (th + dth) * sd, -L0.off + 0.0012).p; pts.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    var ls = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x5a1612, transparent: true, opacity: 0.55 })); grp(L0.k).add(ls);
+    (fibLines[L0.k] = fibLines[L0.k] || []).push(ls);
+  }
+  LAY.forEach(function (L0) { if (!L0.seg) return; [-1, 1].forEach(function (sd) { L0.seg.forEach(function (s) { patch(L0, s[0], s[1], s[2], sd); if (s[2] === 'm') fibers(L0, s[0], s[1], sd); }); }); });
+  /* rektus tendinöz kesileri */
+  [1.19, 1.12, 1.045].forEach(function (y) { [-1, 1].forEach(function (sd) { var pts = []; for (var th = -13; th <= -2; th += 1) pts.push(surf(y, th * sd, -0.0115).p); grp('ra').add(tubeM(pts, 0.0012, 0xf3eee4)); }); });
+
+  function tubeM(pts, r, col, op) { var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(8, pts.length * 3), r, 6, false), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, transparent: op != null, opacity: op == null ? 1 : op })); return m; }
+
+  /* sinirler */
+  function nervePath(ya, yp, sd) {
+    var pts = [];
+    for (var th = -168; th <= -4; th += 6) {
+      var post = (1 - Math.cos(th * Math.PI / 180)) / 2, w = post * post * (3 - 2 * post), y = ya + (yp - ya) * w;
+      var off = th < -150 ? 0.03 : (th < -16 ? 0.0168 : 0.0168 - (th + 16) / 12 * 0.0045); pts.push(surf(y, th * sd, -off).p);
+    }
+    return pts;
+  }
+  var nvLab = [];
+  NV.forEach(function (n) { [-1, 1].forEach(function (sd) {
+    var pts = nervePath(n[1], n[2], sd), m = tubeM(pts, 0.0016, 0xf1c40f); m.userData.k = 'nv'; grp('nv').add(m); pick.push(m);
+    /* lateral kutanöz dal */
+    var yl = n[1] + (n[2] - n[1]) * 0.5; grp('nv').add(tubeM([surf(yl, -98 * sd, -0.0168).p, surf(yl - 0.006, -94 * sd, -0.008).p, surf(yl - 0.012, -90 * sd, -0.001).p], 0.0011, 0xf1c40f));
+    /* ön kutanöz dal */
+    grp('nv').add(tubeM([surf(n[1], -5 * sd, -0.012).p, surf(n[1], -4 * sd, -0.006).p, surf(n[1], -3 * sd, -0.001).p], 0.0011, 0xf1c40f));
+    if (sd < 0 && /^(T7|T10|T12)$/.test(n[0])) nvLab.push({ p: surf(n[1], -45, -0.0168).p, t: n[0] + (n[0] === 'T12' ? tx(' subkostal', ' subcostal') : '') });
+  }); });
+  /* iliohipogastrik ve ilioinguinal */
+  [[0, tx('İliohipogastrik (L1)', 'Iliohypogastric (L1)')], [-0.016, tx('İlioinguinal (L1)', 'Ilioinguinal (L1)')]].forEach(function (q, qi) { [-1, 1].forEach(function (sd) {
+    var pts = [[1.15, -165, 0.03], [1.08, -140, 0.022], [1.01 + q[0], -110, 0.0168], [0.985 + q[0], -80, 0.0168], [0.955 + q[0], -50, 0.013], [0.925 + q[0], -25, 0.009], [0.905 + q[0] * 0.5, -10, 0.004]].map(function (a) { return surf(a[0], a[1] * sd, -a[2]).p; });
+    var m = tubeM(pts, 0.0015, 0xf5d342); m.userData.k = 'nv'; grp('nv').add(m); pick.push(m);
+    if (sd < 0) nvLab.push({ p: surf(0.95 + q[0] * 2, -38, -0.012).p, t: q[1] });
+  }); });
+
+  /* kemik işaretleri */
+  [-1, 1].forEach(function (sd) {
+    var cm = [[1.20, 0], [1.18, -14], [1.15, -30], [1.12, -50], [1.09, -75], [1.07, -100], [1.075, -120]].map(function (a) { return surf(a[0], a[1] * sd, -0.003).p; });
+    grp('bone').add(tubeM(cm, 0.0028, 0xf2ead8));
+    var ic = [[1.02, -170], [1.04, -150], [1.05, -125], [1.035, -95], [1.0, -70], [0.968, -55]].map(function (a) { return surf(a[0], a[1] * sd, -0.012).p; });
+    grp('bone').add(tubeM(ic, 0.006, 0xf2ead8));
+    var il = [[0.965, -55], [0.94, -40], [0.915, -25], [0.895, -10]].map(function (a) { return surf(a[0], a[1] * sd, -0.006).p; });
+    grp('bone').add(tubeM(il, 0.0022, 0xe8e2d4));
+    /* derin inferior epigastrik ve derin sirkumfleks iliak arter */
+    grp('art').add(tubeM([[0.90, -16], [0.96, -11], [1.03, -8], [1.10, -7], [1.19, -7]].map(function (a) { return surf(a[0], a[1] * sd, -0.021).p; }), 0.0018, 0xc0392b));
+    grp('art').add(tubeM([[0.955, -40], [0.985, -70], [1.01, -100], [1.03, -125]].map(function (a) { return surf(a[0], a[1] * sd, -0.0172).p; }), 0.0013, 0xc0392b));
+  });
+  /* omurga */
+  for (var vy = 0.96; vy < 1.32; vy += 0.04) { var vb = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 16), new THREE.MeshStandardMaterial({ color: 0xf2ead8 })); var vc = surf(vy, 180, 0).p; vb.position.set(0, vy, vc.z * 0.5); grp('bone').add(vb); }
+  grp('bone').children.forEach(function (m) { m.userData.k = 'bone'; pick.push(m); });
+  grp('art').children.forEach(function (m) { m.userData.k = 'art'; pick.push(m); });
+
+  /* blok planı (LA) */
+  var laGrp = new THREE.Group(); body.add(laGrp);
+  function showBlock(k) {
+    while (laGrp.children.length) { var c = laGrp.children.pop(); c.geometry.dispose(); }
+    if (!k || !BLOCKS[k]) return; var b = BLOCKS[k];
+    [-1, 1].forEach(function (sd) { var L0 = { k: 'la', off: b.off, y: b.y, col: 0x3fd07a, op: 0.85 }; var m = patch(L0, b.th[0], b.th[1], 'f', sd); grp('la').remove(m); laGrp.add(m); });
+  }
+
+  /* etiketler */
+  var labels = [];
+  function label(p, txt, cls, g) { var d = document.createElement('div'); d.className = 'a3d-lb' + (cls ? ' ' + cls : ''); d.textContent = txt; cv.appendChild(d); labels.push({ p: p, d: d, g: g }); }
+  label(surf(1.04, 0, 0.012).p, tx('Umbilikus (T10)', 'Umbilicus (T10)'), '', 'skin');
+  label(surf(1.08, -100, -0.006).p, tx('Kosta kenarı', 'Costal margin'), '', 'bone');
+  label(surf(0.965, -55, -0.006).p, tx('SİAS', 'ASIS'), '', 'bone');
+  label(surf(1.08, 8, -0.012).p, tx('Rektus', 'Rectus'), '', 'ra');
+  label(surf(1.12, 70, -0.009).p, tx('Dış oblik', 'Ext. oblique'), '', 'eo');
+  label(surf(1.0, 85, -0.0145).p, tx('İç oblik', 'Int. oblique'), '', 'io');
+  label(surf(1.08, 105, -0.0195).p, tx('Transversus abd.', 'Transversus abd.'), '', 'ta');
+  label(surf(1.0, 128, -0.0195).p, tx('TA kas ucu', 'End of TA muscle'), 'd', 'ta');
+  label(surf(1.10, 150, -0.034).p, 'QL', '', 'post');
+  nvLab.forEach(function (n) { label(n.p, n.t, 'd', 'nv'); });
+
+  /* görünürlük */
+  var vis = {}; GROUPS.forEach(function (g) { vis[g.k] = true; });
+  function apply() {
+    GROUPS.forEach(function (g) { g.ls.forEach(function (k) { if (groups[k]) groups[k].visible = vis[g.k]; }); });
+    skinMat.clippingPlanes = vis.skin ? null : clipBand; skinMat.needsUpdate = true; groups.skin.visible = true;
+    tbBtns.forEach(function (b) { b.setAttribute('aria-pressed', vis[b.dataset.g] ? 'true' : 'false'); });
+  }
+
+  /* ---------- araç çubuğu ---------- */
+  tb.innerHTML = '';
+  var row1 = document.createElement('div'); row1.className = 'atl-row';
+  row1.innerHTML = '<label for="atl-peel">' + tx('Diseksiyon', 'Dissection') + '</label><input id="atl-peel" type="range" min="0" max="' + PEEL.length + '" step="1" value="1" aria-valuetext="">' + '<span id="atl-peel-t" class="atl-note"></span>';
+  tb.appendChild(row1);
+  var chips = document.createElement('div'); chips.className = 'atl-ch'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', tx('Katmanlar', 'Layers')); tb.appendChild(chips);
+  var tbBtns = GROUPS.map(function (g) { var b = document.createElement('button'); b.type = 'button'; b.dataset.g = g.k; b.textContent = t(g.n); b.onclick = function () { vis[g.k] = !vis[g.k]; apply(); }; chips.appendChild(b); return b; });
+  var bRow = document.createElement('div'); bRow.className = 'atl-ch'; bRow.setAttribute('aria-label', tx('Blok planları', 'Block planes')); tb.appendChild(bRow);
+  var curBlk = null, blkBtns = Object.keys(BLOCKS).map(function (k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t(BLOCKS[k].n); b.setAttribute('aria-pressed', 'false'); b.onclick = function () { selBlock(curBlk === k ? null : k); }; b.dataset.b = k; bRow.appendChild(b); return b; });
+  var secBtn = document.createElement('button'); secBtn.type = 'button'; secBtn.textContent = tx('Enine kesit', 'Cross-section'); secBtn.onclick = function () { showSection(); }; bRow.appendChild(secBtn);
+  var peel = row1.querySelector('#atl-peel'), peelT = row1.querySelector('#atl-peel-t');
+  function setPeel(n) { PEEL.forEach(function (k, i) { vis[k] = i >= n; }); var tt = n === 0 ? tx('tüm katmanlar', 'all layers') : tx('kaldırılan: ', 'removed: ') + PEEL.slice(0, n).map(function (k) { return t(GROUPS.filter(function (g) { return g.k === k; })[0].n); }).join(', '); peelT.textContent = tt; peel.setAttribute('aria-valuetext', tt); apply(); }
+  peel.oninput = function () { setPeel(+peel.value); };
+
+  /* ---------- bilgi paneli ---------- */
+  function srcs(a) { return a && a.length ? '<p class="src">' + tx('Kaynak: ', 'Source: ') + a.map(srcHtml).join(' · ') + '</p>' : ''; }
+  function intro() {
+    inf.innerHTML = '<h3>' + tx('Nasıl kullanılır', 'How to use') + '</h3><p>' + tx('Bir yapıya dokunun: adı, başlangıç ve yapışma yeri, siniri, işlevi ve blokla ilişkisi açılır. Diseksiyon kaydırıcısı katmanları yüzeyden derine kaldırır; düğmelerle her katmanı ayrı açıp kapatın. Blok düğmesi LA\'nın açıldığı planı yeşille gösterir; "Enine kesit" aynı katmanları USG kesitindeki gibi gösterir.', 'Tap a structure: its name, origin and insertion, nerve supply, action and relation to blocks open. The dissection slider removes layers from superficial to deep; the buttons toggle each layer. A block button shows the plane where LA opens in green; "Cross-section" shows the same layers as on an ultrasound slice.') + '</p>' +
+      '<p class="atl-note">' + tx('Şematik modeldir; gerçek kadavra veya hasta görüntüsü değildir. Kas yeri ve işlevleri standart anatomi kaynaklarına, sinir seyri ve blok planları aşağıdaki yayınlara dayanır. Hekim kararı esastır.', 'Schematic model; not a cadaver or patient image. Muscle attachments and actions follow standard anatomy texts; nerve course and block planes follow the papers below. Clinical judgement prevails.') + '</p>' + srcs(['rozen08', 'chin17']) + '<p class="src">' + esc(t(GRAY)) + '</p>';
+  }
+  var pulse = null;
+  function showInfo(k) {
+    var I = INFO[k] || {}, L0 = LAY.filter(function (l) { return l.k === k; })[0], name = L0 ? t(L0.n) : (k === 'nv' ? tx('Karın duvarı sinirleri', 'Abdominal wall nerves') : k === 'bone' ? tx('Kemik işaretleri', 'Bony landmarks') : k === 'art' ? tx('Arterler', 'Arteries') : '');
+    var h = '<h3>' + esc(name) + '</h3>';
+    if (I.org) h += '<table class="atl-tbl"><tr><th>' + tx('Başlangıç', 'Origin') + '</th><td>' + esc(t(I.org)) + '</td></tr><tr><th>' + tx('Yapışma', 'Insertion') + '</th><td>' + esc(t(I.ins)) + '</td></tr><tr><th>' + tx('Sinir', 'Nerve') + '</th><td>' + esc(t(I.inn)) + '</td></tr><tr><th>' + tx('İşlev', 'Action') + '</th><td>' + esc(t(I.act)) + '</td></tr><tr><th>' + tx('Lif yönü', 'Fibres') + '</th><td>' + esc(t(I.fibTx)) + '</td></tr></table>';
+    if (I.d) h += '<p>' + esc(t(I.d)) + '</p>';
+    if (I.blk) h += '<h3>' + tx('Blokla ilişkisi', 'Relation to blocks') + '</h3><p>' + esc(t(I.blk)) + '</p>';
+    if (fibLines[k]) h += '<p><button type="button" class="atl-fn" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #35505a;background:#0B6E7F;color:#fff">' + tx('İşlevi göster', 'Show action') + '</button></p>';
+    h += srcs(I.s) + (I.org ? '<p class="src">' + esc(t(GRAY)) + '</p>' : '');
+    inf.innerHTML = h; var fb = inf.querySelector('.atl-fn'); if (fb) fb.onclick = function () { pulse = { k: k, t0: performance.now() }; };
+    highlight(k);
+  }
+  var hiMeshes = [];
+  function highlight(k) { hiMeshes.forEach(function (m) { m.material.emissive && m.material.emissive.setHex(0); }); hiMeshes = []; if (!groups[k] || k === 'skin') return; groups[k].traverse(function (o) { if (o.isMesh && o.material.emissive) { o.material.emissive.setHex(0x264a52); hiMeshes.push(o); } }); }
+  function selBlock(k) {
+    curBlk = k; blkBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.b === k ? 'true' : 'false'); }); showBlock(k);
+    if (!k) { intro(); return; }
+    var b = BLOCKS[k];
+    inf.innerHTML = '<h3>' + esc(t(b.n)) + tx(' – LA planı', ' – LA plane') + '</h3><p>' + esc(t(b.d)) + '</p><p><button type="button" class="atl-go" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #35505a;background:#0B6E7F;color:#fff">' + tx('3B prob yerleşimini aç', 'Open 3D probe placement') + '</button> <button type="button" class="atl-sx" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#fff">' + tx('Enine kesitte göster', 'Show on cross-section') + '</button></p>' + srcs(['chin17']);
+    inf.querySelector('.atl-go').onclick = function () { closeAtlas(); openBlock('b', BLK3D[k]); };
+    inf.querySelector('.atl-sx').onclick = function () { showSection(); };
+    /* blok planı görünsün diye üstteki katmanları kaldır */
+    yaw = (b.th[0] + b.th[1]) / 2 * Math.PI / 180; pitch = 0.15; dist = 0.8;
+    var depth = { tap: 4, ii: 4, rsb: 3, tfpb: 6, ql1: 6, ql2: 6, ql3: 6 }[k] || 0; peel.value = depth; setPeel(depth);
+  }
+
+  /* ---------- enine kesit (aynı katman verisinden) ---------- */
+  var LEV = [{ y: 1.13, n: { tr: 'Kosta kenarı altı (T8)', en: 'Below costal margin (T8)' } }, { y: 1.04, n: { tr: 'Umbilikus (T10)', en: 'Umbilicus (T10)' } }, { y: 1.025, n: { tr: 'İliak krista üstü (T11–T12; TFPB, QL)', en: 'Above iliac crest (T11–T12; TFPB, QL)' } }];
+  var secLev = 1;
+  function showSection() {
+    var Lv = LEV[secLev], y = Lv.y, S2 = 1400, cx = 260, cy = 175;
+    function P(th, off) { var p = surf(y, th, -off).p; return [cx + p.x * S2, cy - p.z * S2]; }
+    function band(th0, th1, o0, o1, fill, op) { var a = [], b = []; for (var th = th0; th <= th1 + 0.01; th += 2) { a.push(P(th, o0)); b.push(P(th, o1)); } var pts = a.concat(b.reverse()); return '<path d="M' + pts.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + 'Z" fill="' + fill + '" fill-opacity="' + (op || 1) + '"/>'; }
+    function line(th0, th1, off, col, w) { var a = []; for (var th = th0; th <= th1 + 0.01; th += 2) a.push(P(th, off)); return '<path d="M' + a.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + '" fill="none" stroke="' + col + '" stroke-width="' + (w || 1.2) + '"/>'; }
+    var sv = '';
+    sv += band(-180, 180, 0, 0.002, '#e7c3a6') + band(-180, 180, 0.002, 0.008, '#f0cf7a', 0.85);
+    [-1, 1].forEach(function (sd) {
+      function B(a, b, o0, o1, f, op) { return sd < 0 ? band(a, b, o0, o1, f, op) : band(-b, -a, o0, o1, f, op); }
+      function Ln(a, b, o, c, w) { return sd < 0 ? line(a, b, o, c, w) : line(-b, -a, o, c, w); }
+      if (y < 1.215) sv += B(-150, -17, 0.008, 0.0115, '#b4473f') + B(-17, 0, 0.008, 0.0095, '#efe6d8');
+      sv += B(-13, -2, 0.0098, 0.0195, '#a63a35');
+      if (y < 1.18) sv += B(-145, -18, 0.0118, 0.0165, '#c2594d') + B(-18, 0, 0.0118, 0.0125, '#efe6d8');
+      sv += B(-126, -22, 0.0172, 0.0212, '#cf6b5c') + B(-150, -126, 0.0195, 0.0205, '#efe6d8') + B(-22, 0, 0.0198, 0.0207, '#efe6d8');
+      sv += Ln(-162, 0, 0.0225, '#f4f4f0', 1.4) + Ln(-150, 0, 0.0255, '#e7b3b3', 1.2);
+      sv += B(-178, -158, 0.006, 0.03, '#a8413a') + B(-158, -140, 0.032, 0.05, '#9c3e38') + B(-173, -158, 0.055, 0.08, '#8f3a35');
+      /* sinir noktaları TAP planında */
+      [-100, -60, -30].forEach(function (th) { var q = P(sd < 0 ? th : -th, 0.0168); sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6" fill="#f1c40f"/>'; });
+    });
+    var vb = P(180, 0.05); sv += '<circle cx="' + vb[0].toFixed(1) + '" cy="' + vb[1].toFixed(1) + '" r="20" fill="#f2ead8"/>';
+    if (curBlk) { var b = BLOCKS[curBlk]; [-1, 1].forEach(function (sd) { sv += sd < 0 ? band(b.th[0], b.th[1], b.off - 0.0015, b.off + 0.0015, '#3fd07a', 0.95) : band(-b.th[1], -b.th[0], b.off - 0.0015, b.off + 0.0015, '#3fd07a', 0.95); }); }
+    function T(th, off, s, anc) { var q = P(th, off); return '<text x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '" text-anchor="' + (anc || 'middle') + '">' + esc(s) + '</text>'; }
+    sv += T(0, 0.034, tx('Rektus', 'Rectus')) + T(-72, 0.034, tx('DO · İO · TA', 'EO · IO · TA'), 'start') + T(-122, 0.032, tx('TA kas ucu', 'End of TA'), 'start') + T(-150, 0.062, 'QL', 'start') + T(-166, 0.092, 'Psoas', 'start') + T(180, 0.105, tx('Omurga', 'Spine')) + T(0, 0.075, tx('Periton boşluğu', 'Peritoneal cavity')) + T(-100, 0.04, tx('TAP planı', 'TAP plane'), 'start');
+    var lg = [['#b4473f', tx('kas', 'muscle')], ['#efe6d8', tx('aponeuroz', 'aponeurosis')], ['#f0cf7a', tx('yağ', 'fat')], ['#f4f4f0', tx('transversalis fasya', 'transversalis fascia')], ['#e7b3b3', tx('periton', 'peritoneum')], ['#f1c40f', tx('sinir', 'nerve')], ['#3fd07a', 'LA']];
+    sv += lg.map(function (q, i) { var x = 14 + (i % 4) * 126, yy = 338 + Math.floor(i / 4) * 18; return '<rect x="' + x + '" y="' + (yy - 10) + '" width="12" height="12" fill="' + q[0] + '"/><text x="' + (x + 16) + '" y="' + yy + '">' + esc(q[1]) + '</text>'; }).join('');
+    var html = '<div class="atl-sec"><h3>' + tx('Enine kesit', 'Cross-section') + ' – ' + esc(t(Lv.n)) + '</h3><div class="atl-ch" role="group">' + LEV.map(function (l, i) { return '<button type="button" data-l="' + i + '" aria-pressed="' + (i === secLev) + '">' + esc(t(l.n)) + '</button>'; }).join('') + '</div>' +
+      '<svg viewBox="0 0 520 380" role="img" aria-label="' + tx('Karın duvarı enine kesit şeması', 'Abdominal wall cross-section diagram') + '">' + sv + '<text x="260" y="22" text-anchor="middle">' + tx('ön', 'anterior') + '</text><text x="12" y="170">' + tx('sağ', 'right') + '</text><text x="508" y="170" text-anchor="end">' + tx('sol', 'left') + '</text></svg>' +
+      '<p class="atl-note">' + tx('Kesit, 3B modeldeki katman verisinden çizilir; kalınlıklar şematiktir. Sarı noktalar TAP planındaki sinirlerdir. Yeşil: seçili bloğun LA planı.', 'The section is drawn from the same layer data as the 3D model; thicknesses are schematic. Yellow dots are nerves in the TAP plane. Green: LA plane of the selected block.') + '</p></div>';
+    inf.innerHTML = html + (curBlk ? '<p>' + esc(t(BLOCKS[curBlk].d)) + '</p>' : '');
+    inf.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { secLev = +b.dataset.l; showSection(); }; });
+    inf.scrollTop = 0;
+  }
+
+  /* ---------- kamera ve etkileşim ---------- */
+  var yaw = -0.55, pitch = 0.12, dist = 0.95, tgt = V(0, 1.05, 0);
+  var drag = null, moved = false;
+  cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch }; moved = false; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) moved = true; yaw = drag.yaw - dx * 0.008; pitch = Math.max(-1.2, Math.min(1.2, drag.pitch + dy * 0.006)); });
+  cv.addEventListener('pointerup', function (e) { var was = drag; drag = null; if (!was || moved) return; var r = cv.getBoundingClientRect(), m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(m, cam);
+    var hits = rc.intersectObjects(pick.filter(function (o) { var p = o; while (p) { if (!p.visible) return false; p = p.parent; } return true; }), false); if (hits.length) { var k = hits[0].object.userData.k; if ((k === 'skin' && !vis.skin) || k === 'la') return; showInfo(k); } });
+  cv.addEventListener('wheel', function (e) { e.preventDefault(); dist = Math.max(0.35, Math.min(2.2, dist * (e.deltaY > 0 ? 1.08 : 0.92))); }, { passive: false });
+  var pinch = null; cv.addEventListener('touchmove', function (e) { if (e.touches.length === 2) { var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pinch) dist = Math.max(0.35, Math.min(2.2, dist * pinch / d)); pinch = d; } }, { passive: true }); cv.addEventListener('touchend', function () { pinch = null; });
+  var views = document.createElement('div'); views.className = 'atl-ch';
+  [[tx('Ön', 'Front'), 0, 0.1], [tx('Yan', 'Side'), -1.5708, 0.1], [tx('Arka', 'Back'), 3.1416, 0.1], [tx('Eğik', 'Oblique'), -0.85, 0.25]].forEach(function (v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { yaw = v[1]; pitch = v[2]; }; views.appendChild(b); });
+  tb.appendChild(views);
+
+  function resize() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); }
+  S.ro = new ResizeObserver(resize); S.ro.observe(cv); resize();
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(now) {
+    S.raf = requestAnimationFrame(loop);
+    cam.position.set(tgt.x + dist * Math.sin(yaw) * Math.cos(pitch), tgt.y + dist * Math.sin(pitch), tgt.z + dist * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(tgt);
+    /* işlev animasyonu: liflerde kasılma dalgası */
+    Object.keys(fibLines).forEach(function (k) { fibLines[k].forEach(function (ls) { var on = pulse && pulse.k === k && now - pulse.t0 < 6000; ls.material.color.setHex(on ? 0xffe680 : 0x5a1612); ls.material.opacity = on ? (reduce ? 1 : 0.45 + 0.55 * Math.abs(Math.sin((now - pulse.t0) / 300))) : 0.55; }); });
+    R.render(scene, cam);
+    var w = cv.clientWidth, h = cv.clientHeight;
+    labels.forEach(function (o) { var gv = !o.g || (vis[o.g] !== false && (!groups[o.g] || groups[o.g].visible !== false)); if (o.g === 'post') gv = vis.post; var nrm = V(o.p.x, 0, o.p.z).normalize(), toC = cam.position.clone().sub(o.p).setY(0).normalize(); if (nrm.dot(toC) < 0.05 && o.p.y < 1.3) gv = false; var p = o.p.clone().project(cam); var on = gv && p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05; o.d.style.display = on ? '' : 'none'; if (on) o.d.style.transform = 'translate(' + ((p.x + 1) / 2 * w).toFixed(0) + 'px,' + ((1 - p.y) / 2 * h).toFixed(0) + 'px) translate(-50%,-120%)'; });
+  }
+  intro(); setPeel(1); apply();
+  if (preBlk && BLOCKS[preBlk]) selBlock(preBlk);
+  S.raf = requestAnimationFrame(loop);
+}
