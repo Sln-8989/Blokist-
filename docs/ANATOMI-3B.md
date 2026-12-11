@@ -315,3 +315,9 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Blok LA yerleri: alt — fnb, fib, lfcn, ftb, pasc, acb, pop, ipack, gnb, saphen, ankle; üst — axb, uas, fam. Kaynak olarak ilgili BLK'nın `s` listesi gösterilir (anat3d.js `BLK` dışa aktarıldı); "3B prob yerleşimini aç" ilgili bloğa gider.
 - Uygulamada: bu blokların figüründe "3B atlas: alt/üst ekstremite katmanları" düğmesi; `limb` ve `ue` bölgesi cerrahilerinin panelinde atlas düğmesi. sw.js çalışma zamanı önbelleğine `atlas-limb.js` eklendi.
 - Kapsam dışı (henüz): kalça eklemi (PENG), gluteal bölge (subgluteal siyatik), boyun–klavikula düzeyi brakiyal pleksus (interskalen, supraklaviküler, infraklaviküler, kostoklaviküler), omuz (supraskapular, aksiller sinir).
+
+## 2026-12-11 · Eksik atlaslar ve literatür karşılaştırması
+- `atlas-limb.js`'e iki bölge eklendi: **kalça ve gluteal** (`hip`: PENG, subgluteal siyatik, suprainguinal fasya iliaka, femoral, LFKS) ve **brakiyal pleksus yolu ve omuz** (`plexus`: interskalen, supraklaviküler, kostoklaviküler, infraklaviküler, aksiller, ön/arka supraskapular, aksiller sinir).
+- Pleksus atlası düzleştirilmiş yoldur (uzun eksen = köklerden aksillaya seyir; kesitte üst = yüzeyel). `open: 75` ile deri/yağ yalnız yüzeyel yarıda çizilir. Kemik ve plevra halka dilimi olarak (`g: 'bone'`, `col`) desteklenir; kemik çubuklarına kesit kısaltması (`ab`) eklendi.
+- Literatür karşılaştırması `docs/ATLAS-LITERATUR.md`'de. Düzeltmeler: kostoklaviküler kord dizilimi (Sala-Blanch 2016), ayak bileğinde derin peroneal sinir arterin lateraline, safen sinir kanalda arterin anterolateraline, infrainguinal FİB metni (Vermeylen 2019), supraskapular sinir "%70" ifadesi kaldırıldı.
+- anat3d.js SRC'ye eklendi: kang18, tran11, li17, dinge07, diwan22, karmak07, auyong18 (ilgili BLK `s` listelerine).

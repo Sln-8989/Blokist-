@@ -56,7 +56,7 @@ var LEG = {
   ],
   NV: [ /* sinirler (n) ve damarlar (a arter, v ven) */
     { k: 'fn', c: 'n', n: N('Femoral sinir', 'Femoral nerve'), kf: [[0.34, -5, 0.62, 0.003], [0.42, -8, 0.6, 0.0036]] },
-    { k: 'saph', c: 'n', n: N('Safen sinir', 'Saphenous nerve'), kf: [[0.34, -15, 0.64, 0.0018], [0.3, -25, 0.66, 0.0017], [0.2, -58, 0.68, 0.0016], [0.1, -95, 0.74, 0.0015], [0.06, -115, 0.9, 0.0015], [0.0, -110, 1.08, 0.0014], [-0.05, -78, 1.08, 0.0013], [-0.2, -60, 1.08, 0.0012], [-0.34, -55, 1.08, 0.0012]] },
+    { k: 'saph', c: 'n', n: N('Safen sinir', 'Saphenous nerve'), kf: [[0.34, -15, 0.64, 0.0018], [0.3, -22, 0.72, 0.0017], [0.2, -57, 0.77, 0.0016], [0.1, -95, 0.72, 0.0015], [0.06, -115, 0.9, 0.0015], [0.0, -110, 1.08, 0.0014], [-0.05, -78, 1.08, 0.0013], [-0.2, -60, 1.08, 0.0012], [-0.34, -55, 1.08, 0.0012]] },
     { k: 'nvm', c: 'n', n: N('Vastus medialise giden sinir', 'Nerve to vastus medialis'), kf: [[0.18, -45, 0.62, 0.0012], [0.26, -28, 0.62, 0.0013], [0.34, -12, 0.62, 0.0014]] },
     { k: 'lfcn', c: 'n', n: N('Lateral femoral kutanöz sinir', 'Lateral femoral cutaneous nerve'), kf: [[0.42, 46, 1.0, 0.0015], [0.38, 54, 1.05, 0.0013], [0.3, 66, 1.08, 0.0012], [0.2, 76, 1.08, 0.001]] },
     { k: 'ifcn', c: 'n', n: N('İntermedier femoral kutanöz sinir', 'Intermediate femoral cutaneous nerve'), kf: [[0.38, 2, 0.95, 0.0011], [0.32, 2, 1.08, 0.001], [0.15, 0, 1.08, 0.001]] },
@@ -66,14 +66,14 @@ var LEG = {
     { k: 'tibn', c: 'n', n: N('Tibial sinir', 'Tibial nerve'), kf: [[0.13, 176, 0.52, 0.004], [0.04, 180, 0.66, 0.0036], [-0.05, 180, 0.58, 0.0033], [-0.15, 180, 0.37, 0.003], [-0.3, 200, 0.4, 0.0025], [-0.36, 220, 0.55, 0.0022]] },
     { k: 'cpn', c: 'n', n: N('Ortak peroneal sinir', 'Common peroneal nerve'), kf: [[0.13, 172, 0.52, 0.0035], [0.06, 155, 0.66, 0.003], [0.0, 132, 0.82, 0.003], [-0.04, 115, 0.86, 0.0028]] },
     { k: 'spn', c: 'n', n: N('Yüzeyel peroneal sinir', 'Superficial peroneal nerve'), kf: [[-0.04, 112, 0.82, 0.002], [-0.15, 82, 0.75, 0.0018], [-0.25, 80, 1.08, 0.0016], [-0.34, 68, 1.08, 0.0014]] },
-    { k: 'dpn', c: 'n', n: N('Derin peroneal sinir', 'Deep peroneal nerve'), kf: [[-0.04, 110, 0.78, 0.002], [-0.08, 72, 0.44, 0.0018], [-0.2, 45, 0.45, 0.0018], [-0.34, 18, 0.6, 0.0016]] },
+    { k: 'dpn', c: 'n', n: N('Derin peroneal sinir', 'Deep peroneal nerve'), kf: [[-0.04, 110, 0.78, 0.002], [-0.08, 72, 0.44, 0.0018], [-0.2, 52, 0.45, 0.0018], [-0.34, 30, 0.6, 0.0016]] },
     { k: 'sur', c: 'n', n: N('Sural sinir', 'Sural nerve'), kf: [[-0.12, 180, 1.08, 0.0013], [-0.25, 160, 1.08, 0.0013], [-0.34, 135, 1.08, 0.0012]] },
     { k: 'smg', c: 'n', n: N('Süperomedial genikülar sinir', 'Superomedial genicular nerve'), kf: [[0.1, -112, 0.55, 0.0009], [0.07, -98, 0.46, 0.0009], [0.045, -80, 0.6, 0.0009]] },
     { k: 'slg', c: 'n', n: N('Süperolateral genikülar sinir', 'Superolateral genicular nerve'), kf: [[0.1, 125, 0.55, 0.0009], [0.07, 100, 0.46, 0.0009], [0.045, 80, 0.6, 0.0009]] },
     { k: 'img', c: 'n', n: N('İnferomedial genikülar sinir', 'Inferomedial genicular nerve'), kf: [[-0.015, -130, 0.62, 0.0009], [-0.03, -95, 0.6, 0.0009], [-0.035, -60, 0.62, 0.0009]] },
     { k: 'fa', c: 'a', n: N('Femoral / popliteal arter', 'Femoral / popliteal artery'), kf: [[0.42, -18, 0.62, 0.0045], [0.32, -25, 0.66, 0.0042], [0.2, -62, 0.7, 0.004], [0.1, -100, 0.62, 0.0038], [0.06, -140, 0.46, 0.0038], [0.03, -175, 0.5, 0.0038], [0.0, -180, 0.48, 0.0037], [-0.06, -180, 0.42, 0.0033]] },
     { k: 'fv', c: 'v', n: N('Femoral / popliteal ven', 'Femoral / popliteal vein'), kf: [[0.42, -28, 0.6, 0.005], [0.32, -34, 0.62, 0.0048], [0.2, -70, 0.64, 0.0045], [0.1, -108, 0.56, 0.0045], [0.06, -148, 0.5, 0.0045], [0.03, -184, 0.58, 0.0045], [0.0, -186, 0.56, 0.0044], [-0.06, -186, 0.5, 0.004]] },
-    { k: 'ata', c: 'a', n: N('Anterior tibial arter', 'Anterior tibial artery'), kf: [[-0.06, 86, 0.4, 0.0022], [-0.2, 50, 0.4, 0.0022], [-0.34, 24, 0.55, 0.002]] },
+    { k: 'ata', c: 'a', n: N('Anterior tibial arter', 'Anterior tibial artery'), kf: [[-0.06, 86, 0.4, 0.0022], [-0.2, 46, 0.4, 0.0022], [-0.34, 20, 0.55, 0.002]] },
     { k: 'pta', c: 'a', n: N('Posterior tibial arter', 'Posterior tibial artery'), kf: [[-0.06, -174, 0.5, 0.0026], [-0.15, -172, 0.34, 0.0025], [-0.3, -152, 0.42, 0.0022], [-0.36, -134, 0.55, 0.002]] },
     { k: 'gsv', c: 'v', n: N('Büyük safen ven', 'Great saphenous vein'), kf: [[0.42, -30, 1.08, 0.003], [0.25, -75, 1.08, 0.0028], [0.05, -118, 1.08, 0.0025], [-0.1, -80, 1.08, 0.0025], [-0.34, -42, 1.08, 0.002]] }
   ],
@@ -81,7 +81,7 @@ var LEG = {
   LEV: [[0.40, N('İnguinal ligaman altı (FNB, FİB, LFKS)', 'Below the inguinal ligament (FNB, FICB, LFCN)')], [0.31, N('Femoral üçgen (FTB, PASC)', 'Femoral triangle (FTB, PASC)')], [0.17, N('Uyluk ortası, adduktör kanal (ACB)', 'Mid-thigh, adductor canal (ACB)')], [0.13, N('Popliteal fossa üstü (popliteal siyatik)', 'Above the popliteal fossa (popliteal sciatic)')], [0.045, N('Femur kondilleri (IPACK, genikülar)', 'Femoral condyles (IPACK, genicular)')], [-0.15, N('Bacak ortası', 'Mid-leg')], [-0.33, N('Ayak bileği üstü (ayak bileği bloğu)', 'Above the ankle (ankle block)')]],
   BL: {
     fnb: { n: N('Femoral sinir', 'Femoral nerve'), la: [[0.38, 0.41, -14, 2, 0.55, 0.7]], peel: 3, d: N('LA fasya iliakanın altında, iliopsoasın üzerinde, femoral arterin lateralinde femoral siniri sarar.', 'LA surrounds the femoral nerve beneath the fascia iliaca, on iliopsoas, lateral to the femoral artery.') },
-    fib: { n: N('Fasya iliaka (infrainguinal)', 'Fascia iliaca (infrainguinal)'), la: [[0.37, 0.41, -10, 30, 0.79, 0.86]], peel: 3, d: N('LA fasya iliaka ile iliopsoas arasında lateralden mediale yayılır; femoral ve LFKS hedeflenir.', 'LA spreads lateral to medial between the fascia iliaca and iliopsoas; femoral nerve and LFCN are targeted.') },
+    fib: { n: N('Fasya iliaka (infrainguinal)', 'Fascia iliaca (infrainguinal)'), la: [[0.37, 0.41, -10, 30, 0.79, 0.86]], peel: 3, d: N('LA fasya iliaka ile iliopsoas arasında lateralden mediale yayılır; femoral sinir tutarlı olarak, LFKS değişken olarak bloke olur; obturatora yayılım genellikle olmaz. LFKS kapsamı suprainguinal yaklaşımda daha tutarlıdır.', 'LA spreads lateral to medial between the fascia iliaca and iliopsoas; the femoral nerve is blocked consistently, the LFCN variably; spread to the obturator nerve is usually absent. LFCN coverage is more consistent with the suprainguinal approach.') },
     lfcn: { n: N('LFKS', 'LFCN'), la: [[0.36, 0.4, 44, 62, 0.98, 1.06]], peel: 1, d: N('LA SİAS\'in medial-inferiorunda, sartorius ile TFL arasında fasya lata katmanlarında LFKS çevresinde.', 'LA around the LFCN between sartorius and TFL in the fascia lata layers, inferomedial to the ASIS.') },
     ftb: { n: N('Femoral üçgen', 'Femoral triangle'), la: [[0.27, 0.31, -42, -14, 0.64, 0.79]], peel: 3, d: N('LA sartoriusun altında, femoral arterin lateralinde; safen sinir ve vastus medialise giden sinir.', 'LA beneath sartorius, lateral to the femoral artery; saphenous nerve and nerve to vastus medialis.') },
     pasc: { n: N('PASC', 'PASC'), la: [[0.3, 0.34, -30, -8, 0.62, 0.72], [0.3, 0.34, -32, -2, 0.73, 0.79], [0.3, 0.34, -18, 6, 1.0, 1.06]], peel: 1, d: N('Tek girişle üç kompartman: femoral arterin lateralinde intrakanaler, sartorius altında subsartoryal ve sartoriusun üstünde suprasartoryal (intermedier femoral kutanöz sinir).', 'Three compartments through one entry: intracanalar lateral to the femoral artery, subsartorial beneath sartorius and suprasartorial above sartorius (intermediate femoral cutaneous nerve).') },
@@ -211,9 +211,188 @@ var ARM = {
   }
 };
 
-var REG = { leg: LEG, arm: ARM };
+/* ======================= KALÇA VE GLUTEAL BÖLGE ======================= */
+/* y: 0 küçük trokanter altı, ~0.06 büyük trokanter / iskial tüberozite, ~0.095 femur başı, ~0.14 SİAS, 0.22 iliak krista */
+var HIP = {
+  title: N('3B atlas: kalça ve gluteal bölge', '3D atlas: hip and gluteal region'),
+  y: [0.0, 0.22], fat: 0.010, fas: 0.0105, env: 0.012,
+  R: [[0, 0.085], [0.06, 0.1], [0.1, 0.105], [0.16, 0.1], [0.22, 0.09]],
+  note: N('Tek taraflı kalça–gluteal blok şeklinde şematiktir; medial taraf pelvis içine doğrudur. İliak kanat, pubis ve iskium kesit düzeyinde gösterilir.', 'Schematic one-sided hip–gluteal block; the medial side points into the pelvis. Ilium, pubis and ischium are shown at section level.'),
+  M: [
+    { k: 'gmax', g: 'sm', n: N('Gluteus maksimus', 'Gluteus maximus'), ab: 'GMx', kf: [[0.0, 145, 30, 0.72, 1], [0.06, 160, 55, 0.62, 1], [0.12, 165, 62, 0.6, 1], [0.2, 172, 45, 0.64, 1]] },
+    { k: 'gmed', g: 'sm', n: N('Gluteus medius', 'Gluteus medius'), ab: 'GMe', kf: [[0.065, 100, 25, 0.45, 0.6], [0.12, 105, 45, 0.44, 0.6], [0.2, 105, 50, 0.48, 0.66]] },
+    { k: 'gmin', g: 'dm', n: N('Gluteus minimus', 'Gluteus minimus'), ab: 'GMi', kf: [[0.075, 95, 20, 0.33, 0.43], [0.15, 95, 32, 0.32, 0.43]] },
+    { k: 'pir', g: 'dm', n: N('Piriformis', 'Piriformis'), ab: 'Pir', kf: [[0.1, 168, 22, 0.42, 0.58], [0.14, 165, 28, 0.38, 0.56]] },
+    { k: 'qf', g: 'dm', n: N('Kuadratus femoris', 'Quadratus femoris'), ab: 'QF', kf: [[0.03, 178, 28, 0.3, 0.46], [0.06, 175, 30, 0.3, 0.46]] },
+    { k: 'ham', g: 'dm', n: N('Hamstring orijini (ortak tendon)', 'Hamstring origin (common tendon)'), ab: 'Ham', kf: [[0.0, -160, 16, 0.45, 0.66], [0.05, -150, 12, 0.42, 0.58]] },
+    { k: 'ip', g: 'dm', n: N('İliopsoas', 'Iliopsoas'), ab: 'İP', kf: [[0.0, -15, 18, 0.3, 0.5], [0.08, -22, 22, 0.44, 0.64], [0.12, -15, 30, 0.47, 0.66], [0.18, 0, 42, 0.4, 0.64], [0.22, 5, 45, 0.38, 0.6]] },
+    { k: 'sar', g: 'sm', n: N('Sartorius', 'Sartorius'), ab: 'Sa', kf: [[0.0, 30, 10, 0.82, 1], [0.1, 38, 9, 0.8, 1], [0.14, 40, 7, 0.82, 0.98]] },
+    { k: 'rf', g: 'dm', n: N('Rektus femoris', 'Rectus femoris'), ab: 'RF', kf: [[0.0, 12, 14, 0.55, 0.8], [0.08, 15, 11, 0.55, 0.74], [0.11, 15, 7, 0.6, 0.7]] },
+    { k: 'tfl', g: 'sm', n: N('Tensör fasya lata', 'Tensor fasciae latae'), ab: 'TFL', kf: [[0.03, 62, 11, 0.74, 1], [0.14, 55, 13, 0.7, 1]] },
+    { k: 'pe', g: 'dm', n: N('Pektineus', 'Pectineus'), ab: 'Pe', kf: [[0.0, -45, 10, 0.3, 0.48], [0.085, -58, 11, 0.42, 0.56]] },
+    { k: 'al', g: 'sm', n: N('Adduktör longus', 'Adductor longus'), ab: 'AL', kf: [[0.0, -58, 14, 0.5, 1], [0.08, -72, 13, 0.6, 0.95]] },
+    { k: 'am', g: 'dm', n: N('Adduktör magnus', 'Adductor magnus'), ab: 'AM', kf: [[0.0, -112, 30, 0.25, 0.84], [0.05, -122, 22, 0.3, 0.7]] },
+    { k: 'vl', g: 'sm', n: N('Vastus lateralis (orijin)', 'Vastus lateralis (origin)'), ab: 'VL', kf: [[0.0, 85, 38, 0.42, 0.85], [0.035, 90, 24, 0.5, 0.7]] },
+    { k: 'ili', g: 'bone', n: N('İlium (kanat)', 'Ilium (wing)'), ab: 'İl', kf: [[0.11, 95, 45, 0.18, 0.3], [0.16, 100, 60, 0.18, 0.3], [0.22, 100, 70, 0.2, 0.32]] }
+  ],
+  B: [
+    { k: 'fem', ab: 'Fem', n: N('Femur (cisim)', 'Femur (shaft)'), kf: [[0.0, 25, 0.12, 0.014], [0.035, 40, 0.2, 0.016]] },
+    { k: 'gt', ab: 'BT', n: N('Büyük trokanter', 'Greater trochanter'), kf: [[0.035, 80, 0.32, 0.012], [0.06, 85, 0.36, 0.016], [0.075, 85, 0.34, 0.01]] },
+    { k: 'fh', ab: 'FB', n: N('Femur boynu ve başı', 'Femoral neck and head'), kf: [[0.055, 40, 0.2, 0.013], [0.08, 0, 0.08, 0.016], [0.095, -20, 0.12, 0.021], [0.11, -25, 0.12, 0.016]] },
+    { k: 'ipe', ab: 'İPE', n: N('İliopubik eminens / üst pubik ramus', 'Iliopubic eminence / superior pubic ramus'), kf: [[0.09, -62, 0.34, 0.008], [0.105, -40, 0.36, 0.011], [0.115, -22, 0.38, 0.009]] },
+    { k: 'aiis', ab: 'AİİS', n: N('SİAS altı (AİİS)', 'AIIS'), kf: [[0.105, 15, 0.52, 0.006], [0.125, 18, 0.55, 0.007]] },
+    { k: 'asis', ab: 'SİAS', n: N('SİAS', 'ASIS'), kf: [[0.135, 40, 0.86, 0.006], [0.15, 42, 0.84, 0.008]] },
+    { k: 'isc', ab: 'İT', n: N('İskial tüberozite', 'Ischial tuberosity'), kf: [[0.025, -150, 0.42, 0.011], [0.065, -145, 0.38, 0.016], [0.1, -132, 0.33, 0.012]] }
+  ],
+  NV: [
+    { k: 'fn', c: 'n', n: N('Femoral sinir', 'Femoral nerve'), kf: [[0.0, -8, 0.6, 0.0036], [0.1, -10, 0.69, 0.004], [0.16, -2, 0.66, 0.0045], [0.22, 5, 0.62, 0.0045]] },
+    { k: 'fa', c: 'a', n: N('Femoral arter', 'Femoral artery'), kf: [[0.0, -18, 0.62, 0.0045], [0.1, -22, 0.72, 0.005], [0.15, -28, 0.68, 0.005]] },
+    { k: 'fv', c: 'v', n: N('Femoral ven', 'Femoral vein'), kf: [[0.0, -28, 0.6, 0.005], [0.1, -32, 0.7, 0.0055], [0.15, -38, 0.66, 0.0055]] },
+    { k: 'lfcn', c: 'n', n: N('Lateral femoral kutanöz sinir', 'Lateral femoral cutaneous nerve'), kf: [[0.0, 46, 1.03, 0.0015], [0.08, 42, 1.0, 0.0015], [0.13, 36, 0.8, 0.0015], [0.2, 50, 0.62, 0.0015]] },
+    { k: 'sci', c: 'n', n: N('Siyatik sinir', 'Sciatic nerve'), kf: [[0.0, 172, 0.5, 0.006], [0.04, 178, 0.52, 0.0065], [0.08, 175, 0.52, 0.0065], [0.1, 172, 0.42, 0.0065], [0.12, 165, 0.3, 0.006]] },
+    { k: 'pfcn', c: 'n', n: N('Posterior femoral kutanöz sinir', 'Posterior femoral cutaneous nerve'), kf: [[0.0, 182, 0.64, 0.0014], [0.08, 180, 0.58, 0.0014], [0.11, 175, 0.4, 0.0014]] },
+    { k: 'obn', c: 'n', n: N('Obturator sinir', 'Obturator nerve'), kf: [[0.0, -76, 0.3, 0.0016], [0.06, -80, 0.34, 0.002], [0.1, -92, 0.28, 0.0025]] },
+    { k: 'fart', c: 'n', n: N('Femoral sinirin kalça eklem dalları', 'Articular branches of the femoral nerve to the hip'), kf: [[0.09, -28, 0.44, 0.0008], [0.1, -18, 0.5, 0.0008], [0.115, -10, 0.62, 0.0008]] },
+    { k: 'aon', c: 'n', n: N('Aksesuar obturator sinir / obturator eklem dalı', 'Accessory obturator nerve / obturator articular branch'), kf: [[0.085, -88, 0.3, 0.0008], [0.095, -62, 0.42, 0.0008], [0.105, -46, 0.44, 0.0008]] },
+    { k: 'sga', c: 'a', n: N('Süperior gluteal arter', 'Superior gluteal artery'), kf: [[0.14, 150, 0.36, 0.0025], [0.17, 140, 0.55, 0.0022]] }
+  ],
+  LAB: ['gmax', 'gmed', 'pir', 'qf', 'ip', 'sar', 'tfl', 'fn', 'fa', 'sci', 'lfcn', 'gt', 'isc', 'fh', 'ipe', 'asis'],
+  LEV: [[0.045, N('Subgluteal (büyük trokanter–iskial tüberozite)', 'Subgluteal (greater trochanter–ischial tuberosity)')], [0.08, N('İnguinal kıvrım (femoral sinir)', 'Inguinal crease (femoral nerve)')], [0.105, N('AİİS–iliopubik eminens (PENG)', 'AIIS–iliopubic eminence (PENG)')], [0.125, N('SİAS altı (LFKS)', 'Below the ASIS (LFCN)')], [0.18, N('İnguinal ligaman üstü (suprainguinal fasya iliaka)', 'Above the inguinal ligament (suprainguinal fascia iliaca)')]],
+  BL: {
+    peng: { n: N('PENG', 'PENG'), la: [[0.098, 0.115, -46, -16, 0.41, 0.47]], peel: 4, d: N('LA psoas tendonu ile iliopubik eminens arasındaki muskulofasyal plana, AİİS ile eminens arasında verilir; femoral, obturator ve aksesuar obturator sinirlerin kalça eklem dalları hedeflenir.', 'LA is placed in the musculofascial plane between the psoas tendon and the iliopubic eminence, between the AIIS and the eminence; the articular branches of the femoral, obturator and accessory obturator nerves to the hip are targeted.') },
+    sci: { n: N('Subgluteal siyatik', 'Subgluteal sciatic'), la: [[0.03, 0.06, 164, 192, 0.46, 0.6]], peel: 3, d: N('LA gluteus maksimusun derininde, kuadratus femorisin yüzeyinde, büyük trokanter ile iskial tüberozite arasında siyatik siniri sarar.', 'LA surrounds the sciatic nerve deep to gluteus maximus and superficial to quadratus femoris, between the greater trochanter and the ischial tuberosity.') },
+    sifib: { n: N('Suprainguinal fasya iliaka', 'Suprainguinal fascia iliaca'), la: [[0.15, 0.2, -30, 40, 0.64, 0.7]], peel: 3, d: N('LA inguinal ligamanın üstünde fasya iliaka ile iliakus arasında kraniale yayılır; femoral sinir ve LFKS, değişken olarak obturator sinir.', 'LA spreads cranially above the inguinal ligament between the fascia iliaca and iliacus; femoral nerve and LFCN, variably the obturator nerve.') },
+    fnb: { n: N('Femoral sinir', 'Femoral nerve'), la: [[0.07, 0.09, -18, -2, 0.63, 0.75]], peel: 3, d: N('LA fasya iliakanın altında, iliopsoasın üzerinde, femoral arterin lateralinde.', 'LA beneath the fascia iliaca, on iliopsoas, lateral to the femoral artery.') },
+    lfcn: { n: N('LFKS', 'LFCN'), la: [[0.11, 0.13, 30, 44, 0.78, 0.9]], peel: 2, d: N('LA SİAS\'in medial-inferiorunda LFKS çevresinde (sartorius ile TFL arasındaki fasyal kanal).', 'LA around the LFCN inferomedial to the ASIS (fascial channel between sartorius and TFL).') }
+  },
+  INFO: {
+    gmax: { org: N('İlium arka yüzü, sakrum, koksiks, sakrotüberöz ligaman', 'Posterior ilium, sacrum, coccyx, sacrotuberous ligament'), ins: N('Gluteal tüberozite, iliotibial bant', 'Gluteal tuberosity, iliotibial tract'), inn: N('İnferior gluteal sinir (L5–S2)', 'Inferior gluteal nerve (L5–S2)'), act: N('Kalça ekstansiyonu ve dış rotasyonu', 'Hip extension and lateral rotation'), blk: N('Subgluteal siyatik blokta sinir bu kasın derininde aranır.', 'In the subgluteal sciatic block the nerve is sought deep to this muscle.') },
+    gmed: { org: N('İlium dış yüzü (ön ve arka gluteal hatlar arası)', 'Outer ilium between anterior and posterior gluteal lines'), ins: N('Büyük trokanter lateral yüzü', 'Lateral greater trochanter'), inn: N('Süperior gluteal sinir (L4–S1)', 'Superior gluteal nerve (L4–S1)'), act: N('Kalça abdüksiyonu, yürürken pelvisi dengeleme', 'Hip abduction, pelvic stabilisation in gait') },
+    gmin: { org: N('İlium dış yüzü (ön ve alt gluteal hatlar arası)', 'Outer ilium between anterior and inferior gluteal lines'), ins: N('Büyük trokanter ön yüzü', 'Anterior greater trochanter'), inn: N('Süperior gluteal sinir', 'Superior gluteal nerve'), act: N('Abdüksiyon, iç rotasyon', 'Abduction, medial rotation') },
+    pir: { org: N('Sakrumun ön yüzü', 'Anterior sacrum'), ins: N('Büyük trokanter üst kenarı', 'Upper border of greater trochanter'), inn: N('Piriformis siniri (S1–S2)', 'Nerve to piriformis (S1–S2)'), act: N('Kalça dış rotasyonu', 'Hip lateral rotation'), blk: N('Siyatik sinir çoğunlukla piriformisin altından pelvisten çıkar (anatomik varyasyonlar vardır).', 'The sciatic nerve usually leaves the pelvis below piriformis (anatomical variations exist).') },
+    qf: { org: N('İskial tüberozite lateral kenarı', 'Lateral border of ischial tuberosity'), ins: N('İntertrokanterik krista', 'Intertrochanteric crest'), inn: N('Kuadratus femoris siniri (L4–S1)', 'Nerve to quadratus femoris (L4–S1)'), act: N('Kalça dış rotasyonu', 'Hip lateral rotation'), blk: N('Subgluteal düzeyde siyatik sinir bu kasın yüzeyinde, gluteus maksimusun altında yer alır.', 'At the subgluteal level the sciatic nerve lies on this muscle, beneath gluteus maximus.') },
+    ham: { org: N('İskial tüberozite', 'Ischial tuberosity'), ins: N('Tibia ve fibula (bkz. alt ekstremite atlası)', 'Tibia and fibula (see lower limb atlas)'), inn: N('Siyatik sinirin tibial kısmı', 'Tibial part of the sciatic nerve'), act: N('Kalça ekstansiyonu, diz fleksiyonu', 'Hip extension, knee flexion') },
+    ip: { org: N('Lomber vertebralar (psoas), iliak fossa (iliakus)', 'Lumbar vertebrae (psoas), iliac fossa (iliacus)'), ins: N('Küçük trokanter', 'Lesser trochanter'), inn: N('L1–L3 ön dalları, femoral sinir', 'L1–L3 ventral rami, femoral nerve'), act: N('Kalça fleksiyonu', 'Hip flexion'), blk: N('PENG bloğunda LA psoas tendonu ile iliopubik eminens arasına verilir; fasya iliaka bloklarında LA kasın ön yüzü ile fasya iliaka arasındadır.', 'In the PENG block LA is placed between the psoas tendon and the iliopubic eminence; in fascia iliaca blocks LA lies between the anterior surface of the muscle and the fascia iliaca.') },
+    sar: { org: N('SİAS', 'ASIS'), ins: N('Proksimal tibia medial yüzü (pes anserinus)', 'Medial proximal tibia (pes anserinus)'), inn: N('Femoral sinir', 'Femoral nerve'), act: N('Kalça fleksiyon, abdüksiyon, dış rotasyon; diz fleksiyonu', 'Hip flexion, abduction, lateral rotation; knee flexion'), blk: N('LFKS SİAS altında sartorius ile TFL arasındaki fasyal kanalda bulunur.', 'The LFCN lies below the ASIS in the fascial channel between sartorius and TFL.') },
+    rf: { org: N('AİİS ve asetabulum üstü', 'AIIS and supra-acetabular ilium'), ins: N('Kuadriseps tendonu', 'Quadriceps tendon'), inn: N('Femoral sinir', 'Femoral nerve'), act: N('Diz ekstansiyonu, kalça fleksiyonu', 'Knee extension, hip flexion') },
+    tfl: { org: N('SİAS ve iliak krista ön kısmı', 'ASIS and anterior iliac crest'), ins: N('İliotibial bant', 'Iliotibial tract'), inn: N('Süperior gluteal sinir', 'Superior gluteal nerve'), act: N('Abdüksiyon, iç rotasyon', 'Abduction, medial rotation') },
+    pe: { org: N('Pubisin pektineal hattı', 'Pectineal line of pubis'), ins: N('Femurun pektineal hattı', 'Pectineal line of femur'), inn: N('Femoral (± obturator) sinir', 'Femoral (± obturator) nerve'), act: N('Addüksiyon, kalça fleksiyonu', 'Adduction, hip flexion') },
+    al: { org: N('Pubis cismi', 'Body of pubis'), ins: N('Linea asperanın orta üçte biri', 'Middle third of linea aspera'), inn: N('Obturator sinir', 'Obturator nerve'), act: N('Addüksiyon', 'Adduction') },
+    am: { org: N('Pubis ve iskium ramusu, iskial tüberozite', 'Pubic and ischial rami, ischial tuberosity'), ins: N('Linea aspera, adduktör tüberkül', 'Linea aspera, adductor tubercle'), inn: N('Obturator ve siyatik (tibial kısım)', 'Obturator and sciatic (tibial part)'), act: N('Addüksiyon, kalça ekstansiyonu', 'Adduction, hip extension') },
+    vl: { org: N('Büyük trokanter, linea aspera', 'Greater trochanter, linea aspera'), ins: N('Kuadriseps tendonu', 'Quadriceps tendon'), inn: N('Femoral sinir', 'Femoral nerve'), act: N('Diz ekstansiyonu', 'Knee extension') },
+    ili: { d: N('İliak kanadın dış yüzünde gluteal kaslar, iç yüzünde (iliak fossa) iliakus bulunur.', 'The gluteal muscles lie on the outer surface of the iliac wing, iliacus on its inner surface (iliac fossa).') },
+    fh: { d: N('Kalça eklem kapsülünün ön yüzü femoral sinir, obturator sinir ve (varsa) aksesuar obturator sinirin eklem dallarıyla innerve olur; ön kapsülün en yoğun duyusal innervasyonu bu dallardandır.', 'The anterior hip capsule is supplied by articular branches of the femoral, obturator and (when present) accessory obturator nerves; these provide the densest sensory supply of the anterior capsule.') },
+    ipe: { d: N('PENG bloğunun kemik hedefi: AİİS ile iliopubik eminens arasındaki oluk, psoas tendonunun derini.', 'Bony target of the PENG block: the groove between the AIIS and the iliopubic eminence, deep to the psoas tendon.') },
+    aiis: { d: N('Rektus femorisin orijini; PENG\'de iliopubik eminensin lateral sınırı.', 'Origin of rectus femoris; the lateral boundary for PENG relative to the iliopubic eminence.') },
+    asis: { d: N('Sartorius ve TFL\'nin orijini; LFKS tipik olarak SİAS\'in medialinden ve inferiorundan geçer (varyasyon sıktır).', 'Origin of sartorius and TFL; the LFCN typically passes medial and inferior to the ASIS (variation is common).') },
+    isc: { d: N('Subgluteal blokta büyük trokanter ile birlikte iki kemik işaretinden biridir; siyatik sinir ikisinin arasında yer alır.', 'With the greater trochanter one of the two bony landmarks for the subgluteal block; the sciatic nerve lies between them.') },
+    gt: { d: N('Subgluteal siyatik blokta lateral kemik işareti.', 'Lateral bony landmark for the subgluteal sciatic block.') },
+    fem: { d: N('Femur cismi.', 'Femoral shaft.') },
+    fn: { d: N('L2–L4. Psoas ile iliakus arasındaki oluktan iner, inguinal ligamanın altında fasya iliakanın derininde ve femoral arterin lateralindedir. Kalça ön kapsülüne eklem dalları verir.', 'L2–L4. It descends in the groove between psoas and iliacus and lies beneath the inguinal ligament deep to the fascia iliaca, lateral to the femoral artery. It gives articular branches to the anterior hip capsule.') },
+    fa: { d: N('İnguinal ligaman ortasının altında femoral sinirin medialinde.', 'Below the mid-inguinal point, medial to the femoral nerve.') },
+    fv: { d: N('Femoral arterin medialinde.', 'Medial to the femoral artery.') },
+    lfcn: { d: N('L2–L3. İliakus üzerinde ilerler, SİAS yakınında inguinal ligamanın altından (çoğunlukla medialinden) uyluğa geçer.', 'L2–L3. It runs on iliacus and passes to the thigh beneath the inguinal ligament near the ASIS (usually medial to it).') },
+    sci: { d: N('L4–S3. Büyük siyatik foramenden çoğunlukla piriformisin altından çıkar; gluteal bölgede büyük trokanter ile iskial tüberozite arasında gluteus maksimusun derininde, kuadratus femorisin üzerinde iner.', 'L4–S3. It leaves via the greater sciatic foramen usually below piriformis; in the gluteal region it descends between the greater trochanter and ischial tuberosity, deep to gluteus maximus and on quadratus femoris.') },
+    pfcn: { d: N('S1–S3. Siyatik sinirin medialinde/yüzeyelinde iner; uyluk arka yüzü derisi. Subgluteal blokta değişken olarak bloke olur.', 'S1–S3. It descends medial/superficial to the sciatic nerve; skin of the posterior thigh. It is variably blocked by the subgluteal approach.') },
+    obn: { d: N('L2–L4. Obturator kanaldan çıkar; adduktörler ve kalça eklemine dal verir.', 'L2–L4. It exits the obturator canal and supplies the adductors and the hip joint.') },
+    fart: { d: N('Femoral sinirin kalça ön kapsülüne giden dalları; AİİS ile iliopubik eminens arasındaki bölgede yoğunlaşır (PENG hedefi).', 'Femoral nerve branches to the anterior hip capsule, concentrated between the AIIS and the iliopubic eminence (PENG target).') },
+    aon: { d: N('Aksesuar obturator sinir (kişilerin bir kısmında) ve obturator sinirin eklem dalı; iliopubik eminens yakınında kapsüle ulaşır (PENG hedefi).', 'The accessory obturator nerve (present in some individuals) and the articular branch of the obturator nerve reach the capsule near the iliopubic eminence (PENG target).') },
+    sga: { d: N('Piriformisin üstünden büyük siyatik foramenden çıkar.', 'Exits the greater sciatic foramen above piriformis.') }
+  }
+};
+
+/* ======================= BRAKİYAL PLEKSUS YOLU VE OMUZ ======================= */
+/* Düzleştirilmiş şema: y ekseni pleksusun seyri boyuncadır (0.22 C6 kökleri → 0 aksilla). Her kesit USG düzlemine benzer: üst = yüzeyel (deri), alt = derin. */
+var PLX = {
+  title: N('3B atlas: brakiyal pleksus yolu ve omuz', '3D atlas: brachial plexus pathway and shoulder'),
+  y: [0.0, 0.24], fat: 0.004, fas: 0.0045, env: 0.005, open: 75,
+  R: [[0, 0.045], [0.24, 0.045]],
+  note: N('Düzleştirilmiş şematik yoldur: uzun eksen brakiyal pleksusun köklerden aksillaya seyridir; gerçek vücut şekli değildir. Her kesitte üst taraf deri (yüzeyel), alt taraf derin yapılardır; medial solda. Posterior supraskapular ve aksiller sinir blok yerleri şemanın kenarında, sinirin ana yoldan ayrıldığı yönde gösterilir.', 'Straightened schematic pathway: the long axis is the course of the brachial plexus from roots to axilla; not the real body shape. In each section the top is skin (superficial) and the bottom deep; medial on the left. Posterior suprascapular and axillary nerve block sites are shown at the edge of the diagram, in the direction the nerve leaves the main pathway.'),
+  M: [
+    { k: 'scm', g: 'sm', n: N('Sternokleidomastoid', 'Sternocleidomastoid'), ab: 'SKM', kf: [[0.17, -55, 22, 0.72, 0.92], [0.24, -50, 28, 0.72, 0.92]] },
+    { k: 'asm', g: 'dm', n: N('Anterior skalen', 'Anterior scalene'), ab: 'ASK', kf: [[0.15, -75, 12, 0.3, 0.55], [0.24, -80, 16, 0.25, 0.62]] },
+    { k: 'msm', g: 'dm', n: N('Orta skalen', 'Middle scalene'), ab: 'OSK', kf: [[0.14, 115, 20, 0.35, 0.7], [0.24, 90, 22, 0.25, 0.7]] },
+    { k: 'omo', g: 'sm', n: N('Omohyoid (alt karın)', 'Omohyoid (inferior belly)'), ab: 'Omo', kf: [[0.145, 60, 18, 0.6, 0.7], [0.185, 55, 22, 0.6, 0.7]] },
+    { k: 'sub', g: 'dm', n: N('Subklavius', 'Subclavius'), ab: 'Sbk', kf: [[0.08, 0, 22, 0.52, 0.66], [0.125, 0, 22, 0.52, 0.66]] },
+    { k: 'pma', g: 'sm', n: N('Pektoralis majör', 'Pectoralis major'), ab: 'PM', kf: [[0.0, 0, 70, 0.74, 0.96], [0.075, 0, 60, 0.74, 0.96], [0.09, 0, 40, 0.86, 0.96]] },
+    { k: 'pmi', g: 'dm', n: N('Pektoralis minör', 'Pectoralis minor'), ab: 'pm', kf: [[0.01, 0, 45, 0.5, 0.68], [0.065, 0, 45, 0.5, 0.68]] },
+    { k: 'sa', g: 'dm', n: N('Serratus anterior', 'Serratus anterior'), ab: 'SA', kf: [[0.0, 180, 60, 0.55, 0.72], [0.11, 180, 60, 0.55, 0.72]] },
+    { k: 'cbp', g: 'dm', n: N('Korakobrakialis', 'Coracobrachialis'), ab: 'CB', kf: [[0.0, 95, 14, 0.42, 0.62], [0.02, 95, 12, 0.45, 0.6]] },
+    { k: 'rib1', g: 'bone', n: N('1. kaburga', 'First rib'), ab: 'K1', kf: [[0.13, 180, 50, 0.7, 0.84], [0.185, 180, 50, 0.7, 0.84]] },
+    { k: 'ribs', g: 'bone', n: N('Göğüs duvarı (kaburgalar)', 'Chest wall (ribs)'), ab: 'Kb', kf: [[0.0, 180, 55, 0.76, 0.86], [0.11, 180, 55, 0.76, 0.86]] },
+    { k: 'tp6', g: 'bone', n: N('C6 transvers çıkıntı (ön tüberkül)', 'C6 transverse process (anterior tubercle)'), ab: 'C6', kf: [[0.2, 180, 40, 0.62, 0.8], [0.24, 180, 40, 0.62, 0.8]] },
+    { k: 'pl', g: 'dm', n: N('Plevra', 'Pleura'), ab: 'Plv', col: 0xe7b3b3, kf: [[0.0, 180, 55, 0.88, 0.94], [0.11, 180, 55, 0.88, 0.94], [0.13, -150, 35, 0.86, 0.94], [0.18, -150, 35, 0.86, 0.94]] }
+  ],
+  B: [
+    { k: 'clav', ab: 'Klv', n: N('Klavikula', 'Clavicle'), kf: [[0.08, 0, 0.74, 0.008], [0.105, 0, 0.76, 0.009], [0.13, 0, 0.74, 0.008]] },
+    { k: 'cor', ab: 'Kor', n: N('Korakoid çıkıntı', 'Coracoid process'), kf: [[0.03, 60, 0.7, 0.006], [0.06, 55, 0.68, 0.008]] }
+  ],
+  NV: [
+    { k: 'ut', c: 'n', n: N('C5–C6 kökleri → üst gövde → lateral kord', 'C5–C6 roots → upper trunk → lateral cord'), kf: [[0.02, 50, 0.3, 0.003], [0.045, 50, 0.3, 0.003], [0.1, 15, 0.2, 0.003], [0.16, 40, 0.25, 0.0032], [0.21, 0, 0.18, 0.0032], [0.24, -5, 0.2, 0.0032]] },
+    { k: 'mt', c: 'n', n: N('C7 kökü → orta gövde → posterior kord', 'C7 root → middle trunk → posterior cord'), kf: [[0.02, 180, 0.32, 0.003], [0.045, 180, 0.3, 0.003], [0.1, 95, 0.26, 0.003], [0.16, 85, 0.2, 0.003], [0.21, 180, 0.15, 0.003], [0.24, 180, 0.18, 0.003]] },
+    { k: 'lt', c: 'n', n: N('C8–T1 kökleri → alt gövde → medial kord', 'C8–T1 roots → lower trunk → medial cord'), kf: [[0.02, 230, 0.3, 0.003], [0.045, 230, 0.3, 0.003], [0.1, 155, 0.1, 0.003], [0.16, 210, 0.36, 0.003], [0.2, 180, 0.4, 0.003]] },
+    { k: 'med', c: 'n', n: N('Median sinir', 'Median nerve'), kf: [[0.0, 40, 0.3, 0.0026], [0.02, 50, 0.3, 0.0026]] },
+    { k: 'uln', c: 'n', n: N('Ulnar sinir', 'Ulnar nerve'), kf: [[0.0, -60, 0.3, 0.0024], [0.02, -130, 0.3, 0.0024]] },
+    { k: 'rad', c: 'n', n: N('Radyal sinir', 'Radial nerve'), kf: [[0.0, 180, 0.3, 0.0026], [0.02, 180, 0.32, 0.0026]] },
+    { k: 'mcn', c: 'n', n: N('Muskulokutanöz sinir', 'Musculocutaneous nerve'), kf: [[0.0, 95, 0.52, 0.0018], [0.02, 60, 0.32, 0.0018], [0.035, 50, 0.3, 0.0018]] },
+    { k: 'axn', c: 'n', n: N('Aksiller sinir', 'Axillary nerve'), kf: [[0.0, 165, 0.9, 0.002], [0.015, 170, 0.6, 0.002], [0.03, 178, 0.32, 0.002]] },
+    { k: 'ssn', c: 'n', n: N('Supraskapular sinir', 'Suprascapular nerve'), kf: [[0.11, 125, 0.98, 0.0016], [0.135, 100, 0.72, 0.0017], [0.16, 60, 0.38, 0.0018], [0.17, 45, 0.27, 0.0018]] },
+    { k: 'phr', c: 'n', n: N('Frenik sinir', 'Phrenic nerve'), kf: [[0.17, -70, 0.62, 0.0012], [0.24, -82, 0.68, 0.0012]] },
+    { k: 'aa', c: 'a', n: N('Subklavyen / aksiller arter', 'Subclavian / axillary artery'), kf: [[0.0, 0, 0.0, 0.0045], [0.045, 0, 0.0, 0.0045], [0.1, -60, 0.3, 0.0048], [0.16, -45, 0.32, 0.005], [0.19, -100, 0.45, 0.005]] },
+    { k: 'av', c: 'v', n: N('Subklavyen / aksiller ven', 'Subclavian / axillary vein'), kf: [[0.0, -55, 0.4, 0.005], [0.045, -55, 0.42, 0.0055], [0.1, -95, 0.4, 0.006], [0.135, -95, 0.55, 0.006]] },
+    { k: 'tca', c: 'a', n: N('Torakoakromiyal arter', 'Thoracoacromial artery'), kf: [[0.05, -5, 0.2, 0.0016], [0.06, -2, 0.55, 0.0014]] },
+    { k: 'ca', c: 'a', n: N('Ana karotis arter', 'Common carotid artery'), kf: [[0.2, -125, 0.62, 0.0055], [0.24, -128, 0.62, 0.0055]] },
+    { k: 'ijv', c: 'v', n: N('İnternal juguler ven', 'Internal jugular vein'), kf: [[0.2, -105, 0.66, 0.006], [0.24, -105, 0.66, 0.0065]] }
+  ],
+  LAB: ['scm', 'asm', 'msm', 'pma', 'pmi', 'ut', 'mt', 'lt', 'aa', 'av', 'ssn', 'axn', 'clav', 'rib1'],
+  LEV: [[0.22, N('İnterskalen (C6)', 'Interscalene (C6)')], [0.165, N('Supraklaviküler (1. kaburga üstü)', 'Supraclavicular (above the first rib)')], [0.105, N('Kostoklaviküler aralık', 'Costoclavicular space')], [0.04, N('İnfraklaviküler (pektoralis minör altı)', 'Infraclavicular (deep to pectoralis minor)')], [0.008, N('Aksilla', 'Axilla')]],
+  BL: {
+    isb: { n: N('İnterskalen', 'Interscalene'), la: [[0.2, 0.235, -40, 40, 0.02, 0.34]], peel: 3, d: N('LA anterior ve orta skalen kaslar arasında C5–C6 kökleri/üst gövde çevresinde. Frenik sinir anterior skalenin yüzeyinde seyreder; hemidiyafram parezisi sık görülür.', 'LA between the anterior and middle scalenes around the C5–C6 roots/upper trunk. The phrenic nerve runs on the surface of anterior scalene; hemidiaphragmatic paresis is common.') },
+    scb: { n: N('Supraklaviküler', 'Supraclavicular'), la: [[0.15, 0.175, 20, 120, 0.08, 0.42], [0.15, 0.175, 198, 222, 0.26, 0.46]], peel: 3, d: N('Subklavyen arterin lateralinde 1. kaburga üzerinde gövde/bölümler kümesi; alt gövdeyi kapsamak için arter ile kaburga arasındaki "köşe cebi"ne de LA verilir.', 'The trunk/division cluster lateral to the subclavian artery on the first rib; LA is also placed in the "corner pocket" between the artery and the rib to cover the lower trunk.') },
+    ccb: { n: N('Kostoklaviküler', 'Costoclavicular'), la: [[0.095, 0.115, 5, 120, 0.06, 0.32]], peel: 3, d: N('Klavikula ile serratus/göğüs duvarı arasında, aksiller arterin lateralinde üç kord sıkıca bir arada: lateral kord en yüzeyel, medial kord onun hemen derininde, posterior kord en lateralde. Tek enjeksiyonla kordlar sarılır.', 'Between the clavicle and serratus/chest wall, the three cords lie tightly together lateral to the axillary artery: the lateral cord most superficial, the medial cord directly deep to it and the posterior cord most lateral. A single injection surrounds the cords.') },
+    icb: { n: N('İnfraklaviküler', 'Infraclavicular'), la: [[0.03, 0.05, 110, 250, 0.08, 0.38]], peel: 4, d: N('Pektoralis minörün derininde aksiller arterin arkasına (saat 6 yönü) verilen LA arterin çevresinde U şeklinde yayılarak lateral, posterior ve medial kordları sarar.', 'LA placed posterior to the axillary artery (6 o\'clock) deep to pectoralis minor spreads in a U shape around the artery to surround the lateral, posterior and medial cords.') },
+    axb: { n: N('Aksiller', 'Axillary'), la: [[0.0, 0.02, -150, 200, 0.12, 0.42], [0.0, 0.02, 85, 105, 0.42, 0.6]], peel: 3, d: N('Aksiller arter çevresinde median, ulnar ve radyal sinirler; muskulokutanöz sinir korakobrakialis içinde ayrıca.', 'Median, ulnar and radial nerves around the axillary artery; the musculocutaneous nerve separately within coracobrachialis.') },
+    ssna: { n: N('Supraskapular (ön)', 'Suprascapular (anterior)'), la: [[0.155, 0.172, 40, 75, 0.28, 0.5]], peel: 3, d: N('Supraklaviküler düzeyde, üst gövdeden ayrılan supraskapular sinir omohyoidin derininde lateralde izlenir ve LA sinir çevresine verilir.', 'At the supraclavicular level the suprascapular nerve leaving the upper trunk is followed laterally deep to omohyoid and LA is placed around it.') },
+    ssn: { n: N('Supraskapular (arka)', 'Suprascapular (posterior)'), la: [[0.105, 0.125, 112, 138, 0.86, 1.0]], peel: 0, d: N('Arka yaklaşımda LA supraspinöz fossada, supraspinatusun derininde fossa tabanına (supraskapular çentik ile spinoglenoid çentik arası) verilir; bu şemada sinirin pleksustan ayrıldığı yönün sonunda gösterilir.', 'In the posterior approach LA is placed on the floor of the supraspinous fossa deep to supraspinatus (between the suprascapular and spinoglenoid notches); in this diagram it is shown at the end of the nerve\'s course away from the plexus.') },
+    axn: { n: N('Aksiller sinir', 'Axillary nerve'), la: [[0.0, 0.012, 152, 178, 0.8, 0.98]], peel: 0, d: N('Aksiller sinir posterior korddan ayrılıp kuadrilateral aralıktan arka omuza geçer; blokta LA kuadrilateral aralıkta posterior sirkumfleks humeral arter yanında verilir. Bu şemada sinirin pleksustan ayrıldığı yönde gösterilir.', 'The axillary nerve leaves the posterior cord and passes through the quadrilateral space to the posterior shoulder; LA is placed in the quadrilateral space beside the posterior circumflex humeral artery. In this diagram it is shown in the direction the nerve leaves the plexus.') }
+  },
+  INFO: {
+    scm: { org: N('Manubrium ve klavikula medial 1/3', 'Manubrium and medial clavicle'), ins: N('Mastoid çıkıntı', 'Mastoid process'), inn: N('Aksesuar sinir (XI)', 'Accessory nerve (XI)'), act: N('Başı karşı tarafa döndürme, boyun fleksiyonu', 'Turns the head to the opposite side, neck flexion') },
+    asm: { org: N('C3–C6 transvers çıkıntı ön tüberkülleri', 'Anterior tubercles of C3–C6 transverse processes'), ins: N('1. kaburga skalen tüberkülü', 'Scalene tubercle of the first rib'), inn: N('C4–C6 ön dalları', 'C4–C6 ventral rami'), act: N('1. kaburgayı kaldırma, boyun lateral fleksiyonu', 'Elevates the first rib, lateral neck flexion'), blk: N('Kökler bu kasın lateralinden, orta skalenle arasından çıkar; frenik sinir ön yüzündedir.', 'The roots emerge lateral to this muscle, between it and middle scalene; the phrenic nerve lies on its anterior surface.') },
+    msm: { org: N('C2–C7 transvers çıkıntı arka tüberkülleri', 'Posterior tubercles of C2–C7 transverse processes'), ins: N('1. kaburga üst yüzü', 'Upper surface of the first rib'), inn: N('C3–C8 ön dalları', 'C3–C8 ventral rami'), act: N('1. kaburgayı kaldırma', 'Elevates the first rib'), blk: N('Dorsal skapular ve uzun torasik sinirler bu kası deler; interskalen iğne yolunda risk altındadır.', 'The dorsal scapular and long thoracic nerves pierce this muscle and are at risk on the interscalene needle path.') },
+    omo: { org: N('Skapula üst kenarı', 'Superior border of scapula'), ins: N('Ara tendon aracılığıyla hyoid', 'Hyoid via the intermediate tendon'), inn: N('Ansa servikalis', 'Ansa cervicalis'), act: N('Hyoidi indirme', 'Depresses the hyoid'), blk: N('Supraklaviküler düzeyde supraskapular sinir bu kasın derininde izlenir.', 'At the supraclavicular level the suprascapular nerve is followed deep to this muscle.') },
+    sub: { org: N('1. kaburga ve kıkırdağı', 'First rib and costal cartilage'), ins: N('Klavikula alt yüzü', 'Inferior surface of clavicle'), inn: N('Subklavius siniri (C5–C6)', 'Nerve to subclavius (C5–C6)'), act: N('Klavikulayı sabitleme', 'Stabilises the clavicle'), blk: N('Kostoklaviküler aralığın yüzeyel sınırı (klavikula ile birlikte).', 'Superficial boundary of the costoclavicular space (with the clavicle).') },
+    pma: { org: N('Klavikula, sternum, kosta kıkırdakları', 'Clavicle, sternum, costal cartilages'), ins: N('Humerus intertüberküler oluğun lateral dudağı', 'Lateral lip of the intertubercular groove'), inn: N('Medial ve lateral pektoral sinirler', 'Medial and lateral pectoral nerves'), act: N('Kol addüksiyonu ve iç rotasyonu', 'Arm adduction and medial rotation') },
+    pmi: { org: N('3.–5. kaburgalar', 'Ribs 3–5'), ins: N('Korakoid çıkıntı', 'Coracoid process'), inn: N('Medial pektoral sinir', 'Medial pectoral nerve'), act: N('Skapulayı öne ve aşağı çekme', 'Protracts and depresses the scapula'), blk: N('İnfraklaviküler blokta kordlar ve aksiller arter bu kasın derinindedir.', 'In the infraclavicular block the cords and axillary artery lie deep to this muscle.') },
+    sa: { org: N('1.–8. kaburgalar', 'Ribs 1–8'), ins: N('Skapula medial kenarının ön yüzü', 'Anterior medial border of the scapula'), inn: N('Uzun torasik sinir (C5–C7)', 'Long thoracic nerve (C5–C7)'), act: N('Skapula protraksiyonu', 'Scapular protraction') },
+    cbp: { org: N('Korakoid çıkıntı', 'Coracoid process'), ins: N('Humerus ortası medial yüzü', 'Medial mid-humerus'), inn: N('Muskulokutanöz sinir', 'Musculocutaneous nerve'), act: N('Kol fleksiyon ve addüksiyonu', 'Arm flexion and adduction') },
+    rib1: { d: N('Supraklaviküler blokta arter ve pleksus bu kaburganın üzerindedir; kaburganın medialinde ve derininde plevra bulunur. İğne ucunu kaburga üzerinde tutmak pnömotoraks riskini azaltır.', 'In the supraclavicular block the artery and plexus lie on this rib; the pleura lies medial and deep to it. Keeping the needle tip over the rib reduces pneumothorax risk.') },
+    ribs: { d: N('İnfraklaviküler ve kostoklaviküler düzeyde derin sınır.', 'Deep boundary at the infraclavicular and costoclavicular levels.') },
+    tp6: { d: N('C6 transvers çıkıntısının belirgin ön tüberkülü (Chassaignac) interskalen düzeyin kemik işaretidir.', 'The prominent anterior tubercle of C6 (Chassaignac) is the bony landmark for the interscalene level.') },
+    pl: { d: N('Supraklaviküler ve infraklaviküler düzeylerde derin-medialdedir; pnömotoraks riski açısından iğne yolu buna göre planlanır.', 'Deep and medial at the supraclavicular and infraclavicular levels; the needle path is planned to avoid it (pneumothorax).') },
+    clav: { d: N('Kostoklaviküler ve infraklaviküler yaklaşımlarda yüzeyel kemik işareti.', 'Superficial bony landmark for the costoclavicular and infraclavicular approaches.') },
+    cor: { d: N('Pektoralis minörün yapışma yeri; infraklaviküler (korakoid) yaklaşımın işareti.', 'Insertion of pectoralis minor; landmark for the infraclavicular (coracoid) approach.') },
+    ut: { d: N('C5–C6 kökleri üst gövdeyi oluşturur; ön bölümleri C7\'nin ön bölümüyle lateral kordu yapar. İnterskalen düzeyde C5 ve C6 skalenler arasında üst üste hipoekoik yuvarlaklar olarak görülür. Supraskapular sinir üst gövdeden ayrılır.', 'C5–C6 form the upper trunk; its anterior divisions join that of C7 to form the lateral cord. At the interscalene level C5 and C6 are seen as stacked hypoechoic circles between the scalenes. The suprascapular nerve arises from the upper trunk.') },
+    mt: { d: N('C7 orta gövdeyi oluşturur; üç gövdenin arka bölümleri posterior kordu yapar (radyal ve aksiller sinirler).', 'C7 forms the middle trunk; the posterior divisions of all three trunks form the posterior cord (radial and axillary nerves).') },
+    lt: { d: N('C8–T1 alt gövdeyi oluşturur; ön bölümü medial kordu yapar (ulnar sinir, median sinirin medial kökü). Supraklaviküler düzeyde arter ile 1. kaburga arasındaki köşede bulunur.', 'C8–T1 form the lower trunk; its anterior division forms the medial cord (ulnar nerve, medial root of the median nerve). At the supraclavicular level it lies in the corner between the artery and the first rib.') },
+    med: { d: N('Lateral ve medial kordlardan gelen köklerle oluşur; aksillada arterin anterolateralinde.', 'Formed by roots from the lateral and medial cords; anterolateral to the artery in the axilla.') },
+    uln: { d: N('Medial korddan; aksillada arterin medialinde.', 'From the medial cord; medial to the artery in the axilla.') },
+    rad: { d: N('Posterior korddan; aksillada arterin arkasında.', 'From the posterior cord; posterior to the artery in the axilla.') },
+    mcn: { d: N('Lateral korddan ayrılır, korakobrakialisi deler.', 'Arises from the lateral cord and pierces coracobrachialis.') },
+    axn: { d: N('Posterior korddan ayrılır, kuadrilateral aralıktan (teres minör, teres majör, triseps uzun başı, humerus) posterior sirkumfleks humeral arterle arka omuza geçer; deltoid, teres minör ve omuz eklemine dal verir.', 'Arises from the posterior cord and passes through the quadrilateral space (teres minor, teres major, long head of triceps, humerus) with the posterior circumflex humeral artery; supplies deltoid, teres minor and the shoulder joint.') },
+    ssn: { d: N('C5–C6, üst gövdeden; omohyoidin derininde laterale, supraskapular çentikten supraspinöz fossaya geçer. Omuz ekleminin arka ve üst kapsülünün büyük kısmı; supraspinatus ve infraspinatus.', 'C5–C6, from the upper trunk; runs laterally deep to omohyoid and through the suprascapular notch into the supraspinous fossa. Most of the posterior and superior shoulder capsule; supraspinatus and infraspinatus.') },
+    phr: { d: N('C3–C5. Anterior skalenin ön yüzünde iner; interskalen blokta sıklıkla etkilenir.', 'C3–C5. Descends on the anterior surface of anterior scalene; frequently affected by interscalene block.') },
+    aa: { d: N('Subklavyen arter 1. kaburganın üzerinden geçer (supraklaviküler işaret); kaburganın lateral kenarından itibaren aksiller arter olur ve kordlar onun çevresinde dizilir.', 'The subclavian artery crosses the first rib (supraclavicular landmark); from the lateral border of the rib it becomes the axillary artery, around which the cords are arranged.') },
+    av: { d: N('Arterin medialinde ve yüzeyelinde; anterior skalenin önünden geçer (pleksusla aynı aralıkta değildir).', 'Medial and superficial to the artery; passes in front of anterior scalene (not in the same space as the plexus).') },
+    tca: { d: N('Pektoralis minörün üst kenarında aksiller arterden çıkar; infraklaviküler iğne yolunda dikkat edilir.', 'Arises from the axillary artery at the upper border of pectoralis minor; noted on the infraclavicular needle path.') },
+    ca: { d: N('İnterskalen düzeyde medialde SKM\'nin derininde.', 'Medial, deep to SCM at the interscalene level.') },
+    ijv: { d: N('Karotisin lateralinde, SKM\'nin derininde.', 'Lateral to the carotid, deep to SCM.') }
+  }
+};
+
+var REG = { leg: LEG, arm: ARM, hip: HIP, plexus: PLX };
 /* anahtar kesitler y'ye göre artan sırada olmalı */
-[LEG, ARM].forEach(function (D) { D.M.concat(D.B, D.NV).forEach(function (o) { o.kf.sort(function (a, b) { return a[0] - b[0]; }); }); });
+[LEG, ARM, HIP, PLX].forEach(function (D) { D.M.concat(D.B, D.NV).forEach(function (o) { o.kf.sort(function (a, b) { return a[0] - b[0]; }); }); });
 var COL = { sm: 0xb4473f, dm: 0x93362f, bone: 0xf2ead8, n: 0xf1c40f, a: 0xc0392b, v: 0x3867c8, skin: 0xe7c3a6, fat: 0xf0cf7a, fas: 0xf4f4f0, la: 0x3fd07a };
 var HEX = function (c) { return '#' + ('00000' + c.toString(16)).slice(-6); };
 
@@ -290,12 +469,12 @@ function build(S, D, preBlk) {
   var pick = [], byK = {}, NAME = {};
   function mat(col, op, rough) { return new THREE.MeshStandardMaterial({ color: col, roughness: rough || 0.65, side: THREE.DoubleSide, transparent: op != null, opacity: op == null ? 1 : op, depthWrite: op == null }); }
   function add(m, g, k) { m.userData.k = k; grp(g).add(m); pick.push(m); (byK[k] = byK[k] || []).push(m); return m; }
-  var Y0 = D.y[0], Y1 = D.y[1], skKF = [[Y0, 0, 180, 0, 0], [Y1, 0, 180, 0, 0]];
+  var Y0 = D.y[0], Y1 = D.y[1], OW = D.open || 180, skKF = [[Y0, 0, OW, 0, 0], [Y1, 0, OW, 0, 0]];
   NAME.skin = GROUPS[0].n; NAME.fat = N('Cilt altı yağ', 'Subcutaneous fat'); NAME.fas = N('Derin fasya (fasya lata / brakiyal / antebrakiyal)', 'Deep fascia (fascia lata / brachial / antebrachial)');
   add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - 0.0012, r]; }), mat(COL.skin, null, 0.75)), 'skin', 'skin');
   add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas, r - 0.0013]; }), mat(COL.fat, 0.45)), 'fat', 'fat');
   add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas - 0.0007, r - D.fas]; }), mat(COL.fas, 0.28, 0.4)), 'fas', 'fas');
-  D.M.forEach(function (m) { NAME[m.k] = m.n; add(new THREE.Mesh(sectorGeo(D, m.kf), mat(m.g === 'sm' ? COL.sm : COL.dm)), m.g, m.k); });
+  D.M.forEach(function (m) { NAME[m.k] = m.n; add(new THREE.Mesh(sectorGeo(D, m.kf), mat(m.col || COL[m.g] || COL.dm, m.col ? 0.6 : null)), m.g, m.k); });
   D.B.forEach(function (b) { NAME[b.k] = b.n; add(new THREE.Mesh(rodGeo(D, b.kf), mat(COL.bone, null, 0.5)), 'bone', b.k); });
   D.NV.forEach(function (v) { NAME[v.k] = v.n; var pts = nvPts(D, v.kf), r = v.kf.reduce(function (s, q) { return s + q[3]; }, 0) / v.kf.length;
     add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), new THREE.MeshStandardMaterial({ color: COL[v.c], roughness: 0.45 })), v.c === 'n' ? 'nv' : 'ves', v.k); });
@@ -310,7 +489,7 @@ function build(S, D, preBlk) {
   function label(p, txt, cls, g) { var d = document.createElement('div'); d.className = 'a3d-lb' + (cls ? ' ' + cls : ''); d.textContent = txt; cv.appendChild(d); labels.push({ p: p, d: d, g: g }); }
   var all = D.M.map(function (m) { return [m, m.g]; }).concat(D.B.map(function (b) { return [b, 'bone']; }), D.NV.map(function (v) { return [v, v.c === 'n' ? 'nv' : 'ves']; }));
   D.LAB.forEach(function (k) { var e = all.filter(function (q) { return q[0].k === k; })[0]; if (!e) return; var it = e[0], kf = it.kf, ym = (kf[0][0] + kf[kf.length - 1][0]) / 2, s = lerpKF(kf, ym), M = Mof(D, ym);
-    var p = it.ab ? P3(ym, s[0], s[3] * M + 0.001) : P3(ym, s[0], s[1] * M + (s[2] || 0)); label(p, e[1] === 'sm' || e[1] === 'dm' ? (it.ab || t(it.n)) : t(it.n).replace(/ \(.*\)$/, ''), e[1] === 'nv' ? 'd' : e[1] === 'ves' ? 'm' : '', e[1]); });
+    var p = it.ab ? P3(ym, s[0], s[3] * M + 0.001) : P3(ym, s[0], s[1] * M + (s[2] || 0)); label(p, it.ab && it.g ? (it.g === 'bone' ? t(it.n) : it.ab) : t(it.n).replace(/ \(.*\)$/, ''), e[1] === 'nv' ? 'd' : e[1] === 'ves' ? 'm' : '', e[1]); });
 
   /* görünürlük */
   var vis = {}; GROUPS.forEach(function (g) { vis[g.k] = true; });
@@ -335,7 +514,7 @@ function build(S, D, preBlk) {
   var gray = '<p class="src">' + esc(t(GRAY)) + '</p>';
   function intro() {
     inf.innerHTML = '<h3>' + tx('Nasıl kullanılır', 'How to use') + '</h3><p>' + tx('Bir yapıya dokunun: adı, başlangıç ve yapışma yeri, siniri, işlevi ve blokla ilişkisi açılır. Diseksiyon kaydırıcısı deriden derin kaslara kadar katmanları kaldırır; düğmelerle her katmanı ayrı açıp kapatın. Blok düğmesi LA\'nın açıldığı yeri yeşille gösterir; "Enine kesit" aynı yapıları USG kesitindeki gibi gösterir.', 'Tap a structure: its name, origin and insertion, nerve supply, action and relation to blocks open. The dissection slider removes layers from skin to deep muscles; toggle each layer with the buttons. A block button shows where LA opens in green; "Cross-section" shows the same structures as on an ultrasound section.') + '</p>' +
-      (D === ARM ? '<p class="atl-note">' + tx('Model aksilladan bileğe kadardır; interskalen, supraklaviküler ve infraklaviküler düzeyler (boyun ve klavikula çevresi) bu atlasta henüz yok, bu blokların 3B prob yerleşimi açılabilir.', 'The model spans axilla to wrist; interscalene, supraclavicular and infraclavicular levels (neck and clavicle region) are not yet in this atlas; their 3D probe placement can be opened.') + '</p>' : '<p class="atl-note">' + tx('Model inguinal ligamanın altından ayak bileğine kadardır; kalça ekleminin kendisi (PENG) ve gluteal bölge (subgluteal siyatik) bu atlasta henüz yok.', 'The model spans from below the inguinal ligament to the ankle; the hip joint itself (PENG) and the gluteal region (subgluteal sciatic) are not yet in this atlas.') + '</p>') +
+      (D.note ? '<p class="atl-note">' + esc(t(D.note)) + '</p>' : '') + (D === HIP || D === PLX ? '' : D === ARM ? '<p class="atl-note">' + tx('Model aksilladan bileğe kadardır; interskalen, supraklaviküler ve infraklaviküler düzeyler (boyun ve klavikula çevresi) bu atlasta henüz yok, bu blokların 3B prob yerleşimi açılabilir.', 'The model spans axilla to wrist; interscalene, supraclavicular and infraclavicular levels (neck and clavicle region) are not yet in this atlas; their 3D probe placement can be opened.') + '</p>' : '<p class="atl-note">' + tx('Model inguinal ligamanın altından ayak bileğine kadardır; kalça ekleminin kendisi (PENG) ve gluteal bölge (subgluteal siyatik) bu atlasta henüz yok.', 'The model spans from below the inguinal ligament to the ankle; the hip joint itself (PENG) and the gluteal region (subgluteal sciatic) are not yet in this atlas.') + '</p>') +
       '<p class="atl-note">' + tx('Şematik modeldir; gerçek kadavra veya hasta görüntüsü değildir. Sağ ekstremite, anatomik pozisyon. Hekim kararı esastır.', 'Schematic model; not a cadaver or patient image. Right limb, anatomical position. Clinical judgement prevails.') + '</p>' + gray;
   }
   var pulse = null, hiM = [];
@@ -357,7 +536,7 @@ function build(S, D, preBlk) {
     inf.innerHTML = '<h3>' + esc(t(b.n)) + tx(' – LA yeri', ' – LA site') + '</h3><p>' + esc(t(b.d)) + '</p><p><button type="button" class="atl-go" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #35505a;background:#0B6E7F;color:#fff">' + tx('3B prob yerleşimini aç', 'Open 3D probe placement') + '</button> <button type="button" class="atl-sx" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#fff">' + tx('Enine kesitte göster', 'Show on cross-section') + '</button></p>' + srcs(s) + gray;
     var go = inf.querySelector('.atl-go'); if (BLK[k]) go.onclick = function () { closeLimb(); openBlock('b', k); }; else go.remove();
     inf.querySelector('.atl-sx').onclick = function () { var ym = (a[0] + a[1]) / 2, bi = 0, bd = 9; D.LEV.forEach(function (l, i) { var dd = Math.abs(l[0] - ym); if (dd < bd) { bd = dd; bi = i; } }); secLev = bi; showSection(); };
-    var thc = (a[2] + a[3]) / 2; yaw = thc * Math.PI / 180; pitch = 0.12; tgt.y = (a[0] + a[1]) / 2; dist = 0.45; setPeel(b.peel);
+    var thc = (a[2] + a[3]) / 2; yaw = thc * Math.PI / 180; pitch = 0.12; tgt.y = (a[0] + a[1]) / 2; dist = Math.max(0.45, RM * 4.5); setPeel(b.peel);
   }
 
   /* enine kesit SVG (aynı veriden) */
@@ -367,10 +546,11 @@ function build(S, D, preBlk) {
     function XY(th, r) { var a = th * Math.PI / 180; return [cx + r * Math.sin(a) * sc, cy - r * Math.cos(a) * sc]; }
     function sect(c, w, r0, r1, fill, op) { var a = [], b = [], n = Math.max(6, Math.ceil(w / 3)); for (var i = 0; i <= n; i++) { var th = c - w + 2 * w * i / n; a.push(XY(th, r1)); b.push(XY(th, r0)); } var pts = a.concat(b.reverse()); return '<path d="M' + pts.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + 'Z" fill="' + fill + '" fill-opacity="' + (op || 1) + '" stroke="#10181c" stroke-width=".6"/>'; }
     function T(x, yy, s, anc, cls) { return '<text x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" text-anchor="' + (anc || 'middle') + '"' + (cls ? ' style="' + cls + '"' : '') + '>' + esc(s) + '</text>'; }
-    var sv = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (Rr * sc).toFixed(1) + '" fill="#e7c3a6"/><circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - 0.0012) * sc).toFixed(1) + '" fill="#f0cf7a" fill-opacity=".85"/><circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - D.fas) * sc).toFixed(1) + '" fill="#2a1a18" stroke="#f4f4f0" stroke-width="1.4"/>';
+    var sv = D.open ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - D.fas) * sc).toFixed(1) + '" fill="#2a1a18"/>' + sect(0, D.open, Rr - 0.0012, Rr, '#e7c3a6') + sect(0, D.open, Rr - D.fas, Rr - 0.0012, '#f0cf7a', 0.85) :
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (Rr * sc).toFixed(1) + '" fill="#e7c3a6"/><circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - 0.0012) * sc).toFixed(1) + '" fill="#f0cf7a" fill-opacity=".85"/><circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - D.fas) * sc).toFixed(1) + '" fill="#2a1a18" stroke="#f4f4f0" stroke-width="1.4"/>';
     var legend = [];
-    D.M.forEach(function (m) { if (!inKF(m.kf, y)) return; var s = lerpKF(m.kf, y); sv += sect(s[0], s[1], s[2] * M, s[3] * M, m.g === 'sm' ? '#b4473f' : '#93362f'); var q = XY(s[0], (s[2] + s[3]) / 2 * M); sv += T(q[0], q[1] + 4, m.ab, 'middle', 'font-size:11px;font-weight:600'); legend.push(m.ab + ' = ' + t(m.n)); });
-    D.B.forEach(function (b) { if (!inKF(b.kf, y)) return; var s = lerpKF(b.kf, y), q = XY(s[0], s[1] * M); sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (s[2] * sc).toFixed(1) + '" fill="#f2ead8"/>' + T(q[0], q[1] + 4, t(b.n), 'middle', 'fill:#333;font-size:11px'); });
+    D.M.forEach(function (m) { if (!inKF(m.kf, y)) return; var s = lerpKF(m.kf, y); sv += sect(s[0], s[1], s[2] * M, s[3] * M, HEX(m.col || COL[m.g] || COL.dm)); var q = XY(s[0], (s[2] + s[3]) / 2 * M); sv += T(q[0], q[1] + 4, m.ab, 'middle', 'font-size:11px;font-weight:600' + (m.g === 'bone' ? ';fill:#333' : '')); legend.push(m.ab + ' = ' + t(m.n)); });
+    D.B.forEach(function (b) { if (!inKF(b.kf, y)) return; var s = lerpKF(b.kf, y), q = XY(s[0], s[1] * M); sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (s[2] * sc).toFixed(1) + '" fill="#f2ead8"/>' + T(q[0], q[1] + 4, b.ab || t(b.n), 'middle', 'fill:#333;font-size:11px;font-weight:600'); if (b.ab) legend.push(b.ab + ' = ' + t(b.n)); });
     if (curBlk) D.BL[curBlk].la.forEach(function (a) { if (y < a[0] - 0.02 || y > a[1] + 0.02) return; sv += sect((a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4] * M, a[5] * M, '#3fd07a', 0.9); });
     var nvl = [];
     D.NV.forEach(function (v) { if (!inKF(v.kf, y)) return; var s = lerpKF(v.kf, y), q = XY(s[0], s[1] * M), r = Math.max(2.6, s[2] * sc); sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + HEX(COL[v.c]) + '" stroke="#10181c" stroke-width=".6"/>'; if (v.c !== 'v') nvl.push([q, t(v.n).replace(/ \(.*\)$/, ''), v.c]); });
@@ -380,7 +560,7 @@ function build(S, D, preBlk) {
     var html = '<div class="atl-sec"><h3>' + tx('Enine kesit', 'Cross-section') + ' – ' + esc(t(Lv[1])) + '</h3><div class="atl-ch" role="group">' + D.LEV.map(function (l, i) { return '<button type="button" data-l="' + i + '" aria-pressed="' + (i === secLev) + '">' + esc(t(l[1])) + '</button>'; }).join('') + '</div>' +
       '<svg viewBox="0 0 520 360" role="img" aria-label="' + tx('Enine kesit şeması', 'Cross-section diagram') + '">' + sv + T(260, 18, tx('ön', 'anterior')) + T(260, 352, tx('arka', 'posterior')) + T(cx + Rr * sc + 6, cy + 4, tx('lat.', 'lat.'), 'start', 'font-size:11px') + T(cx - Rr * sc - 6, cy + 4, tx('med.', 'med.'), 'end', 'font-size:11px') + '</svg>' +
       '<ul class="atl-leg">' + legend.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
-      '<p class="atl-note">' + tx('Kesit 3B modeldeki aynı veriden çizilir; boyutlar şematiktir. Sarı: sinir, kırmızı: arter, mavi: ven, yeşil: seçili bloğun LA yeri. Sağ ekstremite; lateral sağda.', 'The section is drawn from the same data as the 3D model; sizes are schematic. Yellow: nerve, red: artery, blue: vein, green: LA site of the selected block. Right limb; lateral on the right.') + '</p></div>';
+      '<p class="atl-note">' + tx('Kesit 3B modeldeki aynı veriden çizilir; boyutlar şematiktir. Sarı: sinir, kırmızı: arter, mavi: ven, yeşil: seçili bloğun LA yeri. Sağ taraf; lateral sağda.', 'The section is drawn from the same data as the 3D model; sizes are schematic. Yellow: nerve, red: artery, blue: vein, green: LA site of the selected block. Right limb; lateral on the right.') + '</p></div>';
     inf.innerHTML = html + (curBlk ? '<p>' + esc(t(D.BL[curBlk].d)) + '</p>' : '') + gray;
     inf.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { secLev = +b.dataset.l; showSection(); }; });
     inf.scrollTop = 0;
@@ -388,7 +568,7 @@ function build(S, D, preBlk) {
 
   /* kamera ve etkileşim */
   var ymid = (Y0 + Y1) / 2, span = Y1 - Y0;
-  var yaw = -0.5, pitch = 0.1, dist = span * 1.35, tgt = V(0, ymid + span * 0.17, 0), dmin = 0.15, dmax = span * 3.2;
+  var RM = D.R.reduce(function (m, q) { return Math.max(m, q[1]); }, 0), D0 = Math.max(span * 1.35, RM * 5.5); var yaw = -0.5, pitch = 0.1, dist = D0, tgt = V(0, ymid + span * 0.17, 0), dmin = 0.15, dmax = Math.max(span * 3.2, RM * 9);
   var drag = null, moved = false;
   cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch, ty: tgt.y }; moved = false; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
@@ -400,7 +580,7 @@ function build(S, D, preBlk) {
   var views = document.createElement('div'); views.className = 'atl-ch'; views.setAttribute('role', 'group'); views.setAttribute('aria-label', tx('Görünüm', 'View'));
   [[tx('Ön', 'Front'), 0], [tx('Medial', 'Medial'), -1.5708], [tx('Lateral', 'Lateral'), 1.5708], [tx('Arka', 'Back'), 3.1416]].forEach(function (v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { yaw = v[1]; pitch = 0.1; }; views.appendChild(b); });
   /* bölge kaydırma: yukarı / aşağı */
-  [[tx('Proksimal ↑', 'Proximal ↑'), 1], [tx('Distal ↓', 'Distal ↓'), -1], [tx('Tümü', 'Whole'), 0]].forEach(function (v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { if (!v[1]) { tgt.y = ymid; dist = span * 2.1; } else { tgt.y = Math.max(Y0 + 0.05, Math.min(Y1 - 0.05, tgt.y + v[1] * span * 0.18)); dist = Math.min(dist, span * 1.1); } }; views.appendChild(b); });
+  [[tx('Proksimal ↑', 'Proximal ↑'), 1], [tx('Distal ↓', 'Distal ↓'), -1], [tx('Tümü', 'Whole'), 0]].forEach(function (v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { if (!v[1]) { tgt.y = ymid; dist = Math.max(span * 2.1, RM * 6); } else { tgt.y = Math.max(Y0 + 0.05, Math.min(Y1 - 0.05, tgt.y + v[1] * span * 0.18)); dist = Math.min(dist, span * 1.1); } }; views.appendChild(b); });
   tb.appendChild(views);
 
   function resize() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); }
