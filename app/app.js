@@ -330,7 +330,17 @@ function APP(D){
   var A3T=Date.now();
   var A3P={chole_open:1,appy:1,appy_open:1,umb:1,pd:1,sleeve:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={pasc:1,shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
   function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
-  document.addEventListener('click',function(e){var sb=e.target.closest&&e.target.closest('#srcbtn');if(sb){var ul=$('srclist'),op=sb.getAttribute('aria-expanded')!=='true';sb.setAttribute('aria-expanded',op?'true':'false');ul.hidden=!op;$('srcarr').textContent=op?'▴':'▾';return}});
+  /* Kaynak listeleri: hiçbir yerde uzun liste açık durmaz; "Kaynaklar (n)" düğmesiyle yerinde açılır */
+  function srcBtn(id,n,sm){return '<button type="button" class="srcbtn'+(sm?' sm':'')+'" aria-expanded="false" aria-controls="'+id+'"><span>Kaynaklar <span class="srccnt">('+n+')</span></span><span aria-hidden="true" class="srcarr">▾</span></button>'}
+  window.BN_srcBtn=srcBtn;
+  document.addEventListener('click',function(e){var sb=e.target.closest&&e.target.closest('.srcbtn');if(!sb)return;var t=document.getElementById(sb.getAttribute('aria-controls'));if(!t)return;var op=sb.getAttribute('aria-expanded')!=='true';sb.setAttribute('aria-expanded',op?'true':'false');t.hidden=!op;var a=sb.querySelector('.srcarr');if(a)a.textContent=op?'▴':'▾'});
+  var SRCP=['p-img','p-png','p-fib','p-crd','p-tfb','p-new','p-grk','p-orig'];
+  function foldPanel(p){if(!p||!p.firstElementChild)return;if(p.querySelector(':scope > .srcbtn'))return;var kids=[].slice.call(p.children),i=0;
+    while(i<kids.length&&(/^H[1-3]$/.test(kids[i].tagName)&&i===0||kids[i].classList.contains('sec-h')||(i<=1&&kids[i].tagName==='P')))i++;
+    var rest=kids.slice(i);if(!rest.length)return;var n=0;rest.forEach(function(k){n+=k.tagName==='A'?1:k.querySelectorAll('a').length});if(n<6)return;
+    var w=document.createElement('div');w.id=p.id+'-src';w.hidden=true;rest.forEach(function(k){w.appendChild(k)});
+    var tmp=document.createElement('div');tmp.innerHTML=srcBtn(w.id,n);p.appendChild(tmp.firstChild);p.appendChild(w)}
+  SRCP.forEach(function(id){var p=$(id);if(!p)return;foldPanel(p);new MutationObserver(function(){foldPanel(p)}).observe(p,{childList:true})});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
     b.disabled=true;(v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2])}):import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2])})).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
   var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'tap',eoi:'tap'};
@@ -371,7 +381,8 @@ function APP(D){
     var s=PROC[pk];if(!s)return '';
     var keys=usgKeys(it.n),g=[s.src,s.src2].filter(Boolean).map(function(k){return PRO[k]}).concat((s.srcx||[]).map(function(k){return PRO[k]}).filter(function(r){return r&&keys.length&&hit(r.t,keys)})).filter(Boolean);
     var gu={};g.forEach(function(r){gu[r.u]=1});var L=blockRefs(it.n,s.name).filter(function(r){return !gu[r.u]}),li=function(r){return '<li>'+linkOf(r.t,r.u)+(r.c||r.l?' <span class="rc">'+esc([r.c,r.l].filter(Boolean).join(' · '))+'</span>':'')+'</li>'};
-    return '<div class="refs" aria-label="Bu bloğun kaynakları">'+
+    var rid='refs-'+String(key||pk).replace(/[^a-z0-9_-]/gi,'-');if(!g.length&&!L.length)return '';
+    return srcBtn(rid,g.length+L.length,1)+'<div class="refs" id="'+rid+'" hidden aria-label="Bu bloğun kaynakları">'+
       (g.length?'<div class="refs-g"><b>Öneri kaynağı</b><ul>'+g.map(function(r){return '<li>'+linkOf(r.t,r.u)+'</li>'}).join('')+'</ul></div>':'')+
       (L.length?'<div class="refs-l"><b>Bu blokla ilgili literatür</b> <span class="rc">(önce bu cerrahiyle ilgili güçlü/orta kanıt, sonra kanıt gücüne göre; tümü bu cerrahiye özgü olmayabilir)</span><ul>'+L.slice(0,3).map(li).join('')+'</ul>'+
         (L.length>3?'<details><summary>'+(L.length-3)+' kaynak daha</summary><ul>'+L.slice(3).map(li).join('')+'</ul></details>':'')+'</div>':'')+
@@ -403,7 +414,7 @@ function APP(D){
       var sx=x.it.s==='rec'?0:1, sy=y.it.s==='rec'?0:1; return sx-sy||x.ev.r-y.ev.r||x.ix-y.ix});
     var rest=all.filter(function(o){return !(o.it.s==='rec'||o.it.s==='opt')});
     var nx=good.filter(function(o){return o.it.tech==='neuraxial'}), pr=good.filter(function(o){return o.it.tech!=='neuraxial'});
-    el.innerHTML='<div class="sec-h"><h2>Blok seçenekleri: '+esc(s.name)+'</h2><span class="src">'+src(PRO[s.src])+(s.src2?' · '+src(PRO[s.src2]):'')+(s.srcx||[]).map(function(k){return ' · '+src(PRO[k])}).join('')+'</span></div>'+
+    el.innerHTML='<div class="sec-h"><h2>Blok seçenekleri: '+esc(s.name)+'</h2>'+srcBtn('procsrc',[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).length,1)+'</div><ul class="notes" id="procsrc" hidden style="margin-top:8px">'+[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).map(function(k){return '<li>'+src(PRO[k])+'</li>'}).join('')+'</ul>'+
       (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+(PROC[k]&&/^(upper|mid|lower|groin|pelvis)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+a3dBtn('a','abdwall','3B atlas: karın duvarı katmanları, kaslar ve sinirler')+'</p>':'')+
       '<p class="src" style="margin:0">Sıralama: önce kaynağın önerisi, sonra kaynağın kendi kanıt düzeyi. Farklı ölçekler (A–D; yüksek/orta kanıt ve güçlü/zayıf öneri; AAHKS güçlü/orta/sınırlı) yaklaşık eşlenmiştir.</p>'+
       group(nx,'Nöroaksiyel seçenekler',k,a)+group(pr,'Periferik blok, plan bloğu ve infiltrasyon',k,a)+
@@ -445,7 +456,7 @@ function APP(D){
     if(current()&&current().id!=='none')list.push(ASRA5SRC);list.push(EGY);
     COMIDS.filter(on).forEach(function(i){var s=COM[i].src;if(s&&list.indexOf(s)<0)list.push(s)});
     $('srclist').innerHTML=list.map(function(o){return '<li>'+src(o)+'</li>'}).join('');
-    var sc=$('srccnt');if(sc)sc.textContent='('+list.length+')';
+    var sc=$('srccnt');if(sc)sc.textContent='('+list.length+')';var sb0=$('srcbtn');if(sb0&&sb0.getAttribute('aria-expanded')==='true'){}
   }
   function renderFoot(){$('p-foot').innerHTML='<h2>Dipnotlar: ESAIC/ESRA 2022 ile ASRA 5. baskı farkları</h2><ol class="notes" style="margin-top:10px">'+FOOT.map(function(f){return '<li>'+esc(f[1])+'</li>'}).join('')+'</ol><p class="src" style="margin:10px 0 0">ASRA tarafı: '+src(ASRA5SRC)+' ve okunan uyarlama: '+src(EGY)+'. ESAIC/ESRA tarafı: '+src(ESAIC)+'. Terminoloji değişikliği için: '+src(ESRANEWS)+'.</p>'}
   function renderOrig(){
