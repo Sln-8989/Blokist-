@@ -342,9 +342,10 @@ function APP(D){
     var tmp=document.createElement('div');tmp.innerHTML=srcBtn(w.id,n);p.appendChild(tmp.firstChild);p.appendChild(w)}
   SRCP.forEach(function(id){var p=$(id);if(!p)return;foldPanel(p);new MutationObserver(function(){foldPanel(p)}).observe(p,{childList:true})});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
-    b.disabled=true;(v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2])}):import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2])})).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
+    b.disabled=true;(v[0]==='a'&&/^(leg|arm)$/.test(v[1])?import('./atlas-limb.js?t='+A3T).then(function(m){m.openLimb(v[1],v[2])}):v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2])}):import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2])})).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
   var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'tap',eoi:'tap'};
-  function blockFig(k,key){return blockFig0(k,key)+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: karın duvarı katmanları'):'')}
+  var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm'};
+  function blockFig(k,key){return blockFig0(k,key)+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: karın duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLL[k]==='leg'?'3B atlas: alt ekstremite katmanları':'3B atlas: üst ekstremite katmanları'):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
     var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
@@ -415,7 +416,7 @@ function APP(D){
     var rest=all.filter(function(o){return !(o.it.s==='rec'||o.it.s==='opt')});
     var nx=good.filter(function(o){return o.it.tech==='neuraxial'}), pr=good.filter(function(o){return o.it.tech!=='neuraxial'});
     el.innerHTML='<div class="sec-h"><h2>Blok seçenekleri: '+esc(s.name)+'</h2>'+srcBtn('procsrc',[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).length,1)+'</div><ul class="notes" id="procsrc" hidden style="margin-top:8px">'+[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).map(function(k){return '<li>'+src(PRO[k])+'</li>'}).join('')+'</ul>'+
-      (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+(PROC[k]&&/^(upper|mid|lower|groin|pelvis)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+a3dBtn('a','abdwall','3B atlas: karın duvarı katmanları, kaslar ve sinirler')+'</p>':'')+
+      (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+(PROC[k]&&/^(upper|mid|lower|groin|pelvis)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+a3dBtn('a','abdwall','3B atlas: karın duvarı katmanları, kaslar ve sinirler')+'</p>':'')+(PROC[k]&&/^(limb|ue)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+(PROC[k].reg==='ue'?a3dBtn('a','arm','3B atlas: üst ekstremite katmanları, kaslar ve sinirler'):a3dBtn('a','leg','3B atlas: alt ekstremite katmanları, kaslar ve sinirler'))+'</p>':'')+
       '<p class="src" style="margin:0">Sıralama: önce kaynağın önerisi, sonra kaynağın kendi kanıt düzeyi. Farklı ölçekler (A–D; yüksek/orta kanıt ve güçlü/zayıf öneri; AAHKS güçlü/orta/sınırlı) yaklaşık eşlenmiştir.</p>'+
       group(nx,'Nöroaksiyel seçenekler',k,a)+group(pr,'Periferik blok, plan bloğu ve infiltrasyon',k,a)+
       (!good.length?'<p class="empty">Bu cerrahi için önerilen veya isteğe bağlı bir seçenek yok.</p>':'')+

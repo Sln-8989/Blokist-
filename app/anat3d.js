@@ -1293,4 +1293,4 @@ function build(S) {
 }
 
 /* Atlas modülü (atlas3d.js) için ortak yardımcılar */
-export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock };
+export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK };
