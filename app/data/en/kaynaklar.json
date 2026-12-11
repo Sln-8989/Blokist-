@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Source citations and links",
-  "surum": "1.6.0",
+  "surum": "1.6.1",
   "tarih": "2026-12-11",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed)."
+  "not": "1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed). 1.6.1 (11 December 2026): caesarean QL/TAP meta-analyses added (matched with PubMed)."
  },
  "data": {
   "ESAIC": {
@@ -519,6 +519,14 @@
    "pasc_rv": {
     "t": "Costa F et al. Fascial plane blocks after fast-track total knee arthroplasty: narrative review (incl. PASC). Saudi J Anaesth 2025;19:209–220, doi 10.4103/sja.sja_99_25",
     "u": "https://doi.org/10.4103/sja.sja_99_25"
+   },
+   "cs_ql_tan20": {
+    "t": "Meta-analysis, J Clin Anesth 2020;67:110003 (Tan et al.): quadratus lumborum block for caesarean section; beneficial without neuraxial morphine, no added benefit with it; insufficient data to compare QL with TAP",
+    "u": "https://doi.org/10.1016/j.jclinane.2020.110003"
+   },
+   "cs_ql_ferg24": {
+    "t": "Meta-analysis, J Perianesth Nurs 2024;39:226–234 (Ferguson et al.): QL vs TAP for caesarean section; limited reduction in 24-h pain scores with QL, similar opioid use",
+    "u": "https://doi.org/10.1016/j.jopan.2023.07.017"
    }
   },
   "ASRA5SRC": {

@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.8.2",
+  "surum": "1.8.3",
   "tarih": "2026-12-11",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Total diz artroplastisine PASC bloğu (isteğe bağlı) eklendi."
+  "not": "Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024)."
  },
  "data": {
   "PROC": {
@@ -1127,7 +1127,9 @@
     "srcx": [
      "tf_ma1",
      "tf_ma2",
-     "tf_ma3"
+     "tf_ma3",
+     "cs_ql_tan20",
+     "cs_ql_ferg24"
     ],
     "items": [
      {
@@ -1152,7 +1154,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Fasiyal plan veya sinir bloğu: kuadratus lumborum, TAP, erector spinae, ilioinguinal/iliohipogastrik, transversalis fasya planı",
-      "w": "Uzun etkili nöroaksiyel opioid kullanılmadığında bu bloklar alternatif olarak değerlendirilebilir. Bloklar eşit etkili kabul edilmiştir; seçimi tedavi eden anestezist yapar.",
+      "w": "Uzun etkili nöroaksiyel opioid kullanılmadığında bu bloklar, yara infiltrasyonu veya sürekli yara infüzyonuna alternatif olarak önerilir (PROSPECT 2026). Karşılaştırmalı kanıt sınırlıdır: PROSPECT sınırlı kanıtla blokların benzer etkili göründüğünü belirtir; birinin diğerine üstünlüğü kanıtlanmamıştır. Küçük meta-analizlerde kuadratus lumborum, TAP'a göre ağrı skorunda sınırlı üstünlük gösterebilir, opioid tüketimi benzerdir. İntratekal morfin verilmişse kuadratus lumborum bloğunun ek yararı gösterilmemiştir. Seçimi, deneyime, hasta pozisyonuna ve olası komplikasyonlara göre tedavi eden anestezist yapar.",
       "anim": [
        "tap",
        "esp"

@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
-  "surum": "1.6.0",
+  "surum": "1.6.1",
   "tarih": "2026-12-11",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi)."
+  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi)."
  },
  "data": {
   "ESAIC": {
@@ -519,6 +519,14 @@
    "pasc_rv": {
     "t": "Costa F ve ark. Hızlı iyileşmeli total diz artroplastisinde fasya plan blokları: anlatı derlemesi (PASC dahil). Saudi J Anaesth 2025;19:209–220, doi 10.4103/sja.sja_99_25",
     "u": "https://doi.org/10.4103/sja.sja_99_25"
+   },
+   "cs_ql_tan20": {
+    "t": "Meta-analiz, J Clin Anesth 2020;67:110003 (Tan ve ark.): sezaryende kuadratus lumborum bloğu; nöroaksiyel morfin yoksa yararlı, varsa ek yarar yok; QL ile TAP karşılaştırması için veri yetersiz",
+    "u": "https://doi.org/10.1016/j.jclinane.2020.110003"
+   },
+   "cs_ql_ferg24": {
+    "t": "Meta-analiz, J Perianesth Nurs 2024;39:226–234 (Ferguson ve ark.): sezaryende QL ile TAP; QL ile 24 saatte ağrı skorunda sınırlı düşüş, opioid kullanımı benzer",
+    "u": "https://doi.org/10.1016/j.jopan.2023.07.017"
    }
   },
   "ASRA5SRC": {
