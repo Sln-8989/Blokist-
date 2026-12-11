@@ -287,3 +287,9 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Açık kolesistektomi eklenmedi: güncel pratikte nadir, özgün randomize kanıt değerlendirilmedi.
 - 3B: her cerrahinin kesi/port yeri ayrı (INC), anatomi notu (PX); orta hat kesilerinde dermatom ve bloklar iki taraflı (MIDP). Hepsinde "3B atlas: karın duvarı" düğmesi.
 - 2026-12-11: Açık kolesistektomi (sağ subkostal/Kocher; Orta batın açık ve Üst batın): subkostal TAP ve T7–T11 interkostal blok (Swati 2020 RCT, 10.4103/aer.AER_100_20), torasik epidural ve iki taraflı ESP (Sakae 2020 RCT, 10.1016/j.bjan.2019.12.009; ESP epidurale göre daha az etkili), tek taraflı PVB (Paleczny 2009 RCT, PMID 19697826). 3B: sağ subkostal kesi, T7–T10; bloklar sağa aynalanır.
+
+## Tam blok taraması (2026-12-11)
+
+- 49 blok (A3B): her birinde 2B USG görünümü + etiketli çizim + iğne/LA animasyonu (CZ) ve 3B prob animasyonu (BLK) var. Eksik 2B çizimler eklendi: interkostal sinir bloğu, ITP, lomber pleksus (Shamrock), subgluteal siyatik, SHP (intraoperatif şematik; USG ile yapılmaz). EN metinleri eklendi.
+- 3B: 49 bloğun tamamı tarayıcıda açılıp animasyon sonu karesi kontrol edildi (hata yok; prob, iğne, LA ve etki alanı görünür). Uzuv bloklarında son kamera dönüşü kapatıldı (prob görüşte kalır); ayak bileği kamerası mediale alındı.
+- Denetim betiği mantığı: `A3B` anahtarları ↔ `CZDATA*` anahtarları eşleşmeli; her anahtar için `open('b', k)` hatasız açılmalı.
