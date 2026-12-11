@@ -260,6 +260,10 @@ var PROC = {
    line: kesi hattı · port: trokar/portal noktaları. Sağ = th<0 / sd -1, sol = th>0 / sd +1 */
 function ell(yc, thc, ry, rth, a0, a1, n, br) { var o = []; for (var i = 0; i <= n; i++) { var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; o.push(['s', yc + ry * Math.sin(a), thc + rth * Math.cos(a), br ? 'br' : 0]); } return o; }
 var INC = {
+  appy_open: [{ line: [['s', 0.975, -40], ['s', 0.955, -58]], n: { tr: 'McBurney/Lanz kesisi (sağ alt kadran)', en: 'McBurney/Lanz incision (right lower quadrant)' } }],
+  umb: [{ line: [['s', 1.025, -8], ['s', 1.018, 0], ['s', 1.025, 8]], n: { tr: 'Umbilikal kesi', en: 'Umbilical incision' } }],
+  pd: [{ line: [['s', 1.20, 0], ['s', 1.12, 0], ['s', 1.045, 1.5]], n: { tr: 'Üst orta hat laparotomi (veya çift subkostal)', en: 'Upper midline laparotomy (or bilateral subcostal)' } }],
+  sleeve: [{ port: [['s', 1.08, 3]], n: { tr: 'Supraumbilikal kamera portu', en: 'Supraumbilical camera port' } }, { port: [['s', 1.20, 0]], n: { tr: 'Ksifoid altı karaciğer ekartör portu', en: 'Subxiphoid liver retractor port' } }, { port: [['s', 1.12, 35], ['s', 1.10, 65]], n: { tr: 'Sol üst kadran portları', en: 'Left upper quadrant ports' } }, { port: [['s', 1.12, -35]], n: { tr: 'Sağ üst kadran portu', en: 'Right upper quadrant port' } }],
   thor: [{ line: [['s', 1.365, -155], ['s', 1.33, -125], ['s', 1.30, -100], ['s', 1.285, -75]], n: { tr: 'Posterolateral torakotomi (5. interkostal aralık)', en: 'Posterolateral thoracotomy (5th intercostal space)' } }],
   vats: [{ port: [['s', 1.24, -92], ['s', 1.17, -100], ['s', 1.30, -78]], n: { tr: 'VATS portları (lateral göğüs duvarı)', en: 'VATS ports (lateral chest wall)' } }],
   shoulder: [{ line: [['s', 1.415, -52], ['l', 'arm', -1, 0.08, -20], ['l', 'arm', -1, 0.30, -15]], n: { tr: 'Deltopektoral kesi', en: 'Deltopectoral incision' } }, { port: [['l', 'arm', -1, 0.02, 175], ['l', 'arm', -1, 0.02, 40]], n: { tr: 'Artroskopi portalları', en: 'Arthroscopy portals' } }],
@@ -292,6 +296,10 @@ var INC = {
 };
 /* Cerrahi başlıkları ve kısa notlar (pilot dışındakiler) */
 var PX = {
+  appy_open: [{ tr: 'Açık apendektomi', en: 'Open appendectomy' }, { tr: 'McBurney/Lanz kesisi sağ alt kadranda T11–L1 dermatomlarındadır (iliohipogastrik ve subkostal sinirler). Apendiksin visseral ağrısı T10 (umbilikus çevresi) segmentine yansır; karın duvarı blokları bu visseral ağrıyı engellemez.', en: 'The McBurney/Lanz incision in the right lower quadrant lies in the T11–L1 dermatomes (iliohypogastric and subcostal nerves). Visceral appendiceal pain is referred to T10 (periumbilical); abdominal wall blocks do not prevent this visceral pain.' }],
+  umb: [{ tr: 'Umbilikal herni onarımı', en: 'Umbilical hernia repair' }, { tr: 'Umbilikus her zaman T10 dalı alır; orta hatta iki tarafın T9–T11 ön kutanöz dalları rektus kılıfından geçerek innerve eder. Bu yüzden iki taraflı rektus kılıf bloğu yeterlidir.', en: 'The umbilicus always receives a T10 branch; the midline is supplied by the T9–T11 anterior cutaneous branches of both sides passing through the rectus sheath, so a bilateral rectus sheath block is sufficient.' }],
+  pd: [{ tr: 'Pankreatikoduodenektomi', en: 'Pancreatoduodenectomy' }, { tr: 'Üst orta hat (ksifoid–umbilikus) veya çift subkostal kesi T6–T10 dermatomlarındadır. Pankreas ve duodenumun visseral afferentleri çölyak pleksus ve splanknik sinirlerle T5–T10 segmentlerine ulaşır (sırta vuran ağrı). Kesi iki taraflı olduğu için bloklar iki taraflı uygulanır.', en: 'The upper midline (xiphoid–umbilicus) or bilateral subcostal incision lies in T6–T10. Visceral afferents from the pancreas and duodenum reach T5–T10 via the coeliac plexus and splanchnic nerves (pain radiating to the back). Because the incision is bilateral, blocks are applied on both sides.' }],
+  sleeve: [{ tr: 'Laparoskopik sleeve gastrektomi', en: 'Laparoscopic sleeve gastrectomy' }, { tr: 'Portlar üst karında (T7–T10); en büyük port (mide çıkarılan) sol üst kadrandadır. Midenin visseral afferentleri çölyak pleksus ile T6–T9 segmentlerine ulaşır. PROSPECT iki taraflı TAP bloğu ve port yeri infiltrasyonu önerir.', en: 'Ports are in the upper abdomen (T7–T10); the largest port (stomach extraction) is in the left upper quadrant. Gastric visceral afferents reach T6–T9 via the coeliac plexus. PROSPECT recommends bilateral TAP block and port-site infiltration.' }],
   thor: [{ tr: 'Açık torakotomi', en: 'Open thoracotomy' }, { tr: 'Göğüs duvarı interkostal sinirlerden (ön ve lateral kutanöz dallar) innerve olur.', en: 'The chest wall is supplied by the intercostal nerves (anterior and lateral cutaneous branches).' }],
   vats: [{ tr: 'VATS', en: 'VATS' }, { tr: 'Port yerleri interkostal sinirlerin lateral kutanöz dalları bölgesindedir.', en: 'Port sites lie in the territory of the lateral cutaneous branches of the intercostal nerves.' }],
   shoulder: [{ tr: 'Omuz cerrahisi', en: 'Shoulder surgery' }, { tr: 'Omuz üstü supraklaviküler sinirler (C3–C4), lateral deltoid bölgesi üst lateral brakiyal kutanöz sinir (C5) alanıdır.', en: 'The top of the shoulder is supplied by the supraclavicular nerves (C3–C4); the lateral deltoid region by the upper lateral brachial cutaneous nerve (C5).' }],
@@ -333,7 +341,7 @@ var MYO = {
   th: { tr: 'İnterkostal kaslar ilgili seviyenin interkostal sinirinden innerve olur.', en: 'Intercostal muscles are supplied by the intercostal nerve of the same level.' },
   sp: { tr: 'Paraspinal kaslar spinal sinirlerin dorsal dallarından innerve olur.', en: 'Paraspinal muscles are supplied by the dorsal rami of the spinal nerves.' }
 };
-var MIDP = { appy: 1 }; /* orta hat portlu cerrahi: iki taraflı dermatom */
+var MIDP = { appy: 1, umb: 1, pd: 1, sleeve: 1 }; /* orta hat portlu cerrahi: iki taraflı dermatom */
 var MYOK = { appy: 'ab', thor: 'th', vats: 'th', shoulder: 'ue', hand_forearm: 'ue', breast_minor: 'th', clavicle: 'ue', chole: 'ab', hernia: 'ab', lhyst: 'ab', colo_open: 'ab', hyst_open: 'ab', upper_open: 'ab', prost_open: 'ab', prost_vats: 'ab', colo_lap: 'ab', spine_lumbar: 'sp' };
 function makeProc(k) {
   var px = PX[k]; if (!px || !INC[k]) return null;

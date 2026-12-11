@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.7.1",
-  "tarih": "2026-12-09",
+  "surum": "1.8.0",
+  "tarih": "2026-12-11",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "TFPB (optional; single RCT) added to laparoscopic appendectomy."
+  "not": "Mid-abdomen: open appendectomy, umbilical/ventral hernia, pancreatoduodenectomy (ERAS 2019), laparoscopic sleeve gastrectomy (PROSPECT 2025) added."
  },
  "data": {
   "PROC": {
@@ -1977,6 +1977,120 @@
     "srcx": [
      "tfpb_appy",
      "tfpb_ma_lower"
+    ]
+   },
+   "appy_open": {
+    "name": "Open appendectomy (McBurney/Lanz; no PROSPECT summary; randomised trial)",
+    "reg": "mid",
+    "ap": "open",
+    "src": "appyo",
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP block (right, unilateral)",
+      "ev": "Moderate · single randomised double-blind trial (52 adults)",
+      "er": 2,
+      "w": "Ultrasound-guided right TAP block reduced morphine use in the first 24 h (mean 28 vs 50 mg) and lowered early and 24-h pain scores; no block-related complications.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Ilioinguinal/iliohypogastric, QL or TFPB",
+      "w": "Not enough randomised trials specific to open appendectomy; not evaluated."
+     }
+    ]
+   },
+   "umb": {
+    "name": "Umbilical and small ventral hernia repair, open (no PROSPECT summary; meta-analysis)",
+    "reg": "mid",
+    "ap": "open",
+    "src": "umb",
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Rectus sheath block (bilateral)",
+      "ev": "Moderate · meta-analysis (4 RCTs, 143 children)",
+      "er": 2,
+      "w": "In paediatric umbilical hernia repair there was no difference between rectus sheath block and local anaesthetic infiltration in pain, nausea or morphine use; both are effective. Adult data are limited.",
+      "anim": [
+       "rsb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Wound local anaesthetic infiltration",
+      "ev": "Moderate · same meta-analysis",
+      "er": 2,
+      "w": "As effective as rectus sheath block and simple."
+     }
+    ]
+   },
+   "pd": {
+    "name": "Pancreatoduodenectomy (Whipple), open (ERAS 2019)",
+    "reg": "mid",
+    "reg2": "upper",
+    "ap": "open",
+    "src": "pd",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "cath",
+      "n": "Continuous wound catheter local anaesthetic infusion",
+      "ev": "High · ERAS 2019 (among the highest-evidence items)",
+      "er": 1,
+      "w": "In the ERAS 2019 recommendations, wound catheters as an alternative to epidural analgesia are one of the five items with the highest level of evidence."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural analgesia",
+      "ev": "Moderate · ERAS 2019",
+      "er": 2,
+      "w": "Mid-thoracic epidural analgesia is an option; monitor for hypotension and fluid management. Wound catheters are presented as an equivalent alternative.",
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "ESP, TAP or QL blocks",
+      "w": "Evidence specific to pancreatoduodenectomy was not evaluated."
+     }
+    ]
+   },
+   "sleeve": {
+    "name": "Laparoscopic sleeve gastrectomy (PROSPECT 2025 update)",
+    "reg": "mid",
+    "reg2": "upper",
+    "ap": "closed",
+    "src": "sleeve",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Bilateral TAP block (ultrasound- or laparoscope-guided)",
+      "ev": "High · PROSPECT 2025 (39 RCTs, 2 meta-analyses)",
+      "er": 1,
+      "w": "The PROSPECT update recommends bilateral TAP block in addition to paracetamol and an NSAID/COX-2 inhibitor (unlike the 2019 recommendation). Intra-operative dexamethasone is also recommended; opioids are for rescue.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Port-site local anaesthetic infiltration",
+      "ev": "High · PROSPECT 2025",
+      "er": 1,
+      "w": "Simple somatic analgesia recommended together with the TAP block."
+     }
     ]
    }
   }

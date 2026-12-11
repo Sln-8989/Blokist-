@@ -279,3 +279,10 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Enine kesit: kosta kenarı altı (T8), umbilikus (T10), iliak krista üstü; aynı katman verisinden SVG olarak çizilir, seçili bloğun LA planı yeşil, TAP planındaki sinirler sarı.
 - Kaynaklar: Rozen 2008 (10.1002/ca.20621; sinirler TAP planında geniş bağlantı yapar, umbilikus her zaman T10, rektus T6–L1), Chin 2017 (10.1097/AAP.0000000000000545; karın duvarı blokları), Vasques 2019 (transversalis fasya); kas yapışma ve işlevleri: Gray's Anatomy for Students (standart anatomi).
 - Sınırlama: eklem animasyonu karın duvarında yoktur (gövde fleksiyonu mankende gösterilmez; işlev lif vurgusu ve metinle verilir). Sonraki bölgeler: alt ekstremite (kompartmanlar, femoral/safen/siyatik seyri, diz/kalça eklem hareketi), üst ekstremite (brakiyal pleksus), göğüs duvarı.
+
+## Orta batın cerrahileri (2026-12-11)
+
+- Açık: açık apendektomi (sağ TAP; Niraj 2009 RCT, 10.1093/bja/aep175), umbilikal/küçük ventral herni (RSB veya infiltrasyon; Zhen 2022 meta-analiz, 10.1097/MD.0000000000030391), pankreatikoduodenektomi (yara kateteri epidurale alternatif, torasik epidural seçenek; ERAS 2019, 10.1007/s00268-020-05462-w; üst batında da listelenir).
+- Kapalı: laparoskopik kolesistektomi, laparoskopik apendektomi, laparoskopik sleeve gastrektomi (iki taraflı TAP ve port yeri infiltrasyonu önerilir; PROSPECT 2025, 10.1097/EJA.0000000000002296; üst batında da listelenir).
+- Açık kolesistektomi eklenmedi: güncel pratikte nadir, özgün randomize kanıt değerlendirilmedi.
+- 3B: her cerrahinin kesi/port yeri ayrı (INC), anatomi notu (PX); orta hat kesilerinde dermatom ve bloklar iki taraflı (MIDP). Hepsinde "3B atlas: karın duvarı" düğmesi.
