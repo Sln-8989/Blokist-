@@ -301,3 +301,7 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Popliteal siyatik blok yüzüstü, diz ekstansiyonda bırakıldı (standart; lateral veya sırtüstü bacak yükseltilmiş alternatifler adımlarda yazılı).
 - Genikülar ve IPACK 2B çizimleri gözden geçirildi; değişiklik gerekmedi.
 - Ana "Dayanak kaynaklar" listesi tek "Kaynaklar (n)" düğmesine bağlandı; tıklanınca liste yerinde aşağı açılır (aria-expanded). Blok içi kaynaklar değişmedi.
+
+## 2026-12-11 · Kaynak listeleri katlanır
+- Hiçbir yerde uzun kaynak listesi açık durmaz; ortak `.srcbtn` "Kaynaklar (n)" düğmesi (aria-expanded, ≥44 px) listeyi yerinde açar/kapatır.
+- Uygulandığı yerler: cerrahi başlığındaki kaynak dizisi (`#procsrc`), her blok maddesinin kaynakları (`refs-<key>`), "Dayanak kaynaklar" paneli, kaynak/literatür panelleri (p-img, p-png, p-fib, p-crd, p-tfb, p-new, p-grk, p-orig): başlık ve açıklama paragrafı görünür kalır, gerisi düğmenin altına alınır (`foldPanel`, MutationObserver ile yeniden çizimde de korunur; 6'dan az bağlantılı panelde düğme çıkmaz).
