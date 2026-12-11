@@ -1,10 +1,10 @@
 /* Uygulama kabuğu önbellekte tutulur (internetsiz çalışır).
    İçerik (data/*.json) önce ağdan istenir, ağ yoksa önbellekten gelir; böylece içerik güncellemesi için bu dosyayı değiştirmek gerekmez.
    index.html, app.js veya ikonlar değişince KABUK_SURUMU'nu ve index.html/KABUK içindeki ?v= değerini birlikte artırın (CDN eski dosyayı vermesin). */
-var KABUK_SURUMU = 'rbr-kabuk-79';
+var KABUK_SURUMU = 'rbr-kabuk-80';
 var ICERIK = 'rbr-icerik';
 var DATA = ['kaynaklar','cerrahi_bloklar','antitrombotik','komorbidite','kanit_panelleri','usg_baglantilari','dogrulama'].reduce(function (a, f) { return a.concat(['data/' + f + '.json', 'data/en/' + f + '.json']); }, []);
-var KABUK = ['./', 'index.html', 'app.js?v=79', 'i18n.js?v=79', 'i18n-ui.js?v=79', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
+var KABUK = ['./', 'index.html', 'app.js?v=80', 'i18n.js?v=80', 'i18n-ui.js?v=80', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(Promise.all([
@@ -41,7 +41,7 @@ self.addEventListener('fetch', function (e) {
     if (r) return r;
     return fetch(e.request).then(function (n) {
       // 3B görüntüleyici ilk açılışta indirilir, sonra internetsiz de çalışır.
-      if (n && n.ok && /\/app\/(anat3d\.js|atlas3d\.js|vendor\/)/.test(u.pathname)) { var k = n.clone(); caches.open(KABUK_SURUMU).then(function (c) { c.put(e.request, k); }); }
+      if (n && n.ok && /\/app\/(anat3d\.js|atlas3d\.js|atlas-limb\.js|vendor\/)/.test(u.pathname)) { var k = n.clone(); caches.open(KABUK_SURUMU).then(function (c) { c.put(e.request, k); }); }
       return n;
     });
   }));

@@ -305,3 +305,13 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 ## 2026-12-11 · Kaynak listeleri katlanır
 - Hiçbir yerde uzun kaynak listesi açık durmaz; ortak `.srcbtn` "Kaynaklar (n)" düğmesi (aria-expanded, ≥44 px) listeyi yerinde açar/kapatır.
 - Uygulandığı yerler: cerrahi başlığındaki kaynak dizisi (`#procsrc`), her blok maddesinin kaynakları (`refs-<key>`), "Dayanak kaynaklar" paneli, kaynak/literatür panelleri (p-img, p-png, p-fib, p-crd, p-tfb, p-new, p-grk, p-orig): başlık ve açıklama paragrafı görünür kalır, gerisi düğmenin altına alınır (`foldPanel`, MutationObserver ile yeniden çizimde de korunur; 6'dan az bağlantılı panelde düğme çıkmaz).
+
+## 2026-12-11 · Ekstremite 3B atlasları (`app/atlas-limb.js`)
+- İki bölge: **alt ekstremite** (inguinal ligaman altı → ayak bileği; uyluk, diz, bacak) ve **üst ekstremite** (aksilla → bilek; kol, önkol). Sağ uzuv, anatomik pozisyon.
+- Veri modeli: her yapı uzuv ekseni boyunca anahtar kesitlerle tanımlı. Kas = halka dilimi `[y, açı merkezi, yarı genişlik°, iç oran, dış oran]`; kemik/sinir/damar = çubuk `[y, açı, merkezden oran, yarıçap m]`. Açı 0 ön, +90 lateral, −90 medial, ±180 arka; oranlar kas zarfına (deri − `env`) göre. Kesitler yüklemede y'ye göre sıralanır; ±180'i geçen yollarda açılar sürekli yazılır (ör. 200, −240).
+- 3B model ve enine kesit SVG'si aynı veriden çizilir (alt: 7 düzey, üst: 5 düzey). Kesitte sinir/arter etiketleri yanlara çakışmasız dizilir.
+- Katmanlar: deri, yağ, derin fasya, yüzeyel kaslar, derin kaslar (diseksiyon kaydırıcısı bu sırayla soyar), sinirler, damarlar, kemik. Varsayılan: deri ve yağ kaldırılmış.
+- Bilgi paneli: başlangıç, yapışma, sinir, işlev (Gray's Anatomy for Students), blokla ilişkisi; "İşlevi göster" kası vurgular.
+- Blok LA yerleri: alt — fnb, fib, lfcn, ftb, pasc, acb, pop, ipack, gnb, saphen, ankle; üst — axb, uas, fam. Kaynak olarak ilgili BLK'nın `s` listesi gösterilir (anat3d.js `BLK` dışa aktarıldı); "3B prob yerleşimini aç" ilgili bloğa gider.
+- Uygulamada: bu blokların figüründe "3B atlas: alt/üst ekstremite katmanları" düğmesi; `limb` ve `ue` bölgesi cerrahilerinin panelinde atlas düğmesi. sw.js çalışma zamanı önbelleğine `atlas-limb.js` eklendi.
+- Kapsam dışı (henüz): kalça eklemi (PENG), gluteal bölge (subgluteal siyatik), boyun–klavikula düzeyi brakiyal pleksus (interskalen, supraklaviküler, infraklaviküler, kostoklaviküler), omuz (supraskapular, aksiller sinir).
