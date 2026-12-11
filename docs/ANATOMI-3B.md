@@ -286,3 +286,4 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Kapalı: laparoskopik kolesistektomi, laparoskopik apendektomi, laparoskopik sleeve gastrektomi (iki taraflı TAP ve port yeri infiltrasyonu önerilir; PROSPECT 2025, 10.1097/EJA.0000000000002296; üst batında da listelenir).
 - Açık kolesistektomi eklenmedi: güncel pratikte nadir, özgün randomize kanıt değerlendirilmedi.
 - 3B: her cerrahinin kesi/port yeri ayrı (INC), anatomi notu (PX); orta hat kesilerinde dermatom ve bloklar iki taraflı (MIDP). Hepsinde "3B atlas: karın duvarı" düğmesi.
+- 2026-12-11: Açık kolesistektomi (sağ subkostal/Kocher; Orta batın açık ve Üst batın): subkostal TAP ve T7–T11 interkostal blok (Swati 2020 RCT, 10.4103/aer.AER_100_20), torasik epidural ve iki taraflı ESP (Sakae 2020 RCT, 10.1016/j.bjan.2019.12.009; ESP epidurale göre daha az etkili), tek taraflı PVB (Paleczny 2009 RCT, PMID 19697826). 3B: sağ subkostal kesi, T7–T10; bloklar sağa aynalanır.

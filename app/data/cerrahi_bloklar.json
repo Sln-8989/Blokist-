@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.8.0",
+  "surum": "1.8.1",
   "tarih": "2026-12-11",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Orta batın: açık apendektomi, umbilikal/ventral herni, pankreatikoduodenektomi (ERAS 2019), laparoskopik sleeve gastrektomi (PROSPECT 2025) eklendi."
+  "not": "Açık kolesistektomi eklendi (randomize çalışmalar)."
  },
  "data": {
   "PROC": {
@@ -2090,6 +2090,74 @@
       "ev": "Yüksek · PROSPECT 2025",
       "er": 1,
       "w": "TAP bloğuyla birlikte önerilen basit somatik analjezi yöntemi."
+     }
+    ]
+   },
+   "chole_open": {
+    "name": "Açık kolesistektomi (sağ subkostal/Kocher; PROSPECT özeti yok; randomize çalışmalar)",
+    "reg": "mid",
+    "reg2": "upper",
+    "ap": "open",
+    "src": "chole_o1",
+    "src2": "chole_o2",
+    "srcx": [
+     "chole_o3"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Subkostal TAP bloğu (sağ)",
+      "ev": "Orta · randomize kontrollü çalışma (123 hasta, 3 kol)",
+      "er": 2,
+      "w": "Kontrole göre analjezi süresi uzadı (ortalama 418 ve 34 dk) ve toplam analjezik tüketimi azaldı; interkostal sinir bloğuyla benzer bulundu.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "İnterkostal sinir blokları (T7–T11, sağ)",
+      "ev": "Orta · aynı randomize çalışma",
+      "er": 2,
+      "w": "Analjezi süresi ortalama 442 dk ile subkostal TAP ile benzerdi; ciddi yan etki görülmedi.",
+      "anim": [
+       "icnb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Torasik epidural analjezi (T8–T9)",
+      "ev": "Zayıf · küçük randomize çalışma (31 hasta)",
+      "er": 3,
+      "w": "ESP bloğu ile karşılaştırıldığında epidural grubunda ağrı daha düşük ve kurtarma opioidi gereksinimi daha azdı (%13,3 ve %43,7).",
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Torasik paravertebral blok (tek taraflı)",
+      "ev": "Zayıf · randomize çalışma (60 hasta)",
+      "er": 3,
+      "w": "Genel anesteziye eklenen tek taraflı torasik paravertebral blok ilk 72 saatte ağrıyı azalttı, bulantı-kusmayı geciktirdi ve hasta memnuniyetini artırdı.",
+      "anim": [
+       "pvb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plan bloğu (iki taraflı, T8)",
+      "ev": "Zayıf · aynı küçük randomize çalışma",
+      "er": 3,
+      "w": "T8 seviyesinde iki taraflı ESP epidurale göre daha yüksek ağrı skoru ve daha sık kurtarma opioidi ile ilişkili bulundu; epidural yapılamıyorsa düşünülebilir.",
+      "anim": [
+       "esp"
+      ]
      }
     ]
    }
