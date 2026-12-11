@@ -96,21 +96,8 @@ export function closeAtlas() {
   s.ov.remove(); document.body.style.overflow = '';
 }
 
-function buildAtlas(S, preBlk) {
-  var cv = S.ov.querySelector('.a3d-cv'), tb = S.ov.querySelector('.a3d-tb'), inf = S.ov.querySelector('.a3d-in');
-  var R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); cv.appendChild(R.domElement); S.R = R;
-  var scene = new THREE.Scene(); S.scene = scene; var cam = new THREE.PerspectiveCamera(30, 1, 0.02, 20);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); var dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(1, 2, 2); scene.add(dl); var dl2 = new THREE.DirectionalLight(0xffffff, 0.5); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
-  var body = new THREE.Group(); scene.add(body);
-  var groups = {}; function grp(k) { if (!groups[k]) { groups[k] = new THREE.Group(); body.add(groups[k]); } return groups[k]; }
-  var pick = [];
-
-  /* deri: mevcut gövde */
-  R.localClippingEnabled = true;
-  var clipBand = [new THREE.Plane(V(0, 1, 0), -1.235), new THREE.Plane(V(0, -1, 0), 0.885)];
-  var skinMat = new THREE.MeshStandardMaterial({ color: 0xe7c3a6, roughness: 0.75, clipIntersection: true });
-  buildBody().forEach(function (pt) { var m = new THREE.Mesh(pt.g, skinMat); m.userData.k = 'skin'; grp('skin').add(m); if (pt.trunk) pick.push(m); });
-
+/* karın duvarı katmanları (deri hariç): atlas ve blok 3B görünümü ortak kullanır */
+function abdLayers(grp, pick) {
   /* katman yamaları */
   function patch(L0, th0, th1, tip, sd) {
     var ny = 26, nt = Math.max(4, Math.ceil(Math.abs(th1 - th0) / 3)), pos = [], idx = [];
@@ -184,6 +171,27 @@ function buildAtlas(S, preBlk) {
   for (var vy = 0.96; vy < 1.32; vy += 0.04) { var vb = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 16), new THREE.MeshStandardMaterial({ color: 0xf2ead8 })); var vc = surf(vy, 180, 0).p; vb.position.set(0, vy, vc.z * 0.5); grp('bone').add(vb); }
   grp('bone').children.forEach(function (m) { m.userData.k = 'bone'; pick.push(m); });
   grp('art').children.forEach(function (m) { m.userData.k = 'art'; pick.push(m); });
+
+  return { patch: patch, nvLab: nvLab };
+}
+export function buildAbdLayers() { var root = new THREE.Group(), gs = {}; function grp(k) { if (!gs[k]) { gs[k] = new THREE.Group(); root.add(gs[k]); } return gs[k]; } abdLayers(grp, []); if (gs.la) root.remove(gs.la); return root; }
+
+function buildAtlas(S, preBlk) {
+  var cv = S.ov.querySelector('.a3d-cv'), tb = S.ov.querySelector('.a3d-tb'), inf = S.ov.querySelector('.a3d-in');
+  var R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); cv.appendChild(R.domElement); S.R = R;
+  var scene = new THREE.Scene(); S.scene = scene; var cam = new THREE.PerspectiveCamera(30, 1, 0.02, 20);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); var dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(1, 2, 2); scene.add(dl); var dl2 = new THREE.DirectionalLight(0xffffff, 0.5); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+  var body = new THREE.Group(); scene.add(body);
+  var groups = {}; function grp(k) { if (!groups[k]) { groups[k] = new THREE.Group(); body.add(groups[k]); } return groups[k]; }
+  var pick = [];
+
+  /* deri: mevcut gövde */
+  R.localClippingEnabled = true;
+  var clipBand = [new THREE.Plane(V(0, 1, 0), -1.235), new THREE.Plane(V(0, -1, 0), 0.885)];
+  var skinMat = new THREE.MeshStandardMaterial({ color: 0xe7c3a6, roughness: 0.75, clipIntersection: true });
+  buildBody().forEach(function (pt) { var m = new THREE.Mesh(pt.g, skinMat); m.userData.k = 'skin'; grp('skin').add(m); if (pt.trunk) pick.push(m); });
+
+  var AL = abdLayers(grp, pick), patch = AL.patch, nvLab = AL.nvLab;
 
   /* blok planı (LA) */
   var laGrp = new THREE.Group(); body.add(laGrp);
