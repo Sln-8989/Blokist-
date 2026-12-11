@@ -332,8 +332,9 @@ function APP(D){
   var A3P={appy:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
   function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
-    b.disabled=true;import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2])}).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
-  function blockFig(k,key){return blockFig0(k,key)+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')}
+    b.disabled=true;(v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2])}):import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2])})).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
+  var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'tap',eoi:'tap'};
+  function blockFig(k,key){return blockFig0(k,key)+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: karın duvarı katmanları'):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
     var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
@@ -403,7 +404,7 @@ function APP(D){
     var rest=all.filter(function(o){return !(o.it.s==='rec'||o.it.s==='opt')});
     var nx=good.filter(function(o){return o.it.tech==='neuraxial'}), pr=good.filter(function(o){return o.it.tech!=='neuraxial'});
     el.innerHTML='<div class="sec-h"><h2>Blok seçenekleri: '+esc(s.name)+'</h2><span class="src">'+src(PRO[s.src])+(s.src2?' · '+src(PRO[s.src2]):'')+(s.srcx||[]).map(function(k){return ' · '+src(PRO[k])}).join('')+'</span></div>'+
-      (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+
+      (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+(PROC[k]&&/^(upper|mid|lower|groin|pelvis)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+a3dBtn('a','abdwall','3B atlas: karın duvarı katmanları, kaslar ve sinirler')+'</p>':'')+
       '<p class="src" style="margin:0">Sıralama: önce kaynağın önerisi, sonra kaynağın kendi kanıt düzeyi. Farklı ölçekler (A–D; yüksek/orta kanıt ve güçlü/zayıf öneri; AAHKS güçlü/orta/sınırlı) yaklaşık eşlenmiştir.</p>'+
       group(nx,'Nöroaksiyel seçenekler',k,a)+group(pr,'Periferik blok, plan bloğu ve infiltrasyon',k,a)+
       (!good.length?'<p class="empty">Bu cerrahi için önerilen veya isteğe bağlı bir seçenek yok.</p>':'')+
