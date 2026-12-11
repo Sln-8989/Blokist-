@@ -918,7 +918,7 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #26333a}.a3d-tb button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#eef3f5;font-size:14px}.a3d-tb button[aria-pressed=true]{background:#0B6E7F;border-color:#7fd3df}' +
   '.a3d-in{flex:1;overflow:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 16px)}.a3d-in h3{margin:14px 0 4px;font-size:15px;color:#9fe0ea}.a3d-in p{margin:0 0 6px}.a3d-in ol{margin:4px 0;padding-left:22px}.a3d-in li.on{color:#ffe680;font-weight:600}' +
   '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
-  '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}';
+  '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}.a3d-sp{display:flex;flex:0 0 52vh;min-height:0}.a3d-sp>.a3d-cv{flex:1 1 auto;min-width:0}.a3d-us{flex:0 0 40%;background:#000;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26333a;overflow:hidden}.a3d-us[hidden]{display:none}.a3d-sp>.a3d-cv{overflow:hidden}.a3d-us .fig{margin:0;padding:0;border:0;border-radius:0;background:#000}.a3d-us .ft{margin:4px 8px;font-size:13px;color:#cfe6ea}.a3d-us .ft::after{content:none!important}.a3d-us svg{cursor:default!important;pointer-events:none}.a3d-us .fc{display:none}.a3d-us svg{width:100%;height:auto;display:block}.a3d-us .us-n{margin:2px 8px 6px;font-size:12px;color:#9fb3ba}@media (max-width:700px){.a3d-sp.has-us{flex-direction:column;flex-basis:64vh}.a3d-us{flex:0 0 auto;border-left:0;border-top:1px solid #26333a}}';
 
 var ST = null; // açık görüntüleyici durumu
 
@@ -954,7 +954,7 @@ export function open(kind, key, ctx) {
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t(spec.t));
   ov.innerHTML = '<div class="a3d-hd"><h2>' + esc(t(spec.t)) + '</h2><button type="button" class="a3d-x" aria-label="' + (L === 'en' ? 'Close' : 'Kapat') + '">×</button></div>' +
-    '<div class="a3d-cv"></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
+    '<div class="a3d-sp"><div class="a3d-cv"></div><div class="a3d-us" hidden></div></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
   document.body.appendChild(ov); document.body.style.overflow = 'hidden';
   ov.querySelector('.a3d-x').onclick = close;
   ST = { ov: ov, kind: kind, key: key, ctx: ctx, spec: spec, onkey: function (e) { if (e.key === 'Escape') close(); } };
@@ -1020,7 +1020,7 @@ function build(S) {
       if (pt.leg === 'thigh') { m.position.set(-0.088 * sd, -0.90, 0); hp.add(m); } else { m.position.set(-0.098 * sd, -0.49, -0.012); hp.userData.k.add(m); }
     } else if (pt.arm && armUp && pt.side === armUp) { var piv = new THREE.Group(); piv.position.set(0.19 * armUp, 1.43, 0); m.position.set(-0.19 * armUp, -1.43, 0); piv.add(m); if (spec.armFlex) piv.rotation.x = -1.45; else piv.rotation.z = 1.45 * armUp; body.add(piv); }
     else body.add(m);
-    meshes.push(m);
+    m.userData.pt = pt; meshes.push(m);
   });
   S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(0x19c9e0), FLAT2 = new THREE.Color(0x0796ab);
   function paint(time) {
@@ -1195,6 +1195,34 @@ function build(S) {
     btn(L === 'en' ? 'Replay' : 'Yeniden oynat', function () { S.t0 = performance.now(); S.manual = false; });
     btn(L === 'en' ? 'Reset view' : 'Görünümü sıfırla', function () { yaw = home.yaw; pitch = home.pitch; dist = home.dist; S.manual = false; });
     btn(L === 'en' ? 'Zoom out' : 'Uzaklaş', function () { S.manual = true; dist = Math.min(4, dist * 1.6); });
+    /* USG paneli: uygulamadaki şematik USG çizimi, 3B animasyonla eşzamanlı */
+    var usH = typeof window.BN_usg === 'function' ? window.BN_usg(S.key) : '';
+    if (usH) {
+      var usEl = S.ov.querySelector('.a3d-us'), spEl = S.ov.querySelector('.a3d-sp');
+      usEl.innerHTML = usH + '<p class="us-n">' + (L === 'en' ? 'Ultrasound schematic, synchronised with the 3D needle and LA.' : 'USG şeması; 3B iğne ve LA ile eşzamanlı ilerler.') + '</p>';
+      function usOn(on) { usEl.hidden = !on; spEl.classList.toggle('has-us', on); S.usAn = null; if (on) requestAnimationFrame(function () { try { var an = usEl.getAnimations ? usEl.getAnimations({ subtree: true }) : document.getAnimations().filter(function (a) { return usEl.contains(a.effect && a.effect.target); }); an.forEach(function (a) { a.pause(); }); S.usAn = an; } catch (e) { S.usAn = null; } }); }
+      btn(L === 'en' ? 'Ultrasound' : 'USG', function (b) { var on = usEl.hidden; usOn(on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }, true);
+      usOn(true);
+    }
+    /* Atlas katmanları blok yerinde: gövde yarı saydam, kas/sinir/damar/kemik içeride */
+    var LREG = LAYK[S.key];
+    if (LREG) {
+      var layG = null, layOn = false;
+      btn(L === 'en' ? 'Atlas layers' : 'Atlas katmanları', function (b) {
+        layOn = !layOn; b.setAttribute('aria-pressed', layOn ? 'true' : 'false'); mat.opacity = layOn ? 0.28 : 1; mat.depthWrite = !layOn; mat.needsUpdate = true;
+        if (layG) { layG.forEach(function (g) { g.visible = layOn; }); return; }
+        if (!layOn) return; layG = [];
+        var sdL = spec.side || -1;
+        function att(g, m) { if (!m) return; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); layG.push(g); }
+        function seg(test) { return meshes.filter(function (m) { var pt = m.userData.pt; if (!pt || pt.side !== sdL) return false; m.geometry.computeBoundingBox(); var cy = (m.geometry.boundingBox.min.y + m.geometry.boundingBox.max.y) / 2; return test(pt, cy); })[0]; }
+        if (LREG === 'abd') import('./atlas3d.js').then(function (mod) { var g = mod.buildAbdLayers(); body.add(g); layG.push(g); }).catch(function (e) { console.warn(e); });
+        else import('./atlas-limb.js').then(function (mod) {
+          var o = mod.buildInBody(LREG, sdL, limbPt, segDef); if (!o) return;
+          if (LREG === 'arm') { att(o.up, seg(function (pt, cy) { return pt.arm && cy > 1.2; })); att(o.lo, seg(function (pt, cy) { return pt.arm && cy > 0.95 && cy < 1.12; })); }
+          else { att(o.up, seg(function (pt, cy) { return pt.leg === 'thigh' && cy > 0.6; })); att(o.lo, seg(function (pt, cy) { return pt.leg === 'lower' && cy > 0.15 && cy < 0.45; })); }
+        }).catch(function (e) { console.warn(e); });
+      }, false);
+    }
   }
   btn(L === 'en' ? 'Auto-rotate' : 'Otomatik döndür', function (b) { autoRot = !autoRot; b.setAttribute('aria-pressed', autoRot ? 'true' : 'false'); }, false);
 
@@ -1244,6 +1272,7 @@ function build(S) {
       if (P1) { var g2 = ez((T - 8) / 1.5); sp = { p: P0.p.clone().lerp(P1.p, g2), n: P0.n.clone().lerp(P1.n, g2).normalize() }; }
       placeProbe(sp, ax, lift); probe.visible = T >= 6 && !spec.noProbe;
       var nf = Math.max(0, Math.min(1, (T - 10) / 2.2));
+      if (S.usAn) { var ut = T < 10 ? 0 : T < 12.2 ? (T - 10) / 2.2 * 2280 : T < 12.4 ? 2280 + (T - 12.2) / 0.2 * 120 : T < 13.9 ? 2400 + (T - 12.4) / 1.5 * 2040 : 5900; S.usAn.forEach(function (a) { try { a.currentTime = ut; } catch (e) {} }); }
       needle.visible = nf > 0; la.visible = T > 12.2;
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);
@@ -1300,4 +1329,6 @@ function build(S) {
 }
 
 /* Atlas modülü (atlas3d.js) için ortak yardımcılar */
-export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK };
+/* blok → gövde içi atlas bölgesi */
+var LAYK = { tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
+export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK, limbPt, segDef };

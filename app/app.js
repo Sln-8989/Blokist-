@@ -1054,6 +1054,7 @@ function APP(D){
     return '<g class="mlb"><rect x="'+x0+'" y="7" width="'+w+'" height="16" rx="8" fill="'+(us?'rgba(0,0,0,.55)':'rgba(255,255,255,.88)')+'" stroke="'+c+'" stroke-width=".8"/>'+ic+'<text x="'+(x0+20)+'" y="18.4" font-size="9" font-weight="600" font-family="Inter,sans-serif" fill="'+c+'">'+t+'</text></g>'}
   var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i],['lfcn',/LFCN|ateral femoral kutan/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
+  window.BN_usg=function(k){return CZ[k]?czUs(CZ[k]):''};
   function usgReal(k){var a=USGFIG[k];if(!a)return '';return '<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
   function usgLinks(k){return usgSim(k)+usgReal(k)}
   USGIMG.forEach(function(b){var q=USGGOOG[b[0]]||(b[0]+' ultrasound guided block needle');b[1].push(['Google Görseller araması: '+b[0]+' (USG ve iğne görüntüsü; görsel hakkı sahibine ait olabilir, kaynak ve lisansı doğrulamadan kopyalamayın)','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)])});

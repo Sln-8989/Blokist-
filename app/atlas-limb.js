@@ -408,7 +408,9 @@ function lerpKF(kf, y, n) { /* n: alan sayısı (kf[i][1..n]) */
 function inKF(kf, y) { return y >= kf[0][0] - 1e-6 && y <= kf[kf.length - 1][0] + 1e-6; }
 function Rof(D, y) { return lerpKF(D.R, y)[0]; }
 function Mof(D, y) { return Rof(D, y) - D.env; }
-function P3(y, th, r) { var a = th * Math.PI / 180; return V(r * Math.sin(a), y, r * Math.cos(a)); }
+var XF = null; /* gövde içine yerleştirirken koordinat dönüşümü */
+function P3(y, th, r) { if (XF) return XF(y, th, r); var a = th * Math.PI / 180; return V(r * Math.sin(a), y, r * Math.cos(a)); }
+function P3L(y, x, z) { return P3(y, Math.atan2(x, z) * 180 / Math.PI, Math.hypot(x, z)); }
 function ys(kf, step) { var out = []; for (var i = 0; i < kf.length - 1; i++) { var n = Math.max(1, Math.ceil((kf[i + 1][0] - kf[i][0]) / step)); for (var j = 0; j < n; j++) out.push(kf[i][0] + (kf[i + 1][0] - kf[i][0]) * j / n); } out.push(kf[kf.length - 1][0]); return out; }
 
 /* ızgara yüzeylerden tek geometri */
@@ -432,11 +434,39 @@ function sectorGeo(D, kf, absR) {
 /* çubuk (kemik): kesit çemberi */
 function rodGeo(D, kf) {
   var G = new GeoB(), Y = ys(kf, 0.01), n = 20;
-  var rows = Y.map(function (y) { var s = lerpKF(kf, y), c = P3(y, s[0], s[1] * Mof(D, y)), o = []; for (var a = 0; a <= n; a++) { var t2 = a / n * Math.PI * 2; o.push(V(c.x + s[2] * Math.cos(t2), y, c.z + s[2] * Math.sin(t2))); } return o; });
+  var rows = Y.map(function (y) { var s = lerpKF(kf, y), d = s[1] * Mof(D, y), a0 = s[0] * Math.PI / 180, cx = d * Math.sin(a0), cz = d * Math.cos(a0), o = []; for (var a = 0; a <= n; a++) { var t2 = a / n * Math.PI * 2; o.push(P3L(y, cx + s[2] * Math.cos(t2), cz + s[2] * Math.sin(t2))); } return o; });
   G.grid(rows); [rows[0], rows[rows.length - 1]].forEach(function (r) { var c = r.reduce(function (m, v) { return m.add(v); }, V(0, 0, 0)).multiplyScalar(1 / r.length); G.grid([r, r.map(function () { return c; })]); });
   return G.geo();
 }
 function nvPts(D, kf) { return ys(kf, 0.01).map(function (y) { var s = lerpKF(kf, y); return P3(y, s[0], s[1] * Mof(D, y)); }); }
+
+/* ---------- gövde içine yerleştirme (3B blok görünümü) ---------- */
+function clipKF(kf, lo, hi) {
+  if (kf[kf.length - 1][0] < lo || kf[0][0] > hi) return null;
+  var o = kf.filter(function (q) { return q[0] >= lo && q[0] <= hi; });
+  if (kf[0][0] < lo) o.unshift([lo].concat(lerpKF(kf, lo))); if (kf[kf.length - 1][0] > hi) o.push([hi].concat(lerpKF(kf, hi)));
+  return o.length > 1 && o[o.length - 1][0] - o[0][0] > 0.004 ? o : null;
+}
+/* atlas y → gövde segmenti ve oranı (anat3d segDef: uyluk 0.41 m, bacak 0.405 m, kol 0.28 m, önkol 0.25 m) */
+var MAPB = {
+  leg: function (y) { return y >= 0 ? ['thigh', 1 - y / 0.41] : ['leg', -y / 0.405]; },
+  hip: function (y) { return ['thigh', 1 - (0.34 + y) / 0.41]; },
+  arm: function (y) { return y >= 0 ? ['arm', 1 - y / 0.28] : ['fore', -y / 0.25]; }
+};
+export function buildInBody(reg, sd, limbPt, segDef) {
+  var D = REG[reg], MP = MAPB[reg]; if (!D || !MP) return null;
+  XF = function (y, th, r) { var m = MP(y), d = segDef(m[0], sd), rs = d[2] + (d[3] - d[2]) * m[1], q = limbPt(m[0], sd, m[1], th, 0), c = q.p.clone().addScaledVector(q.n, -rs); return c.addScaledVector(q.n, r * rs / Rof(D, y)); };
+  var out = { up: new THREE.Group(), lo: new THREE.Group() };
+  try {
+    [[0, 9, out.up], [-9, 0, out.lo]].forEach(function (h) {
+      D.M.forEach(function (m) { var kf = clipKF(m.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(sectorGeo(D, kf), new THREE.MeshStandardMaterial({ color: m.col || COL[m.g] || COL.dm, roughness: 0.65, side: THREE.DoubleSide }))); });
+      D.B.forEach(function (b) { var kf = clipKF(b.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(rodGeo(D, kf), new THREE.MeshStandardMaterial({ color: COL.bone, roughness: 0.5, side: THREE.DoubleSide }))); });
+      D.NV.forEach(function (v) { var kf = clipKF(v.kf, h[0], h[1]); if (!kf) return; var pts = nvPts(D, kf), r = kf.reduce(function (s2, q) { return s2 + q[3]; }, 0) / kf.length;
+        h[2].add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), new THREE.MeshStandardMaterial({ color: COL[v.c], roughness: 0.45, emissive: v.c === 'n' ? 0x3a2c00 : 0 }))); });
+    });
+  } finally { XF = null; }
+  return out;
+}
 
 /* ---------- aç / kapat ---------- */
 var AS = null;
