@@ -1200,7 +1200,7 @@ function build(S) {
     if (usH) {
       var usEl = S.ov.querySelector('.a3d-us'), spEl = S.ov.querySelector('.a3d-sp');
       usEl.innerHTML = usH + '<p class="us-n">' + (L === 'en' ? 'Ultrasound schematic, synchronised with the 3D needle and LA.' : 'USG şeması; 3B iğne ve LA ile eşzamanlı ilerler.') + '</p>';
-      function usOn(on) { usEl.hidden = !on; spEl.classList.toggle('has-us', on); S.usAn = null; if (on) requestAnimationFrame(function () { try { var an = usEl.getAnimations ? usEl.getAnimations({ subtree: true }) : document.getAnimations().filter(function (a) { return usEl.contains(a.effect && a.effect.target); }); an.forEach(function (a) { a.pause(); }); S.usAn = an; } catch (e) { S.usAn = null; } }); }
+      function usOn(on) { usEl.hidden = !on; spEl.classList.toggle('has-us', on); S.usAn = null; if (on) requestAnimationFrame(function () { try { var an = usEl.getAnimations ? usEl.getAnimations({ subtree: true }) : document.getAnimations().filter(function (a) { return usEl.contains(a.effect && a.effect.target); }); an.forEach(function (a) { a.pause(); }); S.usAn = an; S.usSeq = !!usEl.querySelector('.q2'); } catch (e) { S.usAn = null; } }); }
       btn(L === 'en' ? 'Ultrasound' : 'USG', function (b) { var on = usEl.hidden; usOn(on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }, true);
       usOn(true);
     }
@@ -1272,7 +1272,8 @@ function build(S) {
       if (P1) { var g2 = ez((T - 8) / 1.5); sp = { p: P0.p.clone().lerp(P1.p, g2), n: P0.n.clone().lerp(P1.n, g2).normalize() }; }
       placeProbe(sp, ax, lift); probe.visible = T >= 6 && !spec.noProbe;
       var nf = Math.max(0, Math.min(1, (T - 10) / 2.2));
-      if (S.usAn) { var ut = T < 10 ? 0 : T < 12.2 ? (T - 10) / 2.2 * 2280 : T < 12.4 ? 2280 + (T - 12.2) / 0.2 * 120 : T < 13.9 ? 2400 + (T - 12.4) / 1.5 * 2040 : 5900; S.usAn.forEach(function (a) { try { a.currentTime = ut; } catch (e) {} }); }
+      if (S.usAn && S.usSeq) { var us2 = Math.max(0, Math.min(1, (T - 10) / 4.2)) * 5900; S.usAn.forEach(function (a) { try { a.currentTime = us2; } catch (e) {} }); }
+      else if (S.usAn) { var ut = T < 10 ? 0 : T < 12.2 ? (T - 10) / 2.2 * 2280 : T < 12.4 ? 2280 + (T - 12.2) / 0.2 * 120 : T < 13.9 ? 2400 + (T - 12.4) / 1.5 * 2040 : 5900; S.usAn.forEach(function (a) { try { a.currentTime = ut; } catch (e) {} }); }
       needle.visible = nf > 0; la.visible = T > 12.2;
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);

@@ -113,6 +113,13 @@ select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px 
 @keyframes und{0%{stroke-dashoffset:var(--len)}38%,100%{stroke-dashoffset:0}}
 @keyframes undt{0%,37%{opacity:0}38%,100%{opacity:1}}
 @keyframes ula{0%,40%{transform:scale(.06);opacity:0}46%{opacity:1}74%,100%{transform:scale(1);opacity:1}}
+.usgsv .und.q1{animation-name:und1}.usgsv .undt.q1{animation-name:undt1}.usgsv .ula.q1{animation-name:ula1}.usgsv .und.q2{animation-name:und2}.usgsv .undt.q2{animation-name:undt2}.usgsv .ula.q2{animation-name:ula2}
+@keyframes und1{0%{stroke-dashoffset:var(--len)}28%,100%{stroke-dashoffset:0}}
+@keyframes undt1{0%,27%{opacity:0}28%,100%{opacity:1}}
+@keyframes ula1{0%,30%{transform:scale(.06);opacity:0}35%{opacity:1}46%,100%{transform:scale(1);opacity:1}}
+@keyframes und2{0%,50%{stroke-dashoffset:var(--len)}74%,100%{stroke-dashoffset:0}}
+@keyframes undt2{0%,73%{opacity:0}74%,100%{opacity:1}}
+@keyframes ula2{0%,76%{transform:scale(.06);opacity:0}80%{opacity:1}90%,100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.usgsv .und,.usgsv .undt,.usgsv .ula{animation:none}}
 
 details{border:1px dashed var(--line);border-radius:9px;padding:8px 12px}
@@ -338,8 +345,8 @@ a:active,button:active,summary:active{opacity:.85}
 
 </div>
 
-<script src="i18n-ui.js?v=82"></script><script src="i18n.js?v=82"></script>
-<script src="app.js?v=82"></script>
+<script src="i18n-ui.js?v=83"></script><script src="i18n.js?v=83"></script>
+<script src="app.js?v=83"></script>
 <script>
 (function(){
   var MAIL="info@bloknavi.com";
