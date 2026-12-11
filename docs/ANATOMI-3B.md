@@ -331,3 +331,11 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 ## 2026-12-11 · PASC USG animasyonu: ardışık iki iğne
 - CZ verisine `seq: [[nd, la], [nd, la]]` alanı eklendi (çok noktalı bloklar için). USG animasyonunda (6 sn) 1. iğne %0–28, 1. LA %30–46, 2. iğne %50–74, 2. LA %76–90; son karede iki iğne ve iki LA alanı birlikte görünür. Şematik çizimde ikisi birden statik çizilir. 3B paneldeki USG, `seq` varsa T 10–14.2 sn boyunca doğrusal ilerler.
 - PASC: 1. iğne lateralden femoral arterin lateraline (intrakanaler/subsartoryal), 2. iğne aynı girişten sartoriusun üstüne İFKS çevresine (suprasartoryal). Suprasartoryal LA alanı görünür olacak şekilde büyütüldü.
+
+## 2026-12-11 · Gövde blokları, TFPB prob yeri, PASC
+- **Gövde duvarı atlası** (`atlas3d.js`): göğüs ve sırt katmanları eklendi (latissimus, trapez, romboid, torasik erector spinae, pektoralis majör/minör, serratus anterior, interkostal kaslar, plevra, kaburgalar, T2–T7 interkostal sinirler, transvers çıkıntılar). Blok LA yerleri: esp, pvb, itp, rib, spsip, icnb, sap, pecs1, pecs2, tlip, rifpb, mtapa, eoi. Başlık "gövde duvarı (göğüs, sırt, karın)". Bu bloklarda 3B görünümde "Atlas katmanları" ve uygulamada atlas düğmesi var.
+- Gövde içi katmanı olmayanlar: nöraksiyel (epidural, spinal), lomber pleksus (lpb), süperior hipogastrik pleksus (shp), stellat ganglion (sgb), servikal/brakiyal pleksus düzeyleri (ayrı pleksus atlası).
+- **TFPB prob yeri** literatüre göre öne alındı: prob iliak kristanın hemen üstünde orta aksiller hatta transvers (Tan & Chin 2024, ASRA Pain Medicine News, doi 10.52211/asra050124.008); görüntü posteriora kaydırılarak TA'nın arka ucu izlenir. BLK th −115 → −97, y 1.07 → 1.055; çizgi "orta aksiller hat".
+- 3B kapanışta WebGL bağlamı `forceContextLoss()` ile bırakılıyor (iOS'ta çok sayıda görünüm açıldıktan sonra yeni bağlam açılamaması riskine karşı). Dar ekranda 3B alanı büyütüldü (USG paneli ≤30vh, adım yazısı 3 satır).
+- **PASC 3B**: `nd2: [ileri, derinlik]` ile ikinci iğne (T 13.2–14.4) ve ikinci LA (T 14.4–15.4).
+- **PASC USG**: sartorius fasya kılıfı (yüzeyel ve derin fasya çizgileri) çizildi; LA iğne ucundan başlayıp fasya boyunca yayılır (`transform-origin` iğne ucu, yatay yayılım). Suprasartoryal LA fasya lata katlantısında ince mercek şeklinde.
