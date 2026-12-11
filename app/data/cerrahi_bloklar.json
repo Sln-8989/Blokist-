@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.7.1",
-  "tarih": "2026-12-09",
+  "surum": "1.8.0",
+  "tarih": "2026-12-11",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Laparoskopik apendektomiye TFPB (isteğe bağlı; tek RCT) eklendi."
+  "not": "Orta batın: açık apendektomi, umbilikal/ventral herni, pankreatikoduodenektomi (ERAS 2019), laparoskopik sleeve gastrektomi (PROSPECT 2025) eklendi."
  },
  "data": {
   "PROC": {
@@ -1977,6 +1977,120 @@
     "srcx": [
      "tfpb_appy",
      "tfpb_ma_lower"
+    ]
+   },
+   "appy_open": {
+    "name": "Açık apendektomi (McBurney/Lanz; PROSPECT özeti yok; randomize çalışma)",
+    "reg": "mid",
+    "ap": "open",
+    "src": "appyo",
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP bloğu (sağ, tek taraflı)",
+      "ev": "Orta · tek randomize çift kör çalışma (52 erişkin)",
+      "er": 2,
+      "w": "USG eşliğinde sağ TAP bloğu ilk 24 saatte morfin tüketimini azalttı (ortalama 28 ve 50 mg) ve ameliyat sonrası erken dönem ile 24. saatte ağrı skorlarını düşürdü; bloğa bağlı komplikasyon görülmedi.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "İlioinguinal/iliohipogastrik, QL veya TFPB",
+      "w": "Açık apendektomiye özgü yeterli randomize çalışma bulunamadı; değerlendirilmedi."
+     }
+    ]
+   },
+   "umb": {
+    "name": "Umbilikal ve küçük ventral herni onarımı, açık (PROSPECT özeti yok; meta-analiz)",
+    "reg": "mid",
+    "ap": "open",
+    "src": "umb",
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Rektus kılıf bloğu (iki taraflı)",
+      "ev": "Orta · meta-analiz (4 RCT, 143 çocuk)",
+      "er": 2,
+      "w": "Çocuklarda umbilikal herni onarımında rektus kılıf bloğu ile lokal anestezik infiltrasyonu arasında ağrı, bulantı ve morfin tüketimi açısından fark bulunmadı; ikisi de etkili. Erişkin verisi sınırlıdır.",
+      "anim": [
+       "rsb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Yara yeri lokal anestezik infiltrasyonu",
+      "ev": "Orta · aynı meta-analiz",
+      "er": 2,
+      "w": "Rektus kılıf bloğu kadar etkili ve basit bir seçenek."
+     }
+    ]
+   },
+   "pd": {
+    "name": "Pankreatikoduodenektomi (Whipple), açık (ERAS 2019)",
+    "reg": "mid",
+    "reg2": "upper",
+    "ap": "open",
+    "src": "pd",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "cath",
+      "n": "Yara katateri ile sürekli lokal anestezik infüzyonu",
+      "ev": "Yüksek · ERAS 2019 (en yüksek kanıt düzeyindeki maddelerden)",
+      "er": 1,
+      "w": "ERAS 2019 önerilerinde yara kateterlerinin epidural analjeziye alternatif olarak kullanımı en yüksek kanıt düzeyine sahip beş maddeden biridir."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Torasik epidural analjezi",
+      "ev": "Orta · ERAS 2019",
+      "er": 2,
+      "w": "Orta torasik epidural analjezi bir seçenektir; hipotansiyon ve sıvı yönetimi açısından izlenmelidir. Yara kateteri eşdeğer bir alternatif olarak sunulmuştur.",
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "ESP, TAP veya QL blokları",
+      "w": "Pankreatikoduodenektomiye özgü yeterli kanıt değerlendirilmedi."
+     }
+    ]
+   },
+   "sleeve": {
+    "name": "Laparoskopik sleeve gastrektomi (PROSPECT 2025 güncellemesi)",
+    "reg": "mid",
+    "reg2": "upper",
+    "ap": "closed",
+    "src": "sleeve",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "İki taraflı TAP bloğu (USG veya laparoskopi eşliğinde)",
+      "ev": "Yüksek · PROSPECT 2025 (39 RCT, 2 meta-analiz)",
+      "er": 1,
+      "w": "PROSPECT güncellemesi parasetamol ve NSAİİ/COX-2 inhibitörüne ek olarak iki taraflı TAP bloğunu önerir (2019 önerisinden farklı olarak). İntraoperatif deksametazon da önerilir; opioidler kurtarma tedavisidir.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Port yeri lokal anestezik infiltrasyonu",
+      "ev": "Yüksek · PROSPECT 2025",
+      "er": 1,
+      "w": "TAP bloğuyla birlikte önerilen basit somatik analjezi yöntemi."
+     }
     ]
    }
   }

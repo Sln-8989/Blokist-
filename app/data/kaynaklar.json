@@ -3,7 +3,7 @@
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
   "surum": "1.6.0",
-  "tarih": "2026-12-09",
+  "tarih": "2026-12-11",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
@@ -483,6 +483,22 @@
    "tfpb_ma_lower": {
     "t": "Nair A ve ark. USG eşliğinde TFPB: sistematik derleme ve meta-analiz (iliak kemik grefti, inguinal herni, sezaryen, apendektomi). Indian J Anaesth 2023;67:331–342, doi 10.4103/ija.ija_43_23",
     "u": "https://doi.org/10.4103/ija.ija_43_23"
+   },
+   "appyo": {
+    "t": "Niraj G ve ark. Açık apendektomide USG eşliğinde TAP bloğu (RCT). Br J Anaesth 2009;103:601–605, doi 10.1093/bja/aep175",
+    "u": "https://doi.org/10.1093/bja/aep175"
+   },
+   "umb": {
+    "t": "Zhen LH ve ark. Çocuk umbilikal herni onarımında rektus kılıf bloğu ve lokal anestezik: meta-analiz. Medicine 2022;101:e30391, doi 10.1097/MD.0000000000030391",
+    "u": "https://doi.org/10.1097/MD.0000000000030391"
+   },
+   "pd": {
+    "t": "Melloul E ve ark. Pankreatikoduodenektomi için ERAS önerileri 2019. World J Surg 2020;44:2056–2084, doi 10.1007/s00268-020-05462-w",
+    "u": "https://doi.org/10.1007/s00268-020-05462-w"
+   },
+   "sleeve": {
+    "t": "Debel N ve ark. Laparoskopik sleeve gastrektomi: PROSPECT güncellemesi. Eur J Anaesthesiol 2026;43:19–33, doi 10.1097/EJA.0000000000002296",
+    "u": "https://doi.org/10.1097/EJA.0000000000002296"
    }
   },
   "ASRA5SRC": {

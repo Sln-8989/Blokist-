@@ -3,7 +3,7 @@
   "dosya": "kaynaklar",
   "aciklama": "Source citations and links",
   "surum": "1.6.0",
-  "tarih": "2026-12-09",
+  "tarih": "2026-12-11",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
@@ -483,6 +483,22 @@
    "tfpb_ma_lower": {
     "t": "Nair A et al. Ultrasound-guided TFPB: systematic review and meta-analysis (iliac crest graft, inguinal hernia, caesarean, appendicectomy). Indian J Anaesth 2023;67:331–342, doi 10.4103/ija.ija_43_23",
     "u": "https://doi.org/10.4103/ija.ija_43_23"
+   },
+   "appyo": {
+    "t": "Niraj G et al. Ultrasound-guided TAP block in open appendicectomy (RCT). Br J Anaesth 2009;103:601–605, doi 10.1093/bja/aep175",
+    "u": "https://doi.org/10.1093/bja/aep175"
+   },
+   "umb": {
+    "t": "Zhen LH et al. Rectus sheath block vs local anaesthetic in paediatric umbilical hernia repair: meta-analysis. Medicine 2022;101:e30391, doi 10.1097/MD.0000000000030391",
+    "u": "https://doi.org/10.1097/MD.0000000000030391"
+   },
+   "pd": {
+    "t": "Melloul E et al. ERAS recommendations for pancreatoduodenectomy 2019. World J Surg 2020;44:2056–2084, doi 10.1007/s00268-020-05462-w",
+    "u": "https://doi.org/10.1007/s00268-020-05462-w"
+   },
+   "sleeve": {
+    "t": "Debel N et al. Laparoscopic sleeve gastrectomy: PROSPECT update. Eur J Anaesthesiol 2026;43:19–33, doi 10.1097/EJA.0000000000002296",
+    "u": "https://doi.org/10.1097/EJA.0000000000002296"
    }
   },
   "ASRA5SRC": {
