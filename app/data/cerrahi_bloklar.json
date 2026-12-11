@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.8.1",
+  "surum": "1.8.2",
   "tarih": "2026-12-11",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Açık kolesistektomi eklendi (randomize çalışmalar)."
+  "not": "Total diz artroplastisine PASC bloğu (isteğe bağlı) eklendi."
  },
  "data": {
   "PROC": {
@@ -1221,7 +1221,9 @@
      "ipack_nma",
      "tka_ftb_ma",
      "tka_gnb_ma",
-     "tka_nma24"
+     "tka_nma24",
+     "pasc1",
+     "pasc_rv"
     ],
     "items": [
      {
@@ -1258,6 +1260,17 @@
       "w": "Aduktör kanal bloğuyla 6, 12 ve 24. saatte ağrı farkı yok; 48. saatte hareket ağrısı aduktör kanal lehine. Kuadriseps gücü sonuçları çelişkili (3 çalışma aduktör kanal, 1 çalışma femoral üçgen lehine). Büyük hacim femoral sinire yayılıp kuadriseps güçsüzlüğü yapabilir. PROSPECT ve AAHKS özetlerinde ayrı öneri yok.",
       "ev": "Orta · meta-analiz (6 RCT, 452 hasta)",
       "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Parasartoryal kompartman (PASC) bloğu",
+      "ev": "Zayıf · teknik tanımı, kadavra çalışması, olgu serisi ve derleme",
+      "er": 3,
+      "w": "Femoral üçgen bloğuna sartoriusun üstündeki intermedier femoral kutanöz sinir bloğu eklenerek tek giriş noktasından üç kompartmana (intrakanaler, subsartoryal, suprasartoryal) enjeksiyon yapılır; amaç diz ön yüzünün tamamında analjezi ve motor korumadır. Derlemede umut verici ancak doğrulanması gereken teknikler arasında yer alır.",
+      "anim": [
+       "pasc"
+      ]
      },
      {
       "s": "opt",

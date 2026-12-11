@@ -51,6 +51,10 @@ var SRC = {
   tran18: { a: 'Tran J ve ark. Reg Anesth Pain Med 2018;43:407-14', d: '10.1097/AAP.0000000000000778' },
   delbos19: { a: 'Delbos A ve ark. Best Pract Res Clin Anaesthesiol 2019;33:79-93', d: '10.1016/j.bpa.2019.05.002' },
   karmak21: { a: 'Karmakar MK ve ark. Reg Anesth Pain Med 2021;46:268-75', d: '10.1136/rapm-2020-101709' },
+  tran19ip: { a: 'Tran J ve ark. Reg Anesth Pain Med 2019;44:234-8 (IPACK kadavra)', d: '10.1136/rapm-2018-100355' },
+  ipackrv26: { a: 'Proksimal ve distal IPACK: sonografik rehber (hasta pozisyonları). WFUMB Ultrasound Open 2026;4:100111', d: '10.1016/j.wfumbo.2026.100111' },
+  pasc22: { a: 'Pascarella G ve ark. Anaesth Rep 2022;10:e12165', d: '10.1002/anr3.12165' },
+  atalay23: { a: 'Atalay YO ve ark. Minerva Anestesiol 2023 (PASC kadavra boya yayılımı)', d: '10.23736/S0375-9393.22.16943-9' },
   govend24: { a: 'Govender-Davies S ve ark. Anat Cell Biol 2024;57:229-37', d: '10.5115/acb.23.274' },
   gupta17: { a: 'Gupta G ve ark. US Army Med Dep J 2017;(2-17):33-8', pm: '28853117' },
   salem23: { a: 'Salem H ve ark. Medicina (Kaunas) 2023;59:893', d: '10.3390/medicina59050893' },
@@ -815,6 +819,16 @@ var BLK = {
       m: { tr: 'Motor etki: vastus medialis kısmen etkilenebilir; kuadriseps gücü büyük ölçüde korunur.', en: 'Motor effect: vastus medialis may be partly affected; quadriceps strength is largely preserved.' } },
     s: ['tran18']
   },
+  pasc: {
+    t: { tr: 'Parasartoryal kompartman (PASC) bloğu – prob yerleşimi', en: 'Para-sartorial compartments (PASC) block – probe placement' },
+    pose: 'supine', at: ['l', 'thigh', -1, 0.45, -35], ax: 'cross', nd: 1, side: -1, cam: [-0.35, 0.8, 0.5],
+    lm: [{ at: ['l', 'thigh', -1, 0.45, -5], n: { tr: 'Sartorius (üstünde İFKS)', en: 'Sartorius (IFCN above it)' } }, { at: ['l', 'thigh', -1, 0.43, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
+    steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Prob uyluk medialinde, SİAS ile patella tabanının orta noktasına (femoral üçgenin apeksi) transvers konur; medialde adduktör longus, lateralde sartorius görülür.', 'Prob, intermedier femoral kutanöz sinir sartoriusun superolateralinde fasya lata katlantısında görülene dek kraniale kaydırılır.', 'İğne in-plane lateralden mediale tek girişle: önce femoral arterin lateraline (intrakanaler, ≤10 mL), geri çekilip sartorius altına (subsartoryal, 10 mL), son olarak sartoriusun üstüne (suprasartoryal, 10 mL).'], en: ['Patient supine, thigh slightly externally rotated.', 'Place the probe transversely on the medial thigh at the midpoint between the ASIS and the base of the patella (apex of the femoral triangle); adductor longus lies medially and sartorius laterally.', 'Slide the probe cranially until the intermediate femoral cutaneous nerve appears superolateral to sartorius in a duplicature of the fascia lata.', 'Needle in-plane lateral to medial through one entry: first lateral to the femoral artery (intracanalar, ≤10 mL), withdraw beneath sartorius (subsartorial, 10 mL), finally above sartorius (suprasartorial, 10 mL).'] },
+    eff: { hi: ['L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.45, 1.05, -120, 40, 1], ['leg', 0, 0.95, -170, -40, 1]]),
+      d: { tr: 'Diz ön yüzü: üst üçte bir intermedier femoral kutanöz sinir, orta üçte bir medial femoral kutanöz sinir ve vastus medialise giden sinir, alt üçte bir safen sinir (infrapatellar dal). Bacağın medial yüzü safen sinirden. Diz arka kapsülü kapsanmaz.', en: 'The anterior knee: upper third the intermediate femoral cutaneous nerve, middle third the medial femoral cutaneous nerve and the nerve to vastus medialis, lower third the saphenous nerve (infrapatellar branch). The medial leg is from the saphenous nerve. The posterior capsule is not covered.' },
+      m: { tr: 'Motor etki: kuadriseps büyük ölçüde korunur (ilk olguda diz fleksiyonu korunmuş); ≤10 mL intrakanaler hacim femoral sinire yayılımı sınırlar.', en: 'Motor effect: the quadriceps is largely preserved (knee flexion preserved in the first case); ≤10 mL intracanalar volume limits spread to the femoral nerve.' } },
+    s: ['pasc22', 'atalay23']
+  },
   acb: {
     t: { tr: 'Adduktör kanal bloğu – prob yerleşimi', en: 'Adductor canal block – probe placement' },
     pose: 'supine', at: ['l', 'thigh', -1, 0.66, -60], ax: 'cross', nd: 1, side: -1, cam: [-0.35, 0.8, 0.5],
@@ -847,13 +861,13 @@ var BLK = {
   },
   ipack: {
     t: { tr: 'IPACK bloğu – prob yerleşimi', en: 'IPACK block – probe placement' },
-    pose: 'prone', at: ['l', 'thigh', -1, 0.93, -160], ax: 'cross', nd: -1, side: -1, labTh: -170, cam: [-0.4, 0.8, -0.5],
-    lm: [{ at: ['l', 'thigh', -1, 0.97, 180], n: { tr: 'Popliteal kıvrım', en: 'Popliteal crease' } }],
-    steps: { tr: ['Hasta yüzüstü (veya sırtüstü diz fleksiyonda).', 'Patellanın 1–2 cm proksimalinde femur kondilleri düzeyi belirlenir.', 'Prob transvers konur; femur kondilleri, popliteal arter ve diz arka kapsülü görülür.', 'İğne in-plane medialden laterale; lokal anestezik popliteal arter ile arka kapsül arasındaki aralığa verilir.'], en: ['Patient prone (or supine with the knee flexed).', 'Identify the level of the femoral condyles 1–2 cm proximal to the patella.', 'Place the probe transversely; the femoral condyles, popliteal artery and posterior knee capsule are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given into the space between the popliteal artery and the posterior capsule.'] },
+    pose: 'supine', kneeFlex: { sd: -1, abd: 0.75, hip: 0.7, rot: 1.0, knee: 1.5 }, at: ['l', 'thigh', -1, 0.9, -150], ax: 'cross', nd: -1, side: -1, labTh: -170, cam: [-0.5, 0.75, 0.45], camDist: 1.15,
+    lm: [{ at: ['l', 'thigh', -1, 0.97, 180], n: { tr: 'Popliteal kıvrım', en: 'Popliteal crease' } }, { at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }],
+    steps: { tr: ['Hasta sırtüstü; işlem yapılacak tarafta kalça abdüksiyon ve dış rotasyonda, diz fleksiyonda (kurbağa bacak). Alternatif: yüzüstü, diz ekstansiyonda.', 'Patellanın 1–2 cm proksimalinde femur kondilleri düzeyi belirlenir.', 'Prob transvers konur; femur kondilleri, popliteal arter ve diz arka kapsülü görülür.', 'İğne in-plane medialden laterale; lokal anestezik popliteal arter ile arka kapsül arasındaki aralığa verilir.'], en: ['Patient supine; on the block side the hip is abducted and externally rotated and the knee flexed (frog-leg). Alternative: prone with the knee extended.', 'Identify the level of the femoral condyles 1–2 cm proximal to the patella.', 'Place the probe transversely; the femoral condyles, popliteal artery and posterior knee capsule are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given into the space between the popliteal artery and the posterior capsule.'] },
     eff: { flat: 1, area: LB(-1, [['thigh', 0.86, 1.1, 110, -110, 1], ['leg', -0.05, 0.08, 110, -110, 1]]),
       d: { tr: 'Diz arka kapsülü (tibial, ortak peroneal ve obturator sinirlerin artiküler dalları). Kadavra çalışmasında distal enjeksiyon dört artiküler dalın hepsini boyamış, yayılım arkada ve anterolateralde olmuş, mediale sınırlı kalmıştır. Deri bloğu beklenmez; gösterilen alan eklem bölgesidir.', en: 'The posterior knee capsule (articular branches of the tibial, common peroneal and obturator nerves). In a cadaver study distal injection stained all four articular branches, spread was posterior and anterolateral with limited medial spread. Skin block is not expected; the area shown is the joint region.' },
       m: { tr: 'Motor etki: ana sinir gövdeleri korunur; ayak düşmesi beklenmez.', en: 'Motor effect: the main nerve trunks are spared; foot drop is not expected.' } },
-    s: ['govend24']
+    s: ['govend24', 'tran19ip', 'ipackrv26']
   },
   gnb: {
     t: { tr: 'Genikülar sinir bloğu – prob yerleşimi', en: 'Genicular nerve block – probe placement' },
@@ -985,7 +999,15 @@ function build(S) {
     }
     g.setAttribute('lev', new THREE.BufferAttribute(lev, 1)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     var m = new THREE.Mesh(g, mat);
-    if (spec.legFlex && pt.leg) {
+    var KF = spec.kneeFlex;
+    if (KF && pt.leg && pt.side === KF.sd) {
+      /* Tek bacak: kalça abdüksiyon + fleksiyon + dış rotasyon, diz fleksiyonu (ör. sırtüstü "kurbağa bacak") */
+      var sd2 = pt.side, hq = legPiv[sd2];
+      if (!hq) { hq = legPiv[sd2] = new THREE.Group(); hq.position.set(0.088 * sd2, 0.90, 0); hq.rotation.z = (KF.abd || 0) * sd2; body.add(hq);
+        var hf = new THREE.Group(); hf.rotation.x = -(KF.hip || 0); hq.add(hf); var hr = new THREE.Group(); hr.rotation.y = (KF.rot || 0) * sd2; hf.add(hr); hq.userData.r = hr;
+        var kq = new THREE.Group(); kq.position.set(0.01 * sd2, -0.41, 0.012); kq.rotation.x = KF.knee || 0; hr.add(kq); hq.userData.k = kq; }
+      if (pt.leg === 'thigh') { m.position.set(-0.088 * sd2, -0.90, 0); hq.userData.r.add(m); } else { m.position.set(-0.098 * sd2, -0.49, -0.012); hq.userData.k.add(m); }
+    } else if (spec.legFlex && pt.leg) {
       var sd = pt.side, hp = legPiv[sd];
       if (!hp) { hp = legPiv[sd] = new THREE.Group(); hp.position.set(0.088 * sd, 0.90, 0); hp.rotation.x = -0.75; body.add(hp); var kp = new THREE.Group(); kp.position.set(0.01 * sd, -0.41, 0.012); kp.rotation.x = 1.15; hp.add(kp); hp.userData.k = kp; }
       if (pt.leg === 'thigh') { m.position.set(-0.088 * sd, -0.90, 0); hp.add(m); } else { m.position.set(-0.098 * sd, -0.49, -0.012); hp.userData.k.add(m); }
@@ -1134,7 +1156,7 @@ function build(S) {
   // kamera ve döndürme
   var tgt = V(0, 0, 0), yaw = 0, pitch = 0.12, dist = 2.6;
   function worldOf(p) { return body.localToWorld(p.clone()); }
-  if (S.kind === 'b') { tgt = worldOf(P0.p); var cdir = V(spec.cam[0], spec.cam[1], spec.cam[2]).normalize(); yaw = Math.atan2(cdir.x, cdir.z); pitch = Math.asin(cdir.y); dist = 0.85; }
+  if (S.kind === 'b') { tgt = worldOf(P0.p); var cdir = V(spec.cam[0], spec.cam[1], spec.cam[2]).normalize(); yaw = Math.atan2(cdir.x, cdir.z); pitch = Math.asin(cdir.y); dist = spec.camDist || 0.85; }
   else if (incPts.length && S.kind === 'p') {
     var cc = V(0, 0, 0), nn = V(0, 0, 0); incPts.forEach(function (q) { cc.add(q.p); nn.add(q.n); }); cc.multiplyScalar(1 / incPts.length); nn.normalize();
     var spread = 0; incPts.forEach(function (q) { spread = Math.max(spread, q.p.distanceTo(cc)); });
