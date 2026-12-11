@@ -43,6 +43,13 @@ var SRC = {
   renes09: { a: 'Renes SH ve ark. Reg Anesth Pain Med 2009;34:498-502', d: '10.1097/AAP.0b013e3181b49256' },
   kim19: { a: 'Kim DH ve ark. Anesthesiology 2019;131:521-33', d: '10.1097/ALN.0000000000002841' },
   tran17: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2017;42:32-8', d: '10.1097/AAP.0000000000000529' },
+  kang18: { a: 'Kang RA ve ark. Reg Anesth Pain Med 2018;43:720-4', d: '10.1097/AAP.0000000000000795' },
+  tran11: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2011;36:466-9', d: '10.1097/AAP.0b013e3182289f59' },
+  li17: { a: 'Li JW ve ark. Reg Anesth Pain Med 2017;42:233-40', d: '10.1097/AAP.0000000000000566' },
+  dinge07: { a: 'Dingemans E ve ark. Anesth Analg 2007;104:1275-80', d: '10.1213/01.ane.0000226101.63736.20' },
+  diwan22: { a: 'Diwan S ve ark. J Anaesthesiol Clin Pharmacol 2022;38:658-61', d: '10.4103/joacp.JOACP_694_20' },
+  karmak07: { a: 'Karmakar MK ve ark. Br J Anaesth 2007;98:390-5', d: '10.1093/bja/ael364' },
+  auyong18: { a: 'Auyong DB ve ark. Anesthesiology 2018;129:47-57', d: '10.1097/ALN.0000000000002208' },
   salab16: { a: 'Sala-Blanch X ve ark. Reg Anesth Pain Med 2016;41:387-91', d: '10.1097/AAP.0000000000000393' },
   laband24: { a: 'Labandeyra H ve ark. J Clin Anesth 2024;96:111469', d: '10.1016/j.jclinane.2024.111469' },
   narouze14: { a: 'Narouze S. Curr Pain Headache Rep 2014;18:424', d: '10.1007/s11916-014-0424-5' },
@@ -428,7 +435,7 @@ var BLK = {
     eff: { hi: ['L5', 'S1', 'S2'], area: LB(-1, [['thigh', 0.1, 1.05, 130, -130, 0.6], ['leg', 0.05, 1.05, -40, 180, 1], ['leg', 0.05, 1.05, -180, -160, 1], ['foot', 0, 1, -180, 180, 1]]),
       d: { tr: 'Diz altı (safen alanı hariç) ve ayak koyu (L5–S2); uyluk arkası (arka femoral kutanöz sinir) bu seviyede çoğu zaman eksiktir (açık).', en: 'Below the knee (except the saphenous territory) and the foot dark (L5–S2); the posterior thigh (posterior femoral cutaneous nerve) is often incomplete at this level (light).' },
       m: { tr: 'Motor etki: hamstringler, ayak bileği plantar ve dorsifleksiyonu.', en: 'Motor effect: hamstrings, ankle plantar flexion and dorsiflexion.' } },
-    s: ['he23']
+    s: ['he23', 'karmak07']
   },
   tap: {
     t: { tr: 'TAP bloğu (orta aksiller hat) – prob yerleşimi', en: 'TAP block (mid-axillary) – probe placement' },
@@ -675,7 +682,7 @@ var BLK = {
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.05, 1.0, -60, 180, 1], ['arm', 0.05, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1], ['arm', -0.3, 0.05, -180, 180, 0.5]]),
       d: { tr: 'Gövdeler/bölümler düzeyinde bloktur: kol, önkol ve el (C5–T1) koyu; omuz değişkendir, kolun iç üst yüzü (interkostobrakiyal, T2) korunur (açık).', en: 'A block at the trunk/division level: arm, forearm and hand (C5–T1) dark; the shoulder is variable and the upper medial arm (intercostobrachial, T2) is spared (light).' },
       m: { tr: 'Motor etki: tüm kol. Arter–kaburga cebine posterolateral enjeksiyon diyafram tutulumunu azaltabilir; frenik blok riski sürer.', en: 'Motor effect: the whole arm. Posterolateral injection at the artery–rib pocket may reduce diaphragm involvement; the risk of phrenic block remains.' } },
-    s: ['tran17']
+    s: ['tran17', 'tran11', 'kang18']
   },
   icb: {
     t: { tr: 'İnfraklaviküler blok – prob yerleşimi', en: 'Infraclavicular block – probe placement' },
@@ -685,7 +692,7 @@ var BLK = {
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
       d: { tr: 'Kordlar düzeyinde bloktur: kol (dirsek ve altı belirgin), önkol ve el (C5–T1) koyu. Kolun iç üst yüzü (interkostobrakiyal, T2) korunur. Aksiller sinir (posterior kord) omuzun ön ve arka eklemine katkı yapar.', en: 'A block at the cord level: arm (especially elbow and below), forearm and hand (C5–T1) dark. The upper medial arm (intercostobrachial, T2) is spared. The axillary nerve (posterior cord) contributes to the anterior and posterior shoulder joint.' },
       m: { tr: 'Motor etki: tüm kol; frenik sinir genellikle korunur.', en: 'Motor effect: the whole arm; the phrenic nerve is usually spared.' } },
-    s: ['tran17']
+    s: ['tran17', 'dinge07', 'diwan22']
   },
   ccb: {
     t: { tr: 'Kostoklaviküler blok – prob yerleşimi', en: 'Costoclavicular block – probe placement' },
@@ -695,7 +702,7 @@ var BLK = {
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
       d: { tr: 'Kostoklaviküler aralıkta kordlar aksiller arterin lateralinde, birbirine yakın ve tutarlı bir dizilimdedir; bu nedenle tek enjeksiyonla kol, önkol ve el (C5–T1) bloke olur. Kolun iç üst yüzü (T2) korunur.', en: 'In the costoclavicular space the cords lie clustered lateral to the axillary artery in a consistent arrangement, so a single injection blocks the arm, forearm and hand (C5–T1). The upper medial arm (T2) is spared.' },
       m: { tr: 'Motor etki: tüm kol.', en: 'Motor effect: the whole arm.' } },
-    s: ['salab16']
+    s: ['salab16', 'li17']
   },
   axb: {
     t: { tr: 'Aksiller brakiyal pleksus bloğu – prob yerleşimi', en: 'Axillary brachial plexus block – probe placement' },
@@ -725,7 +732,7 @@ var BLK = {
     eff: { flat: 1, area: LB(-1, [['arm', -0.3, 0.12, 60, -150, 1]], function (p) { return p.x < -0.12 && p.y > 1.36 && p.y < 1.48 && p.z < 0.02 ? 0.6 : 0; }),
       d: { tr: 'Omuz ekleminin arka ve üst kısmı (supraskapular sinir). Gösterilen alan eklem bölgesidir; deri alanı küçüktür.', en: 'The posterior and superior shoulder joint (suprascapular nerve). The area shown is the joint region; the skin territory is small.' },
       m: { tr: 'Motor etki: supraspinatus, infraspinatus. Pleksusa yakın olduğu için frenik sinir tutulumu posterior yaklaşımdan daha sıktır.', en: 'Motor effect: supraspinatus, infraspinatus. Being close to the plexus, phrenic involvement is more frequent than with the posterior approach.' } },
-    s: ['tran17']
+    s: ['tran17', 'auyong18']
   },
   axn: {
     t: { tr: 'Aksiller sinir bloğu – prob yerleşimi', en: 'Axillary nerve block – probe placement' },
