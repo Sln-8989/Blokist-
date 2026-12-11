@@ -21,10 +21,25 @@ var LAY = [
   { k: 'esm', n: { tr: 'Erector spinae', en: 'Erector spinae' }, off: 0.008, y: [0.97, 1.32], seg: [[-178, -158, 'm']], col: 0xa8413a, fib: [0, 1] },
   { k: 'ql', n: { tr: 'Kuadratus lumborum', en: 'Quadratus lumborum' }, off: 0.034, y: [1.0, 1.19], seg: [[-157, -138, 'm']], col: 0x9c3e38, fib: [0, 1] }
 ];
+/* Göğüs duvarı ve sırt (gövde duvarı atlası, 2026-12-11) */
+LAY.push(
+  { k: 'ld', n: { tr: 'Latissimus dorsi', en: 'Latissimus dorsi' }, off: 0.007, y: [1.0, 1.31], seg: [[-172, -128, 'm']], col: 0xb4473f, fib: [0.8, 1] },
+  { k: 'trap', n: { tr: 'Trapezius', en: 'Trapezius' }, off: 0.006, y: [1.30, 1.47], seg: [[-180, -140, 'm']], col: 0xb4473f, fib: [1, 0.4] },
+  { k: 'rhom', n: { tr: 'Romboid majör', en: 'Rhomboid major' }, off: 0.012, y: [1.31, 1.42], seg: [[-178, -152, 'm']], col: 0xa63a35, fib: [1, -0.7] },
+  { k: 'esmT', n: { tr: 'Erector spinae (torasik)', en: 'Erector spinae (thoracic)' }, off: 0.02, y: [1.30, 1.46], seg: [[-177, -160, 'm']], col: 0xa8413a, fib: [0, 1] },
+  { k: 'pecM', n: { tr: 'Pektoralis majör', en: 'Pectoralis major' }, off: 0.008, y: [1.26, 1.44], seg: [[-80, -3, 'm']], col: 0xb4473f, fib: [1, 0.25] },
+  { k: 'pecm', n: { tr: 'Pektoralis minör', en: 'Pectoralis minor' }, off: 0.016, y: [1.27, 1.39], seg: [[-62, -28, 'm']], col: 0x9c3e38, fib: [0.3, 1] },
+  { k: 'sa', n: { tr: 'Serratus anterior', en: 'Serratus anterior' }, off: 0.013, y: [1.14, 1.37], seg: [[-122, -62, 'm']], col: 0xc2594d, fib: [1, -0.4] },
+  { k: 'icm', n: { tr: 'İnterkostal kaslar', en: 'Intercostal muscles' }, off: 0.027, y: [1.22, 1.45], seg: [[-174, -8, 'm']], col: 0x8e3530, op: 0.75, fib: [1, -1] },
+  { k: 'pl', n: { tr: 'Paryetal plevra', en: 'Parietal pleura' }, off: 0.033, y: [1.20, 1.45], seg: [[-172, -6, 'p']], col: 0xe7b3b3, op: 0.35 }
+);
 var RISE = { fat: 1, eo: 1, io: 1, ta: 1, tf: 1, per: 1 }; /* arkada kaburgalar boyunca katmanlar yukarı uzanır */
 var GROUPS = [
   { k: 'skin', n: { tr: 'Deri', en: 'Skin' }, ls: ['skin'] },
   { k: 'fat', n: { tr: 'Yağ', en: 'Fat' }, ls: ['fat'] },
+  { k: 'tho', n: { tr: 'Göğüs/sırt yüzeyel kasları', en: 'Chest/back superficial muscles' }, ls: ['ld', 'trap', 'pecM'] },
+  { k: 'tho2', n: { tr: 'Göğüs/sırt derin kasları', en: 'Chest/back deep muscles' }, ls: ['rhom', 'pecm', 'sa', 'esmT'] },
+  { k: 'icm', n: { tr: 'İnterkostal, plevra', en: 'Intercostal, pleura' }, ls: ['icm', 'pl'] },
   { k: 'eo', n: { tr: 'Dış oblik', en: 'Ext. oblique' }, ls: ['eo'] },
   { k: 'ra', n: { tr: 'Rektus', en: 'Rectus' }, ls: ['ra'] },
   { k: 'io', n: { tr: 'İç oblik', en: 'Int. oblique' }, ls: ['io'] },
@@ -37,7 +52,7 @@ var GROUPS = [
   { k: 'art', n: { tr: 'Arter', en: 'Artery' }, ls: ['art'] }
 ];
 /* Diseksiyon sırası: yüzeyden derine */
-var PEEL = ['skin', 'fat', 'eo', 'ra', 'io', 'ta', 'tf', 'per'];
+var PEEL = ['skin', 'fat', 'tho', 'tho2', 'eo', 'ra', 'io', 'ta', 'icm', 'tf', 'per'];
 
 /* ---------- Yapı bilgileri ---------- */
 var GRAY = { tr: 'Standart anatomi (Gray\'s Anatomy for Students, 4. baskı)', en: 'Standard anatomy (Gray\'s Anatomy for Students, 4th ed.)' };
@@ -52,6 +67,15 @@ var INFO = {
   per: { d: { tr: 'Parietal periton somatik olarak karın duvarı sinirlerinden (T6–L1) innerve olur; visseral periton otonomiktir. Karın duvarı blokları visseral ağrıyı engellemez.', en: 'The parietal peritoneum is supplied somatically by the abdominal wall nerves (T6–L1); the visceral peritoneum is autonomic. Abdominal wall blocks do not prevent visceral pain.' }, s: ['chin17'] },
   esm: { org: { tr: 'Sakrum, iliak krista, lomber ve torasik spinöz çıkıntılar', en: 'Sacrum, iliac crest, lumbar and thoracic spinous processes' }, ins: { tr: 'Kaburgalar, transvers ve spinöz çıkıntılar, oksiput', en: 'Ribs, transverse and spinous processes, occiput' }, inn: { tr: 'Spinal sinirlerin dorsal dalları', en: 'Dorsal rami of the spinal nerves' }, act: { tr: 'Omurgayı ekstansiyona getirir ve postürü korur.', en: 'Extends the spine and maintains posture.' }, fibTx: { tr: 'Lifler dikeydir.', en: 'Fibres are vertical.' }, blk: { tr: 'ESP bloğunda LA bu kasın derinine, transvers çıkıntı üzerine verilir.', en: 'In the ESP block local anaesthetic is given deep to this muscle, on the transverse process.' } },
   ql: { org: { tr: 'İliak krista ve iliolomber ligaman', en: 'Iliac crest and iliolumbar ligament' }, ins: { tr: '12. kaburga ve L1–L4 transvers çıkıntıları', en: '12th rib and L1–L4 transverse processes' }, inn: { tr: 'T12–L4 ventral dalları', en: 'Ventral rami T12–L4' }, act: { tr: 'Gövdeyi aynı tarafa yan büker; inspirasyonda 12. kaburgayı sabitler; iki taraflı kasılınca lomber ekstansiyona yardım eder.', en: 'Bends the trunk to the same side, fixes the 12th rib during inspiration and assists lumbar extension bilaterally.' }, fibTx: { tr: 'Lifler dikey-oblik.', en: 'Fibres are vertical to oblique.' }, blk: { tr: 'QL1 kasın lateraline (TA aponeurozunun ucuna), QL2 arkasına, QL3 (transmüsküler) kas ile psoas arasına yapılır.', en: 'QL1 is placed lateral to the muscle (at the end of the TA aponeurosis), QL2 behind it and QL3 (transmuscular) between it and psoas.' }, s: ['chin17'] },
+  ld: { org: { tr: 'T7–L5 spinöz çıkıntılar, torakolomber fasya, iliak krista, alt kaburgalar', en: 'T7–L5 spinous processes, thoracolumbar fascia, iliac crest, lower ribs' }, ins: { tr: 'Humerus intertüberküler oluğun tabanı', en: 'Floor of the intertubercular groove' }, inn: { tr: 'Torakodorsal sinir (C6–C8)', en: 'Thoracodorsal nerve (C6–C8)' }, act: { tr: 'Kol ekstansiyon, addüksiyon, iç rotasyonu', en: 'Arm extension, adduction, medial rotation' }, blk: { tr: 'Serratus anterior plan bloğunda (yüzeyel) LA latissimus ile serratus arasına verilebilir.', en: 'In the (superficial) serratus anterior plane block LA may be placed between latissimus and serratus.' } },
+  trap: { org: { tr: 'Oksiput, nukal ligaman, C7–T12 spinöz çıkıntılar', en: 'Occiput, nuchal ligament, C7–T12 spinous processes' }, ins: { tr: 'Klavikula lateral 1/3, akromiyon, spina skapula', en: 'Lateral clavicle, acromion, scapular spine' }, inn: { tr: 'Aksesuar sinir (XI)', en: 'Accessory nerve (XI)' }, act: { tr: 'Skapula elevasyon, retraksiyon, rotasyonu', en: 'Scapular elevation, retraction, rotation' } },
+  rhom: { org: { tr: 'T2–T5 spinöz çıkıntılar', en: 'T2–T5 spinous processes' }, ins: { tr: 'Skapula medial kenarı', en: 'Medial border of scapula' }, inn: { tr: 'Dorsal skapular sinir (C5)', en: 'Dorsal scapular nerve (C5)' }, act: { tr: 'Skapula retraksiyonu', en: 'Scapular retraction' }, blk: { tr: 'Romboid interkostal blokta LA romboid ile interkostal kaslar arasına verilir.', en: 'In the rhomboid intercostal block LA is placed between rhomboid and the intercostal muscles.' } },
+  esmT: { org: { tr: 'Sakrum, iliak krista, spinöz çıkıntılar', en: 'Sacrum, iliac crest, spinous processes' }, ins: { tr: 'Kaburgalar, transvers ve spinöz çıkıntılar', en: 'Ribs, transverse and spinous processes' }, inn: { tr: 'Spinal sinirlerin dorsal dalları', en: 'Dorsal rami of spinal nerves' }, act: { tr: 'Omurga ekstansiyonu', en: 'Spinal extension' }, blk: { tr: 'ESP blokta LA bu kasın derininde, transvers çıkıntı üzerine verilir.', en: 'In the ESP block LA is placed deep to this muscle, onto the transverse process.' } },
+  pecM: { org: { tr: 'Klavikula, sternum, kosta kıkırdakları', en: 'Clavicle, sternum, costal cartilages' }, ins: { tr: 'Humerus intertüberküler oluğun lateral dudağı', en: 'Lateral lip of the intertubercular groove' }, inn: { tr: 'Medial ve lateral pektoral sinirler', en: 'Medial and lateral pectoral nerves' }, act: { tr: 'Kol addüksiyon ve iç rotasyonu', en: 'Arm adduction and medial rotation' }, blk: { tr: 'PECS I\'de LA pektoralis majör ile minör arasına verilir (pektoral sinirler).', en: 'In PECS I LA is placed between pectoralis major and minor (pectoral nerves).' } },
+  pecm: { org: { tr: '3.–5. kaburgalar', en: 'Ribs 3–5' }, ins: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' }, inn: { tr: 'Medial pektoral sinir', en: 'Medial pectoral nerve' }, act: { tr: 'Skapulayı öne-aşağı çekme', en: 'Protracts and depresses the scapula' }, blk: { tr: 'PECS II\'nin ikinci enjeksiyonu pektoralis minör ile serratus anterior arasındadır.', en: 'The second injection of PECS II is between pectoralis minor and serratus anterior.' } },
+  sa: { org: { tr: '1.–8. kaburgalar', en: 'Ribs 1–8' }, ins: { tr: 'Skapula medial kenarının ön yüzü', en: 'Anterior medial border of scapula' }, inn: { tr: 'Uzun torasik sinir (C5–C7)', en: 'Long thoracic nerve (C5–C7)' }, act: { tr: 'Skapula protraksiyonu', en: 'Scapular protraction' }, blk: { tr: 'Serratus anterior plan bloğunda LA kasın yüzeyine (veya derinine) verilir; interkostal sinirlerin lateral kutanöz dalları hedeflenir.', en: 'In the serratus anterior plane block LA is placed superficial (or deep) to the muscle; the lateral cutaneous branches of the intercostal nerves are targeted.' } },
+  icm: { d: { tr: 'Dış, iç ve en iç interkostal kaslar. İnterkostal sinir ve damarlar iç ve en iç interkostal kas arasında, kaburganın alt kenarındaki olukta seyreder.', en: 'External, internal and innermost intercostals. The intercostal nerve and vessels run between the internal and innermost intercostals in the groove at the lower border of the rib.' } },
+  pl: { d: { tr: 'Paryetal plevra; paravertebral ve interkostal bloklarda iğne ucunun bunun yüzeyinde kalması gerekir (pnömotoraks riski).', en: 'Parietal pleura; in paravertebral and intercostal blocks the needle tip must stay superficial to it (pneumothorax risk).' } },
   nv: { d: { tr: 'T7–T11 torakoabdominal sinirler interkostal aralıktan çıkıp iç oblik ile transversus arasındaki TAP planında öne ilerler, rektus kılıfına girer ve ön kutanöz dal verir. Orta aksiller hat civarında lateral kutanöz dal verir (orta aksiller TAP bloğu bu dalları çoğu zaman kaçırır). Sinirler TAP planında birbirleriyle geniş bağlantı yapar; umbilikus her zaman T10 dalı alır. İliohipogastrik ve ilioinguinal sinirler (L1) iliak kristanın üstünde TA\'yı deler, SİAS\'in medialinde iç obliği deler.', en: 'The T7–T11 thoracoabdominal nerves leave the intercostal spaces, run forward in the TAP plane between internal oblique and transversus, enter the rectus sheath and give anterior cutaneous branches. Around the mid-axillary line they give lateral cutaneous branches (often missed by a mid-axillary TAP block). The nerves communicate widely within the TAP plane; the umbilicus always receives a T10 branch. The iliohypogastric and ilioinguinal nerves (L1) pierce TA above the iliac crest and internal oblique medial to the ASIS.' }, s: ['rozen08', 'chin17'] },
   bone: { d: { tr: 'Kosta kenarı (7.–10. kıkırdaklar), iliak krista, SİAS, pubik tüberkül ve inguinal ligaman: karın duvarı bloklarının yüzey işaretleri.', en: 'Costal margin (cartilages 7–10), iliac crest, ASIS, pubic tubercle and inguinal ligament: the surface landmarks of abdominal wall blocks.' } },
   art: { d: { tr: 'Derin inferior epigastrik arter rektus kasının arkasında yukarı çıkar ve süperior epigastrik arterle birleşir; rektus kılıf bloğunda iğne bu arterden uzak tutulur. Derin sirkumfleks iliak arter TAP planında iliak kristaya paralel seyreder.', en: 'The deep inferior epigastric artery ascends behind the rectus muscle and joins the superior epigastric artery; the needle is kept away from it in the rectus sheath block. The deep circumflex iliac artery runs in the TAP plane parallel to the iliac crest.' }, s: ['rozen08'] }
@@ -61,13 +85,28 @@ var INFO = {
 var BLOCKS = {
   tap: { n: { tr: 'TAP (lateral)', en: 'TAP (lateral)' }, th: [-112, -72], off: 0.017, y: [0.985, 1.06], d: { tr: 'LA iç oblik ile transversus abdominis arasında (TAP planı), orta aksiller hatta açılır; T10–T12 ön dalları, lateral kutanöz dalları çoğu zaman korur.', en: 'LA opens between internal oblique and transversus abdominis (TAP plane) at the mid-axillary line; anterior branches of T10–T12, often sparing the lateral cutaneous branches.' } },
   rsb: { n: { tr: 'Rektus kılıf', en: 'Rectus sheath' }, th: [-12, -4], off: 0.0205, y: [1.0, 1.075], d: { tr: 'LA rektus kası ile arka rektus kılıfı arasında; ön kutanöz dallar (orta hat).', en: 'LA between the rectus muscle and the posterior rectus sheath; anterior cutaneous branches (midline).' } },
-  tfpb: { n: { tr: 'TFPB', en: 'TFPB' }, th: [-136, -120], off: 0.0212, y: [1.005, 1.065], d: { tr: 'İğne ucu transversus abdominis kasının bittiği uca getirilir; LA kasın ucundan itibaren TA aponeurozu ile transversalis fasya arasında açılır (T12–L1).', en: 'The needle tip is brought to the end of transversus abdominis; LA opens from the muscle\'s end between the TA aponeurosis and the transversalis fascia (T12–L1).' } },
+  tfpb: { n: { tr: 'TFPB', en: 'TFPB' }, th: [-132, -118], off: 0.0212, y: [1.005, 1.065], d: { tr: 'İğne ucu transversus abdominis kasının bittiği uca getirilir; LA kasın ucundan itibaren TA aponeurozu ile transversalis fasya arasında açılır (T12–L1).', en: 'The needle tip is brought to the end of transversus abdominis; LA opens from the muscle\'s end between the TA aponeurosis and the transversalis fascia (T12–L1).' } },
   ql1: { n: { tr: 'QL1', en: 'QL1' }, th: [-142, -134], off: 0.03, y: [1.02, 1.10], d: { tr: 'LA QL\'nin lateral kenarında, TA aponeurozunun ucunda.', en: 'LA at the lateral border of QL, at the end of the TA aponeurosis.' } },
   ql2: { n: { tr: 'QL2', en: 'QL2' }, th: [-158, -146], off: 0.027, y: [1.02, 1.12], d: { tr: 'LA QL\'nin arka yüzünde, torakolomber fasyada.', en: 'LA on the posterior surface of QL, in the thoracolumbar fascia.' } },
   ql3: { n: { tr: 'QL3', en: 'QL3' }, th: [-158, -146], off: 0.043, y: [1.02, 1.12], d: { tr: 'LA QL ile psoas arasında (transmüsküler).', en: 'LA between QL and psoas (transmuscular).' } },
   ii: { n: { tr: 'İİ/İH', en: 'II/IH' }, th: [-56, -40], off: 0.017, y: [0.94, 0.975], d: { tr: 'LA SİAS\'in medialinde iç oblik ile transversus arasında; iliohipogastrik ve ilioinguinal sinirler (L1).', en: 'LA medial to the ASIS between internal oblique and transversus; iliohypogastric and ilioinguinal nerves (L1).' } }
 };
-var BLK3D = { tap: 'tap', rsb: 'rsb', tfpb: 'tfpb', ql1: 'ql1', ql2: 'ql2', ql3: 'ql3', ii: 'ii' };
+Object.assign(BLOCKS, {
+  esp: { n: { tr: 'ESP', en: 'ESP' }, th: [-175, -163], off: 0.031, y: [1.33, 1.42], d: { tr: 'LA erector spinaenin derininde, transvers çıkıntı üzerinde kraniokaudal yayılır; dorsal ve (değişken) ventral dallar.', en: 'LA spreads craniocaudally deep to erector spinae on the transverse processes; dorsal and (variably) ventral rami.' } },
+  pvb: { n: { tr: 'Paravertebral', en: 'Paravertebral' }, th: [-170, -163], off: 0.037, y: [1.36, 1.42], d: { tr: 'LA transvers çıkıntılar arasında, süperior kostotransvers ligamanın derininde, plevranın yüzeyinde (paravertebral aralık).', en: 'LA between the transverse processes, deep to the superior costotransverse ligament and superficial to the pleura (paravertebral space).' } },
+  itp: { n: { tr: 'İntertransvers', en: 'Intertransverse' }, th: [-172, -165], off: 0.034, y: [1.35, 1.40], d: { tr: 'LA iki transvers çıkıntı arasındaki dokuya, paravertebral aralığın arkasına verilir.', en: 'LA is placed in the tissue between two transverse processes, posterior to the paravertebral space.' } },
+  rib: { n: { tr: 'Romboid interkostal', en: 'Rhomboid intercostal' }, th: [-160, -148], off: 0.019, y: [1.31, 1.39], d: { tr: 'LA romboid majör ile interkostal kaslar arasında, skapula medial kenarı yakınında.', en: 'LA between rhomboid major and the intercostal muscles, near the medial border of the scapula.' } },
+  spsip: { n: { tr: 'SPSIP', en: 'SPSIP' }, th: [-162, -150], off: 0.021, y: [1.40, 1.45], d: { tr: 'LA serratus posterior süperior ile interkostal kaslar/kaburgalar arasında, üst sırtta.', en: 'LA between serratus posterior superior and the intercostal muscles/ribs in the upper back.' } },
+  icnb: { n: { tr: 'İnterkostal', en: 'Intercostal' }, th: [-145, -135], off: 0.029, y: [1.28, 1.31], d: { tr: 'LA kaburganın alt kenarında iç ve en iç interkostal kas arasında, interkostal sinir çevresinde.', en: 'LA at the lower border of the rib between the internal and innermost intercostals, around the intercostal nerve.' } },
+  sap: { n: { tr: 'Serratus anterior', en: 'Serratus anterior' }, th: [-100, -78], off: 0.0105, y: [1.22, 1.30], d: { tr: 'LA orta aksiller hatta latissimus ile serratus anterior arasında (yüzeyel); lateral kutanöz dallar.', en: 'LA in the mid-axillary line between latissimus and serratus anterior (superficial); lateral cutaneous branches.' } },
+  pecs1: { n: { tr: 'PECS I', en: 'PECS I' }, th: [-48, -30], off: 0.012, y: [1.33, 1.38], d: { tr: 'LA pektoralis majör ile minör arasında; medial ve lateral pektoral sinirler.', en: 'LA between pectoralis major and minor; medial and lateral pectoral nerves.' } },
+  pecs2: { n: { tr: 'PECS II', en: 'PECS II' }, th: [-62, -44], off: 0.02, y: [1.29, 1.35], d: { tr: 'PECS I\'e ek olarak LA pektoralis minör ile serratus anterior arasında; interkostal sinirlerin lateral dalları, uzun torasik ve torakodorsal sinir.', en: 'In addition to PECS I, LA between pectoralis minor and serratus anterior; lateral branches of the intercostal nerves, long thoracic and thoracodorsal nerves.' } },
+  tlip: { n: { tr: 'TLIP', en: 'TLIP' }, th: [-176, -168], off: 0.02, y: [1.08, 1.13], d: { tr: 'LA lomber bölgede multifidus ile longissimus arasında; dorsal dallar.', en: 'LA between multifidus and longissimus in the lumbar region; dorsal rami.' } },
+  rifpb: { n: { tr: 'RIFPB', en: 'RIFPB' }, th: [-16, -6], off: 0.021, y: [1.17, 1.21], d: { tr: 'LA kosta kenarı düzeyinde rektus kası ile kosta kıkırdağı/interkostal kas arasında; T6–T9 ön dalları.', en: 'LA at the costal margin between the rectus muscle and the costal cartilage/intercostal muscles; anterior branches of T6–T9.' } },
+  mtapa: { n: { tr: 'M-TAPA', en: 'M-TAPA' }, th: [-45, -32], off: 0.021, y: [1.13, 1.17], d: { tr: 'LA kosta kıkırdağının alt yüzünde, transversus abdominis ile kıkırdak arasında; torakoabdominal sinirlerin ön ve lateral dalları.', en: 'LA on the undersurface of the costal cartilage, between transversus abdominis and the cartilage; anterior and lateral branches of the thoracoabdominal nerves.' } },
+  eoi: { n: { tr: 'EOI', en: 'EOI' }, th: [-65, -50], off: 0.0105, y: [1.2, 1.25], d: { tr: 'LA 6. kaburga düzeyinde dış oblik kas ile interkostal kaslar arasında; T6–T10 lateral kutanöz dalları.', en: 'LA at the 6th rib level between external oblique and the intercostal muscles; lateral cutaneous branches of T6–T10.' } }
+});
+var BLK3D = { tap: 'tap', rsb: 'rsb', tfpb: 'tfpb', ql1: 'ql1', ql2: 'ql2', ql3: 'ql3', ii: 'ii', esp: 'esp', pvb: 'pvb', itp: 'itp', rib: 'rib', spsip: 'spsip', icnb: 'icnb', sap: 'sap', pecs1: 'pecs1', pecs2: 'pecs2', tlip: 'tlip', rifpb: 'rifpb', mtapa: 'mtapa', eoi: 'eoi' };
 
 /* Sinir seyri: ön (DA) ve arka (DP) seviye orta noktaları */
 var NV = [['T7', 1.17, 1.318], ['T8', 1.13, 1.293], ['T9', 1.088, 1.265], ['T10', 1.04, 1.235], ['T11', 0.992, 1.205], ['T12', 0.95, 1.175]];
@@ -81,7 +120,7 @@ export function openAtlas(key, blk) {
   closeAtlas();
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
   if (!document.getElementById('atl-css')) { var s2 = document.createElement('style'); s2.id = 'atl-css'; s2.textContent = CSSA; document.head.appendChild(s2); }
-  var title = tx('3B atlas: karın duvarı katmanları', '3D atlas: abdominal wall layers');
+  var title = tx('3B atlas: gövde duvarı (göğüs, sırt, karın)', '3D atlas: trunk wall (chest, back, abdomen)');
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
   ov.innerHTML = '<div class="a3d-hd"><h2>' + esc(title) + '</h2><button type="button" class="a3d-x" aria-label="' + tx('Kapat', 'Close') + '">×</button></div><div class="a3d-cv"></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
   document.body.appendChild(ov); document.body.style.overflow = 'hidden';
@@ -92,7 +131,7 @@ export function openAtlas(key, blk) {
 export function closeAtlas() {
   if (!AS) return; var s = AS; AS = null; cancelAnimationFrame(s.raf); if (s.ro) s.ro.disconnect();
   document.removeEventListener('keydown', s.onkey);
-  if (s.R) { s.R.dispose(); s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  if (s.R) { s.R.dispose(); try { s.R.forceContextLoss(); } catch (e) {} s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   s.ov.remove(); document.body.style.overflow = '';
 }
 
@@ -167,8 +206,13 @@ function abdLayers(grp, pick) {
     grp('art').add(tubeM([[0.90, -16], [0.96, -11], [1.03, -8], [1.10, -7], [1.19, -7]].map(function (a) { return surf(a[0], a[1] * sd, -0.021).p; }), 0.0018, 0xc0392b));
     grp('art').add(tubeM([[0.955, -40], [0.985, -70], [1.01, -100], [1.03, -125]].map(function (a) { return surf(a[0], a[1] * sd, -0.0172).p; }), 0.0013, 0xc0392b));
   });
+  /* kaburgalar, interkostal sinirler (T2–T7), transvers çıkıntılar */
+  for (var ri = 0; ri < 8; ri++) { var yr = 1.45 - ri * 0.034; [-1, 1].forEach(function (sd) {
+    var rp = [], np = []; for (var th = -172; th <= -12; th += 8) { var yy = yr - 0.065 * (180 - Math.abs(th)) / 168; rp.push(surf(yy, th * sd, -0.023).p); np.push(surf(yy - 0.011, th * sd, -0.029).p); }
+    grp('bone').add(tubeM(rp, 0.0038, 0xf2ead8)); if (ri < 6) grp('nv').add(tubeM(np, 0.0011, 0xf1c40f)); }); }
+  for (var ty = 1.20; ty < 1.46; ty += 0.027) [-1, 1].forEach(function (sd) { var tpB = new THREE.Mesh(new THREE.SphereGeometry(0.007, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf2ead8 })); tpB.position.copy(surf(ty, -170 * sd, -0.04).p); grp('bone').add(tpB); });
   /* omurga */
-  for (var vy = 0.96; vy < 1.32; vy += 0.04) { var vb = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 16), new THREE.MeshStandardMaterial({ color: 0xf2ead8 })); var vc = surf(vy, 180, 0).p; vb.position.set(0, vy, vc.z * 0.5); grp('bone').add(vb); }
+  for (var vy = 0.96; vy < 1.47; vy += 0.04) { var vb = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 16), new THREE.MeshStandardMaterial({ color: 0xf2ead8 })); var vc = surf(vy, 180, 0).p; vb.position.set(0, vy, vc.z * 0.5); grp('bone').add(vb); }
   grp('bone').children.forEach(function (m) { m.userData.k = 'bone'; pick.push(m); });
   grp('art').children.forEach(function (m) { m.userData.k = 'art'; pick.push(m); });
 
@@ -187,7 +231,7 @@ function buildAtlas(S, preBlk) {
 
   /* deri: mevcut gövde */
   R.localClippingEnabled = true;
-  var clipBand = [new THREE.Plane(V(0, 1, 0), -1.235), new THREE.Plane(V(0, -1, 0), 0.885)];
+  var clipBand = [new THREE.Plane(V(0, 1, 0), -1.47), new THREE.Plane(V(0, -1, 0), 0.885)];
   var skinMat = new THREE.MeshStandardMaterial({ color: 0xe7c3a6, roughness: 0.75, clipIntersection: true });
   buildBody().forEach(function (pt) { var m = new THREE.Mesh(pt.g, skinMat); m.userData.k = 'skin'; grp('skin').add(m); if (pt.trunk) pick.push(m); });
 

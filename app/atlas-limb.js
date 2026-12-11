@@ -485,7 +485,7 @@ export function openLimb(reg, blk) {
 export function closeLimb() {
   if (!AS) return; var s = AS; AS = null; cancelAnimationFrame(s.raf); if (s.ro) s.ro.disconnect();
   document.removeEventListener('keydown', s.onkey);
-  if (s.R) { s.R.dispose(); s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  if (s.R) { s.R.dispose(); try { s.R.forceContextLoss(); } catch (e) {} s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   s.ov.remove(); document.body.style.overflow = '';
 }
 

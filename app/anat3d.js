@@ -43,6 +43,7 @@ var SRC = {
   renes09: { a: 'Renes SH ve ark. Reg Anesth Pain Med 2009;34:498-502', d: '10.1097/AAP.0b013e3181b49256' },
   kim19: { a: 'Kim DH ve ark. Anesthesiology 2019;131:521-33', d: '10.1097/ALN.0000000000002841' },
   tran17: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2017;42:32-8', d: '10.1097/AAP.0000000000000529' },
+  tanchin24: { a: 'Tan J, Chin KJ. How I do it: transversalis fascia plane block. ASRA Pain Medicine News 2024;49', u: 'https://doi.org/10.52211/asra050124.008' },
   kang18: { a: 'Kang RA ve ark. Reg Anesth Pain Med 2018;43:720-4', d: '10.1097/AAP.0000000000000795' },
   tran11: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2011;36:466-9', d: '10.1097/AAP.0b013e3182289f59' },
   li17: { a: 'Li JW ve ark. Reg Anesth Pain Med 2017;42:233-40', d: '10.1097/AAP.0000000000000566' },
@@ -611,14 +612,14 @@ var BLK = {
   },
   tfpb: {
     t: { tr: 'TFPB – prob yerleşimi', en: 'TFPB – probe placement' },
-    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.07, th: -115, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.055, th: -97, ax: 'tr', nd: 1, side: -1, cam: [-0.6, 0.8, 0.25],
     lm: [{ y: 1.03, th: -100, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
-    lines: [{ y0: 1.25, y1: 0.93, th: -110, n: { tr: 'Orta–arka aksiller hat', en: 'Mid-to-posterior axillary line' } }],
-    steps: { tr: ['Hasta lateral dekübitusta (veya sırtüstü, kalça altına destek).', 'İliak kristanın hemen üstünde orta–arka aksiller hat belirlenir.', 'Prob transvers konur; transversus abdominisin aponevroza döndüğü yer ve altındaki transversalis fasya görülür.', 'İğne in-plane anteriordan posteriora ilerletilir; uç transversus abdominis kasının iyice ucuna, kasın sonlanıp aponeuroza döndüğü noktaya getirilir. Lokal anestezik kasın bittiği yerden itibaren transversus abdominis (aponeurozu) ile transversalis fasya arasına verilir; fasya aşağı itilir.'], en: ['Patient in lateral decubitus (or supine with support under the hip).', 'Identify the mid-to-posterior axillary line just above the iliac crest.', 'Place the probe transversely; the point where transversus abdominis becomes aponeurosis and the transversalis fascia beneath are seen.', 'Advance the needle in-plane anterior to posterior; bring the tip right to the very end of transversus abdominis, where the muscle ends and becomes aponeurosis. Local anaesthetic is given from the point where the muscle ends, between transversus abdominis (aponeurosis) and the transversalis fascia; the fascia is pushed down.'] },
+    lines: [{ y0: 1.25, y1: 0.93, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
+    steps: { tr: ['Hasta lateral dekübitusta (veya sırtüstü, kalça altına destek).', 'Prob iliak kristanın hemen üstünde, orta aksiller hatta transvers konur; üç kas katmanı görülür, sonra transversus abdominisin inceldiği arka ucu izlenir.', 'Görüntü posteriora kaydırılır (prob orta aksiller hattan çok fazla sırta götürülmez); transversus abdominisin aponevroza döndüğü yer, altındaki transversalis fasya ve QL görülür.', 'İğne in-plane anteriordan posteriora ilerletilir; uç transversus abdominis kasının iyice ucuna, kasın sonlanıp aponeuroza döndüğü noktaya getirilir. Lokal anestezik kasın bittiği yerden itibaren transversus abdominis (aponeurozu) ile transversalis fasya arasına verilir; fasya aşağı itilir.'], en: ['Patient in lateral decubitus (or supine with support under the hip).', 'Place the probe transversely just above the iliac crest in the mid-axillary line; the three muscle layers are seen, then follow transversus abdominis to its tapering posterior end.', 'Shift the view posteriorly (the probe is not moved far onto the back); the point where transversus abdominis becomes aponeurosis, the transversalis fascia beneath and QL are seen.', 'Advance the needle in-plane anterior to posterior; bring the tip right to the very end of transversus abdominis, where the muscle ends and becomes aponeurosis. Local anaesthetic is given from the point where the muscle ends, between transversus abdominis (aponeurosis) and the transversalis fascia; the fascia is pushed down.'] },
     eff: { endCam: [-0.2, 1.0, 0.3], endDist: 0.3, hi: ['T12', 'L1'], area: AR({ a0: -130, a1: 0, y0: 0.86, y1: 1.02, d0: -130, d1: -30, w: 0.6 }),
       d: { tr: 'Hedef T12–L1 sinirlerinin (iliohipogastrik, ilioinguinal) proksimal seyridir: alt karın duvarı, kasık ve lateral kalçanın üst kısmı. Tanımlayıcı bildirim kaynak olarak verilmiştir.', en: 'The target is the proximal course of the T12–L1 nerves (iliohypogastric, ilioinguinal): lower abdominal wall, groin and upper lateral hip. The original description is cited.' },
       m: { tr: 'Motor etki: alt karın duvarı kasları (internal oblik, transversus abdominis) etkilenebilir.', en: 'Motor effect: the lower abdominal wall muscles (internal oblique, transversus abdominis) may be affected.' } },
-    s: ['hebbard09', 'vasques19', 'dost25']
+    s: ['tanchin24', 'hebbard09', 'vasques19', 'dost25']
   },
   ii: {
     t: { tr: 'İlioinguinal / iliohipogastrik blok – prob yerleşimi', en: 'Ilioinguinal / iliohypogastric block – probe placement' },
@@ -828,7 +829,7 @@ var BLK = {
   },
   pasc: {
     t: { tr: 'Parasartoryal kompartman (PASC) bloğu – prob yerleşimi', en: 'Para-sartorial compartments (PASC) block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.45, -35], ax: 'cross', nd: 1, side: -1, cam: [-0.35, 0.8, 0.5],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.45, -35], ax: 'cross', nd: 1, nd2: [0.03, 0.006], side: -1, cam: [-0.35, 0.8, 0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.45, -5], n: { tr: 'Sartorius (üstünde İFKS)', en: 'Sartorius (IFCN above it)' } }, { at: ['l', 'thigh', -1, 0.43, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Prob uyluk medialinde, SİAS ile patella tabanının orta noktasına (femoral üçgenin apeksi) transvers konur; medialde adduktör longus, lateralde sartorius görülür.', 'Prob, intermedier femoral kutanöz sinir sartoriusun superolateralinde fasya lata katlantısında görülene dek kraniale kaydırılır.', 'İğne in-plane lateralden mediale tek girişle: önce femoral arterin lateraline (intrakanaler, ≤10 mL), geri çekilip sartorius altına (subsartoryal, 10 mL), son olarak sartoriusun üstüne (suprasartoryal, 10 mL).'], en: ['Patient supine, thigh slightly externally rotated.', 'Place the probe transversely on the medial thigh at the midpoint between the ASIS and the base of the patella (apex of the femoral triangle); adductor longus lies medially and sartorius laterally.', 'Slide the probe cranially until the intermediate femoral cutaneous nerve appears superolateral to sartorius in a duplicature of the fascia lata.', 'Needle in-plane lateral to medial through one entry: first lateral to the femoral artery (intracanalar, ≤10 mL), withdraw beneath sartorius (subsartorial, 10 mL), finally above sartorius (suprasartorial, 10 mL).'] },
     eff: { hi: ['L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.45, 1.05, -120, 40, 1], ['leg', 0, 0.95, -170, -40, 1]]),
@@ -918,7 +919,7 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #26333a}.a3d-tb button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#eef3f5;font-size:14px}.a3d-tb button[aria-pressed=true]{background:#0B6E7F;border-color:#7fd3df}' +
   '.a3d-in{flex:1;overflow:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 16px)}.a3d-in h3{margin:14px 0 4px;font-size:15px;color:#9fe0ea}.a3d-in p{margin:0 0 6px}.a3d-in ol{margin:4px 0;padding-left:22px}.a3d-in li.on{color:#ffe680;font-weight:600}' +
   '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
-  '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}.a3d-sp{display:flex;flex:0 0 52vh;min-height:0}.a3d-sp>.a3d-cv{flex:1 1 auto;min-width:0}.a3d-us{flex:0 0 40%;background:#000;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26333a;overflow:hidden}.a3d-us[hidden]{display:none}.a3d-sp>.a3d-cv{overflow:hidden}.a3d-us .fig{margin:0;padding:0;border:0;border-radius:0;background:#000}.a3d-us .ft{margin:4px 8px;font-size:13px;color:#cfe6ea}.a3d-us .ft::after{content:none!important}.a3d-us svg{cursor:default!important;pointer-events:none}.a3d-us .fc{display:none}.a3d-us svg{width:100%;height:auto;display:block}.a3d-us .us-n{margin:2px 8px 6px;font-size:12px;color:#9fb3ba}@media (max-width:700px){.a3d-sp.has-us{flex-direction:column;flex-basis:64vh}.a3d-us{flex:0 0 auto;border-left:0;border-top:1px solid #26333a}}';
+  '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}.a3d-sp{display:flex;flex:0 0 52vh;min-height:0}.a3d-sp>.a3d-cv{flex:1 1 auto;min-width:0}.a3d-us{flex:0 0 40%;background:#000;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26333a;overflow:hidden}.a3d-us[hidden]{display:none}.a3d-sp>.a3d-cv{overflow:hidden}.a3d-us .fig{margin:0;padding:0;border:0;border-radius:0;background:#000}.a3d-us .ft{margin:4px 8px;font-size:13px;color:#cfe6ea}.a3d-us .ft::after{content:none!important}.a3d-us svg{cursor:default!important;pointer-events:none}.a3d-us .fc{display:none}.a3d-us svg{width:100%;height:auto;display:block}.a3d-us .us-n{margin:2px 8px 6px;font-size:12px;color:#9fb3ba}@media (max-width:700px){.a3d-sp.has-us{flex-direction:column;flex-basis:70vh}.a3d-us{flex:0 0 auto;max-height:30vh;border-left:0;border-top:1px solid #26333a}.a3d-us .us-n{display:none}.a3d-sp.has-us .a3d-cap{font-size:13px;line-height:1.35;max-height:4.2em;overflow:hidden}}';
 
 var ST = null; // açık görüntüleyici durumu
 
@@ -966,7 +967,7 @@ export function close() {
   if (!ST) return; var s = ST; ST = null;
   cancelAnimationFrame(s.raf); if (s.ro) s.ro.disconnect();
   document.removeEventListener('keydown', s.onkey);
-  if (s.renderer) { s.renderer.dispose(); s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  if (s.renderer) { s.renderer.dispose(); try { s.renderer.forceContextLoss(); } catch (e) {} s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   s.ov.remove(); document.body.style.overflow = '';
 }
 
@@ -1153,6 +1154,7 @@ function build(S) {
     body.add(probe);
     needle = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, 1, 8), new THREE.MeshStandardMaterial({ color: 0xdfe6ea, metalness: 0.8, roughness: 0.2 })); body.add(needle); needle.visible = false;
     la = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({ color: 0x3fd07a, transparent: true, opacity: 0.6 })); body.add(la); la.visible = false;
+    if (spec.nd2) { var needle2 = needle.clone(); needle2.material = needle.material; body.add(needle2); needle2.visible = false; var la2 = la.clone(); la2.material = la.material; body.add(la2); la2.visible = false; S.n2 = [needle2, la2]; }
   }
   function placeProbe(sp, ax, lift) {
     var n = sp.n.clone().normalize(), x = ax.clone().sub(n.clone().multiplyScalar(n.dot(ax))).normalize(), z = x.clone().cross(n).normalize(); // sağ elli eksen: prob yüzü deriye tam oturur, sap deriye 90°
@@ -1275,6 +1277,7 @@ function build(S) {
       if (S.usAn && S.usSeq) { var us2 = Math.max(0, Math.min(1, (T - 10) / 4.2)) * 5900; S.usAn.forEach(function (a) { try { a.currentTime = us2; } catch (e) {} }); }
       else if (S.usAn) { var ut = T < 10 ? 0 : T < 12.2 ? (T - 10) / 2.2 * 2280 : T < 12.4 ? 2280 + (T - 12.2) / 0.2 * 120 : T < 13.9 ? 2400 + (T - 12.4) / 1.5 * 2040 : 5900; S.usAn.forEach(function (a) { try { a.currentTime = ut; } catch (e) {} }); }
       needle.visible = nf > 0; la.visible = T > 12.2;
+      if (S.n2 && nf <= 0) { S.n2[0].visible = S.n2[1].visible = false; }
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);
         var tip = sp.p.clone().addScaledVector(dir, 0.006).addScaledVector(sp.n, -0.018);
@@ -1282,6 +1285,10 @@ function build(S) {
         needle.position.copy(mid); needle.scale.set(1, len, 1);
         needle.quaternion.setFromUnitVectors(V(0, 1, 0), cur.clone().sub(start).normalize());
         if (la.visible) { var k = Math.min(1, (T - 12.2) / 1.5); la.position.copy(tip); if (spec.peri) { var rr = 0.004 + 0.011 * k; la.scale.set(rr, rr, rr); } else la.scale.set(0.006 + 0.03 * k, 0.003 + 0.004 * k, 0.006 + 0.03 * k); la.quaternion.setFromUnitVectors(V(0, 1, 0), sp.n); }
+        /* ikinci iğne (ör. PASC: aynı girişten suprasartoryal kompartman) */
+        if (S.n2) { var n2 = S.n2[0], l2 = S.n2[1], f2 = Math.max(0, Math.min(1, (T - 13.2) / 1.2)); n2.visible = f2 > 0; l2.visible = T > 14.4;
+          if (f2 > 0) { var tip2 = sp.p.clone().addScaledVector(dir, spec.nd2[0]).addScaledVector(sp.n, -spec.nd2[1]), cur2 = start.clone().lerp(tip2, f2), mid2 = start.clone().add(cur2).multiplyScalar(0.5); n2.position.copy(mid2); n2.scale.set(1, start.distanceTo(cur2) + 0.03, 1); n2.quaternion.setFromUnitVectors(V(0, 1, 0), cur2.clone().sub(start).normalize());
+            if (l2.visible) { var k2 = Math.min(1, (T - 14.4) / 1.0); l2.position.copy(tip2); l2.scale.set(0.005 + 0.022 * k2, 0.0025 + 0.003 * k2, 0.005 + 0.022 * k2); l2.quaternion.setFromUnitVectors(V(0, 1, 0), sp.n); } } }
       }
       var rvB = T > 13 ? 99 : 0; effG.visible = T > 13; if (caps) caps.visible = T > 13; if (rvB !== S.reveal) { S.reveal = rvB; paint(); }
       if (step !== lastStep) { lastStep = step; stepsEl.forEach(function (li, i) { li.className = i === step ? 'on' : ''; }); cap.textContent = (step + 1) + '. ' + spec.steps[L][step]; }
@@ -1331,5 +1338,5 @@ function build(S) {
 
 /* Atlas modülü (atlas3d.js) için ortak yardımcılar */
 /* blok → gövde içi atlas bölgesi */
-var LAYK = { tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
+var LAYK = { esp: 'abd', pvb: 'abd', itp: 'abd', rib: 'abd', spsip: 'abd', icnb: 'abd', sap: 'abd', pecs1: 'abd', pecs2: 'abd', tlip: 'abd', rifpb: 'abd', cpb: 'abd', tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
 export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK, limbPt, segDef };
