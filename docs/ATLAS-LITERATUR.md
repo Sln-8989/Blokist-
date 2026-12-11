@@ -61,3 +61,18 @@ Kaynaklar özetlerden (abstract) doğrulandı; tam metne ulaşılan yerde belirt
 - Brakiyal pleksus atlası düzleştirilmiş bir yoldur, gerçek boyun–omuz şekli değildir.
 - Kalça atlası tek taraflı bir kalça–gluteal bloğudur; pelvis içi gösterilmez.
 - Anatomik varyasyonlar (LFKS seyri, siyatik–piriformis ilişkisi, aksesuar obturator sinir varlığı) metinde belirtilir, modelde tek tip gösterilir.
+
+## Gövde içi derin modeller (2026-12-11)
+| Model | Atlasta | Literatür | Sonuç |
+|---|---|---|---|
+| Nöraksiyel | Konus L1, dural kese sonu | Nasr 2017 (10.1007/s12565-016-0343-0): konus L1 alt üçte biri / L1–2 disk; dural kese S2 | **Düzeltildi**: dural kese ve kauda ekuina S1 yerine S2'ye uzatıldı; konus L1 uyumlu |
+| Lomber pleksus (Shamrock) | Psoas önde, ESM arkada, QL lateralde, pleksus psoasın arka kısmında; femoral lateral, obturator medial | Sauter 2015 (10.1097/EJA.0000000000000265); standart anatomi | Uyumlu |
+| Süperior hipogastrik pleksus | Aort bifurkasyonunun önünde, promontoryuma kadar, hipogastrik sinirlere ayrılır | Shiozawa 2010 (10.1016/j.ejogrb.2010.05.009): orta hattın soluna deviye; Aurore 2020 (10.1111/joa.13206): bifurkasyonun önünde, %60 promontoryuma, %40 S1'e kadar | **Düzeltildi**: pleksus ağı orta hattın hafif soluna alındı |
+| Stellat ganglion | Sempatik zincir longus colli yüzeyinde; ganglion C7–T1; blok C6'da | Gofeld 2009 (10.1097/AAP.0b013e3181b494de): zincir prevertebral fasyanın altında, longus colli yüzeyinde; subfasyal enjeksiyonda yayılım C4–T1 | Uyumlu; LA animasyonu subfasyal, kaudale yayılım |
+
+## Modele uygun LA animasyonları
+"Atlas katmanları" açıkken genel yeşil küre yerine bloğun anatomik planında aşamalı büyüyen LA gösterilir (T 12.2 sn'den itibaren 6 aşama, 0,35 sn aralıkla):
+- Gövde duvarı blokları: atlasın blok LA yamasının kraniokaudal ve çevresel genişlemesi (ilgili fasyal düzlemde).
+- Ekstremite blokları: atlasın LA kesitinin (kompartman/fasya) genişlemesi.
+- Epidural: epidural aralıkta kraniokaudal yayılım. Spinal: tekal kese içinde, BOS'ta kaudal ve kranial yayılım.
+- Lomber pleksus: psoasın arka kısmında kraniokaudal. SHP: L5–S1 önünde ince tabaka. Stellat: longus colli önünde, prevertebral fasya altında kaudale.

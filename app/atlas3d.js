@@ -258,9 +258,9 @@ export function buildDeepLayers(kind) {
   }
   var yt = 1.465, ys = 0.965;
   tube([V(0, yt, zc(yt)), V(0, 1.2, zc(1.2)), V(0, 1.05, zc(1.05)), V(0, ys, zc(ys))], 0.0125, 0xf0cf7a, 0.35);   /* epidural aralık (yağ) */
-  tube([V(0, yt, zc(yt)), V(0, 1.2, zc(1.2)), V(0, 1.05, zc(1.05)), V(0, 0.99, zc(0.99))], 0.0085, 0x6fb7e0, 0.45); /* dura / tekal kese (S2'de sonlanır) */
+  tube([V(0, yt, zc(yt)), V(0, 1.2, zc(1.2)), V(0, 1.05, zc(1.05)), V(0, 0.958, zc(0.958))], 0.0085, 0x6fb7e0, 0.45); /* dura / tekal kese (S2'de sonlanır; Nasr 2017) */
   tube([V(0, yt, zc(yt)), V(0, 1.25, zc(1.25)), V(0, 1.16, zc(1.16))], 0.0045, 0xf3e6a0);                         /* medulla spinalis, konus L1 */
-  [-0.004, -0.002, 0, 0.002, 0.004].forEach(function (dx) { tube([V(dx, 1.16, zc(1.16)), V(dx, 1.06, zc(1.06)), V(dx * 1.4, 0.995, zc(0.995))], 0.0007, NRV); }); /* kauda ekuina */
+  [-0.004, -0.002, 0, 0.002, 0.004].forEach(function (dx) { tube([V(dx, 1.16, zc(1.16)), V(dx, 1.06, zc(1.06)), V(dx * 1.4, 0.962, zc(0.962))], 0.0007, NRV); }); /* kauda ekuina */
   for (var ry = 1.43; ry > 0.98; ry -= 0.0285) [-1, 1].forEach(function (sd) { tube([V(0.006 * sd, ry - 0.004, zc(ry)), V(0.02 * sd, ry - 0.012, zc(ry) + 0.006), V(0.04 * sd, ry - 0.02, zb(ry) - 0.006)], 0.0011, NRV); }); /* spinal sinir kökleri */
   [-1, 1].forEach(function (sd) { tube([V(0.025 * sd, 0.985, zc(1.2) - 0.03), V(0.026 * sd, 1.2, zc(1.2) - 0.03), V(0.022 * sd, 1.46, zc(1.46) - 0.028)], 0.014, MUS, 0.8); }); /* erector spinae */
   if (kind === 'lpb') {
@@ -281,10 +281,39 @@ export function buildDeepLayers(kind) {
       tube([V(-0.016, 1.04, zb(1.04) + 0.028), V(0.03 * sd, 0.995, zb(0.995) + 0.03), V(0.048 * sd, 0.955, zb(0.955) + 0.03)], 0.0065, VEN, 0.85); /* ana iliak ven */
       tube([V(0.008 * sd, 0.99, zb(0.99) + 0.025), V(0.025 * sd, 0.95, zb(0.95) + 0.018), V(0.04 * sd, 0.91, zb(0.91) + 0.01)], 0.0013, NRV); /* hipogastrik sinirler */
     });
-    for (var px = -0.014; px <= 0.0141; px += 0.007) tube([V(px * 0.6, 1.06, zb(1.06) + 0.024), V(px, 1.02, zb(1.02) + 0.025), V(px * 1.2, 0.985, zb(0.985) + 0.025)], 0.0009, NRV); /* süperior hipogastrik pleksus ağı */
+    for (var px = -0.014; px <= 0.0141; px += 0.007) tube([V(0.006 + px * 0.6, 1.06, zb(1.06) + 0.024), V(0.005 + px, 1.02, zb(1.02) + 0.025), V(0.003 + px * 1.2, 0.985, zb(0.985) + 0.025)], 0.0009, NRV); /* süperior hipogastrik pleksus ağı: aort bifurkasyonunun önünde, orta hattın hafif solunda (Shiozawa 2010) */
     sph(V(0, 0.985, zb(0.985) + 0.016), 0.012, BONE, 1.6, 0.6, 0.6); /* sakral promontoryum */
   }
   return root;
+}
+
+
+/* ---------- Modele uygun LA yayılımı (3B blok görünümü, atlas katmanları açıkken): aşamalı büyüyen yeşil alan ---------- */
+function laMat() { return new THREE.MeshStandardMaterial({ color: 0x3fd07a, emissive: 0x0d5a2a, transparent: true, opacity: 0.78, side: THREE.DoubleSide, depthTest: false, depthWrite: false }); }
+function surfPatch(y0, y1, th0, th1, off, sd) {
+  var ny = 14, nt = Math.max(4, Math.ceil(Math.abs(th1 - th0) / 3)), pos = [], idx = [];
+  for (var j = 0; j <= ny; j++) for (var i = 0; i <= nt; i++) { var p = surf(y0 + (y1 - y0) * j / ny, (th0 + (th1 - th0) * i / nt) * sd, -off).p; pos.push(p.x, p.y, p.z); }
+  for (var j2 = 0; j2 < ny; j2++) for (var i2 = 0; i2 < nt; i2++) { var a = j2 * (nt + 1) + i2, b = a + 1, c = a + nt + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  var m = new THREE.Mesh(g, laMat()); m.renderOrder = 6; return m;
+}
+export function buildSpread(kind, key, side, yc0) {
+  var N = 6, st = [];
+  function zb(y) { return -0.30 * tp(y)[1]; } function zc(y) { return zb(y) - 0.03; }
+  function tubeS(pts, r) { var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 10, false), laMat()); m.renderOrder = 6; return m; }
+  function ell(p, rx, ry, rz) { var g = new THREE.SphereGeometry(1, 16, 12); g.scale(rx, ry, rz); var m = new THREE.Mesh(g, laMat()); m.position.copy(p); m.renderOrder = 6; return m; }
+  for (var i = 0; i < N; i++) {
+    var f = (i + 1) / N, g = new THREE.Group();
+    if (kind === 'abd') { var b = BLOCKS[key]; if (!b) return null; var yc = (b.y[0] + b.y[1]) / 2, hy = (b.y[1] - b.y[0]) / 2 * (0.3 + 0.7 * f), tc = (b.th[0] + b.th[1]) / 2, ht = (b.th[1] - b.th[0]) / 2 * (0.35 + 0.65 * f);
+      (side ? [-side] : [1, -1]).forEach(function (sd) { g.add(surfPatch(yc - hy, yc + hy, tc - ht, tc + ht, b.off, sd)); }); }
+    else if (kind === 'spine' && key === 'spinal') { var y1 = yc0 || 1.085; g.add(tubeS([V(0, y1 + 0.16 * f, zc(y1 + 0.16 * f)), V(0, y1, zc(y1)), V(0, y1 - (y1 - 0.96) * f, zc(y1 - (y1 - 0.96) * f))], 0.0078)); }   /* intratekal: BOS içinde, hiperbarik ilaç kaudale ve kraniale */
+    else if (kind === 'spine') { var y2 = yc0 || 1.115, L = 0.09 * f; g.add(tubeS([V(0, y2 + L, zc(y2 + L)), V(0, y2, zc(y2)), V(0, y2 - L, zc(y2 - L))], 0.0122)); }   /* epidural aralıkta kraniokaudal yayılım */
+    else if (kind === 'lpb') { var x3 = (side || -1) * 0.034; g.add(ell(V(x3, 1.09, zb(1.09) - 0.004), 0.011, 0.012 + 0.035 * f, 0.011)); }     /* psoas arka kısmında pleksus çevresi */
+    else if (kind === 'shp') { g.add(ell(V(0.004, 1.0, zb(1.0) + 0.025), 0.006 + 0.02 * f, 0.006 + 0.035 * f, 0.0035)); }                  /* L5–S1 önünde, retroperitoneal */
+    else if (kind === 'neck') { var x5 = (side || -1) * 0.012; g.add(ell(V(x5, 1.505 - 0.022 * f, 0.007), 0.006, 0.01 + 0.03 * f, 0.0035)); } /* prevertebral fasya altında, longus colli önünde kaudale (stellat ganglion) */
+    st.push(g);
+  }
+  return st;
 }
 
 export function buildAbdLayers() { var root = new THREE.Group(), gs = {}; function grp(k) { if (!gs[k]) { gs[k] = new THREE.Group(); root.add(gs[k]); } return gs[k]; } abdLayers(grp, []); if (gs.la) root.remove(gs.la); return root; }
