@@ -18,3 +18,8 @@
 - Ayrıntılar, kullanıcı istekleri, kaynaklar ve genişletme adımları: `docs/ANATOMI-3B.md`.
 - Kod `app/anat3d.js`; cerrahi düğmeleri `A3P`, blok düğmeleri `A3B` (app.js). three.js `app/vendor/`.
 - Kural: her cerrahide kesi yeri gösterilir; blok animasyonları geniş plan → yaklaşma → prob → iğne sırasıyla, üstten küçük görünümle.
+
+## 2026-12-11 kararları
+- Uygulama ilk açılışta boş gelir (kesi yeri, cerrahi, ilaç, kreatinin klirensi "Seçiniz"). "Örnek vakayı aç" düğmesi örnek değerleri yükler (total diz artroplastisi, düşük doz rivaroksaban, KrKl 30–49); "Yeni vaka" her şeyi temizler. Klirens seçilmeden böbreğe bağlı ilaç seçilirse sürenin normal böbrek fonksiyonu için olduğu uyarısı çıkar.
+- Sezaryen fasyal blok notu: "eşit etkili" yerine PROSPECT 2026 (sınırlı kanıtla benzer etkinlik, üstünlük kanıtlanmadı) + Tan 2020 (intratekal morfinle ek yarar yok) + Ferguson 2024 (QL, TAP'a göre sınırlı ağrı avantajı, opioid benzer).
+- Tanıtım sayfası: ACB 3B + USG görseli ilk ekranda; masaüstünde CTA'nın yanında iki sütun, mobilde CTA'nın altında.

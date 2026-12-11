@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.8.2",
+  "surum": "1.8.3",
   "tarih": "2026-12-11",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "PASC block (optional) added to total knee arthroplasty."
+  "not": "Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024)."
  },
  "data": {
   "PROC": {
@@ -1127,7 +1127,9 @@
     "srcx": [
      "tf_ma1",
      "tf_ma2",
-     "tf_ma3"
+     "tf_ma3",
+     "cs_ql_tan20",
+     "cs_ql_ferg24"
     ],
     "items": [
      {
@@ -1152,7 +1154,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Fascial plane or nerve block: quadratus lumborum, TAP, erector spinae, ilioinguinal/iliohypogastric, transversalis fascia plane",
-      "w": "These blocks may be considered as an alternative when long-acting neuraxial opioids are not used. The blocks are considered equally effective; the treating anesthetist makes the choice.",
+      "w": "When long-acting neuraxial opioids are not used, these blocks are recommended as an alternative to wound infiltration or continuous wound infusion (PROSPECT 2026). Comparative evidence is limited: PROSPECT states, on limited evidence, that the blocks appear similarly effective; superiority of one over another has not been shown. In small meta-analyses quadratus lumborum may give slightly lower pain scores than TAP, with similar opioid consumption. If intrathecal morphine has been given, no additional benefit of quadratus lumborum block has been shown. The treating anesthetist chooses based on experience, patient position and potential complications.",
       "anim": [
        "tap",
        "esp"

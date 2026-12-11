@@ -291,16 +291,18 @@ function APP(D){
 
   /* ---------- Seçiciler ---------- */
   var acgSel=$('acg');
+  (function(){var o=document.createElement('option');o.value='';o.textContent='Seçiniz';acgSel.appendChild(o)})();
   ACG.forEach(function(a){
     if(a.g){var og=document.createElement('optgroup');og.label=a.g;acgSel.appendChild(og);return}
     var o=document.createElement('option');o.value=a.id;o.textContent=a.label;
     (a.id==='none'?acgSel:acgSel.lastChild.tagName==='OPTGROUP'?acgSel.lastChild:acgSel).appendChild(o);
   });
   function current(){var id=acgSel.value;return ACG.filter(function(a){return a.id===id})[0]}
-  function acgFor(a){var c=$('crcl').value;var renal=a.renal&&(a.renalLt50?(c!=='ge50'):(c==='lt30'));return {h:renal&&a.hRenal?a.hRenal:a.h,renal:renal}}
+  function acgFor(a){var c=$('crcl').value;var renal=c!==''&&a.renal&&(a.renalLt50?(c!=='ge50'):(c==='lt30'));return {h:renal&&a.hRenal?a.hRenal:a.h,renal:renal}}
   function procList(){var r=$('reg').value,p=$('appr').value;return Object.keys(PROC).filter(function(k){return (PROC[k].reg===r||PROC[k].reg2===r)&&(PROC[k].ap===p||PROC[k].ap==='both')})}
   function fillProc(){
     var sel=$('proc'),l=procList();sel.textContent='';
+    if(!$('reg').value){var o0=document.createElement('option');o0.value='';o0.textContent='Önce kesi yerini seçin';sel.appendChild(o0);return}
     if(!l.length){var o=document.createElement('option');o.value='';o.textContent='Özet henüz eklenmedi';sel.appendChild(o);return}
     l.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=PROC[k].name;sel.appendChild(o)});
   }
@@ -314,6 +316,7 @@ function APP(D){
     /* ASRA uyarısı (ör. yüksek doz dabigatran, KrKl 30–49 için 120 saat) süre gösterilen her yerde görünür. */
     var uy=a.a5Uyari&&a.a5Uyari[$('crcl').value];
     var uyH=uy?'<div class="flag" role="alert" style="color:var(--no)"><b>ASRA uyarısı:</b> '+esc(uy)+'</div>':'';
+    if(!$('crcl').value&&(a.renal||a.a5Uyari))uyH+='<div class="flag">Kreatinin klirensi seçilmedi; süre normal böbrek fonksiyonu içindir.</div>';
     if(it.tech==='neuraxial')return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> nöroaksiyel için '+(a.h[1]===0?'ek bekleme yok':hspan(r))+'. '+(a.id==='fon_hi'?'Önerilmez.':'')+uyH+'</div>';
     return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> derin blok ise nöroaksiyel aralık ('+(a.h[1]===0?'ek bekleme yok':hspan(r))+'); yüzeysel blok ise: '+esc(SUP[a.cls])+' <span class="flag">Bu bloğun derin/yüzeysel sınıfı kaynak özetinde belirtilmedi; ESAIC/ESRA tablosundan doğrulayın.</span>'+uyH+'</div>';
   }
@@ -405,6 +408,7 @@ function APP(D){
   }
   function renderBlock(){
     var k=$('proc').value, a=current(), el=$('p-block');
+    if(!$('reg').value){el.innerHTML='<h2>Blok seçenekleri</h2><p class="empty">Kesi yeri ve cerrahi seçildiğinde blok seçenekleri burada görünür. Değerleri görmek için "Örnek vakayı aç" düğmesini kullanabilirsiniz.</p>';return}
     if(!k||!PROC[k]){
       var ek=$('reg').value+'-'+$('appr').value, msg=EMPTY[ek]||'Bu kesi yeri ve yaklaşım için PROSPECT özeti henüz eklenmedi.';
       var avail=Object.keys(PROC).map(function(x){return PROC[x].name+' ('+(PROC[x].ap==='open'?'açık':PROC[x].ap==='both'?'açık/kapalı':'kapalı')+')'}).join(', ');
@@ -432,10 +436,11 @@ function APP(D){
     var a=current(), el=$('p-acg');
     if(!a||a.id==='none'){el.innerHTML='<h2>Antitrombotik rehberi</h2><p class="empty">İlaç seçildiğinde nöroaksiyel ve blok için aralıklar burada görünür.</p>';return}
     var r=acgFor(a), last=$('last').value, when='';
+    var crNo=(!$('crcl').value&&(a.renal||a.a5Uyari))?'<div role="alert" style="border:1px solid var(--opt);border-left-width:4px;border-radius:8px;padding:10px 14px;margin-bottom:14px"><b>Kreatinin klirensi seçilmedi.</b> Bu ilaçta böbrek fonksiyonu azalmışsa bekleme süresi uzar; süreler normal böbrek fonksiyonu için gösterilmiştir.</div>':'';
     var uy=a.a5Uyari&&a.a5Uyari[$('crcl').value];
     if(last){var d=new Date(last);if(!isNaN(d)){var e1=new Date(d.getTime()+r.h[0]*36e5),e2=new Date(d.getTime()+r.h[1]*36e5);
       when='<dt>En erken zaman</dt><dd><span class="big">'+(r.h[0]===r.h[1]?fmt(e1):fmt(e1)+' – '+fmt(e2))+'</span><br><span class="src">Yalnızca zaman koşulu. Laboratuvar ve klinik koşullar ayrıca sağlanmalıdır.</span>'+(uy?'<br><b style="color:var(--no)">Yukarıdaki ASRA uyarısı ayrıca geçerlidir.</b>':'')+'</dd>'}}
-    el.innerHTML='<div class="sec-h"><h2>Antitrombotik: '+esc(a.label)+'</h2><span class="src">'+src(ESAIC)+'</span></div>'+
+    el.innerHTML='<div class="sec-h"><h2>Antitrombotik: '+esc(a.label)+'</h2><span class="src">'+src(ESAIC)+'</span></div>'+crNo+
       (uy?'<div role="alert" style="border:1px solid var(--no);border-left-width:4px;background:var(--no-bg);color:var(--no);border-radius:8px;padding:10px 14px;margin-bottom:14px"><b>ASRA uyarısı</b><br>'+esc(uy)+'</div>':'')+
       '<dl class="kv"><dt>Nöroaksiyel</dt><dd><span class="big">'+(a.h[1]===0?'0 saat':hspan(r))+'</span><br>'+esc(a.txt)+'</dd>'+a5html(a)+derHtml(a)+
       (r.renal?'<dt>Böbrek uyarısı</dt><dd>'+esc(a.renal)+'</dd>':(a.renal?'<dt>Böbrek</dt><dd class="src">Seçili klirenste ek ayar yok. '+esc(a.renal)+'</dd>':''))+
@@ -1099,6 +1104,10 @@ function APP(D){
   function renderAll(){renderImg();renderCrd();renderFib();renderPng();renderTfb();renderGrk();renderNew();renderBlock();renderAcg();renderCom();renderSrc();renderFoot();renderOrig()}
 
   ['reg','appr'].forEach(function(id){$(id).addEventListener('change',function(){fillProc();renderAll()})});
+  /* İlk açılış boş; örnek vaka ayrı düğmeyle yüklenir, Yeni vaka her şeyi temizler */
+  function setCase(v){$('reg').value=v.reg;$('appr').value=v.appr;fillProc();if(v.proc)$('proc').value=v.proc;acgSel.value=v.acg;$('crcl').value=v.crcl;$('last').value='';COMIDS.forEach(function(c){$('c-'+c).checked=false});renderAll()}
+  $('vaka-yeni').addEventListener('click',function(){setCase({reg:'',appr:'open',proc:'',acg:'',crcl:''})});
+  $('vaka-ornek').addEventListener('click',function(){setCase({reg:'limb',appr:'open',proc:'tka',acg:'riv_lo',crcl:'30-49'});var b=$('p-block');if(b&&window.innerWidth<900)b.scrollIntoView({behavior:'smooth',block:'start'})});
   ['proc','acg','crcl','last'].concat(COMIDS.map(function(c){return 'c-'+c})).forEach(function(id){$(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll)});
   /* Şema açılınca ekrana getir; düğmenin odağını koru */
   function showFig(k){var b=$('p-block').querySelector('.play[data-k="'+k+'"]');if(!b)return;

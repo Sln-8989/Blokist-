@@ -32,6 +32,10 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 .hero{padding:64px 0 44px;text-align:center}
 .hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.12;margin:0 0 18px;background:linear-gradient(90deg,#0B6E7F 0%,#4F46E5 55%,#BE185D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0 auto 28px}
+.hfig{margin:28px 0 0}
+.hfig img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 36px rgba(30,41,59,.14);background:#fff}
+.hfig p{font-size:14px;color:var(--muted);margin:10px auto 0;max-width:620px}
+@media (min-width:900px){.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:44px;align-items:center;text-align:left}.hero .ht p{margin-left:0}.hero .cta{justify-content:flex-start}.hfig{margin:0}.hfig p{margin-left:0}.hero .stats{grid-column:1/-1}}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
 .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
@@ -89,12 +93,15 @@ a:active,button:active,summary:active{opacity:.85}
 
 <main>
 <div class="w hero">
+ <div class="ht">
   <h1>Doğru cerrahi için doğru blok,<br>aynı ekranda.</h1>
   <p>BlokNavi; cerrahiye göre rejyonel blok seçeneklerini, kanıt düzeyini, doz ve güvenlik bilgisini ve ultrason üzerinde animasyonlu blok çizimlerini bir arada sunan bir karar destek rehberidir.</p>
   <div class="cta">
     <a class="btn btn-p" href="/app/">Ücretsiz kullan</a>
   </div>
   <div class="note">Ücretsiz · Kayıt gerekmez · İnternetsiz çalışır</div>
+ </div>
+ <figure class="hfig"><img src="img/3b-acb-usg.jpg" width="1100" height="396" fetchpriority="high" alt="Adduktör kanal bloğunun 3B robotik animasyonu ve yanında eşzamanlı ultrason çizimi"><p>Adduktör kanal bloğu: solda 3B robotik prob ve iğne, vücudun içinde kas, sinir ve damar katmanları; sağda eşzamanlı ultrason çizimi.</p></figure>
   <div class="stats">
     <div class="stat"><b>34</b><span>cerrahi girişim</span></div>
     <div class="stat"><b>50</b><span>blok çizimi</span></div>
@@ -120,7 +127,6 @@ a:active,button:active,summary:active{opacity:.85}
 <section><div class="w">
   <h2>3B robotik animasyon ve anatomi atlası</h2>
   <div class="show">
-    <figure class="shot wide"><img src="img/3b-acb-usg.jpg" width="1100" height="396" loading="lazy" alt="Adduktör kanal bloğunun 3B robotik animasyonu ve yanında eşzamanlı ultrason çizimi"><p>Adduktör kanal bloğu: solda 3B robotik prob ve iğne, vücudun içinde kas, sinir ve damar katmanları; sağda eşzamanlı ultrason çizimi.</p></figure>
     <figure class="shot wide"><img src="img/3b-isb-usg.jpg" width="1100" height="396" loading="lazy" alt="İnterskalen bloğun 3B animasyonu ve ultrason çizimi"><p>İnterskalen blok: hasta pozisyonu, prob yeri ve C5–C6 kökleri çevresinde lokal anestezik.</p></figure>
     <figure class="shot"><img src="img/atlas-pleksus.jpg" width="550" height="550" loading="lazy" alt="Brakiyal pleksus 3B anatomi atlası"><p>3B anatomi atlası: katmanları soy, yapıya dokun; başlangıç, yapışma, sinir, işlev ve blokla ilişkisi açılır.</p></figure>
     <figure class="shot"><img src="img/atlas-kesit.jpg" width="420" height="291" loading="lazy" alt="Kostoklaviküler aralığın enine kesit şeması"><p>Aynı modelden enine kesit: kostoklaviküler aralıkta kordlar ve lokal anestezik yeri.</p></figure>
