@@ -231,7 +231,7 @@ export function buildDeepLayers(kind) {
   var BONE = 0xf2ead8, NRV = 0xf1c40f, ART = 0xc0392b, VEN = 0x3867c8, MUS = 0xa8413a;
   function zb(y) { return -0.30 * tp(y)[1]; }            /* vertebra cismi merkezi */
   function zc(y) { return zb(y) - 0.03; }               /* spinal kanal merkezi */
-  if (kind === 'neck') {
+  if (kind === 'neck' || kind === 'plexus') {
     for (var y = 1.475; y < 1.565; y += 0.02) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.015, 16), M(BONE)); c.position.set(0, y, -0.014); root.add(c); [-1, 1].forEach(function (sd) { sph(V(0.022 * sd, y, -0.006), 0.005, BONE); }); }
     [-1, 1].forEach(function (sd) {
       tube([V(0.009 * sd, 1.47, 0.0), V(0.009 * sd, 1.565, -0.002)], 0.0042, MUS);                     /* longus colli */
@@ -246,6 +246,36 @@ export function buildDeepLayers(kind) {
     });
     tube([V(0, 1.465, 0.033), V(0, 1.565, 0.035)], 0.009, 0xd8dde0, 0.7);  /* trakea */
     tube([V(0.006, 1.465, 0.016), V(0.005, 1.565, 0.016)], 0.005, 0xd98c8c); /* özofagus (sola deviye) */
+    if (kind === 'neck') return root;
+    /* Brakiyal pleksus ve omuz: sağ taraf koordinatlarıyla yazılır (x < 0), sol için aynalanır. Kord dizilimi Sala-Blanch 2016; köşe cebi Tran 2011. */
+    [-1, 1].forEach(function (sd) {
+      function R(x, y, z) { return V(-sd * x, y, z); }
+      function T(pts, r, c, op) { return tube(pts.map(function (q) { return R(q[0], q[1], q[2]); }), r, c, op); }
+      T([[-0.018, 1.545, 0.002], [-0.03, 1.49, 0.012], [-0.045, 1.445, 0.026]], 0.0058, MUS);                 /* anterior skalen */
+      T([[-0.022, 1.545, -0.018], [-0.04, 1.49, -0.014], [-0.062, 1.44, -0.004]], 0.008, MUS);                /* orta skalen */
+      T([[-0.025, 1.535, 0.011], [-0.03, 1.49, 0.019], [-0.04, 1.455, 0.03]], 0.0011, NRV);                   /* frenik sinir (anterior skalen önünde) */
+      T([[-0.012, 1.445, -0.018], [-0.045, 1.452, -0.004], [-0.075, 1.442, 0.024], [-0.065, 1.428, 0.065], [-0.035, 1.415, 0.085]], 0.0045, BONE); /* 1. kaburga */
+      sph(R(-0.05, 1.432, 0.0), 0.028, 0xe7b3b3); root.children[root.children.length - 1].material.transparent = true; root.children[root.children.length - 1].material.opacity = 0.35; /* plevra kubbesi */
+      T([[-0.022, 1.455, 0.078], [-0.1, 1.452, 0.072], [-0.17, 1.47, 0.0]], 0.0062, BONE);                   /* klavikula */
+      T([[-0.06, 1.445, 0.065], [-0.11, 1.445, 0.058]], 0.004, MUS);                                           /* subklavius */
+      T([[-0.03, 1.38, 0.098], [-0.12, 1.39, 0.085], [-0.2, 1.40, 0.035]], 0.012, 0xb4473f, 0.6);             /* pektoralis majör */
+      T([[-0.165, 1.43, 0.035], [-0.13, 1.40, 0.052], [-0.09, 1.355, 0.08]], 0.0085, 0x9c3e38, 0.85);           /* pektoralis minör */
+      sph(R(-0.165, 1.432, 0.035), 0.006, BONE);                                                                /* korakoid */
+      sph(R(-0.19, 1.42, -0.005), 0.025, BONE);                                                                 /* humerus başı */
+      T([[-0.06, 1.40, -0.085], [-0.12, 1.425, -0.07], [-0.17, 1.455, -0.02]], 0.0045, BONE);                  /* spina skapula → akromiyon */
+      var sc = box(R(-0.11, 1.43, -0.082), 0.1, 0.07, 0.006, BONE); sc.rotation.y = sd * 0.35;                  /* skapula (supraspinöz fossa) */
+      sph(R(-0.11, 1.445, -0.072), 1, 0xa8413a, 0.045, 0.014, 0.011);                                          /* supraspinatus */
+      /* subklavyen → aksiller arter ve ven */
+      T([[-0.015, 1.425, 0.022], [-0.045, 1.452, 0.028], [-0.075, 1.454, 0.032], [-0.092, 1.427, 0.05], [-0.15, 1.398, 0.03], [-0.19, 1.37, 0.0]], 0.0045, ART);
+      T([[-0.19, 1.365, 0.012], [-0.15, 1.393, 0.04], [-0.09, 1.423, 0.064], [-0.048, 1.44, 0.056], [-0.03, 1.445, 0.032]], 0.0055, VEN, 0.85);
+      /* kökler → gövdeler → kordlar → terminal sinirler (üst = C5–C6 → lateral kord, orta = C7 → posterior kord, alt = C8–T1 → medial kord) */
+      T([[-0.018, 1.522, -0.01], [-0.032, 1.506, 0.001], [-0.06, 1.476, 0.02], [-0.088, 1.459, 0.04], [-0.103, 1.429, 0.058], [-0.152, 1.407, 0.037], [-0.19, 1.378, 0.012]], 0.0028, NRV);
+      T([[-0.018, 1.492, -0.012], [-0.034, 1.493, -0.006], [-0.066, 1.47, 0.015], [-0.093, 1.455, 0.036], [-0.111, 1.427, 0.05], [-0.15, 1.398, 0.019], [-0.19, 1.37, -0.006]], 0.0028, NRV);
+      T([[-0.018, 1.47, -0.012], [-0.04, 1.465, -0.004], [-0.07, 1.456, 0.02], [-0.078, 1.449, 0.029], [-0.104, 1.424, 0.05], [-0.148, 1.392, 0.025], [-0.185, 1.365, 0.0]], 0.0028, NRV);
+      T([[-0.088, 1.459, 0.04], [-0.12, 1.466, 0.022], [-0.122, 1.45, -0.04], [-0.12, 1.432, -0.066], [-0.16, 1.42, -0.058]], 0.0016, NRV); /* supraskapular sinir */
+      T([[-0.18, 1.378, 0.002], [-0.19, 1.385, -0.034], [-0.214, 1.392, -0.02]], 0.0018, NRV);               /* aksiller sinir (kuadrilateral aralık) */
+      T([[-0.17, 1.39, 0.03], [-0.19, 1.38, 0.04]], 0.0016, NRV);                                              /* muskulokutanöz sinir */
+    });
     return root;
   }
   /* omurga: T2–S2 */
@@ -310,6 +340,8 @@ export function buildSpread(kind, key, side, yc0) {
     else if (kind === 'spine') { var y2 = yc0 || 1.115, L = 0.09 * f; g.add(tubeS([V(0, y2 + L, zc(y2 + L)), V(0, y2, zc(y2)), V(0, y2 - L, zc(y2 - L))], 0.0122)); }   /* epidural aralıkta kraniokaudal yayılım */
     else if (kind === 'lpb') { var x3 = (side || -1) * 0.034; g.add(ell(V(x3, 1.09, zb(1.09) - 0.004), 0.011, 0.012 + 0.035 * f, 0.011)); }     /* psoas arka kısmında pleksus çevresi */
     else if (kind === 'shp') { g.add(ell(V(0.004, 1.0, zb(1.0) + 0.025), 0.006 + 0.02 * f, 0.006 + 0.035 * f, 0.0035)); }                  /* L5–S1 önünde, retroperitoneal */
+    else if (kind === 'plexus') { var q = -(side || -1), P = { isb: [[-0.033, 1.5, -0.002, 0.008, 0.02, 0.008]], scb: [[-0.087, 1.457, 0.037, 0.013, 0.008, 0.012], [-0.078, 1.448, 0.027, 0.006, 0.005, 0.006]], ccb: [[-0.106, 1.427, 0.053, 0.01, 0.007, 0.009]], icb: [[-0.15, 1.396, 0.024, 0.013, 0.011, 0.009]], ssna: [[-0.115, 1.465, 0.022, 0.008, 0.006, 0.008]], ssn: [[-0.12, 1.432, -0.066, 0.026, 0.012, 0.004]], axn: [[-0.19, 1.385, -0.034, 0.009, 0.008, 0.008]] }[key] || [];
+      P.forEach(function (e) { g.add(ell(V(q * e[0], e[1], e[2]), e[3] * (0.35 + 0.65 * f), e[4] * (0.35 + 0.65 * f), e[5] * (0.35 + 0.65 * f))); }); }
     else if (kind === 'neck') { var x5 = (side || -1) * 0.012; g.add(ell(V(x5, 1.505 - 0.022 * f, 0.007), 0.006, 0.01 + 0.03 * f, 0.0035)); } /* prevertebral fasya altında, longus colli önünde kaudale (stellat ganglion) */
     st.push(g);
   }
