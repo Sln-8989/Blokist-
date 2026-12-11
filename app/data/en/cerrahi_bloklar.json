@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.8.0",
+  "surum": "1.8.1",
   "tarih": "2026-12-11",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Mid-abdomen: open appendectomy, umbilical/ventral hernia, pancreatoduodenectomy (ERAS 2019), laparoscopic sleeve gastrectomy (PROSPECT 2025) added."
+  "not": "Open cholecystectomy added (randomised trials)."
  },
  "data": {
   "PROC": {
@@ -2090,6 +2090,74 @@
       "ev": "High · PROSPECT 2025",
       "er": 1,
       "w": "Simple somatic analgesia recommended together with the TAP block."
+     }
+    ]
+   },
+   "chole_open": {
+    "name": "Open cholecystectomy (right subcostal/Kocher; no PROSPECT summary; randomised trials)",
+    "reg": "mid",
+    "reg2": "upper",
+    "ap": "open",
+    "src": "chole_o1",
+    "src2": "chole_o2",
+    "srcx": [
+     "chole_o3"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Subcostal TAP block (right)",
+      "ev": "Moderate · randomised controlled trial (123 patients, 3 arms)",
+      "er": 2,
+      "w": "Compared with control, analgesia lasted longer (mean 418 vs 34 min) and total analgesic use was lower; similar to intercostal nerve block.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Intercostal nerve blocks (T7–T11, right)",
+      "ev": "Moderate · same randomised trial",
+      "er": 2,
+      "w": "Mean analgesia duration 442 min, similar to subcostal TAP; no serious adverse events.",
+      "anim": [
+       "icnb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural analgesia (T8–T9)",
+      "ev": "Weak · small randomised trial (31 patients)",
+      "er": 3,
+      "w": "Compared with ESP block, the epidural group had lower pain and less rescue opioid use (13.3% vs 43.7%).",
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Thoracic paravertebral block (unilateral)",
+      "ev": "Weak · randomised trial (60 patients)",
+      "er": 3,
+      "w": "Unilateral thoracic paravertebral block added to general anaesthesia reduced pain over the first 72 h, delayed nausea and vomiting and improved satisfaction.",
+      "anim": [
+       "pvb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plane block (bilateral, T8)",
+      "ev": "Weak · same small randomised trial",
+      "er": 3,
+      "w": "Bilateral ESP at T8 was associated with higher pain scores and more frequent rescue opioid use than epidural; may be considered when epidural is not possible.",
+      "anim": [
+       "esp"
+      ]
      }
     ]
    }
