@@ -468,6 +468,20 @@ export function buildInBody(reg, sd, limbPt, segDef) {
   return out;
 }
 
+export function buildSpreadInBody(reg, sd, key, limbPt, segDef) {
+  var D = REG[reg], MP = MAPB[reg]; if (!D || !MP || !D.BL[key]) return null;
+  XF = function (y, th, r) { var m = MP(y), d = segDef(m[0], sd), rs = d[2] + (d[3] - d[2]) * m[1], q = limbPt(m[0], sd, m[1], th, 0), c = q.p.clone().addScaledVector(q.n, -rs); return c.addScaledVector(q.n, r * rs / Rof(D, y)); };
+  var st = [];
+  try {
+    for (var i = 0; i < 6; i++) { var f = (i + 1) / 6, o = { up: new THREE.Group(), lo: new THREE.Group() };
+      D.BL[key].la.forEach(function (a) { var yc = (a[0] + a[1]) / 2, hy = (a[1] - a[0]) / 2 * (0.3 + 0.7 * f), tc = (a[2] + a[3]) / 2, ht = (a[3] - a[2]) / 2 * (0.4 + 0.6 * f), rc = (a[4] + a[5]) / 2, hr = (a[5] - a[4]) / 2 * (0.5 + 0.5 * f);
+        var m = new THREE.Mesh(sectorGeo(D, [[yc - hy, tc, ht, rc - hr, rc + hr], [yc + hy, tc, ht, rc - hr, rc + hr]]), new THREE.MeshStandardMaterial({ color: COL.la, emissive: 0x0d5a2a, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = 6;
+        (yc >= 0 ? o.up : o.lo).add(m); });
+      st.push(o); }
+  } finally { XF = null; }
+  return st;
+}
+
 /* ---------- aç / kapat ---------- */
 var AS = null;
 export function openLimb(reg, blk) {

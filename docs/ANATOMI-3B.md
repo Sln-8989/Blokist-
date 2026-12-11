@@ -347,3 +347,7 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - `neck` (sgb): C6–T1 vertebra cisimleri ve transvers çıkıntılar, longus colli, servikal sempatik zincir, stellat (C7–T1) ve orta servikal (C6) ganglion, ana karotis, İJV, vertebral arter, tiroid, trakea, özofagus (sola deviye), SKM.
 - Koordinatlar gövde gövdesine göre (x + sol, z + ön); vertebra cismi z = −0.30·rz(y), kanal 3 cm arkasında. Şematik boyutlar; standart anatomi.
 - Böylece A3B listesindeki tüm blokların 3B görünümünde "Atlas katmanları" vardır; yalnız brakiyal pleksus düzeyleri (isb, scb, icb, ccb, ssn, ssna, axn) gövde içi katman yerine ayrı pleksus atlasına yönlenir.
+
+## 2026-12-11 · Derin modellerin literatür karşılaştırması ve modele uygun LA animasyonu
+- Ayrıntı `docs/ATLAS-LITERATUR.md` "Gövde içi derin modeller". Düzeltmeler: dural kese S2'ye, SHP orta hattın soluna.
+- `atlas3d.js` `buildSpread(kind, key, side, y)` ve `atlas-limb.js` `buildSpreadInBody(reg, sd, key, limbPt, segDef)`: 6 aşamalı LA nesneleri (derinlik testi kapalı, her zaman görünür). `anat3d.js` katmanlar açıkken aşamaları zamana göre gösterir ve genel LA küresini gizler.

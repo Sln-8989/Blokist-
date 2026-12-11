@@ -1212,17 +1212,21 @@ function build(S) {
       var layG = null, layOn = false;
       btn(L === 'en' ? 'Atlas layers' : 'Atlas katmanları', function (b) {
         layOn = !layOn; b.setAttribute('aria-pressed', layOn ? 'true' : 'false'); mat.opacity = layOn ? 0.28 : 1; mat.depthWrite = !layOn; mat.needsUpdate = true;
-        if (layG) { layG.forEach(function (g) { g.visible = layOn; }); return; }
+        S.layOn = layOn; if (layG) { layG.forEach(function (g) { g.visible = layOn; }); if (S.spr) S.spr.forEach(function (a) { a.forEach(function (g) { g.visible = false; }); }); return; }
         if (!layOn) return; layG = [];
         var sdL = spec.side || -1;
         function att(g, m) { if (!m) return; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); layG.push(g); }
         function seg(test) { return meshes.filter(function (m) { var pt = m.userData.pt; if (!pt || pt.side !== sdL) return false; m.geometry.computeBoundingBox(); var cy = (m.geometry.boundingBox.min.y + m.geometry.boundingBox.max.y) / 2; return test(pt, cy); })[0]; }
-        if (LREG === 'abd') import('./atlas3d.js').then(function (mod) { var g = mod.buildAbdLayers(); body.add(g); layG.push(g); }).catch(function (e) { console.warn(e); });
-        else if (/^(spine|lpb|shp|neck)$/.test(LREG)) import('./atlas3d.js').then(function (mod) { var g = mod.buildDeepLayers(LREG); body.add(g); layG.push(g); }).catch(function (e) { console.warn(e); });
+        function addSpr(stages, attachFn) { if (!stages) return; S.spr = stages.map(function (o) { var arr = attachFn(o); arr.forEach(function (g) { g.visible = false; layG.push(g); }); return arr; }); }
+        if (LREG === 'abd' || /^(spine|lpb|shp|neck)$/.test(LREG)) import('./atlas3d.js').then(function (mod) { var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG); body.add(g); layG.push(g);
+          addSpr(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
         else import('./atlas-limb.js').then(function (mod) {
           var o = mod.buildInBody(LREG, sdL, limbPt, segDef); if (!o) return;
-          if (LREG === 'arm') { att(o.up, seg(function (pt, cy) { return pt.arm && cy > 1.2; })); att(o.lo, seg(function (pt, cy) { return pt.arm && cy > 0.95 && cy < 1.12; })); }
-          else { att(o.up, seg(function (pt, cy) { return pt.leg === 'thigh' && cy > 0.6; })); att(o.lo, seg(function (pt, cy) { return pt.leg === 'lower' && cy > 0.15 && cy < 0.45; })); }
+          var mU = LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 1.2; }) : seg(function (pt, cy) { return pt.leg === 'thigh' && cy > 0.6; });
+          var mL = LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 0.95 && cy < 1.12; }) : seg(function (pt, cy) { return pt.leg === 'lower' && cy > 0.15 && cy < 0.45; });
+          att(o.up, mU); att(o.lo, mL);
+          function att2(g, m) { if (!m) return null; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); return g; }
+          addSpr(mod.buildSpreadInBody(LREG, sdL, S.key, limbPt, segDef), function (o2) { return [att2(o2.up, mU), att2(o2.lo, mL)].filter(Boolean); });
         }).catch(function (e) { console.warn(e); });
       }, false);
     }
@@ -1275,9 +1279,10 @@ function build(S) {
       if (P1) { var g2 = ez((T - 8) / 1.5); sp = { p: P0.p.clone().lerp(P1.p, g2), n: P0.n.clone().lerp(P1.n, g2).normalize() }; }
       placeProbe(sp, ax, lift); probe.visible = T >= 6 && !spec.noProbe;
       var nf = Math.max(0, Math.min(1, (T - 10) / 2.2));
+      if (S.spr && S.layOn) { var ns = T < 12.2 ? 0 : Math.min(S.spr.length, 1 + Math.floor((T - 12.2) / 0.35)); S.spr.forEach(function (arr, i) { arr.forEach(function (g) { g.visible = i === ns - 1; }); }); }
       if (S.usAn && S.usSeq) { var us2 = Math.max(0, Math.min(1, (T - 10) / 4.2)) * 5900; S.usAn.forEach(function (a) { try { a.currentTime = us2; } catch (e) {} }); }
       else if (S.usAn) { var ut = T < 10 ? 0 : T < 12.2 ? (T - 10) / 2.2 * 2280 : T < 12.4 ? 2280 + (T - 12.2) / 0.2 * 120 : T < 13.9 ? 2400 + (T - 12.4) / 1.5 * 2040 : 5900; S.usAn.forEach(function (a) { try { a.currentTime = ut; } catch (e) {} }); }
-      needle.visible = nf > 0; la.visible = T > 12.2;
+      needle.visible = nf > 0; la.visible = T > 12.2 && !(S.spr && S.layOn);
       if (S.n2 && nf <= 0) { S.n2[0].visible = S.n2[1].visible = false; }
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);
