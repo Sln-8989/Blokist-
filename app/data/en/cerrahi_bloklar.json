@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.8.1",
+  "surum": "1.8.2",
   "tarih": "2026-12-11",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Open cholecystectomy added (randomised trials)."
+  "not": "PASC block (optional) added to total knee arthroplasty."
  },
  "data": {
   "PROC": {
@@ -1221,7 +1221,9 @@
      "ipack_nma",
      "tka_ftb_ma",
      "tka_gnb_ma",
-     "tka_nma24"
+     "tka_nma24",
+     "pasc1",
+     "pasc_rv"
     ],
     "items": [
      {
@@ -1258,6 +1260,17 @@
       "w": "No difference in pain at 6, 12 and 24 hours versus adductor canal block; movement pain at 48 hours favoured the adductor canal. Quadriceps strength results are conflicting (3 studies favour the adductor canal, 1 study the femoral triangle). A large volume may spread to the femoral nerve and cause quadriceps weakness. No separate recommendation in the PROSPECT and AAHKS summaries.",
       "ev": "Moderate · meta-analysis (6 RCTs, 452 patients)",
       "er": 0
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Para-sartorial compartments (PASC) block",
+      "ev": "Weak · technical description, cadaver study, case series and review",
+      "er": 3,
+      "w": "A femoral triangle block is combined with an intermediate femoral cutaneous nerve block above sartorius, injecting three compartments (intracanalar, subsartorial, suprasartorial) through one needle entry; the aim is analgesia of the whole anterior knee with motor sparing. A review lists it among promising techniques that still need validation.",
+      "anim": [
+       "pasc"
+      ]
      },
      {
       "s": "opt",

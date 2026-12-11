@@ -293,3 +293,11 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - 49 blok (A3B): her birinde 2B USG görünümü + etiketli çizim + iğne/LA animasyonu (CZ) ve 3B prob animasyonu (BLK) var. Eksik 2B çizimler eklendi: interkostal sinir bloğu, ITP, lomber pleksus (Shamrock), subgluteal siyatik, SHP (intraoperatif şematik; USG ile yapılmaz). EN metinleri eklendi.
 - 3B: 49 bloğun tamamı tarayıcıda açılıp animasyon sonu karesi kontrol edildi (hata yok; prob, iğne, LA ve etki alanı görünür). Uzuv bloklarında son kamera dönüşü kapatıldı (prob görüşte kalır); ayak bileği kamerası mediale alındı.
 - Denetim betiği mantığı: `A3B` anahtarları ↔ `CZDATA*` anahtarları eşleşmeli; her anahtar için `open('b', k)` hatasız açılmalı.
+
+## 2026-12-11 · PASC bloğu, IPACK pozisyonu, Kaynaklar düğmesi
+- **PASC (parasartoryal kompartman) bloğu** eklendi: TKA'da isteğe bağlı madde, 2B CZ çizimi (`pasc`), 3B BLK (`pasc`), USGRX eşlemesi. Teknik Pascarella 2022 (doi 10.1002/anr3.12165) tam metninden: prob SİAS–patella tabanı orta noktası, kraniale kaydırma, lateralden tek giriş; intrakanaler (≤10 mL) → subsartoryal (10 mL) → suprasartoryal (10 mL, İFKS). Kanıt düzeyi zayıf (teknik tanım, kadavra, olgu serisi, derleme).
+- **IPACK pozisyonu:** literatürde iki pozisyon tanımlı — sırtüstü, kalça abdüksiyon + dış rotasyon, diz fleksiyonda ("kurbağa bacak") veya yüzüstü, diz ekstansiyonda (WFUMB Ultrasound Open 2026, doi 10.1016/j.wfumbo.2026.100111). "Yüzüstü + diz fleksiyonda + addüksiyon" tarifi kaynaklarda bulunamadı. 3B animasyonda tek bacak fleksiyonlu sırtüstü kurbağa bacak pozu kullanıldı.
+- Yeni BLK seçeneği `kneeFlex: {sd, abd, hip, rot, knee}` (radyan): yalnız o taraftaki bacak döner; `camDist` kamera uzaklığını ayarlar.
+- Popliteal siyatik blok yüzüstü, diz ekstansiyonda bırakıldı (standart; lateral veya sırtüstü bacak yükseltilmiş alternatifler adımlarda yazılı).
+- Genikülar ve IPACK 2B çizimleri gözden geçirildi; değişiklik gerekmedi.
+- Ana "Dayanak kaynaklar" listesi tek "Kaynaklar (n)" düğmesine bağlandı; tıklanınca liste yerinde aşağı açılır (aria-expanded). Blok içi kaynaklar değişmedi.
