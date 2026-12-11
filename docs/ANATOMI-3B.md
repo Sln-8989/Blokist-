@@ -256,3 +256,12 @@ Kullanıcı: "Çoğu blokta 3B yok, olanların bazılarında etki alanı yok; t�
 - Kullanıcı isteği: umbilikus T10 olmalı. Ön yüz sınırları (`DA`) bir bant aşağı kaydırıldı: T2 1,37 · T3 1,32 · T4 1,27 · T5 1,23 · T6 1,19 · T7 1,15 · T8 1,11 · T9 1,065 · T10 1,015 · T11 0,97 · T12 0,93 · L1 0,89. Artık meme başı T4, ksifoid T6, umbilikus T10, kasık L1 bandındadır (Lee 2008 yüzey işaretleri). Arka yüz (`DP`) değişmedi. Tüm cerrahi ve blok boyamaları bu haritayı kullanır.
 - Blok bir cerrahiden açıldığında kesi orta hattaysa (sezaryen Pfannenstiel, orta hat laparotomi) karın duvarı blokları (TAP, QL1–3, TFPB, İİ/İH, ESP, EOI) iki taraflı gösterilir (`BILOK`, `bilSpec`); metne "iki tarafa da yapılır" notu eklenir. Yan kesilerde blok kesi tarafına aynalanır (önceki kural).
 - Sezaryende TFPB hem ayrı satır (isteğe bağlı; Dost 2025 ve Tutar 2025 meta-analizleri) hem fasiyal plan blokları satırında 3B ile açılır; Pfannenstiel kesisi ve iki taraflı T12–L1 etkisiyle.
+
+## Kolesistektomi ve apendektomi ayrıntılı 3B; TFPB tekniği (2026-12-11)
+
+- Laparoskopik kolesistektomi ve apendektomi artık ayrıntılı `PROC` kaydıyla açılır (sezaryen gibi): port yerleri ve dermatomlar, organ (visseral) innervasyon ve yansıyan ağrı, miyotom; organlar 3B'de gösterilir (karaciğer + safra kesesi; çekum + apendiks).
+- Port yerleri ayrı ayrı işaretlenir: kolesistektomi umbilikal (T10), epigastrik (T7), sağ subkostal ×2 (T8–T9); apendektomi umbilikal (T10), suprapubik (T12–L1), sol alt kadran (T11–T12).
+- Kolesistektomide TFPB önerilmez/eklenmedi: etki alanı T12–L1, üst port yerlerine ulaşmaz; kolesistektomide TFPB çalışması bulunamadı.
+- Apendektomiye TFPB isteğe bağlı eklendi: tek RCT (çocuk, cerrah eşliğinde; Caglar 2025, 10.1007/s11845-025-04088-y) ve alt karın meta-analizi (Nair 2023, 10.4103/ija.ija_43_23).
+- TFPB tekniği (kullanıcı kuralı): iğne ucu transversus abdominis kasının iyice ucuna, kasın sonlanıp aponeuroza döndüğü noktaya getirilir; LA kasın bittiği yerden itibaren TA aponeurozu ile transversalis fasya arasına verilir. 2B çizim, USG görünümü, metinler ve 3B adımları buna göre güncellendi. Kadavra: transversalis fasya 0,1–0,2 mm; LA büyük olasılıkla retroperitoneal aralıktan fasyayı geçerek T12–L1'e ulaşır (Vasques 2019, 10.23736/S0375-9393.18.12479-5).
+- Kamera: animasyon sonunda prob ve etki alanı birlikte görünür (yarı yol açısı; TFPB, epidural ve spinalde sabit son kamera).

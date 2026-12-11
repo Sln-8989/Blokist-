@@ -57,6 +57,12 @@ var SRC = {
   ohgoshi18: { a: 'Ohgoshi Y ve ark. JA Clin Rep 2018;4:65', d: '10.1186/s40981-018-0204-z' },
   sauter15: { a: 'Sauter AR ve ark. Eur J Anaesthesiol 2015;32:764-70', d: '10.1097/EJA.0000000000000265' },
   he23: { a: 'He J ve ark. BMC Anesthesiol 2023;23:372', d: '10.1186/s12871-023-02332-5' },
+  bourg24: { a: 'Bourgeois C ve ark. PROSPECT laparoskopik kolesistektomi. Eur J Anaesthesiol 2024;41:841-55', d: '10.1097/EJA.0000000000002047' },
+  appy_ma: { a: 'Ammeter D ve ark. Surg Endosc 2026;40:4115-25', d: '10.1007/s00464-026-12683-y' },
+  appy_sr: { a: 'Hamill JK ve ark. Surg Endosc 2017;31:2357-65', d: '10.1007/s00464-016-5274-2' },
+  vasques19: { a: 'Vasques F ve ark. Minerva Anestesiol 2019;85:15-20', d: '10.23736/S0375-9393.18.12479-5' },
+  dost25: { a: 'Dost B ve ark. Minerva Anestesiol 2025;91:564-72', d: '10.23736/S0375-9393.25.18771-3' },
+  caglar25: { a: 'Caglar O ve ark. Ir J Med Sci 2025;194:2377-82', d: '10.1007/s11845-025-04088-y' },
   asia: { a: 'ASIA/ISCoS – ISNCSCI (anahtar kaslar / key muscles)', u: 'https://asia-spinalinjury.org/international-standards-neurological-classification-sci-isncsci-worksheet/' }
 };
 function srcHtml(k) {
@@ -200,6 +206,24 @@ function densify(pts) { var o = []; for (var i = 0; i < pts.length - 1; i++) for
 
 /* ---------- Cerrahi içerikleri ---------- */
 var PROC = {
+  chole: {
+    t: { tr: 'Laparoskopik kolesistektomi – anatomi ve innervasyon', en: 'Laparoscopic cholecystectomy – anatomy and innervation' },
+    hi: range('T7', 'T10'), em: range('T7', 'T10'), side: 0, org: ['liver', 'gb'],
+    sec: [
+      { h: { tr: 'Port yerleri ve dermatomlar', en: 'Port sites and dermatomes' }, b: { tr: 'Dört port: umbilikal kamera portu (T10), ksifoid altı epigastrik port (T7) ve sağ subkostal iki port (T8–T9). Port yerlerinin derisi ve kasları T7–T10 interkostal sinirlerin ön ve lateral kutanöz dallarından innerve olur; bu yüzden ön karın duvarı blokları (M-TAPA, RIFPB, rektus kılıf, ESP, TAP) bu seviyeleri hedefler. TFPB ve klasik QL ağırlıkla T12–L1 alanını kapsar; üst port yerlerine ulaşmaz.', en: 'Four ports: umbilical camera port (T10), subxiphoid epigastric port (T7) and two right subcostal ports (T8–T9). The skin and muscles at the port sites are supplied by the anterior and lateral cutaneous branches of the T7–T10 intercostal nerves, so anterior abdominal wall blocks (M-TAPA, RIFPB, rectus sheath, ESP, TAP) target these levels. TFPB and classic QL mainly cover T12–L1 and do not reach the upper port sites.' }, s: ['lee', 'bourg24'] },
+      { h: { tr: 'Organ (visseral) innervasyon ve yansıyan ağrı', en: 'Visceral innervation and referred pain' }, b: { tr: 'Safra kesesi ve safra yollarının visseral afferentleri çölyak pleksus ve büyük splanknik sinirlerle T5–T9 (ağırlıkla T7–T9) segmentlerine ulaşır; ağrı epigastrium ve sağ üst kadranda hissedilir. Karaciğer kapsülü ve diyafram altı periton frenik sinirden (C3–C5) innerve olur: pnömoperitoneum ve CO₂ irritasyonu ameliyat sonrası sağ omuz ağrısının nedenidir. Bu visseral ve omuz ağrısı karın duvarı bloklarıyla engellenmez; PROSPECT düşük basınçlı pnömoperitoneum, gazın aktif aspirasyonu ve intraperitoneal lokal anestezik önerir.', en: 'Visceral afferents from the gallbladder and biliary tree reach T5–T9 (mainly T7–T9) via the coeliac plexus and greater splanchnic nerves; pain is felt in the epigastrium and right upper quadrant. The liver capsule and subdiaphragmatic peritoneum are supplied by the phrenic nerve (C3–C5): pneumoperitoneum and CO2 irritation cause postoperative right shoulder pain. This visceral and shoulder pain is not prevented by abdominal wall blocks; PROSPECT recommends low-pressure pneumoperitoneum, active aspiration of gas and intraperitoneal local anaesthetic.' }, s: ['bourg24'] },
+      { h: { tr: 'Miyotom', en: 'Myotomes' }, b: { tr: 'Rektus abdominis, eksternal/internal oblik ve transversus abdominis: T6–L1 ventral dalları. Diyafram: C3–C5 (frenik sinir).', en: 'Rectus abdominis, external/internal oblique and transversus abdominis: ventral rami T6–L1. Diaphragm: C3–C5 (phrenic nerve).' }, s: ['asia'] }
+    ]
+  },
+  appy: {
+    t: { tr: 'Laparoskopik apendektomi – anatomi ve innervasyon', en: 'Laparoscopic appendectomy – anatomy and innervation' },
+    hi: range('T10', 'L1'), em: range('T10', 'L1'), side: 0, org: ['appx'],
+    sec: [
+      { h: { tr: 'Port yerleri ve dermatomlar', en: 'Port sites and dermatomes' }, b: { tr: 'Üç port: umbilikal kamera portu (T10), suprapubik port (T12–L1) ve sol alt kadran portu (T11–T12). Bu seviyeler alt interkostal, subkostal, iliohipogastrik ve ilioinguinal sinirlerden innerve olur; TAP ve TFPB bu alanı hedefler. Açık apendektomideki McBurney kesisi sağ alt kadranda T11–L1 dermatomlarına düşer.', en: 'Three ports: umbilical camera port (T10), suprapubic port (T12–L1) and left lower quadrant port (T11–T12). These levels are supplied by the lower intercostal, subcostal, iliohypogastric and ilioinguinal nerves; TAP and TFPB target this area. In open appendectomy the McBurney incision in the right lower quadrant lies in the T11–L1 dermatomes.' }, s: ['lee', 'appy_ma'] },
+      { h: { tr: 'Organ (visseral) innervasyon ve yansıyan ağrı', en: 'Visceral innervation and referred pain' }, b: { tr: 'Apendiksin visseral afferentleri süperior mezenterik pleksus ve küçük splanknik sinirlerle T10–T11 segmentlerine ulaşır; erken ağrı bu yüzden umbilikus çevresinde (T10) hissedilir. İnflamasyon parietal peritona ulaşınca ağrı somatik sinirlerle (T11–L1) sağ alt kadrana yerleşir. Visseral ağrı karın duvarı bloklarıyla engellenmez; kapsam derlemesi intraperitoneal lokal anesteziği önerir.', en: 'Visceral afferents from the appendix reach T10–T11 via the superior mesenteric plexus and lesser splanchnic nerves, so early pain is felt around the umbilicus (T10). When inflammation reaches the parietal peritoneum the pain localises to the right lower quadrant via somatic nerves (T11–L1). Visceral pain is not prevented by abdominal wall blocks; a scoping review recommends intraperitoneal local anaesthetic.' }, s: ['appy_sr'] },
+      { h: { tr: 'Miyotom', en: 'Myotomes' }, b: { tr: 'Rektus abdominis, eksternal/internal oblik ve transversus abdominis: T6–L1 ventral dalları; alt karın duvarı T10–L1.', en: 'Rectus abdominis, external/internal oblique and transversus abdominis: ventral rami T6–L1; lower abdominal wall T10–L1.' }, s: ['asia'] }
+    ]
+  },
   cs: {
     t: { tr: 'Sezaryen – anatomi ve innervasyon', en: 'Caesarean section – anatomy and innervation' },
     hi: range('T6', 'L1'), em: range('T11', 'L1'), mark: [{ lv: 'T4', tx: { tr: 'Nöroaksiyel blok için önerilen üst seviye: T4', en: 'Recommended upper level for neuraxial block: T4' } }], side: 0,
@@ -240,8 +264,8 @@ var INC = {
   hand_forearm: [{ line: [['l', 'fore', -1, 0.55, -10], ['l', 'fore', -1, 0.75, -15], ['l', 'fore', -1, 0.95, -15]], n: { tr: 'Volar önkol kesisi (distal radius)', en: 'Volar forearm incision (distal radius)' } }],
   breast_major: [{ line: ell(1.27, 32, 0.066, 30, 0, 360, 36).concat([['s', 1.30, 62], ['s', 1.34, 88]]), n: { tr: 'Mastektomi (eliptik) ve aksiller uzantı', en: 'Mastectomy (elliptical) with axillary extension' } }],
   breast_minor: [{ line: [['s', 1.305, 30, 'br'], ['s', 1.31, 38, 'br'], ['s', 1.305, 46, 'br']], n: { tr: 'Üst dış kadran kurvilineer kesi', en: 'Upper outer quadrant curvilinear incision' } }],
-  appy: [{ port: [['s', 1.045, 0], ['s', 0.93, 0], ['s', 0.955, 45]], n: { tr: 'Laparoskopi portları (umbilikus, suprapubik, sol alt kadran)', en: 'Laparoscopic ports (umbilicus, suprapubic, left lower quadrant)' } }],
-  chole: [{ port: [['s', 1.025, 0], ['s', 1.19, 0], ['s', 1.13, -40], ['s', 1.08, -70]], n: { tr: 'Laparoskopi portları', en: 'Laparoscopic ports' } }],
+  appy: [{ port: [['s', 1.035, 0]], n: { tr: 'Umbilikal port (10–12 mm, kamera)', en: 'Umbilical port (10–12 mm, camera)' } }, { port: [['s', 0.935, 0]], n: { tr: 'Suprapubik port (5 mm)', en: 'Suprapubic port (5 mm)' } }, { port: [['s', 0.975, 45]], n: { tr: 'Sol alt kadran portu (5 mm)', en: 'Left lower quadrant port (5 mm)' } }],
+  chole: [{ port: [['s', 1.035, 0]], n: { tr: 'Umbilikal port (10 mm, kamera)', en: 'Umbilical port (10 mm, camera)' } }, { port: [['s', 1.20, -3]], n: { tr: 'Epigastrik port (10 mm)', en: 'Epigastric port (10 mm)' } }, { port: [['s', 1.14, -42], ['s', 1.09, -72]], n: { tr: 'Sağ subkostal portlar (5 mm × 2)', en: 'Right subcostal ports (5 mm × 2)' } }],
   hernia: [{ line: [['s', 0.935, -58], ['s', 0.918, -40], ['s', 0.900, -22]], n: { tr: 'İnguinal kesi (inguinal ligamana paralel)', en: 'Inguinal incision (parallel to the inguinal ligament)' } }],
   lhyst: [{ port: [['s', 1.035, 0], ['s', 0.96, -55], ['s', 0.96, 55], ['s', 0.92, 0]], n: { tr: 'Laparoskopi portları', en: 'Laparoscopic ports' } }],
   colo_open: [{ line: [['s', 1.17, 0], ['s', 1.03, 4], ['s', 0.92, 0]], n: { tr: 'Orta hat laparotomi', en: 'Midline laparotomy' } }],
@@ -567,11 +591,11 @@ var BLK = {
     pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.07, th: -115, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
     lm: [{ y: 1.03, th: -100, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -110, n: { tr: 'Orta–arka aksiller hat', en: 'Mid-to-posterior axillary line' } }],
-    steps: { tr: ['Hasta lateral dekübitusta (veya sırtüstü, kalça altına destek).', 'İliak kristanın hemen üstünde orta–arka aksiller hat belirlenir.', 'Prob transvers konur; transversus abdominisin aponevroza döndüğü yer ve altındaki transversalis fasya görülür.', 'İğne in-plane anteriordan posteriora; lokal anestezik transversus abdominis ile transversalis fasya arasına verilir.'], en: ['Patient in lateral decubitus (or supine with support under the hip).', 'Identify the mid-to-posterior axillary line just above the iliac crest.', 'Place the probe transversely; the point where transversus abdominis becomes aponeurosis and the transversalis fascia beneath are seen.', 'Needle in-plane anterior to posterior; local anaesthetic is given between transversus abdominis and the transversalis fascia.'] },
-    eff: { hi: ['T12', 'L1'], area: AR({ a0: -130, a1: 0, y0: 0.86, y1: 1.02, d0: -130, d1: -30, w: 0.6 }),
+    steps: { tr: ['Hasta lateral dekübitusta (veya sırtüstü, kalça altına destek).', 'İliak kristanın hemen üstünde orta–arka aksiller hat belirlenir.', 'Prob transvers konur; transversus abdominisin aponevroza döndüğü yer ve altındaki transversalis fasya görülür.', 'İğne in-plane anteriordan posteriora ilerletilir; uç transversus abdominis kasının iyice ucuna, kasın sonlanıp aponeuroza döndüğü noktaya getirilir. Lokal anestezik kasın bittiği yerden itibaren transversus abdominis (aponeurozu) ile transversalis fasya arasına verilir; fasya aşağı itilir.'], en: ['Patient in lateral decubitus (or supine with support under the hip).', 'Identify the mid-to-posterior axillary line just above the iliac crest.', 'Place the probe transversely; the point where transversus abdominis becomes aponeurosis and the transversalis fascia beneath are seen.', 'Advance the needle in-plane anterior to posterior; bring the tip right to the very end of transversus abdominis, where the muscle ends and becomes aponeurosis. Local anaesthetic is given from the point where the muscle ends, between transversus abdominis (aponeurosis) and the transversalis fascia; the fascia is pushed down.'] },
+    eff: { endCam: [-0.2, 1.0, 0.3], endDist: 0.3, hi: ['T12', 'L1'], area: AR({ a0: -130, a1: 0, y0: 0.86, y1: 1.02, d0: -130, d1: -30, w: 0.6 }),
       d: { tr: 'Hedef T12–L1 sinirlerinin (iliohipogastrik, ilioinguinal) proksimal seyridir: alt karın duvarı, kasık ve lateral kalçanın üst kısmı. Tanımlayıcı bildirim kaynak olarak verilmiştir.', en: 'The target is the proximal course of the T12–L1 nerves (iliohypogastric, ilioinguinal): lower abdominal wall, groin and upper lateral hip. The original description is cited.' },
       m: { tr: 'Motor etki: alt karın duvarı kasları (internal oblik, transversus abdominis) etkilenebilir.', en: 'Motor effect: the lower abdominal wall muscles (internal oblique, transversus abdominis) may be affected.' } },
-    s: ['hebbard09']
+    s: ['hebbard09', 'vasques19', 'dost25']
   },
   ii: {
     t: { tr: 'İlioinguinal / iliohipogastrik blok – prob yerleşimi', en: 'Ilioinguinal / iliohypogastric block – probe placement' },
@@ -601,7 +625,7 @@ var BLK = {
     lm: [{ y: 1.06, th: -125, n: { tr: 'İliak krista (L4, Tuffier hattı)', en: 'Iliac crest (L4, Tuffier line)' } }, { y: 1.10, th: 180, n: { tr: 'L3 spinöz çıkıntı', en: 'L3 spinous process' } }],
     lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'İliak kristaları birleştiren Tuffier hattı (≈L4) ve L2–L3/L3–L4 aralığı belirlenir.', 'Prob paramedian sagital oblik konur; laminalar, ligamentum flavum–dura birleşimi ve ön kompleks görülür.', 'İğne paramedian yaklaşımla kaudalden kraniale ve mediale ilerletilir; direnç kaybıyla epidural aralığa ulaşılır.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line joining the iliac crests (≈L4) and the L2–L3/L3–L4 interspace.', 'Place the probe paramedian sagittal oblique; laminae, the ligamentum flavum–dura complex and the anterior complex are seen.', 'Advance the needle paramedian, caudal to cranial and medially; the epidural space is reached by loss of resistance.'] },
-    eff: { hi: range('T10', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5 }),
+    eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T10', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5 }),
       d: { tr: 'Etki iki taraflı segmenter banttır; yayılım enjeksiyon seviyesi, hacim ve hasta özelliklerine bağlıdır. Şekilde doğum analjezisi için tipik hedef olan T10–L1 gösterilmiştir.', en: 'The effect is a bilateral segmental band; spread depends on the injection level, volume and patient factors. The figure shows T10–L1, the typical target for labour analgesia.' },
       m: { tr: 'Motor etki: konsantrasyona bağlı; düşük konsantrasyonda bacak gücü büyük ölçüde korunur.', en: 'Motor effect: concentration dependent; at low concentration leg strength is largely preserved.' } },
     s: ['lee']
@@ -612,7 +636,7 @@ var BLK = {
     lm: [{ y: 1.06, th: -125, n: { tr: 'İliak krista (L4, Tuffier hattı)', en: 'Iliac crest (L4, Tuffier line)' } }],
     lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'Tuffier hattı (≈L4) ile L3–L4 aralığı belirlenir; konus medüllaris nedeniyle L2–L3\'ün altı seçilir.', 'Prob paramedian sagital oblik konur; ligamentum flavum–dura ve ön kompleks görülür, derinlik ölçülür.', 'İğne orta hattan veya paramedian ilerletilir; BOS gelince ilaç verilir.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line (≈L4) and the L3–L4 interspace; below L2–L3 is chosen because of the conus medullaris.', 'Place the probe paramedian sagittal oblique; the ligamentum flavum–dura and the anterior complex are seen and depth is measured.', 'Advance the needle midline or paramedian; inject when CSF appears.'] },
-    eff: { hi: range('T4', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5, limb: function (p, pt) { return pt.leg ? 1 : 0; } }),
+    eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T4', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5, limb: function (p, pt) { return pt.leg ? 1 : 0; } }),
       d: { tr: 'İki taraflı duyu ve motor blok: alt gövde ve iki bacak. Şekilde sezaryen için önerilen T4 üst seviyesi gösterilmiştir; seviye ilaç dozu, barisite ve pozisyona bağlıdır.', en: 'Bilateral sensory and motor block: lower trunk and both legs. The figure shows the T4 upper level recommended for caesarean section; the level depends on dose, baricity and position.' },
       m: { tr: 'Motor etki: iki bacakta tam veya kısmi motor blok (L2–S1).', en: 'Motor effect: complete or partial motor block of both legs (L2–S1).' } },
     s: ['hoyle']
@@ -995,6 +1019,9 @@ function build(S) {
   function label(p, txt, cls, occ) { var d = document.createElement('div'); d.className = 'a3d-lb' + (cls ? ' ' + cls : ''); d.textContent = txt; cv.appendChild(d); var o = { p: p, d: d, parent: body, occ: occ !== 0 }; labels.push(o); return o; }
   var ORG = {
     uterus: function () { blob(V(0, 0.99, 0.035), [0.075, 0.095, 0.06], 0xc4626d); label(V(0, 1.02, 0.11), 'Uterus', '', 0); },
+    liver: function () { blob(V(-0.055, 1.17, 0.035), [0.11, 0.06, 0.07], 0x8e3b2e); label(V(-0.10, 1.21, 0.10), L === 'en' ? 'Liver' : 'Karaciğer', '', 0); },
+    gb: function () { blob(V(-0.06, 1.115, 0.075), [0.018, 0.03, 0.016], 0x4f8f3a); label(V(-0.075, 1.095, 0.12), L === 'en' ? 'Gallbladder' : 'Safra kesesi', 'd', 0); },
+    appx: function () { blob(V(-0.075, 0.955, 0.05), [0.035, 0.03, 0.03], 0xc98a6b); tube([V(-0.07, 0.93, 0.055), V(-0.062, 0.905, 0.06), V(-0.05, 0.895, 0.062)], 0.006, 0xd9785a, 1); label(V(-0.09, 0.90, 0.11), L === 'en' ? 'Caecum and appendix' : 'Çekum ve apendiks', 'd', 0); },
     bladder: function () { blob(V(0, 0.905, 0.05), [0.04, 0.03, 0.035], 0xd9c86a); },
     pfann: function () { var pts = []; for (var i = -6; i <= 6; i++) pts.push(surf(0.905 + Math.abs(i) * 0.002, i * 5, 0.004).p); tube(pts, 0.0035, 0x8b0000, 1); label(surf(0.9, 0, 0.01).p, 'Pfannenstiel', 'm'); },
     hip: function () { blob(V(-0.09, 0.885, 0.01), [0.026, 0.026, 0.026], 0xf2ead8); var r = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.006, 8, 24, Math.PI * 1.3), new THREE.MeshStandardMaterial({ color: 0xe8dcc0 })); r.position.set(-0.09, 0.885, 0.01); r.rotation.set(0, Math.PI / 2, 0.6); body.add(r); label(V(-0.12, 0.89, 0.06), L === 'en' ? 'Hip joint' : 'Kalça eklemi', '', 0); },
@@ -1046,8 +1073,7 @@ function build(S) {
     meshes.forEach(function (m) { var g = m.geometry, ps = g.attributes.position, nr = g.attributes.normal, am = g.userData.am, lev = g.attributes.lev.array, sxa = g.userData.sx, M = invB.clone().multiply(m.matrixWorld);
       for (var i = 0; i < ps.count; i += 2) { if (!am[i] || !(eff.flat || hiSet[LV[lev[i]]]) || (side && sxa[i] !== side)) continue; ec.add(V(ps.getX(i), ps.getY(i), ps.getZ(i)).applyMatrix4(M)); if (nr) en.add(V(nr.getX(i), nr.getY(i), nr.getZ(i)).transformDirection(M)); ecn++; } });
     if (ecn && en.length() > 0.001) { ec.multiplyScalar(1 / ecn); var wn = en.normalize().transformDirection(body.matrixWorld), cdir0 = V(spec.cam[0], spec.cam[1], spec.cam[2]).normalize();
-      if (wn.y < 0.2) wn.y = 0.35; wn.normalize();
-      if (wn.dot(cdir0) < 0.55) autoEnd = { d: wn, c: body.localToWorld(ec.clone()) }; } }
+      if (wn.dot(cdir0) < 0.55) { var hd = wn.clone().add(cdir0).normalize(); if (hd.y < 0.45) { hd.y = 0.45; hd.normalize(); } autoEnd = { d: hd, c: body.localToWorld(ec.clone()) }; } } } /* prob ve etki alanı birlikte görünsün: yarı yol açısı */
   var P0n = S.kind === 'b' ? (spec.at ? ptP(spec.at).n : surf(spec.y, spec.th, 0).n) : null, incN = null;
   if (incPts.length) { incN = V(0, 0, 0); incPts.forEach(function (q) { incN.add(q.n); }); incN.normalize(); if (Math.abs(incN.x) + Math.abs(incN.z) < 0.2) incN = V(0, 0, 1); }
   runs(hiSet).forEach(function (r) { rangeLabel(r); }); if (eff && eff.flat) rangeLabel('area');
@@ -1190,7 +1216,7 @@ function build(S) {
       if (step !== lastStep) { lastStep = step; stepsEl.forEach(function (li, i) { li.className = i === step ? 'on' : ''; }); cap.textContent = (step + 1) + '. ' + spec.steps[L][step]; }
       var pw = worldOf(sp.p);
       if (!S.manual) { var zk = ez((T - 3) / 2.6), bc2 = S.bodyC || pw; tgt = bc2.clone().lerp(pw, zk); dist = 2.5 + (home.dist - 2.5) * zk; yaw = home.yaw; pitch = home.pitch + 0.25 * (1 - zk);
-        if (autoEnd && T > 13) { var ak2 = ez((T - 13) / 1.8); tgt = tgt.clone().lerp(autoEnd.c, ak2); var ay = Math.atan2(autoEnd.d.x, autoEnd.d.z), dy2 = ay - home.yaw; dy2 = Math.atan2(Math.sin(dy2), Math.cos(dy2)); yaw = home.yaw + dy2 * ak2; pitch = home.pitch + (Math.asin(autoEnd.d.y) - home.pitch) * ak2; dist = home.dist + 0.55 * ak2; }
+        if (autoEnd && T > 13) { var ak2 = ez((T - 13) / 1.8); tgt = tgt.clone().lerp(autoEnd.c.clone().lerp(pw, 0.5), ak2); var ay = Math.atan2(autoEnd.d.x, autoEnd.d.z), dy2 = ay - home.yaw; dy2 = Math.atan2(Math.sin(dy2), Math.cos(dy2)); dy2 = Math.max(-1.1, Math.min(1.1, dy2)); /* prob görüş alanında kalsın */ yaw = home.yaw + dy2 * ak2; pitch = home.pitch + (Math.asin(autoEnd.d.y) - home.pitch) * ak2; dist = home.dist + 0.55 * ak2; }
         if (eff && eff.endCam && T > 13) { var ek = ez((T - 13) / 1.6), ed = V(eff.endCam[0], eff.endCam[1], eff.endCam[2]).normalize(), ey = Math.atan2(ed.x, ed.z), dy = ey - home.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw = home.yaw + dy * ek; pitch = home.pitch + (Math.asin(ed.y) - home.pitch) * ek; dist = home.dist + (eff.endDist || 0.45) * ek; } }
       else tgt = pw;
       S.pip = T >= 6.2 ? { p: pw, n: sp.n.clone().transformDirection(body.matrixWorld) } : null;

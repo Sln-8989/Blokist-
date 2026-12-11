@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.7.0",
+  "surum": "1.7.1",
   "tarih": "2026-12-09",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Orta batın bölgesi eklendi: laparoskopik kolesistektomi (üst batında da listelenir) ve laparoskopik apendektomi (meta-analiz, kapsam derlemesi)."
+  "not": "Laparoskopik apendektomiye TFPB (isteğe bağlı; tek RCT) eklendi."
  },
  "data": {
   "PROC": {
@@ -1957,11 +1957,26 @@
       ]
      },
      {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "ev": "Zayıf · tek randomize çalışma (çocuk, cerrah tarafından laparoskopi eşliğinde) ve alt karın cerrahisi meta-analizi",
+      "er": 2,
+      "w": "Çocuklarda laparoskopik apendektomide laparoskopi eşliğinde TFPB, trokar yeri infiltrasyonuna göre parasetamol gereksinimini azalttı (%36,7 ve %66,7); ağrı skorları istatistiksel olarak farklı değildi. Erişkin laparoskopik apendektomide randomize çalışma bulunamadı. Etki alanı T12–L1 olduğu için suprapubik ve alt kadran port yerlerini kapsar; umbilikal portu (T10) kapsamayabilir.",
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
       "s": "na",
       "tech": "plane",
       "n": "Quadratus lumborum veya erector spinae plan bloğu",
       "w": "Laparoskopik apendektomiye özgü yeterli randomize çalışma bulunamadı; değerlendirilmedi."
      }
+    ],
+    "srcx": [
+     "tfpb_appy",
+     "tfpb_ma_lower"
     ]
    }
   }
