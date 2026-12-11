@@ -867,7 +867,7 @@ var BLK = {
   },
   ankle: {
     t: { tr: 'Ayak bileği bloğu – prob yerleşimi', en: 'Ankle block – probe placement' },
-    pose: 'supine', at: ['l', 'leg', -1, 0.9, -110], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.25, 0.75, 0.6],
+    pose: 'supine', at: ['l', 'leg', -1, 0.9, -110], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [0.55, 0.55, 0.5],
     lm: [{ at: ['l', 'leg', -1, 0.97, -90], n: { tr: 'Medial malleol', en: 'Medial malleolus' } }, { at: ['l', 'leg', -1, 0.97, 90], n: { tr: 'Lateral malleol', en: 'Lateral malleolus' } }, { at: ['l', 'leg', -1, 0.92, -150], n: { tr: 'Posterior tibial arter', en: 'Posterior tibial artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, ayak desteklenmiş.', 'Medial malleolün arkasında posterior tibial arter belirlenir.', 'Lineer prob transvers konur; arterin arkasında tibial sinir görülür. Aynı şekilde derin peroneal (ön), yüzeyel peroneal, sural ve safen sinirler bulunur.', 'İğne in-plane; her sinirin çevresine ayrı lokal anestezik verilir.'], en: ['Patient supine, foot supported.', 'Identify the posterior tibial artery behind the medial malleolus.', 'Place a linear probe transversely; the tibial nerve is seen behind the artery. The deep peroneal (anterior), superficial peroneal, sural and saphenous nerves are found in the same way.', 'Needle in-plane; local anaesthetic is given around each nerve separately.'] },
     eff: { hi: ['L4', 'L5', 'S1'], area: LB(-1, [['foot', 0, 1, -180, 180, 1], ['leg', 0.9, 1.1, -180, 180, 0.6]]),
@@ -1081,7 +1081,7 @@ function build(S) {
   function ptP(q) { return posed(q, ptOf(q)); }
   /* Etki alanı kameradan görünmüyorsa (ör. arkadan yapılan blokta öndeki alan) sonda kamerayı alana çevir */
   var autoEnd = null;
-  if (S.kind === 'b' && eff && !eff.endCam) { var ec = V(0, 0, 0), en = V(0, 0, 0), ecn = 0;
+  if (S.kind === 'b' && eff && !eff.endCam && !spec.at) { /* uzuv bloklarında kamera probda kalır */ var ec = V(0, 0, 0), en = V(0, 0, 0), ecn = 0;
     meshes.forEach(function (m) { var g = m.geometry, ps = g.attributes.position, nr = g.attributes.normal, am = g.userData.am, lev = g.attributes.lev.array, sxa = g.userData.sx, M = invB.clone().multiply(m.matrixWorld);
       for (var i = 0; i < ps.count; i += 2) { if (!am[i] || !(eff.flat || hiSet[LV[lev[i]]]) || (side && sxa[i] !== side)) continue; ec.add(V(ps.getX(i), ps.getY(i), ps.getZ(i)).applyMatrix4(M)); if (nr) en.add(V(nr.getX(i), nr.getY(i), nr.getZ(i)).transformDirection(M)); ecn++; } });
     if (ecn && en.length() > 0.001) { ec.multiplyScalar(1 / ecn); var wn = en.normalize().transformDirection(body.matrixWorld), cdir0 = V(spec.cam[0], spec.cam[1], spec.cam[2]).normalize();
