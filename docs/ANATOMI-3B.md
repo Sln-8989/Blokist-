@@ -339,3 +339,11 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - 3B kapanışta WebGL bağlamı `forceContextLoss()` ile bırakılıyor (iOS'ta çok sayıda görünüm açıldıktan sonra yeni bağlam açılamaması riskine karşı). Dar ekranda 3B alanı büyütüldü (USG paneli ≤30vh, adım yazısı 3 satır).
 - **PASC 3B**: `nd2: [ileri, derinlik]` ile ikinci iğne (T 13.2–14.4) ve ikinci LA (T 14.4–15.4).
 - **PASC USG**: sartorius fasya kılıfı (yüzeyel ve derin fasya çizgileri) çizildi; LA iğne ucundan başlayıp fasya boyunca yayılır (`transform-origin` iğne ucu, yatay yayılım). Suprasartoryal LA fasya lata katlantısında ince mercek şeklinde.
+
+## 2026-12-11 · Kalan bloklara gövde içi anatomi (`atlas3d.js` `buildDeepLayers(kind)`)
+- `spine` (epidural, spinal): T2–S2 vertebra cisimleri, diskler, spinöz çıkıntılar, laminalar, transvers çıkıntılar, ligamentum flavum, epidural aralık (yağ), dura/tekal kese (S2'de biter), medulla spinalis (konus L1), kauda ekuina, spinal sinir kökleri, erector spinae.
+- `lpb`: omurga + psoas majör, kuadratus lumborum, L1–L4 kökleri psoas içine, femoral sinir (psoas lateralinden), obturator sinir (medialden), LFKS.
+- `shp`: omurga + aorta (L4 bifurkasyon), VCİ, ana iliak arter/venler, L5–S1 önünde süperior hipogastrik pleksus ağı, hipogastrik sinirler, sakral promontoryum.
+- `neck` (sgb): C6–T1 vertebra cisimleri ve transvers çıkıntılar, longus colli, servikal sempatik zincir, stellat (C7–T1) ve orta servikal (C6) ganglion, ana karotis, İJV, vertebral arter, tiroid, trakea, özofagus (sola deviye), SKM.
+- Koordinatlar gövde gövdesine göre (x + sol, z + ön); vertebra cismi z = −0.30·rz(y), kanal 3 cm arkasında. Şematik boyutlar; standart anatomi.
+- Böylece A3B listesindeki tüm blokların 3B görünümünde "Atlas katmanları" vardır; yalnız brakiyal pleksus düzeyleri (isb, scb, icb, ccb, ssn, ssna, axn) gövde içi katman yerine ayrı pleksus atlasına yönlenir.
