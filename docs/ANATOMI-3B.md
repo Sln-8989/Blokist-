@@ -351,3 +351,9 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 ## 2026-12-11 · Derin modellerin literatür karşılaştırması ve modele uygun LA animasyonu
 - Ayrıntı `docs/ATLAS-LITERATUR.md` "Gövde içi derin modeller". Düzeltmeler: dural kese S2'ye, SHP orta hattın soluna.
 - `atlas3d.js` `buildSpread(kind, key, side, y)` ve `atlas-limb.js` `buildSpreadInBody(reg, sd, key, limbPt, segDef)`: 6 aşamalı LA nesneleri (derinlik testi kapalı, her zaman görünür). `anat3d.js` katmanlar açıkken aşamaları zamana göre gösterir ve genel LA küresini gizler.
+
+## 2026-12-11 · Brakiyal pleksus blokları için gövde içi model (`buildDeepLayers('plexus')`)
+- Boyun modeli (C6–T1, longus colli, karotis, İJV, tiroid, trakea, özofagus, SKM) + iki tarafta: anterior/orta skalen, frenik sinir (ASK önünde), 1. kaburga, plevra kubbesi, klavikula, subklavius, pektoralis majör/minör, korakoid, humerus başı, skapula (supraspinöz fossa), spina–akromiyon, supraspinatus, subklavyen→aksiller arter ve ven.
+- Pleksus üç yol olarak: C5–C6 → üst gövde → lateral kord; C7 → orta gövde → posterior kord; C8–T1 → alt gövde → medial kord. İnterskalende kökler skalenler arasında üst üste; supraklavikülerde arterin lateralinde küme, alt gövde arter–kaburga köşesinde; kostoklavikülerde arterin lateralinde LC yüzeyel, MC onun derininde, PC en lateralde (Sala-Blanch 2016); infraklavikülerde arterin çevresinde. Supraskapular sinir (üst gövde → omohyoid altı → çentik → fossa) ve aksiller sinir (posterior kord → kuadrilateral aralık).
+- LAYK: isb, scb, ccb, icb, ssn, ssna, axn → 'plexus'. LA yayılımı: isb kökler çevresi; scb küme + köşe cebi; ccb kord kümesi; icb arterin arkası; ssna omohyoid altı; ssn fossa tabanı; axn kuadrilateral aralık.
+- Not: ccb/icb'de kol abdüksiyondadır; model gövdeye bağlı olduğundan aksilla distali kolla birlikte dönmez.
