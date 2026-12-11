@@ -509,7 +509,7 @@ function APP(D){
   function sP(d,v){return '<path d="'+d+'" fill="'+sg(v)+'"/>'}
   function sL(d,w,v){return '<path d="'+d+'" fill="none" stroke="'+sg(v)+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
   function sT(x,y,s,a){return '<text x="'+x+'" y="'+y+'"'+(a?' text-anchor="'+a+'"':'')+' fill="#ffe680" font-size="9" font-weight="600" font-family="Inter,sans-serif" paint-order="stroke" stroke="#000" stroke-width="2.5" stroke-linejoin="round">'+s+'</text>'}
-  function sN(x1,y1,x2,y2){var L=Math.round(Math.hypot(x2-x1,y2-y1));return '<line class="und" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#fafafa" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="'+L+'" style="--len:'+L+'"/><circle class="undt" cx="'+x2+'" cy="'+y2+'" r="2.4" fill="#fff"/>'}
+  function sN(x1,y1,x2,y2,q){var L=Math.round(Math.hypot(x2-x1,y2-y1));q=q?' '+q:'';return '<line class="und'+q+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#fafafa" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="'+L+'" style="--len:'+L+'"/><circle class="undt'+q+'" cx="'+x2+'" cy="'+y2+'" r="2.4" fill="#fff"/>'}
   function sLA(d){return '<path class="ula" d="'+d+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>'}
   function sSk(){return sL('M0 5H320',3,205)}
   function sStr(y1,y2,v){var s='';for(var y=y1+6;y<y2-2;y+=7)s+=sL('M0 '+y+'Q80 '+(y-2)+' 160 '+y+'T320 '+y,.7,v);return s}
@@ -864,7 +864,8 @@ function APP(D){
       c:'İntraoperatif, doğrudan görüşle; USG kullanılmaz. Hedef sakral promontoryum önündeki retroperitoneal doku.'},
     pasc:{t:'Parasartoryal kompartman (PASC) bloğu',tu:'PASC, femoral üçgen proksimali transvers',o:LAT,
       el:[fatTop(22),['line','fs','M0 30Q210 24 420 30'],['line','fs','M0 36Q210 30 420 36'],['ell','m',214,74,92,30],['ell','m',70,150,70,56],['ell','m2',350,150,72,56],['ell','a',236,118,13,12],['ell','v',262,128,11,8],['ell','n',214,112,5,4],['ell','n',204,124,5,4],['ell','n',172,32,6,4],['bone','M40 214Q120 192 200 210',40,200]],
-      la:'M150 30Q172 22 196 30Q172 40 150 34ZM150 98Q190 104 222 110Q200 124 160 118Z',nd:[8,40,222,112],
+      la:'M138 30Q172 16 206 30Q174 48 138 38ZM150 98Q190 104 222 110Q200 124 160 118Z',nd:[8,40,222,112],
+      seq:[[[8,40,222,112],'M150 98Q190 104 222 110Q200 124 160 118Z'],[[8,40,170,31],'M138 30Q172 16 206 30Q174 48 138 38Z']],
       lb:[[214,78,'Sartorius','middle'],[70,154,'Vastus medialis','middle'],[350,154,'Adduktör longus','middle'],[236,122,'FA','middle'],[268,134,'FV'],[196,22,'İFKS'],[180,104,'SS / VMS','end'],[120,206,'Femur','middle']],
       cap:'Uyluk medialinde, SİAS ile patella tabanının orta noktasından biraz kranialde enine kesit; lateral solda. Sartorius kasının üstünde fasya lata katlantısı içinde intermedier femoral kutanöz sinir (İFKS), altında femoral üçgen içinde femoral arterin lateralinde safen sinir ve vastus medialise giden sinir bulunur. İğne lateralden tek girişle önce arterin lateraline (intrakanaler, ~10 mL), geri çekilerek sartorius altına (subsartoryal, 10 mL) ve son olarak sartoriusun üstüne İFKS çevresine (suprasartoryal, 10 mL) ilerletilir.',
       c:'Lineer prob, uyluk medialinde transvers; lateral solda. İğne in-plane lateralden mediale; LA üç kompartmana: arterin lateralinde intrakanaler, sartorius altında ve sartoriusun üstünde İFKS çevresinde.'},
@@ -1028,7 +1029,7 @@ function APP(D){
       if(e[0]==='line'){ln+='<path d="'+e[2]+'" fill="none" class="'+(k==='pl'?'czpl':'fas')+'"/>';return}
       var sh=czShape(e,CZK[k][0]);if(k==='n'||k==='a'||k==='v')late+=sh;else o+=sh});
     o+=ln;if(s.la)o+='<path class="la" d="'+s.la+'"/>';o+=bn;
-    o+=late+(s.nd?N(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+s.lb.map(function(l){return T(l[0],l[1],l[2],l[3])}).join('')+T(8,20,s.o[0])+T(412,20,s.o[1],'end')+mlBadge(s,false);
+    o+=late+(s.seq?s.seq.map(function(q){return N(q[0][0],q[0][1],q[0][2],q[0][3])}).join(''):s.nd?N(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+s.lb.map(function(l){return T(l[0],l[1],l[2],l[3])}).join('')+T(8,20,s.o[0])+T(412,20,s.o[1],'end')+mlBadge(s,false);
     var seen={},lg=[];s.el.forEach(function(e){var k=e[0]==='bone'||e[0]==='rbone'?'b':e[0]==='line'?(e[1]==='pl'?'lu':''):e[1];if(k&&k!=='f'&&!seen[CZLEG[k]]){seen[CZLEG[k]]=1;lg.push([CZLEG[k],(s.leg&&s.leg[k])||CZK[k][1]])}});
     if(s.la)lg.push(['la','lokal anestezik']);
     return '<div class="fig"><p class="ft">'+s.t+'</p><svg class="sch" viewBox="0 0 420 220" role="img" aria-label="'+s.t+' şematik kesit çizimi">'+o+'</svg>'+leg(lg)+'<p class="fc">'+s.cap+'</p></div>'}
@@ -1043,9 +1044,9 @@ function APP(D){
       if(k==='c'){sharp+=czShape(e,'','#040404');return}
       if(k==='k'){sharp+=czShape(e,'',sg(34)).replace('/>',' stroke="'+sg(175)+'" stroke-width="1.3"/>');return}
       base+=czShape(e,'',CZU[k]||sg(60))});
-    var la=s.la?'<path class="ula" d="'+s.la+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>':'';
+    var la=s.seq?s.seq.map(function(q,i){return '<path class="ula q'+(i+1)+'" d="'+q[1]+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>'}).join(''):s.la?'<path class="ula" d="'+s.la+'" fill="#030303" stroke="'+sg(150)+'" stroke-width=".8"/>':'';
     var tk='';for(var y=20;y<220;y+=20)tk+='<circle cx="414" cy="'+y+'" r="'+(y%100?1:1.8)+'" fill="#bbb"/>';
-    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,19,s.o[0])+sT(404,19,s.o[1],'end')+mlBadge(s,true)+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
+    return '<div class="fig"><p class="ft">USG animasyonu · '+s.tu+'</p><svg class="usgsv" viewBox="0 0 420 220" role="img" aria-label="'+s.tu+', USG benzetimi: iğne ilerleyişi ve lokal anestezik yayılımı"><defs>'+USGF+USGP+'</defs><rect width="420" height="220" fill="#000"/><g filter="url(#usgbl)"><rect width="420" height="220" fill="'+sg(44)+'"/>'+base+'</g><rect width="420" height="220" filter="url(#usgsp)" opacity=".5"/>'+sL('M0 4H420',3,205)+la+sharp+late+(s.seq?s.seq.map(function(q,i){return sN(q[0][0],q[0][1],q[0][2],q[0][3],'q'+(i+1))}).join(''):s.nd?sN(s.nd[0],s.nd[1],s.nd[2],s.nd[3]):'')+tk+s.lb.map(function(l){return sT(l[0],l[1],l[2],l[3])}).join('')+sT(6,19,s.o[0])+sT(404,19,s.o[1],'end')+mlBadge(s,true)+'</svg><p class="fc">'+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'}
   // Medial–lateral göstergesi: köşelerde medial/lateral yazamayan kesitler için (sagital, derinlik ekseni medial–lateral olanlar)
   var MLB={kr:['medial–lateral: kesite dik','medial–lateral: out of plane'],ds:['yüzeyel: medial · derin: lateral','superficial: medial · deep: lateral'],dm:['derin: medial','deep: medial']};
   function mlType(s){var o=(s.o||[]).join(' ');if(s.ml)return s.ml;if(/kranial/.test(o))return 'kr';if(/^lateral \(anterior\)/.test((s.o||[])[0]))return 'dm';if(/^(anterior|proksimal)$/.test((s.o||[])[0]))return 'ds';return ''}
