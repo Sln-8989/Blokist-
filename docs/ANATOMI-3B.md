@@ -386,3 +386,12 @@ Tek kaynak: `app/anat3d.js` içindeki `PAL` (renk sözlüğü), `stdMat(renk, op
 - Organlar kendi doğal tonlarında kalır; mesane sarı değil soluk pembe `0xe0b4a8` (sarı sinirle karışmasın).
 - Masa, prob ve iğne araç rengindedir, sözlüğün dışındadır.
 - 2B: eskiz çizimlerinde sinir sarı petek deseni (`#pnv`), LA yeşil `#2ECC40`; tema değişkeni `--t-la` açık temada `#27AE60`, koyu temada `#3FD07A`. USG şeması gri tonlu kalır (gerçek görüntüye benzesin diye; LA anekoik siyah).
+
+## 2026-12-12 · Karın blokları: 3B prob yerleşimi 2B karın görseliyle eşitlendi
+
+Kullanıcının onayladığı karın bölgesi görseli (katmanlı anatomi, literatüre göre düzeltilmiş prob yerleri) 3B animasyona uyarlandı.
+
+- **İİ/İH:** Prob artık transvers değil, uzun ekseni SİAS–umbilikus hattı boyuncadır (Willschke 2005, Eichenberger 2006); SİAS'in yaklaşık 2 cm medialinde. Yeni eksen türü `ax: 'line', axTo: [y, th]`: uzun eksen prob yerinden verilen yüzey noktasına giden hat boyuncadır. İğne medialden laterale (SİAS'a doğru).
+- **Rektus kılıf:** Prob orta hattın 10° lateraline, rektus kasının üzerine alındı (önceden 22°, rektusun lateral kenarının dışındaydı). İğne lateralden mediale.
+- **TAP:** Atlas katmanlarındaki LA alanı prob seviyesine (kosta kenarı ile iliak krista ortası) taşındı; önceden probun yaklaşık 5 cm altındaydı.
+- Değişmeyenler: M-TAPA (10. kosta kıkırdağı, sagital), RIFPB (7.–8. kıkırdak, parasagital), EOI (6. kaburga, ön aksiller hat–midklaviküler hat arası) 2B ile aynı yerdedir.

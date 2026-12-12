@@ -581,7 +581,7 @@ var BLK = {
   },
   rsb: {
     t: { tr: 'Rektus kılıf bloğu – prob yerleşimi', en: 'Rectus sheath block – probe placement' },
-    pose: 'supine', y: 1.035, th: -22, ax: 'tr', nd: -1, side: 0, cam: [-0.3, 0.85, 0.4],
+    pose: 'supine', y: 1.035, th: -10, ax: 'tr', nd: -1, side: 0, cam: [-0.3, 0.85, 0.4],
     lm: [{ y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
     steps: { tr: ['Hasta sırtüstü; orta hat kesisinde her iki tarafa yapılır.', 'Umbilikus düzeyinde rektus kası belirlenir.', 'Lineer prob transvers konur; rektus abdominis ve arka rektus kılıfı görülür.', 'İğne in-plane lateralden mediale; lokal anestezik rektus kası ile arka kılıf arasına verilir (epigastrik damarlara dikkat).'], en: ['Patient supine; for a midline incision it is done on both sides.', 'Identify the rectus muscle at the level of the umbilicus.', 'Place a linear probe transversely; rectus abdominis and the posterior rectus sheath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given between the rectus muscle and the posterior sheath (beware the epigastric vessels).'] },
     eff: { hi: range('T9', 'T11'), area: AR({ bil: 1, a0: -28, a1: 0.5 }),
@@ -623,10 +623,10 @@ var BLK = {
   },
   ii: {
     t: { tr: 'İlioinguinal / iliohipogastrik blok – prob yerleşimi', en: 'Ilioinguinal / iliohypogastric block – probe placement' },
-    pose: 'supine', y: 0.97, th: -48, ax: 'tr', nd: 1, side: -1, cam: [-0.4, 0.85, 0.4],
+    pose: 'supine', y: 0.974, th: -48, ax: 'line', axTo: [1.03, 0], nd: 1, side: -1, cam: [-0.4, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
     curves: [{ pts: [['s', 0.965, -55], ['s', 1.0, -28], ['s', 1.03, 0]], n: { tr: 'SİAS–umbilikus hattı', en: 'ASIS–umbilicus line' }, at: 1 }],
-    steps: { tr: ['Hasta sırtüstü.', 'SİAS ile umbilikus arasındaki hat belirlenir.', 'Lineer prob bu hatta, SİAS\'in hemen medialinde konur; üç kas katmanı ve iç oblik ile transversus arasındaki iki sinir görülür.', 'İğne in-plane medialden laterale; lokal anestezik iç oblik ile transversus abdominis arasına, sinirlerin çevresine verilir.'], en: ['Patient supine.', 'Identify the line between the ASIS and the umbilicus.', 'Place a linear probe on this line just medial to the ASIS; three muscle layers and the two nerves between internal oblique and transversus are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given between internal oblique and transversus abdominis around the nerves.'] },
+    steps: { tr: ['Hasta sırtüstü.', 'SİAS ile umbilikus arasındaki hat belirlenir.', 'Lineer prob uzun ekseni bu hat boyunca olacak şekilde SİAS\'in hemen medialine konur; üç kas katmanı ve iç oblik ile transversus arasındaki iki sinir görülür.', 'İğne in-plane medialden laterale; lokal anestezik iç oblik ile transversus abdominis arasına, sinirlerin çevresine verilir.'], en: ['Patient supine.', 'Identify the line between the ASIS and the umbilicus.', 'Place a linear probe just medial to the ASIS with its long axis along this line; three muscle layers and the two nerves between internal oblique and transversus are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given between internal oblique and transversus abdominis around the nerves.'] },
     eff: { hi: ['T12', 'L1'], area: AR({ a0: -75, a1: 0, y0: 0.86, y1: 0.99, limb: function (p, pt) { return pt.leg === 'thigh' && pt.side === -1 && p.x > -0.09 && p.z > -0.02 && p.y > 0.78 ? 0.6 : 0; } }),
       d: { tr: 'İliohipogastrik (suprapubik bölge) ve ilioinguinal (kasık, uyluğun üst-iç yüzü, genital bölge) sinirlerinin alanı; T12–L1.', en: 'The territory of the iliohypogastric (suprapubic area) and ilioinguinal (groin, upper medial thigh, genital area) nerves; T12–L1.' },
       m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
@@ -1171,6 +1171,7 @@ function build(S) {
     function axisFor(sp, kind) {
       var n = sp.n, up = V(0, 1, 0), tng = V(0, 1, 0).cross(n).normalize(); // transvers teğet
       if (kind === 'long' || kind === 'cross') { var la0 = (sp.a || up).clone(); la0.sub(n.clone().multiplyScalar(la0.dot(n))).normalize(); return kind === 'long' ? la0 : n.clone().cross(la0).normalize(); }
+      if (kind === 'line') { var tq = surf(spec.axTo[0], spec.axTo[1], 0).p.clone().sub(sp.p); return tq.sub(n.clone().multiplyScalar(tq.dot(n))).normalize(); } // uzun eksen iki yüzey noktası arasındaki hat boyunca (ör. SİAS–umbilikus)
       if (kind === 'tr') return tng;
       if (kind === 'sag') return up.clone().sub(n.clone().multiplyScalar(up.dot(n))).normalize();
       var ang = kind === 'peng' ? -0.8 : (kind === 'pecs' ? -0.9 : 0);
