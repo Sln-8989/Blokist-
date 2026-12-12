@@ -464,5 +464,19 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - ssna (yeni kemik denetimi klavikulaya değdiğini gösterdi): prob supraklaviküler fossanın lateraline (th -67), uç supraskapular sinirin yanında LA merkezinde.
 - Atlas LA merkezleri uçla eşlendi: scb köşe cebi (-0,079; 1,447; 0,025), icb (-0,150; 1,396; 0,023, kol kalkınca 0,030).
 - Denetim (`tools/igne-sinir-3b.mjs`): sinir, arter, ven ve kemik tüpleri, plevra kubbesi; `tg` olan bloklarda uç LA merkezine ≤ 3 mm. 7/7 tamam; en yakın geçiş: sinir 1,1–1,8 mm, arter 0,9 mm (icb).
-- Kalan: ssn (arka yaklaşım) ve axn'de uç hâlâ sabit derinlikte, LA merkezine 3–4 cm uzak; bu bloklarda prob ve hedef ayrıca ele alınmalı.
+- Kalan: ssn (arka yaklaşım) ve axn sonraki bölümde çözüldü.
+
+## 2026-12-12 · Arka supraskapular (ssn) ve aksiller sinir (axn): uç LA hedefinde
+
+- Sorun: iki blokta da uç sabit derinlikte bitiyordu, LA merkezine 3–4 cm uzaktı. ssn'de iğne skapula plağının içinden geçiyordu; pleksus katmanında supraspinöz fossa tabanı ciltten 1 cm'den yüzeyeldi ve supraskapular sinir fossa tabanından 8 mm yukarıda kas içinde duruyordu. axn'de anlatımda geçen posterior sirkumfleks humeral arter (PCHA) modelde yoktu.
+- Anatomi (atlas3d.js, pleksus katmanı):
+  - Skapula plağı kendi normali boyunca 1,5 cm derine alındı (merkez -0.105, 1.43, -0.048); spina skapula yerinde bırakıldı, böylece spina subkutan bir sırt, fossa tabanı ciltten ~1,8 cm derinde (Harmon 2007; Tran 2017). Supraspinatus fossayı dolduracak şekilde kalınlaştırıldı.
+  - Supraskapular sinir: üst kenardaki çentikten fossa tabanına iner, tabanda (plak yüzeyinin 1,8 mm üstünde) spinoglenoid çentiğe, oradan infraspinöz fossaya gider.
+  - PCHA aksiller sinirin 5 mm kaudalinde, ona paralel eklendi (Rothe 2014).
+  - LA: ssn'de fossa tabanında sinir boyunca üç küçük birikim (çentik ile spinoglenoid çentik arası); axn'de sinir ile arterin arasında, ikisini saran tek birikim.
+- Prob ve iğne (anat3d.js):
+  - ssn: y 1.446, th -131, rot 20 (prob spina skapulaya paralel, sapma ~3°), giriş medialden (nd -1), ent 0.12; uç fossa tabanında sinirin 2,5 mm yanında, iğnenin cilde açısı ~30°, derinlik 1,8 cm.
+  - axn: kolda uzun eksende (sagital), at ['l','arm',-1,0.16,207.5], kaudalden kraniale (nd 1), ent 0.12; prob eğimi ~6°, uç sinir ile PCHA arasında (sinire 2,9 mm, artere 4,3 mm), açı ~30°, derinlik 1,7 cm.
+- Denetim: tools/igne-sinir-3b.mjs artık kemik küre ve plakları da (humerus başı, korakoid, skapula) sayıyor; eski ssn yolunu skapula plağının içinden geçtiği için yakaladı. Yeni yollarla 7/7 tamam, en yakın yapıya en az 1 mm boşluk.
+- Kalan sınır: pleksus katmanında humerus gövdesi ve deltoid yok; aksiller sinir humerus boynundan ~1,7 cm geride duruyor (gerçekte kemiğe yakın).
 

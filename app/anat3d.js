@@ -733,7 +733,7 @@ var BLK = {
   },
   ssn: {
     t: { tr: 'Supraskapular sinir bloğu (posterior) – prob yerleşimi', en: 'Suprascapular nerve block (posterior) – probe placement' },
-    pose: 'prone', y: 1.425, th: -150, ax: 'tr', nd: -1, side: -1, peri: 1, labTh: -140, cam: [-0.45, 0.8, -0.45],
+    pose: 'prone', y: 1.446, th: -131, rot: 20, ax: 'tr', nd: -1, side: -1, peri: 1, tg: [-0.125, 1.446, -0.045], ent: 0.12, labTh: -140, cam: [-0.45, 0.8, -0.45],
     lm: [{ y: 1.445, th: -145, n: { tr: 'Spina skapula', en: 'Spine of scapula' } }, { y: 1.44, th: -110, n: { tr: 'Akromion', en: 'Acromion' } }],
     steps: { tr: ['Hasta oturur veya yüzüstü.', 'Spina skapulanın hemen üstünde supraspinöz fossa belirlenir.', 'Lineer prob spina skapulaya paralel konur; trapez, supraspinatus ve fossa tabanında supraskapular çentik ile arter görülür.', 'İğne in-plane medialden laterale; lokal anestezik supraspinatus altında, fossa tabanında sinirin çevresine verilir.'], en: ['Patient sitting or prone.', 'Identify the supraspinous fossa just above the spine of the scapula.', 'Place a linear probe parallel to the scapular spine; trapezius, supraspinatus, and the suprascapular notch with the artery at the floor of the fossa are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given beneath supraspinatus around the nerve at the floor of the fossa.'] },
     eff: { flat: 1, area: LB(-1, [['arm', -0.3, 0.12, 60, -150, 1]], function (p) { return p.x < -0.12 && p.y > 1.36 && p.y < 1.48 && p.z < 0.02 ? 0.6 : 0; }),
@@ -753,7 +753,7 @@ var BLK = {
   },
   axn: {
     t: { tr: 'Aksiller sinir bloğu – prob yerleşimi', en: 'Axillary nerve block – probe placement' },
-    pose: 'prone', at: ['l', 'arm', -1, 0.18, 160], ax: 'long', nd: 1, side: -1, peri: 1, labTh: -120, cam: [-0.55, 0.75, -0.45],
+    pose: 'prone', at: ['l', 'arm', -1, 0.16, 207.5], ax: 'long', nd: 1, side: -1, peri: 1, tg: [-0.19, 1.3825, -0.0355], ent: 0.12, labTh: -120, cam: [-0.55, 0.75, -0.45],
     lm: [{ at: ['l', 'arm', -1, 0.02, 120], n: { tr: 'Akromionun arka köşesi', en: 'Posterior corner of the acromion' } }],
     steps: { tr: ['Hasta oturur veya yüzüstü, kol yanda.', 'Humerus başının arkasında kuadrangüler aralık belirlenir.', 'Lineer prob humerusun uzun eksenine paralel (sagital) konur; deltoid, teres minör ve humerus boynunda posterior sirkumfleks humeral arter görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik arterin yanına, aksiller sinirin çevresine verilir.'], en: ['Patient sitting or prone, arm by the side.', 'Identify the quadrangular space behind the humeral head.', 'Place a linear probe parallel to the long axis of the humerus (sagittal); deltoid, teres minor and the posterior circumflex humeral artery at the humeral neck are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given next to the artery around the axillary nerve.'] },
     eff: { hi: ['C5'], area: LB(-1, [['arm', -0.1, 0.5, 30, 160, 1]]),
