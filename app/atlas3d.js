@@ -216,7 +216,7 @@ function abdLayers(grp, pick) {
   grp('bone').children.forEach(function (m) { m.userData.k = 'bone'; pick.push(m); });
   grp('art').children.forEach(function (m) { m.userData.k = 'art'; pick.push(m); });
 
-  return { patch: patch, nvLab: nvLab };
+  return { patch: patch, nvLab: nvLab, fibLines: fibLines };
 }
 
 /* ---------- Derin yapılar (3B blok görünümünde gövde içi katman): omurga/nöraksiyel, lomber pleksus, süperior hipogastrik pleksus, boyun (stellat ganglion) ----------
@@ -373,7 +373,7 @@ function buildAtlas(S, preBlk) {
   var skinMat = stdMat(PAL.skin, 1, { clipIntersection: true });
   buildBody().forEach(function (pt) { var m = new THREE.Mesh(pt.g, skinMat); m.userData.k = 'skin'; grp('skin').add(m); if (pt.trunk) pick.push(m); });
 
-  var AL = abdLayers(grp, pick), patch = AL.patch, nvLab = AL.nvLab;
+  var AL = abdLayers(grp, pick), patch = AL.patch, nvLab = AL.nvLab, fibLines = AL.fibLines;
 
   /* blok planı (LA) */
   var laGrp = new THREE.Group(); body.add(laGrp);
