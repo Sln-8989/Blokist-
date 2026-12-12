@@ -397,7 +397,8 @@ Kullanıcının onayladığı karın bölgesi görseli (katmanlı anatomi, liter
 - Değişmeyenler: M-TAPA (10. kosta kıkırdağı, sagital), RIFPB (7.–8. kıkırdak, parasagital), EOI (6. kaburga, ön aksiller hat–midklaviküler hat arası) 2B ile aynı yerdedir.
 
 ## 2026-12-12 · Alt ekstremite 2B görsel ↔ 3B ↔ USG uyumu
-- **PASC** 3B prob yeri uyluk 0.45 → 0.37: teknikte prob femoral üçgen apeksinden kraniale kaydırılır, bu yüzden FTB'nin (0.42) proksimalinde olmalı (Pascarella 2022).
+- **PASC** 3B prob yeri uyluk 0.45 → 0.30: teknikte prob femoral üçgen apeksinden kraniale kaydırılır, bu yüzden FTB'nin (0.42) proksimalinde olmalı (Pascarella 2022). atlas-limb LA aralıkları buna göre: FTB diz üstü 0.23–0.27 m, PASC 0.26–0.30 m; femoral üçgen kesit seviyesi 0.31 → 0.27.
+- atlas-limb safen BL'si distal uyluğa (0.08–0.13 m, sartorius altı) taşındı; tibia ve büyük safen ven açıklamalarındaki "diz altı safen blok" ifadesi kaldırıldı.
 - **Safen** 3B blok diz altından distal uyluğa taşındı (uyluk 0.76, sartorius altı, inen genikülar arter yanı, iğne lateral→medial). Uygulamadaki USG çizimi ve metin zaten distal uyluk yaklaşımını gösteriyordu. Kaynak Manickam 2009 (doi 10.1097/AAP.0b013e3181bfbf84; sinir dizin ~12.7 cm proksimalinde, sartorius altında).
 - Diğer 11 alt ekstremite bloğunda USG iğne yönü ile 3B adımları uyumlu bulundu.
 - 3B Kaynaklar kutusu bilgi panelinin en üstünde açılır (önceden metnin sonunda açılıyor ve görünmüyordu).
