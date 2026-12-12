@@ -919,7 +919,7 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-lb.d{background:rgba(11,110,127,.9);border-color:#7fd3df}.a3d-lb.m{background:#a33;border-color:#f99}' +
   '.a3d-tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #26333a}.a3d-tb button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#eef3f5;font-size:14px}.a3d-tb button[aria-pressed=true]{background:#0B6E7F;border-color:#7fd3df}' +
   '.a3d-in{flex:1;overflow:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 16px)}.a3d-in h3{margin:14px 0 4px;font-size:15px;color:#9fe0ea}.a3d-in p{margin:0 0 6px}.a3d-in ol{margin:4px 0;padding-left:22px}.a3d-in li.on{color:#ffe680;font-weight:600}' +
-  '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-srcbox{border-top:1px solid #26333a;margin-top:10px}.a3d-srcbox[hidden]{display:none}.a3d-srcbox li{margin:0 0 6px}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
+  '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-srcbox{background:#14222a;border:1px solid #35505a;border-radius:10px;padding:2px 12px 6px;margin:0 0 10px}.a3d-srcbox h3{margin-top:8px}.a3d-srcbox li{margin:0 0 6px}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
   '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}.a3d-sp{display:flex;flex:0 0 52vh;min-height:0}.a3d-sp>.a3d-cv{flex:1 1 auto;min-width:0}.a3d-us{flex:0 0 40%;background:#000;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26333a;overflow:hidden}.a3d-us[hidden]{display:none}.a3d-sp>.a3d-cv{overflow:hidden}.a3d-us .fig{margin:0;padding:0;border:0;border-radius:0;background:#000}.a3d-us .ft{margin:4px 8px;font-size:13px;color:#cfe6ea}.a3d-us .ft::after{content:none!important}.a3d-us svg{cursor:default!important;pointer-events:none}.a3d-us .fc{display:none}.a3d-us svg{width:100%;height:auto;display:block}.a3d-us .us-n{margin:2px 8px 6px;font-size:12px;color:#9fb3ba}@media (max-width:700px){.a3d-sp.has-us{flex-direction:column;flex-basis:70vh}.a3d-us{flex:0 0 auto;max-height:30vh;border-left:0;border-top:1px solid #26333a}.a3d-us .us-n{display:none}.a3d-sp.has-us .a3d-cap{font-size:13px;line-height:1.35;max-height:4.2em;overflow:hidden}}';
 
 var ST = null; // açık görüntüleyici durumu
@@ -1286,12 +1286,17 @@ function build(S) {
   var ks = []; (spec.s || []).forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); (spec.sec || []).forEach(function (s) { s.s.forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); });
   if (ks.indexOf('lee') < 0) ks.push('lee');
   /* Kaynaklar ayrı düğmeyle açılır: yazılar kısa kalır, isteyen kaynakları aşağıda görür */
-  h += '<div class="a3d-srcbox" hidden><h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul></div><p class="src">' + disc + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>';
+  h = '<div class="a3d-srcbox" style="display:none"><h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul></div>' + h;
+  h += '<p class="src">' + disc + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>';
   info.innerHTML = h;
   var srcBox = info.querySelector('.a3d-srcbox');
-  btn((L === 'en' ? 'Sources' : 'Kaynaklar') + ' (' + ks.length + ')', function (b) {
-    var on = srcBox.hidden; srcBox.hidden = !on; b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (on) srcBox.scrollIntoView({ behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  /* Kutu bilgi panelinin en üstünde, düğmenin hemen altında açılır; uzun metnin sonuna kaydırmaya gerek kalmaz */
+  var srcLbl = function (on) { return on ? (L === 'en' ? 'Hide sources' : 'Kaynakları gizle') : (L === 'en' ? 'Sources' : 'Kaynaklar') + ' (' + ks.length + ')'; };
+  btn(srcLbl(false), function (b) {
+    var on = srcBox.style.display === 'none';
+    srcBox.style.display = on ? 'block' : 'none';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = srcLbl(on);
+    if (on) info.scrollTop = 0;
   }, false);
   var cap = null, pipBox = null, cam2 = new THREE.PerspectiveCamera(40, 1, 0.01, 5);
   if (S.kind === 'b') {
