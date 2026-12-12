@@ -382,6 +382,8 @@ function APP(D){
     NV=function(n){var r=Math.max(13,Math.round(n[0].length*3.4+6));return '<g class="pl-n'+(n[4]?' pl-s'+n[4]:'')+(n[5]?' pl-dp':'')+'"><path d="'+n[1]+'"/><circle cx="'+n[2]+'" cy="'+n[3]+'" r="'+r+'"/><text x="'+n[2]+'" y="'+(n[3]+4)+'" text-anchor="middle">'+n[0]+'</text></g>'},
     LA=function(a,o){return '<g class="pl-la">'+a.map(function(d,i){var p=typeof d==='string'?[d,o[0],o[1]]:d;return '<path class="pl-la'+(i+1)+'" style="transform-origin:'+p[1]+'px '+p[2]+'px" d="'+p[0]+'"/>'}).join('')+'</g>'},
     DOT=function(d){return '<g class="pl-n pl-s'+d[2]+'"><circle cx="'+d[0]+'" cy="'+d[1]+'" r="4"/></g>'},
+    /* Fasya planı boyunca uzanan şerit: orta çizgi ikinci derece eğri (p0,p1,p2), wu üst / wl alt yarı genişlik; uçlarda incelir */
+    BD=function(p,wu,wl){var A=[],Z=[];for(var i=0;i<=24;i++){var t=i/24,u=1-t,x=u*u*p[0]+2*u*t*p[2]+t*t*p[4],y=u*u*p[1]+2*u*t*p[3]+t*t*p[5],dx=2*u*(p[2]-p[0])+2*t*(p[4]-p[2]),dy=2*u*(p[3]-p[1])+2*t*(p[5]-p[3]),n=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/n,ny=dx/n,f=Math.max(.18,Math.pow(Math.sin(Math.PI*t),.6));A.push(R(x-nx*wu*f)+' '+R(y-ny*wu*f));Z.unshift(R(x+nx*wl*f)+' '+R(y+ny*wl*f))}return 'M'+A.join(' L')+' L'+Z.join(' L')+'Z'},
     SFX=' Şematik çizimdir. Büyütmek için çizime dokunun.',
     gen=function(c){
       var h='<rect x="0" y="0" width="420" height="240" fill="#C8553D" opacity=".16"/>'+(c.top||'')+LA(c.la,c.o)+c.nv.map(NV).join('')+c.nd.map(ND).join('')+
@@ -425,10 +427,10 @@ function APP(D){
       sg:QLS,sl:[V(73,258,280,3),V(72,254,284,4),V(71,250,290,5)],so:[73,268],snd:[[330,246,78,262]],
       fc:QLFC+'QL2’de LA quadratus lumborumun arka yüzü ile erector spinae arasına, torakolomber fasya boyunca verilir. Gönüllü MR çalışmasında paravertebral alana T10–T12 düzeyinde ulaştı; duyusal kayıp alt ve yan karındaydı, üst karına ve orta hatta uzanmadı. T9 değişkendir.',
       src:[['Tamura 2019',D+'10.1007/s00540-018-2578-5'],['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524']]};
-    C.ql3={t:'QL3',top:QLTOP,nv:fl([3,2,2,1,2]),la:[B(80,170,22,30,30,26),B(80,150,30,50,90,56),B(80,120,36,60,118,120)],o:[80,170],nd:[[0,190,78,172]],
+    C.ql3={t:'QL3',top:QLTOP+LN(100,30,100,232,'pl-fs pl-dsh')+T(104,236,'QL–psoas planı'),nv:fl([3,2,2,1,1]),la:[BD([100,206,101,180,100,146],7,9),BD([100,228,102,150,98,62],9,13),BD([100,234,104,130,96,4],11,20)],o:[100,180],nd:[[0,198,98,182]],
       sg:QLS,sl:[L(90,130,282,2.5),L(76,140,282,3.5),L(60,150,283,4)],so:[100,282],snd:[[10,246,100,280]],
-      fc:QLFC+'QL3’te LA quadratus lumborum ile psoas arasına verilir; arkuat ligamanların arkasından kraniale, torasik paravertebral alana ve lomber pleksusa doğru yayılabilir. Önce T12, sonra T10, T11 ve L1 tutulur; T9 ve lomber pleksus tutulumu değişkendir.',
-      src:[['Dam 2017',D+'10.1213/ANE.0000000000001922'],['Adhikary 2017',D+'10.1111/anae.13647']]};
+      fc:QLFC+'QL3’te (transmüsküler; transvers probla “shamrock” görüntüsü) LA quadratus lumborum ile psoas majör arasındaki fasya planına verilir ve bu plan boyunca QL’nin ön yüzünde kraniokaudal ince bir tabaka olarak yayılır. Önce T12 ve L1 (subkostal, iliohipogastrik, ilioinguinal), sonra arkuat ligamanların arkasından kraniale, torasik paravertebral alana ilerleyerek T10–T11 tutulur; T9 değişkendir. Kadavrada lateralde transversalis fasyanın önüne de yayıldı; lomber pleksus tutulumu çalışmalar arasında çelişkilidir.',
+      src:[['Dam 2017',D+'10.1213/ANE.0000000000001922'],['Sondekoppam 2018',D+'10.1007/s12630-017-1021-y'],['Adhikary 2017',D+'10.1111/anae.13647']]};
     var PFC='Önden görünüm, kranial üstte, lateral (aksilla) sağda; altta 3. kaburga düzeyinde kesit (LPS ve MPS: lateral ve medial pektoral sinir). ';
     C.pecs1={t:'PECS I',top:PEC,nv:PECN([1,2,0,0,0,0,0]),la:[B(226,98,26,32,22,24),B(236,104,50,60,50,66),B(240,104,80,58,84,100)],o:[226,98],nd:[[300,0,228,94]],
       sg:PECS,sl:[L(200,260,262,3),L(160,300,262,4),L(140,330,262,4)],so:[226,262],sdot:[[214,262,1]],snd:[[300,246,228,261]],
@@ -466,11 +468,11 @@ function APP(D){
       sl:[L(130,232,267.5,2.5),L(70,282,267.5,3.5),L(56,296,267.5,4)],so:[160,267],sdot:[[264,268,1],[84,268,2]],snd:[[20,246,156,266]],
       fc:'Önden görünüm, kranial üstte, lateral solda; altta inguinal kıvrım düzeyinde kesit (Fem: femoral sinir, LFKS: lateral femoral kutanöz sinir, Obt: obturator sinir, FA ve FV: femoral arter ve ven). LA lateral üçte birde fasya iliakanın altına, iliopsoas üzerine verilir ve bu plan boyunca mediale (femoral sinir) ve laterale (LFKS) yayılır. Femoral sinir tutarlı, LFKS çoğunlukla tutulur; obturator sinire yayılım nadirdir, üç sinirin birlikte bloğu yaklaşık %30’dur.',
       src:[['Vermeylen 2019',D+'10.1136/rapm-2018-100092']]};
-    C.tfpb={t:'Transversalis fasya planı',top:FLK,nv:fl([0,0,3,2,1]),la:[B(112,200,26,40,22,24),B(112,190,40,90,50,40),B(112,180,50,130,80,56)],o:[112,200],nd:[[340,214,116,200]],
+    C.tfpb={t:'Transversalis fasya planı',top:FLK+LN(96,24,96,226,'pl-fs pl-dsh')+T(14,118,'QL lateral kenarı'),nv:fl([0,0,3,2,1]),la:[BD([112,220,113,200,112,182],8,7),BD([110,226,112,190,108,144],11,9),BD([108,230,112,170,104,100],13,10)],o:[112,204],nd:[[340,214,114,204]],
       sg:RC(0,250,420,8)+RC(0,260,420,10)+RC(0,272,420,10)+LN(0,285,420,285)+T(300,257,'dış oblik')+T(300,268,'iç oblik')+T(300,280,'transversus abdominis')+T(8,296,'transversalis fasya'),
-      sl:[L(90,150,283.5,2.5),L(70,214,283.5,3.5),L(60,300,283.5,4)],so:[112,283],snd:[[330,246,116,282]],
-      fc:'Yandan görünüm, kranial üstte, anterior sağda; altta iliak kristanın üstünde kesit. LA transversus abdominis ile transversalis fasya arasına, TA aponevrozunun arka kısmına verilir; önce L1 (iliohipogastrik ve ilioinguinal), sonra T12 tutulur; T11 değişkendir. Etki alt karın ve kasıkla sınırlıdır.',
-      src:[['Hebbard 2009',D+'10.1007/s12630-009-9110-1']]};
+      sl:[L(84,140,283.5,2.5),L(64,184,283.5,3.5),L(44,236,283.5,4)],so:[112,283],snd:[[330,246,116,282]],
+      fc:'Yandan görünüm, kranial üstte, anterior sağda; altta iliak kristanın üstünde kesit. LA transversus abdominisin arka ucunda, TA ile transversalis fasya arasına verilir. Transversalis fasya QL’nin lateral kenarında TA kılıfından ayrılıp QL’nin önünden devam eder; T12 ve L1 sinirleri bu dar üçgende seyreder. LA bu fasya boyunca arkaya ve kraniokaudal yönde ince tabaka halinde yayılır: önce L1 (iliohipogastrik ve ilioinguinal), sonra T12 tutulur; T11 değişkendir. Etki alt karın ve kasıkla sınırlıdır.',
+      src:[['Hebbard 2009',D+'10.1007/s12630-009-9110-1'],['Vasques 2019',D+'10.23736/S0375-9393.18.12479-5']]};
     C.eoi={t:'EOI',top:BL('M20 200 Q200 150 420 110')+T(24,190,'Kosta kenarı')+'<line x1="330" y1="0" x2="330" y2="240" class="pl-mx"/>'+T(250,238,'ön aksiller hat'),
       nv:['T6','T7','T8','T9','T10','T11'].map(function(l,i){return [l,H(386,70,20+38*i,34),400,20+38*i,[1,1,2,2,3,0][i]]}),
       la:[B(260,34,30,40,24,40),B(256,60,60,70,40,96),B(256,70,90,100,56,150)],o:[260,34],nd:[[290,0,262,30]],
@@ -486,12 +488,12 @@ function APP(D){
       fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T5–T6 düzeyinde kesit. LA skapulanın medial kenarında rhomboid major ile interkostal kaslar arasına verilir; bu plan boyunca kraniokaudal ve skapulanın altından laterale yayılır. Önce T5–T6, sonra T4 ve T7; T3 ve T8–T9 değişkendir. Gönüllü duyu haritası yoktur; kanıt olgu serilerine dayanır.',
       src:[['Elsharkawy 2016',D+'10.1111/anae.13498']]};
     C.mtapa={t:'M-TAPA',top:BL('M40 40 Q220 60 400 170')+T(44,30,'kosta kıkırdağı'),
-      nv:['T7','T8','T9','T10','T11'].map(function(l,i){return [l,H(386,70,20+42*i,50),400,20+42*i,[3,2,1,2,3][i]]}),
-      la:[B(310,124,28,34,22,26),B(300,118,80,60,62,64),B(280,116,140,100,100,104)],o:[310,124],nd:[[420,190,312,126]],
+      nv:['T7','T8','T9','T10','T11'].map(function(l,i){return [l,H(386,70,20+42*i,50),400,20+42*i,[0,3,2,1,2][i]]}),
+      la:[[BD([330.2, 143.7, 360.0, 159.1, 389.9, 176.9],9,9),356,160],[BD([248.8, 109.5, 324.4, 139.8, 400.0, 186.0],14,30),356,160],[BD([169.6, 84.1, 284.8, 117.6, 400.0, 188.0],16,34),356,160]],o:[356,160],nd:[[420,214,358,162]],
       sg:RC(0,254,420,12,'pl-bn')+RC(0,270,420,12)+T(8,263,'kosta kıkırdağı')+T(8,279,'transversus abdominis'),
-      sl:[L(270,340,268,2.5),L(200,370,268,3.5),L(120,410,268,4)],so:[310,268],snd:[[418,292,314,268]],
-      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 10. kosta kıkırdağı düzeyinde kesit. LA kosta kıkırdağının alt yüzü ile transversus abdominis arasına verilir; kıkırdağın altından kraniale ve TAP planına yayılır. Önce T9, sonra T8 ve T10; T7 ve T11 değişkendir. Ön karında T7–T11, yan karında T8–T10 tutulur.',
-      src:[['Tanaka 2024',D+'10.1186/s12871-024-02878-y']]};
+      sl:[L(310,370,268,2.5),L(240,400,268,3.5),L(160,418,268,4)],so:[340,268],snd:[[418,292,344,268]],
+      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 10. kosta kıkırdağı düzeyinde kesit. LA kosta kıkırdağının alt yüzü (perikondriyum) ile transversus abdominis arasına verilir ve bu plan boyunca kosta kenarını izleyerek medial ve laterale, oradan TAP planına doğru ince tabaka halinde yayılır. Önce T10, sonra T9 ve T11; T8 değişkendir (kadavrada yaklaşık dörtte bir), T7’ye ulaşmaz. Kadavrada göğüs kafesi içindeki interkostal aralığa yayılım görülmedi.',
+      src:[['Sawada 2023',D+'10.1136/rapm-2022-104275'],['Tanaka 2022',D+'10.1186/s12871-022-01652-2'],['Tanaka 2024',D+'10.1186/s12871-024-02878-y']]};
     C.tlip={t:'TLIP',top:LN(50,2,50,240,'pl-mx')+T(54,12,'orta hat')+[40,90,140,190].map(function(y){return RC(42,y-24,16,12,'pl-bn')}).join('')+LN(150,0,150,226,'pl-fs pl-dsh')+T(64,236,'multifidus')+T(160,236,'longissimus'),
       nv:['L1','L2','L3','L4'].map(function(l,i){return [l,H(64,330,40+50*i,40),24,40+50*i,[3,2,1,2][i]]}),
       la:[B(150,140,26,30,30,30),B(150,128,40,50,76,74),B(150,120,60,70,110,90)],o:[150,140],nd:[[330,150,154,140]],
