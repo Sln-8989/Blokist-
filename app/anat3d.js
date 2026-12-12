@@ -1271,8 +1271,8 @@ function build(S) {
         function att(g, m) { if (!m) return; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); layG.push(g); }
         function seg(test) { return meshes.filter(function (m) { var pt = m.userData.pt; if (!pt || pt.side !== sdL) return false; m.geometry.computeBoundingBox(); var cy = (m.geometry.boundingBox.min.y + m.geometry.boundingBox.max.y) / 2; return test(pt, cy); })[0]; }
         function addSpr(stages, attachFn) { if (!stages) return; S.spr = stages.map(function (o) { var arr = attachFn(o); arr.forEach(function (g) { g.visible = false; layG.push(g); }); return arr; }); }
-        if (LREG === 'abd' || /^(spine|lpb|shp|neck|plexus)$/.test(LREG)) import('./atlas3d.js').then(function (mod) { var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG); body.add(g); layG.push(g);
-          addSpr(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
+        if (LREG === 'abd' || /^(spine|lpb|shp|neck|plexus)$/.test(LREG)) import('./atlas3d.js').then(function (mod) { var armW = spec.armUp && !spec.armFlex ? { s: spec.armUp } : null; /* ccb/icb: pleksus kolla birlikte */ var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG, armW); body.add(g); layG.push(g);
+          addSpr(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
         else import('./atlas-limb.js').then(function (mod) {
           var o = mod.buildInBody(LREG, sdL, limbPt, segDef); if (!o) return;
           var mU = LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 1.2; }) : seg(function (pt, cy) { return pt.leg === 'thigh' && cy > 0.6; });

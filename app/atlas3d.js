@@ -222,7 +222,16 @@ function abdLayers(grp, pick) {
 /* ---------- Derin yapılar (3B blok görünümünde gövde içi katman): omurga/nöraksiyel, lomber pleksus, süperior hipogastrik pleksus, boyun (stellat ganglion) ----------
    Gövde koordinatları: x + hastanın solu, z + ön, y yükseklik. Vertebra düzeyleri anat3d DP haritasıyla uyumlu (T12 ≈ 1.19, L1 ≈ 1.16, L4 ≈ 1.06, S1 ≈ 0.985).
    Standart anatomi (Gray's Anatomy for Students); şematik boyutlar. */
-export function buildDeepLayers(kind) {
+/* Kol abdüksiyonu (anat3d: omuz pivotu x 0.19·s, y 1.43; rotation.z 1.45·s). Pleksus modelinde korakoidin distali (aksilla) kolla birlikte döner;
+   korakoid düzeyinde arter ve kordlar yer değiştirmez ama 7 mm yüzeyelleşir (Ruíz 2009, 10.1213/ane.0b013e31818c94da; Wang 2007). */
+function ssm(a, b, x) { var u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); }
+export function armWarp(v, arm, nv) {
+  if (!arm || !arm.s || Math.sign(v.x) !== arm.s) return v;
+  var d = Math.abs(v.x); if (nv) v.z += 0.007 * ssm(0.11, 0.15, d);
+  var w = ssm(0.165, 0.19, d); if (w > 0) { var th = w * 1.45 * arm.s, c = Math.cos(th), sn = Math.sin(th), px = 0.19 * arm.s, py = 1.43, dx = v.x - px, dy = v.y - py; v.x = px + dx * c - dy * sn; v.y = py + dx * sn + dy * c; }
+  return v;
+}
+export function buildDeepLayers(kind, arm) {
   var root = new THREE.Group();
   function M(c, op) { return stdMat(c, op == null ? 1 : op, { transparent: op != null, depthWrite: op == null }); }
   function tube(pts, r, c, op) { var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(10, pts.length * 6), r, 8, false), M(c, op)); root.add(m); return m; }
@@ -257,8 +266,8 @@ export function buildDeepLayers(kind) {
     }
     /* Brakiyal pleksus ve omuz: sağ taraf koordinatlarıyla yazılır (x < 0), sol için aynalanır. Kord dizilimi Sala-Blanch 2016; köşe cebi Tran 2011. */
     [-1, 1].forEach(function (sd) {
-      function R(x, y, z) { return V(-sd * x, y, z); }
-      function T(pts, r, c, op) { return tube(pts.map(function (q) { return R(q[0], q[1], q[2]); }), r, c, op); }
+      function R(x, y, z, c) { return armWarp(V(-sd * x, y, z), arm, c === NRV || c === ART || c === VEN); }   /* kol abdüksiyondaysa aksilla kolla döner */
+      function T(pts, r, c, op) { return tube(pts.map(function (q) { return R(q[0], q[1], q[2], c); }), r, c, op); }
       T([[-0.018, 1.545, 0.002], [-0.03, 1.49, 0.012], [-0.045, 1.445, 0.026]], 0.0058, MUS);                 /* anterior skalen */
       T([[-0.022, 1.545, -0.018], [-0.04, 1.49, -0.014], [-0.062, 1.44, -0.004]], 0.008, MUS);                /* orta skalen */
       T([[-0.025, 1.535, 0.011], [-0.03, 1.49, 0.019], [-0.04, 1.455, 0.03]], 0.0011, NRV);                   /* frenik sinir (anterior skalen önünde) */
@@ -335,7 +344,7 @@ function surfPatch(y0, y1, th0, th1, off, sd) {
   var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   var m = new THREE.Mesh(g, laMat()); m.renderOrder = 6; return m;
 }
-export function buildSpread(kind, key, side, yc0) {
+export function buildSpread(kind, key, side, yc0, arm) {
   var N = 6, st = [];
   function zb(y) { return -0.30 * tp(y)[1]; } function zc(y) { return zb(y) - 0.03; }
   function tubeS(pts, r) { var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 10, false), laMat()); m.renderOrder = 6; return m; }
@@ -349,7 +358,7 @@ export function buildSpread(kind, key, side, yc0) {
     else if (kind === 'lpb') { var x3 = (side || -1) * 0.034; g.add(ell(V(x3, 1.09, zb(1.09) - 0.004), 0.011, 0.012 + 0.035 * f, 0.011)); }     /* psoas arka kısmında pleksus çevresi */
     else if (kind === 'shp') { g.add(ell(V(0.004, 1.0, zb(1.0) + 0.025), 0.006 + 0.02 * f, 0.006 + 0.035 * f, 0.0035)); }                  /* L5–S1 önünde, retroperitoneal */
     else if (kind === 'plexus') { var q = -(side || -1), P = { isb: [[-0.033, 1.5, -0.002, 0.008, 0.02, 0.008]], scb: [[-0.087, 1.457, 0.037, 0.013, 0.008, 0.012], [-0.078, 1.448, 0.027, 0.006, 0.005, 0.006]], ccb: [[-0.106, 1.427, 0.053, 0.01, 0.007, 0.009]], icb: [[-0.15, 1.396, 0.024, 0.013, 0.011, 0.009]], ssna: [[-0.115, 1.465, 0.022, 0.008, 0.006, 0.008]], ssn: [[-0.12, 1.432, -0.07, 0.026, 0.012, 0.004]], axn: [[-0.19, 1.385, -0.034, 0.009, 0.008, 0.008]] }[key] || [];
-      P.forEach(function (e) { g.add(ell(V(q * e[0], e[1], e[2]), e[3] * (0.35 + 0.65 * f), e[4] * (0.35 + 0.65 * f), e[5] * (0.35 + 0.65 * f))); }); }
+      P.forEach(function (e) { g.add(ell(armWarp(V(q * e[0], e[1], e[2]), arm, 1), e[3] * (0.35 + 0.65 * f), e[4] * (0.35 + 0.65 * f), e[5] * (0.35 + 0.65 * f))); }); }
     else if (kind === 'neck') { var x5 = (side || -1) * 0.012; g.add(ell(V(x5, 1.505 - 0.022 * f, 0.007), 0.006, 0.01 + 0.03 * f, 0.0035)); } /* prevertebral fasya altında, longus colli önünde kaudale (stellat ganglion) */
     st.push(g);
   }

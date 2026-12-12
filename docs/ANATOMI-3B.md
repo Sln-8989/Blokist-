@@ -357,7 +357,7 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Boyun modeli (C6–T1, longus colli, karotis, İJV, tiroid, trakea, özofagus, SKM) + iki tarafta: anterior/orta skalen, frenik sinir (ASK önünde), 1. kaburga, plevra kubbesi, klavikula, subklavius, pektoralis majör/minör, korakoid, humerus başı, skapula (supraspinöz fossa), spina–akromiyon, supraspinatus, subklavyen→aksiller arter ve ven.
 - Pleksus üç yol olarak: C5–C6 → üst gövde → lateral kord; C7 → orta gövde → posterior kord; C8–T1 → alt gövde → medial kord. İnterskalende kökler skalenler arasında üst üste; supraklavikülerde arterin lateralinde küme, alt gövde arter–kaburga köşesinde; kostoklavikülerde arterin lateralinde LC yüzeyel, MC onun derininde, PC en lateralde (Sala-Blanch 2016); infraklavikülerde arterin çevresinde. Supraskapular sinir (üst gövde → omohyoid altı → çentik → fossa) ve aksiller sinir (posterior kord → kuadrilateral aralık).
 - LAYK: isb, scb, ccb, icb, ssn, ssna, axn → 'plexus'. LA yayılımı: isb kökler çevresi; scb küme + köşe cebi; ccb kord kümesi; icb arterin arkası; ssna omohyoid altı; ssn fossa tabanı; axn kuadrilateral aralık.
-- Not: ccb/icb'de kol abdüksiyondadır; model gövdeye bağlı olduğundan aksilla distali kolla birlikte dönmez.
+- Not: ccb/icb'de kol abdüksiyondadır; 2026-12-12'den beri aksilla distali kolla birlikte döner (aşağıdaki "pleksus kolla birlikte" bölümü).
 
 ## 2026-12-12 · Renk ve malzeme standardı
 
@@ -445,4 +445,11 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - Gövde duvarı atlası (20 blok) açılmıyordu: `fibLines` `abdLayers` içinde tanımlı, `buildAtlas` içinde kullanılıyordu. Artık `abdLayers` döndürüyor.
 - Prob animasyonunda "Atlas katmanları": diz ve dirsekte üst ve alt parçalar arasındaki boşluk en çok 0,3 cm (17 ekstremite bloğu). Gövde, kalça, omurga ve boyun katmanlarında gövde dışına taşan parça yok.
 - Pleksus katmanında skapula (supraspinöz fossa) ters açıyla döndürülmüştü; lateral ucu arkaya kıvrılıp omuzdan 4,4 cm dışarı taşıyordu. Dönüş yönü düzeltildi (lateral uç öne, toraks eğimine uyar), fossa 2 cm öne alındı, supraspinatus fossanın arkasına kondu; SSN yayılımı ve supraskapular sinir fossa tabanına çekildi. Taşma 1,2 %'den 0,4 %'e indi.
-- Bilinen sınır: ccb ve icb'de kol kaldırılmışken pleksus katmanı kola eşlik etmez.
+- Bilinen sınır (2026-12-12'de giderildi): ccb ve icb'de kol kaldırılmışken pleksus katmanı kola eşlik etmiyordu.
+
+## 2026-12-12 · ccb/icb: pleksus kolla birlikte
+- `atlas3d.js` `armWarp(v, arm, nv)`: `anat3d.js` kolu kaldırdığında (spec.armUp, armFlex yok) pleksus katmanı ve LA yayılımı aynı omuz pivotu çevresinde (x 0,19·s, y 1,43; rotation.z 1,45·s) döner. Ağırlık yumuşak geçişlidir: korakoid düzeyinde (|x| ≤ 0,165) 0, humerus başı ve aksillada (|x| ≥ 0,19) 1. Böylece aksiller arter, ven, kordların distal ucu, humerus başı ve pektoral kasların lateral uçları kolla gider; kostoklaviküler kordlar ve korakoid yerinde kalır.
+- Sinir, arter, ven ve LA infraklaviküler düzeyde (|x| 0,11→0,15) 7 mm yüzeyelleşir: 90° abdüksiyonda arter–cilt mesafesi 32'den 25 mm'ye iner, korakoid ve plevraya göre konumu değişmez (Ruíz 2009, 10.1213/ane.0b013e31818c94da); pleksus cilde yaklaşır, plevradan uzaklaşır (Wang 2007, Acta Anaesthesiol Taiwan, PMID 17424754). Klavikula sefalade yer değiştirir ve kostoklaviküler aralık daralır (Zaragoza-Lemus 2015, 10.1016/j.circir.2015.04.018; LaBan 2011, 10.1097/PHM.0b013e31821a70ff); klavikula modeli bu turda değişmedi.
+- `buildDeepLayers(kind, arm)` ve `buildSpread(kind, key, side, yc0, arm)` isteğe bağlı `arm = { s: armUp }` alır; yalnız kolu kalkık taraf etkilenir. isb, scb, ssn, ssna, axn değişmez.
+- Sayısal denetim: icb LA (-0,150; 1,396; 0,024→0,031), kord ucu (-0,19; 1,378)→(-0,242; 1,424), humerus başı (-0,200; 1,429); korakoid, ccb LA ve karşı taraf değişmedi.
+
