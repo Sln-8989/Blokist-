@@ -185,7 +185,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 | PVB | Yüzüstü, T4 parasagital | Kranial→kaudal | Arka T3–T6 / ön orta hatta kadar T2–T7; %30 karşı taraf | Pangthipampai 2025 |
 | RIB | Yüzüstü, skapula medial kenarı T5–6 | Kranial→kaudal | Arka göğüs / lateral değişken (fasya) | Elsharkawy 2016 |
 | SPSIP | Yüzüstü, 2.–3. kaburga | Kaudal→kranial | C3–C4 + T2–T10, arkada yoğun | Tulgar 2023 |
-| M-TAPA | Sırtüstü, 10. kosta kıkırdağı, iki taraflı | Kranial→kaudal | Ön T7–T11 / lateral T8–T10 | Tanaka 2024 |
+| M-TAPA | Sırtüstü, 10. kosta kıkırdağı, iki taraflı | Kaudal→kranial (sefalad; USG çizimiyle aynı) | Ön T7–T11 / lateral T8–T10 | Tanaka 2022, Tanaka 2024 |
 | EOI | Sırtüstü, 6. kaburga ön aksiller hat | Kranial→kaudal | T6–T10 (orta hatta T6–T9) | Elsharkawy 2021 |
 | RIFPB | Sırtüstü, 7.–8. kıkırdak, iki taraflı | Kranial→kaudal | Alt sternum T6–T9 | Tulgar 2023 (mektup) |
 | RSB | Sırtüstü, umbilikus, iki taraflı | Lateral→medial | Orta hat T9–T11 | Lee 2008 |

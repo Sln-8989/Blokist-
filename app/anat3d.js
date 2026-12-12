@@ -33,6 +33,7 @@ var SRC = {
   pangth: { a: 'Pangthipampai P ve ark. J Clin Anesth 2025;101:111718', d: '10.1016/j.jclinane.2024.111718' },
   elsh16: { a: 'Elsharkawy H ve ark. Anaesthesia 2016;71:856-7', d: '10.1111/anae.13498' },
   tulgar23: { a: 'Tulgar S ve ark. Cureus 2023;15:e34582', d: '10.7759/cureus.34582' },
+  tanaka22: { a: 'Tanaka N ve ark. BMC Anesthesiol 2022;22:107', d: '10.1186/s12871-022-01652-2' },
   tanaka24: { a: 'Tanaka N ve ark. BMC Anesthesiol 2024;24:478', d: '10.1186/s12871-024-02878-y' },
   elsh21: { a: 'Elsharkawy H ve ark. Pain Med 2021;22:2436-42', d: '10.1093/pm/pnab296' },
   tulgar23b: { a: 'Tulgar S ve ark. J Clin Anesth 2023;89:111163', d: '10.1016/j.jclinane.2023.111163' },
@@ -550,13 +551,13 @@ var BLK = {
   },
   mtapa: {
     t: { tr: 'M-TAPA – prob yerleşimi', en: 'M-TAPA – probe placement' },
-    pose: 'supine', y: 1.15, th: -38, ax: 'sag', nd: 1, side: 0, cam: [-0.4, 0.85, 0.3],
+    pose: 'supine', y: 1.15, th: -38, ax: 'sag', nd: -1, side: 0, cam: [-0.4, 0.85, 0.3],
     lm: [{ y: 1.17, th: -30, n: { tr: '10. kosta kıkırdağı (kosta kenarı)', en: '10th costal cartilage (costal margin)' } }, { y: 1.20, th: 0, n: { tr: 'Ksifoid', en: 'Xiphoid' } }],
-    steps: { tr: ['Hasta sırtüstü; blok her iki tarafa yapılır.', 'Kosta kenarında 10. kosta kıkırdağı belirlenir.', 'Lineer prob kıkırdağın alt kenarında sagital konur; kıkırdak, transversus abdominis ve kıkırdağın alt yüzü görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik kıkırdağın alt yüzüne, transversus abdominis ile arasına verilir.'], en: ['Patient supine; the block is done on both sides.', 'Identify the 10th costal cartilage at the costal margin.', 'Place a linear probe sagittally at the lower border of the cartilage; the cartilage, transversus abdominis and the undersurface of the cartilage are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given on the undersurface of the cartilage, between it and transversus abdominis.'] },
+    steps: { tr: ['Hasta sırtüstü; blok her iki tarafa yapılır.', 'Kosta kenarında 10. kosta kıkırdağı belirlenir.', 'Lineer prob kıkırdağın alt kenarında sagital konur; kıkırdak, transversus abdominis ve kıkırdağın alt yüzü görülür.', 'İğne in-plane kaudalden kraniale (sefalad); lokal anestezik kıkırdağın alt yüzüne, transversus abdominis ile arasına verilir.'], en: ['Patient supine; the block is done on both sides.', 'Identify the 10th costal cartilage at the costal margin.', 'Place a linear probe sagittally at the lower border of the cartilage; the cartilage, transversus abdominis and the undersurface of the cartilage are seen.', 'Needle in-plane caudal to cranial (cephalad); local anaesthetic is given on the undersurface of the cartilage, between it and transversus abdominis.'] },
     eff: { hi: range('T7', 'T11'), area: AR({ bil: 1, a0: -95, a1: 0.5, d0: -40, d1: 0.5, w: 0.5 }),
       d: { tr: 'Ağırlıkla T7–T11 ön kutanöz dallar (koyu, iki taraflı); T8–T10 lateral kutanöz dallar daha az tutarlıdır (açık).', en: 'Mainly the T7–T11 anterior cutaneous branches (dark, bilateral); the T8–T10 lateral cutaneous branches are less consistent (light).' },
       m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
-    s: ['tanaka24']
+    s: ['tanaka22', 'tanaka24']
   },
   eoi: {
     t: { tr: 'EOI bloğu – prob yerleşimi', en: 'EOI block – probe placement' },
@@ -918,7 +919,7 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-lb.d{background:rgba(11,110,127,.9);border-color:#7fd3df}.a3d-lb.m{background:#a33;border-color:#f99}' +
   '.a3d-tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #26333a}.a3d-tb button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#eef3f5;font-size:14px}.a3d-tb button[aria-pressed=true]{background:#0B6E7F;border-color:#7fd3df}' +
   '.a3d-in{flex:1;overflow:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 16px)}.a3d-in h3{margin:14px 0 4px;font-size:15px;color:#9fe0ea}.a3d-in p{margin:0 0 6px}.a3d-in ol{margin:4px 0;padding-left:22px}.a3d-in li.on{color:#ffe680;font-weight:600}' +
-  '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
+  '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-srcbox{border-top:1px solid #26333a;margin-top:10px}.a3d-srcbox[hidden]{display:none}.a3d-srcbox li{margin:0 0 6px}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
   '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}.a3d-sp{display:flex;flex:0 0 52vh;min-height:0}.a3d-sp>.a3d-cv{flex:1 1 auto;min-width:0}.a3d-us{flex:0 0 40%;background:#000;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26333a;overflow:hidden}.a3d-us[hidden]{display:none}.a3d-sp>.a3d-cv{overflow:hidden}.a3d-us .fig{margin:0;padding:0;border:0;border-radius:0;background:#000}.a3d-us .ft{margin:4px 8px;font-size:13px;color:#cfe6ea}.a3d-us .ft::after{content:none!important}.a3d-us svg{cursor:default!important;pointer-events:none}.a3d-us .fc{display:none}.a3d-us svg{width:100%;height:auto;display:block}.a3d-us .us-n{margin:2px 8px 6px;font-size:12px;color:#9fb3ba}@media (max-width:700px){.a3d-sp.has-us{flex-direction:column;flex-basis:70vh}.a3d-us{flex:0 0 auto;max-height:30vh;border-left:0;border-top:1px solid #26333a}.a3d-us .us-n{display:none}.a3d-sp.has-us .a3d-cap{font-size:13px;line-height:1.35;max-height:4.2em;overflow:hidden}}';
 
 var ST = null; // açık görüntüleyici durumu
@@ -1284,8 +1285,14 @@ function build(S) {
   }
   var ks = []; (spec.s || []).forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); (spec.sec || []).forEach(function (s) { s.s.forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); });
   if (ks.indexOf('lee') < 0) ks.push('lee');
-  h += '<h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul><p class="src">' + disc + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>';
+  /* Kaynaklar ayrı düğmeyle açılır: yazılar kısa kalır, isteyen kaynakları aşağıda görür */
+  h += '<div class="a3d-srcbox" hidden><h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul></div><p class="src">' + disc + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>';
   info.innerHTML = h;
+  var srcBox = info.querySelector('.a3d-srcbox');
+  btn((L === 'en' ? 'Sources' : 'Kaynaklar') + ' (' + ks.length + ')', function (b) {
+    var on = srcBox.hidden; srcBox.hidden = !on; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) srcBox.scrollIntoView({ behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  }, false);
   var cap = null, pipBox = null, cam2 = new THREE.PerspectiveCamera(40, 1, 0.01, 5);
   if (S.kind === 'b') {
     cap = document.createElement('div'); cap.className = 'a3d-cap'; cap.setAttribute('aria-live', 'polite'); cv.appendChild(cap);
