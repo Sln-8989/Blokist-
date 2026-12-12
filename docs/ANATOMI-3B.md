@@ -433,3 +433,10 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - Yalnızca `neck` modeline: 1. kosta, subklavyen arter ve yarı saydam plevra kubbesi (ganglionun altında ve önünde).
 - `sgb` adımları (TR/EN) yeniden yazıldı: baş karşı tarafa, Doppler ile vertebral ve inferior tiroid arterleri, iğne IJV ve karotisin arkasından, 5 mL LA C4–T1 yayılır. Kaynaklar: `gofeld09`, `narouze14`, `bhatia12` (C6'da özofagus %50 trakea lateralinde), `siegent12`, `samrid24`.
 - USG `CZ.sgb` zaten tiroidi medial-yüzeyel, karotisi lateralde gösteriyordu; değişmedi.
+
+## 2026-12-12 · Nöraksiyel (spinal, epidural) prob–iğne konumu literatürle düzeltildi (dal `noraksiyel-iğne`)
+- Kaynaklar: Karmakar 2009 (10.1093/bja/aep079; gerçek zamanlı paramedian epidural, iğne in-plane, salinle direnç kaybı), Conroy 2013 (10.1155/2013/525818; konveks prob paramedian sagital, 10–15° mediale eğik; iğne probun kaudal ucundan in-plane, interlaminar aralığa; cilt girişi prob izinin dışında), Chin 2011 (10.1097/ALN.0b013e31821a8ad4; rutinde ön tarama + işaretleme, gerçek zamanlı değil).
+- Yön (kaudal → sefale, paramedian, hafif mediale) zaten doğruydu. Düzeltilenler:
+  - 2B/USG: iğne çizgisi kaudal lamina köşesini kesiyordu; giriş noktası mediale alındı (spinal `nd:[226,30,139,160]`, epidural `nd:[237,30,152,134]`), çizgi laminanın üstünden geçer.
+  - 3B: uç 1,8 cm derinde, kas içinde ve ~33° yatıktı. `spec.nt = [uç y, z ofseti, cilt giriş y]` eklendi: spinal uç L3–4'te BOS içinde (y 1.0933), epidural uç L2–3'te ligamentum flavum/epidural aralıkta (y 1.1218); açı ~50° ve ~44°, lamina ve spinöz çıkıntılara çarpmaz.
+  - Metinler: "gerçek zamanlı değil" ifadesi 3B ile çelişiyordu; artık iki yöntem ayrı anlatılır (rutinde ön tarama; gerçek zamanlı yöntemde iğne probun kaudal ucundan in-plane). Prob eğimi (10–15° mediale) eklendi. EN çevirileri eklendi.

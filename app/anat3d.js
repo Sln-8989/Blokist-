@@ -42,6 +42,7 @@ var SRC = {
   chin11r: { a: 'Chin KJ, Karmakar MK, Peng P. Anesthesiology 2011;114:1459-85', d: '10.1097/ALN.0b013e318210f9f8' },
   broad00: { a: 'Broadbent CR ve ark. Anaesthesia 2000;55:1122-6', d: '10.1046/j.1365-2044.2000.01547-4.x' },
   karmak09: { a: 'Karmakar MK ve ark. Br J Anaesth 2009;102:845-54', d: '10.1093/bja/aep079' },
+  conroy13: { a: 'Conroy PH ve ark. Anesthesiol Res Pract 2013;2013:525818', d: '10.1155/2013/525818' },
   krediet15: { a: 'Krediet AC ve ark. Anesthesiology 2015;123:459-74', d: '10.1097/ALN.0000000000000747' },
   ahisk17: { a: 'Ahiskalioglu A ve ark. Can J Anaesth 2017;64:775-6', d: '10.1007/s12630-017-0851-y' },
   strid17: { a: 'Strid JMC ve ark. Br J Anaesth 2017;118:430-8', d: '10.1093/bja/aew464' },
@@ -660,25 +661,25 @@ var BLK = {
   },
   epidural: {
     t: { tr: 'Lomber epidural – prob yerleşimi', en: 'Lumbar epidural – probe placement' },
-    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.115, th: -172, ax: 'sag', nd: -1, side: 0, labTh: -100, cam: [-0.5, 0.8, 0.2],
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.130, th: -172, ax: 'sag', nd: -1, nt: [1.1218, -0.009, 1.098], side: 0, labTh: -100, cam: [-0.5, 0.8, 0.2],
     lm: [{ y: 1.06, th: -125, n: { tr: 'İliak krista (L4, Tuffier hattı)', en: 'Iliac crest (L4, Tuffier line)' } }, { y: 1.10, th: 180, n: { tr: 'L3 spinöz çıkıntı', en: 'L3 spinous process' } }],
     lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
-    steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'İliak kristaları birleştiren Tuffier hattı (≈L4) ve L2–L3/L3–L4 aralığı belirlenir.', 'Prob paramedian sagital oblik konur; laminalar, ligamentum flavum–dura birleşimi ve ön kompleks görülür.', 'İğne paramedian yaklaşımla kaudalden kraniale ve mediale ilerletilir; direnç kaybıyla epidural aralığa ulaşılır.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line joining the iliac crests (≈L4) and the L2–L3/L3–L4 interspace.', 'Place the probe paramedian sagittal oblique; laminae, the ligamentum flavum–dura complex and the anterior complex are seen.', 'Advance the needle paramedian, caudal to cranial and medially; the epidural space is reached by loss of resistance.'] },
+    steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'İliak kristaları birleştiren Tuffier hattı (≈L4) ve L2–L3/L3–L4 aralığı belirlenir.', 'Prob orta hattın 1–2 cm lateraline, ışını orta hatta bakacak şekilde 10–15° mediale eğik (paramedian sagital oblik) konur; laminalar, ligamentum flavum–dura birleşimi ve ön kompleks görülür.', 'Rutinde ön taramayla işaretlenen noktadan girilir. Gerçek zamanlı yöntemde Tuohy iğnesi probun kaudal ucundan in-plane, kraniale ve hafif mediale ilerletilir; direnç kaybıyla epidural aralığa ulaşılır.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line joining the iliac crests (≈L4) and the L2–L3/L3–L4 interspace.', 'Place the probe 1–2 cm lateral to the midline, tilted 10–15° medially so the beam aims at the midline (paramedian sagittal oblique); laminae, the ligamentum flavum–dura complex and the anterior complex are seen.', 'Routinely the needle enters at the point marked by pre-scanning. In the real-time technique the Tuohy needle enters in-plane from the caudal end of the probe and is advanced cranially and slightly medially; the epidural space is reached by loss of resistance.'] },
     eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T10', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5 }),
       d: { tr: 'Etki iki taraflı segmenter banttır; yayılım enjeksiyon seviyesi, hacim ve hasta özelliklerine bağlıdır. Şekilde doğum analjezisi için tipik hedef olan T10–L1 gösterilmiştir.', en: 'The effect is a bilateral segmental band; spread depends on the injection level, volume and patient factors. The figure shows T10–L1, the typical target for labour analgesia.' },
       m: { tr: 'Motor etki: konsantrasyona bağlı; düşük konsantrasyonda bacak gücü büyük ölçüde korunur.', en: 'Motor effect: concentration dependent; at low concentration leg strength is largely preserved.' } },
-    s: ['karmak09', 'chin11r']
+    s: ['karmak09', 'conroy13', 'chin11r']
   },
   spinal: {
     t: { tr: 'Spinal anestezi – prob yerleşimi', en: 'Spinal anaesthesia – probe placement' },
-    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.085, th: -172, ax: 'sag', nd: -1, side: 0, labTh: -60, cam: [-0.5, 0.8, 0.2],
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.101, th: -172, ax: 'sag', nd: -1, nt: [1.0933, -0.002, 1.069], side: 0, labTh: -60, cam: [-0.5, 0.8, 0.2],
     lm: [{ y: 1.06, th: -125, n: { tr: 'İliak krista (L4, Tuffier hattı)', en: 'Iliac crest (L4, Tuffier line)' } }],
     lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
-    steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'Tuffier hattı (≈L4) ile L3–L4 aralığı belirlenir; konus medüllaris nedeniyle L2–L3\'ün altı seçilir.', 'Prob paramedian sagital oblik konur; ligamentum flavum–dura ve ön kompleks görülür, derinlik ölçülür.', 'İğne orta hattan veya paramedian ilerletilir; BOS gelince ilaç verilir.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line (≈L4) and the L3–L4 interspace; below L2–L3 is chosen because of the conus medullaris.', 'Place the probe paramedian sagittal oblique; the ligamentum flavum–dura and the anterior complex are seen and depth is measured.', 'Advance the needle midline or paramedian; inject when CSF appears.'] },
+    steps: { tr: ['Hasta lateral dekübitusta veya oturur, sırt fleksiyonda.', 'Tuffier hattı (≈L4) ile L3–L4 aralığı belirlenir; konus medüllaris nedeniyle L2–L3\'ün altı seçilir.', 'Prob orta hattın 1–2 cm lateraline, ışını orta hatta bakacak şekilde 10–15° mediale eğik (paramedian sagital oblik) konur; ligamentum flavum–dura ve ön kompleks görülür, derinlik ölçülür.', 'Rutinde ön taramayla işaretlenen noktadan orta hattan veya paramedian girilir. Gerçek zamanlı yöntemde iğne probun kaudal ucundan in-plane, sefale ve hafif mediale ilerletilir; BOS gelince ilaç verilir.'], en: ['Patient lateral or sitting, back flexed.', 'Identify the Tuffier line (≈L4) and the L3–L4 interspace; below L2–L3 is chosen because of the conus medullaris.', 'Place the probe 1–2 cm lateral to the midline, tilted 10–15° medially so the beam aims at the midline (paramedian sagittal oblique); the ligamentum flavum–dura and the anterior complex are seen and depth is measured.', 'Routinely the needle enters midline or paramedian at the point marked by pre-scanning. In the real-time technique the needle enters in-plane from the caudal end of the probe and is advanced cephalad and slightly medially; inject when CSF appears.'] },
     eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T4', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5, limb: function (p, pt) { return pt.leg ? 1 : 0; } }),
       d: { tr: 'İki taraflı duyu ve motor blok: alt gövde ve iki bacak. Şekilde sezaryen için önerilen T4 üst seviyesi gösterilmiştir; seviye ilaç dozu, barisite ve pozisyona bağlıdır.', en: 'Bilateral sensory and motor block: lower trunk and both legs. The figure shows the T4 upper level recommended for caesarean section; the level depends on dose, baricity and position.' },
       m: { tr: 'Motor etki: iki bacakta tam veya kısmi motor blok (L2–S1).', en: 'Motor effect: complete or partial motor block of both legs (L2–S1).' } },
-    s: ['broad00', 'chin11', 'hoyle']
+    s: ['broad00', 'chin11', 'conroy13', 'hoyle']
   },
   isb: {
     t: { tr: 'İnterskalen blok – prob yerleşimi', en: 'Interscalene block – probe placement' },
@@ -1350,6 +1351,8 @@ function build(S) {
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);
         var tip = sp.p.clone().addScaledVector(dir, 0.006).addScaledVector(sp.n, -0.018);
+        /* nöraksiyel: uç orta hatta laminalar arası pencereye (nt[0] y, nt[1] kanal merkezine göre derinlik); giriş probun kaudal ucunun hemen altında (nt[2] y), paramedian (Conroy 2013) */
+        if (spec.nt) { tip = V(0, spec.nt[0], -0.3 * tp(spec.nt[0])[1] - 0.03 + spec.nt[1]); var ent = surf(spec.nt[2], spec.th).p; start = ent.clone().addScaledVector(ent.clone().sub(tip).normalize(), 0.05); }
         var cur = start.clone().lerp(tip, nf), mid = start.clone().add(cur).multiplyScalar(0.5), len = start.distanceTo(cur) + 0.03;
         needle.position.copy(mid); needle.scale.set(1, len, 1);
         needle.quaternion.setFromUnitVectors(V(0, 1, 0), cur.clone().sub(start).normalize());
