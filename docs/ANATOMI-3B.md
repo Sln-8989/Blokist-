@@ -213,7 +213,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 | Femoral | İnguinal kıvrım, arter laterali | Lateral→medial | Ön uyluk, diz önü, medial bacak L2–L4; kuadriseps | Lee 2008, Sørensen 2026 |
 | Femoral üçgen | Uyluk orta-proksimal, sartorius altı | Lateral→medial | Safen L3–L4 / diz medial kadranları | Tran 2018 |
 | Adduktör kanal | Uyluk distal yarı | Lateral→medial | Safen L3–L4 / diz medial | Tran 2018 |
-| Safen | Diz altı medial, ven yanında | In-plane | Medial bacak–bilek L4 | Delbos 2019 |
+| Safen | Distal uyluk medial, adduktör kanal distali, sartorius altı (USG çizimiyle aynı) | Lateral→medial | Medial bacak–bilek L4 | Manickam 2009 |
 | Popliteal siyatik | Yüzüstü, kıvrımın 5–10 cm üstü | Lateral→medial | Diz altı arka-lateral + ayak L5–S2; medial (safen) korunur | Karmakar 2021 |
 | IPACK | Yüzüstü, kondil düzeyi | Medial→lateral | Diz arka kapsülü (eklem alanı) | Govender-Davies 2024 |
 | Genikülar | Diz, koronal, periost | Periosta | Diz ön kapsülü 4 kadran (eklem alanı) | Tran 2018 |
@@ -395,3 +395,9 @@ Kullanıcının onayladığı karın bölgesi görseli (katmanlı anatomi, liter
 - **Rektus kılıf:** Prob orta hattın 10° lateraline, rektus kasının üzerine alındı (önceden 22°, rektusun lateral kenarının dışındaydı). İğne lateralden mediale.
 - **TAP:** Atlas katmanlarındaki LA alanı prob seviyesine (kosta kenarı ile iliak krista ortası) taşındı; önceden probun yaklaşık 5 cm altındaydı.
 - Değişmeyenler: M-TAPA (10. kosta kıkırdağı, sagital), RIFPB (7.–8. kıkırdak, parasagital), EOI (6. kaburga, ön aksiller hat–midklaviküler hat arası) 2B ile aynı yerdedir.
+
+## 2026-12-12 · Alt ekstremite 2B görsel ↔ 3B ↔ USG uyumu
+- **PASC** 3B prob yeri uyluk 0.45 → 0.37: teknikte prob femoral üçgen apeksinden kraniale kaydırılır, bu yüzden FTB'nin (0.42) proksimalinde olmalı (Pascarella 2022).
+- **Safen** 3B blok diz altından distal uyluğa taşındı (uyluk 0.76, sartorius altı, inen genikülar arter yanı, iğne lateral→medial). Uygulamadaki USG çizimi ve metin zaten distal uyluk yaklaşımını gösteriyordu. Kaynak Manickam 2009 (doi 10.1097/AAP.0b013e3181bfbf84; sinir dizin ~12.7 cm proksimalinde, sartorius altında).
+- Diğer 11 alt ekstremite bloğunda USG iğne yönü ile 3B adımları uyumlu bulundu.
+- 3B Kaynaklar kutusu bilgi panelinin en üstünde açılır (önceden metnin sonunda açılıyor ve görünmüyordu).

@@ -57,6 +57,7 @@ var SRC = {
   narouze14: { a: 'Narouze S. Curr Pain Headache Rep 2014;18:424', d: '10.1007/s11916-014-0424-5' },
   vermey19: { a: 'Vermeylen K ve ark. Reg Anesth Pain Med 2019;44:483-91', d: '10.1136/rapm-2018-100092' },
   sorens26: { a: 'Sørensen JK ve ark. Reg Anesth Pain Med 2026;51:924-30', d: '10.1136/rapm-2025-106557' },
+  manick09: { a: 'Manickam B ve ark. Reg Anesth Pain Med 2009;34:578-80', d: '10.1097/AAP.0b013e3181bfbf84' },
   tran18: { a: 'Tran J ve ark. Reg Anesth Pain Med 2018;43:407-14', d: '10.1097/AAP.0000000000000778' },
   delbos19: { a: 'Delbos A ve ark. Best Pract Res Clin Anaesthesiol 2019;33:79-93', d: '10.1016/j.bpa.2019.05.002' },
   karmak21: { a: 'Karmakar MK ve ark. Reg Anesth Pain Med 2021;46:268-75', d: '10.1136/rapm-2020-101709' },
@@ -830,8 +831,8 @@ var BLK = {
   },
   pasc: {
     t: { tr: 'Parasartoryal kompartman (PASC) bloğu – prob yerleşimi', en: 'Para-sartorial compartments (PASC) block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.45, -35], ax: 'cross', nd: 1, nd2: [0.03, 0.006], side: -1, cam: [-0.35, 0.8, 0.5],
-    lm: [{ at: ['l', 'thigh', -1, 0.45, -5], n: { tr: 'Sartorius (üstünde İFKS)', en: 'Sartorius (IFCN above it)' } }, { at: ['l', 'thigh', -1, 0.43, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.37, -35], ax: 'cross', nd: 1, nd2: [0.03, 0.006], side: -1, cam: [-0.35, 0.8, 0.5],
+    lm: [{ at: ['l', 'thigh', -1, 0.37, -5], n: { tr: 'Sartorius (üstünde İFKS)', en: 'Sartorius (IFCN above it)' } }, { at: ['l', 'thigh', -1, 0.35, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Prob uyluk medialinde, SİAS ile patella tabanının orta noktasına (femoral üçgenin apeksi) transvers konur; medialde adduktör longus, lateralde sartorius görülür.', 'Prob, intermedier femoral kutanöz sinir sartoriusun superolateralinde fasya lata katlantısında görülene dek kraniale kaydırılır.', 'İğne in-plane lateralden mediale tek girişle: önce femoral arterin lateraline (intrakanaler, ≤10 mL), geri çekilip sartorius altına (subsartoryal, 10 mL), son olarak sartoriusun üstüne (suprasartoryal, 10 mL).'], en: ['Patient supine, thigh slightly externally rotated.', 'Place the probe transversely on the medial thigh at the midpoint between the ASIS and the base of the patella (apex of the femoral triangle); adductor longus lies medially and sartorius laterally.', 'Slide the probe cranially until the intermediate femoral cutaneous nerve appears superolateral to sartorius in a duplicature of the fascia lata.', 'Needle in-plane lateral to medial through one entry: first lateral to the femoral artery (intracanalar, ≤10 mL), withdraw beneath sartorius (subsartorial, 10 mL), finally above sartorius (suprasartorial, 10 mL).'] },
     eff: { hi: ['L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.45, 1.05, -120, 40, 1], ['leg', 0, 0.95, -170, -40, 1]]),
       d: { tr: 'Diz ön yüzü: üst üçte bir intermedier femoral kutanöz sinir, orta üçte bir medial femoral kutanöz sinir ve vastus medialise giden sinir, alt üçte bir safen sinir (infrapatellar dal). Bacağın medial yüzü safen sinirden. Diz arka kapsülü kapsanmaz.', en: 'The anterior knee: upper third the intermediate femoral cutaneous nerve, middle third the medial femoral cutaneous nerve and the nerve to vastus medialis, lower third the saphenous nerve (infrapatellar branch). The medial leg is from the saphenous nerve. The posterior capsule is not covered.' },
@@ -849,14 +850,14 @@ var BLK = {
     s: ['tran18']
   },
   saphen: {
-    t: { tr: 'Safen sinir bloğu – prob yerleşimi', en: 'Saphenous nerve block – probe placement' },
-    pose: 'supine', at: ['l', 'leg', -1, 0.12, -75], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.3, 0.8, 0.5],
-    lm: [{ at: ['l', 'leg', -1, 0.1, -110], n: { tr: 'Büyük safen ven', en: 'Great saphenous vein' } }, { at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }],
-    steps: { tr: ['Hasta sırtüstü.', 'Dizin hemen altında, tibianın medial yüzünde büyük safen ven belirlenir.', 'Lineer prob transvers konur; venin yanında safen sinir izlenir.', 'İğne in-plane; lokal anestezik venin çevresine, sinirin yanına verilir.'], en: ['Patient supine.', 'Identify the great saphenous vein just below the knee on the medial tibia.', 'Place a linear probe transversely; the saphenous nerve is followed next to the vein.', 'Needle in-plane; local anaesthetic is given around the vein next to the nerve.'] },
+    t: { tr: 'Safen sinir bloğu (distal uyluk) – prob yerleşimi', en: 'Saphenous nerve block (distal thigh) – probe placement' },
+    pose: 'supine', at: ['l', 'thigh', -1, 0.76, -80], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.3, 0.8, 0.5],
+    lm: [{ at: ['l', 'thigh', -1, 0.76, -50], n: { tr: 'Sartorius', en: 'Sartorius' } }, { at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }],
+    steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Uyluğun distal kısmında, adduktör kanalın distalinde ve dizin yaklaşık 10–13 cm proksimalinde uyluk medialinde sartorius belirlenir.', 'Lineer prob transvers konur; sartorius altında safen sinir ve yanında inen genikülar arter görülür.', 'İğne in-plane lateralden mediale; lokal anestezik sartorius altında sinirin çevresine verilir.'], en: ['Patient supine, thigh slightly externally rotated.', 'On the medial distal thigh, distal to the adductor canal and about 10–13 cm proximal to the knee, identify sartorius.', 'Place a linear probe transversely; the saphenous nerve lies under sartorius with the descending genicular artery beside it.', 'Needle in-plane lateral to medial; local anaesthetic is given under sartorius around the nerve.'] },
     eff: { hi: ['L4'], area: LB(-1, [['leg', 0.1, 1.05, -160, -40, 1]]),
       d: { tr: 'Bacağın ve ayak bileğinin medial yüzü (safen sinir, L4). Ayak bileği bloğunun parçası olarak da kullanılır.', en: 'The medial leg and ankle (saphenous nerve, L4). It is also used as part of an ankle block.' },
       m: { tr: 'Motor etki: yoktur (saf duyu siniri).', en: 'Motor effect: none (purely sensory nerve).' } },
-    s: ['delbos19']
+    s: ['manick09']
   },
   pop: {
     t: { tr: 'Popliteal siyatik blok – prob yerleşimi', en: 'Popliteal sciatic block – probe placement' },
