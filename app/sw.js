@@ -4,7 +4,7 @@
 var KABUK_SURUMU = 'rbr-kabuk-91';
 var ICERIK = 'rbr-icerik';
 var DATA = ['kaynaklar','cerrahi_bloklar','antitrombotik','komorbidite','kanit_panelleri','usg_baglantilari','dogrulama'].reduce(function (a, f) { return a.concat(['data/' + f + '.json', 'data/en/' + f + '.json']); }, []);
-var KABUK = ['./', 'index.html', 'app.js?v=90', 'i18n.js?v=90', 'i18n-ui.js?v=90', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
+var KABUK = ['./', 'index.html', 'app.js?v=91', 'i18n.js?v=91', 'i18n-ui.js?v=91', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(Promise.all([
