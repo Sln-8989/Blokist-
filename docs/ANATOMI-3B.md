@@ -440,3 +440,9 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
   - 2B/USG: iğne çizgisi kaudal lamina köşesini kesiyordu; giriş noktası mediale alındı (spinal `nd:[226,30,139,160]`, epidural `nd:[237,30,152,134]`), çizgi laminanın üstünden geçer.
   - 3B: uç 1,8 cm derinde, kas içinde ve ~33° yatıktı. `spec.nt = [uç y, z ofseti, cilt giriş y]` eklendi: spinal uç L3–4'te BOS içinde (y 1.0933), epidural uç L2–3'te ligamentum flavum/epidural aralıkta (y 1.1218); açı ~50° ve ~44°, lamina ve spinöz çıkıntılara çarpmaz.
   - Metinler: "gerçek zamanlı değil" ifadesi 3B ile çelişiyordu; artık iki yöntem ayrı anlatılır (rutinde ön tarama; gerçek zamanlı yöntemde iğne probun kaudal ucundan in-plane). Prob eğimi (10–15° mediale) eklendi. EN çevirileri eklendi.
+
+## 2026-12-12 · Atlas açılmama ve katman uyumu denetimi
+- Gövde duvarı atlası (20 blok) açılmıyordu: `fibLines` `abdLayers` içinde tanımlı, `buildAtlas` içinde kullanılıyordu. Artık `abdLayers` döndürüyor.
+- Prob animasyonunda "Atlas katmanları": diz ve dirsekte üst ve alt parçalar arasındaki boşluk en çok 0,3 cm (17 ekstremite bloğu). Gövde, kalça, omurga ve boyun katmanlarında gövde dışına taşan parça yok.
+- Pleksus katmanında skapula (supraspinöz fossa) ters açıyla döndürülmüştü; lateral ucu arkaya kıvrılıp omuzdan 4,4 cm dışarı taşıyordu. Dönüş yönü düzeltildi (lateral uç öne, toraks eğimine uyar), fossa 2 cm öne alındı, supraspinatus fossanın arkasına kondu; SSN yayılımı ve supraskapular sinir fossa tabanına çekildi. Taşma 1,2 %'den 0,4 %'e indi.
+- Bilinen sınır: ccb ve icb'de kol kaldırılmışken pleksus katmanı kola eşlik etmez.
