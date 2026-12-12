@@ -386,9 +386,9 @@ function APP(D){
     BD=function(p,wu,wl){var A=[],Z=[];for(var i=0;i<=24;i++){var t=i/24,u=1-t,x=u*u*p[0]+2*u*t*p[2]+t*t*p[4],y=u*u*p[1]+2*u*t*p[3]+t*t*p[5],dx=2*u*(p[2]-p[0])+2*t*(p[4]-p[2]),dy=2*u*(p[3]-p[1])+2*t*(p[5]-p[3]),n=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/n,ny=dx/n,f=Math.max(.18,Math.pow(Math.sin(Math.PI*t),.6));A.push(R(x-nx*wu*f)+' '+R(y-ny*wu*f));Z.unshift(R(x+nx*wl*f)+' '+R(y+ny*wl*f))}return 'M'+A.join(' L')+' L'+Z.join(' L')+'Z'},
     SFX=' Şematik çizimdir. Büyütmek için çizime dokunun.',
     gen=function(c){
-      var h='<rect x="0" y="0" width="420" height="240" fill="#C8553D" opacity=".16"/>'+(c.top||'')+LA(c.la,c.o)+c.nv.map(NV).join('')+c.nd.map(ND).join('')+
+      var h='<rect x="0" y="0" width="420" height="240" fill="#C8553D" opacity=".16"/>'+(c.top||'')+LA(c.la,c.o)+(c.ov||'')+c.nv.map(NV).join('')+c.nd.map(ND).join('')+
         '<rect x="0" y="244" width="420" height="56" fill="#C8553D" opacity=".08"/><line x1="0" y1="244" x2="420" y2="244" class="pl-sep"/><g class="pl-sg">'+c.sg+'</g>'+LA(c.sl,c.so)+(c.sdot||[]).map(DOT).join('')+c.snd.map(ND).join('');
-      return '<div class="fig plfig"><p class="ft">'+(c.ft||c.t+', yakın görünüm: sinirler ve yayılım')+'</p><svg class="pln" viewBox="0 0 420 300" role="img" aria-label="'+(c.aria||c.t+' yakın görünüm: sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler')+'">'+h+'</svg>'+
+      return '<div class="fig plfig"><p class="ft">'+(c.ft||c.t+(c.pn?', yakın görünüm: perinöral yayılım':', yakın görünüm: sinirler ve yayılım'))+'</p><svg class="pln" viewBox="0 0 420 300" role="img" aria-label="'+(c.aria||c.t+' yakın görünüm: sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler')+'">'+h+'</svg>'+
         '<div class="leg"><span><i style="background:#F1C40F"></i>sinir (henüz bloke değil)</span><span><i style="background:#14832A"></i>LA ulaştı (bloke)</span><span><i style="background:#2ECC40"></i>lokal anestezik</span><span><i style="background:#2ECC40;opacity:.45"></i>değişken yayılım</span><span><i style="background:#DFE6EA;box-shadow:inset 0 0 0 1px #6E7F87"></i>iğne</span></div>'+
         '<p class="fc">'+c.fc+(c.ft?'':SFX)+'</p><p class="src">'+c.src.map(function(s){return src({u:s[1],t:s[0]})}).join(' · ')+'</p></div>'},
     D='https://doi.org/',
@@ -515,6 +515,93 @@ function APP(D){
       sl:[L(130,210,270,2.5),L(90,280,270,3.5),L(60,380,270,4)],so:[168,270],snd:[[120,246,166,269]],
       fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T2–T3 düzeyinde kesit. LA skapulanın üst medialinde serratus posterior superior ile kaburga arasına verilir; önce T3, sonra T2 ve T4, değişken olarak T5–T7. Kadavrada servikal köklere ve aşağı torasik düzeylere değişken yayılım bildirilmiştir; kanıt sınırlıdır.',
       src:[['Tulgar 2023',D+'10.7759/cureus.34582']]};
+    /* Sinir ve pleksus blokları (pn:1): üstte kısa eksen kesit (yüzey üstte), altta sinir ya da arter boyunca uzun eksen.
+       Sinir kesitte noktadır (yol tek nokta); LA sinirin altına çizilir, sinir halkası "doughnut" görünümü verir. Damarlar ov ile LA'nın üstüne çizilir. Kurallar: docs/YAYILIM-KURALLARI.md */
+    var PN=function(l,x,y,s,d){return [l,'M'+x+' '+y+' C'+x+' '+y+' '+x+' '+y+' '+x+' '+y,x,y,s,d]},
+    SM=function(x,y,s){return '<text x="'+x+'" y="'+y+'" class="lb pl-ml">'+s+'</text>'},
+    AR=function(x,y,r,l){return EL(x,y,r,r,'pl-arc')+(l?'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" class="lb" fill="#fff">'+l+'</text>':'')},
+    VN=function(x,y,rx,ry,l){return EL(x,y,rx,ry,'pl-vnc')+(l?'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" class="lb" fill="#fff">'+l+'</text>':'')},
+    SP=function(a,b,n,col,bb){return RC(0,248,420,16)+SM(6,259,a)+'<line x1="0" y1="272" x2="420" y2="272" stroke="'+(col||'#F1C40F')+'" stroke-width="4"/>'+RC(0,283,420,15,bb)+SM(6,294,b)+SM(300,268,n)},
+    LS=function(a){return a.map(function(r){return L(r[0],r[1],272,r[2])})};
+    C.isb={pn:1,t:'ISB',
+      top:EL(150,26,150,18)+SM(14,30,'sternocleidomastoid')+EL(118,140,34,56)+SM(70,212,'scalenus anterior')+EL(310,140,62,74)+SM(268,228,'scalenus medius'),
+      ov:AR(36,172,22,'KA')+VN(54,112,22,14,'V'),
+      nv:[PN('C5',210,80,1),PN('C6',210,118,1),PN('C7',212,158,2),PN('C8',214,196,3,1),PN('FS',128,62,2)],
+      la:[B(212,99,24,24,36,36),B(175,100,80,60,56,76),B(185,120,92,66,82,102)],o:[212,99],nd:[[420,24,224,99]],
+      sg:SP('scalenus anterior','scalenus medius','C5–C6 kökleri'),sl:LS([[160,250,4],[100,330,6],[40,400,7]]),so:[205,272],snd:[[420,246,214,271]],
+      fc:'Kısa eksen kesit, C6 düzeyi; medial solda, yüzey üstte; altta kökler boyunca uzun eksen. İğne lateralden scalenus medius kasını geçer, uç C5 ile C6 arasında, ortak kılıfın içindedir. LA kökleri halka gibi sarar: önce C5 ve C6, tam hacimde C7 ve scalenus anterior kasının önüne taşarak frenik sinir; C8 çoğu kez korunur. Frenik tutulumu hacme bağlıdır: ultrason eşliğinde 10 mL ile hemidiyafram parezisi belirgin azalır.',
+      src:[['Renes 2009',D+'10.1097/AAP.0b013e3181b49256']]};
+    C.scb={pn:1,t:'SCB',
+      top:EL(80,150,28,40)+SM(10,104,'scalenus anterior')+EL(340,150,60,40)+SM(300,206,'scalenus medius')+EL(170,200,130,14,'pl-bn')+T(150,204,'Kaburga')+LN(0,226,420,232,'pl-fs')+SM(8,224,'Plevra'),
+      ov:AR(150,150,22,'A'),
+      nv:[PN('AT',204,160,1),PN('OT',220,130,2),PN('ÜT',238,102,2),PN('SSS',276,80,3),PN('FS',96,100,3)],
+      la:[B(186,176,30,34,30,10),B(208,148,44,56,72,38),B(205,124,120,90,96,62)],o:[180,178],nd:[[420,148,180,178]],
+      sg:SP('Platisma','Kaburga','Pleksus',0,'pl-bn'),sl:LS([[160,240,4],[110,300,6],[60,360,7]]),so:[200,272],snd:[[420,246,206,271]],
+      fc:'Kısa eksen kesit, birinci kaburga üzerinde; medial solda, yüzey üstte. Pleksus subklavian arterin lateralinde ve üstünde bir küme olarak görünür. İğne lateralden trunkusların altından ilerler, hiçbir trunkusu delmez; uç arter ile kaburganın birleştiği köşe cebinde, alt trunkusun altındadır. LA önce alt trunkusu sarar, tam hacimde orta ve üst trunkusa yayılır; suprasküler ve frenik sinire yayılım hacme bağlıdır ve değişkendir. Köşe cebi yaklaşımında bile ulnar korunması tamamen ortadan kalkmaz.',
+      src:[['Diwan 2025',D+'10.4103/jmu.jmu_1_24'],['Jo 2021',D+'10.4097/kja.21028'],['Trivedi 2023',D+'10.4103/ija.ija_45_23']]};
+    C.icb={pn:1,t:'ICB',
+      top:RC(0,8,420,36)+SM(8,30,'pectoralis major')+RC(0,52,420,30)+SM(8,72,'pectoralis minor')+EL(210,224,200,14)+SM(8,232,'subscapularis'),
+      ov:AR(200,140,20,'A')+VN(262,150,16,16,'V'),
+      nv:[PN('LK',166,118,2),PN('PK',200,186,1),PN('MK',232,176,2)],
+      la:[B(198,178,26,30,20,18),B(200,150,52,52,50,42),B(200,150,80,80,74,56)],o:[198,178],nd:[[0,30,186,176]],
+      sg:SP('pectoralis minor','subscapularis','aksiller arter','#C0392B'),sl:LS([[160,240,4],[110,300,6],[60,360,7]]),so:[200,272],snd:[[30,246,196,271]],
+      fc:'Parasagital kesit, korakoidin medialinde; kranial solda, yüzey üstte. Kordlar pectoralis minor altında aksiller arteri çevreler: lateral kord kranialde, posterior kord arterin arkasında, medial kord arter ile ven arasında. İğne ucu arterin arkasına (saat 6) bırakılır; LA arterin arkasında ve iki yanında U şeklinde yayılır. Önce posterior kord, sonra lateral ve medial kord tutulur. Arter arkasındaki U yayılımı başarılı bloğu gösterir; tek enjeksiyon çoğu hastada yeterlidir.',
+      src:[['Dingemans 2007',D+'10.1213/01.ane.0000226101.63736.20']]};
+    C.ccb={pn:1,t:'CCB',
+      top:RC(0,4,420,26)+SM(8,22,'pectoralis major')+EL(260,52,90,16)+SM(310,40,'Subklavius')+RC(0,204,420,14)+SM(8,214,'serratus anterior')+EL(210,230,170,8,'pl-bn')+LN(176,128,246,124,'pl-fs pl-dsh')+SM(250,122,'septum'),
+      ov:AR(286,132,20,'A')+VN(346,142,18,18,'V'),
+      nv:[PN('LK',210,104,3),PN('PK',196,148,1),PN('MK',228,154,1)],
+      la:[B(211,140,26,26,18,20),B(212,156,46,46,28,26),B(212,140,62,64,52,36)],o:[211,135],nd:[[0,40,211,135]],
+      sg:SP('Subklavius','serratus anterior','kordlar'),sl:LS([[160,240,4],[100,290,6],[40,330,7]]),so:[200,272],snd:[[20,246,198,271]],
+      fc:'Kısa eksen kesit, klavikula ortasının hemen altında, kostoklavikular aralık; lateral solda, yüzey üstte. Üç kord aksiller arterin lateralinde sıkı bir küme oluşturur: lateral kord yüzeyde, posterior ve medial kord derinde. Çoğu hastada aralarında bir septum vardır. İğne lateralden lateral kord ile posterior kordun arasından geçer, hiçbir korda değmez; uç septumun hemen derininde, üç kordun ortasındadır: önce posterior ve medial kord tutulur; lateral korda geçiş septum nedeniyle değişkendir ve gerekirse ikinci enjeksiyon yapılır. Kadavrada LA kraniale, supraklavikular pleksusa ve suprasküler sinire ulaştı; frenik sinire ulaşmadı (alt şerit, kranial solda).',
+      src:[['Li 2017',D+'10.1097/AAP.0000000000000566'],['Monzó 2021',D+'10.1002/ca.23665'],['Koyyalamudi 2021',D+'10.1136/rapm-2020-101585'],['Lee 2020',D+'10.1097/MD.0000000000022739']]};
+    C.axb={pn:1,t:'Aksiller',
+      top:EL(90,50,90,36)+SM(14,22,'Biseps')+EL(80,132,58,32)+SM(30,176,'Korakobrakiyal')+EL(300,212,120,24)+SM(330,236,'Triseps')+LN(150,196,300,182,'pl-fs')+SM(150,206,'latissimus dorsi'),
+      ov:AR(212,130,16,'A')+VN(250,142,12,12)+VN(188,152,10,10),
+      nv:[PN('M',186,104,1),PN('U',244,108,1),PN('R',212,166,2),PN('MKS',80,132,0)],
+      la:[B(212,108,40,42,22,26),B(212,132,52,54,46,46),B(214,134,64,64,58,56)],o:[212,104],nd:[[0,0,212,96]],
+      sg:SP('Biseps','Triseps','aksiller arter','#C0392B'),sl:LS([[150,250,4],[90,320,6],[40,380,7]]),so:[200,272],snd:[[20,246,196,271]],
+      fc:'Kısa eksen kesit, aksillada; lateral solda, yüzey üstte. Median sinir arterin yüzeyinde ve lateralinde, ulnar sinir yüzeyde ve medialde, radial sinir arterin arkasındadır; muskulokutanöz sinir ayrı olarak korakobrakiyal kas içinde seyreder. Perivasküler teknikte LA arterin saat 12 hizasına verilir ve arteri sararak yayılır: önce median ve ulnar, sonra radial sinir tutulur. Muskulokutanöz sinir bu bölmede olmadığı için ayrı enjeksiyon gerekir. Perivasküler tek enjeksiyon, sinir sinir yapılan perinöral tekniğe benzer başarı verir.',
+      src:[['Cho 2015',D+'10.3349/ymj.2015.56.3.838']]};
+    C.fnb={pn:1,t:'Femoral sinir',
+      top:LN(0,40,420,40,'pl-fs')+SM(8,34,'fasya lata')+EL(150,176,140,52)+SM(100,212,'iliopsoas')+'<path class="pl-fs" d="M0 112 Q140 100 262 124"/>'+SM(8,104,'fasya iliaka')+EL(376,184,46,40)+SM(330,234,'Pektineus'),
+      ov:AR(290,108,16,'A')+VN(336,118,18,16,'V'),
+      nv:[PN('Fem',232,132,1),PN('LFKS',60,118,3),PN('Obt',384,196,0,1)],
+      la:[B(228,134,24,26,14,14),B(200,130,80,40,16,18),B(160,128,120,70,20,22)],o:[228,134],nd:[[0,70,210,136]],
+      sg:SP('fasya iliaka','iliopsoas','femoral sinir'),sl:LS([[160,240,4],[110,300,5],[60,360,6]]),so:[200,272],snd:[[20,246,198,271]],
+      fc:'Kısa eksen kesit, inguinal kıvrım; lateral solda, yüzey üstte. Femoral sinir fasya iliakanın altında, arterin lateralinde iliopsoas üzerindedir; arter ve ven fasya iliakanın üstünde ayrı bir kılıftadır. İğne ucu fasya iliakanın altında sinirin lateralindedir; LA siniri sarar ve fasya iliaka altında laterale yayılır. Lateral femoral kutanöz sinir değişken tutulur. Obturator sinire yayılım nadirdir: radyografide LA lomber pleksusa nadiren ulaşır.',
+      src:[['Capdevila 1998',D+'10.1097/00000539-199805000-00025']]};
+    C.acb={pn:1,t:'Adduktor kanal',
+      top:EL(220,54,100,30)+SM(250,24,'sartorius')+EL(70,160,90,64)+SM(20,226,'vastus medialis')+EL(350,164,80,58)+SM(310,232,'adductor longus'),
+      ov:AR(214,128,15,'A')+VN(228,160,13,13,'V'),
+      nv:[PN('Saf',188,112,1),PN('VMS',140,150,3)],
+      la:[B(200,122,24,28,20,20),B(214,132,40,42,40,46),B(196,128,70,50,50,52)],o:[200,122],nd:[[0,50,194,134]],
+      sg:SP('sartorius','adductor longus','safen sinir'),sl:LS([[150,260,4],[80,360,6],[40,420,7]]),so:[200,272],snd:[[20,246,198,271]],
+      fc:'Kısa eksen kesit, uyluk ortası; lateral solda, yüzey üstte. Adduktor kanalın tavanı sartorius ve vastoadduktor membrandır; kanalda femoral arter, ven ve safen sinir bulunur. İğne ucu arterin lateralinde, safen sinirin yanındadır; LA kanalı doldurur ve arteri sarar. Önce safen sinir tutulur; vastus medialis sinirine yayılım değişkendir. Kadavrada boya kanal boyunca proksimalde femoral üçgene, distalde popliteal fossaya ulaştı (alt şerit, distal sağda).',
+      src:[['Andersen 2015',D+'10.1111/aas.12451'],['Goffin 2016',D+'10.1213/ANE.0000000000001441']]};
+    C.pop={pn:1,t:'Popliteal siyatik',
+      top:EL(90,90,80,50)+SM(20,156,'biceps femoris')+EL(340,90,80,50)+SM(300,156,'semimembranosus')+EL(206,116,58,34,'pl-fs')+SM(150,166,'paranöral kılıf'),
+      ov:VN(226,190,12,12,'V')+AR(244,214,13,'A'),
+      nv:[PN('OPS',182,114,1),PN('TS',232,118,1)],
+      la:[B(207,116,46,48,26,26),B(207,116,54,56,32,32),B(207,118,68,70,42,40)],o:[207,116],nd:[[110,0,205,108]],
+      sg:SP('biceps femoris','popliteal damarlar','siyatik sinir'),sl:LS([[150,240,4],[60,250,6],[10,270,7]]),so:[200,272],snd:[[300,246,212,271]],
+      fc:'Kısa eksen kesit, siyatik sinirin ayrıldığı düzeyde, popliteal fossanın üstünde; lateral solda, yüzey üstte. Tibial ve ortak peroneal sinir ortak bir paranöral kılıf içindedir. İğne ucu iki sinirin arasında, kılıfın altındadır (subparanöral). LA her iki siniri sarar ve kılıf içinde ağırlıkla proksimale, siyatik gövdenin içine doğru ilerler (alt şerit, proksimal solda). Bu enjeksiyon MR’da nadiren intrafasiküler bulundu.',
+      src:[['Karmakar 2021',D+'10.1136/rapm-2020-101709'],['Büttner 2019',D+'10.1515/med-2019-0034']]};
+    C.sci={pn:1,t:'Subgluteal siyatik',
+      top:EL(210,46,220,38)+SM(150,22,'Gluteus maksimus')+EL(40,170,50,40,'pl-bn')+SM(4,226,'Büyük trokanter')+EL(380,170,50,40,'pl-bn')+SM(300,226,'İskial tüberosite')+EL(210,172,120,20)+SM(160,206,'Kuadratus femoris')+LN(60,100,360,100,'pl-fs pl-dsh')+SM(260,96,'derin fasya'),
+      nv:[PN('SS',212,130,1),PN('PFKS',186,88,3)],
+      la:[B(212,130,26,30,18,18),B(212,132,60,60,26,24),B(206,118,76,70,40,34)],o:[212,130],nd:[[0,60,196,130]],
+      sg:SP('Gluteus maksimus','Kuadratus femoris','siyatik sinir'),sl:LS([[160,240,4],[100,300,6],[50,350,7]]),so:[200,272],snd:[[20,246,198,271]],
+      fc:'Kısa eksen kesit, gluteal kıvrımın hemen üstü; lateral solda, yüzey üstte. Siyatik sinir gluteus maximus altında, büyük trokanter ile iskial tüberosite arasında, kuadratus femoris üzerindedir. İğne ucu sinirin lateraline, subgluteal aralığa bırakılır; LA bu aralıkta siniri sarar ve mediolateral yayılır. Arka femoral kutanöz sinir derin fasyanın üstünde kaldığı için tutulumu değişkendir (yaklaşık üçte iki); gerekirse ayrı enjeksiyon yapılır.',
+      src:[['Johnson 2018',D+'10.1002/jum.14429'],['Ota 2009',D+'10.1213/ane.0b013e31818fc252']]};
+    C.ankle={pn:1,t:'Ayak bileği: tibial sinir',
+      top:EL(56,150,56,60,'pl-bn')+SM(14,226,'Medial malleol')+'<path class="pl-fs" d="M100 46 Q250 34 410 64"/>'+SM(300,46,'Retinakulum')+EL(140,112,20,16,'pl-mt')+SM(128,140,'TP')+EL(186,120,16,13,'pl-mt')+SM(174,146,'FDL')+EL(330,160,32,24,'pl-mt')+SM(318,196,'FHL'),
+      ov:AR(240,110,9)+VN(226,102,6,6)+VN(254,104,6,6),
+      nv:[PN('TS',278,120,1)],
+      la:[B(278,120,26,26,22,22),B(270,122,50,40,32,30),B(266,124,70,56,44,40)],o:[278,120],nd:[[420,60,292,122]],
+      sg:SP('Retinakulum','FHL','tibial sinir'),sl:LS([[160,240,4],[110,290,5],[70,330,6]]),so:[200,272],snd:[[400,246,206,271]],
+      fc:'Kısa eksen kesit, medial malleolün arkasında; anterior solda, yüzey üstte. Tibial sinir fleksör retinakulum altında, arka tibial arter ve venlerin arkasında, FDL ile FHL tendonları arasındadır. İğne ucu sinirin arkasındadır; LA siniri halka gibi sarar ve nörovasküler demet boyunca proksimale ve distale yayılır. Dalların ayrılma düzeyi kişiden kişiye değişir; bu nedenle enjeksiyon malleolün biraz üstünde de yapılabilir.',
+      src:[['Delbos 2019',D+'10.1016/j.bpa.2019.05.002']]};
     var P={};Object.keys(C).forEach(function(k){P[k]=function(){return gen(C[k])}});P._C=C;P._B=B;return P;
   })();
   function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')}
