@@ -366,33 +366,155 @@ function APP(D){
   var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm',peng:'hip',sci:'hip',sifib:'hip',isb:'plexus',scb:'plexus',ccb:'plexus',icb:'plexus',ssn:'plexus',ssna:'plexus',axn:'plexus'};
   var ATLN={leg:'3B atlas: alt ekstremite katmanları',arm:'3B atlas: üst ekstremite katmanları',hip:'3B atlas: kalça ve gluteal bölge',plexus:'3B atlas: brakiyal pleksus yolu ve omuz'};
 
-  /* Plan içi yayılım: sinirler numaralı, LA basamaklı yayılır, LA'nın ulaştığı sinir koyu yeşile döner (Rozen 2008; Milan 2011; Støving 2015). */
-  var PLANE={tap:function(){
-    var ny=[['T9',30],['T10',72],['T11',114],['T12',156],['L1',198]],h='';
-    var nd=function(x1,y1,x2,y2,l){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="pl-nd pl-ndo" stroke-dasharray="'+l+'" style="--len:'+l+'"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="pl-nd" stroke-dasharray="'+l+'" style="--len:'+l+'"/>'};
-    h+='<rect x="0" y="0" width="420" height="240" fill="#C8553D" opacity=".16"/>';
-    h+='<path d="M0 14 Q150 4 420 26" class="pl-cm"/><text x="250" y="30" class="lb">Kosta kenarı</text>';
-    h+='<path d="M0 236 Q60 206 150 222" class="pl-ic"/><text x="8" y="222" class="lb">İliak krista</text>';
-    h+='<line x1="180" y1="4" x2="180" y2="298" class="pl-mx"/><text x="186" y="62" class="lb">Orta aksiller hat</text>';
-    /* LA iki fasya arasında ince tabaka: iğne ucundan çoğunlukla öne (sağa) yayılır, arkaya az gider (Carney 2011). */
-    h+='<g class="pl-la"><path class="pl-la1" style="transform-origin:180px 128px" d="M172 126 C178 116 214 114 232 120 C244 126 238 138 222 141 C200 144 176 138 172 126Z"/>'+
-      '<path class="pl-la2" style="transform-origin:180px 128px" d="M166 124 C168 104 196 92 236 86 C280 82 322 94 338 114 C350 138 340 172 312 184 C276 196 222 188 192 168 C172 156 164 140 166 124Z"/>'+
-      '<path class="pl-la3" style="transform-origin:180px 128px" d="M190 150 C230 170 300 176 340 160 C372 146 398 150 408 172 C414 200 392 228 356 234 C300 240 236 214 204 190 C190 178 184 164 190 150Z"/></g>';
-    ny.forEach(function(n,i){var y=n[1];h+='<g class="pl-n pl-n'+i+'"><path d="M40 '+y+' C160 '+(y+8)+' 280 '+(y+28)+' 404 '+(y+42)+'"/><circle cx="24" cy="'+y+'" r="13"/><text x="24" y="'+(y+4)+'" text-anchor="middle">'+n[0]+'</text></g>'});
-    h+=nd(414,126,184,128,230);
-    /* Aynı hizada kesit: derinlik aşağı. LA iç oblik ile transversus abdominis arasında iğ (lens) şeklinde. */
-    h+='<rect x="0" y="244" width="420" height="56" fill="#C8553D" opacity=".08"/><line x1="0" y1="244" x2="420" y2="244" class="pl-sep"/>';
-    h+='<rect x="0" y="250" width="420" height="11" class="pl-mu"/><rect x="0" y="265" width="420" height="13" class="pl-mu"/><rect x="0" y="286" width="420" height="10" class="pl-mu"/>';
-    h+='<text x="6" y="259" class="lb pl-ml">dış oblik</text><text x="6" y="275" class="lb pl-ml">iç oblik</text><text x="6" y="294" class="lb pl-ml">transversus abdominis</text>';
-    h+='<g class="pl-la"><path class="pl-la1" style="transform-origin:180px 282px" d="M176 282 C190 277 226 277 236 282 C226 287 190 287 176 282Z"/>'+
-      '<path class="pl-la2" style="transform-origin:180px 282px" d="M170 282 C200 274 300 274 340 282 C300 290 200 290 170 282Z"/>'+
-      '<path class="pl-la3" style="transform-origin:180px 282px" d="M200 282 C260 277 370 277 410 282 C370 287 260 287 200 282Z"/></g>';
-    h+='<g class="pl-n pl-n2"><circle cx="262" cy="282" r="4"/></g>';
-    h+=nd(414,246,184,281,233);
-    return '<div class="fig plfig"><p class="ft">TAP planı, yakın görünüm: sinirler ve yayılım</p><svg class="pln" viewBox="0 0 420 300" role="img" aria-label="TAP planı yakın görünüm: T9 ile L1 arası sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler">'+h+'</svg>'+
-      '<div class="leg"><span><i style="background:#F1C40F"></i>sinir (henüz bloke değil)</span><span><i style="background:#14832A"></i>LA ulaştı (bloke)</span><span><i style="background:#2ECC40"></i>lokal anestezik</span><span><i style="background:#2ECC40;opacity:.45"></i>değişken yayılım</span><span><i style="background:#DFE6EA;box-shadow:inset 0 0 0 1px #6E7F87"></i>iğne</span></div>'+
-      '<p class="fc">Üstte yan görünüm (iç oblik kaldırılmış, transversus abdominis yüzeyi), altta aynı hizada kesit. Kranial üstte, anterior sağda. Orta aksiller hatta verilen LA kasın içine değil, iç oblik ile transversus abdominis fasyaları arasına ince bir tabaka olarak yayılır; kesitte iğ şeklinde görünür. Yayılım çoğunlukla öne doğrudur, arkaya az gider. Önce T11, sonra T10 ve T12 tutulur; L1 değişkendir, T9 genellikle dışında kalır. Duyusal etki dermatomal değildir, yan karın duvarında bir alan şeklindedir ve orta hattı geçmez. Şematik çizimdir. Büyütmek için çizime dokunun.</p>'+
-      '<p class="src">'+src({u:'https://doi.org/10.1111/j.1365-2044.2011.06855.x',t:'Carney 2011'})+' · '+src({u:'https://doi.org/10.1002/ca.20621',t:'Rozen 2008'})+' · '+src({u:'https://pubmed.ncbi.nlm.nih.gov/21849936/',t:'Milan 2011'})+' · '+src({u:'https://doi.org/10.1097/AAP.0000000000000252',t:'Støving 2015'})+'</p></div>'}};
+  /* Plan blokları yakın görünüm (önizleme dalı): üstte plan yüzeyi ve sinirler, altta aynı hizada kesit. Evreler: pl-s1/2/3 sinirleri LA ulaşınca sarıdan yeşile döner; 3. evre değişken (kesik çizgi). */
+  var PLANE=(function(){
+    var R=function(v){return Math.round(v*10)/10},
+    B=function(cx,cy,l,r,t,b){var k=.55;return 'M'+R(cx-l)+' '+cy+' C'+R(cx-l)+' '+R(cy-t*k)+' '+R(cx-l*k)+' '+R(cy-t)+' '+cx+' '+R(cy-t)+' C'+R(cx+r*k)+' '+R(cy-t)+' '+R(cx+r)+' '+R(cy-t*k)+' '+R(cx+r)+' '+cy+' C'+R(cx+r)+' '+R(cy+b*k)+' '+R(cx+r*k)+' '+R(cy+b)+' '+cx+' '+R(cy+b)+' C'+R(cx-l*k)+' '+R(cy+b)+' '+R(cx-l)+' '+R(cy+b*k)+' '+R(cx-l)+' '+cy+'Z'},
+    L=function(x0,x1,y,th){var a=R(x0+(x1-x0)*.3),c=R(x0+(x1-x0)*.7);return 'M'+x0+' '+y+' C'+a+' '+R(y-th)+' '+c+' '+R(y-th)+' '+x1+' '+y+' C'+c+' '+R(y+th)+' '+a+' '+R(y+th)+' '+x0+' '+y+'Z'},
+    V=function(x,y0,y1,th){var a=R(y0+(y1-y0)*.3),c=R(y0+(y1-y0)*.7);return 'M'+x+' '+y0+' C'+R(x+th)+' '+a+' '+R(x+th)+' '+c+' '+x+' '+y1+' C'+R(x-th)+' '+c+' '+R(x-th)+' '+a+' '+x+' '+y0+'Z'},
+    H=function(x0,x1,y,dy){return 'M'+x0+' '+y+' C'+R(x0+(x1-x0)*.33)+' '+R(y+dy*.2)+' '+R(x0+(x1-x0)*.66)+' '+R(y+dy*.65)+' '+x1+' '+R(y+dy)},
+    BL=function(d){return '<path class="pl-cm" d="'+d+'"/>'},
+    T=function(x,y,s){return '<text x="'+x+'" y="'+y+'" class="lb">'+s+'</text>'},
+    RC=function(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" class="'+(c||'pl-mu')+'"/>'},
+    EL=function(x,y,rx,ry,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" class="'+(c||'pl-mu')+'"/>'},
+    LN=function(x1,y1,x2,y2,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(c||'pl-fs')+'"/>'},
+    ND=function(n){var l=Math.round(Math.sqrt(Math.pow(n[2]-n[0],2)+Math.pow(n[3]-n[1],2))),a='x1="'+n[0]+'" y1="'+n[1]+'" x2="'+n[2]+'" y2="'+n[3]+'" stroke-dasharray="'+l+'" style="--len:'+l+'"';return '<line '+a+' class="pl-nd pl-ndo"/><line '+a+' class="pl-nd"/>'},
+    NV=function(n){var r=Math.max(13,Math.round(n[0].length*3.4+6));return '<g class="pl-n'+(n[4]?' pl-s'+n[4]:'')+(n[5]?' pl-dp':'')+'"><path d="'+n[1]+'"/><circle cx="'+n[2]+'" cy="'+n[3]+'" r="'+r+'"/><text x="'+n[2]+'" y="'+(n[3]+4)+'" text-anchor="middle">'+n[0]+'</text></g>'},
+    LA=function(a,o){return '<g class="pl-la">'+a.map(function(d,i){var p=typeof d==='string'?[d,o[0],o[1]]:d;return '<path class="pl-la'+(i+1)+'" style="transform-origin:'+p[1]+'px '+p[2]+'px" d="'+p[0]+'"/>'}).join('')+'</g>'},
+    DOT=function(d){return '<g class="pl-n pl-s'+d[2]+'"><circle cx="'+d[0]+'" cy="'+d[1]+'" r="4"/></g>'},
+    SFX=' Şematik çizimdir. Büyütmek için çizime dokunun.',
+    gen=function(c){
+      var h='<rect x="0" y="0" width="420" height="240" fill="#C8553D" opacity=".16"/>'+(c.top||'')+LA(c.la,c.o)+c.nv.map(NV).join('')+c.nd.map(ND).join('')+
+        '<rect x="0" y="244" width="420" height="56" fill="#C8553D" opacity=".08"/><line x1="0" y1="244" x2="420" y2="244" class="pl-sep"/><g class="pl-sg">'+c.sg+'</g>'+LA(c.sl,c.so)+(c.sdot||[]).map(DOT).join('')+c.snd.map(ND).join('');
+      return '<div class="fig plfig"><p class="ft">'+(c.ft||c.t+', yakın görünüm: sinirler ve yayılım')+'</p><svg class="pln" viewBox="0 0 420 300" role="img" aria-label="'+(c.aria||c.t+' yakın görünüm: sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler')+'">'+h+'</svg>'+
+        '<div class="leg"><span><i style="background:#F1C40F"></i>sinir (henüz bloke değil)</span><span><i style="background:#14832A"></i>LA ulaştı (bloke)</span><span><i style="background:#2ECC40"></i>lokal anestezik</span><span><i style="background:#2ECC40;opacity:.45"></i>değişken yayılım</span><span><i style="background:#DFE6EA;box-shadow:inset 0 0 0 1px #6E7F87"></i>iğne</span></div>'+
+        '<p class="fc">'+c.fc+(c.ft?'':SFX)+'</p><p class="src">'+c.src.map(function(s){return src({u:s[1],t:s[0]})}).join(' · ')+'</p></div>'},
+    D='https://doi.org/',
+    /* Ortak çizimler */
+    FLK=BL('M0 14 Q150 4 420 26')+T(250,30,'Kosta kenarı')+'<path d="M0 236 Q60 206 150 222" class="pl-ic"/>'+T(8,222,'İliak krista'),
+    TAPN=[['T9',30],['T10',72],['T11',114],['T12',156],['L1',198]],
+    fl=function(st){return TAPN.map(function(n,i){return [n[0],H(40,404,n[1],42),24,n[1],st[i]]})},
+    QLS=EL(40,268,30,16)+EL(108,268,32,13)+EL(96,290,38,8)+RC(26,283,40,6,'pl-bn')+RC(142,250,278,7)+RC(142,259,278,7)+RC(142,268,278,6)+
+      T(30,272,'ES')+T(100,272,'QL')+T(80,293,'psoas')+T(330,256,'dış oblik')+T(330,265,'iç oblik')+T(330,275,'transversus abdominis'),
+    PEC=BL('M20 22 Q200 8 390 26')+T(150,40,'klavikula')+'<path d="M332 44 L190 150 L214 190 L246 214 Z" class="pl-fs pl-dsh"/>'+T(226,176,'pectoralis minor'),
+    PECN=function(st){return [['LPS','M258 46 C248 66 232 82 212 98',258,46,st[0]],['MPS','M318 66 C302 96 280 126 252 152',318,66,st[1]]].concat([['T2',100],['T3',132],['T4',164],['T5',196],['T6',228]].map(function(n,i){return [n[0],H(386,300,n[1],8),400,n[1],st[i+2]]}))},
+    PECS=RC(0,249,380,12)+RC(130,264,200,9)+RC(230,276,190,8)+RC(0,288,420,7,'pl-bn')+T(8,258,'pectoralis major')+T(140,271,'pectoralis minor')+T(330,283,'serratus anterior')+T(8,296,'kaburga'),
+    C={};
+    C.tap={aria:'TAP planı yakın görünüm: T9 ile L1 arası sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler',ft:'TAP planı, yakın görünüm: sinirler ve yayılım',t:'TAP',
+      top:FLK+'<line x1="180" y1="4" x2="180" y2="298" class="pl-mx"/>'+T(186,62,'Orta aksiller hat'),
+      la:['M172 126 C178 116 214 114 232 120 C244 126 238 138 222 141 C200 144 176 138 172 126Z','M166 124 C168 104 196 92 236 86 C280 82 322 94 338 114 C350 138 340 172 312 184 C276 196 222 188 192 168 C172 156 164 140 166 124Z','M190 150 C230 170 300 176 340 160 C372 146 398 150 408 172 C414 200 392 228 356 234 C300 240 236 214 204 190 C190 178 184 164 190 150Z'],o:[180,128],
+      nv:TAPN.map(function(n,i){return [n[0],'M40 '+n[1]+' C160 '+(n[1]+8)+' 280 '+(n[1]+28)+' 404 '+(n[1]+42),24,n[1],[0,2,1,2,3][i]]}),nd:[[414,126,184,128]],
+      sg:RC(0,250,420,11)+RC(0,265,420,13)+RC(0,286,420,10)+'<text x="6" y="259" class="lb pl-ml">dış oblik</text><text x="6" y="275" class="lb pl-ml">iç oblik</text><text x="6" y="294" class="lb pl-ml">transversus abdominis</text>',
+      sl:['M176 282 C190 277 226 277 236 282 C226 287 190 287 176 282Z','M170 282 C200 274 300 274 340 282 C300 290 200 290 170 282Z','M200 282 C260 277 370 277 410 282 C370 287 260 287 200 282Z'],so:[180,282],sdot:[[262,282,1]],snd:[[414,246,184,281]],
+      fc:'Üstte yan görünüm (iç oblik kaldırılmış, transversus abdominis yüzeyi), altta aynı hizada kesit. Kranial üstte, anterior sağda. Orta aksiller hatta verilen LA kasın içine değil, iç oblik ile transversus abdominis fasyaları arasına ince bir tabaka olarak yayılır; kesitte iğ şeklinde görünür. Yayılım çoğunlukla öne doğrudur, arkaya az gider. Önce T11, sonra T10 ve T12 tutulur; L1 değişkendir, T9 genellikle dışında kalır. Duyusal etki dermatomal değildir, yan karın duvarında bir alan şeklindedir ve orta hattı geçmez. Şematik çizimdir. Büyütmek için çizime dokunun.',
+      src:[['Carney 2011',D+'10.1111/j.1365-2044.2011.06855.x'],['Rozen 2008',D+'10.1002/ca.20621'],['Milan 2011','https://pubmed.ncbi.nlm.nih.gov/21849936/'],['Støving 2015',D+'10.1097/AAP.0000000000000252']]};
+    C.esp={t:'ESP',
+      top:LN(60,2,60,240,'pl-mx')+T(64,12,'orta hat')+[24,58,92,126,160,194,228].map(function(y){return RC(80,y-16,56,9,'pl-bn')}).join('')+T(140,15,'transvers çıkıntı'),
+      nv:['T2','T3','T4','T5','T6','T7','T8'].map(function(l,i){return [l,H(38,300,24+34*i,20),24,24+34*i,[3,2,2,1,2,2,3][i]]}),
+      la:[B(110,118,30,40,18,26),B(112,122,42,100,86,88),B(112,124,48,190,118,114)],o:[110,118],nd:[[124,2,110,114]],
+      sg:RC(46,248,16,50,'pl-bn')+RC(62,248,358,8)+RC(66,258,264,8)+RC(66,268,134,16)+RC(66,286,84,8,'pl-bn')+RC(150,288,270,7,'pl-bn')+T(346,255,'trapezius')+T(232,265,'rhomboid major')+T(206,280,'erector spinae')+T(330,296,'kaburga'),
+      sl:[L(86,146,285,3),L(70,196,285,4),L(68,300,286,4)],so:[112,285],sdot:[[136,285,1]],snd:[[170,246,114,283]],
+      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T5 düzeyinde kesit. LA erector spinae ile transvers çıkıntı arasında yassı bir tabaka olarak kraniokaudal yönde geniş yayılır; önce T5, sonra T3–T7 dorsal dalları tutulur, T2 ve T8 değişkendir. Kadavrada ventral dallara ve paravertebral alana yayılım nadirdi; hastalarda MR’da interkostal aralıklara değişken yayılım görüldü, bu yüzden ön ve yan göğüs duvarındaki etki değişkendir.',
+      src:[['Ivanusic 2018',D+'10.1097/AAP.0000000000000789'],['Schwartzmann 2020',D+'10.1007/s12630-020-01613-8']]};
+    var QLTOP=FLK+RC(40,20,56,206,'pl-mt')+T(60,40,'QL'),QLFC='Yandan görünüm, kranial üstte, anterior sağda; altta L2 düzeyinde kesit (ES: erector spinae, QL: quadratus lumborum). ';
+    C.ql1={t:'QL1',top:QLTOP,nv:fl([0,3,2,1,2]),la:[B(100,150,14,40,20,22),B(100,152,26,130,50,60),B(100,148,40,220,108,80)],o:[100,150],nd:[[340,200,104,152]],
+      sg:QLS,sl:[L(138,190,271,3),L(132,250,271,4),L(124,330,271,4)],so:[140,271],snd:[[330,246,144,268]],
+      fc:QLFC+'QL1’de LA quadratus lumborumun lateral kenarına, transversus abdominis aponevrozu boyunca verilir ve ince tabaka olarak öne, TAP planının arka kısmına yayılır; önce T12, sonra T11 ve L1 tutulur. T10 değişkendir; paravertebral yayılım tutarlı değildir.',
+      src:[['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524'],['Carney 2011',D+'10.1111/j.1365-2044.2011.06855.x']]};
+    C.ql2={t:'QL2',top:QLTOP,nv:fl([3,2,2,1,2]),la:[B(72,150,20,30,30,30),B(70,136,26,60,74,70),B(70,130,30,150,110,100)],o:[72,150],nd:[[340,206,76,152]],
+      sg:QLS,sl:[V(73,258,280,3),V(72,254,284,4),V(71,250,290,5)],so:[73,268],snd:[[330,246,78,262]],
+      fc:QLFC+'QL2’de LA quadratus lumborumun arka yüzü ile erector spinae arasına, torakolomber fasya boyunca verilir. Gönüllü MR çalışmasında paravertebral alana T10–T12 düzeyinde ulaştı; duyusal kayıp alt ve yan karındaydı, üst karına ve orta hatta uzanmadı. T9 değişkendir.',
+      src:[['Tamura 2019',D+'10.1007/s00540-018-2578-5'],['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524']]};
+    C.ql3={t:'QL3',top:QLTOP,nv:fl([3,2,2,1,2]),la:[B(80,170,22,30,30,26),B(80,150,30,50,90,56),B(80,120,36,60,118,120)],o:[80,170],nd:[[0,190,78,172]],
+      sg:QLS,sl:[L(90,130,282,2.5),L(76,140,282,3.5),L(60,150,283,4)],so:[100,282],snd:[[10,246,100,280]],
+      fc:QLFC+'QL3’te LA quadratus lumborum ile psoas arasına verilir; arkuat ligamanların arkasından kraniale, torasik paravertebral alana ve lomber pleksusa doğru yayılabilir. Önce T12, sonra T10, T11 ve L1 tutulur; T9 ve lomber pleksus tutulumu değişkendir.',
+      src:[['Dam 2017',D+'10.1213/ANE.0000000000001922'],['Adhikary 2017',D+'10.1111/anae.13647']]};
+    var PFC='Önden görünüm, kranial üstte, lateral (aksilla) sağda; altta 3. kaburga düzeyinde kesit (LPS ve MPS: lateral ve medial pektoral sinir). ';
+    C.pecs1={t:'PECS I',top:PEC,nv:PECN([1,2,0,0,0,0,0]),la:[B(226,98,26,32,22,24),B(236,104,50,60,50,66),B(240,104,80,58,84,100)],o:[226,98],nd:[[300,0,228,94]],
+      sg:PECS,sl:[L(200,260,262,3),L(160,300,262,4),L(140,330,262,4)],so:[226,262],sdot:[[214,262,1]],snd:[[300,246,228,261]],
+      fc:PFC+'PECS I’de LA pectoralis major ile minor arasındaki fasyal plana verilir; önce lateral pektoral sinir, sonra medial pektoral sinir tutulur. Lateral göğüs duvarındaki interkostal dallara ulaşmaz.',
+      src:[['Blanco 2011',D+'10.1111/j.1365-2044.2011.06838.x']]};
+    C.pecs2={t:'PECS II',top:PEC,nv:PECN([1,1,3,2,2,2,3]),la:[B(226,98,30,66,26,62),[B(340,160,44,60,40,50),340,160],[B(336,160,60,84,78,84),340,160]],o:[226,98],nd:[[300,0,228,94],[420,200,344,162]],
+      sg:PECS,sl:[L(170,300,262,3.5),[L(300,380,275,3.5),340,275],[L(270,410,275,4.5),340,275]],so:[226,262],sdot:[[214,262,1],[350,275,2]],snd:[[300,246,228,261],[420,252,344,274]],
+      fc:PFC+'PECS II’de ilk enjeksiyon PECS I ile aynıdır; ikincisi pectoralis minor ile serratus anterior arasına yapılır. Buradan LA lateral kutanöz dallara yayılır: önce T3–T5, değişken olarak T2 (interkostobrakiyal) ve T6. Ön göğüs orta hattı tutulmaz.',
+      src:[['Blanco 2012',D+'10.1016/j.redar.2012.07.003'],['Blanco 2011',D+'10.1111/j.1365-2044.2011.06838.x']]};
+    C.sap={t:'Serratus anterior planı',top:LN(210,2,210,236,'pl-mx')+T(214,238,'Orta aksiller hat')+'<path d="M130 240 C110 170 80 100 40 40" class="pl-fs"/>'+T(52,238,'latissimus dorsi'),
+      nv:['T2','T3','T4','T5','T6','T7','T8','T9'].map(function(l,i){return [l,H(38,404,20+30*i,10),24,20+30*i,[3,2,2,1,2,2,3,3][i]]}),
+      la:[B(210,114,26,30,26,26),B(210,116,50,60,64,62),B(210,120,80,110,118,116)],o:[210,114],nd:[[236,0,212,110]],
+      sg:RC(0,250,200,10)+RC(40,262,380,10)+RC(0,280,420,9,'pl-bn')+T(8,258,'latissimus dorsi')+T(250,270,'serratus anterior')+T(8,288,'kaburga'),
+      sl:[L(180,240,261,3),L(150,280,261,4),L(90,350,261,4.5)],so:[210,261],sdot:[[226,261,1]],snd:[[250,246,212,260]],
+      fc:'Yandan görünüm, kranial üstte, anterior sağda; altta 5. kaburga düzeyinde kesit. Yüzeyel serratus anterior plan bloğunda LA latissimus dorsi ile serratus anterior arasında ince tabaka olarak kraniokaudal yönde yayılır ve lateral kutanöz dalları tutar: önce T5, sonra T3–T7; T2 ve T8–T9 değişkendir. Ön ve arka orta hat korunur.',
+      src:[['Blanco 2013',D+'10.1111/anae.12344']]};
+    C.rsb={t:'Rektus kılıfı',top:LN(50,0,50,240)+T(56,12,'linea alba')+'<path d="M300 0 C306 80 306 160 296 240" class="pl-mx"/>'+T(308,236,'linea semilunaris')+'<circle cx="50" cy="152" r="6" class="pl-um"/>'+T(60,168,'göbek'),
+      nv:['T7','T8','T9','T10','T11','T12'].map(function(l,i){return [l,H(386,64,16+36*i,30),400,16+36*i,[3,3,3,1,2,2][i]]}),
+      la:[B(180,140,36,40,20,22),B(178,150,120,118,36,86),B(178,140,122,120,130,96)],o:[180,140],nd:[[380,150,184,140]],
+      sg:LN(56,250,300,250)+RC(56,252,244,24)+LN(56,280,300,280)+LN(56,248,56,296)+RC(300,252,120,8)+RC(300,262,120,8)+RC(300,272,120,8)+T(110,268,'rectus abdominis')+T(64,294,'arka rektus kılıfı'),
+      sl:[L(150,212,278,2.5),L(66,292,278,3.5),L(60,298,278,4.5)],so:[180,278],sdot:[[200,278,1]],snd:[[330,246,184,276]],
+      fc:'Önden görünüm, kranial üstte, orta hat solda; altta göbek düzeyinde kesit. LA rectus abdominis ile arka rektus kılıfı arasına verilir ve kılıf içinde, linea alba ile linea semilunaris arasında kalarak kraniokaudal yayılır; önce T10, sonra T11–T12. Kadavrada tek enjeksiyonla kaudale yayılım tutarlı, kraniale (T7–T9) yayılım tutarsızdı; üst karın için ikinci enjeksiyon gerekebilir. Etki orta hatla sınırlıdır, yan karın duvarını kapsamaz.',
+      src:[['Rojas 2023',D+'10.7759/cureus.34142'],['Lee 2008',D+'10.1002/ca.20636']]};
+    C.ii={t:'İlioinguinal / iliohipogastrik',top:'<circle cx="340" cy="150" r="8" class="pl-bn"/>'+T(352,168,'SİAS')+'<path d="M340 156 C260 190 160 220 70 238" class="pl-fs"/>'+T(110,236,'inguinal ligaman')+'<path d="M340 150 C370 130 400 110 420 104" class="pl-ic"/>',
+      nv:[['T12',H(386,40,56,40),400,56,3],['İH',H(386,40,96,56),400,96,1],['İİ',H(386,110,124,92),400,124,1]],
+      la:[B(300,128,30,30,24,24),B(296,132,70,50,40,50),B(290,130,110,70,78,80)],o:[300,128],nd:[[150,100,296,128]],
+      sg:RC(0,250,420,6)+RC(0,259,420,12)+RC(0,274,420,10)+EL(378,272,30,14,'pl-bn')+T(8,256,'dış oblik')+T(8,268,'iç oblik')+T(8,283,'transversus abdominis')+T(366,276,'SİAS'),
+      sl:[L(270,334,272.5,3),L(220,344,272.5,4),L(150,346,272.5,4.5)],so:[300,272],sdot:[[290,272,1],[316,272,1]],snd:[[150,246,296,271]],
+      fc:'Önden görünüm, kranial üstte, medial solda, SİAS sağda; altta SİAS medialinde kesit (İH: iliohipogastrik, İİ: ilioinguinal sinir). LA SİAS’ın 1–2 cm medialinde iç oblik ile transversus abdominis arasına verilir; iki sinir bu planda yan yana seyrettiği için birlikte tutulur (L1: kasık ve uyluk üst-iç). Hacim arttıkça LA TAP planı boyunca yayılır, T12 değişkendir; genitofemoral sinir tutulmaz.',
+      src:[['Rozen 2008',D+'10.1002/ca.20621'],['Lee 2008',D+'10.1002/ca.20636']]};
+    C.fib={t:'Fasya iliaka (infrainguinal)',top:'<circle cx="30" cy="30" r="7" class="pl-bn"/>'+T(40,22,'SİAS')+'<path d="M30 30 Q200 48 400 84" class="pl-fs"/>'+T(150,58,'inguinal ligaman')+'<path d="M300 70 C302 130 306 190 310 240" class="pl-ar"/><path d="M332 74 C334 130 338 190 342 240" class="pl-vn"/>'+T(290,100,'FA')+T(346,110,'FV'),
+      nv:[['Fem','M262 60 C262 120 266 180 270 226',270,226,1],['LFKS','M64 46 C70 110 80 170 90 226',90,226,2],['Obt','M392 96 C394 150 396 190 398 226',398,226,0,1]],
+      la:[B(160,130,30,110,28,40),B(160,126,100,130,70,90),B(170,110,120,170,96,110)],o:[160,130],nd:[[0,150,156,130]],
+      sg:LN(0,250,420,250)+RC(30,268,262,24)+LN(0,266,300,266)+'<circle cx="302" cy="258" r="7" class="pl-arc"/><circle cx="330" cy="261" r="8" class="pl-vnc"/>'+T(8,249,'fasya lata')+T(8,262,'fasya iliaka')+T(120,284,'iliopsoas'),
+      sl:[L(130,232,267.5,2.5),L(70,282,267.5,3.5),L(56,296,267.5,4)],so:[160,267],sdot:[[264,268,1],[84,268,2]],snd:[[20,246,156,266]],
+      fc:'Önden görünüm, kranial üstte, lateral solda; altta inguinal kıvrım düzeyinde kesit (Fem: femoral sinir, LFKS: lateral femoral kutanöz sinir, Obt: obturator sinir, FA ve FV: femoral arter ve ven). LA lateral üçte birde fasya iliakanın altına, iliopsoas üzerine verilir ve bu plan boyunca mediale (femoral sinir) ve laterale (LFKS) yayılır. Femoral sinir tutarlı, LFKS çoğunlukla tutulur; obturator sinire yayılım nadirdir, üç sinirin birlikte bloğu yaklaşık %30’dur.',
+      src:[['Vermeylen 2019',D+'10.1136/rapm-2018-100092']]};
+    C.tfpb={t:'Transversalis fasya planı',top:FLK,nv:fl([0,0,3,2,1]),la:[B(112,200,26,40,22,24),B(112,190,40,90,50,40),B(112,180,50,130,80,56)],o:[112,200],nd:[[340,214,116,200]],
+      sg:RC(0,250,420,8)+RC(0,260,420,10)+RC(0,272,420,10)+LN(0,285,420,285)+T(300,257,'dış oblik')+T(300,268,'iç oblik')+T(300,280,'transversus abdominis')+T(8,296,'transversalis fasya'),
+      sl:[L(90,150,283.5,2.5),L(70,214,283.5,3.5),L(60,300,283.5,4)],so:[112,283],snd:[[330,246,116,282]],
+      fc:'Yandan görünüm, kranial üstte, anterior sağda; altta iliak kristanın üstünde kesit. LA transversus abdominis ile transversalis fasya arasına, TA aponevrozunun arka kısmına verilir; önce L1 (iliohipogastrik ve ilioinguinal), sonra T12 tutulur; T11 değişkendir. Etki alt karın ve kasıkla sınırlıdır.',
+      src:[['Hebbard 2009',D+'10.1007/s12630-009-9110-1']]};
+    C.eoi={t:'EOI',top:BL('M20 200 Q200 150 420 110')+T(24,190,'Kosta kenarı')+'<line x1="330" y1="0" x2="330" y2="240" class="pl-mx"/>'+T(250,238,'ön aksiller hat'),
+      nv:['T6','T7','T8','T9','T10','T11'].map(function(l,i){return [l,H(386,70,20+38*i,34),400,20+38*i,[1,1,2,2,3,0][i]]}),
+      la:[B(260,34,30,40,24,40),B(256,60,60,70,40,96),B(256,70,90,100,56,150)],o:[260,34],nd:[[290,0,262,30]],
+      sg:RC(0,252,420,10)+RC(0,266,420,7)+RC(0,275,420,10,'pl-bn')+T(8,260,'dış oblik')+T(8,272,'interkostal kaslar')+T(8,283,'kaburga'),
+      sl:[L(230,300,264,2.5),L(190,330,264,3.5),L(150,370,264,4)],so:[260,264],snd:[[330,246,262,263]],
+      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 6. kaburga düzeyinde kesit. LA 6. kaburga üzerinde, dış oblik kas ile interkostal kaslar arasına verilir ve dış oblik kasın altında kaudale doğru yayılır; önce T6–T7, sonra T8–T9, değişken olarak T10. T11 genellikle dışında kalır; orta hatta etki T6–T9 ile sınırlıdır.',
+      src:[['Elsharkawy 2021',D+'10.1093/pm/pnab296']]};
+    C.rib={t:'Romboid interkostal (RIB)',top:LN(40,2,40,240,'pl-mx')+'<path d="M188 14 C182 80 176 150 170 214 L330 150 L340 20 Z" class="pl-bn" opacity=".6"/>'+T(260,90,'skapula'),
+      nv:['T3','T4','T5','T6','T7','T8','T9'].map(function(l,i){return [l,H(50,404,20+32*i,24),24,20+32*i,[3,2,1,1,2,3,3][i]]}),
+      la:[B(168,100,26,40,24,26),B(170,104,40,110,64,64),B(172,112,46,200,104,110)],o:[168,100],nd:[[150,0,166,98]],
+      sg:RC(26,248,14,50,'pl-bn')+RC(40,249,380,8)+RC(40,259,150,10)+RC(200,260,190,9,'pl-bn')+RC(40,271,380,6)+RC(40,278,380,9,'pl-bn')+T(300,256,'trapezius')+T(48,267,'rhomboid major')+T(270,267,'skapula')+T(300,286,'kaburga'),
+      sl:[L(130,214,270,2.5),L(90,280,270,3.5),L(60,380,270,4)],so:[168,270],snd:[[120,246,166,269]],
+      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T5–T6 düzeyinde kesit. LA skapulanın medial kenarında rhomboid major ile interkostal kaslar arasına verilir; bu plan boyunca kraniokaudal ve skapulanın altından laterale yayılır. Önce T5–T6, sonra T4 ve T7; T3 ve T8–T9 değişkendir. Gönüllü duyu haritası yoktur; kanıt olgu serilerine dayanır.',
+      src:[['Elsharkawy 2016',D+'10.1111/anae.13498']]};
+    C.mtapa={t:'M-TAPA',top:BL('M40 40 Q220 60 400 170')+T(44,30,'kosta kıkırdağı'),
+      nv:['T7','T8','T9','T10','T11'].map(function(l,i){return [l,H(386,70,20+42*i,50),400,20+42*i,[3,2,1,2,3][i]]}),
+      la:[B(310,124,28,34,22,26),B(300,118,80,60,62,64),B(280,116,140,100,100,104)],o:[310,124],nd:[[420,190,312,126]],
+      sg:RC(0,254,420,12,'pl-bn')+RC(0,270,420,12)+T(8,263,'kosta kıkırdağı')+T(8,279,'transversus abdominis'),
+      sl:[L(270,340,268,2.5),L(200,370,268,3.5),L(120,410,268,4)],so:[310,268],snd:[[418,292,314,268]],
+      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 10. kosta kıkırdağı düzeyinde kesit. LA kosta kıkırdağının alt yüzü ile transversus abdominis arasına verilir; kıkırdağın altından kraniale ve TAP planına yayılır. Önce T9, sonra T8 ve T10; T7 ve T11 değişkendir. Ön karında T7–T11, yan karında T8–T10 tutulur.',
+      src:[['Tanaka 2024',D+'10.1186/s12871-024-02878-y']]};
+    C.tlip={t:'TLIP',top:LN(50,2,50,240,'pl-mx')+T(54,12,'orta hat')+[40,90,140,190].map(function(y){return RC(42,y-24,16,12,'pl-bn')}).join('')+LN(150,0,150,226,'pl-fs pl-dsh')+T(64,236,'multifidus')+T(160,236,'longissimus'),
+      nv:['L1','L2','L3','L4'].map(function(l,i){return [l,H(64,330,40+50*i,40),24,40+50*i,[3,2,1,2][i]]}),
+      la:[B(150,140,26,30,30,30),B(150,128,40,50,76,74),B(150,120,60,70,110,90)],o:[150,140],nd:[[330,150,154,140]],
+      sg:RC(40,248,18,50,'pl-bn')+RC(58,252,92,34)+RC(152,252,98,30)+RC(252,254,88,26)+RC(120,290,140,7,'pl-bn')+T(64,268,'multifidus')+T(160,268,'longissimus')+T(258,268,'iliocostalis'),
+      sl:[V(151,262,282,3),V(151,256,286,4),V(151,252,289,5.5)],so:[151,272],snd:[[330,246,155,270]],
+      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta L3 düzeyinde kesit. LA multifidus ile longissimus arasındaki fasyal plana verilir ve bu plan boyunca kraniale (yaklaşık 6,5 cm) kaudale göre (yaklaşık 3,9 cm) daha çok yayılır. Önce L3, sonra L2 ve L4 dorsal dalları; L1 değişkendir. Etki sırtta, enjeksiyon çevresiyle sınırlıdır.',
+      src:[['Hand 2015',D+'10.1007/s12630-015-0431-y']]};
+    C.rifpb={t:'RIFPB',top:LN(40,0,40,240,'pl-mx')+'<path class="pl-bn" d="M24 0 L56 0 L54 96 L40 124 L26 96Z"/>'+T(60,20,'sternum')+T(46,140,'ksifoid')+'<path class="pl-cm" d="M56 100 Q200 140 400 228"/>'+T(250,200,'Kosta kenarı'),
+      nv:['T6','T7','T8','T9'].map(function(l,i){return [l,H(386,70,40+40*i,10),400,40+40*i,[3,2,1,2][i]]}),
+      la:[B(110,120,26,34,20,24),B(110,120,40,80,58,58),B(110,116,46,120,90,80)],o:[110,120],nd:[[300,0,112,116]],
+      sg:RC(0,250,34,46,'pl-bn')+RC(40,250,380,12)+RC(40,266,380,10,'pl-bn')+RC(40,280,380,8)+T(150,259,'rectus abdominis')+T(150,275,'kosta kıkırdağı')+T(150,293,'transversus thoracis / abdominis')+T(4,296,'sternum'),
+      sl:[L(80,140,264,2.5),L(60,190,264,3.5),L(50,250,264,4)],so:[110,264],snd:[[300,246,114,263]],
+      fc:'Önden görünüm, kranial üstte, orta hat solda; altta ksifoid düzeyinde kesit. LA ksifoidin lateralinde rectus abdominis ile kosta kıkırdağı arasına verilir; önce T8, sonra T7 ve T9 ön kutanöz dalları tutulur, T6 değişkendir. Alt sternum ve üst karın orta hattı için tarif edilmiştir; kanıt kadavra ve olgu serileriyle sınırlıdır.',
+      src:[['Tulgar 2023',D+'10.1016/j.jclinane.2023.111163']]};
+    C.spsip={t:'SPSIP',top:LN(40,2,40,240,'pl-mx')+'<path d="M188 14 C182 80 176 150 170 214 L330 150 L340 20 Z" class="pl-bn" opacity=".6"/>'+T(260,90,'skapula'),
+      nv:['T2','T3','T4','T5','T6','T7'].map(function(l,i){return [l,H(50,404,20+32*i,24),24,20+32*i,[2,1,2,3,3,3][i]]}),
+      la:[B(168,52,24,34,16,18),B(170,54,36,100,48,46),B(172,74,42,180,66,124)],o:[168,52],nd:[[150,0,166,50]],
+      sg:RC(26,248,14,50,'pl-bn')+RC(40,249,380,8)+RC(40,259,180,9)+RC(200,260,190,9,'pl-bn')+RC(40,271,380,6)+RC(40,278,380,9,'pl-bn')+T(300,256,'trapezius')+T(48,267,'serratus posterior superior')+T(290,267,'skapula')+T(300,286,'kaburga'),
+      sl:[L(130,210,270,2.5),L(90,280,270,3.5),L(60,380,270,4)],so:[168,270],snd:[[120,246,166,269]],
+      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T2–T3 düzeyinde kesit. LA skapulanın üst medialinde serratus posterior superior ile kaburga arasına verilir; önce T3, sonra T2 ve T4, değişken olarak T5–T7. Kadavrada servikal köklere ve aşağı torasik düzeylere değişken yayılım bildirilmiştir; kanıt sınırlıdır.',
+      src:[['Tulgar 2023',D+'10.7759/cureus.34582']]};
+    var P={};Object.keys(C).forEach(function(k){P[k]=function(){return gen(C[k])}});P._C=C;P._B=B;return P;
+  })();
   function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
