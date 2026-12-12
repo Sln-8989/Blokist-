@@ -70,7 +70,7 @@ Evre tablosu (3 = değişken, 0 = tutulmaz):
 | tap | T11 | T10, T12 | L1 | T9 = 0 |
 | esp | T5 | T3, T4, T6, T7 | T2, T8 | |
 | ql1 | T12 | T11, L1 | T10 | T9 = 0 |
-| ql2 | T12 | T10, T11, L1 | T9 | |
+| ql2 | T12 | T11, L1 | T10 | T9 = 0 |
 | ql3 | T12, L1 | T10, T11 | T9 | |
 | pecs1 | LPS | MPS | | |
 | pecs2 | LPS, MPS, T5 | T3, T4, T6 | T2, T7 | |
@@ -83,7 +83,7 @@ Evre tablosu (3 = değişken, 0 = tutulmaz):
 | rib | T5, T6 | T4, T7 | T3, T8, T9 | |
 | mtapa | T10 | T9, T11 | T8 | T7 = 0 |
 | tlip | L3 | L2, L4 | L1 | |
-| rifpb | T8 | T7, T9 | T6 | |
+| rifpb | T7, T8 | T6, T9 | | |
 | spsip | T3 | T2, T4 | T5–T7 | |
 
 ### tap · Posterior TAP
@@ -102,9 +102,10 @@ Evre tablosu (3 = değişken, 0 = tutulmaz):
 - Kaynak: Elsharkawy 2019 10.1097/ALN.0000000000002524; Carney 2011 10.1111/j.1365-2044.2011.06855.x.
 
 ### ql2 · Posterior QL
-- Plan: QL ile erektör spina arası, torakolomber fasyanın orta katmanı.
-- Yayılım: torakolomber fasya boyunca kraniokaudal; T9'a uzanım değişken.
-- Kaynak: Tamura 2019 10.1007/s00540-018-2578-5; Elsharkawy 2019 10.1097/ALN.0000000000002524.
+- Plan: QL'nin arka yüzü ile erektör spina arası, torakolomber fasyanın orta katmanı.
+- Yayılım (2026-12-12 güncellendi): dar. LA enjeksiyon bölgesinde, QL'nin arka yüzünde ince bir şerit olarak kalır; bir kısmı TAP planına geçebilir. Paravertebral alana ve sinir köklerine yayılım tutarlı değildir.
+- Çizim: QL'nin arka kenarı boyunca dar BD şeridi (1. evre yalnız T12 düzeyi, 2. evre T11–L1, 3. evre T10'a kadar); T9'a uzanmaz. QL1 ve QL3'ten geniş çizilmez. Kesitte ES ile QL arasında ince dikey mercek.
+- Kaynak: Balocco 2021 10.1136/rapm-2020-101554 (hastada 3B-BT: QL2 yayılımı TAP ve QL arka yüzüyle sınırlı); Carline 2016 10.1093/bja/aew224 (kadavra: QL2 TAP planı ve cilt altında kaldı, köklere ulaşmadı); Elsharkawy 2019 10.1097/ALN.0000000000002524 (derleme).
 
 ### ql3 · Transmusküler QL ("shamrock")
 - Plan: QL–psoas planı, QL'nin ön yüzü.
@@ -167,9 +168,10 @@ Evre tablosu (3 = değişken, 0 = tutulmaz):
 - Kaynak: Hand 2015 10.1007/s12630-015-0431-y.
 
 ### rifpb · Rektus interkostal fasyal plan
-- Plan: ksifoidin lateralinde rectus abdominis ile kosta kıkırdağı arası.
-- Yayılım: kosta kıkırdağı altında kraniokaudal; önce T8, sonra T7 ve T9 ön kutanöz dalları; T6 değişken. Kanıt kadavra ve olgu serileriyle sınırlı.
-- Kaynak: Tulgar 2023 10.1016/j.jclinane.2023.111163.
+- Plan: fasyal plan bloğu. Ksifoidin lateralinde rectus abdominis ile 6.–7. kosta kıkırdakları arasındaki fasya planı.
+- Yayılım (2026-12-12 güncellendi): plan boyunca, rektusun arka yüzünde kraniokaudal ince tabaka. Hedef T6–T9 torakoabdominal sinirlerin ön ve yan kutanöz dalları: önce T7–T8, sonra T6 ve T9.
+- Çizim: yuvarlak leke değil, ksifoid kenarına paralel dar BD şeridi (1. evre T7–T8 arası, 2. evre T6–T9); kesitte rektus ile kosta kıkırdağı arasında ince yatay mercek.
+- Kaynak: Tulgar 2023 10.1016/j.jclinane.2023.111163 (ilk tarif, kadavra); Çiftçi 2024 10.1213/XAA.0000000000001794 (15 olgu, T6–T9 hedefi); Danışan 2026 10.1007/s00464-026-12787-5 (laparoskopik kolesistektomi RKÇ).
 
 ### spsip · Serratus posterior süperior interfasyal
 - Plan: skapulanın üst medialinde serratus posterior superior ile kaburga arası, T2–T3.
