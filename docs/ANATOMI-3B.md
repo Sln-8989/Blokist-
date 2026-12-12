@@ -453,4 +453,16 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - `buildDeepLayers(kind, arm)` ve `buildSpread(kind, key, side, yc0, arm)` isteğe bağlı `arm = { s: armUp }` alır; yalnız kolu kalkık taraf etkilenir. isb, scb, ssn, ssna, axn değişmez.
 - Sayısal denetim: icb LA (-0,150; 1,396; 0,024→0,031), kord ucu (-0,19; 1,378)→(-0,242; 1,424), humerus başı (-0,200; 1,429); korakoid, ccb LA ve karşı taraf değişmedi.
 
-- İğne denetimi (`tools/igne-sinir-3b.mjs`): kol kalkınca sinirler 7 mm yüzeyelleştiği için icb'de 1,8 cm derinde biten iğne bir kordun içinden geçiyordu. `spec.tdp` (uç derinliği, varsayılan 0,018 m) eklendi; icb'de 0,024 m: iğne kordların arasından geçer, ucu arterin hemen yanında durur.
+- İğne denetimi (`tools/igne-sinir-3b.mjs`): kol kalkınca sinirler 7 mm yüzeyelleştiği için icb'de 1,8 cm derinde biten iğne bir kordun içinden geçiyordu. `spec.tdp` (uç derinliği, varsayılan 0,018 m) eklendi; icb'de 0,024 m: iğne kordların arasından geçer, ucu arterin hemen yanında durur. (Sonra yerini `tg` aldı: aşağıdaki "iğne ucu LA hedefinde" bölümü.)
+
+## 2026-12-12 · Pleksus blokları: iğne ucu LA hedefinde
+- Sorun: iğne ucu sabit derinlikte (1,8 cm; icb'de 2,4 cm) bitiyordu, atlas katmanındaki LA yayılım merkezine (2,2–4,2 cm) ulaşmıyordu. Uç yalnızca uzatılırsa scb, ccb ve icb'de iğne bir trunkus ya da kordun içinden geçiyordu.
+- `anat3d.js` yeni alanlar: `rot` (prob normal etrafında döner, °), `tg` (uç hedefi, gövde koordinatı), `ent` (iğne girişinin prob ekseni boyunca uzaklığı, varsayılan 0,11 m). `tg` varsa prob, hedefi tarama düzlemine alacak kadar eğilir ve uç hedefte durur; `tdp` kullanılmaz.
+- scb: prob supraklaviküler fossada klavikulaya paralel (`rot -20`: lateral ucu yukarıda, klavikulanın seyri), ~8° kaudale eğik; uç köşe cebinde (arter–1. kaburga birleşimi, alt trunkusun altında; Tran 2011). İğne lateralden, ~30°.
+- ccb: prob konumu aynı, ~5° kraniale eğik (Li 2017); uç üç kordun ortasında. İğne lateralden, ~43°.
+- icb: prob korakoidin medialinde parasagital, ~25° eğimle demet arkaya (AP) bakar; model yüzeyi bu düzeyde lateral eğimli olduğu için eğim gerekir. Uç arterin arkasında (saat 6; Dingemans 2007), iğne kranialden ~26°, lateral kord ile arter arasından geçer.
+- ssna (yeni kemik denetimi klavikulaya değdiğini gösterdi): prob supraklaviküler fossanın lateraline (th -67), uç supraskapular sinirin yanında LA merkezinde.
+- Atlas LA merkezleri uçla eşlendi: scb köşe cebi (-0,079; 1,447; 0,025), icb (-0,150; 1,396; 0,023, kol kalkınca 0,030).
+- Denetim (`tools/igne-sinir-3b.mjs`): sinir, arter, ven ve kemik tüpleri, plevra kubbesi; `tg` olan bloklarda uç LA merkezine ≤ 3 mm. 7/7 tamam; en yakın geçiş: sinir 1,1–1,8 mm, arter 0,9 mm (icb).
+- Kalan: ssn (arka yaklaşım) ve axn'de uç hâlâ sabit derinlikte, LA merkezine 3–4 cm uzak; bu bloklarda prob ve hedef ayrıca ele alınmalı.
+

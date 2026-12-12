@@ -693,7 +693,7 @@ var BLK = {
   },
   scb: {
     t: { tr: 'Supraklaviküler blok – prob yerleşimi', en: 'Supraclavicular block – probe placement' },
-    pose: 'supine', y: 1.462, th: -42, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.6, 0.7, 0.5],
+    pose: 'supine', y: 1.459, th: -45, rot: -20, ax: 'tr', nd: -1, side: -1, peri: 1, tg: [-0.079, 1.447, 0.025], ent: 0.13, cam: [-0.6, 0.7, 0.5],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta 1/3', en: 'Mid-clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Klavikula orta 1/3\'ünün hemen üstünde supraklaviküler fossa belirlenir.', 'Lineer prob klavikulaya paralel konur; subklavyen arterin lateralinde pleksus "üzüm salkımı", altında birinci kaburga ve plevra görülür.', 'İğne in-plane lateralden mediale; lokal anestezik önce "köşe cebe" (arter–birinci kaburga birleşimi), sonra pleksus kümesinin içine verilir.'], en: ['Patient supine, head turned away.', 'Identify the supraclavicular fossa just above the middle third of the clavicle.', 'Place a linear probe parallel to the clavicle; the plexus "bunch of grapes" lateral to the subclavian artery, the first rib and pleura beneath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given first into the "corner pocket" (artery–first rib junction), then into the plexus cluster.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.05, 1.0, -60, 180, 1], ['arm', 0.05, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1], ['arm', -0.3, 0.05, -180, 180, 0.5]]),
@@ -703,7 +703,7 @@ var BLK = {
   },
   icb: {
     t: { tr: 'İnfraklaviküler blok – prob yerleşimi', en: 'Infraclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.40, th: -58, ax: 'sag', nd: 1, side: -1, peri: 1, tdp: 0.024, cam: [-0.55, 0.75, 0.55],
+    pose: 'supine', armUp: -1, y: 1.40, th: -61, ax: 'sag', nd: 1, side: -1, peri: 1, tg: [-0.15, 1.396, 0.03], ent: 0.15, cam: [-0.55, 0.75, 0.55],
     lm: [{ y: 1.43, th: -62, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.445, th: -30, n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Korakoidin medial ve kaudalinde deltopektoral oluk belirlenir.', 'Lineer prob parasagital konur; pektoral kasların altında aksiller arter ve çevresinde lateral, posterior ve medial kordlar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik arterin arkasına (saat 6 yönü) verilir ve kordları sarar.'], en: ['Patient supine, arm abducted 90°.', 'Identify the deltopectoral groove medial and caudal to the coracoid.', 'Place a linear probe parasagittally; the axillary artery beneath the pectoral muscles and the lateral, posterior and medial cords around it are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given behind the artery (6 o\'clock) and surrounds the cords.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
@@ -713,7 +713,7 @@ var BLK = {
   },
   ccb: {
     t: { tr: 'Kostoklaviküler blok – prob yerleşimi', en: 'Costoclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.425, th: -36, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.5, 0.75, 0.6],
+    pose: 'supine', armUp: -1, y: 1.425, th: -36, ax: 'tr', nd: -1, side: -1, peri: 1, tg: [-0.106, 1.427, 0.053], ent: 0.09, cam: [-0.5, 0.75, 0.6],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta noktası', en: 'Mid-point of the clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula orta noktasının hemen altı belirlenir.', 'Lineer prob klavikulaya paralel, hafif kraniale yönlendirilir; aksiller arterin lateralinde üç kord bir küme olarak görülür.', 'İğne in-plane lateralden mediale; lokal anestezik (yaklaşık 20 mL) kord kümesinin ortasına verilir.'], en: ['Patient supine, arm abducted 90°.', 'Identify the area just below the mid-point of the clavicle.', 'Place a linear probe parallel to the clavicle, tilted slightly cranially; the three cords are seen as a cluster lateral to the axillary artery.', 'Needle in-plane lateral to medial; local anaesthetic (about 20 mL) is given into the centre of the cord cluster.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
@@ -743,7 +743,7 @@ var BLK = {
   },
   ssna: {
     t: { tr: 'Anterior supraskapular blok – prob yerleşimi', en: 'Anterior suprascapular block – probe placement' },
-    pose: 'supine', y: 1.465, th: -58, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.65, 0.7, 0.4],
+    pose: 'supine', y: 1.462, th: -67, ax: 'tr', nd: -1, side: -1, peri: 1, tg: [-0.115, 1.463, 0.022], ent: 0.15, cam: [-0.65, 0.7, 0.4],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Supraklaviküler fossada pleksusun lateral kenarı belirlenir.', 'Lineer prob klavikulaya paralel konur; supraskapular sinir pleksustan ayrılıp omohyoid altından laterale ilerlerken izlenir.', 'İğne in-plane lateralden mediale; lokal anestezik omohyoid altında supraskapular sinirin çevresine verilir.'], en: ['Patient supine, head turned away.', 'Identify the lateral edge of the plexus in the supraclavicular fossa.', 'Place a linear probe parallel to the clavicle; follow the suprascapular nerve as it leaves the plexus and runs laterally beneath omohyoid.', 'Needle in-plane lateral to medial; local anaesthetic is given around the suprascapular nerve beneath omohyoid.'] },
     eff: { flat: 1, area: LB(-1, [['arm', -0.3, 0.12, 60, -150, 1]], function (p) { return p.x < -0.12 && p.y > 1.36 && p.y < 1.48 && p.z < 0.02 ? 0.6 : 0; }),
@@ -1195,6 +1195,10 @@ function build(S) {
       return tng.clone().multiplyScalar(Math.cos(ang)).add(vsag.multiplyScalar(Math.sin(ang))).normalize();
     }
     ax1 = axisFor(P0, spec.ax);
+    /* rot: prob normal etrafında döner (°); tg: iğne ucunun hedefi (gövde koordinatı, LA yayılım merkezi). Prob tg'yi tarama düzlemine alacak kadar eğilir,
+       uç hedefe ulaşır; ent: iğne girişinin prob ekseni boyunca uzaklığı (m). Yol tools/igne-sinir-3b.mjs ile denetlenir (sinir, arter, ven, kemik, plevra). */
+    if (spec.rot) ax1.applyAxisAngle(P0.n, spec.rot * Math.PI / 180);
+    if (spec.tg) { var TG = V(spec.tg[0], spec.tg[1], spec.tg[2]), dq = P0.p.clone().sub(TG); dq.sub(ax1.clone().multiplyScalar(dq.dot(ax1))); P0 = { p: P0.p, n: dq.normalize(), a: P0.a }; }
     ax0 = spec.ax === 'peng' ? axisFor(P0, 'tr') : ax1.clone();
     probe = new THREE.Group();
     var pm = new THREE.MeshStandardMaterial({ color: 0x2d3e48, roughness: 0.4, metalness: 0.2 });
@@ -1349,8 +1353,9 @@ function build(S) {
       needle.visible = nf > 0; la.visible = T > 12.2 && !(S.spr && S.layOn);
       if (S.n2 && nf <= 0) { S.n2[0].visible = S.n2[1].visible = false; }
       if (nf > 0) {
-        var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);
+        var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, spec.ent || 0.11).addScaledVector(sp.n, 0.05);
         var tip = sp.p.clone().addScaledVector(dir, 0.006).addScaledVector(sp.n, -(spec.tdp || 0.018)); /* tdp: uç derinliği (m); iğne sinir tüpünün içinden geçmesin (tools/igne-sinir-3b.mjs) */
+        if (spec.tg) tip = V(spec.tg[0], spec.tg[1], spec.tg[2]);
         /* nöraksiyel: uç orta hatta laminalar arası pencereye (nt[0] y, nt[1] kanal merkezine göre derinlik); giriş probun kaudal ucunun hemen altında (nt[2] y), paramedian (Conroy 2013) */
         if (spec.nt) { tip = V(0, spec.nt[0], -0.3 * tp(spec.nt[0])[1] - 0.03 + spec.nt[1]); var ent = surf(spec.nt[2], spec.th).p; start = ent.clone().addScaledVector(ent.clone().sub(tip).normalize(), 0.05); }
         var cur = start.clone().lerp(tip, nf), mid = start.clone().add(cur).multiplyScalar(0.5), len = start.distanceTo(cur) + 0.03;
