@@ -986,16 +986,16 @@ function APP(D){
       c:'Lineer prob, C6 düzeyinde transvers; medial solda. İğne in-plane lateralden İJV ve karotisin arkasından; LA longus colli önünde, fasya altında. Tiroid ve vertebral damarlar Doppler ile kontrol edilir.'},
     spinal:{t:'Spinal anestezi (paramedian sagital oblik)',tu:'Spinal, paramedian sagital oblik (L3–L4)',o:KR,
       el:[fatTop(30),['band','m',30,104],['band','c',142,176],['bone','M20 118L120 104L130 112',20,130,134],['bone','M170 118L270 104L280 112',170,280,134],['bone','M320 118L420 104',320,420,134],['line','fs','M130 140H170'],['line','fs','M130 178H170'],['bone','M0 190H420',0,420]],
-      la:'',nd:[292,30,148,160],
+      la:'',nd:[226,30,139,160],
       lb:[[8,70,'Erector spinae'],[70,96,'Lamina','middle'],[220,96,'Lamina','middle'],[150,136,'LF + dura','middle'],[150,166,'BOS','middle'],[150,186,'Ön kompleks','middle'],[300,206,'Vertebra cismi','middle']],
       cap:'Paramedian sagital oblik kesit, kranial solda. Laminalar arasındaki pencerede posterior kompleks (ligamentum flavum ve dura) ve anterior kompleks görülür. Spinal iğne posterior kompleksi geçip intratekal boşluğa (BOS) ulaşır. İğne kaudalden, sefale açılanarak bu pencereye yönlendirilir.',
-      c:'Konveks prob, paramedian sagital oblik; kranial solda. Laminalar "testere dişi"; pencerede posterior ve anterior kompleks. Ön tarama ile orta hat, derinlik ve aralık belirlenir.'},
+      c:'Konveks prob, paramedian sagital oblik, ışın 10–15° mediale eğik; kranial solda. Laminalar "testere dişi"; pencerede posterior ve anterior kompleks. Rutinde ön tarama ile orta hat, derinlik ve aralık işaretlenir; gerçek zamanlı yöntemde iğne probun kaudal ucundan in-plane, sefale açılanarak girer.'},
     epidural:{t:'Epidural (paramedian sagital oblik)',tu:'Epidural, paramedian sagital oblik (lomber)',o:KR,
       el:[fatTop(30),['band','m',30,104],['band','c',142,176],['bone','M20 118L120 104L130 112',20,130,134],['bone','M170 118L270 104L280 112',170,280,134],['bone','M320 118L420 104',320,420,134],['line','fs','M130 140H170'],['line','fs','M130 178H170'],['bone','M0 190H420',0,420]],
-      la:'M136 139Q150 132 166 139Q150 144 136 139Z',nd:[292,30,152,134],
+      la:'M136 139Q150 132 166 139Q150 144 136 139Z',nd:[237,30,152,134],
       lb:[[8,70,'Erector spinae'],[70,96,'Lamina','middle'],[220,96,'Lamina','middle'],[198,136,'LF'],[150,166,'BOS','middle'],[150,186,'Ön kompleks','middle'],[300,206,'Vertebra cismi','middle']],
       cap:'Paramedian sagital oblik kesit, kranial solda. Tuohy iğnesi kaudalden, sefale açılanarak ilerler; direnç kaybıyla ligamentum flavumu geçer ve posterior kompleksin hemen önündeki epidural aralıkta durur.',
-      c:'Konveks prob, paramedian sagital oblik; kranial solda. Ön tarama ile orta hat, derinlik ve laminalar arası pencere belirlenir; iğne gerçek zamanlı değil, ön taramaya göre ilerletilir.'}
+      c:'Konveks prob, paramedian sagital oblik, ışın 10–15° mediale eğik; kranial solda. Rutinde ön tarama ile orta hat, derinlik ve laminalar arası pencere işaretlenir; gerçek zamanlı yöntemde Tuohy iğnesi probun kaudal ucundan in-plane girer ve direnç kaybıyla epidural aralıkta durur.'}
     };
   }
   function CZDATA3(){
