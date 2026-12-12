@@ -534,10 +534,10 @@ function APP(D){
     C.scb={pn:1,t:'SCB',
       top:EL(80,150,28,40)+SM(10,104,'scalenus anterior')+EL(340,150,60,40)+SM(300,206,'scalenus medius')+EL(170,200,130,14,'pl-bn')+T(150,204,'Kaburga')+LN(0,226,420,232,'pl-fs')+SM(8,224,'Plevra'),
       ov:AR(150,150,22,'A'),
-      nv:[PN('AT',192,170,1),PN('OT',210,138,2),PN('ÜT',228,108,2),PN('SSS',270,86,3),PN('FS',96,100,3)],
-      la:[B(190,172,22,22,20,16),B(205,145,38,40,62,40),B(205,128,120,80,90,58)],o:[190,172],nd:[[420,60,180,180]],
+      nv:[PN('AT',204,160,1),PN('OT',220,130,2),PN('ÜT',238,102,2),PN('SSS',276,80,3),PN('FS',96,100,3)],
+      la:[B(186,176,30,34,30,10),B(208,148,44,56,72,38),B(205,124,120,90,96,62)],o:[180,178],nd:[[420,148,180,178]],
       sg:SP('Platisma','Kaburga','Pleksus',0,'pl-bn'),sl:LS([[160,240,4],[110,300,6],[60,360,7]]),so:[200,272],snd:[[420,246,206,271]],
-      fc:'Kısa eksen kesit, birinci kaburga üzerinde; medial solda, yüzey üstte. Pleksus subklavian arterin lateralinde ve üstünde bir küme olarak görünür. İğne lateralden gelir, uç arter ile kaburganın birleştiği köşe cebinde alt trunkusun yanındadır. LA önce alt trunkusu sarar, tam hacimde orta ve üst trunkusa yayılır; suprasküler ve frenik sinire yayılım hacme bağlıdır ve değişkendir. Köşe cebi yaklaşımında bile ulnar korunması tamamen ortadan kalkmaz.',
+      fc:'Kısa eksen kesit, birinci kaburga üzerinde; medial solda, yüzey üstte. Pleksus subklavian arterin lateralinde ve üstünde bir küme olarak görünür. İğne lateralden trunkusların altından ilerler, hiçbir trunkusu delmez; uç arter ile kaburganın birleştiği köşe cebinde, alt trunkusun altındadır. LA önce alt trunkusu sarar, tam hacimde orta ve üst trunkusa yayılır; suprasküler ve frenik sinire yayılım hacme bağlıdır ve değişkendir. Köşe cebi yaklaşımında bile ulnar korunması tamamen ortadan kalkmaz.',
       src:[['Diwan 2025',D+'10.4103/jmu.jmu_1_24'],['Jo 2021',D+'10.4097/kja.21028'],['Trivedi 2023',D+'10.4103/ija.ija_45_23']]};
     C.icb={pn:1,t:'ICB',
       top:RC(0,8,420,36)+SM(8,30,'pectoralis major')+RC(0,52,420,30)+SM(8,72,'pectoralis minor')+EL(210,224,200,14)+SM(8,232,'subscapularis'),
@@ -551,10 +551,10 @@ function APP(D){
       top:RC(0,4,420,26)+SM(8,22,'pectoralis major')+EL(260,52,90,16)+SM(310,40,'Subklavius')+RC(0,204,420,14)+SM(8,214,'serratus anterior')+EL(210,230,170,8,'pl-bn')+LN(176,128,246,124,'pl-fs pl-dsh')+SM(250,122,'septum'),
       ov:AR(286,132,20,'A')+VN(346,142,18,18,'V'),
       nv:[PN('LK',210,104,3),PN('PK',196,148,1),PN('MK',228,154,1)],
-      la:[B(211,150,30,30,20,18),B(212,156,46,46,28,26),B(212,140,62,64,52,36)],o:[211,150],nd:[[0,40,211,150]],
+      la:[B(211,140,26,26,18,20),B(212,156,46,46,28,26),B(212,140,62,64,52,36)],o:[211,135],nd:[[0,40,211,135]],
       sg:SP('Subklavius','serratus anterior','kordlar'),sl:LS([[160,240,4],[100,290,6],[40,330,7]]),so:[200,272],snd:[[20,246,198,271]],
-      fc:'Kısa eksen kesit, klavikula ortasının hemen altında, kostoklavikular aralık; lateral solda, yüzey üstte. Üç kord aksiller arterin lateralinde sıkı bir küme oluşturur: lateral kord yüzeyde, posterior ve medial kord derinde. Çoğu hastada aralarında bir septum vardır. İğne ucu derin bölmede, posterior ile medial kord arasındadır: önce bu iki kord tutulur; lateral korda geçiş septum nedeniyle değişkendir ve gerekirse ikinci enjeksiyon yapılır. Kadavrada LA kraniale, supraklavikular pleksusa ve suprasküler sinire ulaştı; frenik sinire ulaşmadı (alt şerit, kranial solda).',
-      src:[['Monzó 2021',D+'10.1002/ca.23665'],['Koyyalamudi 2021',D+'10.1136/rapm-2020-101585'],['Lee 2020',D+'10.1097/MD.0000000000022739']]};
+      fc:'Kısa eksen kesit, klavikula ortasının hemen altında, kostoklavikular aralık; lateral solda, yüzey üstte. Üç kord aksiller arterin lateralinde sıkı bir küme oluşturur: lateral kord yüzeyde, posterior ve medial kord derinde. Çoğu hastada aralarında bir septum vardır. İğne lateralden lateral kord ile posterior kordun arasından geçer, hiçbir korda değmez; uç septumun hemen derininde, üç kordun ortasındadır: önce posterior ve medial kord tutulur; lateral korda geçiş septum nedeniyle değişkendir ve gerekirse ikinci enjeksiyon yapılır. Kadavrada LA kraniale, supraklavikular pleksusa ve suprasküler sinire ulaştı; frenik sinire ulaşmadı (alt şerit, kranial solda).',
+      src:[['Li 2017',D+'10.1097/AAP.0000000000000566'],['Monzó 2021',D+'10.1002/ca.23665'],['Koyyalamudi 2021',D+'10.1136/rapm-2020-101585'],['Lee 2020',D+'10.1097/MD.0000000000022739']]};
     C.axb={pn:1,t:'Aksiller',
       top:EL(90,50,90,36)+SM(14,22,'Biseps')+EL(80,132,58,32)+SM(30,176,'Korakobrakiyal')+EL(300,212,120,24)+SM(330,236,'Triseps')+LN(150,196,300,182,'pl-fs')+SM(150,206,'latissimus dorsi'),
       ov:AR(212,130,16,'A')+VN(250,142,12,12)+VN(188,152,10,10),
@@ -567,7 +567,7 @@ function APP(D){
       top:LN(0,40,420,40,'pl-fs')+SM(8,34,'fasya lata')+EL(150,176,140,52)+SM(100,212,'iliopsoas')+'<path class="pl-fs" d="M0 112 Q140 100 262 124"/>'+SM(8,104,'fasya iliaka')+EL(376,184,46,40)+SM(330,234,'Pektineus'),
       ov:AR(290,108,16,'A')+VN(336,118,18,16,'V'),
       nv:[PN('Fem',232,132,1),PN('LFKS',60,118,3),PN('Obt',384,196,0,1)],
-      la:[B(228,134,24,26,14,14),B(200,130,80,40,16,18),B(160,128,120,70,20,22)],o:[228,134],nd:[[0,70,218,134]],
+      la:[B(228,134,24,26,14,14),B(200,130,80,40,16,18),B(160,128,120,70,20,22)],o:[228,134],nd:[[0,70,210,136]],
       sg:SP('fasya iliaka','iliopsoas','femoral sinir'),sl:LS([[160,240,4],[110,300,5],[60,360,6]]),so:[200,272],snd:[[20,246,198,271]],
       fc:'Kısa eksen kesit, inguinal kıvrım; lateral solda, yüzey üstte. Femoral sinir fasya iliakanın altında, arterin lateralinde iliopsoas üzerindedir; arter ve ven fasya iliakanın üstünde ayrı bir kılıftadır. İğne ucu fasya iliakanın altında sinirin lateralindedir; LA siniri sarar ve fasya iliaka altında laterale yayılır. Lateral femoral kutanöz sinir değişken tutulur. Obturator sinire yayılım nadirdir: radyografide LA lomber pleksusa nadiren ulaşır.',
       src:[['Capdevila 1998',D+'10.1097/00000539-199805000-00025']]};
@@ -575,7 +575,7 @@ function APP(D){
       top:EL(220,54,100,30)+SM(250,24,'sartorius')+EL(70,160,90,64)+SM(20,226,'vastus medialis')+EL(350,164,80,58)+SM(310,232,'adductor longus'),
       ov:AR(214,128,15,'A')+VN(228,160,13,13,'V'),
       nv:[PN('Saf',188,112,1),PN('VMS',140,150,3)],
-      la:[B(200,122,24,28,20,20),B(214,132,40,42,40,46),B(196,128,70,50,50,52)],o:[200,122],nd:[[0,40,196,122]],
+      la:[B(200,122,24,28,20,20),B(214,132,40,42,40,46),B(196,128,70,50,50,52)],o:[200,122],nd:[[0,50,194,134]],
       sg:SP('sartorius','adductor longus','safen sinir'),sl:LS([[150,260,4],[80,360,6],[40,420,7]]),so:[200,272],snd:[[20,246,198,271]],
       fc:'Kısa eksen kesit, uyluk ortası; lateral solda, yüzey üstte. Adduktor kanalın tavanı sartorius ve vastoadduktor membrandır; kanalda femoral arter, ven ve safen sinir bulunur. İğne ucu arterin lateralinde, safen sinirin yanındadır; LA kanalı doldurur ve arteri sarar. Önce safen sinir tutulur; vastus medialis sinirine yayılım değişkendir. Kadavrada boya kanal boyunca proksimalde femoral üçgene, distalde popliteal fossaya ulaştı (alt şerit, distal sağda).',
       src:[['Andersen 2015',D+'10.1111/aas.12451'],['Goffin 2016',D+'10.1213/ANE.0000000000001441']]};

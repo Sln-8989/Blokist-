@@ -189,7 +189,7 @@ Plan blokları dışındaki bloklar da aynı yakın görünüm penceresini kulla
 3. **Damarlar LA'nın üstünde çizilir.** Arter ve ven `ov` katmanındadır (`AR` kırmızı daire, `VN` mavi elips); LA damarın içine boyanmış gibi görünmez.
 4. **Evreler.** 1. evre: iğne ucunun hemen yanındaki sinir(ler), ilk birkaç mL. 2. evre: tam hacimde aynı bölmedeki diğer sinirler. 3. evre: kaynaklarda "değişken" geçen sinir (kesik çizgi). 0: kaynakta ayrı enjeksiyon gerektiği yazan sinir.
 5. **Alt şerit uzun eksendir.** Sinir (ya da arter) y 272'de yatay çizgidir; LA bu çizgi boyunca mercek (`LS`) olarak uzar. Yön kaynaktaki yayılıma uyar (ör. popliteal: proksimale; adduktor: proksimal ve distale).
-6. **İğne.** İğne yolu sinir dairelerini kesmez; uç her zaman 1. evre blobunun içinde ve en az bir 1. evre sinirinin yanındadır. Kaynakta tarif edilen uç yeri kullanılır (ICB saat 6, aksiller saat 12, SCB köşe cebi, popliteal subparanöral).
+6. **İğne.** İğne yolu sinir dairelerini kesmez, arter ve ven kesitlerini delmez; uç sinir dairesinin içinde olmaz (intranöral enjeksiyon çizilmez). İğne hedefe öndeki bir sinirin içinden geçerek ulaşmaz, sinirlerin arasından ya da yanından geçer. `tools/plan-yayilim-kontrol.js` 2026-12-12'den beri bunu her pn bloğu için ölçer (segment–daire uzaklığı ≥ sinir yarıçapı); uç her zaman 1. evre blobunun içinde ve en az bir 1. evre sinirinin yanındadır. Kaynakta tarif edilen uç yeri kullanılır (ICB saat 6, aksiller saat 12, SCB köşe cebi, popliteal subparanöral).
 7. **Denetim.** `tools/plan-yayilim-kontrol.js`, `pn:1` bloklarında ek olarak (a) 1. evrede tutulan en az bir sinir olduğunu, (b) şeritte iğne ucunun 1. evre merceğinin içinde olduğunu denetler.
 
 ### Evre tablosu
@@ -213,7 +213,7 @@ Plan blokları dışındaki bloklar da aynı yakın görünüm penceresini kulla
 - Kaynak: Renes 2009 10.1097/AAP.0b013e3181b49256.
 
 ### scb · Supraklavikular
-- Yer: birinci kaburga üstü, pleksus subklavian arterin lateral ve üstünde; uç köşe cebinde (arter–kaburga birleşimi), alt trunkusun yanı.
+- Yer: birinci kaburga üstü, pleksus subklavian arterin lateral ve üstünde; iğne lateralden trunkusların altından ilerler ve hiçbir trunkusu delmez; uç köşe cebinde (arter–kaburga birleşimi), alt trunkusun altında.
 - Yayılım: önce alt trunkus, sonra orta ve üst trunkus; suprasküler ve frenik sinir hacme bağlı, değişken. Ulnar korunması köşe cebinde de tamamen kalkmaz.
 - Kaynak: Diwan 2025 10.4103/jmu.jmu_1_24; Jo 2021 10.4097/kja.21028; Trivedi 2023 10.4103/ija.ija_45_23.
 
@@ -223,9 +223,9 @@ Plan blokları dışındaki bloklar da aynı yakın görünüm penceresini kulla
 - Kaynak: Dingemans 2007 10.1213/01.ane.0000226101.63736.20.
 
 ### ccb · Kostoklavikular
-- Yer: klavikula ortasının altı; üç kord arterin lateralinde sıkı küme, lateral kord yüzeyde. Uç derin bölmede, posterior ile medial kord arasında.
+- Yer: klavikula ortasının altı; üç kord arterin lateralinde sıkı küme, lateral kord yüzeyde. İğne lateralden lateral kord ile posterior kordun arasından geçer, hiçbir korda değmez; uç septumun hemen derininde, üç kordun ortasında (Li 2017).
 - Yayılım: önce posterior ve medial kord; septum nedeniyle lateral kord değişken (3. evre). Kadavrada kraniale supraklavikular pleksus ve suprasküler sinire ulaşır, frenik sinire ulaşmaz.
-- Kaynak: Monzó 2021 10.1002/ca.23665; Koyyalamudi 2021 10.1136/rapm-2020-101585; Lee 2020 10.1097/MD.0000000000022739.
+- Kaynak: Li 2017 10.1097/AAP.0000000000000566; Monzó 2021 10.1002/ca.23665; Koyyalamudi 2021 10.1136/rapm-2020-101585; Lee 2020 10.1097/MD.0000000000022739.
 
 ### axb · Aksiller (perivasküler)
 - Yer: aksiller arter çevresi; median yüzey-lateral, ulnar yüzey-medial, radial arterin arkasında. Muskulokutanöz korakobrakiyal içinde, ayrı bölmede.
@@ -233,12 +233,12 @@ Plan blokları dışındaki bloklar da aynı yakın görünüm penceresini kulla
 - Kaynak: Cho 2015 10.3349/ymj.2015.56.3.838.
 
 ### fnb · Femoral sinir
-- Yer: inguinal kıvrım; sinir fasya iliaka altında, arterin lateralinde, iliopsoas üstünde. Arter ve ven fasya iliakanın üstünde ayrı kılıfta.
+- Yer: inguinal kıvrım; sinir fasya iliaka altında, arterin lateralinde, iliopsoas üstünde. Arter ve ven fasya iliakanın üstünde ayrı kılıfta. Uç sinirin lateralinde, sinir halkasının dışında.
 - Yayılım: siniri sarar, fasya iliaka altında laterale; lateral femoral kutanöz değişken; obturator 0 (LA lomber pleksusa nadiren ulaşır).
 - Kaynak: Capdevila 1998 10.1097/00000539-199805000-00025.
 
 ### acb · Adduktor kanal
-- Yer: uyluk ortası; tavan sartorius ve vastoadduktor membran. Uç arterin lateralinde, safen sinirin yanı.
+- Yer: uyluk ortası; tavan sartorius ve vastoadduktor membran. Uç arterin lateralinde, safen sinirin derininde ve yanında; iğne safen sinirin altından geçer.
 - Yayılım: kanalı doldurur, arteri sarar; önce safen; vastus medialis siniri değişken. Uzun eksende proksimale femoral üçgen, distale popliteal fossa.
 - Kaynak: Andersen 2015 10.1111/aas.12451; Goffin 2016 10.1213/ANE.0000000000001441.
 
@@ -256,3 +256,10 @@ Plan blokları dışındaki bloklar da aynı yakın görünüm penceresini kulla
 - Yer: medial malleol arkası; sinir fleksör retinakulum altında, arka tibial damarların arkasında, FDL ile FHL arasında. Uç sinirin arkasında.
 - Yayılım: halka; nörovasküler demet boyunca proksimal ve distal. Dalların ayrılma düzeyi değişken.
 - Kaynak: Delbos 2019 10.1016/j.bpa.2019.05.002.
+
+## 2026-12-12 · İğne–sinir kesişimi düzeltmesi
+- Kullanıcı CCB ve SCB yakın görünümlerinde iğnenin hedefe öndeki sinirin içinden geçerek ulaştığını gösterdi. Denetim aracına kesişim ölçümü eklenince FNB'de iğne ucunun femoral sinir halkasının içinde, ACB'de iğnenin safen sinirin içinden geçtiği de bulundu.
+- Düzeltme: SCB'de trunkus kümesi lateral ve yukarı alındı, iğne trunkusların altından köşe cebine gelir; CCB'de iğne lateral ile posterior kordun arasından üç kordun ortasına gelir; FNB'de uç sinir halkasının lateraline, ACB'de iğne safen sinirin altından geçecek şekilde yeniden çizildi. Evreler değişmedi.
+- 3B prob animasyonlarında aynı kontrol `tools/igne-sinir-3b.mjs` ile yapılır: pleksus atlası katmanındaki sinir, arter ve ven tüplerine iğne yolunun uzaklığı ölçülür (isb, scb, icb, ccb, ssn, ssna, axn).
+- Bilinen sınır (3B): iğne ucu sabit derinlikte (1,8 cm) biter; pleksus atlasındaki LA yayılım merkezine (scb, ccb, icb 2,2–2,9 cm derinde) ulaşmaz. Uç hedefe uzatılırsa scb, ccb ve icb'de iğne bir kordun ya da trunkusun içinden geçer; bu, prob ve hedefin birlikte yeniden yerleştirilmesini gerektirir.
+
