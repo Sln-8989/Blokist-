@@ -1,4 +1,4 @@
-/* Plan blokları yakın görünüm denetimi: her sinirin LA'nın hangi evresinde ilk kez tutulduğu,
+/* Yakın görünüm denetimi (plan blokları ve pn:1 işaretli sinir/pleksus blokları): her sinirin LA'nın hangi evresinde ilk kez tutulduğu,
    yapılandırmadaki evreyle (1, 2, 3 = değişken, 0 = tutulmaz) karşılaştırılır; iğne ucu 1. evre alanında mı bakılır.
    Kullanım: node tools/plan-yayilim-kontrol.js   (kurallar: docs/YAYILIM-KURALLARI.md) */
 const fs = require('fs'), path = require('path');
@@ -16,5 +16,9 @@ let bad = 0;
 for (const k of Object.keys(C)) { if (k === 'tap') continue; const c = C[k], S = c.la.map(x => shape(typeof x === 'string' ? x : x[0])), out = [];
   for (const nv of c.nv) { const P = pts(nv[1]); let f = 0; for (let s = 0; s < 3; s++) if (P.some(p => inside(p, S[s]))) { f = s + 1; break; } if (f !== nv[4]) out.push(nv[0] + ' beklenen ' + nv[4] + ', çizim ' + f); }
   const tip = c.nd[0]; if (!inside([tip[2], tip[3]], S[0])) out.push('iğne ucu 1. evre alanının dışında');
+  if (c.pn) { /* sinir ve pleksus blokları: perinöral enjeksiyonda 1. evre en az bir siniri sarar; şeritte iğne ucu 1. evre merceğindedir */
+    if (!c.nv.some(n => n[4] === 1)) out.push('1. evrede tutulan sinir yok');
+    const m = c.sl[0].match(/-?[\d.]+/g).map(Number), st = c.snd[0], th = Math.abs(m[1] - m[3]) * 4 / 3;
+    if (!(st[2] > m[0] && st[2] < m[6] && Math.abs(st[3] - m[1]) <= th)) out.push('şeritte iğne ucu 1. evre merceğinin dışında'); }
   if (out.length) bad++; console.log((out.length ? 'HATA ' : 'tamam ') + k + (out.length ? ': ' + out.join('; ') : '')); }
 process.exit(bad ? 1 : 0);
