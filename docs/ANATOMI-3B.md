@@ -42,7 +42,8 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
   - Düğmeler en az 44 px, yazılar en az 13 px.
   - Hareket azaltma tercihine uyulur; açıklama satırı `aria-live` ile okunur.
   - Etiketler birbirinin üstüne binmez; vücudun arkasında kalan etiketler gizlenir.
-- **Uyarı metni:** Her pencerede "Şematik maket … Hekim kararı esastır" notu bulunur.
+- **Uyarı metni:** Her pencerede "Şematik maket … Hekim kararı esastır" notu bulunur. Notun sonunda içerik sürümü ve son hekim kontrolü tarihi yazar (`window.BN_META`).
+- **Renk ve malzeme:** Bütün 3B pencereler tek renk sözlüğünü ve tek malzeme fabrikasını kullanır; ayrıntı aşağıda "Renk ve malzeme standardı" bölümünde. Yeni kodda renk sabiti yazılmaz, `PAL` ve `stdMat` kullanılır.
 
 ## Etki alanı ilkesi (kullanıcı, 2026-12-09)
 
@@ -184,7 +185,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 | PVB | Yüzüstü, T4 parasagital | Kranial→kaudal | Arka T3–T6 / ön orta hatta kadar T2–T7; %30 karşı taraf | Pangthipampai 2025 |
 | RIB | Yüzüstü, skapula medial kenarı T5–6 | Kranial→kaudal | Arka göğüs / lateral değişken (fasya) | Elsharkawy 2016 |
 | SPSIP | Yüzüstü, 2.–3. kaburga | Kaudal→kranial | C3–C4 + T2–T10, arkada yoğun | Tulgar 2023 |
-| M-TAPA | Sırtüstü, 10. kosta kıkırdağı, iki taraflı | Kranial→kaudal | Ön T7–T11 / lateral T8–T10 | Tanaka 2024 |
+| M-TAPA | Sırtüstü, 10. kosta kıkırdağı, iki taraflı | Kaudal→kranial (sefalad; USG çizimiyle aynı) | Ön T7–T11 / lateral T8–T10 | Tanaka 2022, Tanaka 2024 |
 | EOI | Sırtüstü, 6. kaburga ön aksiller hat | Kranial→kaudal | T6–T10 (orta hatta T6–T9) | Elsharkawy 2021 |
 | RIFPB | Sırtüstü, 7.–8. kıkırdak, iki taraflı | Kranial→kaudal | Alt sternum T6–T9 | Tulgar 2023 (mektup) |
 | RSB | Sırtüstü, umbilikus, iki taraflı | Lateral→medial | Orta hat T9–T11 | Lee 2008 |
@@ -204,7 +205,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 | SSN (anterior) | Supraklaviküler, omohyoid altı | Lateral→medial | Omuz eklemi; frenik tutulum daha sık | Tran 2017 |
 | Aksiller sinir | Yüzüstü, kuadrangüler aralık, humerusa paralel | Kaudal→kranial | Deltoid derisi C5 + eklem | Tran 2017 |
 | Klavipektoral | Klavikula üzeri, sagital | Kaudal→kranial | Klavikula ön-üst periost/kaslar (fasya) | Labandeyra 2024 |
-| Stellat | Boyun C6 transvers | Lateral→medial | Sempatik: baş-boyun-kol (Horner) | Narouze 2014 |
+| Stellat | Boyun C6 transvers, baş karşı tarafa | Lateral→medial, IJV ve karotis arkasından | Sempatik: baş-boyun-kol (Horner); 5 mL C4–T1 | Gofeld 2009, Narouze 2014, Bhatia 2012, Siegenthaler 2012, Samrid 2024 |
 | Önkol ortası | Önkol volar, transvers | In-plane | El ve bilek C6–C8 | Lee 2008 |
 | Kolda seçici | Kol orta-üst 1/3 medial, transvers | In-plane | Önkol ve el C6–C8 | Lee 2008 |
 | Fasya iliaka (infrainguinal) | İnguinal ligaman altı lateral 1/3 | Lateral→medial | Ön uyluk / lateral, medial değişken (tam blok %30) | Vermeylen 2019 |
@@ -212,7 +213,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 | Femoral | İnguinal kıvrım, arter laterali | Lateral→medial | Ön uyluk, diz önü, medial bacak L2–L4; kuadriseps | Lee 2008, Sørensen 2026 |
 | Femoral üçgen | Uyluk orta-proksimal, sartorius altı | Lateral→medial | Safen L3–L4 / diz medial kadranları | Tran 2018 |
 | Adduktör kanal | Uyluk distal yarı | Lateral→medial | Safen L3–L4 / diz medial | Tran 2018 |
-| Safen | Diz altı medial, ven yanında | In-plane | Medial bacak–bilek L4 | Delbos 2019 |
+| Safen | Distal uyluk medial, adduktör kanal distali, sartorius altı (USG çizimiyle aynı) | Lateral→medial | Medial bacak–bilek L4 | Manickam 2009 |
 | Popliteal siyatik | Yüzüstü, kıvrımın 5–10 cm üstü | Lateral→medial | Diz altı arka-lateral + ayak L5–S2; medial (safen) korunur | Karmakar 2021 |
 | IPACK | Yüzüstü, kondil düzeyi | Medial→lateral | Diz arka kapsülü (eklem alanı) | Govender-Davies 2024 |
 | Genikülar | Diz, koronal, periost | Periosta | Diz ön kapsülü 4 kadran (eklem alanı) | Tran 2018 |
@@ -222,7 +223,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 ### Ek kaynaklar (PubMed)
 
 - Blanco 2013 — 10.1111/anae.12344 · Pangthipampai 2025 — 10.1016/j.jclinane.2024.111718 · Elsharkawy 2016 — 10.1111/anae.13498 · Tulgar 2023 — 10.7759/cureus.34582 · Tanaka 2024 — 10.1186/s12871-024-02878-y · Elsharkawy 2021 — 10.1093/pm/pnab296 · Tulgar 2023b — 10.1016/j.jclinane.2023.111163 · Hebbard 2009 — 10.1007/s12630-009-9110-1 · Hand 2015 — 10.1007/s12630-015-0431-y · Dam 2017 — 10.1213/ANE.0000000000001922 · Adhikary 2017 — 10.1111/anae.13647
-- Renes 2009 — 10.1097/AAP.0b013e3181b49256 · Kim 2019 — 10.1097/ALN.0000000000002841 · Tran 2017 — 10.1097/AAP.0000000000000529 · Sala-Blanch 2016 — 10.1097/AAP.0000000000000393 · Labandeyra 2024 — 10.1016/j.jclinane.2024.111469 · Narouze 2014 — 10.1007/s11916-014-0424-5 · Vermeylen 2019 — 10.1136/rapm-2018-100092 · Sørensen 2026 — 10.1136/rapm-2025-106557 · Tran 2018 — 10.1097/AAP.0000000000000778 · Delbos 2019 — 10.1016/j.bpa.2019.05.002 · Karmakar 2021 — 10.1136/rapm-2020-101709 · Govender-Davies 2024 — 10.5115/acb.23.274 · Gupta 2017 — PMID 28853117
+- Renes 2009 — 10.1097/AAP.0b013e3181b49256 · Kim 2019 — 10.1097/ALN.0000000000002841 · Tran 2017 — 10.1097/AAP.0000000000000529 · Sala-Blanch 2016 — 10.1097/AAP.0000000000000393 · Labandeyra 2024 — 10.1016/j.jclinane.2024.111469 · Narouze 2014 — 10.1007/s11916-014-0424-5 · Gofeld 2009 — 10.1097/AAP.0b013e3181b494de · Bhatia 2012 — 10.1007/s12630-012-9779-4 · Siegenthaler 2012 — 10.1097/AAP.0b013e31823d40fe · Samrid 2024 — 10.1007/s00276-024-03533-4 · Narouze 2007 — PMID 17987096 · Mangalgiri 2014 — 10.1007/s12070-013-0683-1 · Vermeylen 2019 — 10.1136/rapm-2018-100092 · Sørensen 2026 — 10.1136/rapm-2025-106557 · Tran 2018 — 10.1097/AAP.0000000000000778 · Delbos 2019 — 10.1016/j.bpa.2019.05.002 · Karmakar 2021 — 10.1136/rapm-2020-101709 · Govender-Davies 2024 — 10.5115/acb.23.274 · Gupta 2017 — PMID 28853117
 
 ### Bilinen sınırlamalar
 
@@ -357,3 +358,78 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Pleksus üç yol olarak: C5–C6 → üst gövde → lateral kord; C7 → orta gövde → posterior kord; C8–T1 → alt gövde → medial kord. İnterskalende kökler skalenler arasında üst üste; supraklavikülerde arterin lateralinde küme, alt gövde arter–kaburga köşesinde; kostoklavikülerde arterin lateralinde LC yüzeyel, MC onun derininde, PC en lateralde (Sala-Blanch 2016); infraklavikülerde arterin çevresinde. Supraskapular sinir (üst gövde → omohyoid altı → çentik → fossa) ve aksiller sinir (posterior kord → kuadrilateral aralık).
 - LAYK: isb, scb, ccb, icb, ssn, ssna, axn → 'plexus'. LA yayılımı: isb kökler çevresi; scb küme + köşe cebi; ccb kord kümesi; icb arterin arkası; ssna omohyoid altı; ssn fossa tabanı; axn kuadrilateral aralık.
 - Not: ccb/icb'de kol abdüksiyondadır; model gövdeye bağlı olduğundan aksilla distali kolla birlikte dönmez.
+
+## 2026-12-12 · Renk ve malzeme standardı
+
+Tek kaynak: `app/anat3d.js` içindeki `PAL` (renk sözlüğü), `stdMat(renk, opaklık, ek)` (malzeme), `stdLights(sahne)` (ışık) ve `lmKind(ad)` (yüzey işaretinin dokusu). `atlas3d.js` ve `atlas-limb.js` bunları içe aktarır.
+
+| Doku | Renk | Pürüzlülük | Not |
+|---|---|---|---|
+| Sinir (sempatik zincir ve ganglionlar dahil) | sarı `0xf1c40f` | 0,40 | Medulla spinalis açık sarı `0xf3e6a0` |
+| Arter | kırmızı `0xc0392b` | 0,35 | Yüzey işareti etiketi kırmızı zeminli |
+| Ven | mavi `0x3867c8` | 0,35 | Büyük safen ven işareti artık mavi |
+| Lokal anestezik | yeşil `0x3fd07a` | 0,40 | Tek parlayan (emissive `0x0d5a2a`) doku; mavi LA venlerle karışır |
+| Fasya | beyaz-gri `0xf4f4f0` | 0,50 | Aponeuroz `0xf3eee4` (0,45) |
+| Bağ (ligamentum flavum, inguinal ligaman) | gri-bej `0xd9d2bd` | 0,55 | Eskiden sarıydı, sinirle karışıyordu |
+| Kemik | fildişi `0xf2ead8` | 0,55 | Disk açık mavi-gri `0x9fc3d6` |
+| Kas | kırmızı-kahve `0xa8413a` | 0,70 | Katmanları ayırmak için `0x8e3530`–`0xcf6b5c` arası tonlar |
+| Yağ | sarımsı `0xf0cf7a` | 0,80 | Epidural yağ dahil |
+| BOS / dura | açık mavi `0x6fb7e0` | 0,30 | |
+| Plevra, periton | pembe `0xe7b3b3` | 0,45 | Yarı saydam |
+| Cilt | `0xe7c3a6` | 0,75 | Dermatom boyaması köşe rengiyle |
+| Kesi | koyu kırmızı `0xb3121f` | 0,40 | Bütün kesiler aynı renk |
+| Etki alanı / hedef | camgöbeği `0x19c9e0` | – | Kalça kapsülü izdüşümü dahil |
+| Yüzey hattı (aksiller hatlar, orta hat, T4 hedef hattı) | açık camgöbeği `0x9fe0ea` | 0,45 | |
+| Kemik ve bağ yüzey işaretleri | fildişi-beyaz `0xfffaf0` | 0,45 | Hafif parlama ile cilt üzerinde seçilir |
+
+- Yüzey işaretinin rengi adından gelir (`lmKind`): "arter" kırmızı, "ven" mavi, "sinir/genikülar" sarı, Sartorius/SKM/Pektoralis kas rengi, "ligaman" bağ rengi, umbilikus/aksilla/kıvrım/hat yüzey rengi, diğerleri kemik işareti. `BLK` verisinde renk (`c`) ya da `red` yazmak gerekmez.
+- Organlar kendi doğal tonlarında kalır; mesane sarı değil soluk pembe `0xe0b4a8` (sarı sinirle karışmasın).
+- Masa, prob ve iğne araç rengindedir, sözlüğün dışındadır.
+- 2B: eskiz çizimlerinde sinir sarı petek deseni (`#pnv`), LA yeşil `#2ECC40`; tema değişkeni `--t-la` açık temada `#27AE60`, koyu temada `#3FD07A`. USG şeması gri tonlu kalır (gerçek görüntüye benzesin diye; LA anekoik siyah).
+
+## 2026-12-12 · Karın blokları: 3B prob yerleşimi 2B karın görseliyle eşitlendi
+
+Kullanıcının onayladığı karın bölgesi görseli (katmanlı anatomi, literatüre göre düzeltilmiş prob yerleri) 3B animasyona uyarlandı.
+
+- **İİ/İH:** Prob artık transvers değil, uzun ekseni SİAS–umbilikus hattı boyuncadır (Willschke 2005, Eichenberger 2006); SİAS'in yaklaşık 2 cm medialinde. Yeni eksen türü `ax: 'line', axTo: [y, th]`: uzun eksen prob yerinden verilen yüzey noktasına giden hat boyuncadır. İğne medialden laterale (SİAS'a doğru).
+- **Rektus kılıf:** Prob orta hattın 10° lateraline, rektus kasının üzerine alındı (önceden 22°, rektusun lateral kenarının dışındaydı). İğne lateralden mediale.
+- **TAP:** Atlas katmanlarındaki LA alanı prob seviyesine (kosta kenarı ile iliak krista ortası) taşındı; önceden probun yaklaşık 5 cm altındaydı.
+- Değişmeyenler: M-TAPA (10. kosta kıkırdağı, sagital), RIFPB (7.–8. kıkırdak, parasagital), EOI (6. kaburga, ön aksiller hat–midklaviküler hat arası) 2B ile aynı yerdedir.
+
+## 2026-12-12 · Alt ekstremite 2B görsel ↔ 3B ↔ USG uyumu
+- **PASC** 3B prob yeri uyluk 0.45 → 0.30: teknikte prob femoral üçgen apeksinden kraniale kaydırılır, bu yüzden FTB'nin (0.42) proksimalinde olmalı (Pascarella 2022). atlas-limb LA aralıkları buna göre: FTB diz üstü 0.23–0.27 m, PASC 0.26–0.30 m; femoral üçgen kesit seviyesi 0.31 → 0.27.
+- atlas-limb safen BL'si distal uyluğa (0.08–0.13 m, sartorius altı) taşındı; tibia ve büyük safen ven açıklamalarındaki "diz altı safen blok" ifadesi kaldırıldı.
+- **Safen** 3B blok diz altından distal uyluğa taşındı (uyluk 0.76, sartorius altı, inen genikülar arter yanı, iğne lateral→medial). Uygulamadaki USG çizimi ve metin zaten distal uyluk yaklaşımını gösteriyordu. Kaynak Manickam 2009 (doi 10.1097/AAP.0b013e3181bfbf84; sinir dizin ~12.7 cm proksimalinde, sartorius altında).
+- Diğer 11 alt ekstremite bloğunda USG iğne yönü ile 3B adımları uyumlu bulundu.
+- 3B Kaynaklar kutusu bilgi panelinin en üstünde açılır (önceden metnin sonunda açılıyor ve görünmüyordu).
+
+## 2026-12-12 · Göğüs 2B görsel ↔ 3B ↔ USG uyumu
+Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 − 0.065·(180−|th|)/168`) hedef kaburgaya oturtuldu.
+- **PECS I:** y 1.375 → 1.36 (3. kaburga, klavikula altı); "3. kaburga" işareti 1.362.
+- **PECS II:** ikinci prob yeri (`slide`) y 1.30 → 1.335, th 62 (4. kaburga, ön aksiller hat); işaret aynı yere. Atlas LA aralığı th 46–68, y 1.30–1.36 (pektoralis minör ile serratus arası).
+- **SAP:** y 1.27 → 1.31 (5. kaburga, orta aksiller hat; Blanco 2013). Atlas LA y 1.27–1.35.
+- **İKSB:** th −140 → −158, y 1.29: kaburga açısı, orta hattın 5–7 cm lateralı, erektör spinanın lateral kenarı (Ohgoshi 2018). Atlas LA th −163…−153.
+- İğne yönleri USG çizimleriyle aynı: PECS medialden laterale, SAP kranialden kaudale (`nd: 1`), İKSB kaudalden kraniale (`nd: -1`).
+
+## 2026-12-12 · Üst ekstremite 2B görsel ↔ 3B ↔ USG uyumu
+
+- `nd` kuralı (axisFor): iğne `p + ax*nd*0.11` noktasından başlar, yani `nd +1` iğnenin eksenin + ucundan geldiği anlamına gelir. `tr`: + uç ön orta hatta (gövde önünde mediale); `sag`: + uç kraniyal; `long`: + uç distal; `cross` = n × a.
+- İğne yönleri 2B görsel, literatür ve USG çizimiyle eşlendi: scb −1 (lateralden mediale), icb +1 (kraniyalden), ccb −1, axb −1 (biseps tarafı), ssn −1 ve ssna −1 (medialden laterale), axn +1 (kaudalden kraniyale), fam −1 (radyal taraftan), uas +1 (medialden; USG ile aynı).
+- Adımlar: scb'de önce köşe cebi, sonra küme içi; ccb'de yaklaşık 20 mL; uas'ta median/ulnar kolun orta–üst, radyal/MC orta–alt 1/3'te (Zhu 2018).
+- Kaynaklar: `gili19` (axb), `zhu18` (uas), `bao18` (fam) eklendi; doğrulanamayan `diwan22` çıkarıldı (icb artık tran17 + dinge07).
+- USG düzeltmesi: posterior suprascapular (ssn) statik ve animasyonlu çizimde iğne artık soldan (medial) giriyor; TR/EN açıklama "medialden laterale" olarak güncellendi.
+
+## 2026-12-12 · Sırt / nöroaksiyel 2B görsel ↔ 3B ↔ USG uyumu
+- 3B iğne yönleri 2B görselle aynı bulundu: spinal ve epidural kaudalden (`sag`, `nd −1`); ESP, PVB, İTP, RIB kraniyalden kaudale (`nd +1`); SPSIP kaudalden kraniyale (`nd −1`); TLIP lateralden (`tr`, `nd +1`); lomber pleksus (Shamrock) posteriordan (`tr`, `nd −1`).
+- **USG spinal / epidural:** iğne artık sağdan (kaudal) giriyor (`nd:[292,30,…]`); önceden kraniyal taraftan giriyordu. Açıklamalara "kaudalden, sefale açılanarak" eklendi (TR/EN).
+- **USG PVB:** transvers interkostal görünüm parasagitale çevrildi (o:KR, iğne kraniyalden, LA SKTL ile plevra arasında, plevra aşağı itiliyor); başlık, açıklama ve EN metni güncellendi. 2B ve 3B'deki parasagital yaklaşımla aynı (Krediet 2015).
+- Kaynaklar: `broad00` ve `chin11` (spinal), `karmak09` ve `chin11r` (epidural), `krediet15` (PVB), `ahisk17` (TLIP), `strid17` (lomber pleksus) eklendi.
+- Eski `USGS` sözlüğündeki spinal/epidural/PVB girdileri yalnızca yedek; `CZ` verisi öncelikli olduğu için değiştirilmedi.
+- **Kaynaklar düğmesi (telefon):** USG çizimi eklenince dar ekranda 3B + USG alanı 70vh'yi kaplıyor, bilgi paneli neredeyse sıfır yüksekliğe sıkışıyordu; Kaynaklar kutusu açılsa da görünmüyordu. 700 px altında artık tüm katman kayar, bilgi paneli en az 45vh, düğmeye basınca kutu görünür alana kaydırılır.
+## 2026-12-12 · Boyun (stellat) 2B görsel ↔ 3B ↔ USG uyumu
+- **Stellat ganglion** C7–T1 düzeyine, 1. kosta boynunun önüne taşındı (`buildDeepLayers('neck')`); sempatik zincir longus colli üzerinde C6'dan ganglionuna iner (Samrid 2024, Gofeld 2009).
+- **Vertebral arter** C7'de ganglionun önünden geçip C6 transvers foramenine girer (Narouze 2007).
+- **Tiroid** lob yüksekliği düzeltildi, isthmus 2.–4. trakeal halka düzeyine eklendi (Mangalgiri 2014). C6 kesitinde tiroid karotisin medial ve yüzeyinde.
+- Yalnızca `neck` modeline: 1. kosta, subklavyen arter ve yarı saydam plevra kubbesi (ganglionun altında ve önünde).
+- `sgb` adımları (TR/EN) yeniden yazıldı: baş karşı tarafa, Doppler ile vertebral ve inferior tiroid arterleri, iğne IJV ve karotisin arkasından, 5 mL LA C4–T1 yayılır. Kaynaklar: `gofeld09`, `narouze14`, `bhatia12` (C6'da özofagus %50 trakea lateralinde), `siegent12`, `samrid24`.
+- USG `CZ.sgb` zaten tiroidi medial-yüzeyel, karotisi lateralde gösteriyordu; değişmedi.

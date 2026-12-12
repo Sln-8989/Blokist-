@@ -4,7 +4,7 @@
    Açı: 0 ön, +90 lateral, -90 medial, ±180 arka (sağ uzuv). Oranlar kas zarfına (deri − yağ − fasya) göredir.
    3B model ve enine kesit SVG'si aynı veriden çizilir. Yer, başlangıç–yapışma, sinir ve işlevler standart anatomi kaynağına
    (Gray's Anatomy for Students), blok planları ilgili bloğun 3B kaynaklarına dayanır. */
-import { THREE, V, t, esc, L, CSS, srcHtml, openBlock, BLK } from './anat3d.js';
+import { THREE, V, t, esc, L, CSS, srcHtml, openBlock, BLK, PAL, stdMat, stdLights } from './anat3d.js';
 
 var EN = L === 'en';
 function tx(tr, en) { return EN ? en : tr; }
@@ -78,18 +78,18 @@ var LEG = {
     { k: 'gsv', c: 'v', n: N('Büyük safen ven', 'Great saphenous vein'), kf: [[0.42, -30, 1.08, 0.003], [0.25, -75, 1.08, 0.0028], [0.05, -118, 1.08, 0.0025], [-0.1, -80, 1.08, 0.0025], [-0.34, -42, 1.08, 0.002]] }
   ],
   LAB: ['rf', 'vl', 'vm', 'sar', 'al', 'gr', 'bf', 'st', 'ta', 'per', 'gasm', 'gasl', 'fn', 'saph', 'lfcn', 'sci', 'tibn', 'cpn', 'fa', 'pat', 'tib', 'fem'],
-  LEV: [[0.40, N('İnguinal ligaman altı (FNB, FİB, LFKS)', 'Below the inguinal ligament (FNB, FICB, LFCN)')], [0.31, N('Femoral üçgen (FTB, PASC)', 'Femoral triangle (FTB, PASC)')], [0.17, N('Uyluk ortası, adduktör kanal (ACB)', 'Mid-thigh, adductor canal (ACB)')], [0.13, N('Popliteal fossa üstü (popliteal siyatik)', 'Above the popliteal fossa (popliteal sciatic)')], [0.045, N('Femur kondilleri (IPACK, genikülar)', 'Femoral condyles (IPACK, genicular)')], [-0.15, N('Bacak ortası', 'Mid-leg')], [-0.33, N('Ayak bileği üstü (ayak bileği bloğu)', 'Above the ankle (ankle block)')]],
+  LEV: [[0.40, N('İnguinal ligaman altı (FNB, FİB, LFKS)', 'Below the inguinal ligament (FNB, FICB, LFCN)')], [0.27, N('Femoral üçgen (FTB, PASC)', 'Femoral triangle (FTB, PASC)')], [0.17, N('Uyluk ortası, adduktör kanal (ACB)', 'Mid-thigh, adductor canal (ACB)')], [0.13, N('Popliteal fossa üstü (popliteal siyatik)', 'Above the popliteal fossa (popliteal sciatic)')], [0.045, N('Femur kondilleri (IPACK, genikülar)', 'Femoral condyles (IPACK, genicular)')], [-0.15, N('Bacak ortası', 'Mid-leg')], [-0.33, N('Ayak bileği üstü (ayak bileği bloğu)', 'Above the ankle (ankle block)')]],
   BL: {
     fnb: { n: N('Femoral sinir', 'Femoral nerve'), la: [[0.38, 0.41, -14, 2, 0.55, 0.7]], peel: 3, d: N('LA fasya iliakanın altında, iliopsoasın üzerinde, femoral arterin lateralinde femoral siniri sarar.', 'LA surrounds the femoral nerve beneath the fascia iliaca, on iliopsoas, lateral to the femoral artery.') },
     fib: { n: N('Fasya iliaka (infrainguinal)', 'Fascia iliaca (infrainguinal)'), la: [[0.37, 0.41, -10, 30, 0.79, 0.86]], peel: 3, d: N('LA fasya iliaka ile iliopsoas arasında lateralden mediale yayılır; femoral sinir tutarlı olarak, LFKS değişken olarak bloke olur; obturatora yayılım genellikle olmaz. LFKS kapsamı suprainguinal yaklaşımda daha tutarlıdır.', 'LA spreads lateral to medial between the fascia iliaca and iliopsoas; the femoral nerve is blocked consistently, the LFCN variably; spread to the obturator nerve is usually absent. LFCN coverage is more consistent with the suprainguinal approach.') },
     lfcn: { n: N('LFKS', 'LFCN'), la: [[0.36, 0.4, 44, 62, 0.98, 1.06]], peel: 1, d: N('LA SİAS\'in medial-inferiorunda, sartorius ile TFL arasında fasya lata katmanlarında LFKS çevresinde.', 'LA around the LFCN between sartorius and TFL in the fascia lata layers, inferomedial to the ASIS.') },
-    ftb: { n: N('Femoral üçgen', 'Femoral triangle'), la: [[0.27, 0.31, -42, -14, 0.64, 0.79]], peel: 3, d: N('LA sartoriusun altında, femoral arterin lateralinde; safen sinir ve vastus medialise giden sinir.', 'LA beneath sartorius, lateral to the femoral artery; saphenous nerve and nerve to vastus medialis.') },
-    pasc: { n: N('PASC', 'PASC'), la: [[0.3, 0.34, -30, -8, 0.62, 0.72], [0.3, 0.34, -32, -2, 0.73, 0.79], [0.3, 0.34, -18, 6, 1.0, 1.06]], peel: 1, d: N('Tek girişle üç kompartman: femoral arterin lateralinde intrakanaler, sartorius altında subsartoryal ve sartoriusun üstünde suprasartoryal (intermedier femoral kutanöz sinir).', 'Three compartments through one entry: intracanalar lateral to the femoral artery, subsartorial beneath sartorius and suprasartorial above sartorius (intermediate femoral cutaneous nerve).') },
+    ftb: { n: N('Femoral üçgen', 'Femoral triangle'), la: [[0.23, 0.27, -42, -14, 0.64, 0.79]], peel: 3, d: N('LA sartoriusun altında, femoral arterin lateralinde; safen sinir ve vastus medialise giden sinir.', 'LA beneath sartorius, lateral to the femoral artery; saphenous nerve and nerve to vastus medialis.') },
+    pasc: { n: N('PASC', 'PASC'), la: [[0.26, 0.3, -30, -8, 0.62, 0.72], [0.26, 0.3, -32, -2, 0.73, 0.79], [0.26, 0.3, -18, 6, 1.0, 1.06]], peel: 1, d: N('Tek girişle üç kompartman: femoral arterin lateralinde intrakanaler, sartorius altında subsartoryal ve sartoriusun üstünde suprasartoryal (intermedier femoral kutanöz sinir).', 'Three compartments through one entry: intracanalar lateral to the femoral artery, subsartorial beneath sartorius and suprasartorial above sartorius (intermediate femoral cutaneous nerve).') },
     acb: { n: N('Adduktör kanal', 'Adductor canal'), la: [[0.15, 0.2, -76, -50, 0.62, 0.79]], peel: 3, d: N('LA sartorius altında, vastus medialis ile adduktör longus/magnus arasındaki kanalda femoral arterin çevresinde; safen sinir.', 'LA beneath sartorius around the femoral artery in the canal between vastus medialis and adductor longus/magnus; saphenous nerve.') },
     pop: { n: N('Popliteal siyatik', 'Popliteal sciatic'), la: [[0.11, 0.15, 158, 192, 0.42, 0.6]], peel: 3, d: N('LA siyatik sinirin tibial ve ortak peroneal dallara ayrıldığı yerde ortak paranöral kılıfın içinde.', 'LA inside the common paraneural sheath where the sciatic nerve divides into tibial and common peroneal nerves.') },
     ipack: { n: N('IPACK', 'IPACK'), la: [[0.035, 0.065, -172, -128, 0.38, 0.47]], peel: 4, d: N('LA popliteal arter ile femurun arka yüzü (diz arka kapsülü) arasında; ana sinir gövdeleri korunur.', 'LA between the popliteal artery and the posterior femur (posterior knee capsule); the main nerve trunks are spared.') },
     gnb: { n: N('Genikülar', 'Genicular'), la: [[0.055, 0.08, -102, -84, 0.36, 0.5], [0.055, 0.08, 84, 102, 0.36, 0.5], [-0.04, -0.025, -78, -56, 0.5, 0.64]], peel: 4, d: N('Periost düzeyinde üç nokta: süperomedial, süperolateral (femur metafizi) ve inferomedial (tibia).', 'Three points at the periosteum: superomedial, superolateral (femoral metaphysis) and inferomedial (tibia).') },
-    saphen: { n: N('Safen (diz altı)', 'Saphenous (below knee)'), la: [[-0.07, -0.03, -88, -66, 1.02, 1.1]], peel: 0, d: N('LA tibianın medialinde büyük safen venin yanında, cilt altında safen sinir çevresinde.', 'LA beside the great saphenous vein medial to the tibia, around the saphenous nerve in the subcutaneous layer.') },
+    saphen: { n: N('Safen (distal uyluk)', 'Saphenous (distal thigh)'), la: [[0.08, 0.13, -108, -76, 0.62, 0.8]], peel: 3, d: N('LA distal uylukta sartorius altında, inen genikülar arterin yanında safen sinir çevresinde.', 'LA in the distal thigh beneath sartorius, around the saphenous nerve beside the descending genicular artery.') },
     ankle: { n: N('Ayak bileği', 'Ankle'), la: [[-0.35, -0.31, -150, -128, 0.45, 0.64], [-0.35, -0.31, 12, 26, 0.52, 0.66], [-0.35, -0.31, 58, 80, 1.02, 1.1], [-0.35, -0.31, 125, 145, 1.02, 1.1], [-0.35, -0.31, -64, -46, 1.02, 1.1]], peel: 0, d: N('Beş sinir: tibial (medial malleol arkası), derin peroneal (ön), yüzeyel peroneal, sural ve safen (cilt altı halka).', 'Five nerves: tibial (behind the medial malleolus), deep peroneal (anterior), and superficial peroneal, sural and saphenous (subcutaneous ring).') }
   },
   INFO: {
@@ -117,7 +117,7 @@ var LEG = {
     dp: { org: N('Tibia ve fibulanın arka yüzü, interosseöz membran', 'Posterior tibia and fibula, interosseous membrane'), ins: N('Navikular ve parmakların distal falanksları', 'Navicular and distal phalanges of the toes'), inn: N('Tibial sinir', 'Tibial nerve'), act: N('İnversiyon, parmak fleksiyonu, plantar fleksiyon', 'Inversion, toe flexion, plantar flexion') },
     fem: { d: N('Diz bloklarında femur metafiz–epifiz bileşkesi genikülar hedeflerin kemik işaretidir; IPACK\'te LA femurun arka yüzü ile popliteal arter arasına verilir.', 'At the knee the femoral metaphysis–epiphysis junction is the bony landmark for genicular targets; in IPACK LA is placed between the posterior femur and the popliteal artery.') },
     pat: { d: N('Diz ön kapsülünün innervasyonu kadranlara göre farklı sinirlerden gelir (femoral dallar, safen infrapatellar dal, genikülar sinirler).', 'Anterior knee capsule innervation differs by quadrant (femoral branches, infrapatellar branch of the saphenous nerve, genicular nerves).') },
-    tib: { d: N('Tibianın medial yüzü cilt altındadır; diz altı safen blokta büyük safen ven ve safen sinir bu yüzün yanında aranır.', 'The medial tibial surface is subcutaneous; for the below-knee saphenous block the great saphenous vein and saphenous nerve are sought beside it.') },
+    tib: { d: N('Tibianın medial yüzü cilt altındadır; safen sinir diz altında büyük safen venle birlikte bu yüzün yanında seyreder.', 'The medial tibial surface is subcutaneous; below the knee the saphenous nerve runs beside it with the great saphenous vein.') },
     fib: { d: N('Ortak peroneal sinir fibula boynunu sararak derin ve yüzeyel dallara ayrılır.', 'The common peroneal nerve winds around the fibular neck and divides into deep and superficial branches.') },
     fn: { d: N('L2–L4. İnguinal ligamanın altında fasya iliakanın derininde, iliopsoasın üzerinde, femoral arterin lateralindedir; kısa mesafede kas ve deri dallarına ayrılır. Motor: kuadriseps, sartorius. Duyu: uyluk önü, safen sinirle bacağın medial yüzü.', 'L2–L4. Below the inguinal ligament it lies deep to the fascia iliaca, on iliopsoas, lateral to the femoral artery, and soon divides into muscular and cutaneous branches. Motor: quadriceps, sartorius. Sensory: anterior thigh and, via the saphenous nerve, the medial leg.') },
     saph: { d: N('Femoral sinirin saf duyu dalı. Femoral üçgen ve adduktör kanalda arterin lateralinde/önünde ilerler, dizin medialinde sartorius ile grasilis arasından yüzeyelleşir ve büyük safen venle bacağın medialinden ayak bileğine iner. İnfrapatellar dalı diz ön-alt kısmını innerve eder.', 'Purely sensory branch of the femoral nerve. It runs lateral/anterior to the artery in the femoral triangle and adductor canal, becomes superficial between sartorius and gracilis at the medial knee and descends with the great saphenous vein to the ankle. Its infrapatellar branch supplies the anteroinferior knee.') },
@@ -139,7 +139,7 @@ var LEG = {
     fv: { d: N('Femoral üçgende arterin medialinde; popliteal fossada arterin yüzeyelinde.', 'Medial to the artery in the femoral triangle; superficial to the artery in the popliteal fossa.') },
     ata: { d: N('Ön kompartmanda derin peroneal sinirle birlikte iner (dorsalis pedis olarak devam eder).', 'Descends with the deep peroneal nerve in the anterior compartment (continues as dorsalis pedis).') },
     pta: { d: N('Medial malleolün arkasında tibial sinirin önünde; ayak bileği bloğunda tibial sinirin işaretidir.', 'Behind the medial malleolus, anterior to the tibial nerve; the landmark for the tibial nerve in the ankle block.') },
-    gsv: { d: N('Cilt altında medial malleol önünden uyluk medialine çıkar; diz altı safen blokta safen sinirin işaretidir.', 'Subcutaneous, rising from in front of the medial malleolus to the medial thigh; the landmark for the saphenous nerve in the below-knee block.') }
+    gsv: { d: N('Cilt altında medial malleol önünden uyluk medialine çıkar; diz altında safen sinire eşlik eder.', 'Subcutaneous, rising from in front of the medial malleolus to the medial thigh; accompanies the saphenous nerve below the knee.') }
   }
 };
 
@@ -393,7 +393,8 @@ var PLX = {
 var REG = { leg: LEG, arm: ARM, hip: HIP, plexus: PLX };
 /* anahtar kesitler y'ye göre artan sırada olmalı */
 [LEG, ARM, HIP, PLX].forEach(function (D) { D.M.concat(D.B, D.NV).forEach(function (o) { o.kf.sort(function (a, b) { return a[0] - b[0]; }); }); });
-var COL = { sm: 0xb4473f, dm: 0x93362f, bone: 0xf2ead8, n: 0xf1c40f, a: 0xc0392b, v: 0x3867c8, skin: 0xe7c3a6, fat: 0xf0cf7a, fas: 0xf4f4f0, la: 0x3fd07a };
+/* renkler ortak standarttan (anat3d.js PAL); sm/dm yüzeyel/derin kas tonu */
+var COL = { sm: 0xb4473f, dm: 0x93362f, bone: PAL.bone, n: PAL.nerve, a: PAL.artery, v: PAL.vein, skin: PAL.skin, fat: PAL.fat, fas: PAL.fascia, la: PAL.la };
 var HEX = function (c) { return '#' + ('00000' + c.toString(16)).slice(-6); };
 
 var CSSA = '.atl-ch{display:flex;flex-wrap:wrap;gap:6px}.atl-ch button{min-height:44px}.atl-row{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap}.atl-row label{font-size:14px}.atl-row input[type=range]{flex:1;min-width:140px;height:44px}' +
@@ -459,10 +460,10 @@ export function buildInBody(reg, sd, limbPt, segDef) {
   var out = { up: new THREE.Group(), lo: new THREE.Group() };
   try {
     [[0, 9, out.up], [-9, 0, out.lo]].forEach(function (h) {
-      D.M.forEach(function (m) { var kf = clipKF(m.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(sectorGeo(D, kf), new THREE.MeshStandardMaterial({ color: m.col || COL[m.g] || COL.dm, roughness: 0.65, side: THREE.DoubleSide }))); });
-      D.B.forEach(function (b) { var kf = clipKF(b.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(rodGeo(D, kf), new THREE.MeshStandardMaterial({ color: COL.bone, roughness: 0.5, side: THREE.DoubleSide }))); });
+      D.M.forEach(function (m) { var kf = clipKF(m.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(sectorGeo(D, kf), stdMat(m.col || COL[m.g] || COL.dm, 1, { side: THREE.DoubleSide }))); });
+      D.B.forEach(function (b) { var kf = clipKF(b.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(rodGeo(D, kf), stdMat(COL.bone, 1, { side: THREE.DoubleSide }))); });
       D.NV.forEach(function (v) { var kf = clipKF(v.kf, h[0], h[1]); if (!kf) return; var pts = nvPts(D, kf), r = kf.reduce(function (s2, q) { return s2 + q[3]; }, 0) / kf.length;
-        h[2].add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), new THREE.MeshStandardMaterial({ color: COL[v.c], roughness: 0.45, emissive: v.c === 'n' ? 0x3a2c00 : 0 }))); });
+        h[2].add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), stdMat(COL[v.c]))); });
     });
   } finally { XF = null; }
   return out;
@@ -475,7 +476,7 @@ export function buildSpreadInBody(reg, sd, key, limbPt, segDef) {
   try {
     for (var i = 0; i < 6; i++) { var f = (i + 1) / 6, o = { up: new THREE.Group(), lo: new THREE.Group() };
       D.BL[key].la.forEach(function (a) { var yc = (a[0] + a[1]) / 2, hy = (a[1] - a[0]) / 2 * (0.3 + 0.7 * f), tc = (a[2] + a[3]) / 2, ht = (a[3] - a[2]) / 2 * (0.4 + 0.6 * f), rc = (a[4] + a[5]) / 2, hr = (a[5] - a[4]) / 2 * (0.5 + 0.5 * f);
-        var m = new THREE.Mesh(sectorGeo(D, [[yc - hy, tc, ht, rc - hr, rc + hr], [yc + hy, tc, ht, rc - hr, rc + hr]]), new THREE.MeshStandardMaterial({ color: COL.la, emissive: 0x0d5a2a, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = 6;
+        var m = new THREE.Mesh(sectorGeo(D, [[yc - hy, tc, ht, rc - hr, rc + hr], [yc + hy, tc, ht, rc - hr, rc + hr]]), stdMat(COL.la, 0.8, { side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = 6;
         (yc >= 0 ? o.up : o.lo).add(m); });
       st.push(o); }
   } finally { XF = null; }
@@ -507,26 +508,26 @@ function build(S, D, preBlk) {
   var cv = S.ov.querySelector('.a3d-cv'), tb = S.ov.querySelector('.a3d-tb'), inf = S.ov.querySelector('.a3d-in');
   var R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); cv.appendChild(R.domElement); S.R = R;
   var scene = new THREE.Scene(); S.scene = scene; var cam = new THREE.PerspectiveCamera(30, 1, 0.02, 20);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); var dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(1, 2, 2); scene.add(dl); var dl2 = new THREE.DirectionalLight(0xffffff, 0.6); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+  stdLights(scene);
   var root = new THREE.Group(); scene.add(root);
   var groups = {}; function grp(k) { if (!groups[k]) { groups[k] = new THREE.Group(); root.add(groups[k]); } return groups[k]; }
   var pick = [], byK = {}, NAME = {};
-  function mat(col, op, rough) { return new THREE.MeshStandardMaterial({ color: col, roughness: rough || 0.65, side: THREE.DoubleSide, transparent: op != null, opacity: op == null ? 1 : op, depthWrite: op == null }); }
+  function mat(col, op, rough) { var m = stdMat(col, op == null ? 1 : op, { side: THREE.DoubleSide, transparent: op != null, depthWrite: op == null }); if (rough) m.roughness = rough; return m; }
   function add(m, g, k) { m.userData.k = k; grp(g).add(m); pick.push(m); (byK[k] = byK[k] || []).push(m); return m; }
   var Y0 = D.y[0], Y1 = D.y[1], OW = D.open || 180, skKF = [[Y0, 0, OW, 0, 0], [Y1, 0, OW, 0, 0]];
   NAME.skin = GROUPS[0].n; NAME.fat = N('Cilt altı yağ', 'Subcutaneous fat'); NAME.fas = N('Derin fasya (fasya lata / brakiyal / antebrakiyal)', 'Deep fascia (fascia lata / brachial / antebrachial)');
   add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - 0.0012, r]; }), mat(COL.skin, null, 0.75)), 'skin', 'skin');
   add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas, r - 0.0013]; }), mat(COL.fat, 0.45)), 'fat', 'fat');
-  add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas - 0.0007, r - D.fas]; }), mat(COL.fas, 0.28, 0.4)), 'fas', 'fas');
+  add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas - 0.0007, r - D.fas]; }), mat(COL.fas, 0.28)), 'fas', 'fas');
   D.M.forEach(function (m) { NAME[m.k] = m.n; add(new THREE.Mesh(sectorGeo(D, m.kf), mat(m.col || COL[m.g] || COL.dm, m.col ? 0.6 : null)), m.g, m.k); });
   D.B.forEach(function (b) { NAME[b.k] = b.n; add(new THREE.Mesh(rodGeo(D, b.kf), mat(COL.bone, null, 0.5)), 'bone', b.k); });
   D.NV.forEach(function (v) { NAME[v.k] = v.n; var pts = nvPts(D, v.kf), r = v.kf.reduce(function (s, q) { return s + q[3]; }, 0) / v.kf.length;
-    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), new THREE.MeshStandardMaterial({ color: COL[v.c], roughness: 0.45 })), v.c === 'n' ? 'nv' : 'ves', v.k); });
+    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), stdMat(COL[v.c])), v.c === 'n' ? 'nv' : 'ves', v.k); });
 
   /* LA planları */
   var laGrp = new THREE.Group(); root.add(laGrp);
   function showLA(k) { while (laGrp.children.length) { var c = laGrp.children.pop(); c.geometry.dispose(); c.material.dispose(); } if (!k) return;
-    D.BL[k].la.forEach(function (a) { var kf = [[a[0], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]], [a[1], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]]]; var m = new THREE.Mesh(sectorGeo(D, kf), new THREE.MeshStandardMaterial({ color: COL.la, emissive: 0x0d5a2a, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthTest: false })); m.renderOrder = 5; laGrp.add(m); }); }
+    D.BL[k].la.forEach(function (a) { var kf = [[a[0], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]], [a[1], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]]]; var m = new THREE.Mesh(sectorGeo(D, kf), stdMat(COL.la, 0.85, { side: THREE.DoubleSide, depthTest: false })); m.renderOrder = 5; laGrp.add(m); }); }
 
   /* etiketler */
   var labels = [];
@@ -559,7 +560,7 @@ function build(S, D, preBlk) {
   function intro() {
     inf.innerHTML = '<h3>' + tx('Nasıl kullanılır', 'How to use') + '</h3><p>' + tx('Bir yapıya dokunun: adı, başlangıç ve yapışma yeri, siniri, işlevi ve blokla ilişkisi açılır. Diseksiyon kaydırıcısı deriden derin kaslara kadar katmanları kaldırır; düğmelerle her katmanı ayrı açıp kapatın. Blok düğmesi LA\'nın açıldığı yeri yeşille gösterir; "Enine kesit" aynı yapıları USG kesitindeki gibi gösterir.', 'Tap a structure: its name, origin and insertion, nerve supply, action and relation to blocks open. The dissection slider removes layers from skin to deep muscles; toggle each layer with the buttons. A block button shows where LA opens in green; "Cross-section" shows the same structures as on an ultrasound section.') + '</p>' +
       (D.note ? '<p class="atl-note">' + esc(t(D.note)) + '</p>' : '') + (D === HIP || D === PLX ? '' : D === ARM ? '<p class="atl-note">' + tx('Model aksilladan bileğe kadardır; interskalen, supraklaviküler ve infraklaviküler düzeyler (boyun ve klavikula çevresi) bu atlasta henüz yok, bu blokların 3B prob yerleşimi açılabilir.', 'The model spans axilla to wrist; interscalene, supraclavicular and infraclavicular levels (neck and clavicle region) are not yet in this atlas; their 3D probe placement can be opened.') + '</p>' : '<p class="atl-note">' + tx('Model inguinal ligamanın altından ayak bileğine kadardır; kalça ekleminin kendisi (PENG) ve gluteal bölge (subgluteal siyatik) bu atlasta henüz yok.', 'The model spans from below the inguinal ligament to the ankle; the hip joint itself (PENG) and the gluteal region (subgluteal sciatic) are not yet in this atlas.') + '</p>') +
-      '<p class="atl-note">' + tx('Şematik modeldir; gerçek kadavra veya hasta görüntüsü değildir. Sağ ekstremite, anatomik pozisyon. Hekim kararı esastır.', 'Schematic model; not a cadaver or patient image. Right limb, anatomical position. Clinical judgement prevails.') + '</p>' + gray;
+      '<p class="atl-note">' + tx('Şematik modeldir; gerçek kadavra veya hasta görüntüsü değildir. Sağ ekstremite, anatomik pozisyon. Hekim kararı esastır.', 'Schematic model; not a cadaver or patient image. Right limb, anatomical position. Clinical judgement prevails.') + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>' + gray;
   }
   var pulse = null, hiM = [];
   function highlight(k) { hiM.forEach(function (m) { m.material.emissive.setHex(0); }); hiM = []; if (!byK[k] || /^(skin|fat|fas)$/.test(k)) return; byK[k].forEach(function (m) { m.material.emissive.setHex(0x264a52); hiM.push(m); }); }

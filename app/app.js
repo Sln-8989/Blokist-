@@ -2,8 +2,24 @@
 
 /* İçerik data/ klasöründeki JSON dosyalarından yüklenir; kod ile içerik ayrıdır. */
 var DATA_FILES=["kaynaklar","cerrahi_bloklar","antitrombotik","komorbidite","kanit_panelleri","usg_baglantilari","dogrulama"];
-function showMeta(M){var el=document.getElementById('datameta');if(!el)return;var bad=M.filter(function(m){return m.durum!=='onaylandı'});
-  el.innerHTML='İçerik sürümü: '+M.map(function(m){return m.dosya+' '+m.surum+' ('+m.tarih+')'}).join(' · ')+(bad.length?' — <b>İkinci hekim kontrolü bekleyen dosyalar: '+bad.map(function(m){return m.dosya}).join(', ')+'</b>':' — tüm dosyalar onaylı');}
+/* İçerik sürümü ve son hekim kontrolü: her ekranın altında ilgili dosyalar, Doğrulama sekmesinde tümü, 3B pencerelerde cerrahi_bloklar (window.BN_metaLine). */
+var MAY={tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+var DLAB={kaynaklar:['Kaynaklar','References'],cerrahi_bloklar:['Cerrahi ve bloklar','Surgeries and blocks'],antitrombotik:['Antitrombotik','Antithrombotics'],komorbidite:['Hasta faktörleri, doz ve güvenlik','Patient factors, dosing and safety'],kanit_panelleri:['Kanıt panelleri','Evidence panels'],usg_baglantilari:['USG bağlantıları','Ultrasound links'],dogrulama:['Doğrulama kaydı','Verification log']};
+function bnEN(){return window.BN_LANG==='en'}
+function fmtD(d){var p=String(d||'').split('-');if(p.length<3)return d||'–';return (+p[2])+' '+MAY[bnEN()?'en':'tr'][+p[1]-1]+' '+p[0]}
+function metaLine(m){var en=bnEN();return (DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya)+' '+m.surum+(en?' · updated ':' · güncellendi ')+fmtD(m.tarih)+(en?' · last physician check ':' · son hekim kontrolü ')+fmtD(m.kontrol_tarihi)+(m.durum!=='onaylandı'?(en?' (awaiting second check)':' (ikinci kontrol bekliyor)'):'')}
+function showMeta(M){window.BN_META=M;var en=bnEN();
+  window.BN_metaLine=function(f){var m=M.filter(function(x){return x.dosya===f})[0];return m?(en?'Content version: ':'İçerik sürümü: ')+metaLine(m)+'.':''};
+  var bad=M.filter(function(m){return m.durum!=='onaylandı'}),last=M.map(function(m){return m.tarih}).sort().pop();
+  var el=document.getElementById('datameta');
+  if(el)el.innerHTML=(bad.length?'<b>'+(en?'Files awaiting second physician check: ':'İkinci hekim kontrolü bekleyen dosyalar: ')+bad.map(function(m){return DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya}).join(', ')+'</b> · ':(en?'All content files approved · ':'Tüm içerik dosyaları onaylı · '))+(en?'latest update ':'son güncelleme ')+fmtD(last)+(en?' · version and last check of each file at the bottom of each screen':' · her dosyanın sürümü ve son kontrolü ilgili ekranın altında');
+  function stamp(id,files){var sec=document.getElementById(id);if(!sec)return;var p=sec.querySelector('.vstamp');if(!p){p=document.createElement('p');p.className='src vstamp';sec.appendChild(p)}
+    p.textContent=(en?'Content version:\n':'İçerik sürümü:\n')+M.filter(function(m){return files.indexOf(m.dosya)>=0}).map(metaLine).join('\n')}
+  stamp('view-guide',['cerrahi_bloklar','antitrombotik','kanit_panelleri','kaynaklar']);
+  stamp('view-dose',['komorbidite']);stamp('view-safe',['komorbidite']);
+  stamp('view-ver',M.map(function(m){return m.dosya}));
+  var dv=M.filter(function(m){return m.dosya==='dogrulama'})[0],vh=document.getElementById('ver-last');
+  if(dv&&vh)vh.textContent=(en?'Last check: ':'Son kontrol: ')+fmtD(dv.kontrol_tarihi)+(en?' · PubMed matching and guideline check; first entries 18 Nov 2026':' · PubMed eşleştirmesi ve kılavuz kontrolü; ilk kayıtlar 18 Kas 2026');}
 function APP(D){
 
   /* ---------- Kaynaklar ---------- */
@@ -81,7 +97,7 @@ function APP(D){
   function N(x1,y1,x2,y2){var L=Math.round(Math.hypot(x2-x1,y2-y1));return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;opacity:.4"/><line class="nd" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-dasharray="'+L+'" style="--len:'+L+'"/>'}
   function LA(cx,cy,rx,ry){return '<ellipse class="la" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'"/>'}
   var SW={bone:'t-bone',peri:'t-peri',fat:'t-fat',musc:'t-musc2',lung:'t-lung',csf:'t-csf',lig:'t-lig',vessel:'t-vessel',vein:'t-vein',nerve:'t-nerve',la:'t-la'};
-  var SWC={cart:'#DCE6EA',bone:'#F2ECDD',peri:'#F7EEE9',fat:'#FFF6DC',musc:'#C8553D',lung:'#E3F0F7',csf:'#DDEFF8',lig:'#F3E6BD',vessel:'#F0141E',vein:'#1F6FFF',nerve:'#BDBDBD',la:'#2ECC40'};
+  var SWC={cart:'#DCE6EA',bone:'#F2ECDD',peri:'#F7EEE9',fat:'#FFF6DC',musc:'#C8553D',lung:'#E3F0F7',csf:'#DDEFF8',lig:'#F3E6BD',vessel:'#F0141E',vein:'#1F6FFF',nerve:'#F1C40F',la:'#2ECC40'};
   function leg(items){return '<div class="leg">'+items.map(function(i){return '<span><i style="background:'+(SWC[i[0]]||'var(--'+SW[i[0]]+')')+'"></i>'+i[1]+'</span>'}).join('')+'<span><i style="background:#111"></i>iğne</span></div>'}
   function fig(title,svgInner,caption,legend){return '<div class="fig"><p class="ft">'+title+'</p><svg class="sch" viewBox="0 0 420 220" role="img" aria-label="'+title+' şematik çizimi">'+svgInner+'</svg>'+leg(legend)+'<p class="fc">'+caption+'</p></div>'}
   var ANIM={
@@ -154,7 +170,7 @@ function APP(D){
       'Aksilla, enine şematik görünüm. Median, ulnar ve radiyal sinir aksiller arter çevresinde; muskulokutan sinir korakobrakiyal kas içinde. Enjektat her sinirin çevresine verilir.',[['vessel','aksiller arter'],['vein','aksiller venler'],['nerve','M, U, R, MK sinirleri'],['la','lokal anestezik']])},
     ssn:function(){return fig('Suprascapular sinir bloğu (posterior)',
       SK(40)+B(40,80,'t-musc','Trapezius')+B(80,140,'t-musc2','Supraspinatus')+R(0,140,420,72,'t-peri')+'<path d="M0 150 Q210 214 420 144 L420 220 L0 220Z" class="t-bone"/>'+
-      LA(212,172,50,9)+E(224,176,6,5,'t-vessel')+E(204,176,5,5,'t-nerve')+T(210,206,'Supraskapular fossa','middle')+N(404,30,214,172),
+      LA(212,172,50,9)+E(224,176,6,5,'t-vessel')+E(204,176,5,5,'t-nerve')+T(210,206,'Supraskapular fossa','middle')+N(16,30,206,172),
       'Koronal şematik görünüm. Sinir ve suprascapular arter fossa tabanında; enjektat supraspinatus ile kemik arasına verilir.',[['nerve','suprascapular sinir'],['vessel','suprascapular arter'],['bone','skapula'],['la','lokal anestezik']])},
     pecs:function(){return fig('PECS bloğu (interpektoral + pektoserratus)',
       SK(40)+B(40,80,'t-musc','Pektoralis majör')+B(80,112,'t-musc2','Pektoralis minör')+B(112,140,'t-musc','Serratus anterior')+B(140,212,'t-lung','Plevra / akciğer')+R(40,140,110,22,'t-bone',10)+R(250,140,110,22,'t-bone',10)+
@@ -583,7 +599,7 @@ function APP(D){
       a:sB(6,22,46)+sB(22,220,62)+sP('M0 22L120 22Q110 70 60 90L0 92Z',84)+sP('M0 92L60 90Q100 110 110 150L0 160Z',78)+sP('M0 160L110 150Q200 160 320 150L320 220L0 220Z',74)+sL('M100 158Q200 166 320 156',2.4,215),
       b:sSk()+sLA('M118 96Q160 70 204 96Q206 134 162 140Q118 134 118 96Z')+sVes(162,104,13,12,1)+sVn(196,90,10,7)+sVn(198,122,9,6)+sNerve(138,88,8,6)+sNerve(204,66,7,5)+sNerve(166,132,7,5)+sNerve(70,110,7,5)+sN(6,30,140,112),
       l:sT(6,44,'Biseps')+sT(6,124,'Korakobrakiyal')+sT(6,186,'Triseps / konjoint tendon')+sT(162,107,'AA','middle')+sT(130,80,'M','end')+sT(212,62,'U','start')+sT(166,152,'R','middle')+sT(70,98,'MK','middle')+sT(218,124,'AV','start')},
-    ssn:{t:'Suprascapular sinir bloğu, posterior fossa',c:'Lineer prob, spina skapula üzerinde koronal; medial solda. Sinir ve suprascapular arter fossa tabanında, supraspinatus altında; iğne in-plane lateralden fossa tabanına, LA kas ile kemik arasına verilir.',
+    ssn:{t:'Suprascapular sinir bloğu, posterior fossa',c:'Lineer prob, spina skapula üzerinde koronal; medial solda. Sinir ve suprascapular arter fossa tabanında, supraspinatus altında; iğne in-plane medialden laterale, fossa tabanına, LA kas ile kemik arasına verilir.',
       a:sB(6,24,46)+sB(24,62,80)+sStr(24,62,100)+sB(62,220,74)+sStr(62,150,96)+sBone('M0 140Q160 210 320 134','M0 140Q160 210 320 134L320 220L0 220Z'),
       b:sSk()+sL('M0 62H320',1.6,180)+sLen(110,220,174,22)+sVes(176,168,6,5)+'<circle cx="160" cy="168" r="4" fill="'+sg(215)+'"/>'+sN(312,26,166,164),
       l:sT(6,44,'Trapez')+sT(6,110,'Supraspinatus')+sT(160,206,'Supraskapular fossa','middle')+sT(186,160,'SSA','start')+sT(150,160,'SSS','end')+sT(126,182,'LA','end')},
@@ -731,10 +747,10 @@ function APP(D){
       c:'Lineer prob, aksillada transvers; lateral solda. İğne in-plane lateralden; LA arter çevresindeki sinirleri ve korakobrakiyal kastaki muskulokutan siniri ayrı ayrı sarar.'},
     ssn:{t:'Suprascapular sinir bloğu (posterior)',tu:'Suprascapular sinir bloğu, posterior fossa',o:MED,
       el:[fatTop(26),['band','m',26,62],['band','m2',62,160],['bone','M0 150Q210 224 420 140',0,420],['ell','a',224,180,7,6],['ell','n',206,182,5,4]],
-      la:'M150 184Q214 152 290 178Q214 196 150 184Z',nd:[412,34,215,170],
+      la:'M150 184Q214 152 290 178Q214 196 150 184Z',nd:[8,34,205,170],
       lb:[[8,46,'Trapez'],[8,110,'Supraspinatus'],[232,174,'SSA'],[198,176,'SSS','end'],[300,204,'Supraspinöz fossa','middle']],
       cap:'Spina skapulanın üzerinde koronal kesit. Suprascapular sinir ve arter fossa tabanında, supraspinatusun altında seyreder; enjektat kas ile kemik arasına verilir.',
-      c:'Lineer prob, spina skapula üzerinde koronal; medial solda. İğne in-plane lateralden fossa tabanına; LA supraspinatus ile kemik arasında yayılır.'},
+      c:'Lineer prob, spina skapula üzerinde koronal; medial solda. İğne in-plane medialden laterale, fossa tabanına; LA supraspinatus ile kemik arasında yayılır.'},
     cpb:{t:'Klavipektoral fasyal plan bloğu',tu:'Klavipektoral fasyal plan bloğu',o:['kaudal','kranial'],
       el:[fatTop(40),['band','m',40,62],['ell','m2',80,150,84,40],['ell','m',356,148,70,34],['rbone',210,132,58,40],['ell','m2',206,196,40,10],['line','fs','M140 116Q210 82 280 116']],
       la:'M152 108Q210 50 268 108Q210 80 152 108Z',nd:[8,52,180,90],
@@ -765,12 +781,12 @@ function APP(D){
       lb:[[8,44,'Trapez'],[8,68,'Romboid majör'],[8,104,'Erector spinae'],[85,160,'TP','middle'],[215,160,'TP','middle'],[345,160,'TP','middle'],[300,124,'LA']],
       cap:'Orta hattın yaklaşık 3 cm lateralinde parasagital kesit, kranial solda. T5 üzerinde trapez, romboid ve erector spinae üç katman görülür. İğne kranialden transvers çıkıntıya değer; enjektat kas ile çıkıntılar arasında kraniokaudal yayılır.',
       c:'Lineer prob, parasagital; kranial solda. Transvers çıkıntılar kare parlak kenar ve gölge. İğne in-plane kranialden kaudale, ucu çıkıntıya; LA kasın altında çıkıntılar boyunca yayılır.'},
-    pvb:{t:'Torasik paravertebral blok',tu:'Torasik paravertebral blok, transvers',o:MED,
-      el:[fatTop(26),['band','m',26,92],['bone','M0 110L120 110Q140 112 150 120',0,150],['line','fs','M150 118Q260 132 420 128'],['line','pl','M150 176Q280 160 420 150']],
-      la:'M152 124Q200 128 230 140Q200 166 154 172Z',nd:[412,40,170,138],
-      lb:[[8,62,'Erector spinae'],[60,160,'TP','middle'],[330,124,'İç interkostal membran','middle'],[330,170,'Plevra','middle'],[188,150,'PVA']],
-      cap:'İnterkostal aralıkta enine kesit, medial solda. Paravertebral aralık transvers çıkıntının ucu, iç interkostal membran ve plevra arasındaki üçgendir. İğne lateralden membranı geçer; enjektat aralığı doldurup plevrayı aşağı iter.',
-      c:'Lineer prob, transvers interkostal; medial solda. İğne in-plane lateralden; LA paravertebral aralıkta plevrayı aşağı iterken görülür.'},
+    pvb:{t:'Torasik paravertebral blok',tu:'Torasik paravertebral blok, parasagital',o:KR,
+      el:[fatTop(24),['band','m',24,58],['band','m',58,102],['bone','M40 112L130 112L130 120',40,130],['bone','M170 112L260 112L260 120',170,260],['bone','M300 112L390 112L390 120',300,390],['line','fs','M130 124L170 124'],['line','fs','M260 124L300 124'],['line','pl','M0 170Q120 166 134 172Q150 190 166 172Q180 166 420 170'],['band','lu',178,220]],
+      la:'M134 128Q150 124 166 128Q160 160 150 170Q140 160 134 128Z',nd:[8,30,150,146],
+      lb:[[8,44,'Trapez / romboid'],[8,84,'Erector spinae'],[85,138,'TP','middle'],[215,138,'TP','middle'],[345,138,'TP','middle'],[128,132,'SKTL','end'],[150,152,'PVA','middle'],[270,188,'Plevra','middle']],
+      cap:'Orta hattın yaklaşık 2,5 cm lateralinde parasagital kesit, kranial solda. İki transvers çıkıntı arasında süperior kostotransvers ligaman (SKTL), onun önünde paravertebral aralık (PVA) ve plevra uzanır. İğne kranialden SKTL\'yi geçer; enjektat aralığı doldurup plevrayı aşağı iter.',
+      c:'Lineer prob, parasagital; kranial solda. İğne in-plane kranialden kaudale, SKTL\'yi geçip paravertebral aralığa; LA plevrayı aşağı iterken görülür.'},
     rib:{t:'Romboid interkostal blok',tu:'Romboid interkostal blok (RIB), oblik sagital',o:KR,
       el:[fatTop(26),['band','m',26,52],['band','m2',52,84],['rbone',90,112,62,16],['rbone',310,112,62,16],['path','m','M152 102L248 102L248 132L152 132Z'],['line','pl','M152 138Q200 134 248 136']],
       la:'M60 90Q200 80 360 90Q200 100 60 90Z',nd:[8,30,170,90],
@@ -970,15 +986,15 @@ function APP(D){
       c:'Lineer prob, C6 düzeyinde transvers; medial solda. İğne in-plane lateralden İJV ve karotisin arkasından; LA longus colli önünde, fasya altında. Tiroid ve vertebral damarlar Doppler ile kontrol edilir.'},
     spinal:{t:'Spinal anestezi (paramedian sagital oblik)',tu:'Spinal, paramedian sagital oblik (L3–L4)',o:KR,
       el:[fatTop(30),['band','m',30,104],['band','c',142,176],['bone','M20 118L120 104L130 112',20,130,134],['bone','M170 118L270 104L280 112',170,280,134],['bone','M320 118L420 104',320,420,134],['line','fs','M130 140H170'],['line','fs','M130 178H170'],['bone','M0 190H420',0,420]],
-      la:'',nd:[8,30,152,160],
+      la:'',nd:[292,30,148,160],
       lb:[[8,70,'Erector spinae'],[70,96,'Lamina','middle'],[220,96,'Lamina','middle'],[150,136,'LF + dura','middle'],[150,166,'BOS','middle'],[150,186,'Ön kompleks','middle'],[300,206,'Vertebra cismi','middle']],
-      cap:'Paramedian sagital oblik kesit, kranial solda. Laminalar arasındaki pencerede posterior kompleks (ligamentum flavum ve dura) ve anterior kompleks görülür. Spinal iğne posterior kompleksi geçip intratekal boşluğa (BOS) ulaşır.',
+      cap:'Paramedian sagital oblik kesit, kranial solda. Laminalar arasındaki pencerede posterior kompleks (ligamentum flavum ve dura) ve anterior kompleks görülür. Spinal iğne posterior kompleksi geçip intratekal boşluğa (BOS) ulaşır. İğne kaudalden, sefale açılanarak bu pencereye yönlendirilir.',
       c:'Konveks prob, paramedian sagital oblik; kranial solda. Laminalar "testere dişi"; pencerede posterior ve anterior kompleks. Ön tarama ile orta hat, derinlik ve aralık belirlenir.'},
     epidural:{t:'Epidural (paramedian sagital oblik)',tu:'Epidural, paramedian sagital oblik (lomber)',o:KR,
       el:[fatTop(30),['band','m',30,104],['band','c',142,176],['bone','M20 118L120 104L130 112',20,130,134],['bone','M170 118L270 104L280 112',170,280,134],['bone','M320 118L420 104',320,420,134],['line','fs','M130 140H170'],['line','fs','M130 178H170'],['bone','M0 190H420',0,420]],
-      la:'M136 139Q150 132 166 139Q150 144 136 139Z',nd:[8,30,148,134],
+      la:'M136 139Q150 132 166 139Q150 144 136 139Z',nd:[292,30,152,134],
       lb:[[8,70,'Erector spinae'],[70,96,'Lamina','middle'],[220,96,'Lamina','middle'],[198,136,'LF'],[150,166,'BOS','middle'],[150,186,'Ön kompleks','middle'],[300,206,'Vertebra cismi','middle']],
-      cap:'Paramedian sagital oblik kesit, kranial solda. Tuohy iğnesi direnç kaybıyla ligamentum flavumu geçer ve posterior kompleksin hemen önündeki epidural aralıkta durur.',
+      cap:'Paramedian sagital oblik kesit, kranial solda. Tuohy iğnesi kaudalden, sefale açılanarak ilerler; direnç kaybıyla ligamentum flavumu geçer ve posterior kompleksin hemen önündeki epidural aralıkta durur.',
       c:'Konveks prob, paramedian sagital oblik; kranial solda. Ön tarama ile orta hat, derinlik ve laminalar arası pencere belirlenir; iğne gerçek zamanlı değil, ön taramaya göre ilerletilir.'}
     };
   }

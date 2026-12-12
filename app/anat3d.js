@@ -33,10 +33,18 @@ var SRC = {
   pangth: { a: 'Pangthipampai P ve ark. J Clin Anesth 2025;101:111718', d: '10.1016/j.jclinane.2024.111718' },
   elsh16: { a: 'Elsharkawy H ve ark. Anaesthesia 2016;71:856-7', d: '10.1111/anae.13498' },
   tulgar23: { a: 'Tulgar S ve ark. Cureus 2023;15:e34582', d: '10.7759/cureus.34582' },
+  tanaka22: { a: 'Tanaka N ve ark. BMC Anesthesiol 2022;22:107', d: '10.1186/s12871-022-01652-2' },
   tanaka24: { a: 'Tanaka N ve ark. BMC Anesthesiol 2024;24:478', d: '10.1186/s12871-024-02878-y' },
   elsh21: { a: 'Elsharkawy H ve ark. Pain Med 2021;22:2436-42', d: '10.1093/pm/pnab296' },
   tulgar23b: { a: 'Tulgar S ve ark. J Clin Anesth 2023;89:111163', d: '10.1016/j.jclinane.2023.111163' },
   hebbard09: { a: 'Hebbard PD. Can J Anaesth 2009;56:618-20', d: '10.1007/s12630-009-9110-1' },
+  chin11: { a: 'Chin KJ ve ark. Anesthesiology 2011;115:94-101', d: '10.1097/ALN.0b013e31821a8ad4' },
+  chin11r: { a: 'Chin KJ, Karmakar MK, Peng P. Anesthesiology 2011;114:1459-85', d: '10.1097/ALN.0b013e318210f9f8' },
+  broad00: { a: 'Broadbent CR ve ark. Anaesthesia 2000;55:1122-6', d: '10.1046/j.1365-2044.2000.01547-4.x' },
+  karmak09: { a: 'Karmakar MK ve ark. Br J Anaesth 2009;102:845-54', d: '10.1093/bja/aep079' },
+  krediet15: { a: 'Krediet AC ve ark. Anesthesiology 2015;123:459-74', d: '10.1097/ALN.0000000000000747' },
+  ahisk17: { a: 'Ahiskalioglu A ve ark. Can J Anaesth 2017;64:775-6', d: '10.1007/s12630-017-0851-y' },
+  strid17: { a: 'Strid JMC ve ark. Br J Anaesth 2017;118:430-8', d: '10.1093/bja/aew464' },
   hand15: { a: 'Hand WR ve ark. Can J Anaesth 2015;62:1196-200', d: '10.1007/s12630-015-0431-y' },
   dam17: { a: 'Dam M ve ark. Anesth Analg 2017;125:303-12', d: '10.1213/ANE.0000000000001922' },
   adhik17: { a: 'Adhikary SD ve ark. Anaesthesia 2017;72:73-9', d: '10.1111/anae.13647' },
@@ -48,14 +56,21 @@ var SRC = {
   tran11: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2011;36:466-9', d: '10.1097/AAP.0b013e3182289f59' },
   li17: { a: 'Li JW ve ark. Reg Anesth Pain Med 2017;42:233-40', d: '10.1097/AAP.0000000000000566' },
   dinge07: { a: 'Dingemans E ve ark. Anesth Analg 2007;104:1275-80', d: '10.1213/01.ane.0000226101.63736.20' },
-  diwan22: { a: 'Diwan S ve ark. J Anaesthesiol Clin Pharmacol 2022;38:658-61', d: '10.4103/joacp.JOACP_694_20' },
+  gili19: { a: 'Gili S ve ark. Clin Anat 2019;32:2-8', d: '10.1002/ca.23225' },
+  zhu18: { a: 'Zhu W ve ark. BMC Anesthesiol 2018;18:143', d: '10.1186/s12871-018-0584-7' },
+  bao18: { a: 'Bao N ve ark. Clin Ther 2018;40:1014-22', d: '10.1016/j.clinthera.2018.04.018' },
   karmak07: { a: 'Karmakar MK ve ark. Br J Anaesth 2007;98:390-5', d: '10.1093/bja/ael364' },
   auyong18: { a: 'Auyong DB ve ark. Anesthesiology 2018;129:47-57', d: '10.1097/ALN.0000000000002208' },
   salab16: { a: 'Sala-Blanch X ve ark. Reg Anesth Pain Med 2016;41:387-91', d: '10.1097/AAP.0000000000000393' },
   laband24: { a: 'Labandeyra H ve ark. J Clin Anesth 2024;96:111469', d: '10.1016/j.jclinane.2024.111469' },
   narouze14: { a: 'Narouze S. Curr Pain Headache Rep 2014;18:424', d: '10.1007/s11916-014-0424-5' },
+  gofeld09: { a: 'Gofeld M ve ark. Reg Anesth Pain Med 2009;34:475-9', d: '10.1097/AAP.0b013e3181b494de' },
+  bhatia12: { a: 'Bhatia A ve ark. Can J Anaesth 2012;59:1040-7', d: '10.1007/s12630-012-9779-4' },
+  siegent12: { a: 'Siegenthaler A ve ark. Reg Anesth Pain Med 2012;37:224-7', d: '10.1097/AAP.0b013e31823d40fe' },
+  samrid24: { a: 'Samrid R ve ark. Surg Radiol Anat 2024;47:26', d: '10.1007/s00276-024-03533-4' },
   vermey19: { a: 'Vermeylen K ve ark. Reg Anesth Pain Med 2019;44:483-91', d: '10.1136/rapm-2018-100092' },
   sorens26: { a: 'Sørensen JK ve ark. Reg Anesth Pain Med 2026;51:924-30', d: '10.1136/rapm-2025-106557' },
+  manick09: { a: 'Manickam B ve ark. Reg Anesth Pain Med 2009;34:578-80', d: '10.1097/AAP.0b013e3181bfbf84' },
   tran18: { a: 'Tran J ve ark. Reg Anesth Pain Med 2018;43:407-14', d: '10.1097/AAP.0000000000000778' },
   delbos19: { a: 'Delbos A ve ark. Best Pract Res Clin Anaesthesiol 2019;33:79-93', d: '10.1016/j.bpa.2019.05.002' },
   karmak21: { a: 'Karmakar MK ve ark. Reg Anesth Pain Med 2021;46:268-75', d: '10.1136/rapm-2020-101709' },
@@ -398,8 +413,8 @@ var BLK = {
   },
   icnb: {
     t: { tr: 'İnterkostal sinir bloğu – prob yerleşimi', en: 'Intercostal nerve block – probe placement' },
-    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.30, th: -140, ax: 'sag', nd: -1, side: -1, cam: [-0.5, 0.8, -0.2],
-    lm: [{ y: 1.30, th: -150, n: { tr: 'Kaburga açısı', en: 'Angle of the rib' } }],
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.29, th: -158, ax: 'sag', nd: -1, side: -1, cam: [-0.5, 0.8, -0.2],
+    lm: [{ y: 1.29, th: -160, n: { tr: 'Kaburga açısı (orta hattın 5–7 cm lateralı)', en: 'Angle of the rib (5–7 cm from the midline)' } }],
     steps: { tr: ['Hasta lateral dekübitusta veya yüzüstü, blok tarafı üstte.', 'Her hedef seviyede kaburga açısı (orta hattın 5–7 cm lateralı) belirlenir.', 'Lineer prob sagital konur; iki kaburga, aralarında interkostal kaslar ve plevra görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik iç ve en iç interkostal kaslar arasına, kaburganın alt kenarına verilir. Her seviye ayrı enjeksiyon ister.'], en: ['Patient in lateral decubitus or prone, block side up.', 'At each target level identify the angle of the rib (5–7 cm lateral to the midline).', 'Place a linear probe sagittally; two ribs, the intercostal muscles between them and the pleura are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given between the internal and innermost intercostal muscles at the lower border of the rib. Each level needs a separate injection.'] },
     eff: { hi: range('T4', 'T6'), area: AR({ a0: -170, a1: 0.5 }),
       d: { tr: 'Her enjeksiyon kendi seviyesinde, kaburga açısından ön orta hatta kadar tek taraflı bir bant oluşturur (şekilde üç seviye). Kadavrada 0,5–2 mL\'de bile boya en iç interkostal kas lifleri arasından ekstraplevral ve paravertebral alana ulaşmıştır.', en: 'Each injection produces a unilateral band at its own level from the rib angle to the anterior midline (three levels shown). In cadavers even 0.5–2 mL of dye passed between the innermost intercostal fibres into the extrapleural and paravertebral space.' },
@@ -426,7 +441,7 @@ var BLK = {
     eff: { hi: ['L1', 'L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.03, 1.05, -180, 180, 1], ['leg', 0, 0.95, -170, -40, 1]], function (p, pt) { return pt.trunk && p.y < 1.0 && p.y > 0.88 && p.x < 0 ? 0.5 : 0; }),
       d: { tr: 'Femoral, lateral femoral kutanöz ve obturator sinirler birlikte: uyluğun ön, lateral ve medial yüzü, diz önü, safen alanı (L1–L4). Başarı tanımı üç sinirin birlikte bloğudur; ropivakain %0,5 ile ED50 20,4 mL, ED95 36 mL bulunmuştur.', en: 'Femoral, lateral femoral cutaneous and obturator nerves together: anterior, lateral and medial thigh, front of the knee, saphenous territory (L1–L4). Success was defined as block of all three nerves; with ropivacaine 0.5% ED50 was 20.4 mL and ED95 36 mL.' },
       m: { tr: 'Motor etki: kuadriseps ve adduktörler; epidural yayılım ve retroperitoneal kanama riski vardır.', en: 'Motor effect: quadriceps and adductors; there is a risk of epidural spread and retroperitoneal bleeding.' } },
-    s: ['sauter15']
+    s: ['sauter15', 'strid17']
   },
   sci: {
     t: { tr: 'Siyatik sinir bloğu (subgluteal) – prob yerleşimi', en: 'Sciatic nerve block (subgluteal) – probe placement' },
@@ -452,7 +467,7 @@ var BLK = {
   ql1: {
     t: { tr: 'QL1 (lateral kuadratus lumborum) – prob yerleşimi', en: 'QL1 (lateral quadratus lumborum) – probe placement' },
     pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075,
-    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }], th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' } }], th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
     lm: [{ y: 1.14, th: -110, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -118, n: { tr: 'Posterior aksiller hat', en: 'Posterior axillary line' } }],
     steps: { tr: ['Hasta masada lateral dekübitusta yatar: blok tarafı (burada sağ) üstte, alttaki kol öne uzanmış, kalça ve dizler hafif fleksiyonda.', 'İliak krista ile 12. kosta arası, posterior aksiller hat belirlenir.', 'Konveks prob iliak krista üzerinde transvers yerleştirilir; QL kası ve transversus abdominis aponevrozu görülür.', 'İğne in-plane, anteriordan posteriora; lokal anestezik QL\'nin anterolateral kenarına verilir.'], en: ['Patient lies in lateral decubitus on the table: block side (here right) up, lower arm forward, hips and knees slightly flexed.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely above the iliac crest; QL and the transversus abdominis aponeurosis are seen.', 'Needle in-plane, anterior to posterior; local anaesthetic is given at the anterolateral border of QL.'] },
@@ -475,7 +490,7 @@ var BLK = {
   peng: {
     t: { tr: 'PENG bloğu – prob yerleşimi', en: 'PENG block – probe placement' },
     pose: 'supine', cvx: 1, y: 0.905, th: -33, ax: 'peng', nd: -1, side: -1,
-    curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, c: 0xd03030, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
+    curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
     steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
     eff: { capsule: 1, endCam: [0.05, 1.0, 0.12], endDist: 0.75, area: function (p, pt) { var c = V(-0.09, 0.89, 0.1), d = Math.hypot(p.x - c.x, p.y - c.y); if (p.z < 0.0 || p.x > -0.02) return 0; if (d < 0.055) return 1; if (pt.leg === 'thigh' && pt.side === -1) return 0.45; if (pt.leg === 'lower' && pt.side === -1 && p.x > -0.1 && p.y > 0.06) return 0.3; return 0; }, flat: 1,
@@ -485,8 +500,8 @@ var BLK = {
   },
   pecs1: {
     t: { tr: 'PECS I – prob yerleşimi', en: 'PECS I – probe placement' },
-    pose: 'supine', armUp: 1, y: 1.375, th: 38, ax: 'pecs', nd: -1, side: 1, cam: [0.4, 0.85, 0.35],
-    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.345, th: 48, n: { tr: '3. kaburga', en: '3rd rib' } }],
+    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, cam: [0.4, 0.85, 0.35],
+    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.362, th: 48, n: { tr: '3. kaburga', en: '3rd rib' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü, korakoid çıkıntı ve 3. kaburga belirlenir.', 'Lineer prob klavikulanın altında oblik konur; pektoralis majör, minör ve aralarındaki torakoakromiyal arterin pektoral dalı görülür.', 'İğne in-plane, mediokranialden laterokaudale; lokal anestezik pektoralis majör ile minör arasına (interpektoral plan) verilir.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle, the coracoid process and the 3rd rib.', 'Place a linear probe obliquely below the clavicle; pectoralis major, minor and the pectoral branch of the thoracoacromial artery between them are seen.', 'Needle in-plane, medio-cranial to latero-caudal; local anaesthetic is given between pectoralis major and minor (interpectoral plane).'] },
     eff: { flat: 1, d2: 1, area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (p.y > 1.24 && p.y < 1.43 && a > 8 && a < 75) ? 1 : 0; },
       d: { tr: 'Hedef medial ve lateral pektoral sinirlerdir; bunlar motor ve derin duyu sinirleridir, cildi innerve etmez. Bu yüzden dermatom boyanmaz. Koyu alan pektoralis majörün göğüs duvarındaki izdüşümüdür, yani etkinin hedefi. Göğüs kaslarının gerilmesine bağlı ağrıda (ekspander, subpektoral protez) kullanılır.', en: 'The targets are the medial and lateral pectoral nerves, which are motor and deep sensory nerves and do not supply the skin, so no dermatome is shaded. The dark area is the projection of pectoralis major on the chest wall, i.e. the target. Used for pain from stretching of the chest muscles (expanders, subpectoral implants).' },
@@ -495,8 +510,8 @@ var BLK = {
   },
   pecs2: {
     t: { tr: 'PECS II – prob yerleşimi', en: 'PECS II – probe placement' },
-    pose: 'supine', armUp: 1, y: 1.375, th: 38, ax: 'pecs', nd: -1, side: 1, slide: { y: 1.30, th: 62 }, cam: [0.4, 0.85, 0.35],
-    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.29, th: 66, n: { tr: '4. kosta, ön aksiller hat', en: '4th rib, anterior axillary line' } }],
+    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, slide: { y: 1.335, th: 62 }, cam: [0.4, 0.85, 0.35],
+    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.335, th: 64, n: { tr: '4. kosta, ön aksiller hat', en: '4th rib, anterior axillary line' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü ve korakoid çıkıntı belirlenir.', 'Lineer prob klavikulanın altında oblik konur (PECS I: pektoralis major ile minör arası), sonra inferolaterale kaydırılarak 3.–4. kosta ve serratus anterior görülür.', 'İğne in-plane, mediokranialden laterokaudale; ikinci enjeksiyon pektoralis minör ile serratus anterior arasına yapılır.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle and the coracoid process.', 'Place a linear probe obliquely below the clavicle (PECS I: between pectoralis major and minor), then slide inferolaterally to see the 3rd–4th ribs and serratus anterior.', 'Needle in-plane, medio-cranial to latero-caudal; the second injection goes between pectoralis minor and serratus anterior.'] },
     _note: { tr: 'Hedeflenen sinirler: pektoral sinirler, interkostobrakiyal sinir, 3.–6. interkostal sinirler ve uzun torasik sinir (vurgulu bantlar, sol).', en: 'Target nerves: pectoral nerves, intercostobrachial nerve, intercostals III–VI and the long thoracic nerve (highlighted bands, left).' },
     eff: { hi: ['T2'].concat(range('T3', 'T6')), area: function (p, pt) { if (!pt.trunk) return pt.arm ? 1 : 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return a > 18 && a < 125 ? 1 : 0; },
@@ -506,8 +521,8 @@ var BLK = {
   },
   sap: {
     t: { tr: 'Serratus anterior plan bloğu – prob yerleşimi', en: 'Serratus anterior plane block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.27, th: -90, ax: 'sag', nd: 1, side: -1, cam: [-0.85, 0.5, 0.1],
-    lm: [{ y: 1.27, th: -88, n: { tr: '5. kaburga, orta aksiller hat', en: '5th rib, mid-axillary line' } }, { y: 1.40, th: -75, n: { tr: 'Aksilla', en: 'Axilla' } }],
+    pose: 'supine', armUp: -1, y: 1.31, th: -90, ax: 'sag', nd: 1, side: -1, cam: [-0.85, 0.5, 0.1],
+    lm: [{ y: 1.31, th: -88, n: { tr: '5. kaburga, orta aksiller hat', en: '5th rib, mid-axillary line' } }, { y: 1.40, th: -75, n: { tr: 'Aksilla', en: 'Axilla' } }],
     lines: [{ y0: 1.38, y1: 1.10, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
     steps: { tr: ['Hasta sırtüstü (veya lateral), kol abdüksiyonda.', 'Orta aksiller hatta 4.–5. kaburga belirlenir.', 'Lineer prob sagital konur; latissimus dorsi, serratus anterior ve kaburgalar görülür.', 'İğne in-plane, kranialden kaudale; lokal anestezik serratus anteriorun üstüne (yüzeyel) veya altına (derin) verilir.'], en: ['Patient supine (or lateral) with the arm abducted.', 'Identify the 4th–5th rib in the mid-axillary line.', 'Place a linear probe sagittally; latissimus dorsi, serratus anterior and the ribs are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given superficial or deep to serratus anterior.'] },
     eff: { hi: range('T2', 'T9'), em: range('T3', 'T7'), area: AR({ a0: -150, a1: -20, d0: -125, d1: -55, w: 0.6 }),
@@ -524,7 +539,7 @@ var BLK = {
     eff: { hi: range('T2', 'T7'), em: range('T3', 'T6'), area: AR({ a0: -180.5, a1: 2, d0: -180.5, d1: -110, w: 0.7 }),
       d: { tr: 'Dorsal ve ventral dallar birlikte bloke olur: tek taraflı segmenter bant sırttan ön orta hatta kadar uzanır. Tek enjeksiyonda MRG\'de interkostal, paravertebral ve epidural alana yayılım tutarlıdır, ancak duyu bloğu değişkendir ve arkada öndekinden daha geniştir; olguların %30\'unda karşı tarafa yayılım olmuştur.', en: 'Dorsal and ventral rami are blocked together: a unilateral segmental band from the back to the anterior midline. After a single injection MRI shows consistent spread to the intercostal, paravertebral and epidural spaces, but sensory block is variable and wider posteriorly than anteriorly; contralateral spread occurred in 30%.' },
       m: { tr: 'Motor etki: interkostal ve paraspinal kaslar; sempatik zincir etkilenebilir (hipotansiyon).', en: 'Motor effect: intercostal and paraspinal muscles; the sympathetic chain may be affected (hypotension).' } },
-    s: ['pangth']
+    s: ['krediet15', 'pangth']
   },
   rib: {
     t: { tr: 'Romboid interkostal blok – prob yerleşimi', en: 'Rhomboid intercostal block – probe placement' },
@@ -550,13 +565,13 @@ var BLK = {
   },
   mtapa: {
     t: { tr: 'M-TAPA – prob yerleşimi', en: 'M-TAPA – probe placement' },
-    pose: 'supine', y: 1.15, th: -38, ax: 'sag', nd: 1, side: 0, cam: [-0.4, 0.85, 0.3],
+    pose: 'supine', y: 1.15, th: -38, ax: 'sag', nd: -1, side: 0, cam: [-0.4, 0.85, 0.3],
     lm: [{ y: 1.17, th: -30, n: { tr: '10. kosta kıkırdağı (kosta kenarı)', en: '10th costal cartilage (costal margin)' } }, { y: 1.20, th: 0, n: { tr: 'Ksifoid', en: 'Xiphoid' } }],
-    steps: { tr: ['Hasta sırtüstü; blok her iki tarafa yapılır.', 'Kosta kenarında 10. kosta kıkırdağı belirlenir.', 'Lineer prob kıkırdağın alt kenarında sagital konur; kıkırdak, transversus abdominis ve kıkırdağın alt yüzü görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik kıkırdağın alt yüzüne, transversus abdominis ile arasına verilir.'], en: ['Patient supine; the block is done on both sides.', 'Identify the 10th costal cartilage at the costal margin.', 'Place a linear probe sagittally at the lower border of the cartilage; the cartilage, transversus abdominis and the undersurface of the cartilage are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given on the undersurface of the cartilage, between it and transversus abdominis.'] },
+    steps: { tr: ['Hasta sırtüstü; blok her iki tarafa yapılır.', 'Kosta kenarında 10. kosta kıkırdağı belirlenir.', 'Lineer prob kıkırdağın alt kenarında sagital konur; kıkırdak, transversus abdominis ve kıkırdağın alt yüzü görülür.', 'İğne in-plane kaudalden kraniale (sefalad); lokal anestezik kıkırdağın alt yüzüne, transversus abdominis ile arasına verilir.'], en: ['Patient supine; the block is done on both sides.', 'Identify the 10th costal cartilage at the costal margin.', 'Place a linear probe sagittally at the lower border of the cartilage; the cartilage, transversus abdominis and the undersurface of the cartilage are seen.', 'Needle in-plane caudal to cranial (cephalad); local anaesthetic is given on the undersurface of the cartilage, between it and transversus abdominis.'] },
     eff: { hi: range('T7', 'T11'), area: AR({ bil: 1, a0: -95, a1: 0.5, d0: -40, d1: 0.5, w: 0.5 }),
       d: { tr: 'Ağırlıkla T7–T11 ön kutanöz dallar (koyu, iki taraflı); T8–T10 lateral kutanöz dallar daha az tutarlıdır (açık).', en: 'Mainly the T7–T11 anterior cutaneous branches (dark, bilateral); the T8–T10 lateral cutaneous branches are less consistent (light).' },
       m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
-    s: ['tanaka24']
+    s: ['tanaka22', 'tanaka24']
   },
   eoi: {
     t: { tr: 'EOI bloğu – prob yerleşimi', en: 'EOI block – probe placement' },
@@ -581,7 +596,7 @@ var BLK = {
   },
   rsb: {
     t: { tr: 'Rektus kılıf bloğu – prob yerleşimi', en: 'Rectus sheath block – probe placement' },
-    pose: 'supine', y: 1.035, th: -22, ax: 'tr', nd: -1, side: 0, cam: [-0.3, 0.85, 0.4],
+    pose: 'supine', y: 1.035, th: -10, ax: 'tr', nd: -1, side: 0, cam: [-0.3, 0.85, 0.4],
     lm: [{ y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
     steps: { tr: ['Hasta sırtüstü; orta hat kesisinde her iki tarafa yapılır.', 'Umbilikus düzeyinde rektus kası belirlenir.', 'Lineer prob transvers konur; rektus abdominis ve arka rektus kılıfı görülür.', 'İğne in-plane lateralden mediale; lokal anestezik rektus kası ile arka kılıf arasına verilir (epigastrik damarlara dikkat).'], en: ['Patient supine; for a midline incision it is done on both sides.', 'Identify the rectus muscle at the level of the umbilicus.', 'Place a linear probe transversely; rectus abdominis and the posterior rectus sheath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given between the rectus muscle and the posterior sheath (beware the epigastric vessels).'] },
     eff: { hi: range('T9', 'T11'), area: AR({ bil: 1, a0: -28, a1: 0.5 }),
@@ -592,7 +607,7 @@ var BLK = {
   ql2: {
     t: { tr: 'QL2 (posterior kuadratus lumborum) – prob yerleşimi', en: 'QL2 (posterior quadratus lumborum) – probe placement' },
     pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075, th: -135, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
-    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }],
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' } }],
     steps: { tr: ['Hasta lateral dekübitusta, blok tarafı üstte.', 'İliak krista ile 12. kosta arasında posterior aksiller hat belirlenir.', 'Konveks prob transvers konur; QL kası, latissimus dorsi ve torakolomber fasya görülür.', 'İğne in-plane anteriordan posteriora; lokal anestezik QL\'nin arka yüzüne, QL ile latissimus/ESK arasındaki torakolomber fasya katmanına verilir.'], en: ['Patient in lateral decubitus, block side up.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely; QL, latissimus dorsi and the thoracolumbar fascia are seen.', 'Needle in-plane anterior to posterior; local anaesthetic is given on the posterior surface of QL, in the thoracolumbar fascia layer between QL and latissimus/ESM.'] },
     eff: { flat: 1, area: AR({ a0: -150, a1: 0, y0: 0.9, y1: 1.16, d0: -150, d1: -45, w: 0.6 }),
       d: { tr: 'Fasya bloğudur: lokal anestezik QL\'nin arka yüzü boyunca torakolomber fasyada açılır. Etki ipsilateral anterolateral karın duvarındadır (yaklaşık T7–L1, değişken); gönüllü dermatom verisi sınırlıdır.', en: 'A fascial plane block: local anaesthetic opens along the posterior surface of QL in the thoracolumbar fascia. The effect is on the ipsilateral anterolateral abdominal wall (about T7–L1, variable); volunteer dermatome data are limited.' },
@@ -623,10 +638,10 @@ var BLK = {
   },
   ii: {
     t: { tr: 'İlioinguinal / iliohipogastrik blok – prob yerleşimi', en: 'Ilioinguinal / iliohypogastric block – probe placement' },
-    pose: 'supine', y: 0.97, th: -48, ax: 'tr', nd: 1, side: -1, cam: [-0.4, 0.85, 0.4],
+    pose: 'supine', y: 0.974, th: -48, ax: 'line', axTo: [1.03, 0], nd: 1, side: -1, cam: [-0.4, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
-    curves: [{ pts: [['s', 0.965, -55], ['s', 1.0, -28], ['s', 1.03, 0]], n: { tr: 'SİAS–umbilikus hattı', en: 'ASIS–umbilicus line' }, c: 0xffffff, at: 1 }],
-    steps: { tr: ['Hasta sırtüstü.', 'SİAS ile umbilikus arasındaki hat belirlenir.', 'Lineer prob bu hatta, SİAS\'in hemen medialinde konur; üç kas katmanı ve iç oblik ile transversus arasındaki iki sinir görülür.', 'İğne in-plane medialden laterale; lokal anestezik iç oblik ile transversus abdominis arasına, sinirlerin çevresine verilir.'], en: ['Patient supine.', 'Identify the line between the ASIS and the umbilicus.', 'Place a linear probe on this line just medial to the ASIS; three muscle layers and the two nerves between internal oblique and transversus are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given between internal oblique and transversus abdominis around the nerves.'] },
+    curves: [{ pts: [['s', 0.965, -55], ['s', 1.0, -28], ['s', 1.03, 0]], n: { tr: 'SİAS–umbilikus hattı', en: 'ASIS–umbilicus line' }, at: 1 }],
+    steps: { tr: ['Hasta sırtüstü.', 'SİAS ile umbilikus arasındaki hat belirlenir.', 'Lineer prob uzun ekseni bu hat boyunca olacak şekilde SİAS\'in hemen medialine konur; üç kas katmanı ve iç oblik ile transversus arasındaki iki sinir görülür.', 'İğne in-plane medialden laterale; lokal anestezik iç oblik ile transversus abdominis arasına, sinirlerin çevresine verilir.'], en: ['Patient supine.', 'Identify the line between the ASIS and the umbilicus.', 'Place a linear probe just medial to the ASIS with its long axis along this line; three muscle layers and the two nerves between internal oblique and transversus are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given between internal oblique and transversus abdominis around the nerves.'] },
     eff: { hi: ['T12', 'L1'], area: AR({ a0: -75, a1: 0, y0: 0.86, y1: 0.99, limb: function (p, pt) { return pt.leg === 'thigh' && pt.side === -1 && p.x > -0.09 && p.z > -0.02 && p.y > 0.78 ? 0.6 : 0; } }),
       d: { tr: 'İliohipogastrik (suprapubik bölge) ve ilioinguinal (kasık, uyluğun üst-iç yüzü, genital bölge) sinirlerinin alanı; T12–L1.', en: 'The territory of the iliohypogastric (suprapubic area) and ilioinguinal (groin, upper medial thigh, genital area) nerves; T12–L1.' },
       m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
@@ -641,7 +656,7 @@ var BLK = {
     eff: { flat: 1, area: AR({ bil: 1, a0: -180.5, a1: -140, y0: 1.06, y1: 1.165 }),
       d: { tr: 'Hedef torakolomber sinirlerin dorsal dallarıdır: anestezi alanı enjeksiyon yerinin çevresinde, kraniale ortalama 6,5 cm ve kaudale 3,9 cm uzanır ve orta hattı kapsar (iki taraflı).', en: 'The target is the dorsal rami of the thoracolumbar nerves: the anaesthetic area surrounds the injection site, extends on average 6.5 cm cranially and 3.9 cm caudally and covers the midline (bilateral).' },
       m: { tr: 'Motor etki: paraspinal kaslar (dorsal dallar).', en: 'Motor effect: paraspinal muscles (dorsal rami).' } },
-    s: ['hand15']
+    s: ['hand15', 'ahisk17']
   },
   epidural: {
     t: { tr: 'Lomber epidural – prob yerleşimi', en: 'Lumbar epidural – probe placement' },
@@ -652,7 +667,7 @@ var BLK = {
     eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T10', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5 }),
       d: { tr: 'Etki iki taraflı segmenter banttır; yayılım enjeksiyon seviyesi, hacim ve hasta özelliklerine bağlıdır. Şekilde doğum analjezisi için tipik hedef olan T10–L1 gösterilmiştir.', en: 'The effect is a bilateral segmental band; spread depends on the injection level, volume and patient factors. The figure shows T10–L1, the typical target for labour analgesia.' },
       m: { tr: 'Motor etki: konsantrasyona bağlı; düşük konsantrasyonda bacak gücü büyük ölçüde korunur.', en: 'Motor effect: concentration dependent; at low concentration leg strength is largely preserved.' } },
-    s: ['lee']
+    s: ['karmak09', 'chin11r']
   },
   spinal: {
     t: { tr: 'Spinal anestezi – prob yerleşimi', en: 'Spinal anaesthesia – probe placement' },
@@ -663,7 +678,7 @@ var BLK = {
     eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T4', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5, limb: function (p, pt) { return pt.leg ? 1 : 0; } }),
       d: { tr: 'İki taraflı duyu ve motor blok: alt gövde ve iki bacak. Şekilde sezaryen için önerilen T4 üst seviyesi gösterilmiştir; seviye ilaç dozu, barisite ve pozisyona bağlıdır.', en: 'Bilateral sensory and motor block: lower trunk and both legs. The figure shows the T4 upper level recommended for caesarean section; the level depends on dose, baricity and position.' },
       m: { tr: 'Motor etki: iki bacakta tam veya kısmi motor blok (L2–S1).', en: 'Motor effect: complete or partial motor block of both legs (L2–S1).' } },
-    s: ['hoyle']
+    s: ['broad00', 'chin11', 'hoyle']
   },
   isb: {
     t: { tr: 'İnterskalen blok – prob yerleşimi', en: 'Interscalene block – probe placement' },
@@ -677,9 +692,9 @@ var BLK = {
   },
   scb: {
     t: { tr: 'Supraklaviküler blok – prob yerleşimi', en: 'Supraclavicular block – probe placement' },
-    pose: 'supine', y: 1.462, th: -42, ax: 'tr', nd: 1, side: -1, peri: 1, cam: [-0.6, 0.7, 0.5],
+    pose: 'supine', y: 1.462, th: -42, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.6, 0.7, 0.5],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta 1/3', en: 'Mid-clavicle' } }],
-    steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Klavikula orta 1/3\'ünün hemen üstünde supraklaviküler fossa belirlenir.', 'Lineer prob klavikulaya paralel konur; subklavyen arterin lateralinde pleksus "üzüm salkımı", altında birinci kaburga ve plevra görülür.', 'İğne in-plane lateralden mediale; lokal anestezik "köşe cebe" (arter–kaburga birleşimi) ve pleksusun çevresine verilir.'], en: ['Patient supine, head turned away.', 'Identify the supraclavicular fossa just above the middle third of the clavicle.', 'Place a linear probe parallel to the clavicle; the plexus "bunch of grapes" lateral to the subclavian artery, the first rib and pleura beneath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given into the "corner pocket" (artery–rib junction) and around the plexus.'] },
+    steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Klavikula orta 1/3\'ünün hemen üstünde supraklaviküler fossa belirlenir.', 'Lineer prob klavikulaya paralel konur; subklavyen arterin lateralinde pleksus "üzüm salkımı", altında birinci kaburga ve plevra görülür.', 'İğne in-plane lateralden mediale; lokal anestezik önce "köşe cebe" (arter–birinci kaburga birleşimi), sonra pleksus kümesinin içine verilir.'], en: ['Patient supine, head turned away.', 'Identify the supraclavicular fossa just above the middle third of the clavicle.', 'Place a linear probe parallel to the clavicle; the plexus "bunch of grapes" lateral to the subclavian artery, the first rib and pleura beneath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given first into the "corner pocket" (artery–first rib junction), then into the plexus cluster.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.05, 1.0, -60, 180, 1], ['arm', 0.05, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1], ['arm', -0.3, 0.05, -180, 180, 0.5]]),
       d: { tr: 'Gövdeler/bölümler düzeyinde bloktur: kol, önkol ve el (C5–T1) koyu; omuz değişkendir, kolun iç üst yüzü (interkostobrakiyal, T2) korunur (açık).', en: 'A block at the trunk/division level: arm, forearm and hand (C5–T1) dark; the shoulder is variable and the upper medial arm (intercostobrachial, T2) is spared (light).' },
       m: { tr: 'Motor etki: tüm kol. Arter–kaburga cebine posterolateral enjeksiyon diyafram tutulumunu azaltabilir; frenik blok riski sürer.', en: 'Motor effect: the whole arm. Posterolateral injection at the artery–rib pocket may reduce diaphragm involvement; the risk of phrenic block remains.' } },
@@ -687,19 +702,19 @@ var BLK = {
   },
   icb: {
     t: { tr: 'İnfraklaviküler blok – prob yerleşimi', en: 'Infraclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.40, th: -58, ax: 'sag', nd: -1, side: -1, peri: 1, cam: [-0.55, 0.75, 0.55],
+    pose: 'supine', armUp: -1, y: 1.40, th: -58, ax: 'sag', nd: 1, side: -1, peri: 1, cam: [-0.55, 0.75, 0.55],
     lm: [{ y: 1.43, th: -62, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.445, th: -30, n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Korakoidin medial ve kaudalinde deltopektoral oluk belirlenir.', 'Lineer prob parasagital konur; pektoral kasların altında aksiller arter ve çevresinde lateral, posterior ve medial kordlar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik arterin arkasına (saat 6 yönü) verilir ve kordları sarar.'], en: ['Patient supine, arm abducted 90°.', 'Identify the deltopectoral groove medial and caudal to the coracoid.', 'Place a linear probe parasagittally; the axillary artery beneath the pectoral muscles and the lateral, posterior and medial cords around it are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given behind the artery (6 o\'clock) and surrounds the cords.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
       d: { tr: 'Kordlar düzeyinde bloktur: kol (dirsek ve altı belirgin), önkol ve el (C5–T1) koyu. Kolun iç üst yüzü (interkostobrakiyal, T2) korunur. Aksiller sinir (posterior kord) omuzun ön ve arka eklemine katkı yapar.', en: 'A block at the cord level: arm (especially elbow and below), forearm and hand (C5–T1) dark. The upper medial arm (intercostobrachial, T2) is spared. The axillary nerve (posterior cord) contributes to the anterior and posterior shoulder joint.' },
       m: { tr: 'Motor etki: tüm kol; frenik sinir genellikle korunur.', en: 'Motor effect: the whole arm; the phrenic nerve is usually spared.' } },
-    s: ['tran17', 'dinge07', 'diwan22']
+    s: ['tran17', 'dinge07']
   },
   ccb: {
     t: { tr: 'Kostoklaviküler blok – prob yerleşimi', en: 'Costoclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.425, th: -36, ax: 'tr', nd: 1, side: -1, peri: 1, cam: [-0.5, 0.75, 0.6],
+    pose: 'supine', armUp: -1, y: 1.425, th: -36, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.5, 0.75, 0.6],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta noktası', en: 'Mid-point of the clavicle' } }],
-    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula orta noktasının hemen altı belirlenir.', 'Lineer prob klavikulaya paralel, hafif kraniale yönlendirilir; aksiller arterin lateralinde üç kord bir küme olarak görülür.', 'İğne in-plane lateralden mediale; lokal anestezik kord kümesinin ortasına verilir.'], en: ['Patient supine, arm abducted 90°.', 'Identify the area just below the mid-point of the clavicle.', 'Place a linear probe parallel to the clavicle, tilted slightly cranially; the three cords are seen as a cluster lateral to the axillary artery.', 'Needle in-plane lateral to medial; local anaesthetic is given into the centre of the cord cluster.'] },
+    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula orta noktasının hemen altı belirlenir.', 'Lineer prob klavikulaya paralel, hafif kraniale yönlendirilir; aksiller arterin lateralinde üç kord bir küme olarak görülür.', 'İğne in-plane lateralden mediale; lokal anestezik (yaklaşık 20 mL) kord kümesinin ortasına verilir.'], en: ['Patient supine, arm abducted 90°.', 'Identify the area just below the mid-point of the clavicle.', 'Place a linear probe parallel to the clavicle, tilted slightly cranially; the three cords are seen as a cluster lateral to the axillary artery.', 'Needle in-plane lateral to medial; local anaesthetic (about 20 mL) is given into the centre of the cord cluster.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
       d: { tr: 'Kostoklaviküler aralıkta kordlar aksiller arterin lateralinde, birbirine yakın ve tutarlı bir dizilimdedir; bu nedenle tek enjeksiyonla kol, önkol ve el (C5–T1) bloke olur. Kolun iç üst yüzü (T2) korunur.', en: 'In the costoclavicular space the cords lie clustered lateral to the axillary artery in a consistent arrangement, so a single injection blocks the arm, forearm and hand (C5–T1). The upper medial arm (T2) is spared.' },
       m: { tr: 'Motor etki: tüm kol.', en: 'Motor effect: the whole arm.' } },
@@ -707,17 +722,17 @@ var BLK = {
   },
   axb: {
     t: { tr: 'Aksiller brakiyal pleksus bloğu – prob yerleşimi', en: 'Axillary brachial plexus block – probe placement' },
-    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.14, -95], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
+    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.14, -95], ax: 'cross', nd: -1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
     lm: [{ at: ['l', 'arm', -1, 0.08, -60], n: { tr: 'Pektoralis majör alt kenarı', en: 'Lower border of pectoralis major' } }],
-    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda, dirsek fleksiyonda.', 'Aksillada pektoralis majörün alt kenarı belirlenir.', 'Lineer prob kolun uzun eksenine dik konur; aksiller arter çevresinde median, ulnar ve radyal sinirler, biseps–korakobrakiyalis arasında muskulokutanöz sinir görülür.', 'İğne in-plane; lokal anestezik her sinirin çevresine ayrı ayrı verilir (muskulokutanöz dahil).'], en: ['Patient supine, arm abducted 90°, elbow flexed.', 'Identify the lower border of pectoralis major in the axilla.', 'Place a linear probe across the long axis of the arm; the median, ulnar and radial nerves around the axillary artery and the musculocutaneous nerve between biceps and coracobrachialis are seen.', 'Needle in-plane; local anaesthetic is given around each nerve separately (including the musculocutaneous).'] },
+    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda, dirsek fleksiyonda.', 'Aksillada pektoralis majörün alt kenarı belirlenir.', 'Lineer prob kolun uzun eksenine dik konur; aksiller arter çevresinde median, ulnar ve radyal sinirler, biseps–korakobrakiyalis arasında muskulokutanöz sinir görülür.', 'İğne in-plane, biseps tarafından; lokal anestezik her sinirin çevresine ayrı ayrı verilir (muskulokutanöz dahil).'], en: ['Patient supine, arm abducted 90°, elbow flexed.', 'Identify the lower border of pectoralis major in the axilla.', 'Place a linear probe across the long axis of the arm; the median, ulnar and radial nerves around the axillary artery and the musculocutaneous nerve between biceps and coracobrachialis are seen.', 'Needle in-plane from the biceps side; local anaesthetic is given around each nerve separately (including the musculocutaneous).'] },
     eff: { hi: ['C6', 'C7', 'C8', 'T1'], area: LB(-1, [['fore', -0.1, 1.3, -180, 180, 1], ['arm', 0.35, 1.0, -180, 180, 0.5]]),
       d: { tr: 'Dirsek ve altı (önkol ve el, C6–T1) koyu; kol değişkendir (açık). Omuz bloke olmaz.', en: 'Elbow and below (forearm and hand, C6–T1) dark; the arm is variable (light). The shoulder is not blocked.' },
       m: { tr: 'Motor etki: önkol ve el; muskulokutanöz sinir ayrı verilmezse dirsek fleksiyonu korunabilir. Frenik sinir korunur.', en: 'Motor effect: forearm and hand; elbow flexion may be preserved if the musculocutaneous nerve is not blocked separately. The phrenic nerve is spared.' } },
-    s: ['lee']
+    s: ['gili19', 'lee']
   },
   ssn: {
     t: { tr: 'Supraskapular sinir bloğu (posterior) – prob yerleşimi', en: 'Suprascapular nerve block (posterior) – probe placement' },
-    pose: 'prone', y: 1.425, th: -150, ax: 'tr', nd: 1, side: -1, peri: 1, labTh: -140, cam: [-0.45, 0.8, -0.45],
+    pose: 'prone', y: 1.425, th: -150, ax: 'tr', nd: -1, side: -1, peri: 1, labTh: -140, cam: [-0.45, 0.8, -0.45],
     lm: [{ y: 1.445, th: -145, n: { tr: 'Spina skapula', en: 'Spine of scapula' } }, { y: 1.44, th: -110, n: { tr: 'Akromion', en: 'Acromion' } }],
     steps: { tr: ['Hasta oturur veya yüzüstü.', 'Spina skapulanın hemen üstünde supraspinöz fossa belirlenir.', 'Lineer prob spina skapulaya paralel konur; trapez, supraspinatus ve fossa tabanında supraskapular çentik ile arter görülür.', 'İğne in-plane medialden laterale; lokal anestezik supraspinatus altında, fossa tabanında sinirin çevresine verilir.'], en: ['Patient sitting or prone.', 'Identify the supraspinous fossa just above the spine of the scapula.', 'Place a linear probe parallel to the scapular spine; trapezius, supraspinatus, and the suprascapular notch with the artery at the floor of the fossa are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given beneath supraspinatus around the nerve at the floor of the fossa.'] },
     eff: { flat: 1, area: LB(-1, [['arm', -0.3, 0.12, 60, -150, 1]], function (p) { return p.x < -0.12 && p.y > 1.36 && p.y < 1.48 && p.z < 0.02 ? 0.6 : 0; }),
@@ -727,7 +742,7 @@ var BLK = {
   },
   ssna: {
     t: { tr: 'Anterior supraskapular blok – prob yerleşimi', en: 'Anterior suprascapular block – probe placement' },
-    pose: 'supine', y: 1.465, th: -58, ax: 'tr', nd: 1, side: -1, peri: 1, cam: [-0.65, 0.7, 0.4],
+    pose: 'supine', y: 1.465, th: -58, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.65, 0.7, 0.4],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Supraklaviküler fossada pleksusun lateral kenarı belirlenir.', 'Lineer prob klavikulaya paralel konur; supraskapular sinir pleksustan ayrılıp omohyoid altından laterale ilerlerken izlenir.', 'İğne in-plane lateralden mediale; lokal anestezik omohyoid altında supraskapular sinirin çevresine verilir.'], en: ['Patient supine, head turned away.', 'Identify the lateral edge of the plexus in the supraclavicular fossa.', 'Place a linear probe parallel to the clavicle; follow the suprascapular nerve as it leaves the plexus and runs laterally beneath omohyoid.', 'Needle in-plane lateral to medial; local anaesthetic is given around the suprascapular nerve beneath omohyoid.'] },
     eff: { flat: 1, area: LB(-1, [['arm', -0.3, 0.12, 60, -150, 1]], function (p) { return p.x < -0.12 && p.y > 1.36 && p.y < 1.48 && p.z < 0.02 ? 0.6 : 0; }),
@@ -737,7 +752,7 @@ var BLK = {
   },
   axn: {
     t: { tr: 'Aksiller sinir bloğu – prob yerleşimi', en: 'Axillary nerve block – probe placement' },
-    pose: 'prone', at: ['l', 'arm', -1, 0.18, 160], ax: 'long', nd: -1, side: -1, peri: 1, labTh: -120, cam: [-0.55, 0.75, -0.45],
+    pose: 'prone', at: ['l', 'arm', -1, 0.18, 160], ax: 'long', nd: 1, side: -1, peri: 1, labTh: -120, cam: [-0.55, 0.75, -0.45],
     lm: [{ at: ['l', 'arm', -1, 0.02, 120], n: { tr: 'Akromionun arka köşesi', en: 'Posterior corner of the acromion' } }],
     steps: { tr: ['Hasta oturur veya yüzüstü, kol yanda.', 'Humerus başının arkasında kuadrangüler aralık belirlenir.', 'Lineer prob humerusun uzun eksenine paralel (sagital) konur; deltoid, teres minör ve humerus boynunda posterior sirkumfleks humeral arter görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik arterin yanına, aksiller sinirin çevresine verilir.'], en: ['Patient sitting or prone, arm by the side.', 'Identify the quadrangular space behind the humeral head.', 'Place a linear probe parallel to the long axis of the humerus (sagittal); deltoid, teres minor and the posterior circumflex humeral artery at the humeral neck are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given next to the artery around the axillary nerve.'] },
     eff: { hi: ['C5'], area: LB(-1, [['arm', -0.1, 0.5, 30, 160, 1]]),
@@ -749,7 +764,7 @@ var BLK = {
     t: { tr: 'Klavipektoral fasya bloğu – prob yerleşimi', en: 'Clavipectoral fascia block – probe placement' },
     pose: 'supine', y: 1.438, th: -30, ax: 'sag', nd: -1, side: -1, cam: [-0.4, 0.8, 0.55],
     lm: [{ y: 1.448, th: -12, n: { tr: 'Klavikula (medial)', en: 'Clavicle (medial)' } }, { y: 1.445, th: -50, n: { tr: 'Klavikula (lateral)', en: 'Clavicle (lateral)' } }],
-    curves: [{ pts: [['s', 1.45, -5], ['s', 1.448, -25], ['s', 1.445, -45], ['s', 1.448, -62]], n: { tr: 'Klavikula', en: 'Clavicle' }, c: 0xffffff }],
+    curves: [{ pts: [['s', 1.45, -5], ['s', 1.448, -25], ['s', 1.445, -45], ['s', 1.448, -62]], n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü.', 'Kırık hattının medial ve lateralinde klavikula belirlenir.', 'Lineer prob klavikulaya dik (sagital) konur; klavikula, üstünde klavipektoral fasya ve kas yapışmaları görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik fasya ile klavikula arasına, medial ve lateral iki noktaya verilir.'], en: ['Patient supine.', 'Identify the clavicle medial and lateral to the fracture line.', 'Place a linear probe perpendicular to the clavicle (sagittal); the clavicle with the clavipectoral fascia and muscle attachments over it are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given between the fascia and the clavicle at medial and lateral points.'] },
     eff: { flat: 1, area: function (p, pt) { return pt.trunk && p.x < -0.01 && p.x > -0.19 && p.y > 1.41 && p.y < 1.47 && p.z > 0 ? 1 : 0; },
       d: { tr: 'Fasya bloğudur: kadavra çalışmasında boya deltoid, pektoralis majör ve trapezde, klavikula periostunun ağırlıkla ön-üst yüzünde görülmüştür; derin plan (subklavius, pektoralis minör) boyanmamıştır. Kırık bu dağılımı değiştirmemiştir.', en: 'A fascial plane block: in a cadaver study dye was seen in deltoid, pectoralis major and trapezius, mainly over the anterosuperior clavicular periosteum; the deep plane (subclavius, pectoralis minor) was not stained. A fracture did not change this distribution.' },
@@ -760,31 +775,31 @@ var BLK = {
     t: { tr: 'Stellat ganglion bloğu – prob yerleşimi', en: 'Stellate ganglion block – probe placement' },
     pose: 'supine', at: ['l', 'neck', -1, 0.18, 40], ax: 'cross', nd: 1, side: -1, cam: [-0.6, 0.65, 0.6],
     lm: [{ at: ['l', 'neck', -1, 0.12, 0], n: { tr: 'Krikoid (C6)', en: 'Cricoid (C6)' } }],
-    steps: { tr: ['Hasta sırtüstü, boyun hafif ekstansiyonda.', 'C6 düzeyinde (krikoid) karotis arter ve C6 transvers çıkıntısı (Chassaignac) belirlenir.', 'Lineer prob transvers konur; karotis, tiroid, longus kolli ve prevertebral fasya görülür.', 'İğne in-plane lateralden mediale; uç prevertebral fasyanın altına, longus kollinin önüne yerleştirilir; küçük hacim kaudale C7–T1\'e yayılır.'], en: ['Patient supine, neck slightly extended.', 'At C6 (cricoid) identify the carotid artery and the C6 transverse process (Chassaignac).', 'Place a linear probe transversely; carotid, thyroid, longus colli and prevertebral fascia are seen.', 'Needle in-plane lateral to medial; the tip lies beneath the prevertebral fascia, anterior to longus colli; a small volume spreads caudally to C7–T1.'] },
+    steps: { tr: ['Hasta sırtüstü, baş hafif karşıya, boyun hafif ekstansiyonda.', 'C6 düzeyinde (krikoid) karotis, İJV, tiroid ve C6 ön tüberkülü (Chassaignac) belirlenir; vertebral ve inferior tiroid arter Doppler ile kontrol edilir.', 'Lineer prob transvers konur; tiroid medialde ve yüzeyde, karotis lateralinde; longus colli ve prevertebral fasya derinde görülür.', 'İğne in-plane lateralden mediale, İJV ve karotisin arkasından; uç prevertebral fasyanın altına, longus colli önüne. 5 mL kaudale C4–T1\'e yayılır ve C7–T1\'de, 1. kaburga boynu önündeki stellat gangliona ulaşır.'], en: ['Patient supine, head turned slightly away, neck slightly extended.', 'At C6 (cricoid) identify the carotid, IJV, thyroid and the C6 anterior (Chassaignac) tubercle; check the vertebral and inferior thyroid arteries with Doppler.', 'Place a linear probe transversely; the thyroid is medial and superficial, the carotid lateral to it; longus colli and the prevertebral fascia lie deep.', 'Needle in-plane lateral to medial, behind the IJV and carotid; the tip lies beneath the prevertebral fascia, anterior to longus colli. 5 mL spreads caudally from C4 to T1 and reaches the stellate ganglion at C7–T1, in front of the neck of the 1st rib.'] },
     eff: { flat: 1, area: function (p, pt) { if (pt.arm && pt.side === -1) return 0.45; return !pt.trunk && !pt.arm && !pt.leg && p.x < 0.0 && p.y > 1.46 ? 0.9 : 0; },
       d: { tr: 'Duyu bloğu değil sempatik bloktur: aynı taraf baş, boyun ve kolun sempatik innervasyonu. Başarı belirtisi Horner sendromu ve kolda ısınmadır. Gösterilen alan sempatik etki bölgesidir.', en: 'Not a sensory block but a sympathetic block: sympathetic supply of the ipsilateral head, neck and arm. Signs of success are Horner syndrome and warming of the arm. The area shown is the region of sympathetic effect.' },
       m: { tr: 'Motor etki: yoktur. Rekürren laringeal sinir tutulumu (ses kısıklığı) görülebilir.', en: 'Motor effect: none. Recurrent laryngeal nerve involvement (hoarseness) may occur.' } },
-    s: ['narouze14']
+    s: ['gofeld09', 'narouze14', 'bhatia12', 'siegent12', 'samrid24']
   },
   fam: {
     t: { tr: 'Önkol ortası blokları – prob yerleşimi', en: 'Mid-forearm blocks – probe placement' },
-    pose: 'supine', armUp: -1, at: ['l', 'fore', -1, 0.5, 0], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.4, 0.85, 0.3],
+    pose: 'supine', armUp: -1, at: ['l', 'fore', -1, 0.5, 0], ax: 'cross', nd: -1, side: -1, peri: 1, cam: [-0.4, 0.85, 0.3],
     lm: [{ at: ['l', 'fore', -1, 0.5, 70], n: { tr: 'Radyal sinir (yüzeyel dal)', en: 'Radial nerve (superficial branch)' } }, { at: ['l', 'fore', -1, 0.5, -70], n: { tr: 'Ulnar sinir', en: 'Ulnar nerve' } }],
     steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda, avuç yukarı.', 'Önkol ortasında median (orta), ulnar (ulnar arter yanında) ve radyal sinir (radyal arter lateralinde) belirlenir.', 'Lineer prob önkola transvers konur; her sinir kısa eksende görülür.', 'İğne in-plane; lokal anestezik her sinirin çevresine ayrı verilir.'], en: ['Patient supine, arm abducted, palm up.', 'At mid-forearm identify the median (central), ulnar (beside the ulnar artery) and radial (lateral to the radial artery) nerves.', 'Place a linear probe transversely on the forearm; each nerve is seen in short axis.', 'Needle in-plane; local anaesthetic is given around each nerve separately.'] },
     eff: { hi: ['C6', 'C7', 'C8'], area: LB(-1, [['fore', 0.7, 1.4, -180, 180, 1], ['fore', 0.5, 0.7, -180, 180, 0.5]]),
       d: { tr: 'El ve el bileği: median (avuç radyal yarısı), ulnar (ulnar kenar) ve radyal sinir (el sırtı radyal yarısı) alanları (C6–C8).', en: 'Hand and wrist: the median (radial palm), ulnar (ulnar border) and radial (radial dorsum) nerve territories (C6–C8).' },
       m: { tr: 'Motor etki: el intrensek kasları ve parmak fleksörlerinin bir kısmı; dirsek ve omuz korunur.', en: 'Motor effect: intrinsic hand muscles and part of the finger flexors; elbow and shoulder are preserved.' } },
-    s: ['lee']
+    s: ['bao18', 'lee']
   },
   uas: {
     t: { tr: 'Kolda seçici sinir blokları – prob yerleşimi', en: 'Selective nerve blocks in the upper arm – probe placement' },
     pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.45, -80], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
     lm: [{ at: ['l', 'arm', -1, 0.45, -40], n: { tr: 'Brakiyal arter', en: 'Brachial artery' } }],
-    steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda.', 'Kolun orta–üst 1/3\'ünde brakiyal arter belirlenir.', 'Lineer prob kola transvers konur; arterin yanında median, medialinde ulnar, humerusun arkasında radyal sinir izlenir.', 'İğne in-plane; gereken sinirlerin çevresine ayrı ayrı lokal anestezik verilir.'], en: ['Patient supine, arm abducted.', 'Identify the brachial artery at the junction of the middle and upper thirds of the arm.', 'Place a linear probe transversely on the arm; follow the median nerve beside the artery, the ulnar nerve medially and the radial nerve behind the humerus.', 'Needle in-plane; local anaesthetic is given around each required nerve separately.'] },
+    steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda.', 'Kolun orta–üst 1/3\'ünde brakiyal arter belirlenir.', 'Lineer prob kola transvers konur; arterin yanında median, medialinde ulnar sinir izlenir. Radyal ve muskulokutanöz sinir biraz daha distalde, kolun orta–alt 1/3\'ünde bulunur.', 'İğne in-plane; gereken sinirlerin çevresine ayrı ayrı lokal anestezik verilir.'], en: ['Patient supine, arm abducted.', 'Identify the brachial artery at the junction of the middle and upper thirds of the arm.', 'Place a linear probe transversely on the arm; follow the median nerve beside the artery and the ulnar nerve medially. The radial and musculocutaneous nerves are found a little more distally, at the middle–lower third of the arm.', 'Needle in-plane; local anaesthetic is given around each required nerve separately.'] },
     eff: { hi: ['C6', 'C7', 'C8'], area: LB(-1, [['fore', -0.1, 1.4, -180, 180, 1]]),
       d: { tr: 'Önkol ve el: seçilen sinirlere göre median, ulnar ve radyal alanlar (C6–C8). Muskulokutanöz sinir ayrı bloke edilmezse önkolun lateral derisi korunur.', en: 'Forearm and hand: median, ulnar and radial territories according to the nerves chosen (C6–C8). The lateral forearm skin is spared unless the musculocutaneous nerve is blocked separately.' },
       m: { tr: 'Motor etki: seçilen sinirlerin kasları; omuz ve frenik sinir korunur.', en: 'Motor effect: the muscles of the chosen nerves; the shoulder and phrenic nerve are spared.' } },
-    s: ['lee']
+    s: ['zhu18', 'lee']
   },
   fib: {
     t: { tr: 'Fasya iliaka bloğu (infrainguinal) – prob yerleşimi', en: 'Fascia iliaca block (infra-inguinal) – probe placement' },
@@ -800,7 +815,7 @@ var BLK = {
     t: { tr: 'Fasya iliaka bloğu (suprainguinal) – prob yerleşimi', en: 'Fascia iliaca block (supra-inguinal) – probe placement' },
     pose: 'supine', y: 0.945, th: -48, ax: 'sag', nd: -1, side: -1, cam: [-0.45, 0.8, 0.45],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }],
-    curves: [{ pts: [['s', 0.965, -55], ['s', 0.93, -38], ['s', 0.90, -20]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }],
+    curves: [{ pts: [['s', 0.965, -55], ['s', 0.93, -38], ['s', 0.90, -20]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, at: 1 }],
     steps: { tr: ['Hasta sırtüstü.', 'SİAS\'in medialinde inguinal ligaman belirlenir.', 'Lineer prob sagital oblik konur; "papyon" görüntüsü: internal oblik ve sartoriusun birleşimi, altında fasya iliaka ve iliak kas.', 'İğne in-plane kaudalden kraniale; lokal anestezik fasya iliaka altına verilir ve kraniale, psoas çevresine yayılır.'], en: ['Patient supine.', 'Identify the inguinal ligament medial to the ASIS.', 'Place a linear probe sagittally oblique; "bow-tie" view: internal oblique meeting sartorius, with the fascia iliaca and iliacus beneath.', 'Needle in-plane caudal to cranial; local anaesthetic is given beneath the fascia iliaca and spreads cranially around psoas.'] },
     eff: { hi: ['L2', 'L3'], area: LB(-1, [['thigh', 0.05, 0.85, -110, 150, 1], ['leg', 0, 0.9, -160, -40, 0.4]]),
       d: { tr: 'Gönüllülerde suprainguinal yaklaşım %80 olguda uyluğun ön, medial ve lateral yüzünde tam duyu bloğu sağlamış; MRG\'de lokal anestezik 10 olgunun 8\'inde obturator sinir lokalizasyonuna ve kraniale psoas çevresine yayılmıştır. Safen alanı değişkendir (açık).', en: 'In volunteers the supra-inguinal approach produced complete sensory block of the anterior, medial and lateral thigh in 80%; on MRI local anaesthetic reached the obturator nerve location in 8 of 10 and spread cranially around psoas. The saphenous territory is variable (light).' },
@@ -829,8 +844,8 @@ var BLK = {
   },
   pasc: {
     t: { tr: 'Parasartoryal kompartman (PASC) bloğu – prob yerleşimi', en: 'Para-sartorial compartments (PASC) block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.45, -35], ax: 'cross', nd: 1, nd2: [0.03, 0.006], side: -1, cam: [-0.35, 0.8, 0.5],
-    lm: [{ at: ['l', 'thigh', -1, 0.45, -5], n: { tr: 'Sartorius (üstünde İFKS)', en: 'Sartorius (IFCN above it)' } }, { at: ['l', 'thigh', -1, 0.43, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.30, -35], ax: 'cross', nd: 1, nd2: [0.03, 0.006], side: -1, cam: [-0.35, 0.8, 0.5],
+    lm: [{ at: ['l', 'thigh', -1, 0.30, -5], n: { tr: 'Sartorius (üstünde İFKS)', en: 'Sartorius (IFCN above it)' } }, { at: ['l', 'thigh', -1, 0.28, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Prob uyluk medialinde, SİAS ile patella tabanının orta noktasına (femoral üçgenin apeksi) transvers konur; medialde adduktör longus, lateralde sartorius görülür.', 'Prob, intermedier femoral kutanöz sinir sartoriusun superolateralinde fasya lata katlantısında görülene dek kraniale kaydırılır.', 'İğne in-plane lateralden mediale tek girişle: önce femoral arterin lateraline (intrakanaler, ≤10 mL), geri çekilip sartorius altına (subsartoryal, 10 mL), son olarak sartoriusun üstüne (suprasartoryal, 10 mL).'], en: ['Patient supine, thigh slightly externally rotated.', 'Place the probe transversely on the medial thigh at the midpoint between the ASIS and the base of the patella (apex of the femoral triangle); adductor longus lies medially and sartorius laterally.', 'Slide the probe cranially until the intermediate femoral cutaneous nerve appears superolateral to sartorius in a duplicature of the fascia lata.', 'Needle in-plane lateral to medial through one entry: first lateral to the femoral artery (intracanalar, ≤10 mL), withdraw beneath sartorius (subsartorial, 10 mL), finally above sartorius (suprasartorial, 10 mL).'] },
     eff: { hi: ['L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.45, 1.05, -120, 40, 1], ['leg', 0, 0.95, -170, -40, 1]]),
       d: { tr: 'Diz ön yüzü: üst üçte bir intermedier femoral kutanöz sinir, orta üçte bir medial femoral kutanöz sinir ve vastus medialise giden sinir, alt üçte bir safen sinir (infrapatellar dal). Bacağın medial yüzü safen sinirden. Diz arka kapsülü kapsanmaz.', en: 'The anterior knee: upper third the intermediate femoral cutaneous nerve, middle third the medial femoral cutaneous nerve and the nerve to vastus medialis, lower third the saphenous nerve (infrapatellar branch). The medial leg is from the saphenous nerve. The posterior capsule is not covered.' },
@@ -848,14 +863,14 @@ var BLK = {
     s: ['tran18']
   },
   saphen: {
-    t: { tr: 'Safen sinir bloğu – prob yerleşimi', en: 'Saphenous nerve block – probe placement' },
-    pose: 'supine', at: ['l', 'leg', -1, 0.12, -75], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.3, 0.8, 0.5],
-    lm: [{ at: ['l', 'leg', -1, 0.1, -110], n: { tr: 'Büyük safen ven', en: 'Great saphenous vein' } }, { at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }],
-    steps: { tr: ['Hasta sırtüstü.', 'Dizin hemen altında, tibianın medial yüzünde büyük safen ven belirlenir.', 'Lineer prob transvers konur; venin yanında safen sinir izlenir.', 'İğne in-plane; lokal anestezik venin çevresine, sinirin yanına verilir.'], en: ['Patient supine.', 'Identify the great saphenous vein just below the knee on the medial tibia.', 'Place a linear probe transversely; the saphenous nerve is followed next to the vein.', 'Needle in-plane; local anaesthetic is given around the vein next to the nerve.'] },
+    t: { tr: 'Safen sinir bloğu (distal uyluk) – prob yerleşimi', en: 'Saphenous nerve block (distal thigh) – probe placement' },
+    pose: 'supine', at: ['l', 'thigh', -1, 0.76, -80], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.3, 0.8, 0.5],
+    lm: [{ at: ['l', 'thigh', -1, 0.76, -50], n: { tr: 'Sartorius', en: 'Sartorius' } }, { at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }],
+    steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Uyluğun distal kısmında, adduktör kanalın distalinde ve dizin yaklaşık 10–13 cm proksimalinde uyluk medialinde sartorius belirlenir.', 'Lineer prob transvers konur; sartorius altında safen sinir ve yanında inen genikülar arter görülür.', 'İğne in-plane lateralden mediale; lokal anestezik sartorius altında sinirin çevresine verilir.'], en: ['Patient supine, thigh slightly externally rotated.', 'On the medial distal thigh, distal to the adductor canal and about 10–13 cm proximal to the knee, identify sartorius.', 'Place a linear probe transversely; the saphenous nerve lies under sartorius with the descending genicular artery beside it.', 'Needle in-plane lateral to medial; local anaesthetic is given under sartorius around the nerve.'] },
     eff: { hi: ['L4'], area: LB(-1, [['leg', 0.1, 1.05, -160, -40, 1]]),
       d: { tr: 'Bacağın ve ayak bileğinin medial yüzü (safen sinir, L4). Ayak bileği bloğunun parçası olarak da kullanılır.', en: 'The medial leg and ankle (saphenous nerve, L4). It is also used as part of an ankle block.' },
       m: { tr: 'Motor etki: yoktur (saf duyu siniri).', en: 'Motor effect: none (purely sensory nerve).' } },
-    s: ['delbos19']
+    s: ['manick09']
   },
   pop: {
     t: { tr: 'Popliteal siyatik blok – prob yerleşimi', en: 'Popliteal sciatic block – probe placement' },
@@ -918,8 +933,8 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-lb.d{background:rgba(11,110,127,.9);border-color:#7fd3df}.a3d-lb.m{background:#a33;border-color:#f99}' +
   '.a3d-tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #26333a}.a3d-tb button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#eef3f5;font-size:14px}.a3d-tb button[aria-pressed=true]{background:#0B6E7F;border-color:#7fd3df}' +
   '.a3d-in{flex:1;overflow:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 16px)}.a3d-in h3{margin:14px 0 4px;font-size:15px;color:#9fe0ea}.a3d-in p{margin:0 0 6px}.a3d-in ol{margin:4px 0;padding-left:22px}.a3d-in li.on{color:#ffe680;font-weight:600}' +
-  '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
-  '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}.a3d-sp{display:flex;flex:0 0 52vh;min-height:0}.a3d-sp>.a3d-cv{flex:1 1 auto;min-width:0}.a3d-us{flex:0 0 40%;background:#000;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26333a;overflow:hidden}.a3d-us[hidden]{display:none}.a3d-sp>.a3d-cv{overflow:hidden}.a3d-us .fig{margin:0;padding:0;border:0;border-radius:0;background:#000}.a3d-us .ft{margin:4px 8px;font-size:13px;color:#cfe6ea}.a3d-us .ft::after{content:none!important}.a3d-us svg{cursor:default!important;pointer-events:none}.a3d-us .fc{display:none}.a3d-us svg{width:100%;height:auto;display:block}.a3d-us .us-n{margin:2px 8px 6px;font-size:12px;color:#9fb3ba}@media (max-width:700px){.a3d-sp.has-us{flex-direction:column;flex-basis:70vh}.a3d-us{flex:0 0 auto;max-height:30vh;border-left:0;border-top:1px solid #26333a}.a3d-us .us-n{display:none}.a3d-sp.has-us .a3d-cap{font-size:13px;line-height:1.35;max-height:4.2em;overflow:hidden}}';
+  '.a3d-in .src{font-size:13px;color:#a9b8bf}.a3d-srcbox{background:#14222a;border:1px solid #35505a;border-radius:10px;padding:2px 12px 6px;margin:0 0 10px}.a3d-srcbox h3{margin-top:8px}.a3d-srcbox li{margin:0 0 6px}.a3d-in .src a{color:#9fe0ea}.a3d-cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,20,24,.85);border-radius:8px;padding:6px 10px;font-size:14px;pointer-events:none}' +
+  '.a3d-err{padding:24px}@media (prefers-reduced-motion:reduce){.a3d-lb{transition:none}}.a3d-sp{display:flex;flex:0 0 52vh;min-height:0}.a3d-sp>.a3d-cv{flex:1 1 auto;min-width:0}.a3d-us{flex:0 0 40%;background:#000;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26333a;overflow:hidden}.a3d-us[hidden]{display:none}.a3d-sp>.a3d-cv{overflow:hidden}.a3d-us .fig{margin:0;padding:0;border:0;border-radius:0;background:#000}.a3d-us .ft{margin:4px 8px;font-size:13px;color:#cfe6ea}.a3d-us .ft::after{content:none!important}.a3d-us svg{cursor:default!important;pointer-events:none}.a3d-us .fc{display:none}.a3d-us svg{width:100%;height:auto;display:block}.a3d-us .us-n{margin:2px 8px 6px;font-size:12px;color:#9fb3ba}@media (max-width:700px){.a3d-ov{overflow-y:auto;-webkit-overflow-scrolling:touch}.a3d-ov>*{flex-shrink:0}.a3d-in{flex:0 0 auto;overflow:visible;min-height:45vh}.a3d-sp.has-us{flex-direction:column;flex-basis:70vh}.a3d-us{flex:0 0 auto;max-height:30vh;border-left:0;border-top:1px solid #26333a}.a3d-us .us-n{display:none}.a3d-sp.has-us .a3d-cap{font-size:13px;line-height:1.35;max-height:4.2em;overflow:hidden}}';
 
 var ST = null; // açık görüntüleyici durumu
 
@@ -971,14 +986,50 @@ export function close() {
   s.ov.remove(); document.body.style.overflow = '';
 }
 
+/* ---------- Renk ve malzeme standardı (tüm 3B modeller; docs/ANATOMI-3B.md "Renk ve malzeme standardı") ----------
+   Sinir sarı, arter kırmızı, ven mavi, LA yeşil, fasya beyaz-gri, kemik fildişi, kas kırmızı-kahve.
+   Malzeme dokuya göre: pürüzlülük (roughness) dokudan gelir, metal yok; parlama (emissive) yalnız LA'da. */
+export var PAL = {
+  skin: 0xe7c3a6, fat: 0xf0cf7a, fascia: 0xf4f4f0, apon: 0xf3eee4, ligament: 0xd9d2bd, pleura: 0xe7b3b3,
+  muscle: 0xa8413a, bone: 0xf2ead8, disc: 0x9fc3d6, nerve: 0xf1c40f, cord: 0xf3e6a0, artery: 0xc0392b, vein: 0x3867c8,
+  csf: 0x6fb7e0, la: 0x3fd07a, laGlow: 0x0d5a2a, incision: 0xb3121f, surface: 0x9fe0ea, mark: 0xfffaf0, target: 0x19c9e0
+};
+var ROUGH = {}; [['skin', 0.75], ['fat', 0.8], ['fascia', 0.5], ['apon', 0.45], ['ligament', 0.55], ['pleura', 0.45], ['muscle', 0.7], ['bone', 0.55], ['disc', 0.4],
+  ['nerve', 0.4], ['cord', 0.45], ['artery', 0.35], ['vein', 0.35], ['csf', 0.3], ['la', 0.4], ['incision', 0.4], ['surface', 0.45], ['mark', 0.45]].forEach(function (a) { ROUGH[PAL[a[0]]] = a[1]; });
+/* tek malzeme fabrikası: col PAL rengi ya da (kas tonları, organlar) özel renk; op < 1 ise yarı saydam */
+export function stdMat(col, op, o) {
+  o = o || {}; var tr = op != null && op < 1;
+  var m = new THREE.MeshStandardMaterial({ color: col, roughness: ROUGH[col] != null ? ROUGH[col] : 0.65, metalness: 0, transparent: tr, opacity: tr ? op : 1 });
+  if (col === PAL.la) m.emissive.setHex(PAL.laGlow);
+  for (var k in o) if (k === 'emissive') m.emissive.setHex(o[k]); else m[k] = o[k];
+  return m;
+}
+/* tek ışık düzeni */
+export function stdLights(scene) {
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.55));
+  var dl = new THREE.DirectionalLight(0xffffff, 1.35); dl.position.set(1, 2, 2); scene.add(dl);
+  var dl2 = new THREE.DirectionalLight(0xffffff, 0.55); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+}
+/* yüzey işaretinin dokusu adından: arter kırmızı, ven mavi, sinir sarı, kas kırmızı-kahve, yüzey hattı camgöbeği, kemik/bağ işareti fildişi-beyaz */
+export function lmKind(n) {
+  var s = (n && n.tr) || n || '';
+  if (/arter/i.test(s)) return 'artery';
+  if (/\bven\b/i.test(s)) return 'vein';
+  if (/sinir|genikülar/i.test(s)) return 'nerve';
+  if (/Sartorius|Sternokleidomastoid|Pektoralis/i.test(s)) return 'muscle';
+  if (/ligaman/i.test(s)) return 'ligament';
+  if (/^Umbilikus|^Aksilla|kıvrım|–umbilikus hattı|aksiller hat$|orta hat$/i.test(s)) return 'surface';
+  return 'mark';
+}
+function lmMat(kind) { return stdMat(PAL[kind], 1, kind === 'mark' || kind === 'ligament' ? { emissive: 0x2a2620 } : {}); }
+
 function build(S) {
   var spec = S.spec, cv = S.ov.querySelector('.a3d-cv');
   var R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   cv.appendChild(R.domElement); S.renderer = R;
   var scene = new THREE.Scene(); S.scene = scene;
   var cam = new THREE.PerspectiveCamera(32, 1, 0.05, 20);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.6)); var dl = new THREE.DirectionalLight(0xffffff, 1.4); dl.position.set(1, 2, 2); scene.add(dl);
-  var dl2 = new THREE.DirectionalLight(0xffffff, 0.6); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+  stdLights(scene);
 
   // gövde ve pozisyon grubu
   var root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
@@ -993,7 +1044,7 @@ function build(S) {
   }
   var eff = S.kind === 'b' ? (spec.eff || {}) : null; if (eff) { spec.hi = eff.hi || []; spec.em = eff.em || []; }
   (spec.hi || []).forEach(function (n) { hiSet[n] = 1; }); (spec.em || []).forEach(function (n) { emSet[n] = 1; });
-  var skin = new THREE.Color(0xe7c3a6), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, transparent: true, opacity: 1 });
+  var skin = new THREE.Color(PAL.skin), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, transparent: true, opacity: 1 });
   var meshes = [], cent = {}, legPiv = {};
   var armUp = spec.armUp;
   PARTS.forEach(function (pt) {
@@ -1023,7 +1074,7 @@ function build(S) {
     else body.add(m);
     m.userData.pt = pt; meshes.push(m);
   });
-  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(0x19c9e0), FLAT2 = new THREE.Color(0x0796ab);
+  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(PAL.target), FLAT2 = new THREE.Color(0x0796ab);
   function paint(time) {
     var lvls = Object.keys(hiSet).map(function (k) { return LI[k]; }).sort(function (a, b) { return a - b; });
     meshes.forEach(function (m) {
@@ -1055,8 +1106,8 @@ function build(S) {
   }
 
   // yapılar (organ, sinir, kesi)
-  function tube(pts, r, color, op) { var cu = new THREE.CatmullRomCurve3(pts), m = new THREE.Mesh(new THREE.TubeGeometry(cu, 40, r, 8, false), new THREE.MeshStandardMaterial({ color: color, roughness: 0.5, transparent: op < 1, opacity: op || 1 })); body.add(m); return m; }
-  function blob(c, s, color) { var m = new THREE.Mesh(ball(V(0, 0, 0), 1, s[0], s[1], s[2]), new THREE.MeshStandardMaterial({ color: color, roughness: 0.55 })); m.position.copy(c); body.add(m); return m; }
+  function tube(pts, r, color, op) { var cu = new THREE.CatmullRomCurve3(pts), m = new THREE.Mesh(new THREE.TubeGeometry(cu, 40, r, 8, false), stdMat(color, op)); body.add(m); return m; }
+  function blob(c, s, color) { var m = new THREE.Mesh(ball(V(0, 0, 0), 1, s[0], s[1], s[2]), stdMat(color)); m.position.copy(c); body.add(m); return m; }
   var labels = [], ray = new THREE.Raycaster(), fr = 0;
   function label(p, txt, cls, occ) { var d = document.createElement('div'); d.className = 'a3d-lb' + (cls ? ' ' + cls : ''); d.textContent = txt; cv.appendChild(d); var o = { p: p, d: d, parent: body, occ: occ !== 0 }; labels.push(o); return o; }
   var ORG = {
@@ -1064,21 +1115,21 @@ function build(S) {
     liver: function () { blob(V(-0.055, 1.17, 0.035), [0.11, 0.06, 0.07], 0x8e3b2e); label(V(-0.10, 1.21, 0.10), L === 'en' ? 'Liver' : 'Karaciğer', '', 0); },
     gb: function () { blob(V(-0.06, 1.115, 0.075), [0.018, 0.03, 0.016], 0x4f8f3a); label(V(-0.075, 1.095, 0.12), L === 'en' ? 'Gallbladder' : 'Safra kesesi', 'd', 0); },
     appx: function () { blob(V(-0.075, 0.955, 0.05), [0.035, 0.03, 0.03], 0xc98a6b); tube([V(-0.07, 0.93, 0.055), V(-0.062, 0.905, 0.06), V(-0.05, 0.895, 0.062)], 0.006, 0xd9785a, 1); label(V(-0.09, 0.90, 0.11), L === 'en' ? 'Caecum and appendix' : 'Çekum ve apendiks', 'd', 0); },
-    bladder: function () { blob(V(0, 0.905, 0.05), [0.04, 0.03, 0.035], 0xd9c86a); },
-    pfann: function () { var pts = []; for (var i = -6; i <= 6; i++) pts.push(surf(0.905 + Math.abs(i) * 0.002, i * 5, 0.004).p); tube(pts, 0.0035, 0x8b0000, 1); label(surf(0.9, 0, 0.01).p, 'Pfannenstiel', 'm'); },
-    hip: function () { blob(V(-0.09, 0.885, 0.01), [0.026, 0.026, 0.026], 0xf2ead8); var r = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.006, 8, 24, Math.PI * 1.3), new THREE.MeshStandardMaterial({ color: 0xe8dcc0 })); r.position.set(-0.09, 0.885, 0.01); r.rotation.set(0, Math.PI / 2, 0.6); body.add(r); label(V(-0.12, 0.89, 0.06), L === 'en' ? 'Hip joint' : 'Kalça eklemi', '', 0); },
-    fn: function () { tube([V(-0.06, 1.0, 0.02), V(-0.075, 0.93, 0.06), V(-0.085, 0.87, 0.1), V(-0.09, 0.78, 0.07)], 0.0045, 0xf1c40f, 1); label(V(-0.085, 0.86, 0.12), L === 'en' ? 'Femoral n.' : 'Femoral s.', 'd', 0); },
-    on: function () { tube([V(-0.035, 0.97, 0.0), V(-0.05, 0.9, 0.03), V(-0.06, 0.82, 0.04)], 0.0035, 0xf1c40f, 1); label(V(-0.05, 0.82, 0.07), L === 'en' ? 'Obturator n.' : 'Obturator s.', 'd', 0); },
-    sn: function () { tube([V(-0.06, 0.95, -0.06), V(-0.09, 0.86, -0.07), V(-0.095, 0.7, -0.05), V(-0.098, 0.52, -0.03)], 0.006, 0xf1c40f, 1); label(V(-0.1, 0.72, -0.1), L === 'en' ? 'Sciatic n.' : 'Siyatik s.', 'd', 0); },
-    lat_inc: function () { var pts = []; for (var i = 0; i <= 8; i++) { pts.push(V(-0.165 - 0.0 * i, 0.98 - i * 0.022, -0.015 + i * 0.002)); } tube(pts, 0.0035, 0x8b0000, 1); label(V(-0.18, 0.93, 0), L === 'en' ? 'Lateral incision' : 'Lateral kesi', 'm'); },
+    bladder: function () { blob(V(0, 0.905, 0.05), [0.04, 0.03, 0.035], 0xe0b4a8); },
+    pfann: function () { var pts = []; for (var i = -6; i <= 6; i++) pts.push(surf(0.905 + Math.abs(i) * 0.002, i * 5, 0.004).p); tube(pts, 0.0035, PAL.incision, 1); label(surf(0.9, 0, 0.01).p, 'Pfannenstiel', 'm'); },
+    hip: function () { blob(V(-0.09, 0.885, 0.01), [0.026, 0.026, 0.026], PAL.bone); var r = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.006, 8, 24, Math.PI * 1.3), stdMat(PAL.bone)); r.position.set(-0.09, 0.885, 0.01); r.rotation.set(0, Math.PI / 2, 0.6); body.add(r); label(V(-0.12, 0.89, 0.06), L === 'en' ? 'Hip joint' : 'Kalça eklemi', '', 0); },
+    fn: function () { tube([V(-0.06, 1.0, 0.02), V(-0.075, 0.93, 0.06), V(-0.085, 0.87, 0.1), V(-0.09, 0.78, 0.07)], 0.0045, PAL.nerve, 1); label(V(-0.085, 0.86, 0.12), L === 'en' ? 'Femoral n.' : 'Femoral s.', 'd', 0); },
+    on: function () { tube([V(-0.035, 0.97, 0.0), V(-0.05, 0.9, 0.03), V(-0.06, 0.82, 0.04)], 0.0035, PAL.nerve, 1); label(V(-0.05, 0.82, 0.07), L === 'en' ? 'Obturator n.' : 'Obturator s.', 'd', 0); },
+    sn: function () { tube([V(-0.06, 0.95, -0.06), V(-0.09, 0.86, -0.07), V(-0.095, 0.7, -0.05), V(-0.098, 0.52, -0.03)], 0.006, PAL.nerve, 1); label(V(-0.1, 0.72, -0.1), L === 'en' ? 'Sciatic n.' : 'Siyatik s.', 'd', 0); },
+    lat_inc: function () { var pts = []; for (var i = 0; i <= 8; i++) { pts.push(V(-0.165 - 0.0 * i, 0.98 - i * 0.022, -0.015 + i * 0.002)); } tube(pts, 0.0035, PAL.incision, 1); label(V(-0.18, 0.93, 0), L === 'en' ? 'Lateral incision' : 'Lateral kesi', 'm'); },
     breast: function () { blob(surf(1.27, 32, -0.01).p, [0.068, 0.062, 0.05], 0xf0b8a0); label(surf(1.27, 32, 0.05).p, L === 'en' ? 'Breast' : 'Meme'); },
-    pec: function () { var m = blob(surf(1.34, 25, -0.006).p, [0.11, 0.07, 0.018], 0xb5544c); m.rotation.z = 0.35; label(surf(1.37, 18, 0.02).p, L === 'en' ? 'Pectoralis major' : 'Pektoralis major'); },
-    icn: function () { [1.36, 1.31, 1.26, 1.22, 1.18].forEach(function (y, k) { var pts = []; for (var a = 100; a >= 10; a -= 10) pts.push(surf(y - (100 - a) * 0.0002, a, 0.003).p); tube(pts, 0.0018, 0xf1c40f, 0.9); }); label(surf(1.22, 95, 0.02).p, L === 'en' ? 'Intercostal nn. T2–T6' : 'İnterkostal s. T2–T6', 'd'); },
-    ltn: function () { tube([surf(1.42, 95, 0.004).p, surf(1.30, 98, 0.004).p, surf(1.15, 98, 0.004).p], 0.002, 0xf1c40f, 1); label(surf(1.15, 100, 0.03).p, L === 'en' ? 'Long thoracic n.' : 'Uzun torasik s.', 'd'); },
-    tdn: function () { tube([surf(1.42, 115, 0.004).p, surf(1.30, 125, 0.004).p, surf(1.15, 130, 0.004).p], 0.002, 0xf1c40f, 1); label(surf(1.15, 135, 0.03).p, L === 'en' ? 'Thoracodorsal n.' : 'Torakodorsal s.', 'd'); }
+    pec: function () { var m = blob(surf(1.34, 25, -0.006).p, [0.11, 0.07, 0.018], PAL.muscle); m.rotation.z = 0.35; label(surf(1.37, 18, 0.02).p, L === 'en' ? 'Pectoralis major' : 'Pektoralis major'); },
+    icn: function () { [1.36, 1.31, 1.26, 1.22, 1.18].forEach(function (y, k) { var pts = []; for (var a = 100; a >= 10; a -= 10) pts.push(surf(y - (100 - a) * 0.0002, a, 0.003).p); tube(pts, 0.0018, PAL.nerve, 0.9); }); label(surf(1.22, 95, 0.02).p, L === 'en' ? 'Intercostal nn. T2–T6' : 'İnterkostal s. T2–T6', 'd'); },
+    ltn: function () { tube([surf(1.42, 95, 0.004).p, surf(1.30, 98, 0.004).p, surf(1.15, 98, 0.004).p], 0.002, PAL.nerve, 1); label(surf(1.15, 100, 0.03).p, L === 'en' ? 'Long thoracic n.' : 'Uzun torasik s.', 'd'); },
+    tdn: function () { tube([surf(1.42, 115, 0.004).p, surf(1.30, 125, 0.004).p, surf(1.15, 130, 0.004).p], 0.002, PAL.nerve, 1); label(surf(1.15, 135, 0.03).p, L === 'en' ? 'Thoracodorsal n.' : 'Torakodorsal s.', 'd'); }
   };
   (spec.org || []).forEach(function (k) { if (ORG[k]) ORG[k](); });
-  var incMat = new THREE.MeshStandardMaterial({ color: 0xb3121f, emissive: 0x4a0008, roughness: 0.4 });
+  var incMat = stdMat(PAL.incision, 1, { emissive: 0x4a0008 });
   incs.forEach(function (ic) {
     var pts = ic.res.map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); });
     if (ic.line) { var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(20, pts.length * 3), 0.0032, 8, false), incMat); body.add(m); }
@@ -1121,20 +1172,21 @@ function build(S) {
   runs(hiSet).forEach(function (r) { rangeLabel(r); }); if (eff && eff.flat) rangeLabel('area');
   var emDiff = Object.keys(emSet).some(function (n) { return !hiSet[n]; }) || Object.keys(emSet).length < Object.keys(hiSet).length;
   if (emDiff && Object.keys(emSet).length) runs(emSet).forEach(function (r) { rangeLabel(r, S.kind === 'b' ? (L === 'en' ? ' (dense)' : ' (yoğun)') : (L === 'en' ? ' (incision)' : ' (kesi)')); });
-  (spec.mark || []).forEach(function (mk) { var pts = []; var yy = { T4: 1.295 }[mk.lv]; for (var a = -80; a <= 80; a += 8) pts.push(surf(yy, a, 0.004).p); tube(pts, 0.0025, 0xffe680, 1); label(surf(yy, -60, 0.02).p, 'T4 – ' + (L === 'en' ? 'neuraxial target' : 'nöroaksiyel hedef'), 'd'); });
+  (spec.mark || []).forEach(function (mk) { var pts = []; var yy = { T4: 1.295 }[mk.lv]; for (var a = -80; a <= 80; a += 8) pts.push(surf(yy, a, 0.004).p); tube(pts, 0.0025, PAL.surface, 1); label(surf(yy, -60, 0.02).p, 'T4 – ' + (L === 'en' ? 'neuraxial target' : 'nöroaksiyel hedef'), 'd'); });
 
   // blok: landmark, prob, iğne
   var probe = null, needle = null, la = null, P0 = null, P1 = null, ax0 = null, ax1 = null;
   var lmG = new THREE.Group(); body.add(lmG);
   var caps = null; if (eff && eff.capsule) { caps = new THREE.Mesh(new THREE.SphereGeometry(0.036, 24, 16), new THREE.MeshStandardMaterial({ color: 0x2fb7c9, emissive: 0x0b6e7f, transparent: true, opacity: 0.75 })); caps.position.set(-0.09, 0.885, 0.01); caps.visible = false; body.add(caps); label(V(-0.05, 0.86, 0.1), L === 'en' ? 'Anterior hip capsule' : 'Anterior kalça kapsülü', 'd').grp = effG; }
   if (S.kind === 'b') {
-    (spec.curves || []).forEach(function (c) { var pts = densify(c.pts).map(ptP).map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); }); var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, c.w || 0.0028, 8, false), new THREE.MeshStandardMaterial({ color: c.c || 0xffe680, emissive: 0x332200 })); lmG.add(m); var mq = ptOf(c.pts[c.at == null ? 1 : c.at]); var lb = label(mq.p.clone().addScaledVector(mq.n, 0.02), t(c.n), c.red ? 'm' : ''); lb.grp = lmG; });
-    (spec.lm || []).forEach(function (l) { var s = l.at ? ptP(l.at) : surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshStandardMaterial({ color: l.red ? 0xd03030 : 0xffe680, emissive: l.red ? 0x501010 : 0x554400 })); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), l.red ? 'm' : '').grp = lmG; });
-    (spec.lines || []).forEach(function (l) { var pts = []; for (var y = l.y0; y >= l.y1; y -= 0.02) pts.push(surf(y, l.th, 0.004).p); lmG.add(tube(pts, 0.0018, 0x9fe0ea, 0.9)); label(surf((l.y0 + l.y1) / 2 + 0.08, l.th, 0.02).p, t(l.n)).grp = lmG; });
+    (spec.curves || []).forEach(function (c) { var pts = densify(c.pts).map(ptP).map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); }); var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, c.w || 0.0028, 8, false), lmMat(lmKind(c.n))); lmG.add(m); var mq = ptOf(c.pts[c.at == null ? 1 : c.at]); var lb = label(mq.p.clone().addScaledVector(mq.n, 0.02), t(c.n), lmKind(c.n) === 'artery' ? 'm' : ''); lb.grp = lmG; });
+    (spec.lm || []).forEach(function (l) { var s = l.at ? ptP(l.at) : surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), lmMat(lmKind(l.n))); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), lmKind(l.n) === 'artery' ? 'm' : '').grp = lmG; });
+    (spec.lines || []).forEach(function (l) { var pts = []; for (var y = l.y0; y >= l.y1; y -= 0.02) pts.push(surf(y, l.th, 0.004).p); lmG.add(tube(pts, 0.0018, PAL.surface, 0.9)); label(surf((l.y0 + l.y1) / 2 + 0.08, l.th, 0.02).p, t(l.n)).grp = lmG; });
     P0 = spec.at ? ptP(spec.at) : surf(spec.y, spec.th, 0); P1 = spec.slide ? surf(spec.slide.y, spec.slide.th, 0) : null;
     function axisFor(sp, kind) {
       var n = sp.n, up = V(0, 1, 0), tng = V(0, 1, 0).cross(n).normalize(); // transvers teğet
       if (kind === 'long' || kind === 'cross') { var la0 = (sp.a || up).clone(); la0.sub(n.clone().multiplyScalar(la0.dot(n))).normalize(); return kind === 'long' ? la0 : n.clone().cross(la0).normalize(); }
+      if (kind === 'line') { var tq = surf(spec.axTo[0], spec.axTo[1], 0).p.clone().sub(sp.p); return tq.sub(n.clone().multiplyScalar(tq.dot(n))).normalize(); } // uzun eksen iki yüzey noktası arasındaki hat boyunca (ör. SİAS–umbilikus)
       if (kind === 'tr') return tng;
       if (kind === 'sag') return up.clone().sub(n.clone().multiplyScalar(up.dot(n))).normalize();
       var ang = kind === 'peng' ? -0.8 : (kind === 'pecs' ? -0.9 : 0);
@@ -1150,10 +1202,10 @@ function build(S) {
     var foot = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0x6fd0de, roughness: 0.3 })); foot.position.y = cvx ? 0.015 : 0.008; probe.add(foot); // tarama yüzü deriye temas eder
     var head = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.035, 0.02), pm); head.position.y = 0.033; probe.add(head);
     var hand = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.08, 16), pm); hand.position.y = 0.09; probe.add(hand);
-    var mark = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 8), new THREE.MeshStandardMaterial({ color: 0xffe680, emissive: 0x665500 })); mark.position.set(0.032, 0.033, 0); probe.add(mark);
+    var mark = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 8), stdMat(PAL.surface, 1, { emissive: 0x1d4a52 })); mark.position.set(0.032, 0.033, 0); probe.add(mark);
     body.add(probe);
     needle = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, 1, 8), new THREE.MeshStandardMaterial({ color: 0xdfe6ea, metalness: 0.8, roughness: 0.2 })); body.add(needle); needle.visible = false;
-    la = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({ color: 0x3fd07a, transparent: true, opacity: 0.6 })); body.add(la); la.visible = false;
+    la = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), stdMat(PAL.la, 0.6)); body.add(la); la.visible = false;
     if (spec.nd2) { var needle2 = needle.clone(); needle2.material = needle.material; body.add(needle2); needle2.visible = false; var la2 = la.clone(); la2.material = la.material; body.add(la2); la2.visible = false; S.n2 = [needle2, la2]; }
   }
   function placeProbe(sp, ax, lift) {
@@ -1247,8 +1299,19 @@ function build(S) {
   }
   var ks = []; (spec.s || []).forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); (spec.sec || []).forEach(function (s) { s.s.forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); });
   if (ks.indexOf('lee') < 0) ks.push('lee');
-  h += '<h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul><p class="src">' + disc + '</p>';
+  /* Kaynaklar ayrı düğmeyle açılır: yazılar kısa kalır, isteyen kaynakları aşağıda görür */
+  h = '<div class="a3d-srcbox" style="display:none"><h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul></div>' + h;
+  h += '<p class="src">' + disc + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>';
   info.innerHTML = h;
+  var srcBox = info.querySelector('.a3d-srcbox');
+  /* Kutu bilgi panelinin en üstünde, düğmenin hemen altında açılır; uzun metnin sonuna kaydırmaya gerek kalmaz */
+  var srcLbl = function (on) { return on ? (L === 'en' ? 'Hide sources' : 'Kaynakları gizle') : (L === 'en' ? 'Sources' : 'Kaynaklar') + ' (' + ks.length + ')'; };
+  btn(srcLbl(false), function (b) {
+    var on = srcBox.style.display === 'none';
+    srcBox.style.display = on ? 'block' : 'none';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = srcLbl(on);
+    if (on) { info.scrollTop = 0; srcBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }, false);
   var cap = null, pipBox = null, cam2 = new THREE.PerspectiveCamera(40, 1, 0.01, 5);
   if (S.kind === 'b') {
     cap = document.createElement('div'); cap.className = 'a3d-cap'; cap.setAttribute('aria-live', 'polite'); cv.appendChild(cap);

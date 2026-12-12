@@ -13,7 +13,7 @@
   --accent:#0B6E7F; --accent-ink:#FFFFFF; --soft:#E6F0F1;
   --rec:#1B7443; --rec-bg:#E3F3EA; --opt:#8F5A00; --opt-bg:#FBEFD6; --no:#A92F2A; --no-bg:#FBE6E4; --na:#58696F; --na-bg:#E9EEEF;
   --t-skin:#E9CDBB; --t-fat:#F4E6BC; --t-musc:#DB918A; --t-musc2:#C97A72; --t-peri:#F1E4DF; --t-bone:#E6E0CC; --t-lung:#D4E6EF; --t-csf:#CDE5F1; --t-lig:#E2C26A;
-  --t-vessel:#C0392B; --t-vein:#3C6FB0; --t-nerve:#E5B93A; --t-la:#1FA3BD;
+  --t-vessel:#C0392B; --t-vein:#3C6FB0; --t-nerve:#E5B93A; --t-la:#27AE60;
   --font-head:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -21,13 +21,13 @@
   --accent:#4FC1D4; --accent-ink:#06222A; --soft:#1B2E36;
   --rec:#6FD39B; --rec-bg:#16352A; --opt:#EBB45A; --opt-bg:#38300F; --no:#F29A94; --no-bg:#3C1E1D; --na:#9AADB4; --na-bg:#1F3039;
   --t-skin:#5D4639; --t-fat:#5A4F2D; --t-musc:#7C403C; --t-musc2:#6C3532; --t-peri:#4A3C39; --t-bone:#8B8672; --t-lung:#2B3E48; --t-csf:#294757; --t-lig:#9B8335;
-  --t-vessel:#E0665A; --t-vein:#6FA0DE; --t-nerve:#F0CF5F; --t-la:#3DD0E8; color-scheme:dark}}
+  --t-vessel:#E0665A; --t-vein:#6FA0DE; --t-nerve:#F0CF5F; --t-la:#3FD07A; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E181D; --surface:#15242B; --fg:#E5EEF0; --muted:#9AADB4; --line:#27383F;
   --accent:#4FC1D4; --accent-ink:#06222A; --soft:#1B2E36;
   --rec:#6FD39B; --rec-bg:#16352A; --opt:#EBB45A; --opt-bg:#38300F; --no:#F29A94; --no-bg:#3C1E1D; --na:#9AADB4; --na-bg:#1F3039;
   --t-skin:#5D4639; --t-fat:#5A4F2D; --t-musc:#7C403C; --t-musc2:#6C3532; --t-peri:#4A3C39; --t-bone:#8B8672; --t-lung:#2B3E48; --t-csf:#294757; --t-lig:#9B8335;
-  --t-vessel:#E0665A; --t-vein:#6FA0DE; --t-nerve:#F0CF5F; --t-la:#3DD0E8; color-scheme:dark}
+  --t-vessel:#E0665A; --t-vein:#6FA0DE; --t-nerve:#F0CF5F; --t-la:#3FD07A; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font-body);padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
@@ -42,6 +42,7 @@ nav button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-s
 .notice{border:1px solid var(--line);background:var(--surface);border-left:4px solid var(--opt);padding:10px 14px;border-radius:8px;font-size:13px;color:var(--muted);margin-bottom:18px}
 .notice b{color:var(--fg)}
 .grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+.vstamp{grid-column:1/-1;margin:10px 2px 0;white-space:pre-line}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .inputs{display:flex;flex-direction:column;gap:14px}
@@ -104,7 +105,7 @@ select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px 
 .sch .t-skin{fill:#F6D9C6;stroke:#9a6b52;stroke-width:.6}.sch .t-fat{fill:#FFF6DC}.sch .t-peri{fill:#F7EEE9;stroke:#9a8a84;stroke-width:.6}.sch .t-lung{fill:#E3F0F7;stroke:#7ea3b8;stroke-width:.8}.sch .t-csf{fill:#DDEFF8;stroke:#6f9bb5;stroke-width:.8}
 .sch .t-musc{fill:url(#pmf);stroke:#6E2716;stroke-width:1}.sch .t-musc2{fill:url(#pmf2);stroke:#6E2716;stroke-width:1}
 .sch .t-bone{fill:#F2ECDD;stroke:#4a4436;stroke-width:1.2}.sch .t-lig{fill:#F3E6BD;stroke:#8a6d1f;stroke-width:.9}
-.sch .t-nerve{fill:url(#pnv);stroke:#2b2b2b;stroke-width:1.1}.sch .rootl{stroke:#8A8A8A}
+.sch .t-nerve{fill:url(#pnv);stroke:#2b2b2b;stroke-width:1.1}.sch .rootl{stroke:#C9A227}
 .sch .t-vessel{fill:#F0141E;stroke:#A50C12;stroke-width:1.6}.sch .t-vein{fill:#1F6FFF;stroke:#0B3FA8;stroke-width:1.6}
 .sch .la{fill:#2ECC40;opacity:1;stroke:#14832A;stroke-width:1.2;stroke-linejoin:round;animation:none;transform:none}.sch .nd{animation:none;stroke:#111;stroke-dashoffset:0}
 .sch rect,.sch ellipse,.sch path,.sch circle{filter:url(#skt)}
@@ -224,7 +225,7 @@ a:active,button:active,summary:active{opacity:.85}
 #upd button{margin-left:8px;min-height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);font:600 15px var(--font-body)}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="pmf" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="7" height="7" fill="#C8553D"/><path d="M0 1.7H7M0 5.2H7" stroke="#8A3320" stroke-width=".9"/></pattern><pattern id="pmf2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><rect width="7" height="7" fill="#B9492F"/><path d="M0 1.7H7M0 5.2H7" stroke="#7C2C1A" stroke-width=".9"/></pattern><pattern id="pnv" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#EEEEEE"/><circle cx="2.5" cy="2.5" r="1.15" fill="#8C8C8C"/></pattern><filter id="skt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="pmf" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="7" height="7" fill="#C8553D"/><path d="M0 1.7H7M0 5.2H7" stroke="#8A3320" stroke-width=".9"/></pattern><pattern id="pmf2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><rect width="7" height="7" fill="#B9492F"/><path d="M0 1.7H7M0 5.2H7" stroke="#7C2C1A" stroke-width=".9"/></pattern><pattern id="pnv" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#F7DC6F"/><circle cx="2.5" cy="2.5" r="1.15" fill="#B7950B"/></pattern><filter id="skt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div class="wrap">
   <header>
     <div>
@@ -341,7 +342,7 @@ a:active,button:active,summary:active{opacity:.85}
   </section>
   <section id="view-ver" role="tabpanel" aria-labelledby="tab-ver" hidden>
     <div class="panel">
-      <div class="sec-h"><h2>Doğrulama kaydı</h2><span class="src">Son kontrol: 21 Kasım 2026 · PubMed eşleştirmesi ve kılavuz kontrolü; ilk kayıtlar 18 Kasım 2026</span></div>
+      <div class="sec-h"><h2>Doğrulama kaydı</h2><span class="src" id="ver-last">Son kontrol: 21 Kasım 2026 · PubMed eşleştirmesi ve kılavuz kontrolü; ilk kayıtlar 18 Kasım 2026</span></div>
       <ul class="opt-list" id="verlist"></ul>
     </div>
   </section>
@@ -349,8 +350,8 @@ a:active,button:active,summary:active{opacity:.85}
 
 </div>
 
-<script src="i18n-ui.js?v=88"></script><script src="i18n.js?v=88"></script>
-<script src="app.js?v=88"></script>
+<script src="i18n-ui.js?v=90"></script><script src="i18n.js?v=90"></script>
+<script src="app.js?v=90"></script>
 <script>
 (function(){
   var MAIL="info@bloknavi.com";
