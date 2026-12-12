@@ -402,3 +402,11 @@ Kullanıcının onayladığı karın bölgesi görseli (katmanlı anatomi, liter
 - **Safen** 3B blok diz altından distal uyluğa taşındı (uyluk 0.76, sartorius altı, inen genikülar arter yanı, iğne lateral→medial). Uygulamadaki USG çizimi ve metin zaten distal uyluk yaklaşımını gösteriyordu. Kaynak Manickam 2009 (doi 10.1097/AAP.0b013e3181bfbf84; sinir dizin ~12.7 cm proksimalinde, sartorius altında).
 - Diğer 11 alt ekstremite bloğunda USG iğne yönü ile 3B adımları uyumlu bulundu.
 - 3B Kaynaklar kutusu bilgi panelinin en üstünde açılır (önceden metnin sonunda açılıyor ve görünmüyordu).
+
+## 2026-12-12 · Göğüs 2B görsel ↔ 3B ↔ USG uyumu
+Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 − 0.065·(180−|th|)/168`) hedef kaburgaya oturtuldu.
+- **PECS I:** y 1.375 → 1.36 (3. kaburga, klavikula altı); "3. kaburga" işareti 1.362.
+- **PECS II:** ikinci prob yeri (`slide`) y 1.30 → 1.335, th 62 (4. kaburga, ön aksiller hat); işaret aynı yere. Atlas LA aralığı th 46–68, y 1.30–1.36 (pektoralis minör ile serratus arası).
+- **SAP:** y 1.27 → 1.31 (5. kaburga, orta aksiller hat; Blanco 2013). Atlas LA y 1.27–1.35.
+- **İKSB:** th −140 → −158, y 1.29: kaburga açısı, orta hattın 5–7 cm lateralı, erektör spinanın lateral kenarı (Ohgoshi 2018). Atlas LA th −163…−153.
+- İğne yönleri USG çizimleriyle aynı: PECS medialden laterale, SAP kranialden kaudale (`nd: 1`), İKSB kaudalden kraniale (`nd: -1`).

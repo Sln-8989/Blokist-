@@ -400,8 +400,8 @@ var BLK = {
   },
   icnb: {
     t: { tr: 'İnterkostal sinir bloğu – prob yerleşimi', en: 'Intercostal nerve block – probe placement' },
-    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.30, th: -140, ax: 'sag', nd: -1, side: -1, cam: [-0.5, 0.8, -0.2],
-    lm: [{ y: 1.30, th: -150, n: { tr: 'Kaburga açısı', en: 'Angle of the rib' } }],
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.29, th: -158, ax: 'sag', nd: -1, side: -1, cam: [-0.5, 0.8, -0.2],
+    lm: [{ y: 1.29, th: -160, n: { tr: 'Kaburga açısı (orta hattın 5–7 cm lateralı)', en: 'Angle of the rib (5–7 cm from the midline)' } }],
     steps: { tr: ['Hasta lateral dekübitusta veya yüzüstü, blok tarafı üstte.', 'Her hedef seviyede kaburga açısı (orta hattın 5–7 cm lateralı) belirlenir.', 'Lineer prob sagital konur; iki kaburga, aralarında interkostal kaslar ve plevra görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik iç ve en iç interkostal kaslar arasına, kaburganın alt kenarına verilir. Her seviye ayrı enjeksiyon ister.'], en: ['Patient in lateral decubitus or prone, block side up.', 'At each target level identify the angle of the rib (5–7 cm lateral to the midline).', 'Place a linear probe sagittally; two ribs, the intercostal muscles between them and the pleura are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given between the internal and innermost intercostal muscles at the lower border of the rib. Each level needs a separate injection.'] },
     eff: { hi: range('T4', 'T6'), area: AR({ a0: -170, a1: 0.5 }),
       d: { tr: 'Her enjeksiyon kendi seviyesinde, kaburga açısından ön orta hatta kadar tek taraflı bir bant oluşturur (şekilde üç seviye). Kadavrada 0,5–2 mL\'de bile boya en iç interkostal kas lifleri arasından ekstraplevral ve paravertebral alana ulaşmıştır.', en: 'Each injection produces a unilateral band at its own level from the rib angle to the anterior midline (three levels shown). In cadavers even 0.5–2 mL of dye passed between the innermost intercostal fibres into the extrapleural and paravertebral space.' },
@@ -487,8 +487,8 @@ var BLK = {
   },
   pecs1: {
     t: { tr: 'PECS I – prob yerleşimi', en: 'PECS I – probe placement' },
-    pose: 'supine', armUp: 1, y: 1.375, th: 38, ax: 'pecs', nd: -1, side: 1, cam: [0.4, 0.85, 0.35],
-    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.345, th: 48, n: { tr: '3. kaburga', en: '3rd rib' } }],
+    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, cam: [0.4, 0.85, 0.35],
+    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.362, th: 48, n: { tr: '3. kaburga', en: '3rd rib' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü, korakoid çıkıntı ve 3. kaburga belirlenir.', 'Lineer prob klavikulanın altında oblik konur; pektoralis majör, minör ve aralarındaki torakoakromiyal arterin pektoral dalı görülür.', 'İğne in-plane, mediokranialden laterokaudale; lokal anestezik pektoralis majör ile minör arasına (interpektoral plan) verilir.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle, the coracoid process and the 3rd rib.', 'Place a linear probe obliquely below the clavicle; pectoralis major, minor and the pectoral branch of the thoracoacromial artery between them are seen.', 'Needle in-plane, medio-cranial to latero-caudal; local anaesthetic is given between pectoralis major and minor (interpectoral plane).'] },
     eff: { flat: 1, d2: 1, area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (p.y > 1.24 && p.y < 1.43 && a > 8 && a < 75) ? 1 : 0; },
       d: { tr: 'Hedef medial ve lateral pektoral sinirlerdir; bunlar motor ve derin duyu sinirleridir, cildi innerve etmez. Bu yüzden dermatom boyanmaz. Koyu alan pektoralis majörün göğüs duvarındaki izdüşümüdür, yani etkinin hedefi. Göğüs kaslarının gerilmesine bağlı ağrıda (ekspander, subpektoral protez) kullanılır.', en: 'The targets are the medial and lateral pectoral nerves, which are motor and deep sensory nerves and do not supply the skin, so no dermatome is shaded. The dark area is the projection of pectoralis major on the chest wall, i.e. the target. Used for pain from stretching of the chest muscles (expanders, subpectoral implants).' },
@@ -497,8 +497,8 @@ var BLK = {
   },
   pecs2: {
     t: { tr: 'PECS II – prob yerleşimi', en: 'PECS II – probe placement' },
-    pose: 'supine', armUp: 1, y: 1.375, th: 38, ax: 'pecs', nd: -1, side: 1, slide: { y: 1.30, th: 62 }, cam: [0.4, 0.85, 0.35],
-    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.29, th: 66, n: { tr: '4. kosta, ön aksiller hat', en: '4th rib, anterior axillary line' } }],
+    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, slide: { y: 1.335, th: 62 }, cam: [0.4, 0.85, 0.35],
+    lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.335, th: 64, n: { tr: '4. kosta, ön aksiller hat', en: '4th rib, anterior axillary line' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü ve korakoid çıkıntı belirlenir.', 'Lineer prob klavikulanın altında oblik konur (PECS I: pektoralis major ile minör arası), sonra inferolaterale kaydırılarak 3.–4. kosta ve serratus anterior görülür.', 'İğne in-plane, mediokranialden laterokaudale; ikinci enjeksiyon pektoralis minör ile serratus anterior arasına yapılır.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle and the coracoid process.', 'Place a linear probe obliquely below the clavicle (PECS I: between pectoralis major and minor), then slide inferolaterally to see the 3rd–4th ribs and serratus anterior.', 'Needle in-plane, medio-cranial to latero-caudal; the second injection goes between pectoralis minor and serratus anterior.'] },
     _note: { tr: 'Hedeflenen sinirler: pektoral sinirler, interkostobrakiyal sinir, 3.–6. interkostal sinirler ve uzun torasik sinir (vurgulu bantlar, sol).', en: 'Target nerves: pectoral nerves, intercostobrachial nerve, intercostals III–VI and the long thoracic nerve (highlighted bands, left).' },
     eff: { hi: ['T2'].concat(range('T3', 'T6')), area: function (p, pt) { if (!pt.trunk) return pt.arm ? 1 : 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return a > 18 && a < 125 ? 1 : 0; },
@@ -508,8 +508,8 @@ var BLK = {
   },
   sap: {
     t: { tr: 'Serratus anterior plan bloğu – prob yerleşimi', en: 'Serratus anterior plane block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.27, th: -90, ax: 'sag', nd: 1, side: -1, cam: [-0.85, 0.5, 0.1],
-    lm: [{ y: 1.27, th: -88, n: { tr: '5. kaburga, orta aksiller hat', en: '5th rib, mid-axillary line' } }, { y: 1.40, th: -75, n: { tr: 'Aksilla', en: 'Axilla' } }],
+    pose: 'supine', armUp: -1, y: 1.31, th: -90, ax: 'sag', nd: 1, side: -1, cam: [-0.85, 0.5, 0.1],
+    lm: [{ y: 1.31, th: -88, n: { tr: '5. kaburga, orta aksiller hat', en: '5th rib, mid-axillary line' } }, { y: 1.40, th: -75, n: { tr: 'Aksilla', en: 'Axilla' } }],
     lines: [{ y0: 1.38, y1: 1.10, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
     steps: { tr: ['Hasta sırtüstü (veya lateral), kol abdüksiyonda.', 'Orta aksiller hatta 4.–5. kaburga belirlenir.', 'Lineer prob sagital konur; latissimus dorsi, serratus anterior ve kaburgalar görülür.', 'İğne in-plane, kranialden kaudale; lokal anestezik serratus anteriorun üstüne (yüzeyel) veya altına (derin) verilir.'], en: ['Patient supine (or lateral) with the arm abducted.', 'Identify the 4th–5th rib in the mid-axillary line.', 'Place a linear probe sagittally; latissimus dorsi, serratus anterior and the ribs are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given superficial or deep to serratus anterior.'] },
     eff: { hi: range('T2', 'T9'), em: range('T3', 'T7'), area: AR({ a0: -150, a1: -20, d0: -125, d1: -55, w: 0.6 }),
