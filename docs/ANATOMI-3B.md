@@ -410,3 +410,11 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - **SAP:** y 1.27 → 1.31 (5. kaburga, orta aksiller hat; Blanco 2013). Atlas LA y 1.27–1.35.
 - **İKSB:** th −140 → −158, y 1.29: kaburga açısı, orta hattın 5–7 cm lateralı, erektör spinanın lateral kenarı (Ohgoshi 2018). Atlas LA th −163…−153.
 - İğne yönleri USG çizimleriyle aynı: PECS medialden laterale, SAP kranialden kaudale (`nd: 1`), İKSB kaudalden kraniale (`nd: -1`).
+
+## 2026-12-12 · Üst ekstremite 2B görsel ↔ 3B ↔ USG uyumu
+
+- `nd` kuralı (axisFor): iğne `p + ax*nd*0.11` noktasından başlar, yani `nd +1` iğnenin eksenin + ucundan geldiği anlamına gelir. `tr`: + uç ön orta hatta (gövde önünde mediale); `sag`: + uç kraniyal; `long`: + uç distal; `cross` = n × a.
+- İğne yönleri 2B görsel, literatür ve USG çizimiyle eşlendi: scb −1 (lateralden mediale), icb +1 (kraniyalden), ccb −1, axb −1 (biseps tarafı), ssn −1 ve ssna −1 (medialden laterale), axn +1 (kaudalden kraniyale), fam −1 (radyal taraftan), uas +1 (medialden; USG ile aynı).
+- Adımlar: scb'de önce köşe cebi, sonra küme içi; ccb'de yaklaşık 20 mL; uas'ta median/ulnar kolun orta–üst, radyal/MC orta–alt 1/3'te (Zhu 2018).
+- Kaynaklar: `gili19` (axb), `zhu18` (uas), `bao18` (fam) eklendi; doğrulanamayan `diwan22` çıkarıldı (icb artık tran17 + dinge07).
+- USG düzeltmesi: posterior suprascapular (ssn) statik ve animasyonlu çizimde iğne artık soldan (medial) giriyor; TR/EN açıklama "medialden laterale" olarak güncellendi.

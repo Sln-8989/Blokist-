@@ -49,7 +49,9 @@ var SRC = {
   tran11: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2011;36:466-9', d: '10.1097/AAP.0b013e3182289f59' },
   li17: { a: 'Li JW ve ark. Reg Anesth Pain Med 2017;42:233-40', d: '10.1097/AAP.0000000000000566' },
   dinge07: { a: 'Dingemans E ve ark. Anesth Analg 2007;104:1275-80', d: '10.1213/01.ane.0000226101.63736.20' },
-  diwan22: { a: 'Diwan S ve ark. J Anaesthesiol Clin Pharmacol 2022;38:658-61', d: '10.4103/joacp.JOACP_694_20' },
+  gili19: { a: 'Gili S ve ark. Clin Anat 2019;32:2-8', d: '10.1002/ca.23225' },
+  zhu18: { a: 'Zhu W ve ark. BMC Anesthesiol 2018;18:143', d: '10.1186/s12871-018-0584-7' },
+  bao18: { a: 'Bao N ve ark. Clin Ther 2018;40:1014-22', d: '10.1016/j.clinthera.2018.04.018' },
   karmak07: { a: 'Karmakar MK ve ark. Br J Anaesth 2007;98:390-5', d: '10.1093/bja/ael364' },
   auyong18: { a: 'Auyong DB ve ark. Anesthesiology 2018;129:47-57', d: '10.1097/ALN.0000000000002208' },
   salab16: { a: 'Sala-Blanch X ve ark. Reg Anesth Pain Med 2016;41:387-91', d: '10.1097/AAP.0000000000000393' },
@@ -679,9 +681,9 @@ var BLK = {
   },
   scb: {
     t: { tr: 'Supraklaviküler blok – prob yerleşimi', en: 'Supraclavicular block – probe placement' },
-    pose: 'supine', y: 1.462, th: -42, ax: 'tr', nd: 1, side: -1, peri: 1, cam: [-0.6, 0.7, 0.5],
+    pose: 'supine', y: 1.462, th: -42, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.6, 0.7, 0.5],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta 1/3', en: 'Mid-clavicle' } }],
-    steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Klavikula orta 1/3\'ünün hemen üstünde supraklaviküler fossa belirlenir.', 'Lineer prob klavikulaya paralel konur; subklavyen arterin lateralinde pleksus "üzüm salkımı", altında birinci kaburga ve plevra görülür.', 'İğne in-plane lateralden mediale; lokal anestezik "köşe cebe" (arter–kaburga birleşimi) ve pleksusun çevresine verilir.'], en: ['Patient supine, head turned away.', 'Identify the supraclavicular fossa just above the middle third of the clavicle.', 'Place a linear probe parallel to the clavicle; the plexus "bunch of grapes" lateral to the subclavian artery, the first rib and pleura beneath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given into the "corner pocket" (artery–rib junction) and around the plexus.'] },
+    steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Klavikula orta 1/3\'ünün hemen üstünde supraklaviküler fossa belirlenir.', 'Lineer prob klavikulaya paralel konur; subklavyen arterin lateralinde pleksus "üzüm salkımı", altında birinci kaburga ve plevra görülür.', 'İğne in-plane lateralden mediale; lokal anestezik önce "köşe cebe" (arter–birinci kaburga birleşimi), sonra pleksus kümesinin içine verilir.'], en: ['Patient supine, head turned away.', 'Identify the supraclavicular fossa just above the middle third of the clavicle.', 'Place a linear probe parallel to the clavicle; the plexus "bunch of grapes" lateral to the subclavian artery, the first rib and pleura beneath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given first into the "corner pocket" (artery–first rib junction), then into the plexus cluster.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.05, 1.0, -60, 180, 1], ['arm', 0.05, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1], ['arm', -0.3, 0.05, -180, 180, 0.5]]),
       d: { tr: 'Gövdeler/bölümler düzeyinde bloktur: kol, önkol ve el (C5–T1) koyu; omuz değişkendir, kolun iç üst yüzü (interkostobrakiyal, T2) korunur (açık).', en: 'A block at the trunk/division level: arm, forearm and hand (C5–T1) dark; the shoulder is variable and the upper medial arm (intercostobrachial, T2) is spared (light).' },
       m: { tr: 'Motor etki: tüm kol. Arter–kaburga cebine posterolateral enjeksiyon diyafram tutulumunu azaltabilir; frenik blok riski sürer.', en: 'Motor effect: the whole arm. Posterolateral injection at the artery–rib pocket may reduce diaphragm involvement; the risk of phrenic block remains.' } },
@@ -689,19 +691,19 @@ var BLK = {
   },
   icb: {
     t: { tr: 'İnfraklaviküler blok – prob yerleşimi', en: 'Infraclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.40, th: -58, ax: 'sag', nd: -1, side: -1, peri: 1, cam: [-0.55, 0.75, 0.55],
+    pose: 'supine', armUp: -1, y: 1.40, th: -58, ax: 'sag', nd: 1, side: -1, peri: 1, cam: [-0.55, 0.75, 0.55],
     lm: [{ y: 1.43, th: -62, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.445, th: -30, n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Korakoidin medial ve kaudalinde deltopektoral oluk belirlenir.', 'Lineer prob parasagital konur; pektoral kasların altında aksiller arter ve çevresinde lateral, posterior ve medial kordlar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik arterin arkasına (saat 6 yönü) verilir ve kordları sarar.'], en: ['Patient supine, arm abducted 90°.', 'Identify the deltopectoral groove medial and caudal to the coracoid.', 'Place a linear probe parasagittally; the axillary artery beneath the pectoral muscles and the lateral, posterior and medial cords around it are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given behind the artery (6 o\'clock) and surrounds the cords.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
       d: { tr: 'Kordlar düzeyinde bloktur: kol (dirsek ve altı belirgin), önkol ve el (C5–T1) koyu. Kolun iç üst yüzü (interkostobrakiyal, T2) korunur. Aksiller sinir (posterior kord) omuzun ön ve arka eklemine katkı yapar.', en: 'A block at the cord level: arm (especially elbow and below), forearm and hand (C5–T1) dark. The upper medial arm (intercostobrachial, T2) is spared. The axillary nerve (posterior cord) contributes to the anterior and posterior shoulder joint.' },
       m: { tr: 'Motor etki: tüm kol; frenik sinir genellikle korunur.', en: 'Motor effect: the whole arm; the phrenic nerve is usually spared.' } },
-    s: ['tran17', 'dinge07', 'diwan22']
+    s: ['tran17', 'dinge07']
   },
   ccb: {
     t: { tr: 'Kostoklaviküler blok – prob yerleşimi', en: 'Costoclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.425, th: -36, ax: 'tr', nd: 1, side: -1, peri: 1, cam: [-0.5, 0.75, 0.6],
+    pose: 'supine', armUp: -1, y: 1.425, th: -36, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.5, 0.75, 0.6],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta noktası', en: 'Mid-point of the clavicle' } }],
-    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula orta noktasının hemen altı belirlenir.', 'Lineer prob klavikulaya paralel, hafif kraniale yönlendirilir; aksiller arterin lateralinde üç kord bir küme olarak görülür.', 'İğne in-plane lateralden mediale; lokal anestezik kord kümesinin ortasına verilir.'], en: ['Patient supine, arm abducted 90°.', 'Identify the area just below the mid-point of the clavicle.', 'Place a linear probe parallel to the clavicle, tilted slightly cranially; the three cords are seen as a cluster lateral to the axillary artery.', 'Needle in-plane lateral to medial; local anaesthetic is given into the centre of the cord cluster.'] },
+    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula orta noktasının hemen altı belirlenir.', 'Lineer prob klavikulaya paralel, hafif kraniale yönlendirilir; aksiller arterin lateralinde üç kord bir küme olarak görülür.', 'İğne in-plane lateralden mediale; lokal anestezik (yaklaşık 20 mL) kord kümesinin ortasına verilir.'], en: ['Patient supine, arm abducted 90°.', 'Identify the area just below the mid-point of the clavicle.', 'Place a linear probe parallel to the clavicle, tilted slightly cranially; the three cords are seen as a cluster lateral to the axillary artery.', 'Needle in-plane lateral to medial; local anaesthetic (about 20 mL) is given into the centre of the cord cluster.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
       d: { tr: 'Kostoklaviküler aralıkta kordlar aksiller arterin lateralinde, birbirine yakın ve tutarlı bir dizilimdedir; bu nedenle tek enjeksiyonla kol, önkol ve el (C5–T1) bloke olur. Kolun iç üst yüzü (T2) korunur.', en: 'In the costoclavicular space the cords lie clustered lateral to the axillary artery in a consistent arrangement, so a single injection blocks the arm, forearm and hand (C5–T1). The upper medial arm (T2) is spared.' },
       m: { tr: 'Motor etki: tüm kol.', en: 'Motor effect: the whole arm.' } },
@@ -709,17 +711,17 @@ var BLK = {
   },
   axb: {
     t: { tr: 'Aksiller brakiyal pleksus bloğu – prob yerleşimi', en: 'Axillary brachial plexus block – probe placement' },
-    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.14, -95], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
+    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.14, -95], ax: 'cross', nd: -1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
     lm: [{ at: ['l', 'arm', -1, 0.08, -60], n: { tr: 'Pektoralis majör alt kenarı', en: 'Lower border of pectoralis major' } }],
-    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda, dirsek fleksiyonda.', 'Aksillada pektoralis majörün alt kenarı belirlenir.', 'Lineer prob kolun uzun eksenine dik konur; aksiller arter çevresinde median, ulnar ve radyal sinirler, biseps–korakobrakiyalis arasında muskulokutanöz sinir görülür.', 'İğne in-plane; lokal anestezik her sinirin çevresine ayrı ayrı verilir (muskulokutanöz dahil).'], en: ['Patient supine, arm abducted 90°, elbow flexed.', 'Identify the lower border of pectoralis major in the axilla.', 'Place a linear probe across the long axis of the arm; the median, ulnar and radial nerves around the axillary artery and the musculocutaneous nerve between biceps and coracobrachialis are seen.', 'Needle in-plane; local anaesthetic is given around each nerve separately (including the musculocutaneous).'] },
+    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda, dirsek fleksiyonda.', 'Aksillada pektoralis majörün alt kenarı belirlenir.', 'Lineer prob kolun uzun eksenine dik konur; aksiller arter çevresinde median, ulnar ve radyal sinirler, biseps–korakobrakiyalis arasında muskulokutanöz sinir görülür.', 'İğne in-plane, biseps tarafından; lokal anestezik her sinirin çevresine ayrı ayrı verilir (muskulokutanöz dahil).'], en: ['Patient supine, arm abducted 90°, elbow flexed.', 'Identify the lower border of pectoralis major in the axilla.', 'Place a linear probe across the long axis of the arm; the median, ulnar and radial nerves around the axillary artery and the musculocutaneous nerve between biceps and coracobrachialis are seen.', 'Needle in-plane from the biceps side; local anaesthetic is given around each nerve separately (including the musculocutaneous).'] },
     eff: { hi: ['C6', 'C7', 'C8', 'T1'], area: LB(-1, [['fore', -0.1, 1.3, -180, 180, 1], ['arm', 0.35, 1.0, -180, 180, 0.5]]),
       d: { tr: 'Dirsek ve altı (önkol ve el, C6–T1) koyu; kol değişkendir (açık). Omuz bloke olmaz.', en: 'Elbow and below (forearm and hand, C6–T1) dark; the arm is variable (light). The shoulder is not blocked.' },
       m: { tr: 'Motor etki: önkol ve el; muskulokutanöz sinir ayrı verilmezse dirsek fleksiyonu korunabilir. Frenik sinir korunur.', en: 'Motor effect: forearm and hand; elbow flexion may be preserved if the musculocutaneous nerve is not blocked separately. The phrenic nerve is spared.' } },
-    s: ['lee']
+    s: ['gili19', 'lee']
   },
   ssn: {
     t: { tr: 'Supraskapular sinir bloğu (posterior) – prob yerleşimi', en: 'Suprascapular nerve block (posterior) – probe placement' },
-    pose: 'prone', y: 1.425, th: -150, ax: 'tr', nd: 1, side: -1, peri: 1, labTh: -140, cam: [-0.45, 0.8, -0.45],
+    pose: 'prone', y: 1.425, th: -150, ax: 'tr', nd: -1, side: -1, peri: 1, labTh: -140, cam: [-0.45, 0.8, -0.45],
     lm: [{ y: 1.445, th: -145, n: { tr: 'Spina skapula', en: 'Spine of scapula' } }, { y: 1.44, th: -110, n: { tr: 'Akromion', en: 'Acromion' } }],
     steps: { tr: ['Hasta oturur veya yüzüstü.', 'Spina skapulanın hemen üstünde supraspinöz fossa belirlenir.', 'Lineer prob spina skapulaya paralel konur; trapez, supraspinatus ve fossa tabanında supraskapular çentik ile arter görülür.', 'İğne in-plane medialden laterale; lokal anestezik supraspinatus altında, fossa tabanında sinirin çevresine verilir.'], en: ['Patient sitting or prone.', 'Identify the supraspinous fossa just above the spine of the scapula.', 'Place a linear probe parallel to the scapular spine; trapezius, supraspinatus, and the suprascapular notch with the artery at the floor of the fossa are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given beneath supraspinatus around the nerve at the floor of the fossa.'] },
     eff: { flat: 1, area: LB(-1, [['arm', -0.3, 0.12, 60, -150, 1]], function (p) { return p.x < -0.12 && p.y > 1.36 && p.y < 1.48 && p.z < 0.02 ? 0.6 : 0; }),
@@ -729,7 +731,7 @@ var BLK = {
   },
   ssna: {
     t: { tr: 'Anterior supraskapular blok – prob yerleşimi', en: 'Anterior suprascapular block – probe placement' },
-    pose: 'supine', y: 1.465, th: -58, ax: 'tr', nd: 1, side: -1, peri: 1, cam: [-0.65, 0.7, 0.4],
+    pose: 'supine', y: 1.465, th: -58, ax: 'tr', nd: -1, side: -1, peri: 1, cam: [-0.65, 0.7, 0.4],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Supraklaviküler fossada pleksusun lateral kenarı belirlenir.', 'Lineer prob klavikulaya paralel konur; supraskapular sinir pleksustan ayrılıp omohyoid altından laterale ilerlerken izlenir.', 'İğne in-plane lateralden mediale; lokal anestezik omohyoid altında supraskapular sinirin çevresine verilir.'], en: ['Patient supine, head turned away.', 'Identify the lateral edge of the plexus in the supraclavicular fossa.', 'Place a linear probe parallel to the clavicle; follow the suprascapular nerve as it leaves the plexus and runs laterally beneath omohyoid.', 'Needle in-plane lateral to medial; local anaesthetic is given around the suprascapular nerve beneath omohyoid.'] },
     eff: { flat: 1, area: LB(-1, [['arm', -0.3, 0.12, 60, -150, 1]], function (p) { return p.x < -0.12 && p.y > 1.36 && p.y < 1.48 && p.z < 0.02 ? 0.6 : 0; }),
@@ -739,7 +741,7 @@ var BLK = {
   },
   axn: {
     t: { tr: 'Aksiller sinir bloğu – prob yerleşimi', en: 'Axillary nerve block – probe placement' },
-    pose: 'prone', at: ['l', 'arm', -1, 0.18, 160], ax: 'long', nd: -1, side: -1, peri: 1, labTh: -120, cam: [-0.55, 0.75, -0.45],
+    pose: 'prone', at: ['l', 'arm', -1, 0.18, 160], ax: 'long', nd: 1, side: -1, peri: 1, labTh: -120, cam: [-0.55, 0.75, -0.45],
     lm: [{ at: ['l', 'arm', -1, 0.02, 120], n: { tr: 'Akromionun arka köşesi', en: 'Posterior corner of the acromion' } }],
     steps: { tr: ['Hasta oturur veya yüzüstü, kol yanda.', 'Humerus başının arkasında kuadrangüler aralık belirlenir.', 'Lineer prob humerusun uzun eksenine paralel (sagital) konur; deltoid, teres minör ve humerus boynunda posterior sirkumfleks humeral arter görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik arterin yanına, aksiller sinirin çevresine verilir.'], en: ['Patient sitting or prone, arm by the side.', 'Identify the quadrangular space behind the humeral head.', 'Place a linear probe parallel to the long axis of the humerus (sagittal); deltoid, teres minor and the posterior circumflex humeral artery at the humeral neck are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given next to the artery around the axillary nerve.'] },
     eff: { hi: ['C5'], area: LB(-1, [['arm', -0.1, 0.5, 30, 160, 1]]),
@@ -770,23 +772,23 @@ var BLK = {
   },
   fam: {
     t: { tr: 'Önkol ortası blokları – prob yerleşimi', en: 'Mid-forearm blocks – probe placement' },
-    pose: 'supine', armUp: -1, at: ['l', 'fore', -1, 0.5, 0], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.4, 0.85, 0.3],
+    pose: 'supine', armUp: -1, at: ['l', 'fore', -1, 0.5, 0], ax: 'cross', nd: -1, side: -1, peri: 1, cam: [-0.4, 0.85, 0.3],
     lm: [{ at: ['l', 'fore', -1, 0.5, 70], n: { tr: 'Radyal sinir (yüzeyel dal)', en: 'Radial nerve (superficial branch)' } }, { at: ['l', 'fore', -1, 0.5, -70], n: { tr: 'Ulnar sinir', en: 'Ulnar nerve' } }],
     steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda, avuç yukarı.', 'Önkol ortasında median (orta), ulnar (ulnar arter yanında) ve radyal sinir (radyal arter lateralinde) belirlenir.', 'Lineer prob önkola transvers konur; her sinir kısa eksende görülür.', 'İğne in-plane; lokal anestezik her sinirin çevresine ayrı verilir.'], en: ['Patient supine, arm abducted, palm up.', 'At mid-forearm identify the median (central), ulnar (beside the ulnar artery) and radial (lateral to the radial artery) nerves.', 'Place a linear probe transversely on the forearm; each nerve is seen in short axis.', 'Needle in-plane; local anaesthetic is given around each nerve separately.'] },
     eff: { hi: ['C6', 'C7', 'C8'], area: LB(-1, [['fore', 0.7, 1.4, -180, 180, 1], ['fore', 0.5, 0.7, -180, 180, 0.5]]),
       d: { tr: 'El ve el bileği: median (avuç radyal yarısı), ulnar (ulnar kenar) ve radyal sinir (el sırtı radyal yarısı) alanları (C6–C8).', en: 'Hand and wrist: the median (radial palm), ulnar (ulnar border) and radial (radial dorsum) nerve territories (C6–C8).' },
       m: { tr: 'Motor etki: el intrensek kasları ve parmak fleksörlerinin bir kısmı; dirsek ve omuz korunur.', en: 'Motor effect: intrinsic hand muscles and part of the finger flexors; elbow and shoulder are preserved.' } },
-    s: ['lee']
+    s: ['bao18', 'lee']
   },
   uas: {
     t: { tr: 'Kolda seçici sinir blokları – prob yerleşimi', en: 'Selective nerve blocks in the upper arm – probe placement' },
     pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.45, -80], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
     lm: [{ at: ['l', 'arm', -1, 0.45, -40], n: { tr: 'Brakiyal arter', en: 'Brachial artery' } }],
-    steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda.', 'Kolun orta–üst 1/3\'ünde brakiyal arter belirlenir.', 'Lineer prob kola transvers konur; arterin yanında median, medialinde ulnar, humerusun arkasında radyal sinir izlenir.', 'İğne in-plane; gereken sinirlerin çevresine ayrı ayrı lokal anestezik verilir.'], en: ['Patient supine, arm abducted.', 'Identify the brachial artery at the junction of the middle and upper thirds of the arm.', 'Place a linear probe transversely on the arm; follow the median nerve beside the artery, the ulnar nerve medially and the radial nerve behind the humerus.', 'Needle in-plane; local anaesthetic is given around each required nerve separately.'] },
+    steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda.', 'Kolun orta–üst 1/3\'ünde brakiyal arter belirlenir.', 'Lineer prob kola transvers konur; arterin yanında median, medialinde ulnar sinir izlenir. Radyal ve muskulokutanöz sinir biraz daha distalde, kolun orta–alt 1/3\'ünde bulunur.', 'İğne in-plane; gereken sinirlerin çevresine ayrı ayrı lokal anestezik verilir.'], en: ['Patient supine, arm abducted.', 'Identify the brachial artery at the junction of the middle and upper thirds of the arm.', 'Place a linear probe transversely on the arm; follow the median nerve beside the artery and the ulnar nerve medially. The radial and musculocutaneous nerves are found a little more distally, at the middle–lower third of the arm.', 'Needle in-plane; local anaesthetic is given around each required nerve separately.'] },
     eff: { hi: ['C6', 'C7', 'C8'], area: LB(-1, [['fore', -0.1, 1.4, -180, 180, 1]]),
       d: { tr: 'Önkol ve el: seçilen sinirlere göre median, ulnar ve radyal alanlar (C6–C8). Muskulokutanöz sinir ayrı bloke edilmezse önkolun lateral derisi korunur.', en: 'Forearm and hand: median, ulnar and radial territories according to the nerves chosen (C6–C8). The lateral forearm skin is spared unless the musculocutaneous nerve is blocked separately.' },
       m: { tr: 'Motor etki: seçilen sinirlerin kasları; omuz ve frenik sinir korunur.', en: 'Motor effect: the muscles of the chosen nerves; the shoulder and phrenic nerve are spared.' } },
-    s: ['lee']
+    s: ['zhu18', 'lee']
   },
   fib: {
     t: { tr: 'Fasya iliaka bloğu (infrainguinal) – prob yerleşimi', en: 'Fascia iliaca block (infra-inguinal) – probe placement' },
