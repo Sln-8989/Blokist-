@@ -64,6 +64,10 @@ var SRC = {
   salab16: { a: 'Sala-Blanch X ve ark. Reg Anesth Pain Med 2016;41:387-91', d: '10.1097/AAP.0000000000000393' },
   laband24: { a: 'Labandeyra H ve ark. J Clin Anesth 2024;96:111469', d: '10.1016/j.jclinane.2024.111469' },
   narouze14: { a: 'Narouze S. Curr Pain Headache Rep 2014;18:424', d: '10.1007/s11916-014-0424-5' },
+  gofeld09: { a: 'Gofeld M ve ark. Reg Anesth Pain Med 2009;34:475-9', d: '10.1097/AAP.0b013e3181b494de' },
+  bhatia12: { a: 'Bhatia A ve ark. Can J Anaesth 2012;59:1040-7', d: '10.1007/s12630-012-9779-4' },
+  siegent12: { a: 'Siegenthaler A ve ark. Reg Anesth Pain Med 2012;37:224-7', d: '10.1097/AAP.0b013e31823d40fe' },
+  samrid24: { a: 'Samrid R ve ark. Surg Radiol Anat 2024;47:26', d: '10.1007/s00276-024-03533-4' },
   vermey19: { a: 'Vermeylen K ve ark. Reg Anesth Pain Med 2019;44:483-91', d: '10.1136/rapm-2018-100092' },
   sorens26: { a: 'Sørensen JK ve ark. Reg Anesth Pain Med 2026;51:924-30', d: '10.1136/rapm-2025-106557' },
   manick09: { a: 'Manickam B ve ark. Reg Anesth Pain Med 2009;34:578-80', d: '10.1097/AAP.0b013e3181bfbf84' },
@@ -771,11 +775,11 @@ var BLK = {
     t: { tr: 'Stellat ganglion bloğu – prob yerleşimi', en: 'Stellate ganglion block – probe placement' },
     pose: 'supine', at: ['l', 'neck', -1, 0.18, 40], ax: 'cross', nd: 1, side: -1, cam: [-0.6, 0.65, 0.6],
     lm: [{ at: ['l', 'neck', -1, 0.12, 0], n: { tr: 'Krikoid (C6)', en: 'Cricoid (C6)' } }],
-    steps: { tr: ['Hasta sırtüstü, boyun hafif ekstansiyonda.', 'C6 düzeyinde (krikoid) karotis arter ve C6 transvers çıkıntısı (Chassaignac) belirlenir.', 'Lineer prob transvers konur; karotis, tiroid, longus kolli ve prevertebral fasya görülür.', 'İğne in-plane lateralden mediale; uç prevertebral fasyanın altına, longus kollinin önüne yerleştirilir; küçük hacim kaudale C7–T1\'e yayılır.'], en: ['Patient supine, neck slightly extended.', 'At C6 (cricoid) identify the carotid artery and the C6 transverse process (Chassaignac).', 'Place a linear probe transversely; carotid, thyroid, longus colli and prevertebral fascia are seen.', 'Needle in-plane lateral to medial; the tip lies beneath the prevertebral fascia, anterior to longus colli; a small volume spreads caudally to C7–T1.'] },
+    steps: { tr: ['Hasta sırtüstü, baş hafif karşıya, boyun hafif ekstansiyonda.', 'C6 düzeyinde (krikoid) karotis, İJV, tiroid ve C6 ön tüberkülü (Chassaignac) belirlenir; vertebral ve inferior tiroid arter Doppler ile kontrol edilir.', 'Lineer prob transvers konur; tiroid medialde ve yüzeyde, karotis lateralinde; longus colli ve prevertebral fasya derinde görülür.', 'İğne in-plane lateralden mediale, İJV ve karotisin arkasından; uç prevertebral fasyanın altına, longus colli önüne. 5 mL kaudale C4–T1\'e yayılır ve C7–T1\'de, 1. kaburga boynu önündeki stellat gangliona ulaşır.'], en: ['Patient supine, head turned slightly away, neck slightly extended.', 'At C6 (cricoid) identify the carotid, IJV, thyroid and the C6 anterior (Chassaignac) tubercle; check the vertebral and inferior thyroid arteries with Doppler.', 'Place a linear probe transversely; the thyroid is medial and superficial, the carotid lateral to it; longus colli and the prevertebral fascia lie deep.', 'Needle in-plane lateral to medial, behind the IJV and carotid; the tip lies beneath the prevertebral fascia, anterior to longus colli. 5 mL spreads caudally from C4 to T1 and reaches the stellate ganglion at C7–T1, in front of the neck of the 1st rib.'] },
     eff: { flat: 1, area: function (p, pt) { if (pt.arm && pt.side === -1) return 0.45; return !pt.trunk && !pt.arm && !pt.leg && p.x < 0.0 && p.y > 1.46 ? 0.9 : 0; },
       d: { tr: 'Duyu bloğu değil sempatik bloktur: aynı taraf baş, boyun ve kolun sempatik innervasyonu. Başarı belirtisi Horner sendromu ve kolda ısınmadır. Gösterilen alan sempatik etki bölgesidir.', en: 'Not a sensory block but a sympathetic block: sympathetic supply of the ipsilateral head, neck and arm. Signs of success are Horner syndrome and warming of the arm. The area shown is the region of sympathetic effect.' },
       m: { tr: 'Motor etki: yoktur. Rekürren laringeal sinir tutulumu (ses kısıklığı) görülebilir.', en: 'Motor effect: none. Recurrent laryngeal nerve involvement (hoarseness) may occur.' } },
-    s: ['narouze14']
+    s: ['gofeld09', 'narouze14', 'bhatia12', 'siegent12', 'samrid24']
   },
   fam: {
     t: { tr: 'Önkol ortası blokları – prob yerleşimi', en: 'Mid-forearm blocks – probe placement' },

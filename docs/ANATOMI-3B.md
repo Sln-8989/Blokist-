@@ -205,7 +205,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 | SSN (anterior) | Supraklaviküler, omohyoid altı | Lateral→medial | Omuz eklemi; frenik tutulum daha sık | Tran 2017 |
 | Aksiller sinir | Yüzüstü, kuadrangüler aralık, humerusa paralel | Kaudal→kranial | Deltoid derisi C5 + eklem | Tran 2017 |
 | Klavipektoral | Klavikula üzeri, sagital | Kaudal→kranial | Klavikula ön-üst periost/kaslar (fasya) | Labandeyra 2024 |
-| Stellat | Boyun C6 transvers | Lateral→medial | Sempatik: baş-boyun-kol (Horner) | Narouze 2014 |
+| Stellat | Boyun C6 transvers, baş karşı tarafa | Lateral→medial, IJV ve karotis arkasından | Sempatik: baş-boyun-kol (Horner); 5 mL C4–T1 | Gofeld 2009, Narouze 2014, Bhatia 2012, Siegenthaler 2012, Samrid 2024 |
 | Önkol ortası | Önkol volar, transvers | In-plane | El ve bilek C6–C8 | Lee 2008 |
 | Kolda seçici | Kol orta-üst 1/3 medial, transvers | In-plane | Önkol ve el C6–C8 | Lee 2008 |
 | Fasya iliaka (infrainguinal) | İnguinal ligaman altı lateral 1/3 | Lateral→medial | Ön uyluk / lateral, medial değişken (tam blok %30) | Vermeylen 2019 |
@@ -223,7 +223,7 @@ Kullanıcı kuralı: önce PubMed'de etki yayılım alanı kontrol edilir, sonra
 ### Ek kaynaklar (PubMed)
 
 - Blanco 2013 — 10.1111/anae.12344 · Pangthipampai 2025 — 10.1016/j.jclinane.2024.111718 · Elsharkawy 2016 — 10.1111/anae.13498 · Tulgar 2023 — 10.7759/cureus.34582 · Tanaka 2024 — 10.1186/s12871-024-02878-y · Elsharkawy 2021 — 10.1093/pm/pnab296 · Tulgar 2023b — 10.1016/j.jclinane.2023.111163 · Hebbard 2009 — 10.1007/s12630-009-9110-1 · Hand 2015 — 10.1007/s12630-015-0431-y · Dam 2017 — 10.1213/ANE.0000000000001922 · Adhikary 2017 — 10.1111/anae.13647
-- Renes 2009 — 10.1097/AAP.0b013e3181b49256 · Kim 2019 — 10.1097/ALN.0000000000002841 · Tran 2017 — 10.1097/AAP.0000000000000529 · Sala-Blanch 2016 — 10.1097/AAP.0000000000000393 · Labandeyra 2024 — 10.1016/j.jclinane.2024.111469 · Narouze 2014 — 10.1007/s11916-014-0424-5 · Vermeylen 2019 — 10.1136/rapm-2018-100092 · Sørensen 2026 — 10.1136/rapm-2025-106557 · Tran 2018 — 10.1097/AAP.0000000000000778 · Delbos 2019 — 10.1016/j.bpa.2019.05.002 · Karmakar 2021 — 10.1136/rapm-2020-101709 · Govender-Davies 2024 — 10.5115/acb.23.274 · Gupta 2017 — PMID 28853117
+- Renes 2009 — 10.1097/AAP.0b013e3181b49256 · Kim 2019 — 10.1097/ALN.0000000000002841 · Tran 2017 — 10.1097/AAP.0000000000000529 · Sala-Blanch 2016 — 10.1097/AAP.0000000000000393 · Labandeyra 2024 — 10.1016/j.jclinane.2024.111469 · Narouze 2014 — 10.1007/s11916-014-0424-5 · Gofeld 2009 — 10.1097/AAP.0b013e3181b494de · Bhatia 2012 — 10.1007/s12630-012-9779-4 · Siegenthaler 2012 — 10.1097/AAP.0b013e31823d40fe · Samrid 2024 — 10.1007/s00276-024-03533-4 · Narouze 2007 — PMID 17987096 · Mangalgiri 2014 — Vermeylen 2019 — 10.1136/rapm-2018-100092 · Sørensen 2026 — 10.1136/rapm-2025-106557 · Tran 2018 — 10.1097/AAP.0000000000000778 · Delbos 2019 — 10.1016/j.bpa.2019.05.002 · Karmakar 2021 — 10.1136/rapm-2020-101709 · Govender-Davies 2024 — 10.5115/acb.23.274 · Gupta 2017 — PMID 28853117
 
 ### Bilinen sınırlamalar
 
@@ -426,3 +426,10 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - Kaynaklar: `broad00` ve `chin11` (spinal), `karmak09` ve `chin11r` (epidural), `krediet15` (PVB), `ahisk17` (TLIP), `strid17` (lomber pleksus) eklendi.
 - Eski `USGS` sözlüğündeki spinal/epidural/PVB girdileri yalnızca yedek; `CZ` verisi öncelikli olduğu için değiştirilmedi.
 - **Kaynaklar düğmesi (telefon):** USG çizimi eklenince dar ekranda 3B + USG alanı 70vh'yi kaplıyor, bilgi paneli neredeyse sıfır yüksekliğe sıkışıyordu; Kaynaklar kutusu açılsa da görünmüyordu. 700 px altında artık tüm katman kayar, bilgi paneli en az 45vh, düğmeye basınca kutu görünür alana kaydırılır.
+## 2026-12-12 · Boyun (stellat) 2B görsel ↔ 3B ↔ USG uyumu
+- **Stellat ganglion** C7–T1 düzeyine, 1. kosta boynunun önüne taşındı (`buildDeepLayers('neck')`); sempatik zincir longus colli üzerinde C6'dan ganglionuna iner (Samrid 2024, Gofeld 2009).
+- **Vertebral arter** C7'de ganglionun önünden geçip C6 transvers foramenine girer (Narouze 2007).
+- **Tiroid** lob yüksekliği düzeltildi, isthmus 2.–4. trakeal halka düzeyine eklendi (Mangalgiri 2014). C6 kesitinde tiroid karotisin medial ve yüzeyinde.
+- Yalnızca `neck` modeline: 1. kosta, subklavyen arter ve yarı saydam plevra kubbesi (ganglionun altında ve önünde).
+- `sgb` adımları (TR/EN) yeniden yazıldı: baş karşı tarafa, Doppler ile vertebral ve inferior tiroid arterleri, iğne IJV ve karotisin arkasından, 5 mL LA C4–T1 yayılır. Kaynaklar: `gofeld09`, `narouze14`, `bhatia12` (C6'da özofagus %50 trakea lateralinde), `siegent12`, `samrid24`.
+- USG `CZ.sgb` zaten tiroidi medial-yüzeyel, karotisi lateralde gösteriyordu; değişmedi.

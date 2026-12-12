@@ -235,18 +235,26 @@ export function buildDeepLayers(kind) {
     for (var y = 1.475; y < 1.565; y += 0.02) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.015, 16), M(BONE)); c.position.set(0, y, -0.014); root.add(c); [-1, 1].forEach(function (sd) { sph(V(0.022 * sd, y, -0.006), 0.005, BONE); }); }
     [-1, 1].forEach(function (sd) {
       tube([V(0.009 * sd, 1.47, 0.0), V(0.009 * sd, 1.565, -0.002)], 0.0042, MUS);                     /* longus colli */
-      tube([V(0.012 * sd, 1.465, 0.007), V(0.012 * sd, 1.51, 0.008), V(0.012 * sd, 1.565, 0.007)], 0.0013, PAL.nerve); /* servikal sempatik zincir */
-      sph(V(0.012 * sd, 1.472, 0.007), 0.0042, PAL.nerve, 1, 1.4, 1);                                   /* stellat ganglion (C7–T1) */
+      tube([V(0.015 * sd, 1.462, 0.004), V(0.012 * sd, 1.51, 0.008), V(0.012 * sd, 1.565, 0.007)], 0.0013, PAL.nerve); /* servikal sempatik zincir (longus colli üstünde, fasya altında; Gofeld 2009) */
+      sph(V(0.015 * sd, 1.47, 0.004), 0.0042, PAL.nerve, 1, 1.5, 0.8);                                  /* stellat ganglion: C7–T1, 1. kaburga boynu önü, VA arkası (Samrid 2024) */
       sph(V(0.012 * sd, 1.505, 0.008), 0.0026, PAL.nerve, 1, 1.4, 1);                                   /* orta servikal ganglion (C6) */
       tube([V(0.02 * sd, 1.465, 0.014), V(0.02 * sd, 1.565, 0.016)], 0.0045, ART);                      /* ana karotis */
       tube([V(0.031 * sd, 1.465, 0.012), V(0.03 * sd, 1.565, 0.012)], 0.006, VEN, 0.85);                /* İJV */
-      tube([V(0.02 * sd, 1.465, -0.002), V(0.021 * sd, 1.51, -0.006), V(0.022 * sd, 1.565, -0.007)], 0.0024, ART); /* vertebral arter */
-      sph(V(0.016 * sd, 1.5, 0.03), 0.009, 0xb56a5a, 1, 1.6, 0.8);                                      /* tiroid lobu */
+      tube([V(0.014 * sd, 1.458, 0.0095), V(0.016 * sd, 1.478, 0.009), V(0.021 * sd, 1.496, -0.003), V(0.022 * sd, 1.51, -0.006), V(0.022 * sd, 1.565, -0.007)], 0.0024, ART); /* vertebral arter: C7'de ganglionun önünde, C6 foramenine girer */
+      sph(V(0.016 * sd, 1.495, 0.031), 0.009, 0xb56a5a, 0.95, 2.4, 0.8);                                /* tiroid lobu: tiroid kıkırdaktan 5.–6. trakea halkasına */
       tube([V(0.045 * sd, 1.47, 0.035), V(0.04 * sd, 1.52, 0.02), V(0.035 * sd, 1.575, -0.01)], 0.008, 0xb4473f); /* SKM */
     });
     tube([V(0, 1.465, 0.033), V(0, 1.565, 0.035)], 0.009, 0xd8dde0, 0.7);  /* trakea */
     tube([V(0.006, 1.465, 0.016), V(0.005, 1.565, 0.016)], 0.005, 0xd98c8c); /* özofagus (sola deviye) */
-    if (kind === 'neck') return root;
+    box(V(0, 1.483, 0.041), 0.026, 0.011, 0.006, 0xb56a5a);                   /* tiroid isthmusu: 2.–4. trakea halkası (Mangalgiri 2014) */
+    if (kind === 'neck') {
+      [-1, 1].forEach(function (sd) {
+        tube([V(0.012 * sd, 1.46, -0.016), V(0.045 * sd, 1.452, -0.004), V(0.075 * sd, 1.442, 0.024)], 0.0045, BONE);                 /* 1. kaburga (boyun ve gövde) */
+        tube([V(0.015 * sd, 1.428, 0.022), V(0.045 * sd, 1.455, 0.026), V(0.075 * sd, 1.452, 0.032)], 0.0045, ART);                  /* subklavyen arter */
+        var pl = sph(V(0.035 * sd, 1.438, 0.004), 0.022, PAL.pleura); pl.material.transparent = true; pl.material.opacity = 0.35;     /* plevra kubbesi (ganglionun altında) */
+      });
+      return root;
+    }
     /* Brakiyal pleksus ve omuz: sağ taraf koordinatlarıyla yazılır (x < 0), sol için aynalanır. Kord dizilimi Sala-Blanch 2016; köşe cebi Tran 2011. */
     [-1, 1].forEach(function (sd) {
       function R(x, y, z) { return V(-sd * x, y, z); }
