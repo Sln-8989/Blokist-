@@ -369,17 +369,30 @@ function APP(D){
   /* Plan içi yayılım: sinirler numaralı, LA basamaklı yayılır, LA'nın ulaştığı sinir koyu yeşile döner (Rozen 2008; Milan 2011; Støving 2015). */
   var PLANE={tap:function(){
     var ny=[['T9',30],['T10',72],['T11',114],['T12',156],['L1',198]],h='';
+    var nd=function(x1,y1,x2,y2,l){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="pl-nd pl-ndo" stroke-dasharray="'+l+'" style="--len:'+l+'"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="pl-nd" stroke-dasharray="'+l+'" style="--len:'+l+'"/>'};
     h+='<rect x="0" y="0" width="420" height="240" fill="#C8553D" opacity=".16"/>';
     h+='<path d="M0 14 Q150 4 420 26" class="pl-cm"/><text x="250" y="30" class="lb">Kosta kenarı</text>';
     h+='<path d="M0 236 Q60 206 150 222" class="pl-ic"/><text x="8" y="222" class="lb">İliak krista</text>';
-    h+='<line x1="180" y1="4" x2="180" y2="236" class="pl-mx"/><text x="186" y="236" class="lb">Orta aksiller hat</text>';
-    h+='<g class="pl-la"><ellipse class="pl-la1" cx="180" cy="128" rx="58" ry="20"/><ellipse class="pl-la2" cx="180" cy="128" rx="120" ry="62"/><ellipse class="pl-la3" cx="196" cy="168" rx="112" ry="52"/></g>';
+    h+='<line x1="180" y1="4" x2="180" y2="298" class="pl-mx"/><text x="186" y="62" class="lb">Orta aksiller hat</text>';
+    /* LA iki fasya arasında ince tabaka: iğne ucundan çoğunlukla öne (sağa) yayılır, arkaya az gider (Carney 2011). */
+    h+='<g class="pl-la"><path class="pl-la1" style="transform-origin:180px 128px" d="M172 126 C178 116 214 114 232 120 C244 126 238 138 222 141 C200 144 176 138 172 126Z"/>'+
+      '<path class="pl-la2" style="transform-origin:180px 128px" d="M166 124 C168 104 196 92 236 86 C280 82 322 94 338 114 C350 138 340 172 312 184 C276 196 222 188 192 168 C172 156 164 140 166 124Z"/>'+
+      '<path class="pl-la3" style="transform-origin:180px 128px" d="M190 150 C230 170 300 176 340 160 C372 146 398 150 408 172 C414 200 392 228 356 234 C300 240 236 214 204 190 C190 178 184 164 190 150Z"/></g>';
     ny.forEach(function(n,i){var y=n[1];h+='<g class="pl-n pl-n'+i+'"><path d="M40 '+y+' C160 '+(y+8)+' 280 '+(y+28)+' 404 '+(y+42)+'"/><circle cx="24" cy="'+y+'" r="13"/><text x="24" y="'+(y+4)+'" text-anchor="middle">'+n[0]+'</text></g>'});
-    h+='<line x1="414" y1="126" x2="184" y2="128" class="pl-nd" stroke-dasharray="230" style="--len:230"/>';
-    return '<div class="fig plfig"><p class="ft">TAP planı, yakın görünüm: sinirler ve yayılım</p><svg class="pln" viewBox="0 0 420 240" role="img" aria-label="TAP planı yakın görünüm: T9 ile L1 arası sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler">'+h+'</svg>'+
-      '<div class="leg"><span><i style="background:#F1C40F"></i>sinir (henüz bloke değil)</span><span><i style="background:#14832A"></i>LA ulaştı (bloke)</span><span><i style="background:#2ECC40"></i>lokal anestezik</span><span><i style="background:#2ECC40;opacity:.45"></i>değişken yayılım</span><span><i style="background:#111"></i>iğne</span></div>'+
-      '<p class="fc">Yan görünüm, iç oblik kaldırılmış; transversus abdominis yüzeyi. Kranial üstte, anterior sağda. Orta aksiller hatta verilen LA plan içinde basamak basamak yayılır: önce T11, sonra T10 ve T12; L1 değişkendir, T9 genellikle dışında kalır (kadavrada orta aksiller yaklaşım T10–L1). Sinirler plan içinde geniş bağlantılar yaptığı için duyusal etki dermatomal değildir, yan karın duvarında bir alan şeklindedir ve orta hattı geçmez. Şematik çizimdir. Büyütmek için çizime dokunun.</p>'+
-      '<p class="src">'+src({u:'https://doi.org/10.1002/ca.20621',t:'Rozen 2008'})+' · '+src({u:'https://pubmed.ncbi.nlm.nih.gov/21849936/',t:'Milan 2011'})+' · '+src({u:'https://doi.org/10.1097/AAP.0000000000000252',t:'Støving 2015'})+'</p></div>'}};
+    h+=nd(414,126,184,128,230);
+    /* Aynı hizada kesit: derinlik aşağı. LA iç oblik ile transversus abdominis arasında iğ (lens) şeklinde. */
+    h+='<rect x="0" y="244" width="420" height="56" fill="#C8553D" opacity=".08"/><line x1="0" y1="244" x2="420" y2="244" class="pl-sep"/>';
+    h+='<rect x="0" y="250" width="420" height="11" class="pl-mu"/><rect x="0" y="265" width="420" height="13" class="pl-mu"/><rect x="0" y="286" width="420" height="10" class="pl-mu"/>';
+    h+='<text x="6" y="259" class="lb pl-ml">dış oblik</text><text x="6" y="275" class="lb pl-ml">iç oblik</text><text x="6" y="294" class="lb pl-ml">transversus abdominis</text>';
+    h+='<g class="pl-la"><path class="pl-la1" style="transform-origin:180px 282px" d="M176 282 C190 277 226 277 236 282 C226 287 190 287 176 282Z"/>'+
+      '<path class="pl-la2" style="transform-origin:180px 282px" d="M170 282 C200 274 300 274 340 282 C300 290 200 290 170 282Z"/>'+
+      '<path class="pl-la3" style="transform-origin:180px 282px" d="M200 282 C260 277 370 277 410 282 C370 287 260 287 200 282Z"/></g>';
+    h+='<g class="pl-n pl-n2"><circle cx="262" cy="282" r="4"/></g>';
+    h+=nd(414,246,184,281,233);
+    return '<div class="fig plfig"><p class="ft">TAP planı, yakın görünüm: sinirler ve yayılım</p><svg class="pln" viewBox="0 0 420 300" role="img" aria-label="TAP planı yakın görünüm: T9 ile L1 arası sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler">'+h+'</svg>'+
+      '<div class="leg"><span><i style="background:#F1C40F"></i>sinir (henüz bloke değil)</span><span><i style="background:#14832A"></i>LA ulaştı (bloke)</span><span><i style="background:#2ECC40"></i>lokal anestezik</span><span><i style="background:#2ECC40;opacity:.45"></i>değişken yayılım</span><span><i style="background:#DFE6EA;box-shadow:inset 0 0 0 1px #6E7F87"></i>iğne</span></div>'+
+      '<p class="fc">Üstte yan görünüm (iç oblik kaldırılmış, transversus abdominis yüzeyi), altta aynı hizada kesit. Kranial üstte, anterior sağda. Orta aksiller hatta verilen LA kasın içine değil, iç oblik ile transversus abdominis fasyaları arasına ince bir tabaka olarak yayılır; kesitte iğ şeklinde görünür. Yayılım çoğunlukla öne doğrudur, arkaya az gider. Önce T11, sonra T10 ve T12 tutulur; L1 değişkendir, T9 genellikle dışında kalır. Duyusal etki dermatomal değildir, yan karın duvarında bir alan şeklindedir ve orta hattı geçmez. Şematik çizimdir. Büyütmek için çizime dokunun.</p>'+
+      '<p class="src">'+src({u:'https://doi.org/10.1111/j.1365-2044.2011.06855.x',t:'Carney 2011'})+' · '+src({u:'https://doi.org/10.1002/ca.20621',t:'Rozen 2008'})+' · '+src({u:'https://pubmed.ncbi.nlm.nih.gov/21849936/',t:'Milan 2011'})+' · '+src({u:'https://doi.org/10.1097/AAP.0000000000000252',t:'Støving 2015'})+'</p></div>'}};
   function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
