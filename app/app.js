@@ -365,7 +365,22 @@ function APP(D){
   var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'mtapa',eoi:'eoi',esp:'esp',pvb:'pvb',itp:'itp',rib:'rib',spsip:'spsip',icnb:'icnb',sap:'sap',pecs1:'pecs1',pecs2:'pecs2',tlip:'tlip',rifpb:'rifpb'};
   var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm',peng:'hip',sci:'hip',sifib:'hip',isb:'plexus',scb:'plexus',ccb:'plexus',icb:'plexus',ssn:'plexus',ssna:'plexus',axn:'plexus'};
   var ATLN={leg:'3B atlas: alt ekstremite katmanları',arm:'3B atlas: üst ekstremite katmanları',hip:'3B atlas: kalça ve gluteal bölge',plexus:'3B atlas: brakiyal pleksus yolu ve omuz'};
-  function blockFig(k,key){return blockFig0(k,key)+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')}
+
+  /* Plan içi yayılım: sinirler numaralı, LA basamaklı yayılır, LA'nın ulaştığı sinir koyu yeşile döner (Rozen 2008; Milan 2011; Støving 2015). */
+  var PLANE={tap:function(){
+    var ny=[['T9',30],['T10',72],['T11',114],['T12',156],['L1',198]],h='';
+    h+='<rect x="0" y="0" width="420" height="240" fill="#C8553D" opacity=".16"/>';
+    h+='<path d="M0 14 Q150 4 420 26" class="pl-cm"/><text x="250" y="30" class="lb">Kosta kenarı</text>';
+    h+='<path d="M0 236 Q60 206 150 222" class="pl-ic"/><text x="8" y="222" class="lb">İliak krista</text>';
+    h+='<line x1="180" y1="4" x2="180" y2="236" class="pl-mx"/><text x="186" y="236" class="lb">Orta aksiller hat</text>';
+    h+='<g class="pl-la"><ellipse class="pl-la1" cx="180" cy="128" rx="58" ry="20"/><ellipse class="pl-la2" cx="180" cy="128" rx="120" ry="62"/><ellipse class="pl-la3" cx="196" cy="168" rx="112" ry="52"/></g>';
+    ny.forEach(function(n,i){var y=n[1];h+='<g class="pl-n pl-n'+i+'"><path d="M40 '+y+' C160 '+(y+8)+' 280 '+(y+28)+' 404 '+(y+42)+'"/><circle cx="24" cy="'+y+'" r="13"/><text x="24" y="'+(y+4)+'" text-anchor="middle">'+n[0]+'</text></g>'});
+    h+='<line x1="414" y1="126" x2="184" y2="128" class="pl-nd" stroke-dasharray="230" style="--len:230"/>';
+    return '<div class="fig plfig"><p class="ft">TAP planı, yakın görünüm: sinirler ve yayılım</p><svg class="pln" viewBox="0 0 420 240" role="img" aria-label="TAP planı yakın görünüm: T9 ile L1 arası sinirler, iğne ucundan yayılan lokal anestezik ve bloke olan sinirler">'+h+'</svg>'+
+      '<div class="leg"><span><i style="background:#F1C40F"></i>sinir (henüz bloke değil)</span><span><i style="background:#14832A"></i>LA ulaştı (bloke)</span><span><i style="background:#2ECC40"></i>lokal anestezik</span><span><i style="background:#2ECC40;opacity:.45"></i>değişken yayılım</span><span><i style="background:#111"></i>iğne</span></div>'+
+      '<p class="fc">Yan görünüm, iç oblik kaldırılmış; transversus abdominis yüzeyi. Kranial üstte, anterior sağda. Orta aksiller hatta verilen LA plan içinde basamak basamak yayılır: önce T11, sonra T10 ve T12; L1 değişkendir, T9 genellikle dışında kalır (kadavrada orta aksiller yaklaşım T10–L1). Sinirler plan içinde geniş bağlantılar yaptığı için duyusal etki dermatomal değildir, yan karın duvarında bir alan şeklindedir ve orta hattı geçmez. Şematik çizimdir. Büyütmek için çizime dokunun.</p>'+
+      '<p class="src">'+src({u:'https://doi.org/10.1002/ca.20621',t:'Rozen 2008'})+' · '+src({u:'https://pubmed.ncbi.nlm.nih.gov/21849936/',t:'Milan 2011'})+' · '+src({u:'https://doi.org/10.1097/AAP.0000000000000252',t:'Støving 2015'})+'</p></div>'}};
+  function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
     var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
