@@ -8,6 +8,8 @@ import { THREE, V, t, esc, L, CSS, srcHtml, openBlock, BLK, PAL, stdMat, stdLigh
 
 var EN = L === 'en';
 function tx(tr, en) { return EN ? en : tr; }
+var ABEN = { 'BT': 'GT', 'FB': 'FH', 'İP': 'IP', 'İPE': 'IPE', 'İT': 'IT', 'İl': 'Il', 'AİİS': 'AIIS', 'SİAS': 'ASIS', 'Kb': 'Rb', 'Klv': 'Clv', 'Kor': 'Cor', 'SKM': 'SCM', 'K1': 'R1', 'Plv': 'Pl', 'OSK': 'MS', 'ASK': 'AS', 'Sbk': 'Scl' };
+function AB(a) { return EN && ABEN[a] || a; }
 function N(tr, en) { return { tr: tr, en: en }; }
 var GRAY = N('Standart anatomi (Gray\'s Anatomy for Students, 4. baskı)', 'Standard anatomy (Gray\'s Anatomy for Students, 4th ed.)');
 
@@ -534,7 +536,7 @@ function build(S, D, preBlk) {
   function label(p, txt, cls, g) { var d = document.createElement('div'); d.className = 'a3d-lb' + (cls ? ' ' + cls : ''); d.textContent = txt; cv.appendChild(d); labels.push({ p: p, d: d, g: g }); }
   var all = D.M.map(function (m) { return [m, m.g]; }).concat(D.B.map(function (b) { return [b, 'bone']; }), D.NV.map(function (v) { return [v, v.c === 'n' ? 'nv' : 'ves']; }));
   D.LAB.forEach(function (k) { var e = all.filter(function (q) { return q[0].k === k; })[0]; if (!e) return; var it = e[0], kf = it.kf, ym = (kf[0][0] + kf[kf.length - 1][0]) / 2, s = lerpKF(kf, ym), M = Mof(D, ym);
-    var p = it.ab ? P3(ym, s[0], s[3] * M + 0.001) : P3(ym, s[0], s[1] * M + (s[2] || 0)); label(p, it.ab && it.g ? (it.g === 'bone' ? t(it.n) : it.ab) : t(it.n).replace(/ \(.*\)$/, ''), e[1] === 'nv' ? 'd' : e[1] === 'ves' ? 'm' : '', e[1]); });
+    var p = it.ab ? P3(ym, s[0], s[3] * M + 0.001) : P3(ym, s[0], s[1] * M + (s[2] || 0)); label(p, it.ab && it.g ? (it.g === 'bone' ? t(it.n) : AB(it.ab)) : t(it.n).replace(/ \(.*\)$/, ''), e[1] === 'nv' ? 'd' : e[1] === 'ves' ? 'm' : '', e[1]); });
 
   /* görünürlük */
   var vis = {}; GROUPS.forEach(function (g) { vis[g.k] = true; });
@@ -594,8 +596,8 @@ function build(S, D, preBlk) {
     var sv = D.open ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - D.fas) * sc).toFixed(1) + '" fill="#2a1a18"/>' + sect(0, D.open, Rr - 0.0012, Rr, '#e7c3a6') + sect(0, D.open, Rr - D.fas, Rr - 0.0012, '#f0cf7a', 0.85) :
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + (Rr * sc).toFixed(1) + '" fill="#e7c3a6"/><circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - 0.0012) * sc).toFixed(1) + '" fill="#f0cf7a" fill-opacity=".85"/><circle cx="' + cx + '" cy="' + cy + '" r="' + ((Rr - D.fas) * sc).toFixed(1) + '" fill="#2a1a18" stroke="#f4f4f0" stroke-width="1.4"/>';
     var legend = [];
-    D.M.forEach(function (m) { if (!inKF(m.kf, y)) return; var s = lerpKF(m.kf, y); sv += sect(s[0], s[1], s[2] * M, s[3] * M, HEX(m.col || COL[m.g] || COL.dm)); var q = XY(s[0], (s[2] + s[3]) / 2 * M); sv += T(q[0], q[1] + 4, m.ab, 'middle', 'font-size:11px;font-weight:600' + (m.g === 'bone' ? ';fill:#333' : '')); legend.push(m.ab + ' = ' + t(m.n)); });
-    D.B.forEach(function (b) { if (!inKF(b.kf, y)) return; var s = lerpKF(b.kf, y), q = XY(s[0], s[1] * M); sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (s[2] * sc).toFixed(1) + '" fill="#f2ead8"/>' + T(q[0], q[1] + 4, b.ab || t(b.n), 'middle', 'fill:#333;font-size:11px;font-weight:600'); if (b.ab) legend.push(b.ab + ' = ' + t(b.n)); });
+    D.M.forEach(function (m) { if (!inKF(m.kf, y)) return; var s = lerpKF(m.kf, y); sv += sect(s[0], s[1], s[2] * M, s[3] * M, HEX(m.col || COL[m.g] || COL.dm)); var q = XY(s[0], (s[2] + s[3]) / 2 * M); sv += T(q[0], q[1] + 4, AB(m.ab), 'middle', 'font-size:11px;font-weight:600' + (m.g === 'bone' ? ';fill:#333' : '')); legend.push(AB(m.ab) + ' = ' + t(m.n)); });
+    D.B.forEach(function (b) { if (!inKF(b.kf, y)) return; var s = lerpKF(b.kf, y), q = XY(s[0], s[1] * M); sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (s[2] * sc).toFixed(1) + '" fill="#f2ead8"/>' + T(q[0], q[1] + 4, AB(b.ab) || t(b.n), 'middle', 'fill:#333;font-size:11px;font-weight:600'); if (b.ab) legend.push(AB(b.ab) + ' = ' + t(b.n)); });
     if (curBlk) D.BL[curBlk].la.forEach(function (a) { if (y < a[0] - 0.02 || y > a[1] + 0.02) return; sv += sect((a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4] * M, a[5] * M, '#3fd07a', 0.9); });
     var nvl = [];
     D.NV.forEach(function (v) { if (!inKF(v.kf, y)) return; var s = lerpKF(v.kf, y), q = XY(s[0], s[1] * M), r = Math.max(2.6, s[2] * sc); sv += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + HEX(COL[v.c]) + '" stroke="#10181c" stroke-width=".6"/>'; if (v.c !== 'v') nvl.push([q, t(v.n).replace(/ \(.*\)$/, ''), v.c]); });
