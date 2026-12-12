@@ -425,3 +425,4 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - **USG PVB:** transvers interkostal görünüm parasagitale çevrildi (o:KR, iğne kraniyalden, LA SKTL ile plevra arasında, plevra aşağı itiliyor); başlık, açıklama ve EN metni güncellendi. 2B ve 3B'deki parasagital yaklaşımla aynı (Krediet 2015).
 - Kaynaklar: `broad00` ve `chin11` (spinal), `karmak09` ve `chin11r` (epidural), `krediet15` (PVB), `ahisk17` (TLIP), `strid17` (lomber pleksus) eklendi.
 - Eski `USGS` sözlüğündeki spinal/epidural/PVB girdileri yalnızca yedek; `CZ` verisi öncelikli olduğu için değiştirilmedi.
+- **Kaynaklar düğmesi (telefon):** USG çizimi eklenince dar ekranda 3B + USG alanı 70vh'yi kaplıyor, bilgi paneli neredeyse sıfır yüksekliğe sıkışıyordu; Kaynaklar kutusu açılsa da görünmüyordu. 700 px altında artık tüm katman kayar, bilgi paneli en az 45vh, düğmeye basınca kutu görünür alana kaydırılır.
