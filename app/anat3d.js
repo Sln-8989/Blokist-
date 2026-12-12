@@ -703,7 +703,7 @@ var BLK = {
   },
   icb: {
     t: { tr: 'İnfraklaviküler blok – prob yerleşimi', en: 'Infraclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.40, th: -58, ax: 'sag', nd: 1, side: -1, peri: 1, cam: [-0.55, 0.75, 0.55],
+    pose: 'supine', armUp: -1, y: 1.40, th: -58, ax: 'sag', nd: 1, side: -1, peri: 1, tdp: 0.024, cam: [-0.55, 0.75, 0.55],
     lm: [{ y: 1.43, th: -62, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.445, th: -30, n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Korakoidin medial ve kaudalinde deltopektoral oluk belirlenir.', 'Lineer prob parasagital konur; pektoral kasların altında aksiller arter ve çevresinde lateral, posterior ve medial kordlar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik arterin arkasına (saat 6 yönü) verilir ve kordları sarar.'], en: ['Patient supine, arm abducted 90°.', 'Identify the deltopectoral groove medial and caudal to the coracoid.', 'Place a linear probe parasagittally; the axillary artery beneath the pectoral muscles and the lateral, posterior and medial cords around it are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given behind the artery (6 o\'clock) and surrounds the cords.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
@@ -1350,7 +1350,7 @@ function build(S) {
       if (S.n2 && nf <= 0) { S.n2[0].visible = S.n2[1].visible = false; }
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, 0.11).addScaledVector(sp.n, 0.05);
-        var tip = sp.p.clone().addScaledVector(dir, 0.006).addScaledVector(sp.n, -0.018);
+        var tip = sp.p.clone().addScaledVector(dir, 0.006).addScaledVector(sp.n, -(spec.tdp || 0.018)); /* tdp: uç derinliği (m); iğne sinir tüpünün içinden geçmesin (tools/igne-sinir-3b.mjs) */
         /* nöraksiyel: uç orta hatta laminalar arası pencereye (nt[0] y, nt[1] kanal merkezine göre derinlik); giriş probun kaudal ucunun hemen altında (nt[2] y), paramedian (Conroy 2013) */
         if (spec.nt) { tip = V(0, spec.nt[0], -0.3 * tp(spec.nt[0])[1] - 0.03 + spec.nt[1]); var ent = surf(spec.nt[2], spec.th).p; start = ent.clone().addScaledVector(ent.clone().sub(tip).normalize(), 0.05); }
         var cur = start.clone().lerp(tip, nf), mid = start.clone().add(cur).multiplyScalar(0.5), len = start.distanceTo(cur) + 0.03;

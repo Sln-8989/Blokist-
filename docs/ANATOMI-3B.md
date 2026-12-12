@@ -453,3 +453,4 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - `buildDeepLayers(kind, arm)` ve `buildSpread(kind, key, side, yc0, arm)` isteğe bağlı `arm = { s: armUp }` alır; yalnız kolu kalkık taraf etkilenir. isb, scb, ssn, ssna, axn değişmez.
 - Sayısal denetim: icb LA (-0,150; 1,396; 0,024→0,031), kord ucu (-0,19; 1,378)→(-0,242; 1,424), humerus başı (-0,200; 1,429); korakoid, ccb LA ve karşı taraf değişmedi.
 
+- İğne denetimi (`tools/igne-sinir-3b.mjs`): kol kalkınca sinirler 7 mm yüzeyelleştiği için icb'de 1,8 cm derinde biten iğne bir kordun içinden geçiyordu. `spec.tdp` (uç derinliği, varsayılan 0,018 m) eklendi; icb'de 0,024 m: iğne kordların arasından geçer, ucu arterin hemen yanında durur.
