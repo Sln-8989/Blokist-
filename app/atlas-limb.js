@@ -4,7 +4,7 @@
    Açı: 0 ön, +90 lateral, -90 medial, ±180 arka (sağ uzuv). Oranlar kas zarfına (deri − yağ − fasya) göredir.
    3B model ve enine kesit SVG'si aynı veriden çizilir. Yer, başlangıç–yapışma, sinir ve işlevler standart anatomi kaynağına
    (Gray's Anatomy for Students), blok planları ilgili bloğun 3B kaynaklarına dayanır. */
-import { THREE, V, t, esc, L, CSS, srcHtml, openBlock, BLK } from './anat3d.js';
+import { THREE, V, t, esc, L, CSS, srcHtml, openBlock, BLK, PAL, stdMat, stdLights } from './anat3d.js';
 
 var EN = L === 'en';
 function tx(tr, en) { return EN ? en : tr; }
@@ -393,7 +393,8 @@ var PLX = {
 var REG = { leg: LEG, arm: ARM, hip: HIP, plexus: PLX };
 /* anahtar kesitler y'ye göre artan sırada olmalı */
 [LEG, ARM, HIP, PLX].forEach(function (D) { D.M.concat(D.B, D.NV).forEach(function (o) { o.kf.sort(function (a, b) { return a[0] - b[0]; }); }); });
-var COL = { sm: 0xb4473f, dm: 0x93362f, bone: 0xf2ead8, n: 0xf1c40f, a: 0xc0392b, v: 0x3867c8, skin: 0xe7c3a6, fat: 0xf0cf7a, fas: 0xf4f4f0, la: 0x3fd07a };
+/* renkler ortak standarttan (anat3d.js PAL); sm/dm yüzeyel/derin kas tonu */
+var COL = { sm: 0xb4473f, dm: 0x93362f, bone: PAL.bone, n: PAL.nerve, a: PAL.artery, v: PAL.vein, skin: PAL.skin, fat: PAL.fat, fas: PAL.fascia, la: PAL.la };
 var HEX = function (c) { return '#' + ('00000' + c.toString(16)).slice(-6); };
 
 var CSSA = '.atl-ch{display:flex;flex-wrap:wrap;gap:6px}.atl-ch button{min-height:44px}.atl-row{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap}.atl-row label{font-size:14px}.atl-row input[type=range]{flex:1;min-width:140px;height:44px}' +
@@ -459,10 +460,10 @@ export function buildInBody(reg, sd, limbPt, segDef) {
   var out = { up: new THREE.Group(), lo: new THREE.Group() };
   try {
     [[0, 9, out.up], [-9, 0, out.lo]].forEach(function (h) {
-      D.M.forEach(function (m) { var kf = clipKF(m.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(sectorGeo(D, kf), new THREE.MeshStandardMaterial({ color: m.col || COL[m.g] || COL.dm, roughness: 0.65, side: THREE.DoubleSide }))); });
-      D.B.forEach(function (b) { var kf = clipKF(b.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(rodGeo(D, kf), new THREE.MeshStandardMaterial({ color: COL.bone, roughness: 0.5, side: THREE.DoubleSide }))); });
+      D.M.forEach(function (m) { var kf = clipKF(m.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(sectorGeo(D, kf), stdMat(m.col || COL[m.g] || COL.dm, 1, { side: THREE.DoubleSide }))); });
+      D.B.forEach(function (b) { var kf = clipKF(b.kf, h[0], h[1]); if (kf) h[2].add(new THREE.Mesh(rodGeo(D, kf), stdMat(COL.bone, 1, { side: THREE.DoubleSide }))); });
       D.NV.forEach(function (v) { var kf = clipKF(v.kf, h[0], h[1]); if (!kf) return; var pts = nvPts(D, kf), r = kf.reduce(function (s2, q) { return s2 + q[3]; }, 0) / kf.length;
-        h[2].add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), new THREE.MeshStandardMaterial({ color: COL[v.c], roughness: 0.45, emissive: v.c === 'n' ? 0x3a2c00 : 0 }))); });
+        h[2].add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), stdMat(COL[v.c]))); });
     });
   } finally { XF = null; }
   return out;
@@ -475,7 +476,7 @@ export function buildSpreadInBody(reg, sd, key, limbPt, segDef) {
   try {
     for (var i = 0; i < 6; i++) { var f = (i + 1) / 6, o = { up: new THREE.Group(), lo: new THREE.Group() };
       D.BL[key].la.forEach(function (a) { var yc = (a[0] + a[1]) / 2, hy = (a[1] - a[0]) / 2 * (0.3 + 0.7 * f), tc = (a[2] + a[3]) / 2, ht = (a[3] - a[2]) / 2 * (0.4 + 0.6 * f), rc = (a[4] + a[5]) / 2, hr = (a[5] - a[4]) / 2 * (0.5 + 0.5 * f);
-        var m = new THREE.Mesh(sectorGeo(D, [[yc - hy, tc, ht, rc - hr, rc + hr], [yc + hy, tc, ht, rc - hr, rc + hr]]), new THREE.MeshStandardMaterial({ color: COL.la, emissive: 0x0d5a2a, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = 6;
+        var m = new THREE.Mesh(sectorGeo(D, [[yc - hy, tc, ht, rc - hr, rc + hr], [yc + hy, tc, ht, rc - hr, rc + hr]]), stdMat(COL.la, 0.8, { side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = 6;
         (yc >= 0 ? o.up : o.lo).add(m); });
       st.push(o); }
   } finally { XF = null; }
@@ -507,26 +508,26 @@ function build(S, D, preBlk) {
   var cv = S.ov.querySelector('.a3d-cv'), tb = S.ov.querySelector('.a3d-tb'), inf = S.ov.querySelector('.a3d-in');
   var R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); cv.appendChild(R.domElement); S.R = R;
   var scene = new THREE.Scene(); S.scene = scene; var cam = new THREE.PerspectiveCamera(30, 1, 0.02, 20);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.5)); var dl = new THREE.DirectionalLight(0xffffff, 1.3); dl.position.set(1, 2, 2); scene.add(dl); var dl2 = new THREE.DirectionalLight(0xffffff, 0.6); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+  stdLights(scene);
   var root = new THREE.Group(); scene.add(root);
   var groups = {}; function grp(k) { if (!groups[k]) { groups[k] = new THREE.Group(); root.add(groups[k]); } return groups[k]; }
   var pick = [], byK = {}, NAME = {};
-  function mat(col, op, rough) { return new THREE.MeshStandardMaterial({ color: col, roughness: rough || 0.65, side: THREE.DoubleSide, transparent: op != null, opacity: op == null ? 1 : op, depthWrite: op == null }); }
+  function mat(col, op, rough) { var m = stdMat(col, op == null ? 1 : op, { side: THREE.DoubleSide, transparent: op != null, depthWrite: op == null }); if (rough) m.roughness = rough; return m; }
   function add(m, g, k) { m.userData.k = k; grp(g).add(m); pick.push(m); (byK[k] = byK[k] || []).push(m); return m; }
   var Y0 = D.y[0], Y1 = D.y[1], OW = D.open || 180, skKF = [[Y0, 0, OW, 0, 0], [Y1, 0, OW, 0, 0]];
   NAME.skin = GROUPS[0].n; NAME.fat = N('Cilt altı yağ', 'Subcutaneous fat'); NAME.fas = N('Derin fasya (fasya lata / brakiyal / antebrakiyal)', 'Deep fascia (fascia lata / brachial / antebrachial)');
   add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - 0.0012, r]; }), mat(COL.skin, null, 0.75)), 'skin', 'skin');
   add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas, r - 0.0013]; }), mat(COL.fat, 0.45)), 'fat', 'fat');
-  add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas - 0.0007, r - D.fas]; }), mat(COL.fas, 0.28, 0.4)), 'fas', 'fas');
+  add(new THREE.Mesh(sectorGeo(D, skKF, function (y) { var r = Rof(D, y); return [r - D.fas - 0.0007, r - D.fas]; }), mat(COL.fas, 0.28)), 'fas', 'fas');
   D.M.forEach(function (m) { NAME[m.k] = m.n; add(new THREE.Mesh(sectorGeo(D, m.kf), mat(m.col || COL[m.g] || COL.dm, m.col ? 0.6 : null)), m.g, m.k); });
   D.B.forEach(function (b) { NAME[b.k] = b.n; add(new THREE.Mesh(rodGeo(D, b.kf), mat(COL.bone, null, 0.5)), 'bone', b.k); });
   D.NV.forEach(function (v) { NAME[v.k] = v.n; var pts = nvPts(D, v.kf), r = v.kf.reduce(function (s, q) { return s + q[3]; }, 0) / v.kf.length;
-    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), new THREE.MeshStandardMaterial({ color: COL[v.c], roughness: 0.45 })), v.c === 'n' ? 'nv' : 'ves', v.k); });
+    add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(12, pts.length * 3), r, 8, false), stdMat(COL[v.c])), v.c === 'n' ? 'nv' : 'ves', v.k); });
 
   /* LA planları */
   var laGrp = new THREE.Group(); root.add(laGrp);
   function showLA(k) { while (laGrp.children.length) { var c = laGrp.children.pop(); c.geometry.dispose(); c.material.dispose(); } if (!k) return;
-    D.BL[k].la.forEach(function (a) { var kf = [[a[0], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]], [a[1], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]]]; var m = new THREE.Mesh(sectorGeo(D, kf), new THREE.MeshStandardMaterial({ color: COL.la, emissive: 0x0d5a2a, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthTest: false })); m.renderOrder = 5; laGrp.add(m); }); }
+    D.BL[k].la.forEach(function (a) { var kf = [[a[0], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]], [a[1], (a[2] + a[3]) / 2, (a[3] - a[2]) / 2, a[4], a[5]]]; var m = new THREE.Mesh(sectorGeo(D, kf), stdMat(COL.la, 0.85, { side: THREE.DoubleSide, depthTest: false })); m.renderOrder = 5; laGrp.add(m); }); }
 
   /* etiketler */
   var labels = [];
@@ -559,7 +560,7 @@ function build(S, D, preBlk) {
   function intro() {
     inf.innerHTML = '<h3>' + tx('Nasıl kullanılır', 'How to use') + '</h3><p>' + tx('Bir yapıya dokunun: adı, başlangıç ve yapışma yeri, siniri, işlevi ve blokla ilişkisi açılır. Diseksiyon kaydırıcısı deriden derin kaslara kadar katmanları kaldırır; düğmelerle her katmanı ayrı açıp kapatın. Blok düğmesi LA\'nın açıldığı yeri yeşille gösterir; "Enine kesit" aynı yapıları USG kesitindeki gibi gösterir.', 'Tap a structure: its name, origin and insertion, nerve supply, action and relation to blocks open. The dissection slider removes layers from skin to deep muscles; toggle each layer with the buttons. A block button shows where LA opens in green; "Cross-section" shows the same structures as on an ultrasound section.') + '</p>' +
       (D.note ? '<p class="atl-note">' + esc(t(D.note)) + '</p>' : '') + (D === HIP || D === PLX ? '' : D === ARM ? '<p class="atl-note">' + tx('Model aksilladan bileğe kadardır; interskalen, supraklaviküler ve infraklaviküler düzeyler (boyun ve klavikula çevresi) bu atlasta henüz yok, bu blokların 3B prob yerleşimi açılabilir.', 'The model spans axilla to wrist; interscalene, supraclavicular and infraclavicular levels (neck and clavicle region) are not yet in this atlas; their 3D probe placement can be opened.') + '</p>' : '<p class="atl-note">' + tx('Model inguinal ligamanın altından ayak bileğine kadardır; kalça ekleminin kendisi (PENG) ve gluteal bölge (subgluteal siyatik) bu atlasta henüz yok.', 'The model spans from below the inguinal ligament to the ankle; the hip joint itself (PENG) and the gluteal region (subgluteal sciatic) are not yet in this atlas.') + '</p>') +
-      '<p class="atl-note">' + tx('Şematik modeldir; gerçek kadavra veya hasta görüntüsü değildir. Sağ ekstremite, anatomik pozisyon. Hekim kararı esastır.', 'Schematic model; not a cadaver or patient image. Right limb, anatomical position. Clinical judgement prevails.') + '</p>' + gray;
+      '<p class="atl-note">' + tx('Şematik modeldir; gerçek kadavra veya hasta görüntüsü değildir. Sağ ekstremite, anatomik pozisyon. Hekim kararı esastır.', 'Schematic model; not a cadaver or patient image. Right limb, anatomical position. Clinical judgement prevails.') + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>' + gray;
   }
   var pulse = null, hiM = [];
   function highlight(k) { hiM.forEach(function (m) { m.material.emissive.setHex(0); }); hiM = []; if (!byK[k] || /^(skin|fat|fas)$/.test(k)) return; byK[k].forEach(function (m) { m.material.emissive.setHex(0x264a52); hiM.push(m); }); }

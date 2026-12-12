@@ -452,7 +452,7 @@ var BLK = {
   ql1: {
     t: { tr: 'QL1 (lateral kuadratus lumborum) – prob yerleşimi', en: 'QL1 (lateral quadratus lumborum) – probe placement' },
     pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075,
-    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }], th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' } }], th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
     lm: [{ y: 1.14, th: -110, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -118, n: { tr: 'Posterior aksiller hat', en: 'Posterior axillary line' } }],
     steps: { tr: ['Hasta masada lateral dekübitusta yatar: blok tarafı (burada sağ) üstte, alttaki kol öne uzanmış, kalça ve dizler hafif fleksiyonda.', 'İliak krista ile 12. kosta arası, posterior aksiller hat belirlenir.', 'Konveks prob iliak krista üzerinde transvers yerleştirilir; QL kası ve transversus abdominis aponevrozu görülür.', 'İğne in-plane, anteriordan posteriora; lokal anestezik QL\'nin anterolateral kenarına verilir.'], en: ['Patient lies in lateral decubitus on the table: block side (here right) up, lower arm forward, hips and knees slightly flexed.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely above the iliac crest; QL and the transversus abdominis aponeurosis are seen.', 'Needle in-plane, anterior to posterior; local anaesthetic is given at the anterolateral border of QL.'] },
@@ -475,7 +475,7 @@ var BLK = {
   peng: {
     t: { tr: 'PENG bloğu – prob yerleşimi', en: 'PENG block – probe placement' },
     pose: 'supine', cvx: 1, y: 0.905, th: -33, ax: 'peng', nd: -1, side: -1,
-    curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, c: 0xd03030, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
+    curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
     steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
     eff: { capsule: 1, endCam: [0.05, 1.0, 0.12], endDist: 0.75, area: function (p, pt) { var c = V(-0.09, 0.89, 0.1), d = Math.hypot(p.x - c.x, p.y - c.y); if (p.z < 0.0 || p.x > -0.02) return 0; if (d < 0.055) return 1; if (pt.leg === 'thigh' && pt.side === -1) return 0.45; if (pt.leg === 'lower' && pt.side === -1 && p.x > -0.1 && p.y > 0.06) return 0.3; return 0; }, flat: 1,
@@ -592,7 +592,7 @@ var BLK = {
   ql2: {
     t: { tr: 'QL2 (posterior kuadratus lumborum) – prob yerleşimi', en: 'QL2 (posterior quadratus lumborum) – probe placement' },
     pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075, th: -135, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
-    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' }, c: 0xffffff }],
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' } }],
     steps: { tr: ['Hasta lateral dekübitusta, blok tarafı üstte.', 'İliak krista ile 12. kosta arasında posterior aksiller hat belirlenir.', 'Konveks prob transvers konur; QL kası, latissimus dorsi ve torakolomber fasya görülür.', 'İğne in-plane anteriordan posteriora; lokal anestezik QL\'nin arka yüzüne, QL ile latissimus/ESK arasındaki torakolomber fasya katmanına verilir.'], en: ['Patient in lateral decubitus, block side up.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely; QL, latissimus dorsi and the thoracolumbar fascia are seen.', 'Needle in-plane anterior to posterior; local anaesthetic is given on the posterior surface of QL, in the thoracolumbar fascia layer between QL and latissimus/ESM.'] },
     eff: { flat: 1, area: AR({ a0: -150, a1: 0, y0: 0.9, y1: 1.16, d0: -150, d1: -45, w: 0.6 }),
       d: { tr: 'Fasya bloğudur: lokal anestezik QL\'nin arka yüzü boyunca torakolomber fasyada açılır. Etki ipsilateral anterolateral karın duvarındadır (yaklaşık T7–L1, değişken); gönüllü dermatom verisi sınırlıdır.', en: 'A fascial plane block: local anaesthetic opens along the posterior surface of QL in the thoracolumbar fascia. The effect is on the ipsilateral anterolateral abdominal wall (about T7–L1, variable); volunteer dermatome data are limited.' },
@@ -625,7 +625,7 @@ var BLK = {
     t: { tr: 'İlioinguinal / iliohipogastrik blok – prob yerleşimi', en: 'Ilioinguinal / iliohypogastric block – probe placement' },
     pose: 'supine', y: 0.97, th: -48, ax: 'tr', nd: 1, side: -1, cam: [-0.4, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
-    curves: [{ pts: [['s', 0.965, -55], ['s', 1.0, -28], ['s', 1.03, 0]], n: { tr: 'SİAS–umbilikus hattı', en: 'ASIS–umbilicus line' }, c: 0xffffff, at: 1 }],
+    curves: [{ pts: [['s', 0.965, -55], ['s', 1.0, -28], ['s', 1.03, 0]], n: { tr: 'SİAS–umbilikus hattı', en: 'ASIS–umbilicus line' }, at: 1 }],
     steps: { tr: ['Hasta sırtüstü.', 'SİAS ile umbilikus arasındaki hat belirlenir.', 'Lineer prob bu hatta, SİAS\'in hemen medialinde konur; üç kas katmanı ve iç oblik ile transversus arasındaki iki sinir görülür.', 'İğne in-plane medialden laterale; lokal anestezik iç oblik ile transversus abdominis arasına, sinirlerin çevresine verilir.'], en: ['Patient supine.', 'Identify the line between the ASIS and the umbilicus.', 'Place a linear probe on this line just medial to the ASIS; three muscle layers and the two nerves between internal oblique and transversus are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given between internal oblique and transversus abdominis around the nerves.'] },
     eff: { hi: ['T12', 'L1'], area: AR({ a0: -75, a1: 0, y0: 0.86, y1: 0.99, limb: function (p, pt) { return pt.leg === 'thigh' && pt.side === -1 && p.x > -0.09 && p.z > -0.02 && p.y > 0.78 ? 0.6 : 0; } }),
       d: { tr: 'İliohipogastrik (suprapubik bölge) ve ilioinguinal (kasık, uyluğun üst-iç yüzü, genital bölge) sinirlerinin alanı; T12–L1.', en: 'The territory of the iliohypogastric (suprapubic area) and ilioinguinal (groin, upper medial thigh, genital area) nerves; T12–L1.' },
@@ -749,7 +749,7 @@ var BLK = {
     t: { tr: 'Klavipektoral fasya bloğu – prob yerleşimi', en: 'Clavipectoral fascia block – probe placement' },
     pose: 'supine', y: 1.438, th: -30, ax: 'sag', nd: -1, side: -1, cam: [-0.4, 0.8, 0.55],
     lm: [{ y: 1.448, th: -12, n: { tr: 'Klavikula (medial)', en: 'Clavicle (medial)' } }, { y: 1.445, th: -50, n: { tr: 'Klavikula (lateral)', en: 'Clavicle (lateral)' } }],
-    curves: [{ pts: [['s', 1.45, -5], ['s', 1.448, -25], ['s', 1.445, -45], ['s', 1.448, -62]], n: { tr: 'Klavikula', en: 'Clavicle' }, c: 0xffffff }],
+    curves: [{ pts: [['s', 1.45, -5], ['s', 1.448, -25], ['s', 1.445, -45], ['s', 1.448, -62]], n: { tr: 'Klavikula', en: 'Clavicle' } }],
     steps: { tr: ['Hasta sırtüstü.', 'Kırık hattının medial ve lateralinde klavikula belirlenir.', 'Lineer prob klavikulaya dik (sagital) konur; klavikula, üstünde klavipektoral fasya ve kas yapışmaları görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik fasya ile klavikula arasına, medial ve lateral iki noktaya verilir.'], en: ['Patient supine.', 'Identify the clavicle medial and lateral to the fracture line.', 'Place a linear probe perpendicular to the clavicle (sagittal); the clavicle with the clavipectoral fascia and muscle attachments over it are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given between the fascia and the clavicle at medial and lateral points.'] },
     eff: { flat: 1, area: function (p, pt) { return pt.trunk && p.x < -0.01 && p.x > -0.19 && p.y > 1.41 && p.y < 1.47 && p.z > 0 ? 1 : 0; },
       d: { tr: 'Fasya bloğudur: kadavra çalışmasında boya deltoid, pektoralis majör ve trapezde, klavikula periostunun ağırlıkla ön-üst yüzünde görülmüştür; derin plan (subklavius, pektoralis minör) boyanmamıştır. Kırık bu dağılımı değiştirmemiştir.', en: 'A fascial plane block: in a cadaver study dye was seen in deltoid, pectoralis major and trapezius, mainly over the anterosuperior clavicular periosteum; the deep plane (subclavius, pectoralis minor) was not stained. A fracture did not change this distribution.' },
@@ -800,7 +800,7 @@ var BLK = {
     t: { tr: 'Fasya iliaka bloğu (suprainguinal) – prob yerleşimi', en: 'Fascia iliaca block (supra-inguinal) – probe placement' },
     pose: 'supine', y: 0.945, th: -48, ax: 'sag', nd: -1, side: -1, cam: [-0.45, 0.8, 0.45],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }],
-    curves: [{ pts: [['s', 0.965, -55], ['s', 0.93, -38], ['s', 0.90, -20]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, c: 0xffffff, at: 1 }],
+    curves: [{ pts: [['s', 0.965, -55], ['s', 0.93, -38], ['s', 0.90, -20]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, at: 1 }],
     steps: { tr: ['Hasta sırtüstü.', 'SİAS\'in medialinde inguinal ligaman belirlenir.', 'Lineer prob sagital oblik konur; "papyon" görüntüsü: internal oblik ve sartoriusun birleşimi, altında fasya iliaka ve iliak kas.', 'İğne in-plane kaudalden kraniale; lokal anestezik fasya iliaka altına verilir ve kraniale, psoas çevresine yayılır.'], en: ['Patient supine.', 'Identify the inguinal ligament medial to the ASIS.', 'Place a linear probe sagittally oblique; "bow-tie" view: internal oblique meeting sartorius, with the fascia iliaca and iliacus beneath.', 'Needle in-plane caudal to cranial; local anaesthetic is given beneath the fascia iliaca and spreads cranially around psoas.'] },
     eff: { hi: ['L2', 'L3'], area: LB(-1, [['thigh', 0.05, 0.85, -110, 150, 1], ['leg', 0, 0.9, -160, -40, 0.4]]),
       d: { tr: 'Gönüllülerde suprainguinal yaklaşım %80 olguda uyluğun ön, medial ve lateral yüzünde tam duyu bloğu sağlamış; MRG\'de lokal anestezik 10 olgunun 8\'inde obturator sinir lokalizasyonuna ve kraniale psoas çevresine yayılmıştır. Safen alanı değişkendir (açık).', en: 'In volunteers the supra-inguinal approach produced complete sensory block of the anterior, medial and lateral thigh in 80%; on MRI local anaesthetic reached the obturator nerve location in 8 of 10 and spread cranially around psoas. The saphenous territory is variable (light).' },
@@ -971,14 +971,50 @@ export function close() {
   s.ov.remove(); document.body.style.overflow = '';
 }
 
+/* ---------- Renk ve malzeme standardı (tüm 3B modeller; docs/ANATOMI-3B.md "Renk ve malzeme standardı") ----------
+   Sinir sarı, arter kırmızı, ven mavi, LA yeşil, fasya beyaz-gri, kemik fildişi, kas kırmızı-kahve.
+   Malzeme dokuya göre: pürüzlülük (roughness) dokudan gelir, metal yok; parlama (emissive) yalnız LA'da. */
+export var PAL = {
+  skin: 0xe7c3a6, fat: 0xf0cf7a, fascia: 0xf4f4f0, apon: 0xf3eee4, ligament: 0xd9d2bd, pleura: 0xe7b3b3,
+  muscle: 0xa8413a, bone: 0xf2ead8, disc: 0x9fc3d6, nerve: 0xf1c40f, cord: 0xf3e6a0, artery: 0xc0392b, vein: 0x3867c8,
+  csf: 0x6fb7e0, la: 0x3fd07a, laGlow: 0x0d5a2a, incision: 0xb3121f, surface: 0x9fe0ea, mark: 0xfffaf0, target: 0x19c9e0
+};
+var ROUGH = {}; [['skin', 0.75], ['fat', 0.8], ['fascia', 0.5], ['apon', 0.45], ['ligament', 0.55], ['pleura', 0.45], ['muscle', 0.7], ['bone', 0.55], ['disc', 0.4],
+  ['nerve', 0.4], ['cord', 0.45], ['artery', 0.35], ['vein', 0.35], ['csf', 0.3], ['la', 0.4], ['incision', 0.4], ['surface', 0.45], ['mark', 0.45]].forEach(function (a) { ROUGH[PAL[a[0]]] = a[1]; });
+/* tek malzeme fabrikası: col PAL rengi ya da (kas tonları, organlar) özel renk; op < 1 ise yarı saydam */
+export function stdMat(col, op, o) {
+  o = o || {}; var tr = op != null && op < 1;
+  var m = new THREE.MeshStandardMaterial({ color: col, roughness: ROUGH[col] != null ? ROUGH[col] : 0.65, metalness: 0, transparent: tr, opacity: tr ? op : 1 });
+  if (col === PAL.la) m.emissive.setHex(PAL.laGlow);
+  for (var k in o) if (k === 'emissive') m.emissive.setHex(o[k]); else m[k] = o[k];
+  return m;
+}
+/* tek ışık düzeni */
+export function stdLights(scene) {
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.55));
+  var dl = new THREE.DirectionalLight(0xffffff, 1.35); dl.position.set(1, 2, 2); scene.add(dl);
+  var dl2 = new THREE.DirectionalLight(0xffffff, 0.55); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+}
+/* yüzey işaretinin dokusu adından: arter kırmızı, ven mavi, sinir sarı, kas kırmızı-kahve, yüzey hattı camgöbeği, kemik/bağ işareti fildişi-beyaz */
+export function lmKind(n) {
+  var s = (n && n.tr) || n || '';
+  if (/arter/i.test(s)) return 'artery';
+  if (/\bven\b/i.test(s)) return 'vein';
+  if (/sinir|genikülar/i.test(s)) return 'nerve';
+  if (/Sartorius|Sternokleidomastoid|Pektoralis/i.test(s)) return 'muscle';
+  if (/ligaman/i.test(s)) return 'ligament';
+  if (/^Umbilikus|^Aksilla|kıvrım|–umbilikus hattı|aksiller hat$|orta hat$/i.test(s)) return 'surface';
+  return 'mark';
+}
+function lmMat(kind) { return stdMat(PAL[kind], 1, kind === 'mark' || kind === 'ligament' ? { emissive: 0x2a2620 } : {}); }
+
 function build(S) {
   var spec = S.spec, cv = S.ov.querySelector('.a3d-cv');
   var R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   cv.appendChild(R.domElement); S.renderer = R;
   var scene = new THREE.Scene(); S.scene = scene;
   var cam = new THREE.PerspectiveCamera(32, 1, 0.05, 20);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.6)); var dl = new THREE.DirectionalLight(0xffffff, 1.4); dl.position.set(1, 2, 2); scene.add(dl);
-  var dl2 = new THREE.DirectionalLight(0xffffff, 0.6); dl2.position.set(-1.5, 1, -2); scene.add(dl2);
+  stdLights(scene);
 
   // gövde ve pozisyon grubu
   var root = new THREE.Group(), body = new THREE.Group(); root.add(body); scene.add(root);
@@ -993,7 +1029,7 @@ function build(S) {
   }
   var eff = S.kind === 'b' ? (spec.eff || {}) : null; if (eff) { spec.hi = eff.hi || []; spec.em = eff.em || []; }
   (spec.hi || []).forEach(function (n) { hiSet[n] = 1; }); (spec.em || []).forEach(function (n) { emSet[n] = 1; });
-  var skin = new THREE.Color(0xe7c3a6), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, transparent: true, opacity: 1 });
+  var skin = new THREE.Color(PAL.skin), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, transparent: true, opacity: 1 });
   var meshes = [], cent = {}, legPiv = {};
   var armUp = spec.armUp;
   PARTS.forEach(function (pt) {
@@ -1023,7 +1059,7 @@ function build(S) {
     else body.add(m);
     m.userData.pt = pt; meshes.push(m);
   });
-  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(0x19c9e0), FLAT2 = new THREE.Color(0x0796ab);
+  S.mode = 'hi'; S.reveal = 99; var FLAT = new THREE.Color(PAL.target), FLAT2 = new THREE.Color(0x0796ab);
   function paint(time) {
     var lvls = Object.keys(hiSet).map(function (k) { return LI[k]; }).sort(function (a, b) { return a - b; });
     meshes.forEach(function (m) {
@@ -1055,8 +1091,8 @@ function build(S) {
   }
 
   // yapılar (organ, sinir, kesi)
-  function tube(pts, r, color, op) { var cu = new THREE.CatmullRomCurve3(pts), m = new THREE.Mesh(new THREE.TubeGeometry(cu, 40, r, 8, false), new THREE.MeshStandardMaterial({ color: color, roughness: 0.5, transparent: op < 1, opacity: op || 1 })); body.add(m); return m; }
-  function blob(c, s, color) { var m = new THREE.Mesh(ball(V(0, 0, 0), 1, s[0], s[1], s[2]), new THREE.MeshStandardMaterial({ color: color, roughness: 0.55 })); m.position.copy(c); body.add(m); return m; }
+  function tube(pts, r, color, op) { var cu = new THREE.CatmullRomCurve3(pts), m = new THREE.Mesh(new THREE.TubeGeometry(cu, 40, r, 8, false), stdMat(color, op)); body.add(m); return m; }
+  function blob(c, s, color) { var m = new THREE.Mesh(ball(V(0, 0, 0), 1, s[0], s[1], s[2]), stdMat(color)); m.position.copy(c); body.add(m); return m; }
   var labels = [], ray = new THREE.Raycaster(), fr = 0;
   function label(p, txt, cls, occ) { var d = document.createElement('div'); d.className = 'a3d-lb' + (cls ? ' ' + cls : ''); d.textContent = txt; cv.appendChild(d); var o = { p: p, d: d, parent: body, occ: occ !== 0 }; labels.push(o); return o; }
   var ORG = {
@@ -1064,21 +1100,21 @@ function build(S) {
     liver: function () { blob(V(-0.055, 1.17, 0.035), [0.11, 0.06, 0.07], 0x8e3b2e); label(V(-0.10, 1.21, 0.10), L === 'en' ? 'Liver' : 'Karaciğer', '', 0); },
     gb: function () { blob(V(-0.06, 1.115, 0.075), [0.018, 0.03, 0.016], 0x4f8f3a); label(V(-0.075, 1.095, 0.12), L === 'en' ? 'Gallbladder' : 'Safra kesesi', 'd', 0); },
     appx: function () { blob(V(-0.075, 0.955, 0.05), [0.035, 0.03, 0.03], 0xc98a6b); tube([V(-0.07, 0.93, 0.055), V(-0.062, 0.905, 0.06), V(-0.05, 0.895, 0.062)], 0.006, 0xd9785a, 1); label(V(-0.09, 0.90, 0.11), L === 'en' ? 'Caecum and appendix' : 'Çekum ve apendiks', 'd', 0); },
-    bladder: function () { blob(V(0, 0.905, 0.05), [0.04, 0.03, 0.035], 0xd9c86a); },
-    pfann: function () { var pts = []; for (var i = -6; i <= 6; i++) pts.push(surf(0.905 + Math.abs(i) * 0.002, i * 5, 0.004).p); tube(pts, 0.0035, 0x8b0000, 1); label(surf(0.9, 0, 0.01).p, 'Pfannenstiel', 'm'); },
-    hip: function () { blob(V(-0.09, 0.885, 0.01), [0.026, 0.026, 0.026], 0xf2ead8); var r = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.006, 8, 24, Math.PI * 1.3), new THREE.MeshStandardMaterial({ color: 0xe8dcc0 })); r.position.set(-0.09, 0.885, 0.01); r.rotation.set(0, Math.PI / 2, 0.6); body.add(r); label(V(-0.12, 0.89, 0.06), L === 'en' ? 'Hip joint' : 'Kalça eklemi', '', 0); },
-    fn: function () { tube([V(-0.06, 1.0, 0.02), V(-0.075, 0.93, 0.06), V(-0.085, 0.87, 0.1), V(-0.09, 0.78, 0.07)], 0.0045, 0xf1c40f, 1); label(V(-0.085, 0.86, 0.12), L === 'en' ? 'Femoral n.' : 'Femoral s.', 'd', 0); },
-    on: function () { tube([V(-0.035, 0.97, 0.0), V(-0.05, 0.9, 0.03), V(-0.06, 0.82, 0.04)], 0.0035, 0xf1c40f, 1); label(V(-0.05, 0.82, 0.07), L === 'en' ? 'Obturator n.' : 'Obturator s.', 'd', 0); },
-    sn: function () { tube([V(-0.06, 0.95, -0.06), V(-0.09, 0.86, -0.07), V(-0.095, 0.7, -0.05), V(-0.098, 0.52, -0.03)], 0.006, 0xf1c40f, 1); label(V(-0.1, 0.72, -0.1), L === 'en' ? 'Sciatic n.' : 'Siyatik s.', 'd', 0); },
-    lat_inc: function () { var pts = []; for (var i = 0; i <= 8; i++) { pts.push(V(-0.165 - 0.0 * i, 0.98 - i * 0.022, -0.015 + i * 0.002)); } tube(pts, 0.0035, 0x8b0000, 1); label(V(-0.18, 0.93, 0), L === 'en' ? 'Lateral incision' : 'Lateral kesi', 'm'); },
+    bladder: function () { blob(V(0, 0.905, 0.05), [0.04, 0.03, 0.035], 0xe0b4a8); },
+    pfann: function () { var pts = []; for (var i = -6; i <= 6; i++) pts.push(surf(0.905 + Math.abs(i) * 0.002, i * 5, 0.004).p); tube(pts, 0.0035, PAL.incision, 1); label(surf(0.9, 0, 0.01).p, 'Pfannenstiel', 'm'); },
+    hip: function () { blob(V(-0.09, 0.885, 0.01), [0.026, 0.026, 0.026], PAL.bone); var r = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.006, 8, 24, Math.PI * 1.3), stdMat(PAL.bone)); r.position.set(-0.09, 0.885, 0.01); r.rotation.set(0, Math.PI / 2, 0.6); body.add(r); label(V(-0.12, 0.89, 0.06), L === 'en' ? 'Hip joint' : 'Kalça eklemi', '', 0); },
+    fn: function () { tube([V(-0.06, 1.0, 0.02), V(-0.075, 0.93, 0.06), V(-0.085, 0.87, 0.1), V(-0.09, 0.78, 0.07)], 0.0045, PAL.nerve, 1); label(V(-0.085, 0.86, 0.12), L === 'en' ? 'Femoral n.' : 'Femoral s.', 'd', 0); },
+    on: function () { tube([V(-0.035, 0.97, 0.0), V(-0.05, 0.9, 0.03), V(-0.06, 0.82, 0.04)], 0.0035, PAL.nerve, 1); label(V(-0.05, 0.82, 0.07), L === 'en' ? 'Obturator n.' : 'Obturator s.', 'd', 0); },
+    sn: function () { tube([V(-0.06, 0.95, -0.06), V(-0.09, 0.86, -0.07), V(-0.095, 0.7, -0.05), V(-0.098, 0.52, -0.03)], 0.006, PAL.nerve, 1); label(V(-0.1, 0.72, -0.1), L === 'en' ? 'Sciatic n.' : 'Siyatik s.', 'd', 0); },
+    lat_inc: function () { var pts = []; for (var i = 0; i <= 8; i++) { pts.push(V(-0.165 - 0.0 * i, 0.98 - i * 0.022, -0.015 + i * 0.002)); } tube(pts, 0.0035, PAL.incision, 1); label(V(-0.18, 0.93, 0), L === 'en' ? 'Lateral incision' : 'Lateral kesi', 'm'); },
     breast: function () { blob(surf(1.27, 32, -0.01).p, [0.068, 0.062, 0.05], 0xf0b8a0); label(surf(1.27, 32, 0.05).p, L === 'en' ? 'Breast' : 'Meme'); },
-    pec: function () { var m = blob(surf(1.34, 25, -0.006).p, [0.11, 0.07, 0.018], 0xb5544c); m.rotation.z = 0.35; label(surf(1.37, 18, 0.02).p, L === 'en' ? 'Pectoralis major' : 'Pektoralis major'); },
-    icn: function () { [1.36, 1.31, 1.26, 1.22, 1.18].forEach(function (y, k) { var pts = []; for (var a = 100; a >= 10; a -= 10) pts.push(surf(y - (100 - a) * 0.0002, a, 0.003).p); tube(pts, 0.0018, 0xf1c40f, 0.9); }); label(surf(1.22, 95, 0.02).p, L === 'en' ? 'Intercostal nn. T2–T6' : 'İnterkostal s. T2–T6', 'd'); },
-    ltn: function () { tube([surf(1.42, 95, 0.004).p, surf(1.30, 98, 0.004).p, surf(1.15, 98, 0.004).p], 0.002, 0xf1c40f, 1); label(surf(1.15, 100, 0.03).p, L === 'en' ? 'Long thoracic n.' : 'Uzun torasik s.', 'd'); },
-    tdn: function () { tube([surf(1.42, 115, 0.004).p, surf(1.30, 125, 0.004).p, surf(1.15, 130, 0.004).p], 0.002, 0xf1c40f, 1); label(surf(1.15, 135, 0.03).p, L === 'en' ? 'Thoracodorsal n.' : 'Torakodorsal s.', 'd'); }
+    pec: function () { var m = blob(surf(1.34, 25, -0.006).p, [0.11, 0.07, 0.018], PAL.muscle); m.rotation.z = 0.35; label(surf(1.37, 18, 0.02).p, L === 'en' ? 'Pectoralis major' : 'Pektoralis major'); },
+    icn: function () { [1.36, 1.31, 1.26, 1.22, 1.18].forEach(function (y, k) { var pts = []; for (var a = 100; a >= 10; a -= 10) pts.push(surf(y - (100 - a) * 0.0002, a, 0.003).p); tube(pts, 0.0018, PAL.nerve, 0.9); }); label(surf(1.22, 95, 0.02).p, L === 'en' ? 'Intercostal nn. T2–T6' : 'İnterkostal s. T2–T6', 'd'); },
+    ltn: function () { tube([surf(1.42, 95, 0.004).p, surf(1.30, 98, 0.004).p, surf(1.15, 98, 0.004).p], 0.002, PAL.nerve, 1); label(surf(1.15, 100, 0.03).p, L === 'en' ? 'Long thoracic n.' : 'Uzun torasik s.', 'd'); },
+    tdn: function () { tube([surf(1.42, 115, 0.004).p, surf(1.30, 125, 0.004).p, surf(1.15, 130, 0.004).p], 0.002, PAL.nerve, 1); label(surf(1.15, 135, 0.03).p, L === 'en' ? 'Thoracodorsal n.' : 'Torakodorsal s.', 'd'); }
   };
   (spec.org || []).forEach(function (k) { if (ORG[k]) ORG[k](); });
-  var incMat = new THREE.MeshStandardMaterial({ color: 0xb3121f, emissive: 0x4a0008, roughness: 0.4 });
+  var incMat = stdMat(PAL.incision, 1, { emissive: 0x4a0008 });
   incs.forEach(function (ic) {
     var pts = ic.res.map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); });
     if (ic.line) { var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), Math.max(20, pts.length * 3), 0.0032, 8, false), incMat); body.add(m); }
@@ -1121,16 +1157,16 @@ function build(S) {
   runs(hiSet).forEach(function (r) { rangeLabel(r); }); if (eff && eff.flat) rangeLabel('area');
   var emDiff = Object.keys(emSet).some(function (n) { return !hiSet[n]; }) || Object.keys(emSet).length < Object.keys(hiSet).length;
   if (emDiff && Object.keys(emSet).length) runs(emSet).forEach(function (r) { rangeLabel(r, S.kind === 'b' ? (L === 'en' ? ' (dense)' : ' (yoğun)') : (L === 'en' ? ' (incision)' : ' (kesi)')); });
-  (spec.mark || []).forEach(function (mk) { var pts = []; var yy = { T4: 1.295 }[mk.lv]; for (var a = -80; a <= 80; a += 8) pts.push(surf(yy, a, 0.004).p); tube(pts, 0.0025, 0xffe680, 1); label(surf(yy, -60, 0.02).p, 'T4 – ' + (L === 'en' ? 'neuraxial target' : 'nöroaksiyel hedef'), 'd'); });
+  (spec.mark || []).forEach(function (mk) { var pts = []; var yy = { T4: 1.295 }[mk.lv]; for (var a = -80; a <= 80; a += 8) pts.push(surf(yy, a, 0.004).p); tube(pts, 0.0025, PAL.surface, 1); label(surf(yy, -60, 0.02).p, 'T4 – ' + (L === 'en' ? 'neuraxial target' : 'nöroaksiyel hedef'), 'd'); });
 
   // blok: landmark, prob, iğne
   var probe = null, needle = null, la = null, P0 = null, P1 = null, ax0 = null, ax1 = null;
   var lmG = new THREE.Group(); body.add(lmG);
   var caps = null; if (eff && eff.capsule) { caps = new THREE.Mesh(new THREE.SphereGeometry(0.036, 24, 16), new THREE.MeshStandardMaterial({ color: 0x2fb7c9, emissive: 0x0b6e7f, transparent: true, opacity: 0.75 })); caps.position.set(-0.09, 0.885, 0.01); caps.visible = false; body.add(caps); label(V(-0.05, 0.86, 0.1), L === 'en' ? 'Anterior hip capsule' : 'Anterior kalça kapsülü', 'd').grp = effG; }
   if (S.kind === 'b') {
-    (spec.curves || []).forEach(function (c) { var pts = densify(c.pts).map(ptP).map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); }); var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, c.w || 0.0028, 8, false), new THREE.MeshStandardMaterial({ color: c.c || 0xffe680, emissive: 0x332200 })); lmG.add(m); var mq = ptOf(c.pts[c.at == null ? 1 : c.at]); var lb = label(mq.p.clone().addScaledVector(mq.n, 0.02), t(c.n), c.red ? 'm' : ''); lb.grp = lmG; });
-    (spec.lm || []).forEach(function (l) { var s = l.at ? ptP(l.at) : surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshStandardMaterial({ color: l.red ? 0xd03030 : 0xffe680, emissive: l.red ? 0x501010 : 0x554400 })); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), l.red ? 'm' : '').grp = lmG; });
-    (spec.lines || []).forEach(function (l) { var pts = []; for (var y = l.y0; y >= l.y1; y -= 0.02) pts.push(surf(y, l.th, 0.004).p); lmG.add(tube(pts, 0.0018, 0x9fe0ea, 0.9)); label(surf((l.y0 + l.y1) / 2 + 0.08, l.th, 0.02).p, t(l.n)).grp = lmG; });
+    (spec.curves || []).forEach(function (c) { var pts = densify(c.pts).map(ptP).map(function (q) { return q.p.clone().addScaledVector(q.n, 0.002); }); var m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, c.w || 0.0028, 8, false), lmMat(lmKind(c.n))); lmG.add(m); var mq = ptOf(c.pts[c.at == null ? 1 : c.at]); var lb = label(mq.p.clone().addScaledVector(mq.n, 0.02), t(c.n), lmKind(c.n) === 'artery' ? 'm' : ''); lb.grp = lmG; });
+    (spec.lm || []).forEach(function (l) { var s = l.at ? ptP(l.at) : surf(l.y, l.th, 0.006); var m = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), lmMat(lmKind(l.n))); m.position.copy(s.p); lmG.add(m); label(s.p, t(l.n), lmKind(l.n) === 'artery' ? 'm' : '').grp = lmG; });
+    (spec.lines || []).forEach(function (l) { var pts = []; for (var y = l.y0; y >= l.y1; y -= 0.02) pts.push(surf(y, l.th, 0.004).p); lmG.add(tube(pts, 0.0018, PAL.surface, 0.9)); label(surf((l.y0 + l.y1) / 2 + 0.08, l.th, 0.02).p, t(l.n)).grp = lmG; });
     P0 = spec.at ? ptP(spec.at) : surf(spec.y, spec.th, 0); P1 = spec.slide ? surf(spec.slide.y, spec.slide.th, 0) : null;
     function axisFor(sp, kind) {
       var n = sp.n, up = V(0, 1, 0), tng = V(0, 1, 0).cross(n).normalize(); // transvers teğet
@@ -1150,10 +1186,10 @@ function build(S) {
     var foot = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0x6fd0de, roughness: 0.3 })); foot.position.y = cvx ? 0.015 : 0.008; probe.add(foot); // tarama yüzü deriye temas eder
     var head = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.035, 0.02), pm); head.position.y = 0.033; probe.add(head);
     var hand = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.08, 16), pm); hand.position.y = 0.09; probe.add(hand);
-    var mark = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 8), new THREE.MeshStandardMaterial({ color: 0xffe680, emissive: 0x665500 })); mark.position.set(0.032, 0.033, 0); probe.add(mark);
+    var mark = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 8), stdMat(PAL.surface, 1, { emissive: 0x1d4a52 })); mark.position.set(0.032, 0.033, 0); probe.add(mark);
     body.add(probe);
     needle = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, 1, 8), new THREE.MeshStandardMaterial({ color: 0xdfe6ea, metalness: 0.8, roughness: 0.2 })); body.add(needle); needle.visible = false;
-    la = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({ color: 0x3fd07a, transparent: true, opacity: 0.6 })); body.add(la); la.visible = false;
+    la = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), stdMat(PAL.la, 0.6)); body.add(la); la.visible = false;
     if (spec.nd2) { var needle2 = needle.clone(); needle2.material = needle.material; body.add(needle2); needle2.visible = false; var la2 = la.clone(); la2.material = la.material; body.add(la2); la2.visible = false; S.n2 = [needle2, la2]; }
   }
   function placeProbe(sp, ax, lift) {
@@ -1247,7 +1283,7 @@ function build(S) {
   }
   var ks = []; (spec.s || []).forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); (spec.sec || []).forEach(function (s) { s.s.forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); }); });
   if (ks.indexOf('lee') < 0) ks.push('lee');
-  h += '<h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul><p class="src">' + disc + '</p>';
+  h += '<h3>' + (L === 'en' ? 'Sources' : 'Kaynaklar') + '</h3><ul class="src">' + ks.map(srcHtml).join('') + '</ul><p class="src">' + disc + (window.BN_metaLine ? ' ' + window.BN_metaLine('cerrahi_bloklar') : '') + '</p>';
   info.innerHTML = h;
   var cap = null, pipBox = null, cam2 = new THREE.PerspectiveCamera(40, 1, 0.01, 5);
   if (S.kind === 'b') {

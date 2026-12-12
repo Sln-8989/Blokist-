@@ -2,8 +2,24 @@
 
 /* İçerik data/ klasöründeki JSON dosyalarından yüklenir; kod ile içerik ayrıdır. */
 var DATA_FILES=["kaynaklar","cerrahi_bloklar","antitrombotik","komorbidite","kanit_panelleri","usg_baglantilari","dogrulama"];
-function showMeta(M){var el=document.getElementById('datameta');if(!el)return;var bad=M.filter(function(m){return m.durum!=='onaylandı'});
-  el.innerHTML='İçerik sürümü: '+M.map(function(m){return m.dosya+' '+m.surum+' ('+m.tarih+')'}).join(' · ')+(bad.length?' — <b>İkinci hekim kontrolü bekleyen dosyalar: '+bad.map(function(m){return m.dosya}).join(', ')+'</b>':' — tüm dosyalar onaylı');}
+/* İçerik sürümü ve son hekim kontrolü: her ekranın altında ilgili dosyalar, Doğrulama sekmesinde tümü, 3B pencerelerde cerrahi_bloklar (window.BN_metaLine). */
+var MAY={tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+var DLAB={kaynaklar:['Kaynaklar','References'],cerrahi_bloklar:['Cerrahi ve bloklar','Surgeries and blocks'],antitrombotik:['Antitrombotik','Antithrombotics'],komorbidite:['Hasta faktörleri, doz ve güvenlik','Patient factors, dosing and safety'],kanit_panelleri:['Kanıt panelleri','Evidence panels'],usg_baglantilari:['USG bağlantıları','Ultrasound links'],dogrulama:['Doğrulama kaydı','Verification log']};
+function bnEN(){return window.BN_LANG==='en'}
+function fmtD(d){var p=String(d||'').split('-');if(p.length<3)return d||'–';return (+p[2])+' '+MAY[bnEN()?'en':'tr'][+p[1]-1]+' '+p[0]}
+function metaLine(m){var en=bnEN();return (DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya)+' '+m.surum+(en?' · updated ':' · güncellendi ')+fmtD(m.tarih)+(en?' · last physician check ':' · son hekim kontrolü ')+fmtD(m.kontrol_tarihi)+(m.durum!=='onaylandı'?(en?' (awaiting second check)':' (ikinci kontrol bekliyor)'):'')}
+function showMeta(M){window.BN_META=M;var en=bnEN();
+  window.BN_metaLine=function(f){var m=M.filter(function(x){return x.dosya===f})[0];return m?(en?'Content version: ':'İçerik sürümü: ')+metaLine(m)+'.':''};
+  var bad=M.filter(function(m){return m.durum!=='onaylandı'}),last=M.map(function(m){return m.tarih}).sort().pop();
+  var el=document.getElementById('datameta');
+  if(el)el.innerHTML=(bad.length?'<b>'+(en?'Files awaiting second physician check: ':'İkinci hekim kontrolü bekleyen dosyalar: ')+bad.map(function(m){return DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya}).join(', ')+'</b> · ':(en?'All content files approved · ':'Tüm içerik dosyaları onaylı · '))+(en?'latest update ':'son güncelleme ')+fmtD(last)+(en?' · version and last check of each file at the bottom of each screen':' · her dosyanın sürümü ve son kontrolü ilgili ekranın altında');
+  function stamp(id,files){var sec=document.getElementById(id);if(!sec)return;var p=sec.querySelector('.vstamp');if(!p){p=document.createElement('p');p.className='src vstamp';sec.appendChild(p)}
+    p.textContent=(en?'Content version:\n':'İçerik sürümü:\n')+M.filter(function(m){return files.indexOf(m.dosya)>=0}).map(metaLine).join('\n')}
+  stamp('view-guide',['cerrahi_bloklar','antitrombotik','kanit_panelleri','kaynaklar']);
+  stamp('view-dose',['komorbidite']);stamp('view-safe',['komorbidite']);
+  stamp('view-ver',M.map(function(m){return m.dosya}));
+  var dv=M.filter(function(m){return m.dosya==='dogrulama'})[0],vh=document.getElementById('ver-last');
+  if(dv&&vh)vh.textContent=(en?'Last check: ':'Son kontrol: ')+fmtD(dv.kontrol_tarihi)+(en?' · PubMed matching and guideline check; first entries 18 Nov 2026':' · PubMed eşleştirmesi ve kılavuz kontrolü; ilk kayıtlar 18 Kas 2026');}
 function APP(D){
 
   /* ---------- Kaynaklar ---------- */
@@ -81,7 +97,7 @@ function APP(D){
   function N(x1,y1,x2,y2){var L=Math.round(Math.hypot(x2-x1,y2-y1));return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;opacity:.4"/><line class="nd" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-dasharray="'+L+'" style="--len:'+L+'"/>'}
   function LA(cx,cy,rx,ry){return '<ellipse class="la" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'"/>'}
   var SW={bone:'t-bone',peri:'t-peri',fat:'t-fat',musc:'t-musc2',lung:'t-lung',csf:'t-csf',lig:'t-lig',vessel:'t-vessel',vein:'t-vein',nerve:'t-nerve',la:'t-la'};
-  var SWC={cart:'#DCE6EA',bone:'#F2ECDD',peri:'#F7EEE9',fat:'#FFF6DC',musc:'#C8553D',lung:'#E3F0F7',csf:'#DDEFF8',lig:'#F3E6BD',vessel:'#F0141E',vein:'#1F6FFF',nerve:'#BDBDBD',la:'#2ECC40'};
+  var SWC={cart:'#DCE6EA',bone:'#F2ECDD',peri:'#F7EEE9',fat:'#FFF6DC',musc:'#C8553D',lung:'#E3F0F7',csf:'#DDEFF8',lig:'#F3E6BD',vessel:'#F0141E',vein:'#1F6FFF',nerve:'#F1C40F',la:'#2ECC40'};
   function leg(items){return '<div class="leg">'+items.map(function(i){return '<span><i style="background:'+(SWC[i[0]]||'var(--'+SW[i[0]]+')')+'"></i>'+i[1]+'</span>'}).join('')+'<span><i style="background:#111"></i>iğne</span></div>'}
   function fig(title,svgInner,caption,legend){return '<div class="fig"><p class="ft">'+title+'</p><svg class="sch" viewBox="0 0 420 220" role="img" aria-label="'+title+' şematik çizimi">'+svgInner+'</svg>'+leg(legend)+'<p class="fc">'+caption+'</p></div>'}
   var ANIM={

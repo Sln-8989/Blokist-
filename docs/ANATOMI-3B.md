@@ -42,7 +42,8 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
   - Düğmeler en az 44 px, yazılar en az 13 px.
   - Hareket azaltma tercihine uyulur; açıklama satırı `aria-live` ile okunur.
   - Etiketler birbirinin üstüne binmez; vücudun arkasında kalan etiketler gizlenir.
-- **Uyarı metni:** Her pencerede "Şematik maket … Hekim kararı esastır" notu bulunur.
+- **Uyarı metni:** Her pencerede "Şematik maket … Hekim kararı esastır" notu bulunur. Notun sonunda içerik sürümü ve son hekim kontrolü tarihi yazar (`window.BN_META`).
+- **Renk ve malzeme:** Bütün 3B pencereler tek renk sözlüğünü ve tek malzeme fabrikasını kullanır; ayrıntı aşağıda "Renk ve malzeme standardı" bölümünde. Yeni kodda renk sabiti yazılmaz, `PAL` ve `stdMat` kullanılır.
 
 ## Etki alanı ilkesi (kullanıcı, 2026-12-09)
 
@@ -357,3 +358,31 @@ Kullanıcı isteği: Anatomy Learning (anatomylearning.com) gibi katman katman d
 - Pleksus üç yol olarak: C5–C6 → üst gövde → lateral kord; C7 → orta gövde → posterior kord; C8–T1 → alt gövde → medial kord. İnterskalende kökler skalenler arasında üst üste; supraklavikülerde arterin lateralinde küme, alt gövde arter–kaburga köşesinde; kostoklavikülerde arterin lateralinde LC yüzeyel, MC onun derininde, PC en lateralde (Sala-Blanch 2016); infraklavikülerde arterin çevresinde. Supraskapular sinir (üst gövde → omohyoid altı → çentik → fossa) ve aksiller sinir (posterior kord → kuadrilateral aralık).
 - LAYK: isb, scb, ccb, icb, ssn, ssna, axn → 'plexus'. LA yayılımı: isb kökler çevresi; scb küme + köşe cebi; ccb kord kümesi; icb arterin arkası; ssna omohyoid altı; ssn fossa tabanı; axn kuadrilateral aralık.
 - Not: ccb/icb'de kol abdüksiyondadır; model gövdeye bağlı olduğundan aksilla distali kolla birlikte dönmez.
+
+## 2026-12-12 · Renk ve malzeme standardı
+
+Tek kaynak: `app/anat3d.js` içindeki `PAL` (renk sözlüğü), `stdMat(renk, opaklık, ek)` (malzeme), `stdLights(sahne)` (ışık) ve `lmKind(ad)` (yüzey işaretinin dokusu). `atlas3d.js` ve `atlas-limb.js` bunları içe aktarır.
+
+| Doku | Renk | Pürüzlülük | Not |
+|---|---|---|---|
+| Sinir (sempatik zincir ve ganglionlar dahil) | sarı `0xf1c40f` | 0,40 | Medulla spinalis açık sarı `0xf3e6a0` |
+| Arter | kırmızı `0xc0392b` | 0,35 | Yüzey işareti etiketi kırmızı zeminli |
+| Ven | mavi `0x3867c8` | 0,35 | Büyük safen ven işareti artık mavi |
+| Lokal anestezik | yeşil `0x3fd07a` | 0,40 | Tek parlayan (emissive `0x0d5a2a`) doku; mavi LA venlerle karışır |
+| Fasya | beyaz-gri `0xf4f4f0` | 0,50 | Aponeuroz `0xf3eee4` (0,45) |
+| Bağ (ligamentum flavum, inguinal ligaman) | gri-bej `0xd9d2bd` | 0,55 | Eskiden sarıydı, sinirle karışıyordu |
+| Kemik | fildişi `0xf2ead8` | 0,55 | Disk açık mavi-gri `0x9fc3d6` |
+| Kas | kırmızı-kahve `0xa8413a` | 0,70 | Katmanları ayırmak için `0x8e3530`–`0xcf6b5c` arası tonlar |
+| Yağ | sarımsı `0xf0cf7a` | 0,80 | Epidural yağ dahil |
+| BOS / dura | açık mavi `0x6fb7e0` | 0,30 | |
+| Plevra, periton | pembe `0xe7b3b3` | 0,45 | Yarı saydam |
+| Cilt | `0xe7c3a6` | 0,75 | Dermatom boyaması köşe rengiyle |
+| Kesi | koyu kırmızı `0xb3121f` | 0,40 | Bütün kesiler aynı renk |
+| Etki alanı / hedef | camgöbeği `0x19c9e0` | – | Kalça kapsülü izdüşümü dahil |
+| Yüzey hattı (aksiller hatlar, orta hat, T4 hedef hattı) | açık camgöbeği `0x9fe0ea` | 0,45 | |
+| Kemik ve bağ yüzey işaretleri | fildişi-beyaz `0xfffaf0` | 0,45 | Hafif parlama ile cilt üzerinde seçilir |
+
+- Yüzey işaretinin rengi adından gelir (`lmKind`): "arter" kırmızı, "ven" mavi, "sinir/genikülar" sarı, Sartorius/SKM/Pektoralis kas rengi, "ligaman" bağ rengi, umbilikus/aksilla/kıvrım/hat yüzey rengi, diğerleri kemik işareti. `BLK` verisinde renk (`c`) ya da `red` yazmak gerekmez.
+- Organlar kendi doğal tonlarında kalır; mesane sarı değil soluk pembe `0xe0b4a8` (sarı sinirle karışmasın).
+- Masa, prob ve iğne araç rengindedir, sözlüğün dışındadır.
+- 2B: eskiz çizimlerinde sinir sarı petek deseni (`#pnv`), LA yeşil `#2ECC40`; tema değişkeni `--t-la` açık temada `#27AE60`, koyu temada `#3FD07A`. USG şeması gri tonlu kalır (gerçek görüntüye benzesin diye; LA anekoik siyah).
