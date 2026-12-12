@@ -418,3 +418,10 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - Adımlar: scb'de önce köşe cebi, sonra küme içi; ccb'de yaklaşık 20 mL; uas'ta median/ulnar kolun orta–üst, radyal/MC orta–alt 1/3'te (Zhu 2018).
 - Kaynaklar: `gili19` (axb), `zhu18` (uas), `bao18` (fam) eklendi; doğrulanamayan `diwan22` çıkarıldı (icb artık tran17 + dinge07).
 - USG düzeltmesi: posterior suprascapular (ssn) statik ve animasyonlu çizimde iğne artık soldan (medial) giriyor; TR/EN açıklama "medialden laterale" olarak güncellendi.
+
+## 2026-12-12 · Sırt / nöroaksiyel 2B görsel ↔ 3B ↔ USG uyumu
+- 3B iğne yönleri 2B görselle aynı bulundu: spinal ve epidural kaudalden (`sag`, `nd −1`); ESP, PVB, İTP, RIB kraniyalden kaudale (`nd +1`); SPSIP kaudalden kraniyale (`nd −1`); TLIP lateralden (`tr`, `nd +1`); lomber pleksus (Shamrock) posteriordan (`tr`, `nd −1`).
+- **USG spinal / epidural:** iğne artık sağdan (kaudal) giriyor (`nd:[292,30,…]`); önceden kraniyal taraftan giriyordu. Açıklamalara "kaudalden, sefale açılanarak" eklendi (TR/EN).
+- **USG PVB:** transvers interkostal görünüm parasagitale çevrildi (o:KR, iğne kraniyalden, LA SKTL ile plevra arasında, plevra aşağı itiliyor); başlık, açıklama ve EN metni güncellendi. 2B ve 3B'deki parasagital yaklaşımla aynı (Krediet 2015).
+- Kaynaklar: `broad00` ve `chin11` (spinal), `karmak09` ve `chin11r` (epidural), `krediet15` (PVB), `ahisk17` (TLIP), `strid17` (lomber pleksus) eklendi.
+- Eski `USGS` sözlüğündeki spinal/epidural/PVB girdileri yalnızca yedek; `CZ` verisi öncelikli olduğu için değiştirilmedi.

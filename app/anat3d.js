@@ -38,6 +38,13 @@ var SRC = {
   elsh21: { a: 'Elsharkawy H ve ark. Pain Med 2021;22:2436-42', d: '10.1093/pm/pnab296' },
   tulgar23b: { a: 'Tulgar S ve ark. J Clin Anesth 2023;89:111163', d: '10.1016/j.jclinane.2023.111163' },
   hebbard09: { a: 'Hebbard PD. Can J Anaesth 2009;56:618-20', d: '10.1007/s12630-009-9110-1' },
+  chin11: { a: 'Chin KJ ve ark. Anesthesiology 2011;115:94-101', d: '10.1097/ALN.0b013e31821a8ad4' },
+  chin11r: { a: 'Chin KJ, Karmakar MK, Peng P. Anesthesiology 2011;114:1459-85', d: '10.1097/ALN.0b013e318210f9f8' },
+  broad00: { a: 'Broadbent CR ve ark. Anaesthesia 2000;55:1122-6', d: '10.1046/j.1365-2044.2000.01547-4.x' },
+  karmak09: { a: 'Karmakar MK ve ark. Br J Anaesth 2009;102:845-54', d: '10.1093/bja/aep079' },
+  krediet15: { a: 'Krediet AC ve ark. Anesthesiology 2015;123:459-74', d: '10.1097/ALN.0000000000000747' },
+  ahisk17: { a: 'Ahiskalioglu A ve ark. Can J Anaesth 2017;64:775-6', d: '10.1007/s12630-017-0851-y' },
+  strid17: { a: 'Strid JMC ve ark. Br J Anaesth 2017;118:430-8', d: '10.1093/bja/aew464' },
   hand15: { a: 'Hand WR ve ark. Can J Anaesth 2015;62:1196-200', d: '10.1007/s12630-015-0431-y' },
   dam17: { a: 'Dam M ve ark. Anesth Analg 2017;125:303-12', d: '10.1213/ANE.0000000000001922' },
   adhik17: { a: 'Adhikary SD ve ark. Anaesthesia 2017;72:73-9', d: '10.1111/anae.13647' },
@@ -430,7 +437,7 @@ var BLK = {
     eff: { hi: ['L1', 'L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.03, 1.05, -180, 180, 1], ['leg', 0, 0.95, -170, -40, 1]], function (p, pt) { return pt.trunk && p.y < 1.0 && p.y > 0.88 && p.x < 0 ? 0.5 : 0; }),
       d: { tr: 'Femoral, lateral femoral kutanöz ve obturator sinirler birlikte: uyluğun ön, lateral ve medial yüzü, diz önü, safen alanı (L1–L4). Başarı tanımı üç sinirin birlikte bloğudur; ropivakain %0,5 ile ED50 20,4 mL, ED95 36 mL bulunmuştur.', en: 'Femoral, lateral femoral cutaneous and obturator nerves together: anterior, lateral and medial thigh, front of the knee, saphenous territory (L1–L4). Success was defined as block of all three nerves; with ropivacaine 0.5% ED50 was 20.4 mL and ED95 36 mL.' },
       m: { tr: 'Motor etki: kuadriseps ve adduktörler; epidural yayılım ve retroperitoneal kanama riski vardır.', en: 'Motor effect: quadriceps and adductors; there is a risk of epidural spread and retroperitoneal bleeding.' } },
-    s: ['sauter15']
+    s: ['sauter15', 'strid17']
   },
   sci: {
     t: { tr: 'Siyatik sinir bloğu (subgluteal) – prob yerleşimi', en: 'Sciatic nerve block (subgluteal) – probe placement' },
@@ -528,7 +535,7 @@ var BLK = {
     eff: { hi: range('T2', 'T7'), em: range('T3', 'T6'), area: AR({ a0: -180.5, a1: 2, d0: -180.5, d1: -110, w: 0.7 }),
       d: { tr: 'Dorsal ve ventral dallar birlikte bloke olur: tek taraflı segmenter bant sırttan ön orta hatta kadar uzanır. Tek enjeksiyonda MRG\'de interkostal, paravertebral ve epidural alana yayılım tutarlıdır, ancak duyu bloğu değişkendir ve arkada öndekinden daha geniştir; olguların %30\'unda karşı tarafa yayılım olmuştur.', en: 'Dorsal and ventral rami are blocked together: a unilateral segmental band from the back to the anterior midline. After a single injection MRI shows consistent spread to the intercostal, paravertebral and epidural spaces, but sensory block is variable and wider posteriorly than anteriorly; contralateral spread occurred in 30%.' },
       m: { tr: 'Motor etki: interkostal ve paraspinal kaslar; sempatik zincir etkilenebilir (hipotansiyon).', en: 'Motor effect: intercostal and paraspinal muscles; the sympathetic chain may be affected (hypotension).' } },
-    s: ['pangth']
+    s: ['krediet15', 'pangth']
   },
   rib: {
     t: { tr: 'Romboid interkostal blok – prob yerleşimi', en: 'Rhomboid intercostal block – probe placement' },
@@ -645,7 +652,7 @@ var BLK = {
     eff: { flat: 1, area: AR({ bil: 1, a0: -180.5, a1: -140, y0: 1.06, y1: 1.165 }),
       d: { tr: 'Hedef torakolomber sinirlerin dorsal dallarıdır: anestezi alanı enjeksiyon yerinin çevresinde, kraniale ortalama 6,5 cm ve kaudale 3,9 cm uzanır ve orta hattı kapsar (iki taraflı).', en: 'The target is the dorsal rami of the thoracolumbar nerves: the anaesthetic area surrounds the injection site, extends on average 6.5 cm cranially and 3.9 cm caudally and covers the midline (bilateral).' },
       m: { tr: 'Motor etki: paraspinal kaslar (dorsal dallar).', en: 'Motor effect: paraspinal muscles (dorsal rami).' } },
-    s: ['hand15']
+    s: ['hand15', 'ahisk17']
   },
   epidural: {
     t: { tr: 'Lomber epidural – prob yerleşimi', en: 'Lumbar epidural – probe placement' },
@@ -656,7 +663,7 @@ var BLK = {
     eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T10', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5 }),
       d: { tr: 'Etki iki taraflı segmenter banttır; yayılım enjeksiyon seviyesi, hacim ve hasta özelliklerine bağlıdır. Şekilde doğum analjezisi için tipik hedef olan T10–L1 gösterilmiştir.', en: 'The effect is a bilateral segmental band; spread depends on the injection level, volume and patient factors. The figure shows T10–L1, the typical target for labour analgesia.' },
       m: { tr: 'Motor etki: konsantrasyona bağlı; düşük konsantrasyonda bacak gücü büyük ölçüde korunur.', en: 'Motor effect: concentration dependent; at low concentration leg strength is largely preserved.' } },
-    s: ['lee']
+    s: ['karmak09', 'chin11r']
   },
   spinal: {
     t: { tr: 'Spinal anestezi – prob yerleşimi', en: 'Spinal anaesthesia – probe placement' },
@@ -667,7 +674,7 @@ var BLK = {
     eff: { endCam: [-0.5, 0.8, 0.2], endDist: 0.25, hi: range('T4', 'L1'), area: AR({ bil: 1, a0: -180.5, a1: 0.5, limb: function (p, pt) { return pt.leg ? 1 : 0; } }),
       d: { tr: 'İki taraflı duyu ve motor blok: alt gövde ve iki bacak. Şekilde sezaryen için önerilen T4 üst seviyesi gösterilmiştir; seviye ilaç dozu, barisite ve pozisyona bağlıdır.', en: 'Bilateral sensory and motor block: lower trunk and both legs. The figure shows the T4 upper level recommended for caesarean section; the level depends on dose, baricity and position.' },
       m: { tr: 'Motor etki: iki bacakta tam veya kısmi motor blok (L2–S1).', en: 'Motor effect: complete or partial motor block of both legs (L2–S1).' } },
-    s: ['hoyle']
+    s: ['broad00', 'chin11', 'hoyle']
   },
   isb: {
     t: { tr: 'İnterskalen blok – prob yerleşimi', en: 'Interscalene block – probe placement' },
