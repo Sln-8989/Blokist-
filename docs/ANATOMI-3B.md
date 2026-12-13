@@ -497,3 +497,5 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
   - `node tools/igne-3b-uzuv.mjs`: uzuv katmanları (atlas-limb buildInBody); sinir, arter, ven tüpleri, kemik çubukları; uç LA yayılımının içinde ve bir LA merkezine ≤ 8 mm. 17/17 tamam. Pozlu segmentlerde (kol kalkık, ipack diz fleksiyonda) iğne ve katman aynı matrisle pozlandığı için denetim dinlenme uzayında yapılır.
   - `node tools/igne-sinir-3b.mjs` 7/7, `node tools/plan-yayilim-kontrol.js` 27/27.
 - Kalan sınır: peng ve sifib probu gövde yüzeyinde (y/th); kalça katmanı uyluk matrisiyle bağlı, denetim sırtüstü düz bacakta birim dönüşüm varsayar.
+
+- Karın plan bloklarında (EVRE tablosundaki bloklar) evreli 3B yayılım artık katmanlar kapalıyken de animasyonda gösterilir; eski yassı LA diski bu bloklarda çizilmez (`S.sprPre`). Katmanlar açılınca aynı yayılım kullanılır, ikinci kopya kurulmaz.

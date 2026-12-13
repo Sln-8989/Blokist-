@@ -1284,7 +1284,7 @@ function build(S) {
         function seg(test) { return meshes.filter(function (m) { var pt = m.userData.pt; if (!pt || pt.side !== sdL) return false; m.geometry.computeBoundingBox(); var cy = (m.geometry.boundingBox.min.y + m.geometry.boundingBox.max.y) / 2; return test(pt, cy); })[0]; }
         function addSpr(stages, attachFn) { if (!stages) return; S.spr = stages.map(function (o) { var arr = attachFn(o); arr.forEach(function (g) { g.visible = false; layG.push(g); }); return arr; }); }
         if (LREG === 'abd' || /^(spine|lpb|shp|neck|plexus)$/.test(LREG)) import('./atlas3d.js').then(function (mod) { var armW = spec.armUp && !spec.armFlex ? { s: spec.armUp } : null; /* ccb/icb: pleksus kolla birlikte */ var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG, armW); body.add(g); layG.push(g);
-          addSpr(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
+          if (!S.sprPre) addSpr(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
         else import('./atlas-limb.js').then(function (mod) {
           var o = mod.buildInBody(LREG, sdL, limbPt, segDef); if (!o) return;
           var mU = LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 1.2; }) : seg(function (pt, cy) { return pt.leg === 'thigh' && cy > 0.6; });
@@ -1294,6 +1294,8 @@ function build(S) {
           addSpr(mod.buildSpreadInBody(LREG, sdL, S.key, limbPt, segDef), function (o2) { return [att2(o2.up, mU), att2(o2.lo, mL)].filter(Boolean); });
         }).catch(function (e) { console.warn(e); });
       }, false);
+      /* Karın plan blokları: evreli 3B yayılım katmanlar kapalıyken de gösterilir (YAYILIM-KURALLARI.md); eski LA diski yerine */
+      if (LREG === 'abd') import('./atlas3d.js').then(function (mod) { if (S.spr || !mod.evreSegs(S.key)) return; var st = mod.buildSpread('abd', S.key, spec.side || 0, spec.y, null); if (!st) return; S.spr = st.map(function (o) { o.visible = false; body.add(o); return [o]; }); S.sprPre = true; }).catch(function (e) { console.warn(e); });
     }
   }
   btn(L === 'en' ? 'Auto-rotate' : 'Otomatik döndür', function (b) { autoRot = !autoRot; b.setAttribute('aria-pressed', autoRot ? 'true' : 'false'); }, false);
@@ -1355,10 +1357,10 @@ function build(S) {
       if (P1) { var g2 = ez((T - 8) / 1.5); sp = { p: P0.p.clone().lerp(P1.p, g2), n: P0.n.clone().lerp(P1.n, g2).normalize() }; }
       placeProbe(sp, ax, lift); probe.visible = T >= 6 && !spec.noProbe;
       var nf = Math.max(0, Math.min(1, (T - 10) / 2.2));
-      if (S.spr && S.layOn) { var ns = T < 12.2 ? 0 : Math.min(S.spr.length, 1 + Math.floor((T - 12.2) / 0.35)); S.spr.forEach(function (arr, i) { arr.forEach(function (g) { g.visible = i === ns - 1; }); }); }
+      if (S.spr && (S.layOn || S.sprPre)) { var ns = T < 12.2 ? 0 : Math.min(S.spr.length, 1 + Math.floor((T - 12.2) / 0.35)); S.spr.forEach(function (arr, i) { arr.forEach(function (g) { g.visible = i === ns - 1; }); }); }
       if (S.usAn && S.usSeq) { var us2 = Math.max(0, Math.min(1, (T - 10) / 4.2)) * 5900; S.usAn.forEach(function (a) { try { a.currentTime = us2; } catch (e) {} }); }
       else if (S.usAn) { var ut = T < 10 ? 0 : T < 12.2 ? (T - 10) / 2.2 * 2280 : T < 12.4 ? 2280 + (T - 12.2) / 0.2 * 120 : T < 13.9 ? 2400 + (T - 12.4) / 1.5 * 2040 : 5900; S.usAn.forEach(function (a) { try { a.currentTime = ut; } catch (e) {} }); }
-      needle.visible = nf > 0; la.visible = T > 12.2 && !(S.spr && S.layOn);
+      needle.visible = nf > 0; la.visible = T > 12.2 && !(S.spr && (S.layOn || S.sprPre));
       if (S.n2 && nf <= 0) { S.n2[0].visible = S.n2[1].visible = false; }
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, spec.ent || 0.11).addScaledVector(sp.n, 0.05);
