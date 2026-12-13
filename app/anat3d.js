@@ -2,7 +2,7 @@
    Şematik maket; dermatom sınırları Lee ve ark. 2008 kanıta dayalı haritasından basitleştirilmiştir.
    three.js (MIT) yalnız bu pencere açıldığında yüklenir. */
 import * as THREE from './vendor/three.module.min.js';
-import { setAtlasLook, ATLAS_CSS, atlasPref, saveAtlasPref } from './atlas-style.js';
+import { setAtlasLook, inkAdd, ATLAS_CSS, atlasPref, saveAtlasPref } from './atlas-style.js';
 
 var L = (window.BN_LANG === 'en') ? 'en' : 'tr';
 function t(o) { return o == null ? '' : (typeof o === 'string' ? o : (o[L] || o.tr)); }
@@ -934,7 +934,7 @@ var CSS = '.a3d-ov{position:fixed;inset:0;z-index:9999;background:#0f1418;color:
   '.a3d-hd{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid #26333a}' +
   '.a3d-hd h2{flex:1;margin:0;font-size:16px;font-weight:600}.a3d-x{min-width:44px;min-height:44px;border:0;border-radius:10px;background:#22313a;color:#fff;font-size:22px}' +
   '.a3d-cv{position:relative;flex:0 0 52vh;touch-action:none;background:radial-gradient(#22323a,#0f1418)}.a3d-cv canvas{display:block;width:100%;height:100%}' +
-  '.a3d-pip{position:absolute;top:8px;right:8px;border:2px solid #7fd3df;border-radius:8px;pointer-events:none;box-sizing:border-box}.a3d-pip span{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:13px;color:#cfeff4;text-shadow:0 1px 2px #000}.a3d-lb{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-120%);background:rgba(10,20,24,.82);border:1px solid #3d5560;color:#fff;font-size:13px;padding:2px 7px;border-radius:6px;white-space:nowrap}' +
+  '.atl-on .a3d-pip{border-color:#7a5c44}.atl-on .a3d-pip span{color:#3b2a1e;text-shadow:0 0 3px #f5efe2}.a3d-pip{position:absolute;top:8px;right:8px;border:2px solid #7fd3df;border-radius:8px;pointer-events:none;box-sizing:border-box}.a3d-pip span{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:13px;color:#cfeff4;text-shadow:0 1px 2px #000}.a3d-lb{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-120%);background:rgba(10,20,24,.82);border:1px solid #3d5560;color:#fff;font-size:13px;padding:2px 7px;border-radius:6px;white-space:nowrap}' +
   '.a3d-lb.d{background:rgba(11,110,127,.9);border-color:#7fd3df}.a3d-lb.m{background:#a33;border-color:#f99}' +
   '.a3d-tb{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid #26333a}.a3d-tb button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #35505a;background:#18252c;color:#eef3f5;font-size:14px}.a3d-tb button[aria-pressed=true]{background:#0B6E7F;border-color:#7fd3df}' +
   '.a3d-in{flex:1;overflow:auto;padding:10px 14px calc(env(safe-area-inset-bottom) + 16px)}.a3d-in h3{margin:14px 0 4px;font-size:15px;color:#9fe0ea}.a3d-in p{margin:0 0 6px}.a3d-in ol{margin:4px 0;padding-left:22px}.a3d-in li.on{color:#ffe680;font-weight:600}' +
@@ -1289,11 +1289,11 @@ function build(S) {
         layOn = !layOn; b.setAttribute('aria-pressed', layOn ? 'true' : 'false'); mat.opacity = layOn ? 0.28 : 1; mat.depthWrite = !layOn; mat.needsUpdate = true;
         S.layOn = layOn; if (layG) { layG.forEach(function (g) { g.visible = layOn; }); return; }
         if (!layOn) return; layG = [];
-        if (deepL) import('./atlas3d.js').then(function (mod) { var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG, armW); body.add(g); layG.push(g);
+        if (deepL) import('./atlas3d.js').then(function (mod) { var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG, armW); body.add(g); layG.push(g); inkAdd(S, g, atlSkip);
           if (!S.spr) sprSet(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
         else import('./atlas-limb.js').then(function (mod) {
           var o = mod.buildInBody(LREG, sdL, limbPt, segDef); if (!o) return;
-          var gU = att2(o.up, segU()), gL = att2(o.lo, segL()); if (gU) layG.push(gU); if (gL) layG.push(gL);
+          var gU = att2(o.up, segU()), gL = att2(o.lo, segL()); if (gU) { layG.push(gU); inkAdd(S, gU, atlSkip); } if (gL) { layG.push(gL); inkAdd(S, gL, atlSkip); }
         }).catch(function (e) { console.warn(e); });
       }, false);
     }
@@ -1397,7 +1397,7 @@ function build(S) {
         cam2.position.copy(S.pip.p).addScaledVector(S.pip.n, 0.3); cam2.up.copy(hd); cam2.lookAt(S.pip.p);
         probe.children[1].visible = probe.children[2].visible = false;
         R.setScissorTest(true); R.setViewport(w0 - iw - 8, h0 - iw - 8, iw, iw); R.setScissor(w0 - iw - 8, h0 - iw - 8, iw, iw);
-        R.setClearColor(0x16242b, 1); R.clear(); R.render(scene, cam2); R.setClearColor(0x000000, 0); R.setScissorTest(false);
+        R.setClearColor(S.atl ? 0xf5efe2 : 0x16242b, 1); R.clear(); R.render(scene, cam2); R.setClearColor(0x000000, 0); R.setScissorTest(false);
         probe.children[1].visible = probe.children[2].visible = true;
         pipBox.style.width = pipBox.style.height = iw + 'px';
       }

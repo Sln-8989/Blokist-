@@ -34,14 +34,17 @@ function edges(mesh, op) {
 /* root içindeki ağların kontur katmanını bir kez kurar; skip(mesh) true ise atlar */
 function inkUp(root, skip) {
   var list = [], meshes = [];
-  root.traverse(function (o) { if (o.isMesh && !o.userData.atl && !(skip && skip(o)) && o.material && o.material.depthTest !== false) meshes.push(o); });
+  root.traverse(function (o) { if (o.isMesh && !o.userData.atl && !o.userData.atlInked && !(skip && skip(o)) && o.material && o.material.depthTest !== false) meshes.push(o); });
   meshes.forEach(function (o) {
     var g = o.geometry, isTube = g.type === 'TubeGeometry', closed = isTube || g.type === 'SphereGeometry' || (o.userData.k === 'skin' && o.material.side !== THREE.DoubleSide);
     var ov = closed ? hull(o, o.userData.k === 'skin' ? 0.004 : (isTube ? Math.max(0.0012, (g.parameters.radius || 0.003) * 0.3) : 0.0016)) : edges(o, o.material.transparent ? 0.35 : 0.6);
-    o.add(ov); list.push(ov);
+    o.add(ov); o.userData.atlInked = 1; list.push(ov);
   });
   return list;
 }
+
+/* Sonradan eklenen katmanlara (ör. blok penceresinde "Atlas katmanları") kontur ekler */
+export function inkAdd(st, obj, skip) { if (!obj || !st.atlInk) return; var l = inkUp(obj, skip); l.forEach(function (o) { o.visible = !!st.atl; }); st.atlInk = st.atlInk.concat(l); }
 
 /* Sahneyi atlas görünümüne alır ya da eski hâline döndürür. st: pencere durum nesnesi (S) */
 export function setAtlasLook(st, R, scene, root, cv, on, skip) {
