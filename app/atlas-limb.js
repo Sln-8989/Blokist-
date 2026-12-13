@@ -5,6 +5,7 @@
    3B model ve enine kesit SVG'si aynı veriden çizilir. Yer, başlangıç–yapışma, sinir ve işlevler standart anatomi kaynağına
    (Gray's Anatomy for Students), blok planları ilgili bloğun 3B kaynaklarına dayanır. */
 import { THREE, V, t, esc, L, CSS, srcHtml, openBlock, BLK, PAL, stdMat, stdLights } from './anat3d.js';
+import { setAtlasLook, leaderLayout, ATLAS_CSS, atlasPref, saveAtlasPref } from './atlas-style.js';
 
 var EN = L === 'en';
 function tx(tr, en) { return EN ? en : tr; }
@@ -497,7 +498,7 @@ var AS = null;
 export function openLimb(reg, blk) {
   closeLimb(); var D = REG[reg] || LEG;
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
-  if (!document.getElementById('atl-css')) { var s2 = document.createElement('style'); s2.id = 'atl-css'; s2.textContent = CSSA; document.head.appendChild(s2); }
+  if (!document.getElementById('atl-css')) { var s2 = document.createElement('style'); s2.id = 'atl-css'; s2.textContent = CSSA + ATLAS_CSS; document.head.appendChild(s2); }
   var title = t(D.title);
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
   ov.innerHTML = '<div class="a3d-hd"><h2>' + esc(title) + '</h2><button type="button" class="a3d-x" aria-label="' + tx('Kapat', 'Close') + '">×</button></div><div class="a3d-cv"></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
@@ -635,6 +636,9 @@ function build(S, D, preBlk) {
   [[tx('Ön', 'Front'), 0], [tx('Medial', 'Medial'), -1.5708], [tx('Lateral', 'Lateral'), 1.5708], [tx('Arka', 'Back'), 3.1416]].forEach(function (v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { yaw = v[1]; pitch = 0.1; }; views.appendChild(b); });
   /* bölge kaydırma: yukarı / aşağı */
   [[tx('Proksimal ↑', 'Proximal ↑'), 1], [tx('Distal ↓', 'Distal ↓'), -1], [tx('Tümü', 'Whole'), 0]].forEach(function (v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { if (!v[1]) { tgt.y = ymid; dist = Math.max(span * 2.1, RM * 6); } else { tgt.y = Math.max(Y0 + 0.05, Math.min(Y1 - 0.05, tgt.y + v[1] * span * 0.18)); dist = Math.min(dist, span * 1.1); } }; views.appendChild(b); });
+  var atlBtn = document.createElement('button'); atlBtn.type = 'button'; atlBtn.textContent = tx('Atlas görünümü', 'Atlas style'); atlBtn.setAttribute('aria-pressed', 'true');
+  function setLook(on) { setAtlasLook(S, R, scene, root, cv, on, function (o) { return o.material && o.material.color && o.material.color.getHex() === PAL.la; }); atlBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); labels.forEach(function (o) { o.d.style.transform = ''; }); }
+  atlBtn.onclick = function () { setLook(!S.atl); saveAtlasPref(S.atl); }; views.appendChild(atlBtn);
   tb.appendChild(views);
 
   function resize() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); }
@@ -646,13 +650,14 @@ function build(S, D, preBlk) {
     if (pulse && byK[pulse.k]) { var el = now - pulse.t0, on = el < 6000; byK[pulse.k].forEach(function (m) { m.material.emissive.setHex(on ? (reduce || Math.sin(el / 300) > 0 ? 0x6a5a10 : 0x264a52) : 0x264a52); }); if (!on) pulse = null; }
     R.render(scene, cam);
     var w = cv.clientWidth, h = cv.clientHeight;
-    var boxes = [];
+    var boxes = [], atlItems = [];
     labels.forEach(function (o) { var gv = vis[o.g] !== false; var nrm = V(o.p.x, 0, o.p.z).normalize(), toC = cam.position.clone().sub(o.p).setY(0).normalize(); if (nrm.dot(toC) < 0.05) gv = false; var p = o.p.clone().project(cam); var on = gv && p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05;
-      if (on) { var x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, bw = (o.w = o.w || o.d.offsetWidth || 80) / 2, bh = 22; /* üst üste binen etiketi gizle */
+      if (on && S.atl) { atlItems.push({ x: (p.x + 1) / 2 * w, y: (1 - p.y) / 2 * h, d: o.d, o: o }); } else if (on) { var x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, bw = (o.w = o.w || o.d.offsetWidth || 80) / 2, bh = 22; /* üst üste binen etiketi gizle */
         if (boxes.some(function (b) { return Math.abs(b[0] - x) < bw + b[2] && Math.abs(b[1] - y) < bh; })) on = false; else { boxes.push([x, y, bw]); o.d.style.transform = 'translate(' + x.toFixed(0) + 'px,' + y.toFixed(0) + 'px) translate(-50%,-120%)'; } }
       o.d.style.display = on ? '' : 'none'; });
+    if (S.atl) leaderLayout(S, atlItems, w, h);
   }
-  intro(); setPeel(2);
+  intro(); setPeel(2); setLook(atlasPref());
   if (preBlk && D.BL[preBlk]) selBlock(preBlk);
   S.raf = requestAnimationFrame(loop);
 }

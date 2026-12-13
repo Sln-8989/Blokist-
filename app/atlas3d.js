@@ -3,7 +3,7 @@
    Gövde yüzeyi anat3d.js içindeki surf() ile aynıdır; katmanlar yüzeyden içe doğru ofsetle çizilir.
    Kaynaklar: Rozen 2008 (sinir seyri), Chin 2017 (karın duvarı blokları), standart anatomi (Gray's Anatomy for Students). */
 import { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, openBlock, PAL, stdMat, stdLights, segBand } from './anat3d.js';
-import { setAtlasLook, leaderLayout, ATLAS_CSS } from './atlas-style.js';
+import { setAtlasLook, leaderLayout, ATLAS_CSS, atlasPref, saveAtlasPref } from './atlas-style.js';
 
 var EN = L === 'en';
 function tx(tr, en) { return EN ? en : tr; }
@@ -543,7 +543,7 @@ function buildAtlas(S, preBlk) {
   var atlBtn = document.createElement('button'); atlBtn.type = 'button'; atlBtn.textContent = tx('Atlas görünümü', 'Atlas style'); atlBtn.setAttribute('aria-pressed', 'true');
   function inLa(o) { for (var q = o; q; q = q.parent) if (q === laGrp || q === groups.la) return true; return false; }
   function setLook(on) { setAtlasLook(S, R, scene, body, cv, on, inLa); atlBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); labels.forEach(function (o) { o.d.style.transform = ''; }); }
-  atlBtn.onclick = function () { setLook(!S.atl); }; views.appendChild(atlBtn);
+  atlBtn.onclick = function () { setLook(!S.atl); saveAtlasPref(S.atl); }; views.appendChild(atlBtn);
   tb.appendChild(views);
 
   function resize() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); }
@@ -559,7 +559,7 @@ function buildAtlas(S, preBlk) {
     labels.forEach(function (o) { var gv = !o.g || (vis[o.g] !== false && (!groups[o.g] || groups[o.g].visible !== false)); if (o.g === 'post') gv = vis.post; var nrm = V(o.p.x, 0, o.p.z).normalize(), toC = cam.position.clone().sub(o.p).setY(0).normalize(); if (nrm.dot(toC) < 0.05 && o.p.y < 1.3) gv = false; var p = o.p.clone().project(cam); var on = gv && p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05; o.d.style.display = on ? '' : 'none'; if (on && S.atl) atlItems.push({ x: (p.x + 1) / 2 * w, y: (1 - p.y) / 2 * h, d: o.d, o: o }); else if (on) o.d.style.transform = 'translate(' + ((p.x + 1) / 2 * w).toFixed(0) + 'px,' + ((1 - p.y) / 2 * h).toFixed(0) + 'px) translate(-50%,-120%)'; });
     if (S.atl) leaderLayout(S, atlItems, w, h);
   }
-  intro(); setPeel(1); apply(); setLook(true);
+  intro(); setPeel(1); apply(); setLook(atlasPref());
   if (preBlk && BLOCKS[preBlk]) selBlock(preBlk);
   S.raf = requestAnimationFrame(loop);
 }

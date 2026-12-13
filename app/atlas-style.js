@@ -1,7 +1,7 @@
 /* Atlas görünümü (klasik tıp atlası üslubu) — docs/ANATOMI-3B.md "Atlas görünümü".
    Renkler PAL'dan aynen gelir (sinir sarı, arter kırmızı, ven mavi, LA yeşil); bu modül yalnız sunumu değiştirir:
    kâğıt zemin, sol-üstten ışık, mürekkep kontur ve kesik kenar çizgileri, yan sütunlarda kılavuz çizgili etiketler. */
-import { THREE } from './anat3d.js';
+import * as THREE from './vendor/three.module.min.js';
 
 export var ATLAS_BG = 0xf5efe2;
 var INK = 0x2a1c14;
@@ -12,6 +12,10 @@ export var ATLAS_CSS =
   '.a3d-cv.atl-on .a3d-lb.d{color:#4a3a00}.a3d-cv.atl-on .a3d-lb.m{color:#7a1010;background:none}' +
   '.atl-lead{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}' +
   '.atl-lead line{stroke:#2a1c14;stroke-width:.8}.atl-lead circle{fill:#2a1c14}';
+
+/* Kullanıcı tercihi: atlas görünümü açık mı (varsayılan açık; tüm 3B pencerelerde ortak) */
+export function atlasPref() { try { return localStorage.getItem('bn-atlas') !== '0'; } catch (e) { return true; } }
+export function saveAtlasPref(on) { try { localStorage.setItem('bn-atlas', on ? '1' : '0'); } catch (e) {} }
 
 /* İnce kabuk (ters yüz) ile kontur: tüpler (sinir, damar) ve deri gibi kapalı yüzeyler için */
 function hull(mesh, w) {
@@ -32,7 +36,7 @@ function inkUp(root, skip) {
   var list = [], meshes = [];
   root.traverse(function (o) { if (o.isMesh && !o.userData.atl && !(skip && skip(o)) && o.material && o.material.depthTest !== false) meshes.push(o); });
   meshes.forEach(function (o) {
-    var g = o.geometry, isTube = g.type === 'TubeGeometry', closed = isTube || g.type === 'SphereGeometry' || o.userData.k === 'skin';
+    var g = o.geometry, isTube = g.type === 'TubeGeometry', closed = isTube || g.type === 'SphereGeometry' || (o.userData.k === 'skin' && o.material.side !== THREE.DoubleSide);
     var ov = closed ? hull(o, o.userData.k === 'skin' ? 0.004 : (isTube ? Math.max(0.0012, (g.parameters.radius || 0.003) * 0.3) : 0.0016)) : edges(o, o.material.transparent ? 0.35 : 0.6);
     o.add(ov); list.push(ov);
   });

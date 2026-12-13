@@ -2,6 +2,7 @@
    Şematik maket; dermatom sınırları Lee ve ark. 2008 kanıta dayalı haritasından basitleştirilmiştir.
    three.js (MIT) yalnız bu pencere açıldığında yüklenir. */
 import * as THREE from './vendor/three.module.min.js';
+import { setAtlasLook, ATLAS_CSS, atlasPref, saveAtlasPref } from './atlas-style.js';
 
 var L = (window.BN_LANG === 'en') ? 'en' : 'tr';
 function t(o) { return o == null ? '' : (typeof o === 'string' ? o : (o[L] || o.tr)); }
@@ -972,7 +973,7 @@ export function open(kind, key, ctx) {
   var spec = kind === 'p' ? (PROC[key] || makeProc(key)) : BLK[key]; if (!spec) return;
   if (kind === 'b' && ctx) { var cs = incSide(ctx); if (cs && spec.side && cs !== spec.side) spec = mirrorSpec(spec); else if (!cs && spec.side && BILOK[key]) spec = bilSpec(spec); }
   close();
-  if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
+  if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS + ATLAS_CSS; document.head.appendChild(st); }
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t(spec.t));
   ov.innerHTML = '<div class="a3d-hd"><h2>' + esc(t(spec.t)) + '</h2><button type="button" class="a3d-x" aria-label="' + (L === 'en' ? 'Close' : 'Kapat') + '">×</button></div>' +
     '<div class="a3d-sp"><div class="a3d-cv"></div><div class="a3d-us" hidden></div></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
@@ -1419,6 +1420,10 @@ function build(S) {
       o.d.style.top = y + 'px'; o.d.style.left = x + 'px'; placed.push({ x: x, y: y, w: wd });
     });
   }
+  /* atlas görünümü (docs/ANATOMI-3B.md "Atlas görünümü"): LA, etki alanı, saydam katmanlar ve deri kontursuz */
+  var atlSkip = function (o) { var m = o.material, c = m && m.color && m.color.getHex(); return m === mat || m.vertexColors || c === PAL.la || c === PAL.target || (m.transparent && m.opacity < 0.5); };
+  var atlOn = atlasPref(); setAtlasLook(S, R, scene, root, cv, atlOn, atlSkip);
+  btn(L === 'en' ? 'Atlas style' : 'Atlas görünümü', function (b) { setAtlasLook(S, R, scene, root, cv, !S.atl, atlSkip); saveAtlasPref(S.atl); b.setAttribute('aria-pressed', S.atl ? 'true' : 'false'); }, atlOn);
   S.raf = requestAnimationFrame(loop);
 }
 
