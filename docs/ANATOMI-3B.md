@@ -511,3 +511,5 @@ Kullanıcı isteği: 3B görselleri klasik tıp atlası görünümüne taşımak
 - Etiketler iki yan sütunda, serif yazı, kılavuz çizgisi ve uç noktasıyla; çakışma dikey aralıkla (18 px) açılır.
 - Araç çubuğunda "Atlas görünümü" düğmesiyle eski görünüme dönülür; tercih `localStorage` `bn-atlas` anahtarında tüm pencereler için saklanır (varsayılan açık).
 - v99 (kullanıcı onayı 2026-12-13): blok pencereleri (anat3d.js; deri, LA, etki alanı ve saydam katmanlar kontursuz, etiketler yerinde ama kutusuz), gövde duvarı atlası (atlas3d.js) ve ekstremite atlası (atlas-limb.js; etiketler yan sütunda). PIP yakın görünüm koyu zeminde kalır.
+
+- v100 (2026-12-13): Blok penceresinde "Atlas katmanları" ile sonradan yüklenen derin katmanlar da konturlanır (`inkAdd` in atlas-style.js); prob yakın görünümü (PIP) atlas açıkken kâğıt zeminle çizilir, çerçeve kahverengi. LA yayılımları konturlanmaz.
