@@ -3,6 +3,7 @@
    Gövde yüzeyi anat3d.js içindeki surf() ile aynıdır; katmanlar yüzeyden içe doğru ofsetle çizilir.
    Kaynaklar: Rozen 2008 (sinir seyri), Chin 2017 (karın duvarı blokları), standart anatomi (Gray's Anatomy for Students). */
 import { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, openBlock, PAL, stdMat, stdLights, segBand } from './anat3d.js';
+import { setAtlasLook, leaderLayout, ATLAS_CSS } from './atlas-style.js';
 
 var EN = L === 'en';
 function tx(tr, en) { return EN ? en : tr; }
@@ -119,7 +120,7 @@ var AS = null;
 export function openAtlas(key, blk) {
   closeAtlas();
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
-  if (!document.getElementById('atl-css')) { var s2 = document.createElement('style'); s2.id = 'atl-css'; s2.textContent = CSSA; document.head.appendChild(s2); }
+  if (!document.getElementById('atl-css')) { var s2 = document.createElement('style'); s2.id = 'atl-css'; s2.textContent = CSSA + ATLAS_CSS; document.head.appendChild(s2); }
   var title = tx('3B atlas: gövde duvarı (göğüs, sırt, karın)', '3D atlas: trunk wall (chest, back, abdomen)');
   var ov = document.createElement('div'); ov.className = 'a3d-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
   ov.innerHTML = '<div class="a3d-hd"><h2>' + esc(title) + '</h2><button type="button" class="a3d-x" aria-label="' + tx('Kapat', 'Close') + '">×</button></div><div class="a3d-cv"></div><div class="a3d-tb"></div><div class="a3d-in"></div>';
@@ -539,6 +540,10 @@ function buildAtlas(S, preBlk) {
   var pinch = null; cv.addEventListener('touchmove', function (e) { if (e.touches.length === 2) { var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pinch) dist = Math.max(0.35, Math.min(2.2, dist * pinch / d)); pinch = d; } }, { passive: true }); cv.addEventListener('touchend', function () { pinch = null; });
   var views = document.createElement('div'); views.className = 'atl-ch';
   [[tx('Ön', 'Front'), 0, 0.1], [tx('Yan', 'Side'), -1.5708, 0.1], [tx('Arka', 'Back'), 3.1416, 0.1], [tx('Eğik', 'Oblique'), -0.85, 0.25]].forEach(function (v) { var b = document.createElement('button'); b.type = 'button'; b.textContent = v[0]; b.onclick = function () { yaw = v[1]; pitch = v[2]; }; views.appendChild(b); });
+  var atlBtn = document.createElement('button'); atlBtn.type = 'button'; atlBtn.textContent = tx('Atlas görünümü', 'Atlas style'); atlBtn.setAttribute('aria-pressed', 'true');
+  function inLa(o) { for (var q = o; q; q = q.parent) if (q === laGrp || q === groups.la) return true; return false; }
+  function setLook(on) { setAtlasLook(S, R, scene, body, cv, on, inLa); atlBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); labels.forEach(function (o) { o.d.style.transform = ''; }); }
+  atlBtn.onclick = function () { setLook(!S.atl); }; views.appendChild(atlBtn);
   tb.appendChild(views);
 
   function resize() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); }
@@ -550,10 +555,11 @@ function buildAtlas(S, preBlk) {
     /* işlev animasyonu: liflerde kasılma dalgası */
     Object.keys(fibLines).forEach(function (k) { fibLines[k].forEach(function (ls) { var on = pulse && pulse.k === k && now - pulse.t0 < 6000; ls.material.color.setHex(on ? 0xffe680 : 0x5a1612); ls.material.opacity = on ? (reduce ? 1 : 0.45 + 0.55 * Math.abs(Math.sin((now - pulse.t0) / 300))) : 0.55; }); });
     R.render(scene, cam);
-    var w = cv.clientWidth, h = cv.clientHeight;
-    labels.forEach(function (o) { var gv = !o.g || (vis[o.g] !== false && (!groups[o.g] || groups[o.g].visible !== false)); if (o.g === 'post') gv = vis.post; var nrm = V(o.p.x, 0, o.p.z).normalize(), toC = cam.position.clone().sub(o.p).setY(0).normalize(); if (nrm.dot(toC) < 0.05 && o.p.y < 1.3) gv = false; var p = o.p.clone().project(cam); var on = gv && p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05; o.d.style.display = on ? '' : 'none'; if (on) o.d.style.transform = 'translate(' + ((p.x + 1) / 2 * w).toFixed(0) + 'px,' + ((1 - p.y) / 2 * h).toFixed(0) + 'px) translate(-50%,-120%)'; });
+    var w = cv.clientWidth, h = cv.clientHeight, atlItems = [];
+    labels.forEach(function (o) { var gv = !o.g || (vis[o.g] !== false && (!groups[o.g] || groups[o.g].visible !== false)); if (o.g === 'post') gv = vis.post; var nrm = V(o.p.x, 0, o.p.z).normalize(), toC = cam.position.clone().sub(o.p).setY(0).normalize(); if (nrm.dot(toC) < 0.05 && o.p.y < 1.3) gv = false; var p = o.p.clone().project(cam); var on = gv && p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05; o.d.style.display = on ? '' : 'none'; if (on && S.atl) atlItems.push({ x: (p.x + 1) / 2 * w, y: (1 - p.y) / 2 * h, d: o.d, o: o }); else if (on) o.d.style.transform = 'translate(' + ((p.x + 1) / 2 * w).toFixed(0) + 'px,' + ((1 - p.y) / 2 * h).toFixed(0) + 'px) translate(-50%,-120%)'; });
+    if (S.atl) leaderLayout(S, atlItems, w, h);
   }
-  intro(); setPeel(1); apply();
+  intro(); setPeel(1); apply(); setLook(true);
   if (preBlk && BLOCKS[preBlk]) selBlock(preBlk);
   S.raf = requestAnimationFrame(loop);
 }

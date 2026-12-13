@@ -500,3 +500,13 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 
 - Karın plan bloklarında (EVRE tablosundaki bloklar) evreli 3B yayılım artık katmanlar kapalıyken de animasyonda gösterilir; eski yassı LA diski bu bloklarda çizilmez (`S.sprPre`). Katmanlar açılınca aynı yayılım kullanılır, ikinci kopya kurulmaz.
 - 2026-12-13 (v98): Evreli/aşamalı 3B yayılım artık tüm bloklarda (karın, nöraksiyel, pleksus, boyun, LPB, SHP, uzuv) blok açılınca kurulur ve katmanlar kapalıyken de animasyonda gösterilir; eski yassı LA diski yalnız yayılım tanımı olmayan bloklarda kalır. Atlas katmanları düğmesi yalnız kas/sinir/damar/kemik katmanlarını açıp kapatır, yayılımın ikinci kopyasını kurmaz.
+
+## 2026-12-13 · Atlas görünümü (örnek: gövde duvarı atlası)
+
+Kullanıcı isteği: 3B görselleri klasik tıp atlası görünümüne taşımak. Modül: `app/atlas-style.js` (`setAtlasLook`, `leaderLayout`, `ATLAS_CSS`).
+
+- Renkler değişmez; `PAL` aynen kullanılır (sinir sarı, arter kırmızı, ven mavi, LA yeşil).
+- Zemin kâğıt rengi `0xf5efe2`; ışık soldan-üstten (atlas geleneği), ACES ton eşleme, pozlama 1,1.
+- Mürekkep çizgi `0x2a1c14`: tüp (sinir, damar), küre ve deride ince ters yüz kabuk; kesilmiş kas/fasya yamalarında serbest kenar ve 32° üstü kıvrım çizgisi. LA ve LA grubu çizgisiz kalır.
+- Etiketler iki yan sütunda, serif yazı, kılavuz çizgisi ve uç noktasıyla; çakışma dikey aralıkla (18 px) açılır.
+- Araç çubuğunda "Atlas görünümü" düğmesiyle eski görünüme dönülür. Şimdilik yalnız gövde duvarı atlasında (atlas3d.js); onaydan sonra blok pencereleri (anat3d.js) ve ekstremite atlası (atlas-limb.js).

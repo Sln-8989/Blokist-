@@ -41,7 +41,7 @@ self.addEventListener('fetch', function (e) {
     if (r) return r;
     return fetch(e.request).then(function (n) {
       // 3B görüntüleyici ilk açılışta indirilir, sonra internetsiz de çalışır.
-      if (n && n.ok && /\/app\/(anat3d\.js|atlas3d\.js|atlas-limb\.js|vendor\/)/.test(u.pathname)) { var k = n.clone(); caches.open(KABUK_SURUMU).then(function (c) { c.put(e.request, k); }); }
+      if (n && n.ok && /\/app\/(anat3d\.js|atlas3d\.js|atlas-limb\.js|atlas-style\.js|vendor\/)/.test(u.pathname)) { var k = n.clone(); caches.open(KABUK_SURUMU).then(function (c) { c.put(e.request, k); }); }
       return n;
     });
   }));
