@@ -509,4 +509,5 @@ Kullanıcı isteği: 3B görselleri klasik tıp atlası görünümüne taşımak
 - Zemin kâğıt rengi `0xf5efe2`; ışık soldan-üstten (atlas geleneği), ACES ton eşleme, pozlama 1,1.
 - Mürekkep çizgi `0x2a1c14`: tüp (sinir, damar), küre ve deride ince ters yüz kabuk; kesilmiş kas/fasya yamalarında serbest kenar ve 32° üstü kıvrım çizgisi. LA ve LA grubu çizgisiz kalır.
 - Etiketler iki yan sütunda, serif yazı, kılavuz çizgisi ve uç noktasıyla; çakışma dikey aralıkla (18 px) açılır.
-- Araç çubuğunda "Atlas görünümü" düğmesiyle eski görünüme dönülür. Şimdilik yalnız gövde duvarı atlasında (atlas3d.js); onaydan sonra blok pencereleri (anat3d.js) ve ekstremite atlası (atlas-limb.js).
+- Araç çubuğunda "Atlas görünümü" düğmesiyle eski görünüme dönülür; tercih `localStorage` `bn-atlas` anahtarında tüm pencereler için saklanır (varsayılan açık).
+- v99 (kullanıcı onayı 2026-12-13): blok pencereleri (anat3d.js; deri, LA, etki alanı ve saydam katmanlar kontursuz, etiketler yerinde ama kutusuz), gövde duvarı atlası (atlas3d.js) ve ekstremite atlası (atlas-limb.js; etiketler yan sütunda). PIP yakın görünüm koyu zeminde kalır.
