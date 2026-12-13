@@ -499,3 +499,4 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - Kalan sınır: peng ve sifib probu gövde yüzeyinde (y/th); kalça katmanı uyluk matrisiyle bağlı, denetim sırtüstü düz bacakta birim dönüşüm varsayar.
 
 - Karın plan bloklarında (EVRE tablosundaki bloklar) evreli 3B yayılım artık katmanlar kapalıyken de animasyonda gösterilir; eski yassı LA diski bu bloklarda çizilmez (`S.sprPre`). Katmanlar açılınca aynı yayılım kullanılır, ikinci kopya kurulmaz.
+- 2026-12-13 (v98): Evreli/aşamalı 3B yayılım artık tüm bloklarda (karın, nöraksiyel, pleksus, boyun, LPB, SHP, uzuv) blok açılınca kurulur ve katmanlar kapalıyken de animasyonda gösterilir; eski yassı LA diski yalnız yayılım tanımı olmayan bloklarda kalır. Atlas katmanları düğmesi yalnız kas/sinir/damar/kemik katmanlarını açıp kapatır, yayılımın ikinci kopyasını kurmaz.
