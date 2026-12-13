@@ -1274,28 +1274,27 @@ function build(S) {
     /* Atlas katmanları blok yerinde: gövde yarı saydam, kas/sinir/damar/kemik içeride */
     var LREG = LAYK[S.key];
     if (LREG) {
-      var layG = null, layOn = false;
+      var layG = null, layOn = false, sdL = spec.side || -1, armW = spec.armUp && !spec.armFlex ? { s: spec.armUp } : null; /* ccb/icb: pleksus kolla birlikte */
+      var deepL = LREG === 'abd' || /^(spine|lpb|shp|neck|plexus)$/.test(LREG);
+      function seg(test) { return meshes.filter(function (m) { var pt = m.userData.pt; if (!pt || pt.side !== sdL) return false; m.geometry.computeBoundingBox(); var cy = (m.geometry.boundingBox.min.y + m.geometry.boundingBox.max.y) / 2; return test(pt, cy); })[0]; }
+      function segU() { return LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 1.2; }) : seg(function (pt, cy) { return pt.leg === 'thigh' && cy > 0.6; }); }
+      function segL() { return LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 0.95 && cy < 1.12; }) : seg(function (pt, cy) { return pt.leg === 'lower' && cy > 0.15 && cy < 0.45; }); }
+      function att2(g, m) { if (!g || !m) return null; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); return g; }
+      /* Evreli 3B yayılım (YAYILIM-KURALLARI.md): blok açılınca kurulur, katmanlar kapalıyken de animasyonda eski LA diskinin yerine gösterilir */
+      function sprSet(stages, attachFn) { if (!stages || S.spr) return; S.spr = stages.map(function (o) { var arr = attachFn(o); arr.forEach(function (g) { g.visible = false; }); return arr; }); S.sprPre = true; }
+      if (deepL) import('./atlas3d.js').then(function (mod) { if (LREG === 'abd' && !mod.evreSegs(S.key)) return; sprSet(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
+      else import('./atlas-limb.js').then(function (mod) { var mU = segU(), mL = segL(); sprSet(mod.buildSpreadInBody(LREG, sdL, S.key, limbPt, segDef), function (o2) { return [att2(o2.up, mU), att2(o2.lo, mL)].filter(Boolean); }); }).catch(function (e) { console.warn(e); });
       btn(L === 'en' ? 'Atlas layers' : 'Atlas katmanları', function (b) {
         layOn = !layOn; b.setAttribute('aria-pressed', layOn ? 'true' : 'false'); mat.opacity = layOn ? 0.28 : 1; mat.depthWrite = !layOn; mat.needsUpdate = true;
-        S.layOn = layOn; if (layG) { layG.forEach(function (g) { g.visible = layOn; }); if (S.spr) S.spr.forEach(function (a) { a.forEach(function (g) { g.visible = false; }); }); return; }
+        S.layOn = layOn; if (layG) { layG.forEach(function (g) { g.visible = layOn; }); return; }
         if (!layOn) return; layG = [];
-        var sdL = spec.side || -1;
-        function att(g, m) { if (!m) return; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); layG.push(g); }
-        function seg(test) { return meshes.filter(function (m) { var pt = m.userData.pt; if (!pt || pt.side !== sdL) return false; m.geometry.computeBoundingBox(); var cy = (m.geometry.boundingBox.min.y + m.geometry.boundingBox.max.y) / 2; return test(pt, cy); })[0]; }
-        function addSpr(stages, attachFn) { if (!stages) return; S.spr = stages.map(function (o) { var arr = attachFn(o); arr.forEach(function (g) { g.visible = false; layG.push(g); }); return arr; }); }
-        if (LREG === 'abd' || /^(spine|lpb|shp|neck|plexus)$/.test(LREG)) import('./atlas3d.js').then(function (mod) { var armW = spec.armUp && !spec.armFlex ? { s: spec.armUp } : null; /* ccb/icb: pleksus kolla birlikte */ var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG, armW); body.add(g); layG.push(g);
-          if (!S.sprPre) addSpr(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
+        if (deepL) import('./atlas3d.js').then(function (mod) { var g = LREG === 'abd' ? mod.buildAbdLayers() : mod.buildDeepLayers(LREG, armW); body.add(g); layG.push(g);
+          if (!S.spr) sprSet(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
         else import('./atlas-limb.js').then(function (mod) {
           var o = mod.buildInBody(LREG, sdL, limbPt, segDef); if (!o) return;
-          var mU = LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 1.2; }) : seg(function (pt, cy) { return pt.leg === 'thigh' && cy > 0.6; });
-          var mL = LREG === 'arm' ? seg(function (pt, cy) { return pt.arm && cy > 0.95 && cy < 1.12; }) : seg(function (pt, cy) { return pt.leg === 'lower' && cy > 0.15 && cy < 0.45; });
-          att(o.up, mU); att(o.lo, mL);
-          function att2(g, m) { if (!m) return null; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); return g; }
-          addSpr(mod.buildSpreadInBody(LREG, sdL, S.key, limbPt, segDef), function (o2) { return [att2(o2.up, mU), att2(o2.lo, mL)].filter(Boolean); });
+          var gU = att2(o.up, segU()), gL = att2(o.lo, segL()); if (gU) layG.push(gU); if (gL) layG.push(gL);
         }).catch(function (e) { console.warn(e); });
       }, false);
-      /* Karın plan blokları: evreli 3B yayılım katmanlar kapalıyken de gösterilir (YAYILIM-KURALLARI.md); eski LA diski yerine */
-      if (LREG === 'abd') import('./atlas3d.js').then(function (mod) { if (S.spr || !mod.evreSegs(S.key)) return; var st = mod.buildSpread('abd', S.key, spec.side || 0, spec.y, null); if (!st) return; S.spr = st.map(function (o) { o.visible = false; body.add(o); return [o]; }); S.sprPre = true; }).catch(function (e) { console.warn(e); });
     }
   }
   btn(L === 'en' ? 'Auto-rotate' : 'Otomatik döndür', function (b) { autoRot = !autoRot; b.setAttribute('aria-pressed', autoRot ? 'true' : 'false'); }, false);
@@ -1357,10 +1356,10 @@ function build(S) {
       if (P1) { var g2 = ez((T - 8) / 1.5); sp = { p: P0.p.clone().lerp(P1.p, g2), n: P0.n.clone().lerp(P1.n, g2).normalize() }; }
       placeProbe(sp, ax, lift); probe.visible = T >= 6 && !spec.noProbe;
       var nf = Math.max(0, Math.min(1, (T - 10) / 2.2));
-      if (S.spr && (S.layOn || S.sprPre)) { var ns = T < 12.2 ? 0 : Math.min(S.spr.length, 1 + Math.floor((T - 12.2) / 0.35)); S.spr.forEach(function (arr, i) { arr.forEach(function (g) { g.visible = i === ns - 1; }); }); }
+      if (S.spr) { var ns = T < 12.2 ? 0 : Math.min(S.spr.length, 1 + Math.floor((T - 12.2) / 0.35)); S.spr.forEach(function (arr, i) { arr.forEach(function (g) { g.visible = i === ns - 1; }); }); }
       if (S.usAn && S.usSeq) { var us2 = Math.max(0, Math.min(1, (T - 10) / 4.2)) * 5900; S.usAn.forEach(function (a) { try { a.currentTime = us2; } catch (e) {} }); }
       else if (S.usAn) { var ut = T < 10 ? 0 : T < 12.2 ? (T - 10) / 2.2 * 2280 : T < 12.4 ? 2280 + (T - 12.2) / 0.2 * 120 : T < 13.9 ? 2400 + (T - 12.4) / 1.5 * 2040 : 5900; S.usAn.forEach(function (a) { try { a.currentTime = ut; } catch (e) {} }); }
-      needle.visible = nf > 0; la.visible = T > 12.2 && !(S.spr && (S.layOn || S.sprPre));
+      needle.visible = nf > 0; la.visible = T > 12.2 && !S.spr;
       if (S.n2 && nf <= 0) { S.n2[0].visible = S.n2[1].visible = false; }
       if (nf > 0) {
         var dir = ax.clone().multiplyScalar(spec.nd), start = sp.p.clone().addScaledVector(dir, spec.ent || 0.11).addScaledVector(sp.n, 0.05);
