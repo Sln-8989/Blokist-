@@ -131,6 +131,9 @@ function surf(y, th, off) {
 var DA = { T2: 1.37, T3: 1.32, T4: 1.27, T5: 1.23, T6: 1.19, T7: 1.15, T8: 1.11, T9: 1.065, T10: 1.015, T11: 0.97, T12: 0.93, L1: 0.89 };
 var DP = { T2: 1.455, T3: 1.43, T4: 1.405, T5: 1.38, T6: 1.355, T7: 1.33, T8: 1.305, T9: 1.28, T10: 1.25, T11: 1.22, T12: 1.19, L1: 1.16, L2: 1.13, L3: 1.10, L4: 1.06, L5: 1.02, S1: 0.985, S2: 0.0 };
 var DORD = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2'];
+/* Segment bandının üst ve alt sınırı, gövde açısı th'de (°): önde DA, arkada DP, yandan eğimle birleşir (trunkLv ile aynı). Yayılım çizimleri için. */
+function segTop(k, th) { var a = th * Math.PI / 180, post = (1 - Math.cos(a)) / 2, w = post * post * (3 - 2 * post), A = DA[k] != null ? DA[k] : 0.0; return A + (DP[k] - A) * w; }
+function segBand(k, th) { var i = DORD.indexOf(k); return [segTop(k, th), i >= 0 && i < DORD.length - 1 ? segTop(DORD[i + 1], th) : segTop(k, th) - 0.03]; }
 function trunkLv(p) {
   if (p.y > 1.42 && p.z > -0.03) return p.y > 1.50 ? 'C3' : 'C4';
   if (p.y > 1.47) return p.y > 1.50 ? 'C3' : 'C4';
@@ -414,7 +417,7 @@ var BLK = {
   },
   icnb: {
     t: { tr: 'İnterkostal sinir bloğu – prob yerleşimi', en: 'Intercostal nerve block – probe placement' },
-    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.29, th: -158, ax: 'sag', nd: -1, side: -1, cam: [-0.5, 0.8, -0.2],
+    pose: 'lateral', armUp: -1, armFlex: 1, legFlex: 1, y: 1.29, th: -158, ax: 'sag', nd: -1, side: -1, tg: [-0.0545, 1.29, -0.0806], cam: [-0.5, 0.8, -0.2],
     lm: [{ y: 1.29, th: -160, n: { tr: 'Kaburga açısı (orta hattın 5–7 cm lateralı)', en: 'Angle of the rib (5–7 cm from the midline)' } }],
     steps: { tr: ['Hasta lateral dekübitusta veya yüzüstü, blok tarafı üstte.', 'Her hedef seviyede kaburga açısı (orta hattın 5–7 cm lateralı) belirlenir.', 'Lineer prob sagital konur; iki kaburga, aralarında interkostal kaslar ve plevra görülür.', 'İğne in-plane kaudalden kraniale; lokal anestezik iç ve en iç interkostal kaslar arasına, kaburganın alt kenarına verilir. Her seviye ayrı enjeksiyon ister.'], en: ['Patient in lateral decubitus or prone, block side up.', 'At each target level identify the angle of the rib (5–7 cm lateral to the midline).', 'Place a linear probe sagittally; two ribs, the intercostal muscles between them and the pleura are seen.', 'Needle in-plane caudal to cranial; local anaesthetic is given between the internal and innermost intercostal muscles at the lower border of the rib. Each level needs a separate injection.'] },
     eff: { hi: range('T4', 'T6'), area: AR({ a0: -170, a1: 0.5 }),
@@ -424,7 +427,7 @@ var BLK = {
   },
   itp: {
     t: { tr: 'İntertransvers proses bloğu – prob yerleşimi', en: 'Intertransverse process block – probe placement' },
-    pose: 'prone', armUp: -1, labTh: -150, y: 1.38, th: -170, ax: 'sag', nd: 1, side: -1, cam: [-0.45, 0.8, -0.35],
+    pose: 'prone', armUp: -1, labTh: -150, y: 1.38, th: -168, ax: 'sag', nd: 1, side: -1, tg: [-0.0323, 1.38, -0.08], cam: [-0.45, 0.8, -0.35],
     lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }],
     lines: [{ y0: 1.47, y1: 1.15, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta oturur veya yüzüstü.', 'Hedef torasik seviye C7\'den sayılarak bulunur.', 'Lineer prob parasagital konur; iki transvers çıkıntı ve arasındaki süperior kostotransvers ligaman görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik ligamanın arkasına, transvers çıkıntılar arasına verilir ve öne paravertebral alana sızar.'], en: ['Patient sitting or prone.', 'Count down from C7 to the target thoracic level.', 'Place a linear probe parasagittally; two transverse processes and the superior costotransverse ligament between them are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given behind the ligament between the transverse processes and seeps forward into the paravertebral space.'] },
@@ -446,7 +449,7 @@ var BLK = {
   },
   sci: {
     t: { tr: 'Siyatik sinir bloğu (subgluteal) – prob yerleşimi', en: 'Sciatic nerve block (subgluteal) – probe placement' },
-    pose: 'prone', at: ['l', 'thigh', -1, 0.08, 175], ax: 'cross', nd: 1, side: -1, peri: 1, labTh: -170, cam: [-0.4, 0.8, -0.5],
+    pose: 'prone', at: ['l', 'thigh', -1, 0.061, 175], ax: 'cross', nd: 1, side: -1, tgL: [-0.0908, 0.8737, -0.0438], peri: 1, labTh: -170, cam: [-0.4, 0.8, -0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.02, 120], n: { tr: 'Büyük trokanter', en: 'Greater trochanter' } }, { at: ['l', 'thigh', -1, 0.02, -150], n: { tr: 'İskial tüberosite', en: 'Ischial tuberosity' } }],
     steps: { tr: ['Hasta yüzüstü veya lateral, blok tarafı üstte.', 'Büyük trokanter ile iskial tüberosite arasındaki hat belirlenir.', 'Lineer veya konveks prob bu hatta transvers konur; gluteus maksimus altında, iki kemik çıkıntı arasında yassı-oval siyatik sinir görülür.', 'İğne in-plane lateralden mediale; lokal anestezik siniri saracak şekilde verilir.'], en: ['Patient prone or lateral, block side up.', 'Identify the line between the greater trochanter and the ischial tuberosity.', 'Place a linear or curvilinear probe transversely on this line; the flat-oval sciatic nerve is seen beneath gluteus maximus between the two bony landmarks.', 'Needle in-plane lateral to medial; local anaesthetic is given to surround the nerve.'] },
     eff: { hi: ['L5', 'S1', 'S2'], area: LB(-1, [['thigh', 0.1, 1.05, 130, -130, 0.6], ['leg', 0.05, 1.05, -40, 180, 1], ['leg', 0.05, 1.05, -180, -160, 1], ['foot', 0, 1, -180, 180, 1]]),
@@ -456,7 +459,7 @@ var BLK = {
   },
   tap: {
     t: { tr: 'TAP bloğu (orta aksiller hat) – prob yerleşimi', en: 'TAP block (mid-axillary) – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.095, th: -90, ax: 'tr', nd: 1, side: -1, cam: [-0.8, 0.55, 0.25],
+    pose: 'supine', armUp: -1, y: 1.095, th: -90, ax: 'tr', nd: 1, side: -1, tg: [-0.1236, 1.095, -0.0026], cam: [-0.8, 0.55, 0.25],
     lm: [{ y: 1.16, th: -78, n: { tr: 'Kosta kenarı', en: 'Costal margin' } }, { y: 1.03, th: -95, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
     lines: [{ y0: 1.30, y1: 0.93, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
     steps: { tr: ['Hasta sırtüstü yatar.', 'Orta aksiller hatta kosta kenarı ile iliak krista arası belirlenir.', 'Lineer prob transvers konumda bu aralığa yerleştirilir; dış oblik, iç oblik ve transversus abdominis görülür.', 'İğne in-plane, anteriordan posteriora ilerletilir; uç iç oblik ile transversus abdominis arasındaki fasyal plandadır.'], en: ['Patient supine.', 'Identify the space between the costal margin and the iliac crest in the mid-axillary line.', 'Place a linear probe transversely in this space; external oblique, internal oblique and transversus abdominis are seen.', 'Advance the needle in-plane from anterior to posterior; the tip lies in the plane between internal oblique and transversus abdominis.'] },
@@ -468,7 +471,7 @@ var BLK = {
   ql1: {
     t: { tr: 'QL1 (lateral kuadratus lumborum) – prob yerleşimi', en: 'QL1 (lateral quadratus lumborum) – probe placement' },
     pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075,
-    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' } }], th: -122, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' } }], th: -122, ax: 'tr', nd: 1, side: -1, tg: [-0.0799, 1.075, -0.0483], cam: [-0.45, 0.85, 0.3],
     lm: [{ y: 1.14, th: -110, n: { tr: '12. kosta ucu', en: 'Tip of 12th rib' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -118, n: { tr: 'Posterior aksiller hat', en: 'Posterior axillary line' } }],
     steps: { tr: ['Hasta masada lateral dekübitusta yatar: blok tarafı (burada sağ) üstte, alttaki kol öne uzanmış, kalça ve dizler hafif fleksiyonda.', 'İliak krista ile 12. kosta arası, posterior aksiller hat belirlenir.', 'Konveks prob iliak krista üzerinde transvers yerleştirilir; QL kası ve transversus abdominis aponevrozu görülür.', 'İğne in-plane, anteriordan posteriora; lokal anestezik QL\'nin anterolateral kenarına verilir.'], en: ['Patient lies in lateral decubitus on the table: block side (here right) up, lower arm forward, hips and knees slightly flexed.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely above the iliac crest; QL and the transversus abdominis aponeurosis are seen.', 'Needle in-plane, anterior to posterior; local anaesthetic is given at the anterolateral border of QL.'] },
@@ -479,7 +482,7 @@ var BLK = {
   },
   esp: {
     t: { tr: 'ESP bloğu (T5) – prob yerleşimi', en: 'ESP block (T5) – probe placement' },
-    pose: 'prone', armUp: -1, labTh: -150, y: 1.375, th: -168, ax: 'sag', nd: 1, side: -1, cam: [-0.45, 0.8, -0.35],
+    pose: 'prone', armUp: -1, labTh: -150, y: 1.375, th: -169, ax: 'sag', nd: 1, side: -1, tg: [-0.0304, 1.375, -0.0777], cam: [-0.45, 0.8, -0.35],
     lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.385, th: 180, n: { tr: 'T5 spinöz çıkıntı', en: 'T5 spinous process' } }, { y: 1.33, th: -150, n: { tr: 'Skapula alt açısı (≈T7)', en: 'Inferior scapular angle (≈T7)' } }],
     lines: [{ y0: 1.47, y1: 1.05, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta yüzüstü (prone) yatar ya da oturur; blok sırttan, dorsal yüzeyden yapılır.', 'C7\'den aşağı sayılarak T5 spinöz çıkıntısı bulunur.', 'Lineer prob orta hattın yaklaşık 3 cm lateralinde parasagital yerleştirilir; T5 transvers çıkıntısı ve üzerindeki erector spinae görülür.', 'İğne in-plane, kranialden kaudale ilerletilir; uç transvers çıkıntının üzerinde, erector spinae\'nin derinindedir.'], en: ['Patient prone or sitting; the block is performed from the back (dorsal surface).', 'Count down from C7 to the T5 spinous process.', 'Place a linear probe parasagittally about 3 cm lateral to the midline; the T5 transverse process with erector spinae above it is seen.', 'Advance the needle in-plane cranial to caudal; the tip lies on the transverse process, deep to erector spinae.'] },
@@ -490,7 +493,7 @@ var BLK = {
   },
   peng: {
     t: { tr: 'PENG bloğu – prob yerleşimi', en: 'PENG block – probe placement' },
-    pose: 'supine', cvx: 1, y: 0.905, th: -33, ax: 'peng', nd: -1, side: -1,
+    pose: 'supine', cvx: 1, y: 0.937, th: -33, ax: 'peng', nd: -1, side: -1, tgL: [-0.0702, 0.9369, 0.03],
     curves: [{ pts: [['s', 0.965, -55], ['s', 0.92, -32], ['s', 0.876, -8]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, at: 1 }, { pts: [['s', 0.885, -16], ['l', 'thigh', -1, 0.05, -45], ['l', 'thigh', -1, 0.2, -50]], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1, at: 2 }], cam: [-0.35, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 0.925, th: -45, n: { tr: 'AİİS', en: 'AIIS' } }, { y: 0.882, th: -22, n: { tr: 'İliopubik eminens', en: 'Iliopubic eminence' } }, { y: 0.876, th: -8, n: { tr: 'Pubik tüberkül', en: 'Pubic tubercle' } }],
     steps: { tr: ['Hasta masada sırtüstü yatar, bacaklar düz; blok tarafı (burada sağ) kasık bölgesi açıktır.', 'SİAS, AİİS ve femoral arter nabzı belirlenir.', 'Konveks prob önce AİİS üzerinde transvers konur, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndürülür; AİİS, iliopubik eminens, iliopsoas tendonu ve femoral arter görülür.', 'İğne in-plane, lateralden mediale; uç psoas tendonu ile pubik ramus arasındaki aralıktadır.'], en: ['Patient lies supine on the table, legs straight; the groin on the block side (here right) is exposed.', 'Identify the ASIS, AIIS and femoral pulse.', 'Place a curvilinear probe transversely over the AIIS, then rotate about 45° to align with the pubic ramus; AIIS, iliopubic eminence, iliopsoas tendon and femoral artery are seen.', 'Needle in-plane, lateral to medial; the tip lies between the psoas tendon and the pubic ramus.'] },
@@ -501,7 +504,7 @@ var BLK = {
   },
   pecs1: {
     t: { tr: 'PECS I – prob yerleşimi', en: 'PECS I – probe placement' },
-    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, cam: [0.4, 0.85, 0.35],
+    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, tg: [0.1055, 1.36, 0.0764], cam: [0.4, 0.85, 0.35],
     lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.362, th: 48, n: { tr: '3. kaburga', en: '3rd rib' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü, korakoid çıkıntı ve 3. kaburga belirlenir.', 'Lineer prob klavikulanın altında oblik konur; pektoralis majör, minör ve aralarındaki torakoakromiyal arterin pektoral dalı görülür.', 'İğne in-plane, mediokranialden laterokaudale; lokal anestezik pektoralis majör ile minör arasına (interpektoral plan) verilir.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle, the coracoid process and the 3rd rib.', 'Place a linear probe obliquely below the clavicle; pectoralis major, minor and the pectoral branch of the thoracoacromial artery between them are seen.', 'Needle in-plane, medio-cranial to latero-caudal; local anaesthetic is given between pectoralis major and minor (interpectoral plane).'] },
     eff: { flat: 1, d2: 1, area: function (p, pt) { if (!pt.trunk) return 0; var a = Math.atan2(p.x, p.z) * 180 / Math.PI; return (p.y > 1.24 && p.y < 1.43 && a > 8 && a < 75) ? 1 : 0; },
@@ -511,7 +514,7 @@ var BLK = {
   },
   pecs2: {
     t: { tr: 'PECS II – prob yerleşimi', en: 'PECS II – probe placement' },
-    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, slide: { y: 1.335, th: 62 }, cam: [0.4, 0.85, 0.35],
+    pose: 'supine', armUp: 1, y: 1.36, th: 38, ax: 'pecs', nd: -1, side: 1, tg: [0.134, 1.36, 0.0467], slide: { y: 1.335, th: 62 }, cam: [0.4, 0.85, 0.35],
     lm: [{ y: 1.42, th: 35, n: { tr: 'Klavikula lateral 1/3', en: 'Lateral third of clavicle' } }, { y: 1.40, th: 52, n: { tr: 'Korakoid çıkıntı', en: 'Coracoid process' } }, { y: 1.335, th: 64, n: { tr: '4. kosta, ön aksiller hat', en: '4th rib, anterior axillary line' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula lateral 1/3\'ü ve korakoid çıkıntı belirlenir.', 'Lineer prob klavikulanın altında oblik konur (PECS I: pektoralis major ile minör arası), sonra inferolaterale kaydırılarak 3.–4. kosta ve serratus anterior görülür.', 'İğne in-plane, mediokranialden laterokaudale; ikinci enjeksiyon pektoralis minör ile serratus anterior arasına yapılır.'], en: ['Patient supine with the arm abducted 90°.', 'Identify the lateral third of the clavicle and the coracoid process.', 'Place a linear probe obliquely below the clavicle (PECS I: between pectoralis major and minor), then slide inferolaterally to see the 3rd–4th ribs and serratus anterior.', 'Needle in-plane, medio-cranial to latero-caudal; the second injection goes between pectoralis minor and serratus anterior.'] },
     _note: { tr: 'Hedeflenen sinirler: pektoral sinirler, interkostobrakiyal sinir, 3.–6. interkostal sinirler ve uzun torasik sinir (vurgulu bantlar, sol).', en: 'Target nerves: pectoral nerves, intercostobrachial nerve, intercostals III–VI and the long thoracic nerve (highlighted bands, left).' },
@@ -522,7 +525,7 @@ var BLK = {
   },
   sap: {
     t: { tr: 'Serratus anterior plan bloğu – prob yerleşimi', en: 'Serratus anterior plane block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.31, th: -90, ax: 'sag', nd: 1, side: -1, cam: [-0.85, 0.5, 0.1],
+    pose: 'supine', armUp: -1, y: 1.31, th: -89, ax: 'sag', nd: 1, side: -1, tg: [-0.1589, 1.31, 0.0018], cam: [-0.85, 0.5, 0.1],
     lm: [{ y: 1.31, th: -88, n: { tr: '5. kaburga, orta aksiller hat', en: '5th rib, mid-axillary line' } }, { y: 1.40, th: -75, n: { tr: 'Aksilla', en: 'Axilla' } }],
     lines: [{ y0: 1.38, y1: 1.10, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
     steps: { tr: ['Hasta sırtüstü (veya lateral), kol abdüksiyonda.', 'Orta aksiller hatta 4.–5. kaburga belirlenir.', 'Lineer prob sagital konur; latissimus dorsi, serratus anterior ve kaburgalar görülür.', 'İğne in-plane, kranialden kaudale; lokal anestezik serratus anteriorun üstüne (yüzeyel) veya altına (derin) verilir.'], en: ['Patient supine (or lateral) with the arm abducted.', 'Identify the 4th–5th rib in the mid-axillary line.', 'Place a linear probe sagittally; latissimus dorsi, serratus anterior and the ribs are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given superficial or deep to serratus anterior.'] },
@@ -533,7 +536,7 @@ var BLK = {
   },
   pvb: {
     t: { tr: 'Torasik paravertebral blok – prob yerleşimi', en: 'Thoracic paravertebral block – probe placement' },
-    pose: 'prone', armUp: -1, labTh: -150, y: 1.395, th: -168, ax: 'sag', nd: 1, side: -1, cam: [-0.45, 0.8, -0.35],
+    pose: 'prone', armUp: -1, labTh: -150, y: 1.395, th: -166, ax: 'sag', nd: 1, side: -1, tg: [-0.0379, 1.395, -0.0748], cam: [-0.45, 0.8, -0.35],
     lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.405, th: 180, n: { tr: 'T4 spinöz çıkıntı', en: 'T4 spinous process' } }],
     lines: [{ y0: 1.47, y1: 1.15, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta oturur ya da yüzüstü yatar.', 'C7\'den sayılarak T4 düzeyi bulunur.', 'Lineer prob orta hattın 2,5 cm lateralinde parasagital konur; transvers çıkıntılar, süperior kostotransvers ligaman ve plevra görülür.', 'İğne in-plane kranialden kaudale; uç ligaman ile plevra arasındaki paravertebral aralığa ulaşır, enjeksiyonla plevra aşağı itilir.'], en: ['Patient sitting or prone.', 'Count down from C7 to T4.', 'Place a linear probe parasagittally 2.5 cm lateral to the midline; transverse processes, the superior costotransverse ligament and pleura are seen.', 'Needle in-plane cranial to caudal; the tip reaches the paravertebral space between the ligament and pleura, and injection pushes the pleura down.'] },
@@ -544,7 +547,7 @@ var BLK = {
   },
   rib: {
     t: { tr: 'Romboid interkostal blok – prob yerleşimi', en: 'Rhomboid intercostal block – probe placement' },
-    pose: 'prone', armUp: -1, labTh: -140, y: 1.36, th: -150, ax: 'sag', nd: 1, side: -1, cam: [-0.5, 0.8, -0.3],
+    pose: 'prone', armUp: -1, labTh: -140, y: 1.36, th: -154, ax: 'sag', nd: 1, side: -1, tg: [-0.0717, 1.36, -0.0825], cam: [-0.5, 0.8, -0.3],
     lm: [{ y: 1.385, th: 180, n: { tr: 'T5 spinöz çıkıntı', en: 'T5 spinous process' } }, { y: 1.33, th: -150, n: { tr: 'Skapula alt açısı (≈T7)', en: 'Inferior scapular angle (≈T7)' } }],
     lines: [{ y0: 1.47, y1: 1.15, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta yüzüstü veya oturur, kol önde (skapula laterale açılır).', 'Skapula medial kenarı ile omurga arası, T5–T6 düzeyi belirlenir.', 'Lineer prob oblik sagital konur; trapez, romboid majör, interkostal kaslar, kaburgalar ve plevra görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik romboid majör ile interkostal kaslar arasına verilir.'], en: ['Patient prone or sitting, arm forward (scapula moves laterally).', 'Identify the space between the medial scapular border and the spine at T5–T6.', 'Place a linear probe obliquely sagittal; trapezius, rhomboid major, intercostal muscles, ribs and pleura are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given between rhomboid major and the intercostal muscles.'] },
@@ -555,7 +558,7 @@ var BLK = {
   },
   spsip: {
     t: { tr: 'SPSIP bloğu – prob yerleşimi', en: 'SPSIP block – probe placement' },
-    pose: 'prone', armUp: -1, labTh: -140, y: 1.43, th: -150, ax: 'sag', nd: -1, side: -1, cam: [-0.5, 0.8, -0.3],
+    pose: 'prone', armUp: -1, labTh: -140, y: 1.43, th: -156, ax: 'sag', nd: -1, side: -1, tg: [-0.0681, 1.43, -0.0684], cam: [-0.5, 0.8, -0.3],
     lm: [{ y: 1.465, th: 180, n: { tr: 'C7 spinöz çıkıntı', en: 'C7 spinous process' } }, { y: 1.43, th: -148, n: { tr: '2.–3. kaburga, skapula medial kenarı', en: '2nd–3rd rib, medial scapular border' } }],
     lines: [{ y0: 1.47, y1: 1.20, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta yüzüstü veya oturur.', 'Skapula medial kenarında 2.–3. kaburga belirlenir.', 'Lineer prob oblik konur; trapez, romboid, serratus posterior superior ve kaburgalar görülür.', 'İğne in-plane kaudalden kraniale; kaburgaya temas edilir, lokal anestezik serratus posterior superior ile interkostal kaslar arasına verilir.'], en: ['Patient prone or sitting.', 'Identify the 2nd–3rd rib at the medial border of the scapula.', 'Place a linear probe obliquely; trapezius, rhomboid, serratus posterior superior and ribs are seen.', 'Needle in-plane caudal to cranial; contact the rib and give local anaesthetic between serratus posterior superior and the intercostal muscles.'] },
@@ -566,7 +569,7 @@ var BLK = {
   },
   mtapa: {
     t: { tr: 'M-TAPA – prob yerleşimi', en: 'M-TAPA – probe placement' },
-    pose: 'supine', y: 1.15, th: -38, ax: 'sag', nd: -1, side: 0, cam: [-0.4, 0.85, 0.3],
+    pose: 'supine', y: 1.15, th: -38, ax: 'sag', nd: -1, side: 0, tg: [-0.0816, 1.15, 0.0623], cam: [-0.4, 0.85, 0.3],
     lm: [{ y: 1.17, th: -30, n: { tr: '10. kosta kıkırdağı (kosta kenarı)', en: '10th costal cartilage (costal margin)' } }, { y: 1.20, th: 0, n: { tr: 'Ksifoid', en: 'Xiphoid' } }],
     steps: { tr: ['Hasta sırtüstü; blok her iki tarafa yapılır.', 'Kosta kenarında 10. kosta kıkırdağı belirlenir.', 'Lineer prob kıkırdağın alt kenarında sagital konur; kıkırdak, transversus abdominis ve kıkırdağın alt yüzü görülür.', 'İğne in-plane kaudalden kraniale (sefalad); lokal anestezik kıkırdağın alt yüzüne, transversus abdominis ile arasına verilir.'], en: ['Patient supine; the block is done on both sides.', 'Identify the 10th costal cartilage at the costal margin.', 'Place a linear probe sagittally at the lower border of the cartilage; the cartilage, transversus abdominis and the undersurface of the cartilage are seen.', 'Needle in-plane caudal to cranial (cephalad); local anaesthetic is given on the undersurface of the cartilage, between it and transversus abdominis.'] },
     eff: { hi: range('T7', 'T11'), area: AR({ bil: 1, a0: -95, a1: 0.5, d0: -40, d1: 0.5, w: 0.5 }),
@@ -576,7 +579,7 @@ var BLK = {
   },
   eoi: {
     t: { tr: 'EOI bloğu – prob yerleşimi', en: 'EOI block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.22, th: -58, ax: 'sag', nd: 1, side: -1, cam: [-0.6, 0.75, 0.2],
+    pose: 'supine', armUp: -1, y: 1.22, th: -57, ax: 'sag', nd: 1, side: -1, tg: [-0.1252, 1.22, 0.052], cam: [-0.6, 0.75, 0.2],
     lm: [{ y: 1.22, th: -55, n: { tr: '6. kaburga, ön aksiller hat', en: '6th rib, anterior axillary line' } }, { y: 1.17, th: -30, n: { tr: 'Kosta kenarı', en: 'Costal margin' } }],
     lines: [{ y0: 1.35, y1: 1.05, th: -60, n: { tr: 'Ön aksiller hat', en: 'Anterior axillary line' } }],
     steps: { tr: ['Hasta sırtüstü.', 'Ön aksiller hat ile midklaviküler hat arasında 6. kaburga belirlenir.', 'Lineer prob parasagital oblik konur; eksternal oblik kas ve altında 6.–7. kaburgalar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik eksternal oblik ile kaburgalar/interkostal kaslar arasına verilir.'], en: ['Patient supine.', 'Identify the 6th rib between the anterior axillary and mid-clavicular lines.', 'Place a linear probe parasagittally oblique; external oblique and the 6th–7th ribs beneath it are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given between external oblique and the ribs/intercostal muscles.'] },
@@ -587,7 +590,7 @@ var BLK = {
   },
   rifpb: {
     t: { tr: 'RIFPB – prob yerleşimi', en: 'RIFPB – probe placement' },
-    pose: 'supine', y: 1.185, th: -12, ax: 'sag', nd: 1, side: 0, cam: [-0.3, 0.85, 0.35],
+    pose: 'supine', y: 1.185, th: -11, ax: 'sag', nd: 1, side: 0, tg: [-0.0263, 1.185, 0.0837], cam: [-0.3, 0.85, 0.35],
     lm: [{ y: 1.20, th: 0, n: { tr: 'Ksifoid', en: 'Xiphoid' } }, { y: 1.19, th: -14, n: { tr: '7.–8. kosta kıkırdakları', en: '7th–8th costal cartilages' } }],
     steps: { tr: ['Hasta sırtüstü; sternotomide her iki tarafa yapılır.', 'Ksifoidin yanında 7.–8. kosta kıkırdakları belirlenir.', 'Lineer prob parasagital konur; rektus abdominis ve kıkırdaklar görülür.', 'İğne in-plane kranialden kaudale; lokal anestezik rektus abdominis ile kosta kıkırdakları arasına verilir.'], en: ['Patient supine; for sternotomy it is done on both sides.', 'Identify the 7th–8th costal cartilages beside the xiphoid.', 'Place a linear probe parasagittally; rectus abdominis and the cartilages are seen.', 'Needle in-plane cranial to caudal; local anaesthetic is given between rectus abdominis and the costal cartilages.'] },
     eff: { hi: range('T6', 'T9'), area: AR({ bil: 1, a0: -30, a1: 0.5 }),
@@ -597,7 +600,7 @@ var BLK = {
   },
   rsb: {
     t: { tr: 'Rektus kılıf bloğu – prob yerleşimi', en: 'Rectus sheath block – probe placement' },
-    pose: 'supine', y: 1.035, th: -10, ax: 'tr', nd: -1, side: 0, cam: [-0.3, 0.85, 0.4],
+    pose: 'supine', y: 1.045, th: -10, ax: 'tr', nd: -1, side: 0, tg: [-0.0185, 1.045, 0.0794], cam: [-0.3, 0.85, 0.4],
     lm: [{ y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
     steps: { tr: ['Hasta sırtüstü; orta hat kesisinde her iki tarafa yapılır.', 'Umbilikus düzeyinde rektus kası belirlenir.', 'Lineer prob transvers konur; rektus abdominis ve arka rektus kılıfı görülür.', 'İğne in-plane lateralden mediale; lokal anestezik rektus kası ile arka kılıf arasına verilir (epigastrik damarlara dikkat).'], en: ['Patient supine; for a midline incision it is done on both sides.', 'Identify the rectus muscle at the level of the umbilicus.', 'Place a linear probe transversely; rectus abdominis and the posterior rectus sheath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given between the rectus muscle and the posterior sheath (beware the epigastric vessels).'] },
     eff: { hi: range('T9', 'T11'), area: AR({ bil: 1, a0: -28, a1: 0.5 }),
@@ -607,7 +610,7 @@ var BLK = {
   },
   ql2: {
     t: { tr: 'QL2 (posterior kuadratus lumborum) – prob yerleşimi', en: 'QL2 (posterior quadratus lumborum) – probe placement' },
-    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075, th: -135, ax: 'tr', nd: 1, side: -1, cam: [-0.45, 0.85, 0.3],
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.075, th: -141, ax: 'tr', nd: 1, side: -1, tg: [-0.0579, 1.075, -0.0623], cam: [-0.45, 0.85, 0.3],
     curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }, { pts: [['s', 1.14, -105], ['s', 1.16, -140], ['s', 1.18, -165]], n: { tr: '12. kosta', en: '12th rib' } }],
     steps: { tr: ['Hasta lateral dekübitusta, blok tarafı üstte.', 'İliak krista ile 12. kosta arasında posterior aksiller hat belirlenir.', 'Konveks prob transvers konur; QL kası, latissimus dorsi ve torakolomber fasya görülür.', 'İğne in-plane anteriordan posteriora; lokal anestezik QL\'nin arka yüzüne, QL ile latissimus/ESK arasındaki torakolomber fasya katmanına verilir.'], en: ['Patient in lateral decubitus, block side up.', 'Identify the posterior axillary line between the iliac crest and the 12th rib.', 'Place a curvilinear probe transversely; QL, latissimus dorsi and the thoracolumbar fascia are seen.', 'Needle in-plane anterior to posterior; local anaesthetic is given on the posterior surface of QL, in the thoracolumbar fascia layer between QL and latissimus/ESM.'] },
     eff: { flat: 1, area: AR({ a0: -150, a1: 0, y0: 0.9, y1: 1.16, d0: -150, d1: -45, w: 0.6 }),
@@ -617,7 +620,7 @@ var BLK = {
   },
   ql3: {
     t: { tr: 'QL3 (transmüsküler, shamrock) – prob yerleşimi', en: 'QL3 (transmuscular, shamrock) – probe placement' },
-    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.06, th: -135, ax: 'tr', nd: -1, side: -1, cam: [-0.45, 0.85, 0.3],
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.06, th: -135, ax: 'tr', nd: -1, side: -1, tg: [-0.0533, 1.06, -0.0479], cam: [-0.45, 0.85, 0.3],
     curves: [{ pts: [['s', 1.03, -70], ['s', 1.045, -110], ['s', 1.05, -140], ['s', 1.045, -165]], n: { tr: 'İliak krista', en: 'Iliac crest' }, at: 2 }],
     lm: [{ y: 1.10, th: 180, n: { tr: 'L3 spinöz çıkıntı', en: 'L3 spinous process' } }],
     steps: { tr: ['Hasta lateral dekübitusta, blok tarafı üstte.', 'İliak krista üzerinde posterior aksiller hat belirlenir.', 'Konveks prob transvers konur ve mediale yönlendirilir; yonca (shamrock): transvers çıkıntı sapı, önde psoas, uçta QL, arkada ESK.', 'İğne in-plane posteriordan, QL kasını geçerek; lokal anestezik QL ile psoas arasındaki fasya planına verilir.'], en: ['Patient in lateral decubitus, block side up.', 'Identify the posterior axillary line above the iliac crest.', 'Place a curvilinear probe transversely and aim medially; shamrock: transverse process stem, psoas anterior, QL at the tip, ESM posterior.', 'Needle in-plane from posterior through QL; local anaesthetic is given into the fascial plane between QL and psoas.'] },
@@ -628,7 +631,7 @@ var BLK = {
   },
   tfpb: {
     t: { tr: 'TFPB – prob yerleşimi', en: 'TFPB – probe placement' },
-    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.055, th: -97, ax: 'tr', nd: 1, side: -1, cam: [-0.6, 0.8, 0.25],
+    pose: 'lateral', cvx: 1, armUp: -1, armFlex: 1, legFlex: 1, y: 1.055, th: -97, ax: 'tr', nd: 1, side: -1, tg: [-0.1044, 1.055, -0.0424], cam: [-0.6, 0.8, 0.25],
     lm: [{ y: 1.03, th: -100, n: { tr: 'İliak krista', en: 'Iliac crest' } }],
     lines: [{ y0: 1.25, y1: 0.93, th: -90, n: { tr: 'Orta aksiller hat', en: 'Mid-axillary line' } }],
     steps: { tr: ['Hasta lateral dekübitusta (veya sırtüstü, kalça altına destek).', 'Prob iliak kristanın hemen üstünde, orta aksiller hatta transvers konur; üç kas katmanı görülür, sonra transversus abdominisin inceldiği arka ucu izlenir.', 'Görüntü posteriora kaydırılır (prob orta aksiller hattan çok fazla sırta götürülmez); transversus abdominisin aponevroza döndüğü yer, altındaki transversalis fasya ve QL görülür.', 'İğne in-plane anteriordan posteriora ilerletilir; uç transversus abdominis kasının iyice ucuna, kasın sonlanıp aponeuroza döndüğü noktaya getirilir. Lokal anestezik kasın bittiği yerden itibaren transversus abdominis (aponeurozu) ile transversalis fasya arasına verilir; fasya aşağı itilir.'], en: ['Patient in lateral decubitus (or supine with support under the hip).', 'Place the probe transversely just above the iliac crest in the mid-axillary line; the three muscle layers are seen, then follow transversus abdominis to its tapering posterior end.', 'Shift the view posteriorly (the probe is not moved far onto the back); the point where transversus abdominis becomes aponeurosis, the transversalis fascia beneath and QL are seen.', 'Advance the needle in-plane anterior to posterior; bring the tip right to the very end of transversus abdominis, where the muscle ends and becomes aponeurosis. Local anaesthetic is given from the point where the muscle ends, between transversus abdominis (aponeurosis) and the transversalis fascia; the fascia is pushed down.'] },
@@ -639,7 +642,7 @@ var BLK = {
   },
   ii: {
     t: { tr: 'İlioinguinal / iliohipogastrik blok – prob yerleşimi', en: 'Ilioinguinal / iliohypogastric block – probe placement' },
-    pose: 'supine', y: 0.974, th: -48, ax: 'line', axTo: [1.03, 0], nd: 1, side: -1, cam: [-0.4, 0.85, 0.4],
+    pose: 'supine', y: 0.974, th: -48, ax: 'line', axTo: [1.03, 0], nd: 1, side: -1, tg: [-0.1122, 0.974, 0.0589], cam: [-0.4, 0.85, 0.4],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { y: 1.03, th: 0, n: { tr: 'Umbilikus', en: 'Umbilicus' } }],
     curves: [{ pts: [['s', 0.965, -55], ['s', 1.0, -28], ['s', 1.03, 0]], n: { tr: 'SİAS–umbilikus hattı', en: 'ASIS–umbilicus line' }, at: 1 }],
     steps: { tr: ['Hasta sırtüstü.', 'SİAS ile umbilikus arasındaki hat belirlenir.', 'Lineer prob uzun ekseni bu hat boyunca olacak şekilde SİAS\'in hemen medialine konur; üç kas katmanı ve iç oblik ile transversus arasındaki iki sinir görülür.', 'İğne in-plane medialden laterale; lokal anestezik iç oblik ile transversus abdominis arasına, sinirlerin çevresine verilir.'], en: ['Patient supine.', 'Identify the line between the ASIS and the umbilicus.', 'Place a linear probe just medial to the ASIS with its long axis along this line; three muscle layers and the two nerves between internal oblique and transversus are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given between internal oblique and transversus abdominis around the nerves.'] },
@@ -650,7 +653,7 @@ var BLK = {
   },
   tlip: {
     t: { tr: 'TLIP bloğu – prob yerleşimi', en: 'TLIP block – probe placement' },
-    pose: 'prone', y: 1.10, th: -168, ax: 'tr', nd: 1, side: 0, labTh: -175, cam: [-0.3, 0.85, -0.35],
+    pose: 'prone', y: 1.10, th: -168, ax: 'tr', nd: 1, side: 0, tg: [-0.0175, 1.1, -0.0771], labTh: -175, cam: [-0.3, 0.85, -0.35],
     lm: [{ y: 1.10, th: 180, n: { tr: 'L3 spinöz çıkıntı', en: 'L3 spinous process' } }, { y: 1.06, th: -120, n: { tr: 'İliak krista (L4)', en: 'Iliac crest (L4)' } }],
     lines: [{ y0: 1.30, y1: 0.98, th: 180, n: { tr: 'Arka orta hat', en: 'Posterior midline' } }],
     steps: { tr: ['Hasta yüzüstü; orta hat kesisinde iki taraflı yapılır.', 'L3 düzeyi belirlenir.', 'Prob orta hattın 2–3 cm lateralinde transvers konur; multifidus, longissimus ve iliokostalis görülür.', 'İğne in-plane lateralden mediale; lokal anestezik multifidus ile longissimus arasına (klasik) veya longissimus ile iliokostalis arasına (modifiye) verilir.'], en: ['Patient prone; for a midline incision it is done on both sides.', 'Identify the L3 level.', 'Place the probe transversely 2–3 cm lateral to the midline; multifidus, longissimus and iliocostalis are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given between multifidus and longissimus (classic) or between longissimus and iliocostalis (modified).'] },
@@ -723,7 +726,7 @@ var BLK = {
   },
   axb: {
     t: { tr: 'Aksiller brakiyal pleksus bloğu – prob yerleşimi', en: 'Axillary brachial plexus block – probe placement' },
-    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.14, -95], ax: 'cross', nd: -1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
+    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.036, -95], ax: 'cross', nd: -1, side: -1, tgL: [-0.1754, 1.4157, -0.0015], peri: 1, cam: [-0.45, 0.85, 0.35],
     lm: [{ at: ['l', 'arm', -1, 0.08, -60], n: { tr: 'Pektoralis majör alt kenarı', en: 'Lower border of pectoralis major' } }],
     steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda, dirsek fleksiyonda.', 'Aksillada pektoralis majörün alt kenarı belirlenir.', 'Lineer prob kolun uzun eksenine dik konur; aksiller arter çevresinde median, ulnar ve radyal sinirler, biseps–korakobrakiyalis arasında muskulokutanöz sinir görülür.', 'İğne in-plane, biseps tarafından; lokal anestezik her sinirin çevresine ayrı ayrı verilir (muskulokutanöz dahil).'], en: ['Patient supine, arm abducted 90°, elbow flexed.', 'Identify the lower border of pectoralis major in the axilla.', 'Place a linear probe across the long axis of the arm; the median, ulnar and radial nerves around the axillary artery and the musculocutaneous nerve between biceps and coracobrachialis are seen.', 'Needle in-plane from the biceps side; local anaesthetic is given around each nerve separately (including the musculocutaneous).'] },
     eff: { hi: ['C6', 'C7', 'C8', 'T1'], area: LB(-1, [['fore', -0.1, 1.3, -180, 180, 1], ['arm', 0.35, 1.0, -180, 180, 0.5]]),
@@ -784,7 +787,7 @@ var BLK = {
   },
   fam: {
     t: { tr: 'Önkol ortası blokları – prob yerleşimi', en: 'Mid-forearm blocks – probe placement' },
-    pose: 'supine', armUp: -1, at: ['l', 'fore', -1, 0.5, 0], ax: 'cross', nd: -1, side: -1, peri: 1, cam: [-0.4, 0.85, 0.3],
+    pose: 'supine', armUp: -1, at: ['l', 'fore', -1, 0.48, 0], ax: 'cross', nd: -1, side: -1, tgL: [-0.257, 1.0341, 0.0204, 'lo'], peri: 1, cam: [-0.4, 0.85, 0.3],
     lm: [{ at: ['l', 'fore', -1, 0.5, 70], n: { tr: 'Radyal sinir (yüzeyel dal)', en: 'Radial nerve (superficial branch)' } }, { at: ['l', 'fore', -1, 0.5, -70], n: { tr: 'Ulnar sinir', en: 'Ulnar nerve' } }],
     steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda, avuç yukarı.', 'Önkol ortasında median (orta), ulnar (ulnar arter yanında) ve radyal sinir (radyal arter lateralinde) belirlenir.', 'Lineer prob önkola transvers konur; her sinir kısa eksende görülür.', 'İğne in-plane; lokal anestezik her sinirin çevresine ayrı verilir.'], en: ['Patient supine, arm abducted, palm up.', 'At mid-forearm identify the median (central), ulnar (beside the ulnar artery) and radial (lateral to the radial artery) nerves.', 'Place a linear probe transversely on the forearm; each nerve is seen in short axis.', 'Needle in-plane; local anaesthetic is given around each nerve separately.'] },
     eff: { hi: ['C6', 'C7', 'C8'], area: LB(-1, [['fore', 0.7, 1.4, -180, 180, 1], ['fore', 0.5, 0.7, -180, 180, 0.5]]),
@@ -794,7 +797,7 @@ var BLK = {
   },
   uas: {
     t: { tr: 'Kolda seçici sinir blokları – prob yerleşimi', en: 'Selective nerve blocks in the upper arm – probe placement' },
-    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.45, -80], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.45, 0.85, 0.35],
+    pose: 'supine', armUp: -1, at: ['l', 'arm', -1, 0.393, -80], ax: 'cross', nd: 1, side: -1, tgL: [-0.1961, 1.3163, 0.0053], peri: 1, cam: [-0.45, 0.85, 0.35],
     lm: [{ at: ['l', 'arm', -1, 0.45, -40], n: { tr: 'Brakiyal arter', en: 'Brachial artery' } }],
     steps: { tr: ['Hasta sırtüstü, kol abdüksiyonda.', 'Kolun orta–üst 1/3\'ünde brakiyal arter belirlenir.', 'Lineer prob kola transvers konur; arterin yanında median, medialinde ulnar sinir izlenir. Radyal ve muskulokutanöz sinir biraz daha distalde, kolun orta–alt 1/3\'ünde bulunur.', 'İğne in-plane; gereken sinirlerin çevresine ayrı ayrı lokal anestezik verilir.'], en: ['Patient supine, arm abducted.', 'Identify the brachial artery at the junction of the middle and upper thirds of the arm.', 'Place a linear probe transversely on the arm; follow the median nerve beside the artery and the ulnar nerve medially. The radial and musculocutaneous nerves are found a little more distally, at the middle–lower third of the arm.', 'Needle in-plane; local anaesthetic is given around each required nerve separately.'] },
     eff: { hi: ['C6', 'C7', 'C8'], area: LB(-1, [['fore', -0.1, 1.4, -180, 180, 1]]),
@@ -804,7 +807,7 @@ var BLK = {
   },
   fib: {
     t: { tr: 'Fasya iliaka bloğu (infrainguinal) – prob yerleşimi', en: 'Fascia iliaca block (infra-inguinal) – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.06, 35], ax: 'cross', nd: 1, side: -1, cam: [-0.45, 0.8, 0.45],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.049, 35], ax: 'cross', nd: 1, side: -1, tgL: [-0.0991, 0.882, 0.0611], cam: [-0.45, 0.8, 0.45],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { at: ['l', 'thigh', -1, 0.03, -20], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü.', 'İnguinal ligamanın altında, lateral 1/3 belirlenir.', 'Lineer prob transvers konur; fasya lata, fasya iliaka ve iliopsoas görülür.', 'İğne in-plane lateralden mediale; lokal anestezik fasya iliakanın altına verilir ve fasya altında açılır.'], en: ['Patient supine.', 'Identify the lateral third below the inguinal ligament.', 'Place a linear probe transversely; fascia lata, fascia iliaca and iliopsoas are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given beneath the fascia iliaca and opens under the fascia.'] },
     eff: { hi: ['L2', 'L3'], em: ['L2'], area: LB(-1, [['thigh', 0.05, 0.85, -30, 60, 1], ['thigh', 0.05, 0.85, 60, 150, 0.6], ['thigh', 0.05, 0.85, -110, -30, 0.35]]),
@@ -814,7 +817,7 @@ var BLK = {
   },
   sifib: {
     t: { tr: 'Fasya iliaka bloğu (suprainguinal) – prob yerleşimi', en: 'Fascia iliaca block (supra-inguinal) – probe placement' },
-    pose: 'supine', y: 0.945, th: -48, ax: 'sag', nd: -1, side: -1, cam: [-0.45, 0.8, 0.45],
+    pose: 'supine', y: 0.945, th: -48, ax: 'sag', nd: -1, side: -1, tgL: [-0.0901, 1.0067, 0.051], cam: [-0.45, 0.8, 0.45],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }],
     curves: [{ pts: [['s', 0.965, -55], ['s', 0.93, -38], ['s', 0.90, -20]], n: { tr: 'İnguinal ligaman', en: 'Inguinal ligament' }, at: 1 }],
     steps: { tr: ['Hasta sırtüstü.', 'SİAS\'in medialinde inguinal ligaman belirlenir.', 'Lineer prob sagital oblik konur; "papyon" görüntüsü: internal oblik ve sartoriusun birleşimi, altında fasya iliaka ve iliak kas.', 'İğne in-plane kaudalden kraniale; lokal anestezik fasya iliaka altına verilir ve kraniale, psoas çevresine yayılır.'], en: ['Patient supine.', 'Identify the inguinal ligament medial to the ASIS.', 'Place a linear probe sagittally oblique; "bow-tie" view: internal oblique meeting sartorius, with the fascia iliaca and iliacus beneath.', 'Needle in-plane caudal to cranial; local anaesthetic is given beneath the fascia iliaca and spreads cranially around psoas.'] },
@@ -825,7 +828,7 @@ var BLK = {
   },
   fnb: {
     t: { tr: 'Femoral sinir bloğu – prob yerleşimi', en: 'Femoral nerve block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.05, 5], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.4, 0.8, 0.5],
+    pose: 'supine', at: ['l', 'thigh', -1, -0.024, 5], ax: 'cross', nd: 1, side: -1, tgL: [-0.0801, 0.9114, 0.0543], peri: 1, cam: [-0.4, 0.8, 0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.04, -25], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }, { y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }],
     steps: { tr: ['Hasta sırtüstü.', 'İnguinal kıvrımda femoral arter nabzı belirlenir.', 'Lineer prob kıvrıma paralel konur; arterin lateralinde, fasya iliaka altında hiperekoik femoral sinir görülür.', 'İğne in-plane lateralden mediale; lokal anestezik fasya iliaka altında sinirin çevresine verilir.'], en: ['Patient supine.', 'Palpate the femoral artery at the inguinal crease.', 'Place a linear probe parallel to the crease; the hyperechoic femoral nerve lateral to the artery beneath the fascia iliaca is seen.', 'Needle in-plane lateral to medial; local anaesthetic is given around the nerve beneath the fascia iliaca.'] },
     eff: { hi: ['L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.08, 1.05, -70, 50, 1], ['leg', 0, 0.95, -170, -40, 1], ['thigh', 0.08, 1.05, 50, 110, 0.4]]),
@@ -835,7 +838,7 @@ var BLK = {
   },
   ftb: {
     t: { tr: 'Femoral üçgen bloğu – prob yerleşimi', en: 'Femoral triangle block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.42, -40], ax: 'cross', nd: 1, side: -1, cam: [-0.35, 0.8, 0.5],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.39, -40], ax: 'cross', nd: 1, side: -1, tgL: [-0.0702, 0.7407, 0.0454], cam: [-0.35, 0.8, 0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.42, -10], n: { tr: 'Sartorius (medial kenarı)', en: 'Sartorius (medial border)' } }, { at: ['l', 'thigh', -1, 0.40, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Uyluk ortasının proksimalinde, sartoriusun medial kenarının adduktör longusun medial kenarıyla kesiştiği yer (femoral üçgenin apeksi) belirlenir.', 'Lineer prob transvers konur; sartorius altında femoral arter ve lateralinde safen sinir ile vastus medialise giden sinir görülür.', 'İğne in-plane lateralden mediale; lokal anestezik sartorius altında arterin lateraline verilir.'], en: ['Patient supine, thigh slightly externally rotated.', 'Proximal to mid-thigh, identify where the medial border of sartorius crosses the medial border of adductor longus (apex of the femoral triangle).', 'Place a linear probe transversely; the femoral artery beneath sartorius and, lateral to it, the saphenous nerve and the nerve to vastus medialis are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given beneath sartorius lateral to the artery.'] },
     eff: { hi: ['L3', 'L4'], area: LB(-1, [['leg', 0, 0.95, -170, -40, 1], ['thigh', 0.82, 1.05, -110, 20, 0.7]]),
@@ -845,7 +848,7 @@ var BLK = {
   },
   pasc: {
     t: { tr: 'Parasartoryal kompartman (PASC) bloğu – prob yerleşimi', en: 'Para-sartorial compartments (PASC) block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.30, -35], ax: 'cross', nd: 1, nd2: [0.03, 0.006], side: -1, cam: [-0.35, 0.8, 0.5],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.317, -35], ax: 'cross', nd: 1, nd2: [0.03, 0.006], side: -1, tgL: [-0.0738, 0.7709, 0.0481], cam: [-0.35, 0.8, 0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.30, -5], n: { tr: 'Sartorius (üstünde İFKS)', en: 'Sartorius (IFCN above it)' } }, { at: ['l', 'thigh', -1, 0.28, -60], n: { tr: 'Femoral arter', en: 'Femoral artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Prob uyluk medialinde, SİAS ile patella tabanının orta noktasına (femoral üçgenin apeksi) transvers konur; medialde adduktör longus, lateralde sartorius görülür.', 'Prob, intermedier femoral kutanöz sinir sartoriusun superolateralinde fasya lata katlantısında görülene dek kraniale kaydırılır.', 'İğne in-plane lateralden mediale tek girişle: önce femoral arterin lateraline (intrakanaler, ≤10 mL), geri çekilip sartorius altına (subsartoryal, 10 mL), son olarak sartoriusun üstüne (suprasartoryal, 10 mL).'], en: ['Patient supine, thigh slightly externally rotated.', 'Place the probe transversely on the medial thigh at the midpoint between the ASIS and the base of the patella (apex of the femoral triangle); adductor longus lies medially and sartorius laterally.', 'Slide the probe cranially until the intermediate femoral cutaneous nerve appears superolateral to sartorius in a duplicature of the fascia lata.', 'Needle in-plane lateral to medial through one entry: first lateral to the femoral artery (intracanalar, ≤10 mL), withdraw beneath sartorius (subsartorial, 10 mL), finally above sartorius (suprasartorial, 10 mL).'] },
     eff: { hi: ['L2', 'L3', 'L4'], area: LB(-1, [['thigh', 0.45, 1.05, -120, 40, 1], ['leg', 0, 0.95, -170, -40, 1]]),
@@ -855,7 +858,7 @@ var BLK = {
   },
   acb: {
     t: { tr: 'Adduktör kanal bloğu – prob yerleşimi', en: 'Adductor canal block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.66, -60], ax: 'cross', nd: 1, side: -1, cam: [-0.35, 0.8, 0.5],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.573, -60], ax: 'cross', nd: 1, side: -1, tgL: [-0.0542, 0.6646, 0.0275], cam: [-0.35, 0.8, 0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.66, -30], n: { tr: 'Sartorius', en: 'Sartorius' } }, { at: ['l', 'thigh', -1, 0.64, -85], n: { tr: 'Femoral arter (kanal içinde)', en: 'Femoral artery (in the canal)' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Uyluğun distal yarısında, femoral üçgenin distalinde adduktör kanal belirlenir.', 'Lineer prob transvers konur; sartorius altında, vastus medialis ve adduktör magnus arasında femoral arter ve safen sinir görülür.', 'İğne in-plane lateralden mediale; lokal anestezik sartorius altında arterin çevresine verilir.'], en: ['Patient supine, thigh slightly externally rotated.', 'Identify the adductor canal in the distal half of the thigh, distal to the femoral triangle.', 'Place a linear probe transversely; the femoral artery and saphenous nerve beneath sartorius, between vastus medialis and adductor magnus, are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given beneath sartorius around the artery.'] },
     eff: { hi: ['L3', 'L4'], area: LB(-1, [['leg', 0, 0.95, -170, -40, 1], ['thigh', 0.85, 1.05, -110, -20, 0.6]]),
@@ -865,7 +868,7 @@ var BLK = {
   },
   saphen: {
     t: { tr: 'Safen sinir bloğu (distal uyluk) – prob yerleşimi', en: 'Saphenous nerve block (distal thigh) – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.76, -80], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.3, 0.8, 0.5],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.744, -80], ax: 'cross', nd: 1, side: -1, tgL: [-0.0531, 0.594, 0.0095], peri: 1, cam: [-0.3, 0.8, 0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.76, -50], n: { tr: 'Sartorius', en: 'Sartorius' } }, { at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }],
     steps: { tr: ['Hasta sırtüstü, uyluk hafif dış rotasyonda.', 'Uyluğun distal kısmında, adduktör kanalın distalinde ve dizin yaklaşık 10–13 cm proksimalinde uyluk medialinde sartorius belirlenir.', 'Lineer prob transvers konur; sartorius altında safen sinir ve yanında inen genikülar arter görülür.', 'İğne in-plane lateralden mediale; lokal anestezik sartorius altında sinirin çevresine verilir.'], en: ['Patient supine, thigh slightly externally rotated.', 'On the medial distal thigh, distal to the adductor canal and about 10–13 cm proximal to the knee, identify sartorius.', 'Place a linear probe transversely; the saphenous nerve lies under sartorius with the descending genicular artery beside it.', 'Needle in-plane lateral to medial; local anaesthetic is given under sartorius around the nerve.'] },
     eff: { hi: ['L4'], area: LB(-1, [['leg', 0.1, 1.05, -160, -40, 1]]),
@@ -875,7 +878,7 @@ var BLK = {
   },
   pop: {
     t: { tr: 'Popliteal siyatik blok – prob yerleşimi', en: 'Popliteal sciatic block – probe placement' },
-    pose: 'prone', at: ['l', 'thigh', -1, 0.86, 180], ax: 'cross', nd: 1, side: -1, peri: 1, labTh: -170, cam: [-0.4, 0.8, -0.5],
+    pose: 'prone', at: ['l', 'thigh', -1, 0.683, 180], ax: 'cross', nd: 1, side: -1, tgL: [-0.097, 0.6191, -0.0251], peri: 1, labTh: -170, cam: [-0.4, 0.8, -0.5],
     lm: [{ at: ['l', 'thigh', -1, 0.97, 180], n: { tr: 'Popliteal kıvrım', en: 'Popliteal crease' } }, { at: ['l', 'thigh', -1, 0.95, 175], n: { tr: 'Popliteal arter', en: 'Popliteal artery' }, red: 1 }],
     steps: { tr: ['Hasta yüzüstü (veya lateral / sırtüstü bacak yükseltilmiş).', 'Popliteal kıvrımın 5–10 cm proksimalinde siyatik sinirin tibial ve ortak peroneal dallara ayrıldığı yer belirlenir.', 'Lineer prob transvers konur; popliteal arterin yüzeyel-lateralinde iki dal ve ortak paranöral kılıf görülür.', 'İğne in-plane lateralden mediale; lokal anestezik iki dalın arasına, paranöral kılıf içine verilir.'], en: ['Patient prone (or lateral / supine with the leg elevated).', 'Identify the point 5–10 cm proximal to the popliteal crease where the sciatic nerve divides into the tibial and common peroneal nerves.', 'Place a linear probe transversely; the two branches superficial-lateral to the popliteal artery and the common paraneural sheath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given between the two branches inside the paraneural sheath.'] },
     eff: { hi: ['L5', 'S1', 'S2'], area: LB(-1, [['leg', 0.05, 1.05, -40, 180, 1], ['leg', 0.05, 1.05, -180, -160, 1], ['foot', 0, 1, -180, 180, 1], ['leg', 0.05, 1.05, -160, -40, 0.3]]),
@@ -885,7 +888,7 @@ var BLK = {
   },
   ipack: {
     t: { tr: 'IPACK bloğu – prob yerleşimi', en: 'IPACK block – probe placement' },
-    pose: 'supine', kneeFlex: { sd: -1, abd: 0.75, hip: 0.7, rot: 1.0, knee: 1.5 }, at: ['l', 'thigh', -1, 0.9, -150], ax: 'cross', nd: -1, side: -1, labTh: -170, cam: [-0.5, 0.75, 0.45], camDist: 1.15,
+    pose: 'supine', kneeFlex: { sd: -1, abd: 0.75, hip: 0.7, rot: 1.0, knee: 1.5 }, at: ['l', 'thigh', -1, 0.878, -150], ax: 'cross', nd: -1, side: -1, tgL: [-0.083, 0.539, -0.0134], labTh: -170, cam: [-0.5, 0.75, 0.45], camDist: 1.15,
     lm: [{ at: ['l', 'thigh', -1, 0.97, 180], n: { tr: 'Popliteal kıvrım', en: 'Popliteal crease' } }, { at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }],
     steps: { tr: ['Hasta sırtüstü; işlem yapılacak tarafta kalça abdüksiyon ve dış rotasyonda, diz fleksiyonda (kurbağa bacak). Alternatif: yüzüstü, diz ekstansiyonda.', 'Patellanın 1–2 cm proksimalinde femur kondilleri düzeyi belirlenir.', 'Prob transvers konur; femur kondilleri, popliteal arter ve diz arka kapsülü görülür.', 'İğne in-plane medialden laterale; lokal anestezik popliteal arter ile arka kapsül arasındaki aralığa verilir.'], en: ['Patient supine; on the block side the hip is abducted and externally rotated and the knee flexed (frog-leg). Alternative: prone with the knee extended.', 'Identify the level of the femoral condyles 1–2 cm proximal to the patella.', 'Place the probe transversely; the femoral condyles, popliteal artery and posterior knee capsule are seen.', 'Needle in-plane medial to lateral; local anaesthetic is given into the space between the popliteal artery and the posterior capsule.'] },
     eff: { flat: 1, area: LB(-1, [['thigh', 0.86, 1.1, 110, -110, 1], ['leg', -0.05, 0.08, 110, -110, 1]]),
@@ -895,7 +898,7 @@ var BLK = {
   },
   gnb: {
     t: { tr: 'Genikülar sinir bloğu – prob yerleşimi', en: 'Genicular nerve block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.93, -75], ax: 'long', nd: -1, side: -1, peri: 1, cam: [-0.3, 0.8, 0.55],
+    pose: 'supine', at: ['l', 'thigh', -1, 0.835, -75], ax: 'long', nd: -1, side: -1, tgL: [-0.0744, 0.5569, 0.0089], peri: 1, cam: [-0.3, 0.8, 0.55],
     lm: [{ at: ['l', 'thigh', -1, 0.98, -10], n: { tr: 'Patella', en: 'Patella' } }, { at: ['l', 'thigh', -1, 0.92, 75], n: { tr: 'Süperolateral genikülar', en: 'Superolateral genicular' } }, { at: ['l', 'leg', -1, 0.07, -75], n: { tr: 'İnferomedial genikülar', en: 'Inferomedial genicular' } }],
     steps: { tr: ['Hasta sırtüstü, diz hafif fleksiyonda.', 'Femur ve tibia metafiz–epifiz birleşimleri belirlenir (süperomedial, süperolateral, inferomedial).', 'Lineer prob koronal (uzun eksen) konur; kemik yüzeyinde genikülar arter ve sinir görülür.', 'İğne periost düzeyine ilerletilir; her noktaya küçük hacim lokal anestezik verilir.'], en: ['Patient supine, knee slightly flexed.', 'Identify the femoral and tibial metaphysis–epiphysis junctions (superomedial, superolateral, inferomedial).', 'Place a linear probe coronally (long axis); the genicular artery and nerve are seen on the bone surface.', 'The needle is advanced to the periosteum; a small volume of local anaesthetic is given at each point.'] },
     eff: { flat: 1, area: LB(-1, [['thigh', 0.86, 1.1, -120, 120, 1], ['leg', -0.05, 0.1, -120, 120, 1]]),
@@ -905,7 +908,7 @@ var BLK = {
   },
   ankle: {
     t: { tr: 'Ayak bileği bloğu – prob yerleşimi', en: 'Ankle block – probe placement' },
-    pose: 'supine', at: ['l', 'leg', -1, 0.9, -110], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [0.55, 0.55, 0.5],
+    pose: 'supine', at: ['l', 'leg', -1, 0.815, -110], ax: 'cross', nd: 1, side: -1, tgL: [-0.0887, 0.1605, -0.0139, 'lo'], peri: 1, cam: [0.55, 0.55, 0.5],
     lm: [{ at: ['l', 'leg', -1, 0.97, -90], n: { tr: 'Medial malleol', en: 'Medial malleolus' } }, { at: ['l', 'leg', -1, 0.97, 90], n: { tr: 'Lateral malleol', en: 'Lateral malleolus' } }, { at: ['l', 'leg', -1, 0.92, -150], n: { tr: 'Posterior tibial arter', en: 'Posterior tibial artery' }, red: 1 }],
     steps: { tr: ['Hasta sırtüstü, ayak desteklenmiş.', 'Medial malleolün arkasında posterior tibial arter belirlenir.', 'Lineer prob transvers konur; arterin arkasında tibial sinir görülür. Aynı şekilde derin peroneal (ön), yüzeyel peroneal, sural ve safen sinirler bulunur.', 'İğne in-plane; her sinirin çevresine ayrı lokal anestezik verilir.'], en: ['Patient supine, foot supported.', 'Identify the posterior tibial artery behind the medial malleolus.', 'Place a linear probe transversely; the tibial nerve is seen behind the artery. The deep peroneal (anterior), superficial peroneal, sural and saphenous nerves are found in the same way.', 'Needle in-plane; local anaesthetic is given around each nerve separately.'] },
     eff: { hi: ['L4', 'L5', 'S1'], area: LB(-1, [['foot', 0, 1, -180, 180, 1], ['leg', 0.9, 1.1, -180, 180, 0.6]]),
@@ -915,7 +918,7 @@ var BLK = {
   },
   lfcn: {
     t: { tr: 'LFKS bloğu – prob yerleşimi', en: 'LFCN block – probe placement' },
-    pose: 'supine', at: ['l', 'thigh', -1, 0.05, 55], ax: 'cross', nd: 1, side: -1, peri: 1, cam: [-0.5, 0.75, 0.45],
+    pose: 'supine', at: ['l', 'thigh', -1, -0.122, 55], ax: 'cross', nd: 1, side: -1, tgL: [-0.1278, 0.9525, 0.051], peri: 1, cam: [-0.5, 0.75, 0.45],
     lm: [{ y: 0.965, th: -55, n: { tr: 'SİAS', en: 'ASIS' } }, { at: ['l', 'thigh', -1, 0.12, 45], n: { tr: 'Sartorius', en: 'Sartorius' } }],
     steps: { tr: ['Hasta sırtüstü.', 'SİAS\'in 1–2 cm medial ve inferiorunda sartoriusun üstü belirlenir.', 'Lineer prob transvers konur; sartorius ile tensör fasya lata arasındaki yağlı tünelde LFKS görülür.', 'İğne in-plane; küçük hacim lokal anestezik sinirin çevresine verilir.'], en: ['Patient supine.', 'Identify the area over sartorius 1–2 cm medial and inferior to the ASIS.', 'Place a linear probe transversely; the LFCN is seen in the fat-filled tunnel between sartorius and tensor fasciae latae.', 'Needle in-plane; a small volume of local anaesthetic is given around the nerve.'] },
     eff: { hi: ['L2', 'L3'], area: LB(-1, [['thigh', 0.15, 0.7, 40, 110, 1], ['thigh', 0.05, 0.85, 20, 140, 0.45]]),
@@ -947,6 +950,7 @@ function mirrorSpec(sp) {
   if (sp.cam) m.cam = [-sp.cam[0], sp.cam[1], sp.cam[2]];
   if (sp.slide) m.slide = { y: sp.slide.y, th: -sp.slide.th };
   if (sp.at) m.at = mirPt(sp.at);
+  if (sp.tg) m.tg = [-sp.tg[0], sp.tg[1], sp.tg[2]]; if (sp.tgL) m.tgL = [-sp.tgL[0], sp.tgL[1], sp.tgL[2], sp.tgL[3]];
   m.lm = (sp.lm || []).map(function (l) { return Object.assign({}, l, { th: -l.th }, l.at ? { at: mirPt(l.at) } : {}); });
   m.lines = (sp.lines || []).map(function (l) { return Object.assign({}, l, { th: -l.th }); });
   m.curves = (sp.curves || []).map(function (c) { return Object.assign({}, c, { pts: c.pts.map(mirPt) }); });
@@ -1198,6 +1202,10 @@ function build(S) {
     /* rot: prob normal etrafında döner (°); tg: iğne ucunun hedefi (gövde koordinatı, LA yayılım merkezi). Prob tg'yi tarama düzlemine alacak kadar eğilir,
        uç hedefe ulaşır; ent: iğne girişinin prob ekseni boyunca uzaklığı (m). Yol tools/igne-sinir-3b.mjs ile denetlenir (sinir, arter, ven, kemik, plevra). */
     if (spec.rot) ax1.applyAxisAngle(P0.n, spec.rot * Math.PI / 180);
+    /* tgL: uzuv bloklarında uç hedefi segment dinlenme uzayında (atlas-limb laCenterInBody); atlas katmanının bağlandığı segment matrisiyle pozlanır. 4. öğe 'lo' ise alt segment (önkol, bacak). */
+    if (spec.tgL) { var rgT = LAYK[S.key], sdT = spec.side || -1, loT = spec.tgL[3] === 'lo', mT = meshes.filter(function (m) { var pt = m.userData.pt; if (!pt || pt.side !== sdT) return false; m.geometry.computeBoundingBox(); var cy = (m.geometry.boundingBox.min.y + m.geometry.boundingBox.max.y) / 2;
+        return rgT === 'arm' ? (loT ? pt.arm && cy > 0.95 && cy < 1.12 : pt.arm && cy > 1.2) : (loT ? pt.leg === 'lower' && cy > 0.15 && cy < 0.45 : pt.leg === 'thigh' && cy > 0.6); })[0];
+      var TGL = V(spec.tgL[0], spec.tgL[1], spec.tgL[2]); if (mT) TGL.applyMatrix4(invB.clone().multiply(mT.matrixWorld)); spec = Object.assign({}, spec, { tg: [TGL.x, TGL.y, TGL.z] }); }
     if (spec.tg) { var TG = V(spec.tg[0], spec.tg[1], spec.tg[2]), dq = P0.p.clone().sub(TG); dq.sub(ax1.clone().multiplyScalar(dq.dot(ax1))); P0 = { p: P0.p, n: dq.normalize(), a: P0.a }; }
     ax0 = spec.ax === 'peng' ? axisFor(P0, 'tr') : ax1.clone();
     probe = new THREE.Group();
@@ -1416,4 +1424,4 @@ function build(S) {
 /* Atlas modülü (atlas3d.js) için ortak yardımcılar */
 /* blok → gövde içi atlas bölgesi */
 var LAYK = { isb: 'plexus', scb: 'plexus', ccb: 'plexus', icb: 'plexus', ssn: 'plexus', ssna: 'plexus', axn: 'plexus', epidural: 'spine', spinal: 'spine', lpb: 'lpb', shp: 'shp', sgb: 'neck', esp: 'abd', pvb: 'abd', itp: 'abd', rib: 'abd', spsip: 'abd', icnb: 'abd', sap: 'abd', pecs1: 'abd', pecs2: 'abd', tlip: 'abd', rifpb: 'abd', cpb: 'abd', tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
-export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK, limbPt, segDef };
+export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK, limbPt, segDef, segBand, LAYK };
