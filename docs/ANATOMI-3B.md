@@ -480,3 +480,22 @@ Prob yükseklikleri gövde kaburga modeline göre (`y = 1.45 − (n−2)·0.034 
 - Denetim: tools/igne-sinir-3b.mjs artık kemik küre ve plakları da (humerus başı, korakoid, skapula) sayıyor; eski ssn yolunu skapula plağının içinden geçtiği için yakaladı. Yeni yollarla 7/7 tamam, en yakın yapıya en az 1 mm boşluk.
 - Kalan sınır: pleksus katmanında humerus gövdesi ve deltoid yok; aksiller sinir humerus boynundan ~1,7 cm geride duruyor (gerçekte kemiğe yakın).
 
+
+## 2026-12-13 · Tüm bloklarda uç LA hedefinde; gövde plan bloklarında 3B yayılım evrelere göre (dal `bloklar-3b-tamam`)
+
+- Gövde plan blokları (atlas3d.js):
+  - 3B yayılım (atlas katmanları açıkken 6 evre) docs/YAYILIM-KURALLARI.md "Blok blok kurallar" evre tablosuna (EVRE) göre çizilir. 1. evre segmentleri enjeksiyon düzeyinde (spec.y) merkezlenir, diğer segmentler dizindeki sıraya göre yerel segment yüksekliği (anat3d segBand, T4–T11 ortalaması) kadar kaydırılır. Bant BLOCKS[k].off derinliğinde, th aralığında; 1–2. evrede çekirdek, 4. evreden sonra 3. evre segmentleri de.
+  - Periton ve transversalis fasya arkada (th < -118) derinleşir (post 0,018 m, -140'ta tam): QL artık periton yüzeyinin derininde kalmıyor; QL1 hedefi periton önünde.
+  - BLOCKS: pvb off 0,031 (plevranın 2 mm yüzeyelinde), itp off 0,028 (PVB'nin arkasında).
+- Gövde plan bloklarında prob ve uç (anat3d.js): her blokta `tg` = evre merkezi (atlas3d `evreCenter(k, side, y)`, plan derinliğinde, BLOCKS th aralığının ortası). Sagital problarda th BLOCKS ortasına çekildi. Ayarlar: rsb y 1,045 (epigastrik arterden uzak), ql2 th -141 (iğne peritonun arkasından), ql1 tg eklendi.
+- Uzuv blokları (hip, leg, arm):
+  - Yeni alan `tgL`: uç hedefi segment dinlenme uzayında (atlas-limb `laCenterInBody`, LA sektörünün merkezi). anat3d, atlas katmanının bağlandığı segment matrisiyle pozlar; 4. öğe `'lo'` ise alt segment (önkol, bacak: fam, ankle). Sinir çevresi bloklarda merkez sinirin kendisi olduğundan uç, merkezden proba doğru sinirin ve kemiğin dışına (0–6,5 mm) çekildi.
+  - Prob düzeyi LA sektörünün düzeyine taşındı (uzun eksende segment oranı tt ya da y): sci 0,061, axb 0,036, fam 0,48, uas 0,393, fib 0,049, fnb -0,024, ftb 0,39, pasc 0,317, acb 0,573, saphen 0,744, pop 0,683, ipack 0,878, gnb 0,835, ankle 0,815, lfcn -0,122; peng y 0,937. sifib prob yerinde (y 0,945), iğne kraniale ilerler.
+  - `mirrorSpec` artık `tg` ve `tgL`'yi de aynalar (karşı taraf kesisinde uç doğru tarafta).
+- Denetim:
+  - `node tools/igne-3b-govde.mjs`: gövde katmanları (abd, spine, lpb, shp, neck); sinir, arter, ven, kemik tüpleri, kemik cisimleri, plevra/periton yüzeyi; plan bloklarında uç evre merkezine ≤ 3 mm. 26/26 tamam (sgb dahil, `at` desteklenir).
+  - `node tools/igne-3b-uzuv.mjs`: uzuv katmanları (atlas-limb buildInBody); sinir, arter, ven tüpleri, kemik çubukları; uç LA yayılımının içinde ve bir LA merkezine ≤ 8 mm. 17/17 tamam. Pozlu segmentlerde (kol kalkık, ipack diz fleksiyonda) iğne ve katman aynı matrisle pozlandığı için denetim dinlenme uzayında yapılır.
+  - `node tools/igne-sinir-3b.mjs` 7/7, `node tools/plan-yayilim-kontrol.js` 27/27.
+- Kalan sınır: peng ve sifib probu gövde yüzeyinde (y/th); kalça katmanı uyluk matrisiyle bağlı, denetim sırtüstü düz bacakta birim dönüşüm varsayar.
+
+- Karın plan bloklarında (EVRE tablosundaki bloklar) evreli 3B yayılım artık katmanlar kapalıyken de animasyonda gösterilir; eski yassı LA diski bu bloklarda çizilmez (`S.sprPre`). Katmanlar açılınca aynı yayılım kullanılır, ikinci kopya kurulmaz.

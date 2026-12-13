@@ -2,7 +2,7 @@
    Kendi şematik modelimiz: katman katman diseksiyon, kas işlevi, kompartman/plan, sinir seyri ve enine kesit.
    Gövde yüzeyi anat3d.js içindeki surf() ile aynıdır; katmanlar yüzeyden içe doğru ofsetle çizilir.
    Kaynaklar: Rozen 2008 (sinir seyri), Chin 2017 (karın duvarı blokları), standart anatomi (Gray's Anatomy for Students). */
-import { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, openBlock, PAL, stdMat, stdLights } from './anat3d.js';
+import { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, openBlock, PAL, stdMat, stdLights, segBand } from './anat3d.js';
 
 var EN = L === 'en';
 function tx(tr, en) { return EN ? en : tr; }
@@ -16,8 +16,8 @@ var LAY = [
   { k: 'ra', n: { tr: 'Rektus abdominis', en: 'Rectus abdominis' }, off: 0.0125, y: [0.895, 1.225], seg: [[-13, -2, 'm']], col: 0xa63a35, fib: [0, 1], thick: 1 },
   { k: 'io', n: { tr: 'İç oblik kas', en: 'Internal oblique' }, off: 0.0145, y: [0.905, 1.18], seg: [[-145, -18, 'm'], [-18, -0.5, 'a']], col: 0xc2594d, fib: [1, 1] },
   { k: 'ta', n: { tr: 'Transversus abdominis', en: 'Transversus abdominis' }, off: 0.0195, y: [0.91, 1.19], seg: [[-152, -126, 'a'], [-126, -22, 'm'], [-22, -0.5, 'a']], col: 0xcf6b5c, fib: [1, 0] },
-  { k: 'tf', n: { tr: 'Transversalis fasya', en: 'Transversalis fascia' }, off: 0.0225, y: [0.90, 1.20], seg: [[-162, -0.5, 'fs']], col: PAL.fascia, op: 0.5 },
-  { k: 'per', n: { tr: 'Periton', en: 'Peritoneum' }, off: 0.0255, y: [0.90, 1.20], seg: [[-150, -0.5, 'p']], col: PAL.pleura, op: 0.35 },
+  { k: 'tf', n: { tr: 'Transversalis fasya', en: 'Transversalis fascia' }, off: 0.0225, post: 0.018, y: [0.90, 1.20], seg: [[-162, -0.5, 'fs']], col: PAL.fascia, op: 0.5 },
+  { k: 'per', n: { tr: 'Periton', en: 'Peritoneum' }, off: 0.0255, post: 0.018, y: [0.90, 1.20], seg: [[-150, -0.5, 'p']], col: PAL.pleura, op: 0.35 },
   { k: 'esm', n: { tr: 'Erector spinae', en: 'Erector spinae' }, off: 0.008, y: [0.97, 1.32], seg: [[-178, -158, 'm']], col: 0xa8413a, fib: [0, 1] },
   { k: 'ql', n: { tr: 'Kuadratus lumborum', en: 'Quadratus lumborum' }, off: 0.034, y: [1.0, 1.19], seg: [[-157, -138, 'm']], col: 0x9c3e38, fib: [0, 1] }
 ];
@@ -93,8 +93,8 @@ var BLOCKS = {
 };
 Object.assign(BLOCKS, {
   esp: { n: { tr: 'ESP', en: 'ESP' }, th: [-175, -163], off: 0.031, y: [1.33, 1.42], d: { tr: 'LA erector spinaenin derininde, transvers çıkıntı üzerinde kraniokaudal yayılır; dorsal ve (değişken) ventral dallar.', en: 'LA spreads craniocaudally deep to erector spinae on the transverse processes; dorsal and (variably) ventral rami.' } },
-  pvb: { n: { tr: 'Paravertebral', en: 'Paravertebral' }, th: [-170, -163], off: 0.037, y: [1.36, 1.42], d: { tr: 'LA transvers çıkıntılar arasında, süperior kostotransvers ligamanın derininde, plevranın yüzeyinde (paravertebral aralık).', en: 'LA between the transverse processes, deep to the superior costotransverse ligament and superficial to the pleura (paravertebral space).' } },
-  itp: { n: { tr: 'İntertransvers', en: 'Intertransverse' }, th: [-172, -165], off: 0.034, y: [1.35, 1.40], d: { tr: 'LA iki transvers çıkıntı arasındaki dokuya, paravertebral aralığın arkasına verilir.', en: 'LA is placed in the tissue between two transverse processes, posterior to the paravertebral space.' } },
+  pvb: { n: { tr: 'Paravertebral', en: 'Paravertebral' }, th: [-170, -163], off: 0.031, y: [1.36, 1.42], d: { tr: 'LA transvers çıkıntılar arasında, süperior kostotransvers ligamanın derininde, plevranın yüzeyinde (paravertebral aralık).', en: 'LA between the transverse processes, deep to the superior costotransverse ligament and superficial to the pleura (paravertebral space).' } },
+  itp: { n: { tr: 'İntertransvers', en: 'Intertransverse' }, th: [-172, -165], off: 0.028, y: [1.35, 1.40], d: { tr: 'LA iki transvers çıkıntı arasındaki dokuya, paravertebral aralığın arkasına verilir.', en: 'LA is placed in the tissue between two transverse processes, posterior to the paravertebral space.' } },
   rib: { n: { tr: 'Romboid interkostal', en: 'Rhomboid intercostal' }, th: [-160, -148], off: 0.019, y: [1.31, 1.39], d: { tr: 'LA romboid majör ile interkostal kaslar arasında, skapula medial kenarı yakınında.', en: 'LA between rhomboid major and the intercostal muscles, near the medial border of the scapula.' } },
   spsip: { n: { tr: 'SPSIP', en: 'SPSIP' }, th: [-162, -150], off: 0.021, y: [1.40, 1.45], d: { tr: 'LA serratus posterior süperior ile interkostal kaslar/kaburgalar arasında, üst sırtta.', en: 'LA between serratus posterior superior and the intercostal muscles/ribs in the upper back.' } },
   icnb: { n: { tr: 'İnterkostal', en: 'Intercostal' }, th: [-163, -153], off: 0.029, y: [1.28, 1.305], d: { tr: 'LA kaburganın alt kenarında iç ve en iç interkostal kas arasında, interkostal sinir çevresinde.', en: 'LA at the lower border of the rib between the internal and innermost intercostals, around the intercostal nerve.' } },
@@ -142,7 +142,7 @@ function abdLayers(grp, pick) {
     var ny = 26, nt = Math.max(4, Math.ceil(Math.abs(th1 - th0) / 3)), pos = [], idx = [];
     for (var j = 0; j <= ny; j++) for (var i = 0; i <= nt; i++) {
       var thr = th0 + (th1 - th0) * i / nt, top = L0.y[1] + (RISE[L0.k] && thr < -90 ? Math.min(0.11, (-90 - thr) / 70 * 0.11) : 0), y = L0.y[0] + (top - L0.y[0]) * j / ny, th = thr * sd;
-      var off = L0.off; if (L0.thick) { var u = (i / nt - 0.5) * 2; off = L0.off - 0.003 * (1 - u * u); }
+      var off = L0.off + (L0.post && thr < -118 ? Math.min(1, (-118 - thr) / 22) * L0.post : 0); if (L0.thick) { var u = (i / nt - 0.5) * 2; off = L0.off - 0.003 * (1 - u * u); }
       var p = surf(y, th, -off).p; pos.push(p.x, p.y, p.z);
     }
     for (var j2 = 0; j2 < ny; j2++) for (var i2 = 0; i2 < nt; i2++) { var a = j2 * (nt + 1) + i2, b = a + 1, c = a + nt + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
@@ -345,6 +345,33 @@ function surfPatch(y0, y1, th0, th1, off, sd) {
   var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   var m = new THREE.Mesh(g, laMat()); m.renderOrder = 6; return m;
 }
+/* Evre tablosu (docs/YAYILIM-KURALLARI.md "Blok blok kurallar"): 1. evre, 2. evre, 3. evre (değişken) segmentler.
+   3B'de LA bandı enjeksiyon seviyesinde (BLK y, iğne ucu) ortalanır: 1. evre segmentleri ucun çevresinde, 2. ve 3. evre segmentleri
+   tablodaki sıralarına göre kraniale ya da kaudale eklenir (segment yüksekliği o açıdaki dermatom bandı kadar). 3. evre açık (yarı saydam). */
+var EVRE = {
+  tap: [['T11'], ['T10', 'T12'], ['L1']], esp: [['T5'], ['T3', 'T4', 'T6', 'T7'], ['T2', 'T8']],
+  ql1: [['T12'], ['T11', 'L1'], ['T10']], ql2: [['T12'], ['T11', 'L1'], ['T10']], ql3: [['T12', 'L1'], ['T10', 'T11'], ['T9']],
+  pecs2: [['T5'], ['T3', 'T4', 'T6'], ['T2', 'T7']], sap: [['T5'], ['T3', 'T4', 'T6', 'T7'], ['T2', 'T8', 'T9']],
+  rsb: [['T10'], ['T11', 'T12'], ['T7', 'T8', 'T9']], ii: [['L1'], [], ['T12']], tfpb: [['L1'], ['T12'], ['T11']],
+  eoi: [['T6', 'T7'], ['T8', 'T9'], ['T10']], rib: [['T5', 'T6'], ['T4', 'T7'], ['T3', 'T8', 'T9']], mtapa: [['T10'], ['T9', 'T11'], ['T8']],
+  tlip: [['L3'], ['L2', 'L4'], ['L1']], rifpb: [['T7', 'T8'], ['T6', 'T9'], []], spsip: [['T3'], ['T2', 'T4'], ['T5', 'T6', 'T7']]
+};
+var SORD = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5'];
+function segH(th) { var h = 0, n = 0; ['T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11'].forEach(function (k) { var q = segBand(k, th); h += q[0] - q[1]; n++; }); return h / n; }
+/* segmentler → [üst y, alt y] (enjeksiyon seviyesi yc'de, 1. evre ortası) */
+function evreY(e, segs, yc, th) { var i0 = 0; e[0].forEach(function (k) { i0 += SORD.indexOf(k); }); i0 /= e[0].length;
+  var lo = 99, hi = -99; segs.forEach(function (k) { var i = SORD.indexOf(k); lo = Math.min(lo, i); hi = Math.max(hi, i); }); var h = segH(th);
+  return [yc + (i0 - lo + 0.5) * h, yc + (i0 - hi - 0.5) * h]; }
+function evreBand(yy, th0, th1, off, sd, op) {
+  var nt = Math.max(4, Math.ceil(Math.abs(th1 - th0) / 3)), ny = 12, pos = [], idx = [];
+  for (var i = 0; i <= nt; i++) { var th = th0 + (th1 - th0) * i / nt; for (var j = 0; j <= ny; j++) { var p = surf(yy[1] + (yy[0] - yy[1]) * j / ny, th * sd, -off).p; pos.push(p.x, p.y, p.z); } }
+  for (var i2 = 0; i2 < nt; i2++) for (var j2 = 0; j2 < ny; j2++) { var a = i2 * (ny + 1) + j2, b2 = a + 1, c = a + ny + 1, d = c + 1; idx.push(a, b2, c, b2, d, c); }
+  var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  var m = new THREE.Mesh(g, stdMat(PAL.la, op, { side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = op < 0.6 ? 5 : 6; return m;
+}
+/* Blok için LA merkezi: enjeksiyon seviyesi (BLK y), açı aralığının ortası, plan derinliği. İğne ucu (tg) buraya gelir. */
+export function evreCenter(key, side, yc) { var b = BLOCKS[key]; if (!b) return null; return surf(yc, (b.th[0] + b.th[1]) / 2 * -(side || -1), -b.off).p; }
+export function evreSegs(key) { return EVRE[key] || null; }
 export function buildSpread(kind, key, side, yc0, arm) {
   var N = 6, st = [];
   function zb(y) { return -0.30 * tp(y)[1]; } function zc(y) { return zb(y) - 0.03; }
@@ -352,7 +379,11 @@ export function buildSpread(kind, key, side, yc0, arm) {
   function ell(p, rx, ry, rz) { var g = new THREE.SphereGeometry(1, 16, 12); g.scale(rx, ry, rz); var m = new THREE.Mesh(g, laMat()); m.position.copy(p); m.renderOrder = 6; return m; }
   for (var i = 0; i < N; i++) {
     var f = (i + 1) / N, g = new THREE.Group();
-    if (kind === 'abd') { var b = BLOCKS[key]; if (!b) return null; var yc = (b.y[0] + b.y[1]) / 2, hy = (b.y[1] - b.y[0]) / 2 * (0.3 + 0.7 * f), tc = (b.th[0] + b.th[1]) / 2, ht = (b.th[1] - b.th[0]) / 2 * (0.35 + 0.65 * f);
+    if (kind === 'abd' && EVRE[key]) { var bE = BLOCKS[key], eE = EVRE[key], tcE = (bE.th[0] + bE.th[1]) / 2, htE = (bE.th[1] - bE.th[0]) / 2 * [0.5, 0.75, 0.85, 1, 1, 1][i], ycE = yc0 || 1.1;
+      var core = i < 2 ? eE[0] : eE[0].concat(eE[1]), vr = i < 4 ? core : core.concat(eE[2]), yC = evreY(eE, core, ycE, tcE), sh = i === 0 ? 0.6 : 1;
+      if (sh < 1) { var mC = (yC[0] + yC[1]) / 2, hC = (yC[0] - yC[1]) / 2 * sh; yC = [mC + hC, mC - hC]; }
+      (side ? [-side] : [1, -1]).forEach(function (sd) { if (vr.length > core.length) g.add(evreBand(evreY(eE, vr, ycE, tcE), tcE - htE, tcE + htE, bE.off, sd, 0.32)); g.add(evreBand(yC, tcE - htE, tcE + htE, bE.off, sd, 0.78)); }); }
+    else if (kind === 'abd') { var b = BLOCKS[key]; if (!b) return null; var yc = (b.y[0] + b.y[1]) / 2, hy = (b.y[1] - b.y[0]) / 2 * (0.3 + 0.7 * f), tc = (b.th[0] + b.th[1]) / 2, ht = (b.th[1] - b.th[0]) / 2 * (0.35 + 0.65 * f);
       (side ? [-side] : [1, -1]).forEach(function (sd) { g.add(surfPatch(yc - hy, yc + hy, tc - ht, tc + ht, b.off, sd)); }); }
     else if (kind === 'spine' && key === 'spinal') { var y1 = yc0 || 1.085; g.add(tubeS([V(0, y1 + 0.16 * f, zc(y1 + 0.16 * f)), V(0, y1, zc(y1)), V(0, y1 - (y1 - 0.96) * f, zc(y1 - (y1 - 0.96) * f))], 0.0078)); }   /* intratekal: BOS içinde, hiperbarik ilaç kaudale ve kraniale */
     else if (kind === 'spine') { var y2 = yc0 || 1.115, L = 0.09 * f; g.add(tubeS([V(0, y2 + L, zc(y2 + L)), V(0, y2, zc(y2)), V(0, y2 - L, zc(y2 - L))], 0.0122)); }   /* epidural aralıkta kraniokaudal yayılım */
@@ -526,3 +557,4 @@ function buildAtlas(S, preBlk) {
   if (preBlk && BLOCKS[preBlk]) selBlock(preBlk);
   S.raf = requestAnimationFrame(loop);
 }
+export function blockTh(key) { var b = BLOCKS[key]; return b ? b.th : null; }

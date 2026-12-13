@@ -485,6 +485,13 @@ export function buildSpreadInBody(reg, sd, key, limbPt, segDef) {
   return st;
 }
 
+/* LA sektörlerinin merkezi (gövde içi, segment dinlenme uzayı): 3B prob animasyonunda iğne ucunun hedefi (anat3d spec.tgL) ve tools/igne-3b-uzuv.mjs denetimi için */
+export function laCenterInBody(reg, sd, key, limbPt, segDef) {
+  var D = REG[reg], MP = MAPB[reg]; if (!D || !MP || !D.BL[key]) return null;
+  XF = function (y, th, r) { var m = MP(y), d = segDef(m[0], sd), rs = d[2] + (d[3] - d[2]) * m[1], q = limbPt(m[0], sd, m[1], th, 0), c = q.p.clone().addScaledVector(q.n, -rs); return c.addScaledVector(q.n, r * rs / Rof(D, y)); };
+  try { return D.BL[key].la.map(function (a) { var yc = (a[0] + a[1]) / 2, c = P3(yc, (a[2] + a[3]) / 2, (a[4] + a[5]) / 2 * Mof(D, yc)); c.lo = yc < 0; return c; }); } finally { XF = null; }
+}
+
 /* ---------- aç / kapat ---------- */
 var AS = null;
 export function openLimb(reg, blk) {

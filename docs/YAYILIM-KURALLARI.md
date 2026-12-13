@@ -61,6 +61,15 @@ node tools/plan-yayilim-kontrol.js
 
 Her blok için "tamam" yazmalı. "HATA" çıktısı hangi sinirin hangi evrede tutulduğunu ya da iğne ucunun 1. evre dışında kaldığını söyler.
 
+3B prob animasyonunda (atlas katmanları açıkken) gövde plan bloklarının yayılımı aynı evre tablosundan çizilir (atlas3d.js `EVRE`, 2026-12-13). Tablo değişirse `EVRE` de güncellenir ve şu denetimler çalıştırılır:
+
+```
+node tools/igne-3b-govde.mjs
+node tools/igne-3b-uzuv.mjs
+```
+
+Gövde plan bloklarında iğne ucu 1. evrenin merkezinde (≤ 3 mm), uzuv bloklarında LA yayılımının içinde ve sinirin dışında durur.
+
 ## 2026-12-12 · Blok blok kurallar
 
 Evre tablosu (3 = değişken, 0 = tutulmaz):
