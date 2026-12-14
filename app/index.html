@@ -258,6 +258,46 @@ a:active,button:active,summary:active{opacity:.85}
 #upd,#offmsg{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--fg);color:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .vaka{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.vaka button{flex:1 1 140px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 15px var(--font-body);cursor:pointer}.vaka button:active{opacity:.7}#vaka-ornek{border-color:var(--accent);color:var(--accent)}
 #upd button{margin-left:8px;min-height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);font:600 15px var(--font-body)}
+.last-access{position:sticky;top:max(6px,env(safe-area-inset-top,0px));z-index:45;display:flex;justify-content:flex-end;margin:0 0 12px auto;width:max-content;max-width:100%}
+.last-trigger{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 15px;border:2px solid var(--surface);border-radius:12px;background:#A91532;color:#fff;text-decoration:none;font-weight:750;box-shadow:0 2px 8px rgba(75,13,27,.22);white-space:nowrap}
+.last-trigger:hover{background:#8F122B;color:#fff}
+.last-trigger:focus-visible,#last-panel a:focus-visible,#last-close:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#last-panel{width:min(900px,calc(100% - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--surface);color:var(--fg);box-shadow:0 18px 56px rgba(14,24,29,.34)}
+#last-panel::backdrop{background:rgba(10,20,24,.72)}
+.last-panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line);background:var(--surface);padding:12px clamp(14px,3vw,24px)}
+#last-heading{font-size:clamp(21px,3.6vw,28px);color:var(--no)}
+#last-close{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--fg);font:650 15px var(--font-body);cursor:pointer}
+.last-body{padding:clamp(14px,3vw,24px)}
+.last-priority{margin:10px 0 14px;padding:10px 12px;background:var(--no-bg);border-inline-start:4px solid var(--no);border-radius:7px;color:var(--fg)}
+.last-body p{margin-top:0}
+.last-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0}
+.last-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.last-links .last-pdf{padding:0 13px;border-radius:9px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:650}
+.last-calc{margin:16px 0 24px;padding:clamp(12px,3vw,20px);border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.last-calc h3{font-size:21px;margin-bottom:4px}
+.last-calc a{color:var(--accent)}
+.last-calc p{margin:5px 0 10px}
+.last-calcmethod{padding-bottom:8px;border-bottom:1px solid var(--line);font-size:14px}
+.last-dose-input{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 12px;margin-top:12px}
+.last-dose-input label{font-size:14px;text-transform:none;letter-spacing:0;color:var(--fg)}
+#last-weight{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit}
+#last-calc-submit{min-height:46px;padding:0 13px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--font-body);cursor:pointer}
+#last-dose-error{color:var(--no);font-size:14px;font-weight:700}
+.last-dose-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.last-dose-values div{min-width:0;padding:10px;border:1px solid var(--line);background:var(--surface);border-radius:9px}
+.last-dose-values div:last-child{grid-column:1/-1}
+.last-dose-values dt{font-size:13px;font-weight:700;color:var(--muted)}
+.last-dose-values dd{margin:4px 0 0;font-variant-numeric:tabular-nums}
+.last-dose-values strong{display:block;font-size:clamp(18px,5vw,26px);line-height:1.25;color:var(--fg);overflow-wrap:anywhere}
+.last-dose-values small{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+#last-dose-result{margin-top:14px;scroll-margin-top:75px}
+#last-dose-result .last-dose-values div{background:var(--no-bg)}
+.last-example{margin-top:14px;border-top:1px dashed var(--line);padding-top:11px}
+.last-example h4,#last-dose-result h4{margin:0;font-size:15px}
+#last-asra-heading{font-size:19px}
+.last-graphic{display:block;margin:16px 0 8px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.last-graphic img{display:block;width:100%;height:auto;border-radius:inherit}
+.last-credit{color:var(--muted);font-size:13px;margin-bottom:0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="pmf" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="7" height="7" fill="#C8553D"/><path d="M0 1.7H7M0 5.2H7" stroke="#8A3320" stroke-width=".9"/></pattern><pattern id="pmf2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><rect width="7" height="7" fill="#B9492F"/><path d="M0 1.7H7M0 5.2H7" stroke="#7C2C1A" stroke-width=".9"/></pattern><pattern id="pnv" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#F7DC6F"/><circle cx="2.5" cy="2.5" r="1.15" fill="#B7950B"/></pattern><filter id="skt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -275,6 +315,53 @@ a:active,button:active,summary:active{opacity:.85}
       <button role="tab" id="tab-ver" aria-selected="false" aria-controls="view-ver" tabindex="-1">Doğrulama kaydı</button>
     </nav>
   </header>
+
+  <div class="last-access">
+    <a id="last-open" class="last-trigger" href="asra-last-checklist-2020.pdf" aria-haspopup="dialog" aria-controls="last-panel">
+      <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2 2.8 17.1A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.9L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/></svg>
+      <span id="last-open-label">LAST Acil</span>
+    </a>
+  </div>
+
+  <dialog id="last-panel" aria-labelledby="last-heading" aria-describedby="last-purpose">
+    <div class="last-panel-head">
+      <h2 id="last-heading" tabindex="-1">LAST Acil</h2>
+      <button id="last-close" type="button">Kapat</button>
+    </div>
+    <div class="last-body">
+      <p id="last-purpose">Lokal anestezik sistemik toksisitesi (LAST) · Hekimler için acil başvuru</p>
+      <p class="last-priority"><strong id="last-action">LAST şüphesinde lokal anestezik uygulamasını durdurun, yardım çağırın ve LAST setini isteyin.</strong></p>
+      <p id="last-caution">LAST resüsitasyonu standart ileri yaşam desteğinden farklıdır. Kurumunuzun acil protokolünü ve aşağıdaki kontrol listesini kullanın.</p>
+      <div class="last-links">
+        <a id="last-pdf" class="last-pdf" href="asra-last-checklist-2020.pdf" target="_blank" rel="noopener">Orijinal ASRA kontrol listesi (PDF, İngilizce)</a>
+        <a id="last-source" href="https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity" target="_blank" rel="noopener">ASRA kaynak sayfası</a>
+      </div>
+      <section class="last-calc" aria-labelledby="last-calc-title">
+        <h3 id="last-calc-title">%20 IV lipid emülsiyonu hesabı</h3>
+        <p class="last-calcmethod"><strong id="last-calc-method">Erişkin · Association of Anaesthetists QRH 3-10 (2023)</strong><br><span id="last-calc-difference">Hesap QRH’nin ağırlık temelli şemasını kullanır. ASRA kartı farklı bir şema içerir; uygulamada kurumunuzun protokolünü izleyin, iki şemayı birleştirmeyin.</span> <a id="last-qrh-pdf" href="qrh-last-3-10-2023.pdf" target="_blank" rel="noopener">QRH 3-10 (PDF, İngilizce)</a></p>
+        <form id="last-calc-form" autocomplete="off" novalidate>
+          <div class="last-dose-input">
+            <div><label id="last-weight-label" for="last-weight">Doz hesabına esas ağırlık (kg)</label><input id="last-weight" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" aria-describedby="last-weight-note last-dose-error" required></div>
+            <button type="submit" id="last-calc-submit">Hesapla</button>
+          </div>
+          <p class="last-credit" id="last-weight-note">Erişkin hastanın doğrulanmış ağırlığını kg olarak girin. Kilo kaydedilmez.</p>
+          <p id="last-dose-error" role="alert" hidden></p>
+        </form>
+        <div id="last-dose-result" aria-live="polite" hidden></div>
+        <div class="last-example">
+          <h4 id="last-example-title">70 kg · Eğitim örneği</h4>
+          <p class="last-credit" id="last-example-note">Hasta dozu değildir. Örnekte QRH formüllerinin yuvarlanmamış hesabı gösterilir; QRH kartı bolusu yaklaşık 100 mL olarak örnekler.</p>
+          <div id="last-dose-demo"></div>
+        </div>
+      </section>
+      <h3 id="last-asra-heading">ASRA kontrol listesi · İngilizce orijinal</h3>
+      <a class="last-graphic" href="asra-last-checklist-2020.pdf" target="_blank" rel="noopener" id="last-graphic-link" aria-label="ASRA LAST kontrol listesinin PDF dosyasını aç (İngilizce)">
+        <img id="last-graphic-img" width="3456" height="2706" alt="ASRA lokal anestezik sistemik toksisitesi kontrol listesi, 2020 v1.1, İngilizce orijinal.">
+      </a>
+      <p id="last-graphic-error" class="last-credit" hidden>Görsel yüklenemedi. Yukarıdaki PDF bağlantısını veya ASRA kaynak sayfasını kullanın.</p>
+      <p class="last-credit" id="last-credit">ASRA Pain Medicine · 2020 v1.1 · Özgün görsel ve telif bildirimi değiştirilmemiştir.</p>
+    </div>
+  </dialog>
 
   <div class="notice"><b id="clinical-use-title">Yalnızca hekimlere yönelik eğitim ve karar desteği.</b><span id="clinical-use-note"> Klinik değerlendirmenin ve kurum protokollerinin yerini tutmaz. Tıbbi cihaz olarak kayıtlı değildir. Önerileri uygulamadan önce birincil kaynaklarından doğrulayın. Çizimler ve animasyonlar şematiktir; canlı USG görüntüsü değildir ve anatomik atlasın yerine geçmez.</span></div>
   <p class="src" id="datameta" style="margin:-10px 0 18px"></p>
@@ -388,8 +475,85 @@ a:active,button:active,summary:active{opacity:.85}
 
 </div>
 
-<script src="i18n-ui.js?v=102"></script><script src="i18n.js?v=102"></script>
-<script src="app.js?v=102"></script>
+<script src="i18n-ui.js?v=103"></script><script src="i18n.js?v=103"></script>
+<script>
+(function(){
+  var byId=function(id){return document.getElementById(id)};
+  var open=byId('last-open'), panel=byId('last-panel'), title=byId('last-heading'), image=byId('last-graphic-img');
+  if(window.BN_LANG==='en'){
+    var copy={
+      'last-open-label':'LAST Emergency',
+      'last-heading':'LAST Emergency',
+      'last-close':'Close',
+      'last-purpose':'Local anesthetic systemic toxicity (LAST) · Emergency reference for physicians',
+      'last-action':'If LAST is suspected, stop administering the local anesthetic, call for help and request the LAST rescue kit.',
+      'last-caution':'LAST resuscitation differs from standard advanced life support. Use your institutional emergency protocol and the checklist below.',
+      'last-pdf':'Original ASRA checklist (PDF, English)',
+      'last-source':'ASRA source page',
+      'last-calc-title':'20% IV lipid emulsion calculator',
+      'last-calc-method':'Adults · Association of Anaesthetists QRH 3-10 (2023)',
+      'last-calc-difference':'The calculator uses the QRH weight-based regimen. The ASRA checklist follows a different regimen. Follow your institution’s protocol and do not combine the two.',
+      'last-qrh-pdf':'QRH 3-10 (PDF, English)',
+      'last-weight-label':'Weight for dosing (kg)',
+      'last-weight-note':'Enter the verified adult dosing weight in kilograms. It is not saved.',
+      'last-calc-submit':'Calculate',
+      'last-example-title':'70 kg · Training example',
+      'last-example-note':'Not a patient dose. This example shows the unrounded QRH calculation; the QRH card gives approximately 100 mL as its bolus example.',
+      'last-asra-heading':'ASRA checklist · Original English version',
+      'last-graphic-error':'The image could not be loaded. Use the PDF or the ASRA source page above.',
+      'last-credit':'ASRA Pain Medicine · 2020 v1.1 · Original graphic and copyright notice reproduced unchanged.'
+    };
+    Object.keys(copy).forEach(function(id){byId(id).textContent=copy[id]});
+    image.alt='ASRA Local Anesthetic Systemic Toxicity Checklist, original 2020 v1.1 in English.';
+    byId('last-graphic-link').setAttribute('aria-label','Open the ASRA LAST checklist PDF (English)');
+  }
+  var en=window.BN_LANG==='en', words=function(tr,eng){return en?eng:tr};
+  var form=byId('last-calc-form'), weight=byId('last-weight'), result=byId('last-dose-result'), problem=byId('last-dose-error');
+  var fmt=new Intl.NumberFormat(en?'en-GB':'tr-TR',{maximumFractionDigits:2});
+  // Association of Anaesthetists QRH 3-10, June 2023, box A. Do not mix with ASRA's separate thresholds.
+  function doses(kg){return {bolus:kg*1.5,rateHour:kg*15,rateMin:kg*15/60,max:kg*12}}
+  function doseMarkup(kg){
+    var d=doses(kg);
+    return '<dl class="last-dose-values"><div><dt>'+words('İlk IV bolus','Initial IV bolus')+'</dt><dd><strong>'+fmt.format(d.bolus)+' mL</strong><small>'+words('2–3 dakikada · 1,5 mL/kg','Over 2–3 minutes · 1.5 mL/kg')+'</small></dd></div>'+
+      '<div><dt>'+words('İlk IV infüzyon hızı','Initial IV infusion rate')+'</dt><dd><strong>'+fmt.format(d.rateMin)+words(' mL/dk',' mL/min')+'</strong><small>'+fmt.format(d.rateHour)+words(' mL/saat · 15 mL/kg/saat',' mL/hour · 15 mL/kg/hour')+'</small></dd></div>'+
+      '<div><dt>'+words('Kümülatif üst sınır (hedef doz değil)','Cumulative limit (not a target dose)')+'</dt><dd><strong>'+fmt.format(d.max)+' mL</strong><small>'+words('Toplam bolus + infüzyon · 12 mL/kg','Total bolus + infusion · 12 mL/kg')+'</small></dd></div></dl>';
+  }
+  byId('last-dose-demo').innerHTML=doseMarkup(70);
+  function clearResult(){result.hidden=true;result.textContent='';problem.hidden=true;problem.textContent='';weight.removeAttribute('aria-invalid')}
+  function clearWeight(){form.reset();clearResult()}
+  weight.addEventListener('input',clearResult);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();clearResult();
+    var v=weight.value.trim(), kg=/^\d+(?:[,.]\d{1,2})?$/.test(v)?Number(v.replace(',','.')):NaN;
+    if(!Number.isFinite(kg)||kg<20||kg>350){
+      weight.setAttribute('aria-invalid','true');problem.textContent=words('20–350 kg aralığında, en çok iki ondalık basamaklı bir erişkin ağırlığı girin. Bunun dışındaki ağırlıklarda kurum protokolünü kullanın.','Enter an adult weight from 20 to 350 kg, with up to two decimal places. For weights outside this range, use your institutional protocol.');problem.hidden=false;weight.focus();return;
+    }
+    result.innerHTML='<h4>'+words('Girilen ağırlık: ','Entered weight: ')+fmt.format(kg)+' kg · QRH 3-10</h4>'+doseMarkup(kg);
+    result.hidden=false;result.scrollIntoView({block:'nearest'});
+  });
+  image.addEventListener('error',function(){byId('last-graphic-link').hidden=true;byId('last-graphic-error').hidden=false});
+  image.addEventListener('load',function(){byId('last-graphic-link').hidden=false;byId('last-graphic-error').hidden=true});
+  if(typeof panel.showModal!=='function'){
+    open.removeAttribute('aria-haspopup');open.removeAttribute('aria-controls');
+    return;
+  }
+  function show(){
+    if(panel.open)return;
+    panel.showModal();panel.scrollTop=0;title.focus();
+    if(!image.getAttribute('src'))image.src='asra-last-checklist-2020.jpg';
+  }
+  open.addEventListener('click',function(event){if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();show()});
+  byId('last-close').addEventListener('click',function(){panel.close()});
+  panel.addEventListener('close',function(){
+    clearWeight();
+    if(location.hash==='#last')history.replaceState(null,'',location.pathname+location.search);
+    open.focus({preventScroll:true});
+  });
+  window.addEventListener('hashchange',function(){if(location.hash==='#last')show()});
+  if(location.hash==='#last')show();
+})();
+</script>
+<script src="app.js?v=103"></script>
 <script>
 (function(){
   var MAIL="info@bloknavi.com";
