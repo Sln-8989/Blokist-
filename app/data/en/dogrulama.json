@@ -74,8 +74,8 @@
    ],
    [
     "x",
-    "Evidence strength labels (Strong/Moderate/Weak)",
-    "Evidence strength rule: Strong = randomized trial, systematic review or what ASRA calls \"high certainty\"; Moderate = prospective cohort or series of more than 1,000 patients; Weak = case report, small series, expert opinion or what ASRA calls \"low certainty\". These three levels are my own mapping; ASRA's own labels are shown separately."
+    "Study design, evidence certainty and recommendation",
+    "On block cards and literature lists, study design does not indicate evidence certainty. The card shows certainty or quality if stated in the source summary and keeps guideline recommendations separate. A review or randomized trial is not by itself proof of high certainty. ASRA source labels remain separately available in the relevant section."
    ],
    [
     "x",
@@ -109,8 +109,8 @@
    ],
    [
     "part",
-    "Ranking of evidence levels",
-    "Each source uses its own scale; the page maps them approximately (A or high-strong at the top). For summaries that give no grade (thoracotomy, cesarean, hip fracture, cholecystectomy, colorectal, TKA PROSPECT) the ranking follows the source order, as noted on the page. This mapping requires physician review."
+    "Order of block cards",
+    "Recommended cards appear first within each group; options of the same recommendation status keep their content order. Guideline grading scales are not mapped to one another. Options not recommended and options not evaluated by the guideline are shown separately."
    ],
    [
     "ok",

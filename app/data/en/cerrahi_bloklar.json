@@ -1288,8 +1288,9 @@
       "s": "na",
       "tech": "plane",
       "n": "Fascia iliaca block (TKA/THA meta-analyses)",
-      "ev": "Strong · meta-analysis",
-      "er": 0,
+      "ev": "Meta-analysis",
+      "evidenceQuality": "Limited (as described in the card summary; not a formal grade)",
+      "guidelineNote": "No separate TKA recommendation in the PROSPECT or AAHKS summaries",
       "w": "In meta-analyses, analgesia equivalent to femoral nerve block (3 meta-analyses) and reduced pain and morphine at 12–24 hours in joint arthroplasty; evidence quality limited. No separate TKA recommendation in the PROSPECT and AAHKS summaries; interpret with caution because femoral block is not recommended owing to functional recovery."
      },
      {
