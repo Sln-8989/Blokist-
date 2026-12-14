@@ -12,7 +12,7 @@ function showMeta(M){window.BN_META=M;var en=bnEN();
   window.BN_metaLine=function(f){var m=M.filter(function(x){return x.dosya===f})[0];return m?(en?'Content version: ':'İçerik sürümü: ')+metaLine(m)+'.':''};
   var bad=M.filter(function(m){return m.durum!=='onaylandı'}),last=M.map(function(m){return m.tarih}).sort().pop();
   var el=document.getElementById('datameta');
-  if(el)el.innerHTML=(bad.length?'<b>'+(en?'Files awaiting second physician check: ':'İkinci hekim kontrolü bekleyen dosyalar: ')+bad.map(function(m){return DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya}).join(', ')+'</b> · ':(en?'All content files approved · ':'Tüm içerik dosyaları onaylı · '))+(en?'latest update ':'son güncelleme ')+fmtD(last)+(en?' · version and last check of each file at the bottom of each screen':' · her dosyanın sürümü ve son kontrolü ilgili ekranın altında');
+  if(el)el.innerHTML=(bad.length?'<b>'+(en?'Files awaiting second physician check: ':'İkinci hekim kontrolü bekleyen dosyalar: ')+bad.map(function(m){return DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya}).join(', ')+'</b> · ':(en?'Content checked against sources by the developer physician · ':'İçerik geliştirici hekim tarafından kaynaklarıyla kontrol edildi · '))+(en?'latest update ':'son güncelleme ')+fmtD(last)+(en?' · version and last check of each file at the bottom of each screen':' · her dosyanın sürümü ve son kontrolü ilgili ekranın altında');
   function stamp(id,files){var sec=document.getElementById(id);if(!sec)return;var p=sec.querySelector('.vstamp');if(!p){p=document.createElement('p');p.className='src vstamp';sec.appendChild(p)}
     p.textContent=(en?'Content version:\n':'İçerik sürümü:\n')+M.filter(function(m){return files.indexOf(m.dosya)>=0}).map(metaLine).join('\n')}
   stamp('view-guide',['cerrahi_bloklar','antitrombotik','kanit_panelleri','kaynaklar']);
@@ -320,6 +320,7 @@ function APP(D){
     var sel=$('proc'),l=procList();sel.textContent='';
     if(!$('reg').value){var o0=document.createElement('option');o0.value='';o0.textContent='Önce kesi yerini seçin';sel.appendChild(o0);return}
     if(!l.length){var o=document.createElement('option');o.value='';o.textContent='Özet henüz eklenmedi';sel.appendChild(o);return}
+    var prompt=document.createElement('option');prompt.value='';prompt.textContent=window.BN_LANG==='en'?'Select surgery':'Cerrahi seçiniz';sel.appendChild(prompt);
     l.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=PROC[k].name;sel.appendChild(o)});
   }
 
@@ -360,8 +361,54 @@ function APP(D){
     var w=document.createElement('div');w.id=p.id+'-src';w.hidden=true;rest.forEach(function(k){w.appendChild(k)});
     var tmp=document.createElement('div');tmp.innerHTML=srcBtn(w.id,n);p.appendChild(tmp.firstChild);p.appendChild(w)}
   SRCP.forEach(function(id){var p=$(id);if(!p)return;foldPanel(p);new MutationObserver(function(){foldPanel(p)}).observe(p,{childList:true})});
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
-    b.disabled=true;(v[0]==='a'&&/^(leg|arm|hip|plexus)$/.test(v[1])?import('./atlas-limb.js?t='+A3T).then(function(m){m.openLimb(v[1],v[2])}):v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2])}):import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2])})).catch(function(){alert(window.BN_LANG==='en'?'3D view could not be loaded. Check your connection and try again.':'3B görünüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.')}).then(function(){b.disabled=false})});
+  /* Üç boyutlu dosya hiç yüklenemese de mevcut 2B çizimler bu sayfadan açılır. */
+  function fallback3D(kind,k,ctx,source){
+    var old=document.getElementById('a3d-fallback');if(old)old.remove();
+    var en=bnEN(),word=function(tr,enText){return en?enText:tr};
+    var d=document.createElement('dialog');d.id='a3d-fallback';d.setAttribute('aria-labelledby','a3d-fallback-title');
+    d.innerHTML='<div class="sec-h"><h2 id="a3d-fallback-title">'+word('3B görünüm açılamadı','3D view unavailable')+'</h2><button type="button" class="play fallback-close">'+word('Kapat','Close')+'</button></div>'+
+      '<p>'+word('3B için WebGL desteği gerekir. Çevrimdışı kullanmadan önce ilgili görünümü internetle açın; güncelleme sonrası yeniden açmak gerekebilir.','3D requires WebGL. Open this view while online before using it offline; you may need to do this again after an update.')+'</p>'+
+      '<div class="fallback-choices"></div><div class="fallback-drawing"></div>';
+    var choices=d.querySelector('.fallback-choices'),drawing=d.querySelector('.fallback-drawing');
+    function has(v){return v&&(CZ[v]||USGS[v]||ANIM[v])}
+    function draw(v){
+      drawing.innerHTML=usgSim(v)||(ANIM[v]?ANIM[v]():'');
+      /* Aynı çizim vaka kartında da açıksa SVG tanımlarıyla çakışmayı önle. */
+      drawing.querySelectorAll('[id]').forEach(function(el){var id=el.id,n='fallback-'+id;el.id=n;
+        drawing.querySelectorAll('*').forEach(function(x){Array.from(x.attributes).forEach(function(a){
+          var val=a.value,next=val.split('url(#'+id+')').join('url(#'+n+')');
+          if((a.name==='href'||a.name==='xlink:href')&&val==='#'+id)next='#'+n;
+          if(next!==val)x.setAttribute(a.name,next);
+        })});
+      });
+    }
+    var block=kind==='b'?k:kind==='a'?ctx:'';
+    if(has(block)){
+      var caption=document.createElement('p');caption.className='src';caption.textContent=word('Şematik 2B/USG çizimi · gerçek hasta görüntüsü değildir.','Schematic 2D / ultrasound drawing · not an actual patient image.');choices.appendChild(caption);draw(block);
+    }else if(!block){
+      var proc=$('proc').value,opts=PROC[proc]&&PROC[proc].items,sel=document.createElement('select'),seen={};
+      sel.setAttribute('aria-label',word('Seçili cerrahideki 2B çizimler','2D drawings for the selected surgery'));
+      sel.add(new Option(word('2B/USG çizimi seçin','Choose a 2D / ultrasound drawing'),''));
+      (opts||[]).forEach(function(it){(it.anim||[]).concat(usgKeys(it.n)).forEach(function(v){
+        if(!has(v)||seen[v])return;seen[v]=true;var label=(CZ[v]&&(CZ[v].tu||CZ[v].t))||(USGS[v]&&USGS[v].t)||it.n;
+        sel.add(new Option(window.bnTr?window.bnTr(label):label,v));
+      })});
+      if(sel.options.length>1){choices.appendChild(sel);sel.onchange=function(){if(has(sel.value))draw(sel.value);else drawing.textContent=''}}
+    }
+    if(!choices.childElementCount){choices.textContent=word('Bu görünüm için eşleşen bir 2B çizim yok. Blok kartlarından mevcut çizimlere dönebilirsiniz.','No matching 2D drawing for this view. Return to the block cards for available illustrations.')}
+    document.body.appendChild(d);d.querySelector('.fallback-close').onclick=function(){d.close()};
+    d.addEventListener('close',function(){d.remove();if(source&&source.isConnected&&!source.disabled)source.focus()});
+    d.showModal();
+  }
+  window.BN_3dFallback=fallback3D;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
+    b.disabled=true;
+    (v[0]==='a'&&/^(leg|arm|hip|plexus)$/.test(v[1])?import('./atlas-limb.js?t='+A3T).then(function(m){m.openLimb(v[1],v[2],b)}):
+      v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2],b)}):
+      import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2],b)}))
+    .catch(function(){fallback3D(v[0],v[1],v[2],b)}).finally(function(){b.disabled=false});
+  });
   var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'mtapa',eoi:'eoi',esp:'esp',pvb:'pvb',itp:'itp',rib:'rib',spsip:'spsip',icnb:'icnb',sap:'sap',pecs1:'pecs1',pecs2:'pecs2',tlip:'tlip',rifpb:'rifpb'};
   var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm',peng:'hip',sci:'hip',sifib:'hip',isb:'plexus',scb:'plexus',ccb:'plexus',icb:'plexus',ssn:'plexus',ssna:'plexus',axn:'plexus'};
   var ATLN={leg:'3B atlas: alt ekstremite katmanları',arm:'3B atlas: üst ekstremite katmanları',hip:'3B atlas: kalça ve gluteal bölge',plexus:'3B atlas: brakiyal pleksus yolu ve omuz'};
@@ -613,14 +660,39 @@ function APP(D){
       '<div class="cmpbtns"><button type="button" class="cmpbtn" data-v="100">USG görünümü</button><button type="button" class="cmpbtn" data-v="0">Etiketli çizim</button></div>'+
       sk.after.replace(/<\/div>$/,'')+'<p class="fc">USG: '+s.c+' Şematik benzetimdir, gerçek hasta görüntüsü değildir.</p></div>'+usgReal(k);
   }
+  /* Study design is not a certainty rating or a guideline recommendation. Strip
+     the old design-based Strong/Moderate/Weak labels without grading the studies. */
+  function evDesign(txt){
+    return String(txt||'').replace(/(^|\s\/\s)(?:Güçlü|Orta|Zayıf|Yüksek|Strong|Moderate|Weak|High)\s*·\s*/gi,'$1');
+  }
   function evOf(it){
-    if(it.ev)return {t:it.ev,r:it.er==null?4:it.er};
-    var m=/derece ([A-D])\b/.exec(it.n+' '+it.w);
-    if(m){var L=m[1];return {t:'PROSPECT derece '+L,r:'ABCD'.indexOf(L)}}
-    return {t:'Derece verilmemiş',r:4};
+    var en=bnEN(),empty=en?'Not separately reported':'Ayrı olarak belirtilmemiş';
+    var fields={design:[],quality:[],recommendation:[]};
+    var ev=evDesign(it.ev);
+    ev.split(/\s+·\s+/).filter(Boolean).forEach(function(t){
+      if(/^(?:(?:Yüksek|Orta|Düşük) kanıt|(?:High|Moderate|Low) evidence)$/i.test(t)){fields.quality.push(t);return}
+      if(/^(?:AAHKS|PROSPECT|ERAS|Derece\s+[A-D]|Grade\s+[A-D]|(?:Güçlü|Orta|Zayıf|Sınırlı) öneri|(?:Strong|Moderate|Weak|Limited) recommendation)\b/i.test(t)){fields.recommendation.push(t);return}
+      /* These phrases come verbatim from the stored evidence description. */
+      var stated=t.match(/(?:çoğunda kanıt kalitesi düşük|kanıt kalitesi düşük|kanıt kesinliği orta-düşük|düşük–çok düşük kesinlik|most with low evidence quality|low evidence quality|moderate-to-low certainty of evidence|low to very low certainty)/i);
+      if(stated){fields.quality.push(stated[0]);t=t.replace(stated[0],'').replace(/\s*;\s*\)/g,')').replace(/\s*\(\s*\)/g,'')}
+      if(t)fields.design.push(t);
+    });
+    if(it.evidenceQuality)fields.quality=[it.evidenceQuality];
+    if(it.guidelineNote)fields.recommendation=[it.guidelineNote];
+    if(!fields.recommendation.length){
+      var m=/(?:derece|grade) ([A-D])\b/i.exec(it.n+' '+it.w);
+      if(m)fields.recommendation.push(en?'PROSPECT grade '+m[1]:'PROSPECT derece '+m[1]);
+    }
+    return {design:fields.design.join(' · ')||empty,quality:fields.quality.join(' · ')||empty,recommendation:fields.recommendation.join(' · ')||empty};
+  }
+  function evidenceHtml(ev){
+    var en=bnEN();
+    return '<div class="ev">'+
+      '<div><b>'+(en?'Study design:':'Çalışma türü:')+'</b> '+esc(ev.design)+'</div>'+
+      '<div><b>'+(en?'Evidence certainty / quality:':'Kanıt kesinliği / kalitesi:')+'</b> '+esc(ev.quality)+'</div>'+
+      '<div><b>'+(en?'Guideline recommendation / grade:':'Kılavuz önerisi / derecesi:')+'</b> '+esc(ev.recommendation)+'</div></div>';
   }
   /* Blok kartında kaynaklar: önerinin dayandığı kılavuz + bu bloğa ait literatür (kanıt panellerinden). */
-  var STR=function(l){l=String(l||'');return /^Güçlü/.test(l)?0:/^Orta/.test(l)?1:/^Zayıf/.test(l)?2:3};
   function linkOf(t,u){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t)}
   function hit(txt,keys){return usgKeys(txt).some(function(k){return keys.indexOf(k)>=0})}
   var STOP={'cerrahi':1,'cerrahisi':1,'majör':1,'minör':1,'açık':1,'kapalı':1,'onarımı':1,'ameliyatı':1,'veya':1,'güncelleme':1,'özeti':1,'özet':1};
@@ -628,14 +700,14 @@ function APP(D){
   function blockRefs(n,pname){
     var keys=usgKeys(n),out=[],seen={},pw=procWords(pname);if(!keys.length)return out;
     var rel=function(c){c=String(c||'').toLocaleLowerCase('tr');return pw.some(function(w){return c.indexOf(w)>=0})?0:1};
-    function add(ctx,lbl,id,rt){var r=PRO[id];if(!r||!r.u||seen[r.u])return;seen[r.u]=1;out.push({c:ctx,l:lbl,t:r.t,u:r.u,r:STR(lbl),p:rel((rt==null?ctx:rt)+' '+r.t)})}
+    function add(ctx,lbl,id,rt){var r=PRO[id];if(!r||!r.u||seen[r.u])return;seen[r.u]=1;out.push({c:ctx,l:evDesign(lbl),t:r.t,u:r.u,p:rel((rt==null?ctx:rt)+' '+r.t)})}
     [['peng',PGB],['tfpb',TFB],['fib',FIBD]].forEach(function(p){if(keys.indexOf(p[0])>=0&&p[1])p[1].forEach(function(r){add(r[0],r[2],r[3])})});
     (NEWB||[]).forEach(function(b){if(hit(b[0],keys))(b[2]||[]).forEach(function(r){add(r[0],r[1],r[2])})});
     (CRD||[]).forEach(function(r){if(hit(r[0]+' '+r[1],keys))add(r[0],r[2],r[3],r[0]+' '+r[1])});
     /* Gürkan panelindeki grup başlıkları geniştir (ör. "(meme)" altında lomber çalışma); ilgi sırası makalenin kendi özetiyle belirlenir, başlık gösterilmez. */
     (GRK||[]).forEach(function(r){if(hit(r[0]+' '+r[1],keys))add('',r[2],r[3],r[1])});
-    (USGIMG||[]).forEach(function(g){if(hit(g[0],keys))(g[1]||[]).forEach(function(l){if(!seen[l[1]]){seen[l[1]]=1;out.push({c:'',l:'',t:l[0],u:l[1],r:3,p:rel(l[0])})}})});
-    var top=function(o){return o.p===0&&o.r<=1?0:1};return out.sort(function(x,y){return top(x)-top(y)||x.r-y.r||x.p-y.p});
+    (USGIMG||[]).forEach(function(g){if(hit(g[0],keys))(g[1]||[]).forEach(function(l){if(!seen[l[1]]&&usgLinkKind(l[1])!=='image-search'){seen[l[1]]=1;out.push({c:'',l:'',t:l[0],u:l[1],p:rel(l[0])})}})});
+    return out.sort(function(x,y){return x.p-y.p});
   }
   function refsHtml(it,pk,key){
     var s=PROC[pk];if(!s)return '';
@@ -644,27 +716,29 @@ function APP(D){
     var rid='refs-'+String(key||pk).replace(/[^a-z0-9_-]/gi,'-');if(!g.length&&!L.length)return '';
     return srcBtn(rid,g.length+L.length,1)+'<div class="refs" id="'+rid+'" hidden aria-label="Bu bloğun kaynakları">'+
       (g.length?'<div class="refs-g"><b>Öneri kaynağı</b><ul>'+g.map(function(r){return '<li>'+linkOf(r.t,r.u)+'</li>'}).join('')+'</ul></div>':'')+
-      (L.length?'<div class="refs-l"><b>Bu blokla ilgili literatür</b> <span class="rc">(önce bu cerrahiyle ilgili güçlü/orta kanıt, sonra kanıt gücüne göre; tümü bu cerrahiye özgü olmayabilir)</span><ul>'+L.slice(0,3).map(li).join('')+'</ul>'+
+      (L.length?'<div class="refs-l"><b>Bu blokla ilgili literatür</b> <span class="rc">'+(bnEN()?'(references related to this surgery first; some are not specific to it)':'(önce bu cerrahiyle ilgili kaynaklar; tümü bu cerrahiye özgü olmayabilir)')+'</span><ul>'+L.slice(0,3).map(li).join('')+'</ul>'+
         (L.length>3?'<details><summary>'+(L.length-3)+' kaynak daha</summary><ul>'+L.slice(3).map(li).join('')+'</ul></details>':'')+'</div>':'')+
       '</div>';
   }
-  function item(o,a,pk,top){
+  function item(o,a,pk){
     var it=o.it,key=pk+':'+o.ix,ak=(it.anim||[]).filter(function(k){return !(k==='fib'&&/uprainguinal/i.test(it.n))}),uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0&&!(k==='fib'&&/uprainguinal/i.test(it.n))}),hasA=(ak.length||uk.length),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
-    return '<li class="opt"><span class="chip '+it.s+'">'+ST[it.s]+'</span><div><span class="nm">'+esc(it.n)+'</span><span class="tag">'+TECH[it.tech]+'</span>'+(top?'<span class="chip top">en güçlü kanıt</span>':'')+'</div><div class="ev">Kanıt düzeyi: '+esc(o.ev.t)+'</div><div class="why">'+esc(it.w)+'</div>'+
+    return '<li class="opt"><span class="chip '+it.s+'">'+ST[it.s]+'</span><div><span class="nm">'+esc(it.n)+'</span><span class="tag">'+TECH[it.tech]+'</span>'+'</div>'+evidenceHtml(o.ev)+'<div class="why">'+esc(it.w)+'</div>'+
       (it.s==='rec'||it.s==='opt'?acLine(it,a):'')+cmLines(it)+refsHtml(it,pk,key)+
       (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.concat(uk).map(function(k){return blockFig(k,key)}).join('')+'</div>':''):'')+'</li>';
   }
   function group(list,title,pk,a){
     if(!list.length)return '';
-    var recs=list.filter(function(o){return o.it.s==='rec'});
-    var best=recs.length?Math.min.apply(null,recs.map(function(o){return o.ev.r})):9;
-    return '<h3 class="grp">'+title+'</h3>'+(recs.length&&best===4?'<p class="src" style="margin:0 0 8px">Bu kaynak özetinde kanıt derecesi verilmemiş; sıra kaynaktaki sıradır.</p>':'')+
-      '<ul class="opt-list">'+list.map(function(o){return item(o,a,pk,o.it.s==='rec'&&best<4&&o.ev.r===best)}).join('')+'</ul>';
+    return '<h3 class="grp">'+title+'</h3><ul class="opt-list">'+list.map(function(o){return item(o,a,pk)}).join('')+'</ul>';
+  }
+  function closedGroup(all,status,title,pk,a){
+    var list=all.filter(function(o){return o.it.s===status});
+    return list.length?'<details style="margin-top:12px"><summary>'+title+' ('+list.length+')</summary><ul class="opt-list">'+list.map(function(o){return item(o,a,pk)}).join('')+'</ul></details>':'';
   }
   function renderBlock(){
     var k=$('proc').value, a=current(), el=$('p-block');
     if(!$('reg').value){el.innerHTML='<h2>Blok seçenekleri</h2><p class="empty">Kesi yeri ve cerrahi seçildiğinde blok seçenekleri burada görünür. Değerleri görmek için "Örnek vakayı aç" düğmesini kullanabilirsiniz.</p>';return}
     if(!k||!PROC[k]){
+      if(procList().length){el.innerHTML='<h2>Blok seçenekleri</h2><p class="empty">'+(window.BN_LANG==='en'?'Select the surgery to see block options.':'Blok seçeneklerini görmek için cerrahiyi seçin.')+'</p>';return}
       var ek=$('reg').value+'-'+$('appr').value, msg=EMPTY[ek]||'Bu kesi yeri ve yaklaşım için PROSPECT özeti henüz eklenmedi.';
       var avail=Object.keys(PROC).map(function(x){return PROC[x].name+' ('+(PROC[x].ap==='open'?'açık':PROC[x].ap==='both'?'açık/kapalı':'kapalı')+')'}).join(', ');
       el.innerHTML='<h2>Blok seçenekleri</h2><p class="empty">'+esc(msg)+'</p><p class="src" style="margin:8px 0 0">Eklenen cerrahiler: '+esc(avail)+'. Antitrombotik ve hasta faktörü bölümleri cerrahiden bağımsız çalışır.</p>';
@@ -672,15 +746,15 @@ function APP(D){
     }
     var s=PROC[k], all=s.items.map(function(i,ix){return {it:i,ix:ix,ev:evOf(i)}});
     var good=all.filter(function(o){return o.it.s==='rec'||o.it.s==='opt'}).sort(function(x,y){
-      var sx=x.it.s==='rec'?0:1, sy=y.it.s==='rec'?0:1; return sx-sy||x.ev.r-y.ev.r||x.ix-y.ix});
-    var rest=all.filter(function(o){return !(o.it.s==='rec'||o.it.s==='opt')});
+      var sx=x.it.s==='rec'?0:1, sy=y.it.s==='rec'?0:1; return sx-sy||x.ix-y.ix});
     var nx=good.filter(function(o){return o.it.tech==='neuraxial'}), pr=good.filter(function(o){return o.it.tech!=='neuraxial'});
     el.innerHTML='<div class="sec-h"><h2>Blok seçenekleri: '+esc(s.name)+'</h2>'+srcBtn('procsrc',[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).length,1)+'</div><ul class="notes" id="procsrc" hidden style="margin-top:8px">'+[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).map(function(k){return '<li>'+src(PRO[k])+'</li>'}).join('')+'</ul>'+
       (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+(PROC[k]&&/^(upper|mid|lower|groin|pelvis)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+a3dBtn('a','abdwall','3B atlas: gövde duvarı katmanları, kaslar ve sinirler')+'</p>':'')+(PROC[k]&&/^(limb|ue)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+(PROC[k].reg==='ue'?a3dBtn('a','plexus','3B atlas: brakiyal pleksus yolu ve omuz')+' '+a3dBtn('a','arm','3B atlas: üst ekstremite katmanları, kaslar ve sinirler'):a3dBtn('a','hip','3B atlas: kalça ve gluteal bölge')+' '+a3dBtn('a','leg','3B atlas: alt ekstremite katmanları, kaslar ve sinirler'))+'</p>':'')+
-      '<p class="src" style="margin:0">Sıralama: önce kaynağın önerisi, sonra kaynağın kendi kanıt düzeyi. Farklı ölçekler (A–D; yüksek/orta kanıt ve güçlü/zayıf öneri; AAHKS güçlü/orta/sınırlı) yaklaşık eşlenmiştir.</p>'+
+      '<p class="src" style="margin:0">'+(bnEN()?'Recommended options are listed first. Study design is not a certainty rating. Guideline recommendations and grades are shown without conversion between scales.':'Önerilen seçenekler önce gösterilir. Çalışma türü, kanıt kesinliği değildir. Kılavuzların öneri ve dereceleri başka bir ölçeğe çevrilmeden gösterilir.')+'</p>'+
       group(nx,'Nöroaksiyel seçenekler',k,a)+group(pr,'Periferik blok, plan bloğu ve infiltrasyon',k,a)+
       (!good.length?'<p class="empty">Bu cerrahi için önerilen veya isteğe bağlı bir seçenek yok.</p>':'')+
-      (rest.length?'<details style="margin-top:12px"><summary>Önerilmeyen veya değerlendirilmeyen ('+rest.length+')</summary><ul class="opt-list">'+rest.map(function(o){return item(o,a,k,false)}).join('')+'</ul></details>':'');
+      closedGroup(all,'no',bnEN()?'Not recommended':'Önerilmeyen',k,a)+
+      closedGroup(all,'na',bnEN()?'Not evaluated':'Değerlendirilmeyen',k,a);
   }
 
   /* ---------- Çıktı 2: antitrombotik ---------- */
@@ -1319,16 +1393,29 @@ function APP(D){
   function usgReal(k){var a=USGFIG[k];if(!a)return '';return '<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
   function usgLinks(k){return usgSim(k)+usgReal(k)}
   USGIMG.forEach(function(b){var q=USGGOOG[b[0]]||(b[0]+' ultrasound guided block needle');b[1].push(['Google Görseller araması: '+b[0]+' (USG ve iğne görüntüsü; görsel hakkı sahibine ait olabilir, kaynak ve lisansı doğrulamadan kopyalamayın)','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)])});
+  function usgLinkKind(href){
+    var u;try{u=new URL(href,location.href)}catch(e){return 'external'}
+    var host=u.hostname.toLowerCase();
+    if(host==='www.google.com'&&u.pathname==='/search'&&u.searchParams.get('tbm')==='isch')return 'image-search';
+    if(host==='pmc.ncbi.nlm.nih.gov'||(host==='www.ncbi.nlm.nih.gov'&&u.pathname.indexOf('/pmc/')===0))return 'pmc';
+    return 'external';
+  }
+  function usgLinkNote(href){
+    var k=usgLinkKind(href),en=bnEN();
+    if(k==='image-search')return en?'External image search; not a publication source':'Dış görsel araması; yayın kaynağı değildir';
+    if(k==='pmc')return en?'PubMed Central; check the figure license':'PubMed Central; şekil lisansını kontrol edin';
+    return en?'External link; check the source and figure license':'Dış bağlantı; kaynak ve şekil lisansını kontrol edin';
+  }
   function renderImg(){
     $('p-img').innerHTML='<h2>USG ve Doppler görüntüleri</h2><p class="src" style="margin:6px 0 10px">Görüntüler sayfaya gömülmedi: yapıt dış sunuculardan resim yükleyemez ve şekillerin çoğu yayıncı lisansına tabidir. "USG şekli" ile başlayan bağlantılar doğrudan ilgili makale şekline gider. Telifli ve kaynaksız görüntü eklemedim, Bloklar için eklenen gri tonlu çizimler özgün şematik USG benzetimleridir, gerçek hasta görüntüsü değildir. Her blok için doldurulacak bir yuva ve PubMed Central\'daki ilgili makalelere bağlantı var. Şekil kullanımı için lisansı (CC BY, CC BY-NC vb.) makale sayfasında doğrulayın veya kendi/izinli görüntülerinizi yükleyin. Doppler ayrımı (damar yapıları) için notlar görüntü sahibi tarafından girilmelidir.</p>'+
       USGIMG.map(function(b){return '<div style="border:1px solid var(--line,#8884);border-radius:8px;padding:10px 12px;margin:0 0 10px"><b>'+esc(b[0])+'</b>'+
         usgRow(b[0],'<div style="border:1px dashed var(--line,#8886);border-radius:6px;padding:14px;margin:8px 0;text-align:center" class="src">USG görüntüsü: yüklenmedi · Doppler klibi: yüklenmedi</div>')+
         '<div class="src">Dosya: — · Lisans: — · Kaynak/izin: — · Probe konumu: — · Doppler notu: —</div>'+
-        '<ul class="notes" style="margin-top:8px">'+b[1].map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a> <span class="src">PMC, tam metin; şekil lisansı doğrulanmalı</span></li>'}).join('')+'</ul></div>'}).join('')}
+        '<ul class="notes" style="margin-top:8px">'+b[1].map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a> <span class="src">'+esc(usgLinkNote(l[1]))+'</span></li>'}).join('')+'</ul></div>'}).join('')}
   function renderPng(){
     var by={},order=[];PGB.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
     $('p-png').innerHTML='<h2>PENG bloğu (pericapsular nerve group)</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: başlıkta PENG ve pericapsular nerve group (403 kayıttan meta-analiz, randomize çalışma, olgu serisi ve bildirimleri seçildi; hepsi taranmadı). Kılavuz önerisi değildir; kanıt etiketi sayfadaki kurala göre. Olumsuz sonuçlu çalışmalar da dahil. Birçok çalışma bloğun kuadriseps zayıflığına yol açabildiğini ve hacim ve konsantrasyonun ayarlanması gerektiğini ele alıyor.</p>'+
-      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(r[2])+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
+      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   var CRD=D.CRD;
   var CRDSRC=D.CRDSRC;
   Object.keys(CRDSRC).forEach(function(k){PRO[k]={t:CRDSRC[k][0],u:CRDSRC[k][1]}});
@@ -1340,29 +1427,68 @@ function APP(D){
   function renderFib(){
     var by={},order=[];FIBD.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
     $('p-fib').innerHTML='<h2>Fasiya iliaka bloğu: cerrahi kapsamı</h2><p class="src" style="margin:6px 0 10px">'+esc(FIBNOTE)+'</p>'+
-      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(r[2])+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
+      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderCrd(){
     var by={},order=[];CRD.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
     $('p-crd').innerHTML='<h2>Kalp cerrahisi ve kateter laboratuvarı: ESP, TTP, PENG</h2><p class="src" style="margin:6px 0 10px">'+esc(CRDNOTE)+'</p>'+
-      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(r[2])+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
+      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderTfb(){
     var by={},order=[];TFB.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
     $('p-tfb').innerHTML='<h2>Transversalis fasya plan bloğu (TFPB)</h2><p class="src" style="margin:6px 0 10px">Obstetride (sezaryen) en çok çalışılan alan. PubMed taraması: başlıkta "transversalis fascia plane block" kayıtları (44 kayıttan okunabilenler); olgu serisi ve bildirimleri ayrıca listelendi. Kılavuz önerisi değildir; kanıt etiketi sayfadaki kurala göre. Olumsuz sonuçlu çalışmalar da dahil.</p>'+
-      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(r[2])+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
+      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderGrk(){
     var by={},order=[];GRK.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
-    $('p-grk').innerHTML='<h2>Yavuz Gürkan (Koç Üniversitesi) yayınları ve güncel blok yazıları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: "Gurkan Y", "Gürkan Yavuz" ve "Yavuz Gürkan" yazar aramaları ve Koç Üniversitesi bağlantılı sorgu; DOI\'si olmayan kayıtlar (PMC tam metni de yoksa) alınmadı; yalnızca ilk adı Yavuz olan veya ters yazımlı kayıtlar alındı (eski dönem çoğunlukla Kocaeli Üniversitesi). Mektup ve başyazılar yalnız başlık düzeyinde, diğerleri özet düzeyinde okundu; tam metin okunmadı. Ad benzerliği olabilir. Kanıt etiketi sayfadaki kurala göre; olgu bildirimleri Zayıf.</p>'+
-      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(r[2])+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
+    $('p-grk').innerHTML='<h2>Yavuz Gürkan (Koç Üniversitesi) yayınları ve güncel blok yazıları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: "Gurkan Y", "Gürkan Yavuz" ve "Yavuz Gürkan" yazar aramaları ve Koç Üniversitesi bağlantılı sorgu; DOI\'si olmayan kayıtlar (PMC tam metni de yoksa) alınmadı; yalnızca ilk adı Yavuz olan veya ters yazımlı kayıtlar alındı (eski dönem çoğunlukla Kocaeli Üniversitesi). Mektup ve başyazılar yalnız başlık düzeyinde, diğerleri özet düzeyinde okundu; tam metin okunmadı. Ad benzerliği olabilir. '+(bnEN()?'Labels describe study design, not certainty.':'Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
+      order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderNew(){
-    $('p-new').innerHTML='<h2>Yeni nesil fasiyal plan blokları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması, yazar adlarıyla (M-TAPA, RIFPB ve SPSIP için Tulgar ve Çiftçi; RIB için Elsharkawy ve Altıparmak). Çalışmaların çoğu bloğu geliştiren gruptan çıkıyor. Kanıt etiketi sayfadaki kurala göre (RCT ve meta-analiz Güçlü, olgu bildirimi ve küçük seri Zayıf).</p>'+
-      NEWB.map(function(b){return '<h3 class="grp">'+esc(b[0])+'</h3><p class="src">'+esc(b[1])+'</p><ul class="notes">'+b[2].map(function(r){return '<li><b>'+esc(r[0])+'</b> <span class="chip na">'+esc(r[1])+'</span><br>'+src(PRO[r[2]])+'</li>'}).join('')+'</ul>'}).join('')}
+    $('p-new').innerHTML='<h2>Yeni nesil fasiyal plan blokları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması, yazar adlarıyla (M-TAPA, RIFPB ve SPSIP için Tulgar ve Çiftçi; RIB için Elsharkawy ve Altıparmak). Çalışmaların çoğu bloğu geliştiren gruptan çıkıyor. '+(bnEN()?'Labels describe study design, not certainty.':'Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
+      NEWB.map(function(b){return '<h3 class="grp">'+esc(b[0])+'</h3><p class="src">'+esc(b[1])+'</p><ul class="notes">'+b[2].map(function(r){return '<li><b>'+esc(r[0])+'</b> <span class="chip na">'+esc(evDesign(r[1]))+'</span><br>'+src(PRO[r[2]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderAll(){renderImg();renderCrd();renderFib();renderPng();renderTfb();renderGrk();renderNew();renderBlock();renderAcg();renderCom();renderSrc();renderFoot();renderOrig()}
 
+  var demoActive=false, caseTransferKey='bn-language-case-transfer-v1';
+  function setDemo(on){
+    demoActive=on;
+    var badge=$('vaka-ornek-etiket');
+    badge.hidden=!on;
+    badge.textContent=on?(window.BN_LANG==='en'?'Example case':'Örnek vaka'):'';
+  }
+  function snapshotCase(){
+    return {reg:$('reg').value,appr:$('appr').value,proc:$('proc').value,
+      acg:acgSel.value,crcl:$('crcl').value,last:$('last').value,demo:demoActive,
+      factors:COMIDS.filter(function(c){return $('c-'+c).checked})};
+  }
+  function hasCase(v){return Boolean(v.reg||v.appr!=='open'||v.proc||v.acg||v.crcl||v.last||v.factors.length)}
+  function setCase(v){
+    $('reg').value=v.reg;$('appr').value=v.appr;fillProc();
+    if(procList().indexOf(v.proc)!==-1)$('proc').value=v.proc;
+    acgSel.value=v.acg;$('crcl').value=v.crcl;$('last').value=v.last||'';
+    COMIDS.forEach(function(c){$('c-'+c).checked=(v.factors||[]).indexOf(c)!==-1});
+    setDemo(v.demo===true);renderAll();
+  }
+  /* One-shot, tab-scoped transfer: never keep case values in localStorage or a URL. */
+  window.bnPrepareLanguageChange=function(lang){
+    var v=snapshotCase();
+    try{sessionStorage.setItem(caseTransferKey,JSON.stringify({at:Date.now(),lang:lang,path:location.pathname,v:v}));return true}
+    catch(x){
+      if(!hasCase(v)&&!v.demo)return true;
+      return window.confirm(window.BN_LANG==='en'?'The case cannot be transferred. Switch language and clear it?':'Vaka aktarılamıyor. Dili değiştirip bu vakayı temizlemek istiyor musunuz?');
+    }
+  };
+  function restoreLanguageCase(){
+    try{
+      var raw=sessionStorage.getItem(caseTransferKey);sessionStorage.removeItem(caseTransferKey);
+      var t=raw&&JSON.parse(raw), age=t&&Date.now()-t.at;
+      if(t&&t.v&&t.path===location.pathname&&t.lang===window.BN_LANG&&age>=0&&age<120000){setCase(t.v);return true}
+    }catch(x){}
+    return false;
+  }
   ['reg','appr'].forEach(function(id){$(id).addEventListener('change',function(){fillProc();renderAll()})});
-  /* İlk açılış boş; örnek vaka ayrı düğmeyle yüklenir, Yeni vaka her şeyi temizler */
-  function setCase(v){$('reg').value=v.reg;$('appr').value=v.appr;fillProc();if(v.proc)$('proc').value=v.proc;acgSel.value=v.acg;$('crcl').value=v.crcl;$('last').value='';COMIDS.forEach(function(c){$('c-'+c).checked=false});renderAll()}
   $('vaka-yeni').addEventListener('click',function(){setCase({reg:'',appr:'open',proc:'',acg:'',crcl:''})});
-  $('vaka-ornek').addEventListener('click',function(){setCase({reg:'limb',appr:'open',proc:'tka',acg:'riv_lo',crcl:'30-49'});var b=$('p-block');if(b&&window.innerWidth<900)b.scrollIntoView({behavior:'smooth',block:'start'})});
+  $('vaka-ornek').addEventListener('click',function(){
+    if(!demoActive&&hasCase(snapshotCase())&&!window.confirm(window.BN_LANG==='en'?'Opening the example replaces the current case. Continue?':'Örnek vaka mevcut vakanın yerine geçecek. Devam edilsin mi?'))return;
+    setCase({reg:'limb',appr:'open',proc:'tka',acg:'riv_lo',crcl:'30-49',demo:true});
+    var b=$('vaka-ornek-etiket');if(b&&window.innerWidth<900)b.scrollIntoView({behavior:'smooth',block:'start'});
+  });
   ['proc','acg','crcl','last'].concat(COMIDS.map(function(c){return 'c-'+c})).forEach(function(id){$(id).addEventListener('input',renderAll);$(id).addEventListener('change',renderAll)});
   /* Şema açılınca ekrana getir; düğmenin odağını koru */
   function showFig(k){var b=$('p-block').querySelector('.play[data-k="'+k+'"]');if(!b)return;
@@ -1394,14 +1520,14 @@ function APP(D){
   function closeZoom(){var o=document.getElementById('zoomv');if(o){o.remove();if(closeZoom.ret)try{closeZoom.ret.focus()}catch(x){}}}
   document.addEventListener('click',function(e){
     var z=e.target.closest&&e.target.closest('#zoomv');if(z){closeZoom();return}
-    var sv=e.target.closest&&e.target.closest('.fig svg');if(!sv)return;
+    var sv=e.target.closest&&e.target.closest('.fig svg');if(!sv||sv.closest('#a3d-fallback'))return;
     var o=document.createElement('div');o.id='zoomv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',(sv.getAttribute('aria-label')||'Çizim')+' (büyütülmüş)');
     var b=document.createElement('button');b.type='button';b.className='zx';b.textContent='Kapat ✕';o.appendChild(b);var zf=document.createElement('div');zf.className='fig zf';zf.appendChild(sv.cloneNode(true));o.appendChild(zf);
     closeZoom.ret=sv;document.body.appendChild(o);b.focus();
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeZoom()});
   showMeta(D.__meta);
-  fillProc();renderAll();renderSafe();
+  if(!restoreLanguageCase()){fillProc();renderAll()}renderSafe();
 
 
 }

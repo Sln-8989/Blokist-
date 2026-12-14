@@ -117,7 +117,7 @@ var CSSA = '.atl-ch{display:flex;flex-wrap:wrap;gap:6px}.atl-ch button{min-heigh
   '.atl-note{font-size:13px;color:#a9b8bf}';
 
 var AS = null;
-export function openAtlas(key, blk) {
+export function openAtlas(key, blk, source) {
   closeAtlas();
   if (!document.getElementById('a3d-css')) { var st = document.createElement('style'); st.id = 'a3d-css'; st.textContent = CSS; document.head.appendChild(st); }
   if (!document.getElementById('atl-css')) { var s2 = document.createElement('style'); s2.id = 'atl-css'; s2.textContent = CSSA + ATLAS_CSS; document.head.appendChild(s2); }
@@ -127,12 +127,12 @@ export function openAtlas(key, blk) {
   document.body.appendChild(ov); document.body.style.overflow = 'hidden';
   AS = { ov: ov, onkey: function (e) { if (e.key === 'Escape') closeAtlas(); } };
   ov.querySelector('.a3d-x').onclick = closeAtlas; document.addEventListener('keydown', AS.onkey); ov.querySelector('.a3d-x').focus();
-  try { buildAtlas(AS, blk); } catch (e) { ov.querySelector('.a3d-cv').innerHTML = '<p class="a3d-err">' + tx('3B görünüm bu cihazda başlatılamadı.', '3D view could not be started on this device.') + '</p>'; console.warn(e); }
+  try { buildAtlas(AS, blk); } catch (e) { if (typeof window.BN_3dFallback === "function") { closeAtlas(); window.BN_3dFallback('a', key, blk, source); return; } ov.querySelector('.a3d-cv').innerHTML = '<p class="a3d-err">' + tx('3B görünüm bu cihazda başlatılamadı.', '3D view could not be started on this device.') + '</p>'; console.warn(e); }
 }
 export function closeAtlas() {
   if (!AS) return; var s = AS; AS = null; cancelAnimationFrame(s.raf); if (s.ro) s.ro.disconnect();
   document.removeEventListener('keydown', s.onkey);
-  if (s.R) { s.R.dispose(); try { s.R.forceContextLoss(); } catch (e) {} s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  if (s.R) { s.R.dispose(); try { s.R.forceContextLoss(); } catch (e) {} if (s.scene) s.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   s.ov.remove(); document.body.style.overflow = '';
 }
 

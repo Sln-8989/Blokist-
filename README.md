@@ -1,6 +1,6 @@
 # BlokNavi – Rejyonel Blok Rehberi
 
-Anestezi hekimleri için kılavuz tabanlı rejyonel blok karar rehberi. Cerrahiye, hasta faktörlerine ve antitrombotik ilaca göre blok seçeneklerini kaynaklarıyla gösterir. İnternetsiz çalışır.
+Anestezi hekimleri için kılavuz tabanlı rejyonel blok karar rehberi. Cerrahiye, hasta faktörlerine ve antitrombotik ilaca göre blok seçeneklerini kaynaklarıyla gösterir. Rehber, ilk çevrimiçi açılışta kaydedildikten sonra çevrimdışı kullanılabilir.
 
 **Uygulama:** https://www.bloknavi.com/
 **Gizlilik politikası:** https://www.bloknavi.com/gizlilik.html
@@ -13,7 +13,7 @@ Anestezi hekimleri için kılavuz tabanlı rejyonel blok karar rehberi. Cerrahiy
 - **Android:** Chrome'da adresi açın → ⋮ → Uygulamayı yükle.
 - **Bilgisayar:** Chrome veya Edge'de adresi açın → adres çubuğundaki yükle simgesi.
 
-Bir kez internetle açtıktan sonra internetsiz çalışır.
+Rehberi ve şematik 2B çizimleri çevrimdışı kullanmadan önce uygulamayı internetle açın. Gereken 3B görünümleri önceden çevrimiçi açın; uygulama güncellendiğinde bunu tekrarlamanız gerekebilir. Dış kaynak bağlantıları internet, 3B görünümler ise WebGL gerektirir.
 
 ## Dosyalar
 
