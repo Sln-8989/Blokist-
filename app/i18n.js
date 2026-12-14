@@ -11,7 +11,9 @@
   document.documentElement.lang = l;
 
   window.bnSetLang = function (n) {
-    try { localStorage.setItem('bn-lang', n); } catch (x) {}
+    if ((n !== 'tr' && n !== 'en') || n === l) return;
+    if (typeof window.bnPrepareLanguageChange === 'function' && !window.bnPrepareLanguageChange(n)) return;
+    try { localStorage.setItem('bn-lang', n); } catch (x) { return; }
     location.reload();
   };
 
