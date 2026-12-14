@@ -1,10 +1,10 @@
 /* Uygulama kabuğu önbellekte tutulur (internetsiz çalışır).
    İçerik (data/*.json) önce ağdan istenir, ağ yoksa önbellekten gelir; böylece içerik güncellemesi için bu dosyayı değiştirmek gerekmez.
    index.html, app.js veya ikonlar değişince KABUK_SURUMU'nu ve index.html/KABUK içindeki ?v= değerini birlikte artırın (CDN eski dosyayı vermesin). */
-var KABUK_SURUMU = 'rbr-kabuk-102';
+var KABUK_SURUMU = 'rbr-kabuk-103';
 var ICERIK = 'rbr-icerik';
 var DATA = ['kaynaklar','cerrahi_bloklar','antitrombotik','komorbidite','kanit_panelleri','usg_baglantilari','dogrulama'].reduce(function (a, f) { return a.concat(['data/' + f + '.json', 'data/en/' + f + '.json']); }, []);
-var KABUK = ['./', 'index.html', 'app.js?v=102', 'i18n.js?v=102', 'i18n-ui.js?v=102', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
+var KABUK = ['./', 'index.html', 'app.js?v=103', 'i18n.js?v=103', 'i18n-ui.js?v=103', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html', 'asra-last-checklist-2020.jpg', 'asra-last-checklist-2020.pdf', 'qrh-last-3-10-2023.pdf'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(Promise.all([
