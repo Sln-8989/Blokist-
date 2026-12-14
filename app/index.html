@@ -65,6 +65,17 @@ select:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px 
 .chip.opt{color:var(--opt);background:var(--opt-bg)}
 .chip.no{color:var(--no);background:var(--no-bg)}
 .chip.na{color:var(--na);background:var(--na-bg)}
+.opt.block-card{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}
+.opt.block-card>*,.opt.block-card .why,.opt.block-card .ev,.opt.block-card .ac,.opt.block-card .cm,.opt.block-card .play{grid-column:1/-1;min-width:0;max-width:100%}
+.block-card-heading{display:grid;gap:6px;min-width:0}
+.opt .block-card-heading .nm{margin:0;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.block-badges{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 8px}
+.block-badges .chip{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.chip.technique{color:var(--muted);background:var(--soft)}
+.block-report{display:inline-flex;justify-self:start;align-items:center;padding:0 2px;min-height:44px;color:var(--accent);font:600 13px var(--font-body);text-underline-offset:3px}
+.block-report:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.usg-source-card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere}
+.usg-source-card h3{font-size:1rem;line-height:1.35;margin:0 0 6px}
 .opt .nm{font-weight:600}
 .opt .tag{font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
 .opt .why{color:var(--muted);font-size:13px;grid-column:2}
@@ -265,7 +276,7 @@ a:active,button:active,summary:active{opacity:.85}
     </nav>
   </header>
 
-  <div class="notice"><b>Yalnızca hekim kullanımı için.</b> Klinik yargının yerini tutmaz ve tıbbi cihaz olarak kayıtlı değildir. İçerik, geliştirici anestezi hekimi tarafından kaynaklarıyla hazırlanıp kontrol edilmiştir; her öneriyi uygulamadan önce bağlı kaynağından doğrulayın. Kurallar aşağıda adı geçen kılavuz özetlerinden alınmıştır; hangilerinin nasıl doğrulandığı "Doğrulama kaydı" sekmesindedir. Kapsanmayan cerrahi, ilaç ve hasta durumları için kural gösterilmez. Blok animasyonları şematiktir ve anatomik atlas yerine geçmez.</div>
+  <div class="notice"><b id="clinical-use-title">Yalnızca hekimlere yönelik eğitim ve karar desteği.</b><span id="clinical-use-note"> Klinik değerlendirmenin ve kurum protokollerinin yerini tutmaz. Tıbbi cihaz olarak kayıtlı değildir. Önerileri uygulamadan önce birincil kaynaklarından doğrulayın. Çizimler ve animasyonlar şematiktir; canlı USG görüntüsü değildir ve anatomik atlasın yerine geçmez.</span></div>
   <p class="src" id="datameta" style="margin:-10px 0 18px"></p>
 
   <section id="view-guide" class="grid" role="tabpanel" aria-labelledby="tab-guide">
@@ -367,7 +378,9 @@ a:active,button:active,summary:active{opacity:.85}
   </section>
   <section id="view-ver" role="tabpanel" aria-labelledby="tab-ver" hidden>
     <div class="panel">
-      <div class="sec-h"><h2>Doğrulama kaydı</h2><span class="src" id="ver-last">Son kontrol: 21 Kasım 2026 · PubMed eşleştirmesi ve kılavuz kontrolü; ilk kayıtlar 18 Kasım 2026</span></div>
+      <div class="sec-h"><h2>Doğrulama kaydı</h2><span class="src" id="ver-last"></span></div>
+      <h3 class="grp" id="content-history-title">Kategoriye göre güncellemeler ve kontrol tarihleri</h3>
+      <ul class="notes" id="content-history" aria-labelledby="content-history-title"></ul>
       <ul class="opt-list" id="verlist"></ul>
     </div>
   </section>
@@ -375,8 +388,8 @@ a:active,button:active,summary:active{opacity:.85}
 
 </div>
 
-<script src="i18n-ui.js?v=101"></script><script src="i18n.js?v=101"></script>
-<script src="app.js?v=101"></script>
+<script src="i18n-ui.js?v=102"></script><script src="i18n.js?v=102"></script>
+<script src="app.js?v=102"></script>
 <script>
 (function(){
   var MAIL="info@bloknavi.com";

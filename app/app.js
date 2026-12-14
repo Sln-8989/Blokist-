@@ -7,19 +7,34 @@ var MAY={tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas'
 var DLAB={kaynaklar:['Kaynaklar','References'],cerrahi_bloklar:['Cerrahi ve bloklar','Surgeries and blocks'],antitrombotik:['Antitrombotik','Antithrombotics'],komorbidite:['Hasta faktörleri, doz ve güvenlik','Patient factors, dosing and safety'],kanit_panelleri:['Kanıt panelleri','Evidence panels'],usg_baglantilari:['USG bağlantıları','Ultrasound links'],dogrulama:['Doğrulama kaydı','Verification log']};
 function bnEN(){return window.BN_LANG==='en'}
 function fmtD(d){var p=String(d||'').split('-');if(p.length<3)return d||'–';return (+p[2])+' '+MAY[bnEN()?'en':'tr'][+p[1]-1]+' '+p[0]}
-function metaLine(m){var en=bnEN();return (DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya)+' '+m.surum+(en?' · updated ':' · güncellendi ')+fmtD(m.tarih)+(en?' · last physician check ':' · son hekim kontrolü ')+fmtD(m.kontrol_tarihi)+(m.durum!=='onaylandı'?(en?' (awaiting second check)':' (ikinci kontrol bekliyor)'):'')}
+function contentLabel(m){var n=DLAB[m.dosya];return n?n[bnEN()?1:0]:(bnEN()?'Other content':'Diğer içerik')}
+function metaLine(m){var en=bnEN();return contentLabel(m)+(en?' · version ':' · sürüm ')+m.surum+(en?' · updated ':' · güncellendi ')+fmtD(m.tarih)+(en?' · physician check recorded on ':' · kayıtlı hekim kontrolü ')+fmtD(m.kontrol_tarihi)+(m.durum!=='onaylandı'?(en?' (source review pending)':' (kaynak kontrolü bekleniyor)'):'')}
 function showMeta(M){window.BN_META=M;var en=bnEN();
   window.BN_metaLine=function(f){var m=M.filter(function(x){return x.dosya===f})[0];return m?(en?'Content version: ':'İçerik sürümü: ')+metaLine(m)+'.':''};
-  var bad=M.filter(function(m){return m.durum!=='onaylandı'}),last=M.map(function(m){return m.tarih}).sort().pop();
+  var last=M.map(function(m){return m.tarih}).filter(Boolean).sort().pop();
   var el=document.getElementById('datameta');
-  if(el)el.innerHTML=(bad.length?'<b>'+(en?'Files awaiting second physician check: ':'İkinci hekim kontrolü bekleyen dosyalar: ')+bad.map(function(m){return DLAB[m.dosya]?DLAB[m.dosya][en?1:0]:m.dosya}).join(', ')+'</b> · ':(en?'Content checked against sources by the developer physician · ':'İçerik geliştirici hekim tarafından kaynaklarıyla kontrol edildi · '))+(en?'latest update ':'son güncelleme ')+fmtD(last)+(en?' · version and last check of each file at the bottom of each screen':' · her dosyanın sürümü ve son kontrolü ilgili ekranın altında');
+  if(el)el.textContent=(en?'Clinical content last updated: ':'Klinik içerik son güncellemesi: ')+fmtD(last);
+  var log=document.getElementById('content-history'),heading=document.getElementById('content-history-title');
+  if(heading)heading.textContent=en?'Updates and recorded checks by category':'Kategoriye göre güncellemeler ve kontrol tarihleri';
+  if(log){
+    var fragment=document.createDocumentFragment();
+    M.forEach(function(m){var li=document.createElement('li');li.textContent=metaLine(m);fragment.appendChild(li)});
+    log.replaceChildren(fragment);
+  }
   function stamp(id,files){var sec=document.getElementById(id);if(!sec)return;var p=sec.querySelector('.vstamp');if(!p){p=document.createElement('p');p.className='src vstamp';sec.appendChild(p)}
     p.textContent=(en?'Content version:\n':'İçerik sürümü:\n')+M.filter(function(m){return files.indexOf(m.dosya)>=0}).map(metaLine).join('\n')}
   stamp('view-guide',['cerrahi_bloklar','antitrombotik','kanit_panelleri','kaynaklar']);
   stamp('view-dose',['komorbidite']);stamp('view-safe',['komorbidite']);
-  stamp('view-ver',M.map(function(m){return m.dosya}));
   var dv=M.filter(function(m){return m.dosya==='dogrulama'})[0],vh=document.getElementById('ver-last');
-  if(dv&&vh)vh.textContent=(en?'Last check: ':'Son kontrol: ')+fmtD(dv.kontrol_tarihi)+(en?' · PubMed matching and guideline check; first entries 18 Nov 2026':' · PubMed eşleştirmesi ve kılavuz kontrolü; ilk kayıtlar 18 Kas 2026');}
+  if(dv&&vh)vh.textContent=(en?'Verification log last updated: ':'Doğrulama kaydı son güncellemesi: ')+fmtD(dv.tarih);
+}
+function showClinicalUse(){
+  var title=document.getElementById('clinical-use-title'),note=document.getElementById('clinical-use-note');
+  if(!bnEN())return;
+  if(title)title.textContent='Education and decision support for physicians only.';
+  if(note)note.textContent=' It does not replace clinical judgment or institutional protocols. It is not registered as a medical device. Before applying any recommendation, verify it against the primary source. The illustrations and animations are schematic: they are not live ultrasound and do not replace an anatomical atlas.';
+}
+showClinicalUse();
 function APP(D){
 
   /* ---------- Kaynaklar ---------- */
@@ -720,11 +735,23 @@ function APP(D){
         (L.length>3?'<details><summary>'+(L.length-3)+' kaynak daha</summary><ul>'+L.slice(3).map(li).join('')+'</ul></details>':'')+'</div>':'')+
       '</div>';
   }
+  function blockTitle(name){
+    // Preserve the dose from the existing title; only separate it typographically.
+    return name.replace(/^((?:İntratekal morfin|Intrathecal morphine)) (\d+(?:[,.]\d+)?\s*(?:µg|mcg|mg))$/i,'$1 ($2)');
+  }
+  function blockReport(name,pk){
+    var en=bnEN(), surgery=PROC[pk].name, verb=en?'Report an Error':'Hata Bildir';
+    var subject=(en?'BlokNavi error report: ':'BlokNavi hata bildirimi: ')+surgery+' / '+name;
+    var body=(en?'Procedure: ':'Cerrahi: ')+surgery+'\r\n'+(en?'Block: ':'Blok: ')+name+'\r\n';
+    return '<a class="block-report" href="mailto:info@bloknavi.com?subject='+encodeURIComponent(subject)+'&amp;body='+encodeURIComponent(body)+'" aria-label="'+esc(verb+' — '+name)+'">'+verb+'</a>';
+  }
+  var TECH_EN={neuraxial:'Neuraxial',periph:'Peripheral block',plane:'Fascial plane block',infil:'Local infiltration',other:'Other'};
+  var STATUS_EN={rec:'Recommended',opt:'Optional',no:'Not recommended',na:'Not evaluated'};
   function item(o,a,pk){
     var it=o.it,key=pk+':'+o.ix,ak=(it.anim||[]).filter(function(k){return !(k==='fib'&&/uprainguinal/i.test(it.n))}),uk=usgKeys(it.n).filter(function(k){return ak.indexOf(k)<0&&!(k==='fib'&&/uprainguinal/i.test(it.n))}),hasA=(ak.length||uk.length),bl=(ak.length||uk.some(function(k){return ANIM[k]}))?'Animasyonu':'USG görünümünü';
-    return '<li class="opt"><span class="chip '+it.s+'">'+ST[it.s]+'</span><div><span class="nm">'+esc(it.n)+'</span><span class="tag">'+TECH[it.tech]+'</span>'+'</div>'+evidenceHtml(o.ev)+'<div class="why">'+esc(it.w)+'</div>'+
+    return '<li class="opt block-card"><div class="block-card-heading"><h4 class="nm">'+esc(blockTitle(it.n))+'</h4> <div class="block-badges"><span class="chip technique">'+esc((bnEN()?TECH_EN:TECH)[it.tech])+'</span> <span class="chip '+esc(it.s)+'">'+esc((bnEN()?STATUS_EN:ST)[it.s])+'</span></div></div>'+evidenceHtml(o.ev)+'<div class="why">'+esc(it.w)+'</div>'+
       (it.s==='rec'||it.s==='opt'?acLine(it,a):'')+cmLines(it)+refsHtml(it,pk,key)+
-      (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.concat(uk).map(function(k){return blockFig(k,key)}).join('')+'</div>':''):'')+'</li>';
+      (hasA?'<button type="button" class="play" data-k="'+key+'" aria-expanded="'+(openAnim[key]?'true':'false')+'">'+(openAnim[key]?bl+' gizle':bl+' göster')+'</button>'+(openAnim[key]?'<div class="anim">'+ak.concat(uk).map(function(k){return blockFig(k,key)}).join('')+'</div>':''):'')+blockReport(it.n,pk)+'</li>';
   }
   function group(list,title,pk,a){
     if(!list.length)return '';
@@ -781,18 +808,26 @@ function APP(D){
 
   /* ---------- Çıktı 3: hasta faktörleri ---------- */
   function renderCom(){
-    var ids=COMIDS.filter(on), el=$('p-comorb');
-    if(!ids.length){el.innerHTML='<h2>Hasta faktörleri</h2><p class="empty">Soldan bir faktör seçildiğinde kaynaklı uyarılar burada görünür. Kronik böbrek hastalığı kreatinin klirensi alanıyla işlenir. Enfeksiyon/sepsis, kanama bozukluğu ve obezite için doğrulanmış kural henüz eklenmedi.</p>';return}
-    el.innerHTML='<div class="sec-h"><h2>Hasta faktörleri</h2></div><ul class="notes">'+ids.map(function(i){var c=COM[i];
-      return '<li><b>'+esc(c.n)+'</b> <span class="chip na">'+(c.scope==='nx'?'nöroaksiyel':'tüm bloklar')+'</span><br>'+esc(c.t)+(c.src?'<br><span class="src">Kaynak: '+src(c.src)+'</span>':'')+'</li>'}).join('')+'</ul>';
+    var ids=COMIDS.filter(on), el=$('p-comorb'), en=bnEN();
+    var scope='<p class="src" style="margin:10px 0 0">'+(en?'Creatinine clearance (CrCl) is used in the medication timing assessment when relevant. This tool does not assess infection, coagulopathy, or obesity. Use standard clinical criteria and your institutional protocols for these conditions.':'Kreatinin klirensi (KrKl), gerektiğinde ilaç zamanlaması değerlendirmesinde kullanılır. Bu araç enfeksiyon, koagülopati ve obeziteyi değerlendirmez. Bu durumlar için standart klinik ölçütleri ve kurumunuzun protokollerini kullanın.')+'</p>';
+    var heading='<div class="sec-h"><h2>'+(en?'Patient factors':'Hasta faktörleri')+'</h2></div>';
+    if(!ids.length){el.innerHTML=heading+'<p class="empty">'+(en?'Select an applicable patient factor to see related, source-linked notes.':'Kaynaklı uyarıları görmek için hastaya uyan faktörleri seçin.')+'</p>'+scope;return}
+    el.innerHTML=heading+'<ul class="notes">'+ids.map(function(i){var c=COM[i];
+      return '<li><b>'+esc(c.n)+'</b> <span class="chip na">'+(c.scope==='nx'?'nöroaksiyel':'tüm bloklar')+'</span><br>'+esc(c.t)+(c.src?'<br><span class="src">Kaynak: '+src(c.src)+'</span>':'')+'</li>'}).join('')+'</ul>'+scope;
   }
   function renderSrc(){
-    var k=$('proc').value, list=[ESAIC,ASRA_NEURO];
+    var k=$('proc').value,en=bnEN();
+    var list=[
+      {u:ESAIC.u,t:(en?'ESAIC/ESRA joint guideline':'ESAIC/ESRA ortak kılavuzu')+' (Kietaibl '+(en?'et al.':'ve ark.')+', Eur J Anaesthesiol. 2022;39(2):100–132; DOI: 10.1097/EJA.0000000000001600; PMID: 34980845)',note:(en?'Primary guideline':'Birincil kılavuz')},
+      {u:ASRA5SRC.u,t:(en?'ASRA guideline, fifth edition':'ASRA kılavuzu, 5. baskı')+' (Kopp '+(en?'et al.':'ve ark.')+', Reg Anesth Pain Med. 2026;51(11):1233–1261; DOI: 10.1136/rapm-2024-105766; PMID: 39880411)',note:(en?'Primary guideline; published online first on 29 Jan 2025':'Birincil kılavuz; ilk çevrimiçi yayın 29 Oca 2025')},
+      ASRA_NEURO,
+      {u:EGY.u,t:(en?'Egyptian Board of Anesthesia adaptation of the ASRA fifth edition':'Mısır Anestezi Kurulu: ASRA 5. baskı uyarlaması')+' (2026)',note:(en?'Secondary source for ASRA figures attributed to the adaptation; not the original guideline':'Uyarlamaya atfedilen ASRA sayıları için ikincil kaynak; özgün kılavuz değildir')}
+    ];
     if(k&&PROC[k]){(PROC[k].srcx||[]).forEach(function(x){list.unshift(PRO[x])});if(PROC[k].src2)list.unshift(PRO[PROC[k].src2]);list.unshift(PRO[PROC[k].src])}
-    if(current()&&current().id!=='none')list.push(ASRA5SRC);list.push(EGY);
-    COMIDS.filter(on).forEach(function(i){var s=COM[i].src;if(s&&list.indexOf(s)<0)list.push(s)});
-    $('srclist').innerHTML=list.map(function(o){return '<li>'+src(o)+'</li>'}).join('');
-    var sc=$('srccnt');if(sc)sc.textContent='('+list.length+')';var sb0=$('srcbtn');if(sb0&&sb0.getAttribute('aria-expanded')==='true'){}
+    COMIDS.filter(on).forEach(function(i){var s=COM[i].src;if(s&&!list.some(function(o){return o&&o.u===s.u}))list.push(s)});
+    list=list.filter(Boolean);
+    $('srclist').innerHTML=list.map(function(o){return '<li>'+src(o)+(o.note?' <span class="src">· '+esc(o.note)+'</span>':'')+'</li>'}).join('');
+    var sc=$('srccnt');if(sc)sc.textContent='('+list.length+')';
   }
   function renderFoot(){$('p-foot').innerHTML='<h2>Dipnotlar: ESAIC/ESRA 2022 ile ASRA 5. baskı farkları</h2><ol class="notes" style="margin-top:10px">'+FOOT.map(function(f){return '<li>'+esc(f[1])+'</li>'}).join('')+'</ol><p class="src" style="margin:10px 0 0">ASRA tarafı: '+src(ASRA5SRC)+' ve okunan uyarlama: '+src(EGY)+'. ESAIC/ESRA tarafı: '+src(ESAIC)+'. Terminoloji değişikliği için: '+src(ESRANEWS)+'.</p>'}
   function renderOrig(){
@@ -827,14 +862,13 @@ function APP(D){
   var PGBSRC=D.PGBSRC;
   Object.keys(PGBSRC).forEach(function(k){PRO[k]={t:PGBSRC[k][0],u:PGBSRC[k][1]}});
   var USGIMG=D.USGIMG;
-  var USGGOOG=D.USGGOOG;
   USGIMG=USGIMG.concat([["Brakiyal pleksus: interskalen, supraklaviküler, infraklaviküler, aksiller", [["Paravertebral + interskalen blok, mastektomi (olgu serisi, PMC açık erişim)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9258351/"], ["Paravertebral + interskalen blok, mastektomi (olgu, PMC açık erişim)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10591238/"], ["Uyanık mastektomi: paravertebral + pekto-interkostal + supraklaviküler blok (olgu, PMC açık erişim)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12819576/"], ["Aksiller blok ve diğer teknikler, distal üst ekstremite (derleme, PMC açık erişim)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11173314/"]]], ["Suprascapular sinir bloğu", [["Omuz cerrahisinde suprascapular blok: Gürkan ve ark. çalışmaları (kaynak makaleler panelde)", "https://pubmed.ncbi.nlm.nih.gov/?term=suprascapular+nerve+block+Gurkan+Y%5BAuthor%5D"]]]]);
   var USGFIG=D.USGFIG;
   var USGMAP={esp:'ESP (erector spinae plan)',tap:'TAP / subkostal TAP',pvb:'Romboid interkostal blok (RIB) / paravertebral',fib:'Fasya iliaka bloğu',acb:'Aduktör kanal bloğu',spinal:'Spinal ve epidural (nöroaksiyel)',epidural:'Spinal ve epidural (nöroaksiyel)'};
   Object.keys(USGFIG).forEach(function(k){
     var name=USGMAP[k],row=USGIMG.filter(function(b){return b[0]===name})[0];
     if(!row){row=[name,[]];USGIMG.push(row)}
-    USGFIG[k].forEach(function(l){if(!row[1].some(function(x){return x[1]===l[1]}))row[1].unshift(['USG şekli · '+l[0],l[1]])});
+    USGFIG[k].forEach(function(l){if(!row[1].some(function(x){return x[1]===l[1]}))row[1].unshift(l)});
   });
   /* ---------- Şematik USG benzetimleri (özgün çizim, gerçek görüntü değil) ---------- */
   var USGF='<filter id="usgsp" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.7"/></filter><filter id="usgbl"><feGaussianBlur stdDeviation="1.4"/></filter>';
@@ -1390,28 +1424,48 @@ function APP(D){
   var CZ=Object.assign(CZDATA(),CZDATA2(),CZDATA3());USGRX.push(['fam',/nkol ortasında/],['uas',/olda seçici/],['sifib',/fas(i)?ya iliaka/i],['lfcn',/LFCN|ateral femoral kutan/i]);
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
   window.BN_usg=function(k){return CZ[k]?czUs(CZ[k]):''};
-  function usgReal(k){var a=USGFIG[k];if(!a)return '';return '<div class="src" style="margin:4px 0 12px"><b>Gerçek USG görüntüsü (açık erişim makale şekli):</b><ul class="notes" style="margin-top:4px">'+a.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>'}).join('')+'</ul></div>'}
+  function usgReal(k){
+    var a=USGFIG[k];if(!a)return '';
+    return '<div class="src" style="margin:4px 0 12px"><b>'+(bnEN()?'Published ultrasound references:':'Yayımlanmış USG kaynakları:')+'</b><ul class="notes" style="margin-top:4px">'+a.map(usgSourceItem).join('')+'</ul></div>';
+  }
   function usgLinks(k){return usgSim(k)+usgReal(k)}
-  USGIMG.forEach(function(b){var q=USGGOOG[b[0]]||(b[0]+' ultrasound guided block needle');b[1].push(['Google Görseller araması: '+b[0]+' (USG ve iğne görüntüsü; görsel hakkı sahibine ait olabilir, kaynak ve lisansı doğrulamadan kopyalamayın)','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)])});
   function usgLinkKind(href){
     var u;try{u=new URL(href,location.href)}catch(e){return 'external'}
-    var host=u.hostname.toLowerCase();
-    if(host==='www.google.com'&&u.pathname==='/search'&&u.searchParams.get('tbm')==='isch')return 'image-search';
-    if(host==='pmc.ncbi.nlm.nih.gov'||(host==='www.ncbi.nlm.nih.gov'&&u.pathname.indexOf('/pmc/')===0))return 'pmc';
+    var host=u.hostname.toLowerCase(), figure=/\/figures?\//i.test(u.pathname);
+    if((host==='google.com'||host.endsWith('.google.com')||host==='images.google.com')&&u.pathname==='/search')return 'image-search';
+    if(host==='pmc.ncbi.nlm.nih.gov'||(host==='www.ncbi.nlm.nih.gov'&&u.pathname.indexOf('/pmc/')===0))return figure?'pmc-figure':'pmc-article';
+    if(host==='pubmed.ncbi.nlm.nih.gov')return u.searchParams.has('term')?'pubmed-search':'pubmed-article';
+    if(host==='radiopaedia.org')return 'radiopaedia';
+    if(/(?:^|\.)(?:springeropen\.com|biomedcentral\.com|springer\.com)$/.test(host))return figure?'publisher-figure':'publisher-article';
     return 'external';
   }
   function usgLinkNote(href){
-    var k=usgLinkKind(href),en=bnEN();
-    if(k==='image-search')return en?'External image search; not a publication source':'Dış görsel araması; yayın kaynağı değildir';
-    if(k==='pmc')return en?'PubMed Central; check the figure license':'PubMed Central; şekil lisansını kontrol edin';
-    return en?'External link; check the source and figure license':'Dış bağlantı; kaynak ve şekil lisansını kontrol edin';
+    var kinds={
+      'pmc-figure':['PubMed Central · Makale şekli','PubMed Central · Article figure'],
+      'pmc-article':['PubMed Central · Makale','PubMed Central · Article'],
+      'publisher-figure':['Yayıncı sitesi · Makale şekli','Publisher site · Article figure'],
+      'publisher-article':['Yayıncı sitesi · Makale','Publisher site · Article'],
+      'pubmed-search':['PubMed · Literatür araması','PubMed · Literature search'],
+      'pubmed-article':['PubMed · Makale kaydı','PubMed · Article record'],
+      'radiopaedia':['Radiopaedia · Eğitim kaynağı','Radiopaedia · Educational resource'],
+      external:['Dış kaynak','External reference']
+    };
+    return (kinds[usgLinkKind(href)]||kinds.external)[bnEN()?1:0];
+  }
+  function usgSourceItem(l){
+    if(usgLinkKind(l[1])==='image-search')return '';
+    return '<li>'+linkOf(l[0],l[1])+' <span class="src">'+esc(usgLinkNote(l[1]))+'</span></li>';
   }
   function renderImg(){
-    $('p-img').innerHTML='<h2>USG ve Doppler görüntüleri</h2><p class="src" style="margin:6px 0 10px">Görüntüler sayfaya gömülmedi: yapıt dış sunuculardan resim yükleyemez ve şekillerin çoğu yayıncı lisansına tabidir. "USG şekli" ile başlayan bağlantılar doğrudan ilgili makale şekline gider. Telifli ve kaynaksız görüntü eklemedim, Bloklar için eklenen gri tonlu çizimler özgün şematik USG benzetimleridir, gerçek hasta görüntüsü değildir. Her blok için doldurulacak bir yuva ve PubMed Central\'daki ilgili makalelere bağlantı var. Şekil kullanımı için lisansı (CC BY, CC BY-NC vb.) makale sayfasında doğrulayın veya kendi/izinli görüntülerinizi yükleyin. Doppler ayrımı (damar yapıları) için notlar görüntü sahibi tarafından girilmelidir.</p>'+
-      USGIMG.map(function(b){return '<div style="border:1px solid var(--line,#8884);border-radius:8px;padding:10px 12px;margin:0 0 10px"><b>'+esc(b[0])+'</b>'+
-        usgRow(b[0],'<div style="border:1px dashed var(--line,#8886);border-radius:6px;padding:14px;margin:8px 0;text-align:center" class="src">USG görüntüsü: yüklenmedi · Doppler klibi: yüklenmedi</div>')+
-        '<div class="src">Dosya: — · Lisans: — · Kaynak/izin: — · Probe konumu: — · Doppler notu: —</div>'+
-        '<ul class="notes" style="margin-top:8px">'+b[1].map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a> <span class="src">'+esc(usgLinkNote(l[1]))+'</span></li>'}).join('')+'</ul></div>'}).join('')}
+    var en=bnEN();
+    $('p-img').innerHTML='<h2>'+(en?'Ultrasound & Doppler':'USG ve Doppler')+'</h2>'+
+      '<p class="src" style="margin:6px 0 10px">'+(en?'Drawings are schematic teaching aids, not patient images. Links open published figures, articles, or reference resources. Check reuse permissions at the original source.':'Çizimler eğitim amaçlı şemalardır; gerçek hasta görüntüsü değildir. Bağlantılar yayımlanmış şekillere, makalelere veya başvuru kaynaklarına gider. Yeniden kullanım iznini özgün kaynaktan kontrol edin.')+'</p>'+
+      '<p class="src" style="margin:6px 0 10px">'+(en?'Safety reminder: Consider Doppler, when appropriate, to help identify vessels near the planned needle path.':'Güvenlik hatırlatması: Planlanan iğne yolu yakınındaki damarları değerlendirmek için uygun olduğunda Doppler kullanmayı düşünün.')+'</p>'+
+      USGIMG.map(function(b){
+        var refs=b[1].map(usgSourceItem).join(''), drawing=usgRow(b[0],'');
+        return refs||drawing?'<div class="usg-source-card"><h3>'+esc(b[0])+'</h3>'+drawing+(refs?'<ul class="notes" style="margin-top:8px">'+refs+'</ul>':'')+'</div>':'';
+      }).join('');
+  }
   function renderPng(){
     var by={},order=[];PGB.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
     $('p-png').innerHTML='<h2>PENG bloğu (pericapsular nerve group)</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: başlıkta PENG ve pericapsular nerve group (403 kayıttan meta-analiz, randomize çalışma, olgu serisi ve bildirimleri seçildi; hepsi taranmadı). Kılavuz önerisi değildir; kanıt etiketi sayfadaki kurala göre. Olumsuz sonuçlu çalışmalar da dahil. Birçok çalışma bloğun kuadriseps zayıflığına yol açabildiğini ve hacim ve konsantrasyonun ayarlanması gerektiğini ele alıyor.</p>'+
