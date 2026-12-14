@@ -74,8 +74,8 @@
    ],
    [
     "x",
-    "Kanıt gücü etiketleri (Güçlü/Orta/Zayıf)",
-    "Kanıt gücü kuralı: Güçlü = randomize çalışma, sistematik derleme veya ASRA'nın \"yüksek kesinlik\" dediği; Orta = prospektif kohort veya 1.000 üzeri hastalık seri; Zayıf = olgu sunumu, küçük seri, uzman görüşü veya ASRA'nın \"düşük kesinlik\" dediği. Bu üç düzey benim eşlemem; ASRA'nın kendi etiketleri ayrıca yazılıdır."
+    "Çalışma türü, kanıt kesinliği ve öneri",
+    "Blok kartlarında ve literatür listelerinde çalışma türü, kanıt kesinliği değildir. Kart, kesinlik veya kalite bilgisini kaynak özetinde açıkça belirtilmişse gösterir ve kılavuz önerisini ayrı verir. Bir derlemenin ya da randomize çalışmanın varlığı tek başına yüksek kesinlik göstermez. ASRA'nın kaynak etiketleri ilgili bölümde ayrıca korunur."
    ],
    [
     "x",
@@ -109,8 +109,8 @@
    ],
    [
     "part",
-    "Kanıt düzeyi sıralaması",
-    "Her kaynak kendi ölçeğini kullanıyor; sayfa bunları yaklaşık olarak eşliyor (A veya yüksek-güçlü en üstte). Derece vermeyen özetlerde (torakotomi, sezaryen, kalça kırığı, kolesistektomi, kolorektal, TKA PROSPECT) sıralama kaynak sırasıdır ve sayfada belirtilir. Bu eşleme hekim incelemesi gerektirir."
+    "Blok kartlarının sıralaması",
+    "Kartlar kendi gruplarında önerilenleri önce gösterir; aynı durumdaki seçenekler içerik sırasını korur. Ayrı kılavuz dereceleri birbirine eşlenmez. Önerilmeyenler ile kılavuzda değerlendirilmemiş seçenekler ayrı gösterilir."
    ],
    [
     "ok",

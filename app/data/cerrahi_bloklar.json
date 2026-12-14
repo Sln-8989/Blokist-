@@ -1288,8 +1288,9 @@
       "s": "na",
       "tech": "plane",
       "n": "Fasiya iliaka bloğu (TKA/THA meta-analizleri)",
-      "ev": "Güçlü · meta-analiz",
-      "er": 0,
+      "ev": "Meta-analiz",
+      "evidenceQuality": "Sınırlı (kartın kaynak özeti; derecelendirme değil)",
+      "guidelineNote": "PROSPECT ve AAHKS özetlerinde TKA için ayrı öneri yok",
       "w": "Meta-analizlerde femoral sinir bloğuna eşdeğer analjezi (3 meta-analiz) ve eklem artroplastisinde 12-24. saatte ağrı ile morfin azalması; kanıt kalitesi sınırlı. PROSPECT ve AAHKS özetlerinde TKA için ayrı öneri yok; femoral blok fonksiyonel iyileşme nedeniyle önerilmediğinden dikkatli yorumlanmalı."
      },
      {
