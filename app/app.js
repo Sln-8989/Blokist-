@@ -419,11 +419,12 @@ function APP(D){
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
     b.disabled=true;
-    (v[0]==='a'&&/^(leg|arm|hip|plexus)$/.test(v[1])?import('./atlas-limb.js?t='+A3T).then(function(m){m.openLimb(v[1],v[2],b)}):
+    (v[0]==='g'?import('./anat-gercek.js?t='+A3T).then(function(m){return m.open(v[1],b)}):v[0]==='a'&&/^(leg|arm|hip|plexus)$/.test(v[1])?import('./atlas-limb.js?t='+A3T).then(function(m){m.openLimb(v[1],v[2],b)}):
       v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2],b)}):
       import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2],b)}))
     .catch(function(){fallback3D(v[0],v[1],v[2],b)}).finally(function(){b.disabled=false});
   });
+  var GERC={isb:1,esp:1,tap:1,acb:1};
   var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'mtapa',eoi:'eoi',esp:'esp',pvb:'pvb',itp:'itp',rib:'rib',spsip:'spsip',icnb:'icnb',sap:'sap',pecs1:'pecs1',pecs2:'pecs2',tlip:'tlip',rifpb:'rifpb'};
   var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm',peng:'hip',sci:'hip',sifib:'hip',isb:'plexus',scb:'plexus',ccb:'plexus',icb:'plexus',ssn:'plexus',ssna:'plexus',axn:'plexus'};
   var ATLN={leg:'3B atlas: alt ekstremite katmanları',arm:'3B atlas: üst ekstremite katmanları',hip:'3B atlas: kalça ve gluteal bölge',plexus:'3B atlas: brakiyal pleksus yolu ve omuz'};
@@ -666,7 +667,7 @@ function APP(D){
       src:[['Delbos 2019',D+'10.1016/j.bpa.2019.05.002']]};
     var P={};Object.keys(C).forEach(function(k){P[k]=function(){return gen(C[k])}});P._C=C;P._B=B;return P;
   })();
-  function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')}
+  function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')+(GERC[k]?a3dBtn('g',k,bnEN()?'Realistic 3D anatomy (BodyParts3D)':'Gerçekçi 3B anatomi (BodyParts3D)'):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
     var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
@@ -1425,8 +1426,9 @@ function APP(D){
   Object.keys(CZ).forEach(function(k){ANIM[k]=function(){return czSk(CZ[k])}});
   window.BN_usg=function(k){return CZ[k]?czUs(CZ[k]):''};
   function usgReal(k){
-    var a=USGFIG[k];if(!a)return '';
-    return '<div class="src" style="margin:4px 0 12px"><b>'+(bnEN()?'Published ultrasound references:':'Yayımlanmış USG kaynakları:')+'</b><ul class="notes" style="margin-top:4px">'+a.map(usgSourceItem).join('')+'</ul></div>';
+    var real=window.BNUSG&&BNUSG.has(k)?BNUSG.html(k):'';
+    var a=USGFIG[k];if(!a)return real;
+    return real+'<div class="src" style="margin:4px 0 12px"><b>'+(bnEN()?'Published ultrasound references:':'Yayımlanmış USG kaynakları:')+'</b><ul class="notes" style="margin-top:4px">'+a.map(usgSourceItem).join('')+'</ul></div>';
   }
   function usgLinks(k){return usgSim(k)+usgReal(k)}
   function usgLinkKind(href){

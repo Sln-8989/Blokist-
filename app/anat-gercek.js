@@ -1,0 +1,414 @@
+/* BlokNavi – gerçekçi 3B anatomi görünümü (BodyParts3D tabanlı).
+   Kemik, kas ve damarlar BodyParts3D'nin gerçek insan verisinden üretilmiş modelleridir
+   (© DBCLS, CC BY-SA 2.1 JP; tools/bp3d-paket.mjs ile sadeleştirildi, app/anat/<bölge>.bin|json).
+   BodyParts3D periferik sinirleri içermez: brakiyal pleksus kökleri/gövdeleri ve frenik sinir, aynı modeldeki
+   skalen kaslar, transvers çıkıntılar, 1. kaburga ve subklavyen arterden ölçülen işaret noktalarına göre çizilmiş
+   şematik yollardır (koordinatlar BP3D mm). İğne ve LA yayılımı eğitim amaçlı temsildir. */
+import * as THREE from './vendor/three.module.min.js';
+import { setAtlasLook, leaderLayout, ATLAS_CSS, atlasPref, saveAtlasPref } from './atlas-style.js';
+
+var EN = window.BN_LANG === 'en';
+function w(tr, en) { return EN ? en : tr; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+/* malzeme renkleri: atlas tarzı, doğal tonlar */
+var MAT = {
+  bone: { c: 0xE9DFC6, r: 0.62, m: 0.0, cc: 0.15 },
+  dm: { c: 0xA83E38, r: 0.48, m: 0.0, cc: 0.35, sh: 0.6 },
+  sm: { c: 0xBF5A4E, r: 0.5, m: 0.0, cc: 0.35, sh: 0.6 },
+  art: { c: 0xC8262E, r: 0.32, m: 0.0, cc: 0.6 },
+  ven: { c: 0x3A5FA6, r: 0.34, m: 0.0, cc: 0.6 },
+  nv: { c: 0xF0CF5A, r: 0.4, m: 0.0, cc: 0.4, em: 0x3a2a00 },
+  la: { c: 0x27AE60, r: 0.2, m: 0.0, cc: 0.2 }
+};
+var VEN = { ijv: 1 };
+
+var GROUPS = [
+  ['bone', 'Kemik', 'Bone'], ['dm', 'Derin kaslar', 'Deep muscles'], ['sm', 'Yüzeyel kaslar', 'Superficial muscles'],
+  ['ves', 'Damarlar', 'Vessels'], ['nv', 'Sinirler', 'Nerves'], ['blk', 'İğne ve LA', 'Needle and LA']
+];
+
+/* ---- bölge: interskalen ---- */
+var REG = {
+  isb: {
+    title: ['Gerçekçi 3B anatomi: interskalen bölge (sağ)', 'Realistic 3D anatomy: interscalene region (right)'],
+    target: [-38, -84, 1388], cam: [-0.2, 0.06, 0.12], dist: 0.3,
+    level: 1391, /* C6 transvers çıkıntı düzeyi (mm, BP3D z) */
+    cut: { n: [0, -1, 0], d: -0.004, tr: 'C6 kesiti (USG düzlemi)', en: 'C6 section (ultrasound plane)' },
+    note: ['Sinirler, iğne ve LA bu modeldeki kas ve kemik işaretlerine göre çizilmiş şematik eklemelerdir.', 'Nerves, needle and LA are schematic additions placed on this model\'s muscle and bone landmarks.'],
+    /* sinir yolları: [id, grup, yarıçap mm, ad, noktalar (BP3D mm: x, y, z)] */
+    nerves: [
+      ['c5', 2.0, ['C5 kökü', 'C5 root'], [[-24, -74, 1410], [-30, -80, 1404], [-35, -83, 1398], [-43, -84, 1388], [-52, -85, 1376]]],
+      ['c6', 2.2, ['C6 kökü', 'C6 root'], [[-25, -74, 1398], [-31, -80, 1393], [-37, -84, 1387], [-45, -85, 1378], [-53, -85, 1371]]],
+      ['c7', 2.3, ['C7 kökü', 'C7 root'], [[-27, -72, 1386], [-33, -79, 1381], [-39, -84, 1376], [-48, -86, 1366], [-58, -87, 1357]]],
+      ['c8', 2.3, ['C8 kökü', 'C8 root'], [[-30, -70, 1373], [-36, -78, 1369], [-43, -84, 1364], [-52, -86, 1355], [-60, -88, 1349]]],
+      ['t1', 2.0, ['T1 kökü', 'T1 root'], [[-33, -67, 1356], [-40, -76, 1352], [-47, -83, 1350], [-55, -86, 1347], [-61, -88, 1346]]],
+      ['ut', 3.0, ['Üst gövde (C5–C6)', 'Upper trunk (C5–C6)'], [[-52, -85, 1374], [-62, -87, 1362], [-75, -89, 1348], [-90, -92, 1335], [-104, -94, 1326]]],
+      ['mt', 2.6, ['Orta gövde (C7)', 'Middle trunk (C7)'], [[-58, -87, 1357], [-68, -89, 1348], [-80, -91, 1338], [-95, -94, 1328], [-108, -96, 1320]]],
+      ['lt', 2.8, ['Alt gövde (C8–T1)', 'Lower trunk (C8–T1)'], [[-60, -88, 1348], [-70, -90, 1342], [-82, -92, 1334], [-96, -95, 1324], [-110, -98, 1314]]],
+      ['phr', 1.2, ['Frenik sinir (C3–C5)', 'Phrenic nerve (C3–C5)'], [[-33, -86, 1425], [-33, -89, 1410], [-31, -93, 1395], [-31, -97, 1378], [-30, -99, 1360], [-26, -101, 1340]]],
+      ['dsn', 1.0, ['Dorsal skapular sinir (C5)', 'Dorsal scapular nerve (C5)'], [[-35, -80, 1403], [-42, -78, 1400], [-50, -74, 1394], [-58, -70, 1384]]]
+    ],
+    /* blok: iğne lateral-posteriordan düzlem içi, OSK içinden; uç C5–C6 arası */
+    needle: { from: [-102, -64, 1393], tip: [-40, -84, 1392] },
+    la: { at: [-41, -84, 1390], r: [7, 13, 6] },
+    labels: [['sa'], ['sm'], ['scm'], ['c6'], ['sca'], ['cca'], ['clav'], ['n:c5'], ['n:c7'], ['n:ut'], ['n:phr']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'Kökler C6 düzeyinde anterior ve orta skalen kaslar arasındaki oluktan çıkar. Frenik sinir anterior skalenin ön yüzünde iner. Vertebral arter C6 transvers foramenine girer.',
+        'At C6 the roots leave through the groove between the anterior and middle scalene muscles. The phrenic nerve descends on the front of anterior scalene. The vertebral artery enters the C6 transverse foramen.'],
+      ['İğne', 'Needle', 'İğne lateralden mediale, düzlem içi; orta skalen kas içinden geçer, uç C5 ile C6 kökleri arasında durur.',
+        'The needle goes lateral to medial, in plane, through the middle scalene muscle; the tip stops between the C5 and C6 roots.'],
+      ['LA yayılımı', 'LA spread', 'LA skalen oluk boyunca yukarı-aşağı yayılır ve C5–C6 köklerini çevreler. Fazla hacim anterior skalenin önüne taşarak frenik siniri tutabilir.',
+        'LA spreads up and down the interscalene groove around the C5–C6 roots. Larger volumes reach in front of anterior scalene and can involve the phrenic nerve.']
+    ]
+  },
+
+  /* Aşağıdaki bölgelerde sinir, iğne ve LA paket JSON'undaki "x" alanından gelir (tools/bp3d-paket.mjs, metre). */
+  esp: {
+    title: ['Gerçekçi 3B anatomi: erektör spina plan bloğu (T5, sağ)', 'Realistic 3D anatomy: erector spinae plane block (T5, right)'],
+    cam: [-0.12, 0.06, -0.16], dist: 0.34,
+    cut: { n: [1, 0, 0], d: 0.004, tr: 'Parasagital kesit (USG düzlemi)', en: 'Parasagittal section (ultrasound plane)' },
+    labels: [['t5'], ['r5'], ['lng'], ['ilc'], ['trp'], ['rhm'], ['n:vFJ3169'], ['n:dFJ3169']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'T5 transvers çıkıntısının (TP) arkasında erektör spina kasları (iliokostalis, longissimus, spinalis) uzanır; üstlerinde rhomboid majör ve trapez vardır. Spinal sinir foramenden çıkınca dorsal dal arkaya, ventral dal (interkostal sinir) kaburganın alt kenarına gider.',
+        'Behind the T5 transverse process (TP) lie the erector spinae muscles (iliocostalis, longissimus, spinalis), covered by rhomboid major and trapezius. After the foramen the spinal nerve gives a dorsal ramus backwards and a ventral ramus (intercostal nerve) along the lower border of the rib.'],
+      ['İğne', 'Needle', 'Prob parasagital, orta hattın yaklaşık 3 cm lateralinde. İğne kraniyalden kaudale düzlem içi ilerler; trapez, rhomboid ve erektör spinayı geçip TP\'nin arka yüzüne değer.',
+        'Probe parasagittal, about 3 cm from the midline. The needle advances cranial to caudal in plane, through trapezius, rhomboid and erector spinae, to touch the back of the TP.'],
+      ['LA yayılımı', 'LA spread', 'LA erektör spina ile TP arasında kraniokaudal yayılır; dorsal dalları ve kısmen ventral dalları etkiler. Yayılımın paravertebral alana ulaşması değişkendir.',
+        'LA spreads craniocaudally between erector spinae and the TP, reaching the dorsal rami and in part the ventral rami. How much reaches the paravertebral space varies.']
+    ],
+    note: ['Sinir yolları, iğne ve LA bu modelin T5–T6 vertebra ve kaburga ölçülerine göre çizilmiş şematik eklemelerdir.',
+      'Nerve paths, needle and LA are schematic additions placed on this model\'s T5–T6 vertebra and rib landmarks.']
+  },
+  tap: {
+    title: ['Gerçekçi 3B anatomi: lateral TAP bloğu (sağ)', 'Realistic 3D anatomy: lateral TAP block (right)'],
+    cam: [-0.2, 0.04, 0.1], dist: 0.34,
+    cut: { n: [0, -1, 0], d: 0.0, tr: 'Transvers kesit (USG düzlemi)', en: 'Transverse section (ultrasound plane)' },
+    labels: [['eo'], ['io'], ['ta'], ['hip'], ['r11'], ['n:t10'], ['n:t12'], ['n:ih']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'Karın yan duvarı üç kas tabakasıdır: dış oblik, iç oblik ve transversus abdominis. T10–L1 sinirleri iç oblik ile transversus abdominis arasındaki düzlemde (TAP) öne doğru ilerler.',
+        'The lateral abdominal wall has three muscle layers: external oblique, internal oblique and transversus abdominis. The T10–L1 nerves run forward in the plane between internal oblique and transversus abdominis (the TAP).'],
+      ['İğne', 'Needle', 'Prob midaksiller hatta, kosta kenarı ile iliak krest arasında transvers. İğne önden (medialden) düzlem içi ilerler, dış ve iç obliği geçer.',
+        'Probe transverse on the mid-axillary line between the costal margin and the iliac crest. The needle advances in plane from the front (medial), through external and internal oblique.'],
+      ['LA yayılımı', 'LA spread', 'LA iç oblik ile transversus abdominis arasında mercek biçiminde yayılır ve bu düzlemdeki sinirleri kaplar. Lateral yaklaşım çoğunlukla T10–T12\'yi kapsar.',
+        'LA spreads as a lens between internal oblique and transversus abdominis and bathes the nerves in this plane. The lateral approach mostly covers T10–T12.']
+    ],
+    note: ['BodyParts3D iç oblik ve transversus abdominis içermez: bu iki kas, modelin dış oblik kasının iç yüzeyinden türetilmiş şematik tabakalardır. Sinirler, iğne ve LA da şematiktir.',
+      'BodyParts3D has no internal oblique or transversus abdominis: these two are schematic layers derived from the inner surface of the model\'s external oblique. Nerves, needle and LA are schematic too.']
+  },
+  acb: {
+    title: ['Gerçekçi 3B anatomi: adduktor kanal bloğu (sağ uyluk)', 'Realistic 3D anatomy: adductor canal block (right thigh)'],
+    cam: [0.13, 0.05, 0.16], dist: 0.46,
+    cut: { n: [0, -1, 0], d: 0.0, tr: 'Uyluk ortası kesiti (USG düzlemi)', en: 'Mid-thigh section (ultrasound plane)' },
+    labels: [['srt'], ['fa'], ['fv'], ['vm'], ['al'], ['fem'], ['n:sn'], ['n:nvm']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'Adduktor kanal uyluk ortasında sartoriusun altındadır: lateralde vastus medialis, medialde ve arkada adduktor longus ve magnus. İçinde femoral arter ve ven, safen sinir ve vastus medialis siniri bulunur.',
+        'The adductor canal lies under sartorius at mid-thigh, with vastus medialis laterally and adductor longus and magnus medially and behind. It holds the femoral artery and vein, the saphenous nerve and the nerve to vastus medialis.'],
+      ['İğne', 'Needle', 'Prob uyluk ortasında transvers. İğne anterolateralden düzlem içi, sartoriusun altına ve femoral arterin lateraline ilerler.',
+        'Probe transverse at mid-thigh. The needle advances in plane from anterolateral, under sartorius to the lateral side of the femoral artery.'],
+      ['LA yayılımı', 'LA spread', 'LA sartorius altında femoral arteri çevreler ve kanal boyunca yayılır; safen siniri ve vastus medialis sinirini kapsar.',
+        'LA surrounds the femoral artery under sartorius and spreads along the canal, covering the saphenous nerve and the nerve to vastus medialis.']
+    ],
+    note: ['Safen sinir, vastus medialis siniri, iğne ve LA bu modelin femoral arter hattına göre çizilmiş şematik eklemelerdir.',
+      'Saphenous nerve, nerve to vastus medialis, needle and LA are schematic additions placed along this model\'s femoral artery.']
+  }
+};
+
+var CSS = '#agr{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:#0d161a;color:#E5EEF0;font-family:var(--font-body,system-ui)}' +
+  '#agr .ag-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #22343b}' +
+  '#agr .ag-h h2{margin:0;font:600 15px var(--font-head,system-ui);flex:1}' +
+  /* tıp atlası görünümü: kâğıt zemin, mürekkep kontur, serif etiketler ve kılavuz çizgileri (atlas-style.js ile ortak) */
+  '#agr.atl{background:#f5efe2;color:#1d1410}#agr.atl .ag-h,#agr.atl .ag-b{border-color:#d9cdb5}' +
+  '#agr.atl .ag-x,#agr.atl .ag-r button{background:#fffaf0;border-color:#cbbd9f;color:#1d1410}' +
+  '#agr.atl .ag-r button[aria-pressed="true"]{background:#2a1c14;color:#f5efe2;border-color:#2a1c14}' +
+  '#agr.atl .ag-r b,#agr.atl .ag-s{color:#6b5a48}#agr.atl .ag-i{background:#fffaf0;border-color:#cbbd9f;color:#1d1410}' +
+  '#agr.atl .ag-h h2{font-family:Georgia,"Times New Roman",serif}' +
+  '#agr .ag-v.atl-on .ag-l{background:none;border:0;border-radius:0;padding:0 2px;color:#1d1410!important;font:600 12.5px/16px Georgia,"Times New Roman",serif;text-shadow:0 0 3px #f5efe2,0 0 3px #f5efe2,0 0 2px #f5efe2}' +
+  '#agr .ag-v.atl-on .ag-l::after{display:none}#agr .ag-v.atl-on .ag-l.nv{color:#5a4600!important}#agr .ag-v.atl-on .ag-l.v{color:#7a1010!important}' +
+  '#agr .ag-x{min-width:44px;min-height:40px;border-radius:20px;border:1px solid #2c444c;background:#15242b;color:inherit;font-size:15px;cursor:pointer}' +
+  '#agr .ag-v{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}' +
+  '#agr canvas{display:block;width:100%;height:100%;cursor:grab}' +
+  '#agr .ag-l{position:absolute;left:0;top:0;pointer-events:none;font:600 11.5px var(--font-body,system-ui);white-space:nowrap;padding:2px 7px;border-radius:9px;background:rgba(9,16,19,.78);border:1px solid rgba(255,255,255,.18);transform:translate(-50%,-140%);transition:opacity .2s}' +
+  '#agr .ag-l::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:9px;background:rgba(255,255,255,.45)}' +
+  '#agr .ag-b{padding:8px 12px 10px;border-top:1px solid #22343b;display:flex;flex-direction:column;gap:7px}' +
+  '#agr .ag-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
+  '#agr .ag-r b{font:600 11px var(--font-body,system-ui);color:#9AADB4;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}' +
+  '#agr .ag-r button{min-height:34px;padding:0 12px;border-radius:17px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:500 13px var(--font-body,system-ui);cursor:pointer}' +
+  '#agr .ag-r button[aria-pressed="true"]{background:#4FC1D4;color:#06222A;border-color:#4FC1D4}' +
+  '#agr .ag-t{margin:0;font:14px/1.45 var(--font-body,system-ui);min-height:2.9em}' +
+  '#agr .ag-i{position:absolute;left:12px;top:10px;font:600 13px var(--font-body,system-ui);background:rgba(9,16,19,.85);border:1px solid #2c444c;border-radius:10px;padding:6px 10px;max-width:70%;pointer-events:none}' +
+  '#agr .ag-i:empty{display:none}' +
+  '#agr .ag-s{margin:0;font-size:11.5px;color:#9AADB4}#agr .ag-s a{color:inherit}' +
+  '#agr .ag-load{position:absolute;inset:0;display:grid;place-items:center;color:#9AADB4;font-size:14px}';
+
+var S = null;
+
+export function open(key, source) {
+  var R = REG[key]; if (!R) return Promise.reject(new Error('bölge yok'));
+  close();
+  if (!document.getElementById('agr-css')) { var st = document.createElement('style'); st.id = 'agr-css'; st.textContent = CSS + ATLAS_CSS; document.head.appendChild(st); }
+  var ov = document.createElement('div'); ov.id = 'agr'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'agr-t');
+  ov.innerHTML = '<div class="ag-h"><h2 id="agr-t">' + esc(w(R.title[0], R.title[1])) + '</h2><button type="button" class="ag-x" aria-label="' + w('Kapat', 'Close') + '">✕</button></div>' +
+    '<div class="ag-v"><canvas aria-label="' + esc(w(R.title[0], R.title[1])) + '"></canvas><div class="ag-i" aria-live="polite"></div><div class="ag-load">' + w('Model yükleniyor…', 'Loading model…') + '</div></div>' +
+    '<div class="ag-b"><div class="ag-r"><b>' + w('Katmanlar', 'Layers') + '</b>' + GROUPS.map(function (g) { return '<button type="button" data-g="' + g[0] + '" aria-pressed="true">' + w(g[1], g[2]) + '</button>'; }).join('') +
+    '<button type="button" data-c="cut" aria-pressed="false">' + esc(w(R.cut.tr, R.cut.en)) + '</button>' +
+    '<button type="button" data-c="atl" aria-pressed="false">' + w('Atlas görünümü', 'Atlas style') + '</button>' +
+    '<button type="button" data-c="lab" aria-pressed="true">' + w('Etiketler', 'Labels') + '</button>' +
+    '<button type="button" data-c="rot" aria-pressed="false">' + w('Döndür', 'Rotate') + '</button></div>' +
+    '<div class="ag-r"><b>' + w('Adımlar', 'Steps') + '</b>' + R.steps.map(function (s, i) { return '<button type="button" data-s="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + (i + 1) + '. ' + w(s[0], s[1]) + '</button>'; }).join('') + '</div>' +
+    '<p class="ag-t"></p>' +
+    '<p class="ag-s">' + w('Kemik, kas ve damarlar: BodyParts3D, © DBCLS, ', 'Bones, muscles and vessels: BodyParts3D, © DBCLS, ') +
+    '<a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>' +
+    w(', sadeleştirildi. ', ', simplified. ') + esc(w(R.note[0], R.note[1])) + w(' Döndürmek için sürükleyin, yakınlaştırmak için kaydırın; bir yapıya dokunursanız adı görünür.', ' Drag to rotate, scroll to zoom; tap a structure to see its name.') + '</p></div>';
+  document.body.appendChild(ov);
+  var prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+  S = { ov: ov, R: R, source: source, prevOverflow: prevOverflow, groups: {}, meshes: [], labels: [], step: 0, raf: 0 };
+  ov.querySelector('.ag-x').onclick = close;
+  S.onkey = function (e) { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', S.onkey);
+  ov.querySelector('.ag-x').focus();
+  return Promise.all([fetch('anat/' + key + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('anat/' + key + '.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })])
+    .then(function (a) { build(a[0], a[1]); })
+    .catch(function (e) { close(); throw e; });
+}
+
+export function close() {
+  if (!S) return; cancelAnimationFrame(S.raf); document.removeEventListener('keydown', S.onkey);
+  if (S.ro) S.ro.disconnect();
+  if (S.renderer) { S.renderer.dispose(); S.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  S.ov.remove(); document.body.style.overflow = S.prevOverflow;
+  var src = S.source; S = null; if (src && src.isConnected) src.focus();
+}
+
+function mm(p, c) { return new THREE.Vector3((p[0] - c[0]) / 1000, (p[2] - c[2]) / 1000, -(p[1] - c[1]) / 1000); }
+
+function material(kind, opts) {
+  var d = MAT[kind], o = Object.assign({ color: d.c, roughness: d.r, metalness: d.m, clearcoat: d.cc || 0, clearcoatRoughness: 0.5, side: THREE.DoubleSide }, opts || {});
+  if (d.sh) { o.sheen = d.sh; o.sheenColor = new THREE.Color(0xffd0c8); o.sheenRoughness = 0.6; }
+  if (d.em) o.emissive = new THREE.Color(d.em);
+  return new THREE.MeshPhysicalMaterial(o);
+}
+
+function build(J, buf) {
+  var R = S.R, ov = S.ov, view = ov.querySelector('.ag-v'), canvas = ov.querySelector('canvas');
+  ov.querySelector('.ag-load').remove();
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, stencil: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.localClippingEnabled = true;
+  renderer.setClearColor(0x0d161a);
+  var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 0.005, 5);
+  S.renderer = renderer; S.scene = scene; S.cam = cam;
+
+  /* ışık: yumuşak ortam + ana ışık + arka kenar ışığı (atlas fotoğrafı görünümü) */
+  scene.add(new THREE.HemisphereLight(0xfff4ea, 0x283238, 0.9));
+  var key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-0.6, 0.9, 0.8); scene.add(key);
+  var fill = new THREE.DirectionalLight(0xcfe6ff, 0.6); fill.position.set(0.8, 0.2, 0.6); scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(0.2, 0.4, -1); scene.add(rim);
+
+  var c = J.c, root = new THREE.Group(); scene.add(root);
+  var XX = J.x || {};
+  S.cut = new THREE.Plane(new THREE.Vector3().fromArray(R.cut.n), R.cut.d);
+  GROUPS.forEach(function (g) { var gr = new THREE.Group(); gr.name = g[0]; S.groups[g[0]] = gr; root.add(gr); });
+  var byId = {};
+  J.parts.forEach(function (p) {
+    var q = new Int16Array(buf, p.vo, p.vc * 3), pos = new Float32Array(p.vc * 3);
+    for (var k = 0; k < q.length; k++) { var a = k % 3; pos[k] = J.lo[a] + ((q[k] + 32767) / 65534) * J.span[a]; }
+    var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+    var kind = p.g === 'ves' ? (VEN[p.id] || /^(fv|gsv)$/.test(p.id) ? 'ven' : 'art') : p.g === 'blk' ? 'la' : p.g;
+    var op = p.g === 'sm' ? { transparent: true, opacity: 0.35, depthWrite: false } : p.g === 'blk' ? { transparent: true, opacity: 0.55, depthWrite: false } : p.s ? { transparent: true, opacity: 0.82 } : null;
+    if (p.g === 'blk') { g.computeBoundingBox(); var ctr = g.boundingBox.getCenter(new THREE.Vector3()); g.translate(-ctr.x, -ctr.y, -ctr.z); }
+    var m = new THREE.Mesh(g, material(kind, op)); m.userData = { id: p.id, name: p.n, kind: kind }; if (p.g === 'sm' || p.g === 'blk') m.renderOrder = 2;
+    if (p.g === 'blk') m.position.copy(ctr);
+    S.groups[p.g].add(m); S.meshes.push(m); byId[p.id] = m;
+  });
+  /* sinirler */
+  var NV = R.nerves ? R.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2], n[3].map(function (p) { return mm(p, c); })]; }) : (XX.nerves || []).map(function (n) { return [n[0], n[1], n[2], n[3].map(function (p) { return new THREE.Vector3().fromArray(p); })]; });
+  NV.forEach(function (n) {
+    var pts = n[3];
+    var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, n[1], 12, false);
+    var m = new THREE.Mesh(tg, material('nv')); m.userData = { id: 'n:' + n[0], name: n[2], kind: 'nv', mid: pts[Math.floor(pts.length / 2)] };
+    S.groups.nv.add(m); S.meshes.push(m); byId['n:' + n[0]] = m;
+    [pts[0], pts[pts.length - 1]].forEach(function (e) { var s = new THREE.Mesh(new THREE.SphereGeometry(n[1], 12, 8), m.material); s.position.copy(e); S.groups.nv.add(s); });
+  });
+  /* iğne + LA */
+  var nf = R.needle ? mm(R.needle.from, c) : new THREE.Vector3().fromArray(XX.needle.from), nt = R.needle ? mm(R.needle.tip, c) : new THREE.Vector3().fromArray(XX.needle.tip), dir = nt.clone().sub(nf), len = dir.length();
+  var ng = new THREE.CylinderGeometry(0.00055, 0.00055, 1, 10); ng.translate(0, 0.5, 0); ng.rotateX(Math.PI / 2);
+  var needle = new THREE.Mesh(ng, new THREE.MeshPhysicalMaterial({ color: 0xd8dde2, metalness: 1, roughness: 0.22 }));
+  needle.position.copy(nf); needle.lookAt(nt); needle.userData = { id: 'needle', name: ['İğne (düzlem içi)', 'Needle (in plane)'], kind: 'blk', len: len };
+  var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0016, 0.012, 16), new THREE.MeshPhysicalMaterial({ color: 0x2f7fd6, roughness: 0.4 }));
+  hub.geometry.rotateX(Math.PI / 2); hub.position.copy(nf).addScaledVector(dir.clone().normalize(), -0.006); hub.lookAt(nt);
+  var la, LAD = R.la || XX.la;
+  if (LAD.mesh) { la = byId[LAD.mesh]; la.userData.kind = 'blk'; la.userData.r = [1, 1, 1]; }
+  else {
+    la = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshPhysicalMaterial({ color: MAT.la.c, transparent: true, opacity: 0.42, roughness: 0.15, transmission: 0, depthWrite: false }));
+    la.position.copy(R.la ? mm(R.la.at, c) : new THREE.Vector3().fromArray(LAD.at)); la.userData = { id: 'la', name: ['Lokal anestezik (temsilî)', 'Local anaesthetic (illustrative)'], kind: 'blk', r: R.la ? R.la.r.map(function (v) { return v / 1000; }) : LAD.r };
+    S.groups.blk.add(la); S.meshes.push(la);
+  }
+  S.groups.blk.add(needle, hub); S.meshes.push(needle); S.needle = needle; S.hub = hub; S.la = la;
+
+  /* etiketler */
+  R.labels.forEach(function (l) {
+    var m = byId[l[0]]; if (!m) return;
+    var el = document.createElement('div'); el.className = 'ag-l'; el.textContent = w(m.userData.name[0], m.userData.name[1]);
+    var col = { bone: '#EDE3C4', dm: '#F0A39B', sm: '#F0A39B', art: '#FF8A80', ven: '#8DB2FF', nv: '#F2C744' }[m.userData.kind] || '#fff'; el.style.color = col; if (m.userData.kind === 'nv') el.classList.add('nv'); if (m.userData.kind === 'art' || m.userData.kind === 'ven') el.classList.add('v');
+    view.appendChild(el);
+    var anchor;
+    if (m.userData.mid) anchor = m.userData.mid.clone();
+    else { m.geometry.computeBoundingBox(); anchor = m.geometry.boundingBox.getCenter(new THREE.Vector3()); }
+    /* kas/kemik: etiket, yapının C6 düzeyine yakın yüzey noktasında */
+    if (!m.userData.mid && R.level) { var pa = m.geometry.attributes.position, best = null, bd = 1e9, lv = (R.level - c[2]) / 1000; for (var i = 0; i < pa.count; i += 3) { var x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i); var dd = Math.abs(y - lv) * 2 + Math.abs(y - anchor.y) * 0.3 - z * 0.6 + x * 0.6; if (dd < bd) { bd = dd; best = new THREE.Vector3(x, y, z); } } if (best) anchor = best; }
+    else if (!m.userData.mid) { /* odak (iğne ucu) yakınında, kameraya bakan yüzey noktası */ var pb = m.geometry.attributes.position, cd = new THREE.Vector3().fromArray(R.cam).normalize(), bb = null, bs = 1e9, q = new THREE.Vector3(); for (var j = 0; j < pb.count; j += 2) { q.set(pb.getX(j), pb.getY(j), pb.getZ(j)).add(m.position); var sc = q.distanceTo(nt) - 0.5 * q.clone().sub(nt).dot(cd); if (sc < bs) { bs = sc; bb = q.clone(); } } if (bb) anchor = bb; }
+    S.labels.push({ el: el, p: anchor, m: m });
+  });
+
+  /* kamera ve yörünge */
+  var target = R.target ? mm(R.target, c) : nt.clone(), sph = new THREE.Spherical().setFromVector3(new THREE.Vector3().fromArray(R.cam)); sph.radius = R.dist;
+  S.target = target; S.sph = sph;
+  function place() { cam.position.copy(target).add(new THREE.Vector3().setFromSpherical(sph)); cam.lookAt(target); }
+  place();
+  var drag = null, pts = {}, moved = 0;
+  canvas.addEventListener('pointerdown', function (e) { canvas.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY]; drag = [e.clientX, e.clientY]; moved = 0; S.auto = false; setBtn('rot', false); canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return; var ids = Object.keys(pts);
+    if (ids.length === 2) { var o = ids.map(function (k) { return pts[k]; }); var d0 = Math.hypot(o[0][0] - o[1][0], o[0][1] - o[1][1]); pts[e.pointerId] = [e.clientX, e.clientY]; o = ids.map(function (k) { return pts[k]; }); var d1 = Math.hypot(o[0][0] - o[1][0], o[0][1] - o[1][1]); zoom(d0 / Math.max(1, d1)); moved += 10; return; }
+    var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag = [e.clientX, e.clientY]; pts[e.pointerId] = drag; moved += Math.abs(dx) + Math.abs(dy);
+    sph.theta -= dx * 0.008; sph.phi = Math.max(0.15, Math.min(Math.PI - 0.15, sph.phi - dy * 0.008)); place();
+  });
+  function up(e) { delete pts[e.pointerId]; canvas.style.cursor = 'grab'; if (moved < 5 && e.type === 'pointerup') pick(e); }
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  function zoom(f) { sph.radius = Math.max(0.06, Math.min(0.6, sph.radius * f)); place(); }
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+
+  /* Kesit kapakları: modeller yalnız yüzeyden oluştuğu için kesilince içi boş görünür. Her kapalı yapı için
+     stencil tamponunda tek/çift sayım (Invert) yapılır; kesit düzlemindeki nokta yapının içindeyse sayı tektir ve
+     o noktaya yapının kesit renginde opak bir düzlem çizilir, ardından stencil sıfırlanır. Sarım yönünden bağımsızdır. */
+  var CAPC = { bone: 0xD9CBA6, dm: 0x8E2F2A, sm: 0x9E3B33, art: 0xB01E26, ven: 0x2F4E8C };
+  function makeCaps() {
+    S.caps = []; var big = new THREE.PlaneGeometry(1.2, 1.2), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), S.cut.normal.clone().negate()), at = S.cut.coplanarPoint(new THREE.Vector3()), ord = 20;
+    S.meshes.forEach(function (m) {
+      var col = CAPC[m.userData.kind]; if (col == null) return;
+      var sm = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, colorWrite: false, depthWrite: false, depthTest: false, clippingPlanes: [S.cut],
+        stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.InvertStencilOp, stencilZFail: THREE.InvertStencilOp, stencilFail: THREE.InvertStencilOp });
+      var st = new THREE.Mesh(m.geometry, sm); st.renderOrder = ord++; st.position.copy(m.position); st.raycast = function () {};
+      var shade = new THREE.Color(col); if (m.userData.kind === 'dm' || m.userData.kind === 'sm') shade.offsetHSL(((ord * 7) % 5 - 2) * 0.008, 0, ((ord * 3) % 7 - 3) * 0.035);
+      var cm = new THREE.MeshStandardMaterial({ color: shade, roughness: 0.85, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+        stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ZeroStencilOp, stencilZFail: THREE.ZeroStencilOp, stencilZPass: THREE.ZeroStencilOp });
+      var cap = new THREE.Mesh(big, cm); cap.renderOrder = ord++; cap.position.copy(at); cap.quaternion.copy(q); cap.raycast = function () {};
+      m.parent.add(st, cap); S.caps.push(st, cap);
+    });
+  }
+
+  /* ---- Tıp atlası görünümü ----
+     Kas: ana eksen boyunca ince lif çizgileri (her kasın köşe dağılımından bulunan ana eksen, PCA).
+     Kemik: hafif noktalama (gravür dokusu). Kapalı her yapıya ters yüz kabukla mürekkep kontur.
+     Işık, zemin ve kılavuzlu etiketler atlas-style.js'den gelir; böylece diğer 3B atlas pencereleriyle aynı görünür. */
+  var INK = 0x2a1c14;
+  function texture(m) {
+    var kind = m.userData.kind, mode = kind === 'dm' || kind === 'sm' ? 1 : kind === 'bone' ? 2 : 0; if (!mode) return;
+    var pa = m.geometry.attributes.position, n = pa.count, c = new THREE.Vector3(), q = new THREE.Vector3(), i;
+    for (i = 0; i < n; i++) c.add(q.fromBufferAttribute(pa, i)); c.divideScalar(n);
+    var C = [0, 0, 0, 0, 0, 0];
+    for (i = 0; i < n; i++) { q.fromBufferAttribute(pa, i).sub(c); C[0] += q.x * q.x; C[1] += q.x * q.y; C[2] += q.x * q.z; C[3] += q.y * q.y; C[4] += q.y * q.z; C[5] += q.z * q.z; }
+    var a = new THREE.Vector3(0.3, 1, 0.2).normalize();
+    for (i = 0; i < 16; i++) a.set(C[0] * a.x + C[1] * a.y + C[2] * a.z, C[1] * a.x + C[3] * a.y + C[4] * a.z, C[2] * a.x + C[4] * a.y + C[5] * a.z).normalize();
+    var b = new THREE.Vector3().crossVectors(a, Math.abs(a.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0)).normalize(), d = new THREE.Vector3().crossVectors(a, b);
+    var U = { uFa: { value: a }, uFb: { value: b }, uFc: { value: d }, uFib: { value: 0 }, uMode: { value: mode } };
+    m.userData.fib = U;
+    m.material.onBeforeCompile = function (sh) {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFp = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFp;\nuniform vec3 uFa, uFb, uFc;\nuniform float uFib, uMode;\nfloat bnHash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }')
+        .replace('#include <color_fragment>', '#include <color_fragment>\nif (uFib > 0.5) {\n  if (uMode < 1.5) {\n    float u = dot(vFp, uFb) * 5600.0 + 1.3 * sin(dot(vFp, uFa) * 700.0 + dot(vFp, uFc) * 900.0);\n    float v = dot(vFp, uFc) * 4100.0 + 0.9 * sin(dot(vFp, uFa) * 520.0);\n    float s = 0.55 * (0.5 + 0.5 * sin(u)) + 0.45 * (0.5 + 0.5 * sin(v + 1.7));\n    diffuseColor.rgb *= mix(0.62, 1.18, s * s);\n  } else {\n    float h = bnHash(floor(vFp * 2600.0));\n    diffuseColor.rgb *= 0.9 + 0.12 * h;\n  }\n}');
+    };
+    m.material.customProgramCacheKey = function () { return 'bnfib'; };
+    m.material.needsUpdate = true;
+  }
+  function inkAll() {
+    var list = [];
+    S.meshes.forEach(function (m) {
+      var k = m.userData.kind; if (k === 'blk' || k === 'la' || m.material.transparent) return;
+      var tube = m.geometry.type === 'TubeGeometry', wd = tube ? 0.00045 : k === 'bone' ? 0.0006 : 0.0007, sm = m.material;
+      var mat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide, transparent: !!sm.transparent, opacity: sm.transparent ? Math.min(1, sm.opacity + 0.1) : 1, depthWrite: !sm.transparent });
+      mat.onBeforeCompile = function (sh) { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * ' + wd.toFixed(5) + ';'); };
+      mat.customProgramCacheKey = function () { return 'bnhull' + wd; };
+      var h = new THREE.Mesh(m.geometry, mat); h.renderOrder = m.renderOrder; h.userData.atl = 1; h.raycast = function () {}; h.visible = false;
+      m.add(h); m.userData.hull = h; list.push(h);
+    });
+    return list;
+  }
+  function syncClip() { S.meshes.forEach(function (m) { var h = m.userData.hull; if (h) { h.material.clippingPlanes = m.material.clippingPlanes; h.material.needsUpdate = true; } }); }
+  S.meshes.forEach(texture);
+  function setLook(on) {
+    if (!S.atlInk) S.atlInk = inkAll();
+    setAtlasLook(S, renderer, scene, root, view, on);
+    if (!on) scene.background = new THREE.Color(0x0d161a);
+    S.meshes.forEach(function (m) {
+      if (m.userData.fib) m.userData.fib.uFib.value = on ? 1 : 0;
+      var mt = m.material; if (!mt.color) return; if (!m.userData.c0) m.userData.c0 = { c: mt.color.clone(), o: mt.opacity };
+      mt.color.copy(m.userData.c0.c); if (on && (m.userData.kind === 'dm' || m.userData.kind === 'sm')) mt.color.offsetHSL(0, 0.04, 0.07);
+      /* yüzeyel kaslar atlasta daha soluk ve açık: altındaki yapılar gölgelenmeden görünsün */
+      if (m.userData.kind === 'sm' && mt.transparent) { mt.opacity = on ? 0.22 : m.userData.c0.o; if (on) mt.color.offsetHSL(0, -0.1, 0.12); }
+    });
+    ov.classList.toggle('atl', !!on); setBtn('atl', on);
+    if (!on) S.labels.forEach(function (L) { L.el.style.transform = ''; });
+  }
+
+  var ray = new THREE.Raycaster(), info = ov.querySelector('.ag-i'), sel = null;
+  function pick(e) {
+    var r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
+    var vis = S.meshes.filter(function (m) { return m.visible && m.parent.visible; });
+    var hits = ray.intersectObjects(vis, false).filter(function (h) { return !S.cutOn || S.cut.distanceToPoint(h.point) >= 0; });
+    if (sel) { sel.material.emissive.setHex(sel.userData.kind === 'nv' ? 0x3a2a00 : 0); sel = null; }
+    if (!hits.length) { info.textContent = ''; return; }
+    sel = hits[0].object; sel.material.emissive.setHex(0x2a5560); info.textContent = w(sel.userData.name[0], sel.userData.name[1]);
+  }
+
+  /* düğmeler */
+  function setBtn(c2, on) { var b = ov.querySelector('[data-c="' + c2 + '"]'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  ov.querySelector('.ag-b').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.g) { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); S.groups[b.dataset.g].visible = on; }
+    else if (b.dataset.c === 'cut') { S.cutOn = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', S.cutOn); S.meshes.forEach(function (m) { m.material.clippingPlanes = S.cutOn && m.userData.kind !== 'blk' ? [S.cut] : null; m.material.needsUpdate = true; }); if (S.cutOn && !S.caps) makeCaps(); (S.caps || []).forEach(function (o) { o.visible = S.cutOn; }); syncClip(); if (S.cutOn) { var cdir = S.cut.normal.clone().negate().addScaledVector(new THREE.Vector3().fromArray(R.cam).normalize(), 0.45).normalize(); var rr = sph.radius; sph.setFromVector3(cdir); sph.radius = rr; sph.phi = Math.max(0.15, Math.min(Math.PI - 0.15, sph.phi)); place(); } }
+    else if (b.dataset.c === 'atl') { var ao = !S.atl; setLook(ao); saveAtlasPref(ao); }
+    else if (b.dataset.c === 'lab') { S.labOn = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', S.labOn); }
+    else if (b.dataset.c === 'rot') { S.auto = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', S.auto); }
+    else if (b.dataset.s) step(+b.dataset.s);
+  });
+  S.labOn = true;
+  setLook(atlasPref());
+
+  function step(i) {
+    S.step = i; S.t0 = performance.now();
+    ov.querySelectorAll('[data-s]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.s === i ? 'true' : 'false'); });
+    var s = R.steps[i]; ov.querySelector('.ag-t').innerHTML = '<b>' + esc(w(s[0], s[1])) + ':</b> ' + esc(w(s[2], s[3]));
+  }
+  step(0);
+
+  function resize() { var r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / Math.max(1, r.height); cam.updateProjectionMatrix(); }
+  S.ro = new ResizeObserver(resize); S.ro.observe(view); resize();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, v = new THREE.Vector3();
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function loop(now) {
+    S.raf = requestAnimationFrame(loop);
+    var t = reduce ? 1 : (now - (S.t0 || now)) / 2200;
+    /* iğne ilerlemesi ve LA büyümesi adımlara göre */
+    var nl = S.step === 0 ? 0 : (S.step === 1 ? ease(t) : 1);
+    needle.visible = hub.visible = nl > 0.001; needle.scale.set(1, 1, Math.max(0.001, nl * needle.userData.len));
+    var lg = S.step === 2 ? ease(t) : 0; la.visible = lg > 0.001; la.scale.set(la.userData.r[0] * lg, la.userData.r[1] * lg, la.userData.r[2] * lg);
+    if (S.auto) { sph.theta += 0.004; place(); }
+    renderer.render(scene, cam);
+    var r = canvas.getBoundingClientRect();
+    var items = [];
+    S.labels.forEach(function (L) {
+      var show = S.labOn && L.m.visible && L.m.parent.visible && !(S.cutOn && S.cut.distanceToPoint(L.p) < 0);
+      v.copy(L.p).project(cam); if (v.z > 1) show = false;
+      L.el.style.opacity = show ? 1 : 0;
+      var sx = (v.x + 1) / 2 * r.width, sy = (1 - v.y) / 2 * r.height;
+      if (show && S.atl) items.push({ x: sx, y: sy, d: L.el, o: L });
+      else if (show) L.el.style.transform = 'translate(' + sx + 'px,' + sy + 'px) translate(-50%,-140%)';
+    });
+    if (S.atl) leaderLayout(S, items, r.width, r.height);
+  }
+  S.raf = requestAnimationFrame(loop);
+}
