@@ -513,3 +513,10 @@ Kullanıcı isteği: 3B görselleri klasik tıp atlası görünümüne taşımak
 - v99 (kullanıcı onayı 2026-12-13): blok pencereleri (anat3d.js; deri, LA, etki alanı ve saydam katmanlar kontursuz, etiketler yerinde ama kutusuz), gövde duvarı atlası (atlas3d.js) ve ekstremite atlası (atlas-limb.js; etiketler yan sütunda). PIP yakın görünüm koyu zeminde kalır.
 
 - v100 (2026-12-13): Blok penceresinde "Atlas katmanları" ile sonradan yüklenen derin katmanlar da konturlanır (`inkAdd` in atlas-style.js); prob yakın görünümü (PIP) atlas açıkken kâğıt zeminle çizilir, çerçeve kahverengi. LA yayılımları konturlanmaz.
+
+## 2026-12-18 · Kostoklaviküler: deriye dik prob, prob kesiti yakın görünümü, geniş LA (önizleme, siteye çıkmadı)
+- Kullanıcı kararı (2026-12-14): Z-Anatomy bırakıldı, kendi modelimiz gerçekçileştirilecek. Ana ilke: prob konumu, vücuda açısı ve LA yayılımı literatüre göre en doğru gösterilir; model bir araçtır.
+- ccb `y` 1,425 → 1,427: prob sapı deriye tam dik (tg'ye eğim 4,6° → 0,0°), klavikulaya paralel (`ax: 'tr'`), klavikulanın alt kenarının ~1,2 cm altında. Kesit düzleminde (lateral +, derinlik): LC (7,5; 20,0), MC (6,4; 30,2), PC (15,8; 25,5), arter (−1,8; 32,5), ven (−17,3; 23,5) mm; Sala-Blanch 2016 dizilimi. Damar ve kordlar düzlemi ~40° açıyla keser (kesitte oval).
+- Atlas ccb LA elipsoidi 10×7×9 → 13×10×12 mm: üç kordu birlikte sarar, arter duvarına kısmen uzanır.
+- Pleksus bloklarında (LAYK 'plexus') sağ üst yakın görünüm artık prob kesitidir: ortografik kamera tarama düzlemine dik bakar, 8 mm dilim dışı kırpılır (renderer.clippingPlanes), yüzeyel yukarıda, lateral sağda; pleksus katmanının gizli bir kopyası (çift yüzlü) yalnız bu çizimde görünür. Diğer bloklarda üstten görünüm sürer.
+- Denetim: `tools/igne-sinir-3b.mjs` 7/7 tamam.

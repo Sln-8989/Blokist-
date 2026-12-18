@@ -717,9 +717,9 @@ var BLK = {
   },
   ccb: {
     t: { tr: 'Kostoklaviküler blok – prob yerleşimi', en: 'Costoclavicular block – probe placement' },
-    pose: 'supine', armUp: -1, y: 1.425, th: -36, ax: 'tr', nd: -1, side: -1, peri: 1, tg: [-0.106, 1.427, 0.053], ent: 0.09, cam: [-0.5, 0.75, 0.6],
+    pose: 'supine', armUp: -1, y: 1.427, th: -36, ax: 'tr', nd: -1, side: -1, peri: 1, tg: [-0.106, 1.427, 0.053], ent: 0.09, cam: [-0.5, 0.75, 0.6],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta noktası', en: 'Mid-point of the clavicle' } }],
-    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula orta noktasının hemen altı belirlenir.', 'Lineer prob klavikulaya paralel, hafif kraniale yönlendirilir; aksiller arterin lateralinde üç kord bir küme olarak görülür.', 'İğne in-plane lateralden mediale; lokal anestezik (yaklaşık 20 mL) kord kümesinin ortasına verilir.'], en: ['Patient supine, arm abducted 90°.', 'Identify the area just below the mid-point of the clavicle.', 'Place a linear probe parallel to the clavicle, tilted slightly cranially; the three cords are seen as a cluster lateral to the axillary artery.', 'Needle in-plane lateral to medial; local anaesthetic (about 20 mL) is given into the centre of the cord cluster.'] },
+    steps: { tr: ['Hasta sırtüstü, kol 90° abdüksiyonda.', 'Klavikula orta noktasının hemen altı belirlenir.', 'Lineer prob klavikulaya paralel ve deriye dik konur (sap deriye 90°); aksiller arterin lateralinde üç kord bir küme olarak görülür: lateral kord en yüzeyelde, medial kord onun derininde, posterior kord en lateralde.', 'İğne in-plane lateralden mediale; lokal anestezik (yaklaşık 20 mL) kord kümesinin ortasına verilir.'], en: ['Patient supine, arm abducted 90°.', 'Identify the area just below the mid-point of the clavicle.', 'Place a linear probe parallel to the clavicle and perpendicular to the skin (handle at 90°); the three cords are seen as a cluster lateral to the axillary artery: the lateral cord most superficial, the medial cord deep to it and the posterior cord most lateral.', 'Needle in-plane lateral to medial; local anaesthetic (about 20 mL) is given into the centre of the cord cluster.'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.1, 1.0, -60, 180, 1], ['arm', 0.1, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1]]),
       d: { tr: 'Kostoklaviküler aralıkta kordlar aksiller arterin lateralinde, birbirine yakın ve tutarlı bir dizilimdedir; bu nedenle tek enjeksiyonla kol, önkol ve el (C5–T1) bloke olur. Kolun iç üst yüzü (T2) korunur.', en: 'In the costoclavicular space the cords lie clustered lateral to the axillary artery in a consistent arrangement, so a single injection blocks the arm, forearm and hand (C5–T1). The upper medial arm (T2) is spared.' },
       m: { tr: 'Motor etki: tüm kol.', en: 'Motor effect: the whole arm.' } },
@@ -1283,7 +1283,7 @@ function build(S) {
       function att2(g, m) { if (!g || !m) return null; g.position.copy(m.position); g.quaternion.copy(m.quaternion); g.scale.copy(m.scale); m.parent.add(g); return g; }
       /* Evreli 3B yayılım (YAYILIM-KURALLARI.md): blok açılınca kurulur, katmanlar kapalıyken de animasyonda eski LA diskinin yerine gösterilir */
       function sprSet(stages, attachFn) { if (!stages || S.spr) return; S.spr = stages.map(function (o) { var arr = attachFn(o); arr.forEach(function (g) { g.visible = false; }); return arr; }); S.sprPre = true; }
-      if (deepL) import('./atlas3d.js').then(function (mod) { if (LREG === 'abd' && !mod.evreSegs(S.key)) return; sprSet(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
+      if (deepL) import('./atlas3d.js').then(function (mod) { if (LREG === 'plexus') { var pg = mod.buildDeepLayers(LREG, armW); pg.visible = false; pg.traverse(function (o) { if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.side = THREE.DoubleSide; o.material.transparent = false; o.material.opacity = 1; } }); body.add(pg); S.pipG = pg; } if (LREG === 'abd' && !mod.evreSegs(S.key)) return; sprSet(mod.buildSpread(LREG, S.key, spec.side || 0, spec.y, armW), function (o) { body.add(o); return [o]; }); }).catch(function (e) { console.warn(e); });
       else import('./atlas-limb.js').then(function (mod) { var mU = segU(), mL = segL(); sprSet(mod.buildSpreadInBody(LREG, sdL, S.key, limbPt, segDef), function (o2) { return [att2(o2.up, mU), att2(o2.lo, mL)].filter(Boolean); }); }).catch(function (e) { console.warn(e); });
       btn(L === 'en' ? 'Atlas layers' : 'Atlas katmanları', function (b) {
         layOn = !layOn; b.setAttribute('aria-pressed', layOn ? 'true' : 'false'); mat.opacity = layOn ? 0.28 : 1; mat.depthWrite = !layOn; mat.needsUpdate = true;
@@ -1328,9 +1328,11 @@ function build(S) {
     if (on) { info.scrollTop = 0; srcBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   }, false);
   var cap = null, pipBox = null, cam2 = new THREE.PerspectiveCamera(40, 1, 0.01, 5);
+  /* Pleksus bloklarında yakın görünüm prob kesitidir (2026-12-18, Selin: prob açısı ve LA yayılımı kesitte de en doğru gösterilsin): ortografik kamera tarama düzlemine dik bakar, 8 mm'lik dilim dışı kırpılır; yüzeyel yukarıda, lateral sağda. */
+  var cam3 = new THREE.OrthographicCamera(-0.03, 0.03, 0.03, -0.03, 0.001, 1), clipA = new THREE.Plane(), clipB = new THREE.Plane();
   if (S.kind === 'b') {
     cap = document.createElement('div'); cap.className = 'a3d-cap'; cap.setAttribute('aria-live', 'polite'); cv.appendChild(cap);
-    pipBox = document.createElement('div'); pipBox.className = 'a3d-pip'; pipBox.innerHTML = '<span>' + (L === 'en' ? 'Top view · cranial ↑' : 'Üstten görünüm · kranial ↑') + '</span>'; cv.appendChild(pipBox);
+    pipBox = document.createElement('div'); pipBox.className = 'a3d-pip'; pipBox.innerHTML = '<span>' + (LAYK[S.key] === 'plexus' ? (L === 'en' ? 'Probe section · superficial ↑ · lateral →' : 'Prob kesiti · yüzeyel ↑ · lateral →') : (L === 'en' ? 'Top view · cranial ↑' : 'Üstten görünüm · kranial ↑')) + '</span>'; cv.appendChild(pipBox);
   }
 
   // yeniden boyutlandırma
@@ -1394,10 +1396,18 @@ function build(S) {
       pipBox.style.display = S.pip ? '' : 'none';
       if (S.pip) {
         var iw = Math.round(Math.min(w0, h0) * 0.42), hd = worldOf(V(0, 1.6, 0)).sub(worldOf(V(0, 1.0, 0))).normalize();
-        cam2.position.copy(S.pip.p).addScaledVector(S.pip.n, 0.3); cam2.up.copy(hd); cam2.lookAt(S.pip.p);
+        var secM = !!S.pipG, camP = cam2;
+        if (secM) { /* prob kesiti: a = tarama düzleminin normali; a × n lateral olacak şekilde işaret seçilir */
+          var nB = sp.n.clone().normalize(), aB = ax.clone().cross(nB).normalize(), latB = V(spec.side || -1, 0, 0); if (aB.clone().cross(nB).dot(latB) < 0) aB.negate();
+          var aW = aB.transformDirection(body.matrixWorld), nW = nB.clone().transformDirection(body.matrixWorld), cW = worldOf(sp.p.clone().addScaledVector(nB, -0.022));
+          cam3.position.copy(cW).addScaledVector(aW, -0.3); cam3.up.copy(nW); cam3.lookAt(cW); cam3.updateMatrixWorld();
+          var dA = aW.dot(cW); clipA.set(aW.clone(), -dA + 0.004); clipB.set(aW.clone().negate(), dA + 0.004); R.clippingPlanes = [clipA, clipB];
+          S.pipG.visible = !S.layOn; camP = cam3;
+        } else { cam2.position.copy(S.pip.p).addScaledVector(S.pip.n, 0.3); cam2.up.copy(hd); cam2.lookAt(S.pip.p); }
         probe.children[1].visible = probe.children[2].visible = false;
         R.setScissorTest(true); R.setViewport(w0 - iw - 8, h0 - iw - 8, iw, iw); R.setScissor(w0 - iw - 8, h0 - iw - 8, iw, iw);
-        R.setClearColor(S.atl ? 0xf5efe2 : 0x16242b, 1); R.clear(); R.render(scene, cam2); R.setClearColor(0x000000, 0); R.setScissorTest(false);
+        R.setClearColor(S.atl || secM ? 0xf5efe2 : 0x16242b, 1); R.clear(); R.render(scene, camP); R.setClearColor(0x000000, 0); R.setScissorTest(false);
+        if (secM) { R.clippingPlanes = []; S.pipG.visible = false; }
         probe.children[1].visible = probe.children[2].visible = true;
         pipBox.style.width = pipBox.style.height = iw + 'px';
       }
