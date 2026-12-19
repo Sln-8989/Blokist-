@@ -15,6 +15,25 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* karın duvarı, sağ: QL 1–3, rektus kılıfı ve ilioinguinal/iliohipogastrik blok ortak paketi */
+  kar: {
+    center: [-70, -110, 985],
+    parts: [
+      ['l2', 'FJ3159', 'bone', 1600, ['L2 vertebra', 'L2 vertebra']],
+      ['l3', 'FJ3162', 'bone', 1600, ['L3 vertebra', 'L3 vertebra']],
+      ['l4', 'FJ3165', 'bone', 1700, ['L4 vertebra', 'L4 vertebra']],
+      ['r11', 'FJ3331', 'bone', 1100, ['11. kaburga', '11th rib']],
+      ['r12', 'FJ3332', 'bone', 1000, ['12. kaburga', '12th rib']],
+      ['hip', 'FJ3152', 'bone', 2600, ['İliak kemik (krest ve SİAS)', 'Hip bone (iliac crest and ASIS)'], (x, y, z) => z > 845],
+      ['alba', 'FJ1448', 'dm', 700, ['Linea alba', 'Linea alba'], zIn(870, 1105)],
+      ['pso', 'FJ1431', 'dm', 1800, ['Psoas majör', 'Psoas major'], zIn(870, 1085)],
+      ['ili', 'FJ1422', 'dm', 1300, ['İliakus', 'Iliacus'], (x, y, z) => z > 860],
+      ['lng', 'FJ1535', 'dm', 1500, ['Longissimus (erektör spina)', 'Longissimus (erector spinae)'], zIn(890, 1090)],
+      ['ilc', 'FJ1527', 'dm', 1300, ['İliokostalis (erektör spina)', 'Iliocostalis (erector spinae)'], zIn(890, 1090)],
+      ['kid', 'FJ3147', 'dm', 1400, ['Böbrek', 'Kidney']],
+      ['eo', 'FJ1452', 'sm', 4200, ['Dış oblik kas ve aponevrozu', 'External oblique muscle and aponeurosis'], zIn(872, 1105)]
+    ]
+  },
   /* göğüs duvarı, sağ: PECS I, PECS II ve serratus anterior planı ortak paketi */
   gog: {
     center: [-110, -130, 1240],
@@ -406,6 +425,59 @@ if (REGION === 'gog') {
     X.nerves.push(['lc' + n, 0.9, ['T' + n + ' lateral kutanöz dal', 'T' + n + ' lateral cutaneous branch'], [s0, SA(a + 1, s0[2] - 5, -3), SA(a + 4, s0[2] - 9, 2), SA(a + 12, s0[2] - 13, 5), SA(a + 24, s0[2] - 18, 7)]]);
   }
   console.log('PECS I', p1, 'PECS II', p2, 'SAP', p3);
+}
+
+if (REGION === 'kar') {
+  /* BodyParts3D'de iç oblik, transversus, rektus, kuadratus lumborum ve latissimus yok. Kesitlerden ölçülen komşuluklara göre türetildi:
+     P = dış obliğin iç yüzü (C çevresinde polar; 180 = lateral, 270 = orta hat), Q = QL'nin eliptik yüzeyi (90 = arka, 180 = lateral, 270 = ön). */
+  const C = [0, -100], P = polar(verts('FJ1452', (x, y, z) => z > 875 && z < 1112), C, 144, 264, 880, 1105, 'min'), mix = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+  const taper = (th) => mix(0.3, 1, (th - 150) / 18);
+  /* IO/TA alt kenarı iliak kresti izler */
+  const zl = (th) => th < 178 ? 962 : th < 200 ? mix(962, 905, (th - 178) / 22) : mix(905, 886, (th - 200) / 15);
+  const layer = (th, v, d) => P(th, zl(th) + (1092 - zl(th)) * v, d * taper(th));
+  const edge = (u) => Math.min(1, 0.15 + 5 * Math.min(u, 1 - u));
+  const mesh = (id, g, tr, en, ...m) => X.meshes.push({ id, g, name: [tr, en], ...joinM(...m) });
+  mesh('io', 'dm', 'İç oblik kas (şematik)', 'Internal oblique muscle (schematic)', sheet(layer, 153, 236, 0, 1, -5.3, (u) => 3.9 * edge(u), 36, 30));
+  mesh('ta', 'dm', 'Transversus abdominis (şematik)', 'Transversus abdominis (schematic)', sheet(layer, 152, 238, 0, 1, -14.6, (u) => 2.4 * edge(u), 36, 30));
+  /* rektus: tendinöz kesişmelerde incelir */
+  const inter = (z) => [965, 1015, 1065].reduce((m, c) => m - 0.42 * Math.exp(-Math.pow((z - c) / 3.2, 2)), 1);
+  mesh('ra', 'dm', 'Rektus abdominis (şematik)', 'Rectus abdominis (schematic)', sheet(P, 236, 263, 882, 1100, -6.4, (u, v) => (0.4 + 4.6 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u - 1), 3)), 0.5)) * inter(882 + 218 * v), 22, 80));
+  mesh('prs', 'dm', 'Posterior rektus kılıfı (şematik)', 'Posterior rectus sheath (schematic)', sheet(P, 235, 264, 908, 1100, -15.6, () => 0.5, 22, 30));
+  /* QL: iliak krestten 12. kaburgaya */
+  const K = [[944, -63, -56, 17, 6], [965, -62, -58, 17, 6.6], [990, -61, -57, 16, 6.8], [1020, -59, -52, 14, 6], [1046, -57, -44, 11.5, 4.4]];
+  const at = (z) => { let i = 0; while (i < K.length - 2 && z > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], t = (z - a[0]) / (b[0] - a[0]); return a.map((v, k) => v + (b[k] - v) * t); };
+  const Q = (phi, z, d) => { const [, x, y, rx, ry] = at(z), a = phi * Math.PI / 180, e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.8), nx = Math.cos(a) / rx, ny = Math.sin(a) / ry, L = Math.hypot(nx, ny), px = rx * e(Math.cos(a)); return [x + px + d * nx / L, y + ry * e(Math.sin(a)) - px * 0.22 + d * ny / L, z]; };
+  const qv = [], qi = [], nu = 36, nv = 26;
+  for (let j = 0; j <= nv; j++) for (let k = 0; k < nu; k++) qv.push(...Q(k * 360 / nu, 944 + 102 * j / nv, 0));
+  for (let j = 0; j < nv; j++) for (let k = 0; k < nu; k++) { const a = j * nu + k, b = j * nu + (k + 1) % nu; qi.push(a, b, b + nu, a, b + nu, a + nu); }
+  for (const [j, f] of [[0, 1], [nv, 0]]) { const c = qv.length / 3, m = at(944 + 102 * j / nv); qv.push(m[1], m[2], 944 + 102 * j / nv); for (let k = 0; k < nu; k++) { const a = j * nu + k, b = j * nu + (k + 1) % nu; f ? qi.push(c, b, a) : qi.push(c, a, b); } }
+  mesh('ql', 'dm', 'Kuadratus lumborum (şematik)', 'Quadratus lumborum (schematic)', { v: qv, i: qi });
+  const LD = (u, z, d) => { const t = (z - 965) / 120, A = [-30, -12], B = [-70, -8], E = [mix(-90, -122, t), mix(-38, -62, t)], w = 1 - u, p = [0, 1].map(k => w * w * A[k] + 2 * u * w * B[k] + u * u * E[k]), g = [0, 1].map(k => 2 * w * (B[k] - A[k]) + 2 * u * (E[k] - B[k])), L = Math.hypot(...g); return [p[0] - d * -g[1] / L, p[1] - d * g[0] / L, z]; };
+  mesh('lat', 'sm', 'Latissimus dorsi (şematik)', 'Latissimus dorsi (schematic)', sheet(LD, 0, 1, 965, 1088, 0, (u) => 0.4 + 2.2 * edge(u), 24, 20));
+  /* inferior epigastrik arter: arkuat çizginin altında rektusun arkasında, üstünde kılıfın içinde */
+  const tube = (pts, r) => { const v = [], i = [], n = 10, q = []; for (let k = 0; k < pts.length - 1; k++) for (let t = 0; t < 6; t++) { const g = (j) => pts[Math.max(0, Math.min(pts.length - 1, j))], a = g(k - 1), b = g(k), c = g(k + 1), e = g(k + 2), u = t / 6; q.push(b.map((_, m) => 0.5 * (2 * b[m] + (c[m] - a[m]) * u + (2 * a[m] - 5 * b[m] + 4 * c[m] - e[m]) * u * u + (3 * b[m] - a[m] - 3 * c[m] + e[m]) * u * u * u))); } q.push(pts[pts.length - 1]);
+    q.forEach((p, k) => { for (let a = 0; a < n; a++) { const t = a * 2 * Math.PI / n; v.push(p[0] + r * Math.cos(t), p[1] + r * Math.sin(t), p[2]); } if (k) for (let a = 0; a < n; a++) { const o = (k - 1) * n, b = (a + 1) % n; i.push(o + a, o + b, o + n + b, o + a, o + n + b, o + n + a); } }); return { v, i }; };
+  mesh('iea', 'ves', 'İnferior epigastrik arter (şematik yol)', 'Inferior epigastric artery (schematic course)', tube([P(234, 882, -18), P(239, 900, -16.5), P(243, 920, -13.4), P(246, 945, -13.2), P(247, 975, -13), P(247, 1010, -12.6), P(248, 1040, -10)], 1.3));
+  /* sinirler */
+  const D = -10.4, nrv = (id, r, tr, en, pts) => X.nerves.push([id, r, [tr, en], pts]);
+  const ant = (z) => [P(236, z + 4, -12.4), P(243, z + 2, -13), P(250, z, -12.6), P(254, z - 1, -7), P(256, z - 2, 2)];
+  const seg = (a, b, za, zb) => { const r = []; for (let th = a; th <= b; th += 10) r.push(P(th, za + (zb - za) * (th - a) / (b - a), D * taper(th))); return r; };
+  nrv('t9', 1.1, 'T9 ön dal', 'T9 anterior ramus', [...seg(172, 232, 1058, 1018), ...ant(1012)]);
+  nrv('t10', 1.1, 'T10 ön dal', 'T10 anterior ramus', [...seg(160, 230, 1038, 978), ...ant(972)]);
+  nrv('t11', 1.1, 'T11 ön dal', 'T11 anterior ramus', [...seg(158, 228, 1016, 946), ...ant(938)]);
+  nrv('t12', 1.2, 'Subkostal sinir (T12)', 'Subcostal nerve (T12)', [[-36, -74, 1042], Q(268, 1026, 1.4), Q(222, 1014, 1.6), ...seg(160, 230, 1000, 916), ...ant(910)]);
+  nrv('ih', 1.3, 'İliohipogastrik sinir (L1)', 'Iliohypogastric nerve (L1)', [[-38, -80, 1018], Q(272, 1002, 1.4), Q(222, 990, 1.6), P(160, 980, D * 0.7), P(172, 968, D), P(184, 950, D), P(196, 932, D), P(206, 918, D), P(216, 908, -6), P(226, 901, 1), P(238, 894, 3)]);
+  nrv('ii', 1.3, 'İlioinguinal sinir (L1)', 'Ilioinguinal nerve (L1)', [[-40, -82, 1004], Q(272, 984, 1.4), Q(222, 974, 1.6), P(162, 969, D * 0.7), P(174, 960, D), P(186, 940, D), P(197, 922, D), P(205, 909, D), P(213, 898, -7), P(222, 888, 0)]);
+  /* LA yamaları ve hedefler */
+  const la = (id, ...m) => mesh(id, 'blk', ...LAN, ...m);
+  la('la1', pool(Q, 162, 238, 962, 1018, 1.8, 2.6));
+  la('la2', pool(Q, 78, 162, 962, 1018, 1.8, 2.6));
+  la('la3', pool(Q, 226, 318, 962, 1018, 1.9, 2.6));
+  la('la4', pool(P, 237, 260, 962, 1030, -13.2, 2));
+  la('la5', pool(P, 194, 220, 900, 934, D, 2.6));
+  X.focus = Q(200, 990, 1.8);
+  const r1 = (p) => p.map(v => +v.toFixed(1));
+  console.log(JSON.stringify({ ql1: [r1(P(184, 992, 38)), r1(Q(196, 990, 1.8))], ql2: [[-132, -24, 992], r1(Q(128, 990, 1.8))], ql3: [[-104, 2, 992], r1(Q(266, 990, 1.9))], rsb: [r1(P(264, 996, 34)), r1(P(246, 992, -13))], ii: [r1(P(226, 922, 34)), r1(P(206, 914, D))] }));
 }
 
 /* ---- paketleme ---- */
