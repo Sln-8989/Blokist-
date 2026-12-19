@@ -1,10 +1,10 @@
 /* Uygulama kabuğu önbellekte tutulur (internetsiz çalışır).
    İçerik (data/*.json) önce ağdan istenir, ağ yoksa önbellekten gelir; böylece içerik güncellemesi için bu dosyayı değiştirmek gerekmez.
    index.html, app.js veya ikonlar değişince KABUK_SURUMU'nu ve index.html/KABUK içindeki ?v= değerini birlikte artırın (CDN eski dosyayı vermesin). */
-var KABUK_SURUMU = 'rbr-kabuk-113';
+var KABUK_SURUMU = 'rbr-kabuk-114';
 var ICERIK = 'rbr-icerik';
 var DATA = ['kaynaklar','cerrahi_bloklar','antitrombotik','komorbidite','kanit_panelleri','usg_baglantilari','dogrulama'].reduce(function (a, f) { return a.concat(['data/' + f + '.json', 'data/en/' + f + '.json']); }, []);
-var KABUK = ['./', 'index.html', 'app.js?v=109', 'usg-gercek.js?v=109', 'usg-isb.jpg', 'usg-esp.jpg', 'usg-tap.jpg', 'usg-acb.jpg', 'usg-fnb.jpg', 'usg-sifib.jpg', 'usg-peng.jpg', 'usg-pop.jpg', 'usg-pvb.jpg', 'usg-pecs1.jpg', 'usg-pecs2.jpg', 'usg-sap.jpg', 'usg-ql1.jpg', 'usg-ql2.jpg', 'usg-ql3.jpg', 'usg-rsb.jpg', 'usg-ii.jpg', 'anat-gercek.js', 'anat/isb.json', 'anat/isb.bin', 'anat/esp.json', 'anat/esp.bin', 'anat/tap.json', 'anat/tap.bin', 'anat/acb.json', 'anat/acb.bin', 'anat/ing.json', 'anat/ing.bin', 'anat/pop.json', 'anat/pop.bin', 'anat/pvb.json', 'anat/pvb.bin', 'anat/gog.json', 'anat/gog.bin', 'anat/kar.json', 'anat/kar.bin', 'i18n.js?v=103', 'i18n-ui.js?v=103', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
+var KABUK = ['./', 'index.html', 'app.js?v=109', 'usg-gercek.js?v=109', 'usg-isb.jpg', 'usg-esp.jpg', 'usg-tap.jpg', 'usg-acb.jpg', 'usg-fnb.jpg', 'usg-sifib.jpg', 'usg-peng.jpg', 'usg-pop.jpg', 'usg-pvb.jpg', 'usg-pecs1.jpg', 'usg-pecs2.jpg', 'usg-sap.jpg', 'usg-ql1.jpg', 'usg-ql2.jpg', 'usg-ql3.jpg', 'usg-rsb.jpg', 'usg-ii.jpg', 'anat-gercek.js', 'atlas-style.js', 'vendor/three.module.min.js', 'anat/isb.json', 'anat/isb.bin', 'anat/esp.json', 'anat/esp.bin', 'anat/tap.json', 'anat/tap.bin', 'anat/acb.json', 'anat/acb.bin', 'anat/ing.json', 'anat/ing.bin', 'anat/pop.json', 'anat/pop.bin', 'anat/pvb.json', 'anat/pvb.bin', 'anat/gog.json', 'anat/gog.bin', 'anat/kar.json', 'anat/kar.bin', 'i18n.js?v=103', 'i18n-ui.js?v=103', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
 
 /* LAST dosyaları birbirinden ve zorunlu kabuktan bağımsız önbelleğe alınır.
    Kabuk ve 3B dosyalarının adresleri değişmediğinden mevcut 103 önbelleği korunur. */
