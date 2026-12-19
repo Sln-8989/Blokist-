@@ -15,6 +15,30 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* omuz, sağ: anterior suprascapular ve aksiller sinir bloğu ortak paketi */
+  omz: {
+    center: [-120, -65, 1310],
+    parts: [
+      ['clav', 'FJ3362', 'bone', 1100, ['Klavikula', 'Clavicle']],
+      ['scap', 'FJ3384', 'bone', 4200, ['Skapula', 'Scapula']],
+      ['hum', 'FJ3368', 'bone', 1900, ['Humerus', 'Humerus'], (x, y, z) => z > 1170],
+      ['r1', 'FJ3334', 'bone', 1500, ['1. kaburga', 'First rib']],
+      ['asc', 'FJ1592', 'dm', 1200, ['Anterior skalen kas', 'Anterior scalene muscle']],
+      ['msc', 'FJ1593', 'dm', 1400, ['Orta skalen kas', 'Middle scalene muscle']],
+      ['omo', 'FJ1586', 'sm', 2400, ['Omohyoid kas', 'Omohyoid muscle']],
+      ['trt', 'FJ1554', 'sm', 1400, ['Trapez (orta lifler)', 'Trapezius (middle fibres)']],
+      ['dsp', 'FJ1513', 'sm', 1600, ['Deltoid (spinal parça)', 'Deltoid (spinal part)']],
+      ['dac', 'FJ1467', 'sm', 900, ['Deltoid (akromiyal parça)', 'Deltoid (acromial part)']],
+      ['tmi', 'FJ1508', 'dm', 392, ['Teres minör', 'Teres minor']],
+      ['tma', 'FJ1507', 'dm', 900, ['Teres majör', 'Teres major']],
+      ['trl', 'FJ1479', 'dm', 1100, ['Triseps, uzun baş', 'Triceps, long head'], (x, y, z) => z > 1170],
+      ['trs', 'FJ1480', 'dm', 620, ['Triseps, lateral baş', 'Triceps, lateral head'], (x, y, z) => z > 1170],
+      ['sca', 'FJ3579', 'ves', 450, ['Subklavyen arter', 'Subclavian artery']],
+      ['ssa', 'FJ2303', 'ves', 900, ['Suprascapular arter', 'Suprascapular artery']],
+      ['axa', 'FJ2268', 'ves', 900, ['Aksiller arter', 'Axillary artery']],
+      ['pch', 'FJ2291', 'ves', 495, ['Posterior sirkumfleks humeral arter', 'Posterior circumflex humeral artery']]
+    ]
+  },
   /* diz ve distal uyluk, sağ: safen, iPACK ve geniküler blok ortak paketi */
   diz: {
     center: [-65, -80, 450],
@@ -623,6 +647,18 @@ if (REGION === 'aya') {
   N('spn', 1, 'Yüzeyel peroneal sinir', 'Superficial peroneal nerve', [-109, -74, 125], [-107, -82, 80], [-102, -93, 40], [-97, -101, 15], [-93, -115, 0], [-91, -132, -12]);
   N('sun', 1.1, 'Sural sinir', 'Sural nerve', [-84, -22, 125], [-84, -26, 100], [-84, -32, 60], [-85, -40, 20], [-88, -44, 0], [-92, -50, -20], [-97, -62, -34]);
   N('sn', 1, 'Safen sinir', 'Saphenous nerve', [-56, -88, 125], [-57, -87, 100], [-57, -87, 60], [-57, -89, 40], [-58, -96, 20], [-62, -107, 6], [-67, -121, -6]);
+}
+
+if (REGION === 'omz') {
+  X.needle = null; X.la = null;
+  /* gövdeler omohyoidin arkasından iner, altından laterale geçer; suprascapular sinir kasın altında çentiğe uzanır (mm) */
+  const N = (id, r, tr, en, ...p) => X.nerves.push([id, r, [tr, en], p]);
+  N('ut', 2.4, 'Üst gövde (C5–C6)', 'Upper trunk (C5–C6)', [-48, -83, 1374], [-54, -79, 1361], [-60, -79.5, 1351], [-67, -84, 1344.5], [-74, -88, 1340.5], [-82, -89.5, 1337]);
+  N('mt', 2.2, 'Orta gövde (C7)', 'Middle trunk (C7)', [-47, -84, 1362], [-54, -82, 1354], [-61, -86, 1346.5], [-70, -90, 1339], [-82, -86, 1333]);
+  N('lt', 2.1, 'Alt gövde (C8–T1)', 'Lower trunk (C8–T1)', [-50, -89, 1355], [-58, -94, 1348.5], [-68, -95, 1341], [-82, -92, 1331]);
+  N('ssn', 1.5, 'Suprascapular sinir', 'Suprascapular nerve', [-59, -78.5, 1353], [-66, -75, 1347], [-74, -69.5, 1344], [-82, -64, 1341.5], [-90, -60, 1337], [-98, -59.5, 1330], [-105, -57.5, 1322.8], [-109, -51, 1320], [-117, -45, 1315.8], [-125, -40, 1319.6]);
+  N('pc', 2.2, 'Posterior kord', 'Posterior cord', [-82, -86, 1333], [-92, -79, 1327], [-102, -81.5, 1322], [-112, -84.5, 1318]);
+  N('axn', 1.8, 'Aksiller sinir', 'Axillary nerve', [-112, -84.5, 1318], [-126, -84, 1307], [-140, -83, 1297.5], [-149, -76, 1293], [-156, -69, 1291.5], [-162, -64.5, 1290.5], [-168, -62, 1290.5], [-174, -60.5, 1291.5], [-180, -61, 1293.5], [-186, -64, 1297], [-191, -68, 1300]);
 }
 
 if (REGION === 'gog') {
