@@ -15,6 +15,39 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* üst ekstremite, sağ: supraklaviküler, infraklaviküler, aksiller ve suprascapular blok ortak paketi */
+  ust: {
+    center: [-100, -75, 1310],
+    parts: [
+      ['clav', 'FJ3362', 'bone', 1100, ['Klavikula', 'Clavicle']],
+      ['scap', 'FJ3384', 'bone', 4200, ['Skapula', 'Scapula']],
+      ['hum', 'FJ3368', 'bone', 1500, ['Humerus', 'Humerus'], (x, y, z) => z > 1115],
+      ['r1', 'FJ3334', 'bone', 1600, ['1. kaburga', 'First rib']],
+      ['r2', 'FJ3336', 'bone', 1300, ['2. kaburga', '2nd rib']],
+      ['sa', 'FJ1592', 'dm', 1300, ['Anterior skalen kas', 'Anterior scalene muscle']],
+      ['sm', 'FJ1593', 'dm', 1500, ['Orta skalen kas', 'Middle scalene muscle']],
+      ['scl', 'FJ1460', 'dm', 800, ['Subklavius', 'Subclavius']],
+      ['pmin', 'FJ1456', 'dm', 2200, ['Pektoralis minör', 'Pectoralis minor']],
+      ['pmj', 'FJ1464', 'sm', 2200, ['Pektoralis majör', 'Pectoralis major']],
+      ['pmk', 'FJ1447', 'sm', 900, ['Pektoralis majör (klavikuler parça)', 'Pectoralis major (clavicular part)']],
+      ['sub', 'FJ1504', 'dm', 1600, ['Subskapularis', 'Subscapularis']],
+      ['ssp', 'FJ1506', 'dm', 1200, ['Supraspinatus', 'Supraspinatus']],
+      ['isp', 'FJ1500', 'dm', 1200, ['İnfraspinatus', 'Infraspinatus']],
+      ['trt', 'FJ1554', 'sm', 1400, ['Trapez (orta lifler)', 'Trapezius (middle fibres)']],
+      ['tma', 'FJ1507', 'dm', 900, ['Teres majör', 'Teres major']],
+      ['cbm', 'FJ1488', 'dm', 900, ['Korakobrakiyal kas', 'Coracobrachialis']],
+      ['bks', 'FJ1512', 'dm', 1200, ['Biseps, kısa baş', 'Biceps, short head'], (x, y, z) => z > 1115],
+      ['bkl', 'FJ1478', 'dm', 1000, ['Biseps, uzun baş', 'Biceps, long head'], (x, y, z) => z > 1115],
+      ['trl', 'FJ1479', 'dm', 1200, ['Triseps, uzun baş', 'Triceps, long head'], (x, y, z) => z > 1115],
+      ['sca', 'FJ3579', 'ves', 450, ['Subklavyen arter', 'Subclavian artery']],
+      ['scv', 'FJ3587', 'ves', 400, ['Subklavyen ven', 'Subclavian vein']],
+      ['axa', 'FJ2268', 'ves', 900, ['Aksiller arter', 'Axillary artery']],
+      ['axv', 'FJ2269', 'ves', 900, ['Aksiller ven', 'Axillary vein']],
+      ['bra', 'FJ2271', 'ves', 700, ['Aksiller–brakiyal arter', 'Axillary–brachial artery'], (x, y, z) => z > 1115],
+      ['bas', 'FJ2270', 'ves', 700, ['Bazilik ven', 'Basilic vein'], (x, y, z) => z > 1115],
+      ['ssa', 'FJ2303', 'ves', 800, ['Suprascapular arter', 'Suprascapular artery']]
+    ]
+  },
   /* sırt, sağ: romboid interkostal, SPSIP, intertransvers proses ve interkostal sinir bloğu ortak paketi */
   srt: {
     center: [-58, -22, 1285],
@@ -478,6 +511,31 @@ if (REGION === 'srt') {
   const K = (th, v, d) => P(th, zl(P(th, 1262, 0)[0]) + v, d);
   mesh('la4', 'blk', LAN, pool(K, 76, 104, -11, 3, 2, 2.1));
   console.log(JSON.stringify({ rib: r1(RH(86, 1252, -1.6)), spsip: r1(SP(83, 1325, -1.2)), itp: r1(L(-32, 1267, 3.6)), icnb: r1(K(86, -4, 2)), plevra: r1(P(86, 1262, 0)) }));
+}
+
+if (REGION === 'ust') {
+  X.needle = null; X.la = null;
+  /* sinirler modelin arter, kaburga ve kas konumlarına göre (mm); bölünmeler çizilmez */
+  const N = (id, r, tr, en, ...p) => X.nerves.push([id, r, [tr, en], p]);
+  N('c5', 1.9, 'C5 kökü', 'C5 root', [-30, -80, 1404], [-35, -83, 1398], [-43, -84, 1388], [-50, -86, 1377]);
+  N('c6', 2.1, 'C6 kökü', 'C6 root', [-31, -80, 1393], [-37, -84, 1387], [-44, -85, 1380], [-50, -86, 1377]);
+  N('c7', 2.2, 'C7 kökü', 'C7 root', [-33, -79, 1381], [-39, -84, 1376], [-48, -87, 1365]);
+  N('c8', 2.1, 'C8 kökü', 'C8 root', [-36, -78, 1369], [-43, -84, 1364], [-51, -89, 1355.5]);
+  N('t1', 1.9, 'T1 kökü', 'T1 root', [-40, -76, 1358], [-46, -84, 1358], [-51, -89, 1355.5]);
+  N('ut', 2.7, 'Üst gövde (C5–C6)', 'Upper trunk (C5–C6)', [-50, -86, 1377], [-60, -92, 1360], [-72, -91, 1349], [-80, -89.5, 1340]);
+  N('mt', 2.3, 'Orta gövde (C7)', 'Middle trunk (C7)', [-48, -87, 1365], [-60, -90.5, 1354], [-72, -86, 1344], [-80, -83, 1336]);
+  N('lt', 2.4, 'Alt gövde (C8–T1)', 'Lower trunk (C8–T1)', [-51, -89, 1355.5], [-60, -92, 1348.7], [-72, -87.5, 1338], [-80, -84, 1329.5]);
+  N('lc', 2.4, 'Lateral kord', 'Lateral cord', [-80, -89.5, 1340], [-92, -85.5, 1329.5], [-102, -92, 1332.8], [-112, -97, 1329]);
+  N('pc', 2.4, 'Posterior kord', 'Posterior cord', [-80, -83, 1336], [-92, -79, 1327], [-102, -81.5, 1322], [-112, -84.5, 1318]);
+  N('mc', 2.3, 'Medial kord', 'Medial cord', [-80, -84, 1329.5], [-92, -78.5, 1320.5], [-102, -87, 1315.5], [-112, -98, 1314.5]);
+  N('mcn', 1.6, 'Muskulokutan sinir', 'Musculocutaneous nerve', [-102, -92, 1332.8], [-112, -97, 1329], [-126, -100, 1323.5], [-138, -98.5, 1311], [-148, -95, 1290], [-157, -82, 1262], [-168, -75, 1235], [-176, -70, 1215], [-186, -80, 1180], [-195, -88, 1120]);
+  N('mn', 2.1, 'Median sinir', 'Median nerve', [-102, -92, 1332.8], [-112, -97, 1329], [-126, -97.5, 1322], [-141, -94.5, 1304], [-150.5, -88.5, 1266], [-168.5, -83.5, 1215], [-182, -83.5, 1168], [-186, -90, 1120]);
+  N('un', 1.9, 'Ulnar sinir', 'Ulnar nerve', [-112, -98, 1314.5], [-126, -97, 1309.5], [-133, -95, 1298], [-140.5, -81, 1265], [-156.5, -78.5, 1215], [-171, -71, 1168], [-176, -72, 1120]);
+  N('rn', 2.2, 'Radiyal sinir', 'Radial nerve', [-112, -84.5, 1318], [-126, -85.5, 1309], [-134, -81, 1298], [-145.5, -74.5, 1265], [-160.5, -66.5, 1215], [-174, -60, 1182], [-189, -52, 1148]);
+  N('ssn', 1.4, 'Suprascapular sinir', 'Suprascapular nerve', [-66, -91.5, 1354], [-74, -85, 1353], [-82, -77, 1351], [-90, -66, 1346], [-98, -60, 1337], [-105, -57.5, 1322.8], [-109, -51, 1320], [-117, -45, 1315.8], [-125, -40, 1319.6]);
+  /* plevra kubbesi: 1. kaburganın iç kenarının altında, arkaya doğru yükselir */
+  const D = (a, t, d) => { const q = t * Math.PI / 2, k = Math.sin(q), x = -36 + (22 + d) * k * Math.cos(a), y = -99 + (25 + d) * k * Math.sin(a); return [x, y, 1306 + (33 + d) * Math.cos(q) + (y + 99) * 0.45]; };
+  X.meshes.push({ id: 'pleura', g: 'dm', name: ['Plevra kubbesi (şematik)', 'Cupula of the pleura (schematic)'], ...joinM(sheet(D, 0, 2 * Math.PI, 0.02, 1, 0, () => 0.5, 40, 18)) });
 }
 
 if (REGION === 'gog') {
