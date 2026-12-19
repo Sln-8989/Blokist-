@@ -111,6 +111,100 @@ var REG = {
     ],
     note: ['Safen sinir, vastus medialis siniri, iğne ve LA bu modelin femoral arter hattına göre çizilmiş şematik eklemelerdir.',
       'Saphenous nerve, nerve to vastus medialis, needle and LA are schematic additions placed along this model\'s femoral artery.']
+  },
+
+  /* Kasık blokları "ing" paketini paylaşır (pkg); sinirler paketten, iğne ve LA buradan (BP3D mm) gelir. */
+  fnb: {
+    pkg: 'ing',
+    title: ['Gerçekçi 3B anatomi: femoral sinir bloğu (sağ kasık)', 'Realistic 3D anatomy: femoral nerve block (right groin)'],
+    cam: [-0.1, 0.1, 0.2], dist: 0.46,
+    cut: { n: [0, -1, 0], d: -0.025, tr: 'İnguinal kıvrım kesiti (USG düzlemi)', en: 'Inguinal crease section (ultrasound plane)' },
+    needle: { from: [-118, -150, 805], tip: [-68, -121, 805] },
+    la: { at: [-62, -121, 806], r: [9, 5, 16] },
+    labels: [['fa'], ['fv'], ['ili'], ['pso'], ['srt'], ['n:fn'], ['n:lfcn'], ['n:sap']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'İnguinal kıvrımda femoral sinir, femoral arterin lateralinde, iliopsoasın üzerinde ve fasya iliakanın altındadır. Medialden laterale sıra: femoral ven, arter, sinir.',
+        'At the inguinal crease the femoral nerve lies lateral to the femoral artery, on iliopsoas and under the fascia iliaca. From medial to lateral: femoral vein, artery, nerve.'],
+      ['İğne', 'Needle', 'Prob inguinal kıvrımda transvers. İğne lateralden mediale düzlem içi ilerler, fasya iliakayı geçip sinirin lateral kenarına ulaşır.',
+        'Probe transverse at the inguinal crease. The needle advances lateral to medial in plane, through the fascia iliaca to the lateral edge of the nerve.'],
+      ['LA yayılımı', 'LA spread', 'LA fasya iliakanın altında siniri çevreler; arterin derinine ve sinirin üstüne yayılması beklenir.',
+        'LA surrounds the nerve under the fascia iliaca, spreading deep to the artery and over the nerve.']
+    ],
+    note: ['Sinirler, iğne ve LA bu modelin iliopsoas, femoral arter ve kemik işaretlerine göre çizilmiş şematik eklemelerdir.',
+      'Nerves, needle and LA are schematic additions placed on this model\'s iliopsoas, femoral artery and bony landmarks.']
+  },
+  fib: {
+    pkg: 'ing',
+    title: ['Gerçekçi 3B anatomi: fasya iliaka bloğu, infrainguinal (sağ)', 'Realistic 3D anatomy: fascia iliaca block, infrainguinal (right)'],
+    cam: [-0.12, 0.1, 0.2], dist: 0.46,
+    cut: { n: [0, -1, 0], d: -0.03, tr: 'İnguinal transvers kesit (USG düzlemi)', en: 'Inguinal transverse section (ultrasound plane)' },
+    needle: { from: [-140, -150, 800], tip: [-96, -117, 800] },
+    la: { at: [-86, -117, 806], r: [24, 4, 26] },
+    labels: [['ili'], ['srt'], ['fa'], ['hip'], ['n:fn'], ['n:lfcn']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'Fasya iliaka iliakus kasını örter. Femoral sinir bu fasyanın altında medialde, lateral femoral kutanöz sinir lateralde ASİS\'e yakın seyreder.',
+        'The fascia iliaca covers iliacus. Under it the femoral nerve runs medially and the lateral femoral cutaneous nerve laterally, near the ASIS.'],
+      ['İğne', 'Needle', 'Prob inguinal ligamentin hemen altında transvers. İğne lateral üçte birden düzlem içi ilerler, fasya iliakayı geçer ve iliakusun üzerinde durur.',
+        'Probe transverse just below the inguinal ligament. The needle enters in plane from the lateral third, passes the fascia iliaca and stops on iliacus.'],
+      ['LA yayılımı', 'LA spread', 'LA fasya iliaka ile iliakus arasında mediale (femoral sinir) ve laterale (lateral femoral kutanöz sinir) yayılır. Obturator sinire ulaşması güvenilir değildir.',
+        'LA spreads between fascia iliaca and iliacus medially (femoral nerve) and laterally (lateral femoral cutaneous nerve). Reaching the obturator nerve is unreliable.']
+    ],
+    note: ['Sinirler, iğne ve LA bu modelin iliakus ve kemik işaretlerine göre çizilmiş şematik eklemelerdir; fasya iliaka ayrı çizilmemiştir.',
+      'Nerves, needle and LA are schematic additions placed on this model\'s iliacus and bony landmarks; the fascia iliaca itself is not drawn.']
+  },
+  sifib: {
+    pkg: 'ing',
+    title: ['Gerçekçi 3B anatomi: suprainguinal fasya iliaka bloğu (sağ)', 'Realistic 3D anatomy: suprainguinal fascia iliaca block (right)'],
+    cam: [-0.15, 0.05, 0.2], dist: 0.46,
+    cut: { n: [1, 0, 0], d: 0.035, tr: 'Sagital oblik kesit (USG düzlemi)', en: 'Sagittal oblique section (ultrasound plane)' },
+    needle: { from: [-112, -152, 790], tip: [-110, -121, 884] },
+    la: { at: [-104, -114, 906], r: [20, 4, 36] },
+    labels: [['ili'], ['srt'], ['hip'], ['tfl'], ['n:fn'], ['n:lfcn']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'ASİS\'in medialinde, inguinal ligamentin üstünde iliakus kasını fasya iliaka örter. Sagital oblik görüntüde sartorius ve iç oblik kasın birleştiği "papyon" işareti görülür.',
+        'Medial to the ASIS and above the inguinal ligament, iliacus is covered by the fascia iliaca. The sagittal oblique view shows the "bow tie" where sartorius and internal oblique meet.'],
+      ['İğne', 'Needle', 'Prob ASİS\'in medialinde sagital oblik. İğne kaudalden kraniyale düzlem içi ilerler ve fasya iliakayı inguinal ligamentin üstünde deler.',
+        'Probe sagittal oblique, medial to the ASIS. The needle advances caudal to cranial in plane and pierces the fascia iliaca above the inguinal ligament.'],
+      ['LA yayılımı', 'LA spread', 'LA fasya iliakanın altında iliyak fossaya, kraniyale doğru yayılır; femoral ve lateral femoral kutanöz sinirlere infrainguinal yaklaşımdan daha güvenilir ulaşır.',
+        'LA spreads cranially under the fascia iliaca into the iliac fossa and reaches the femoral and lateral femoral cutaneous nerves more reliably than the infrainguinal approach.']
+    ],
+    note: ['BodyParts3D inguinal ligament ve iç oblik kası içermez; sinirler, iğne ve LA şematiktir.',
+      'BodyParts3D has no inguinal ligament or internal oblique here; nerves, needle and LA are schematic.']
+  },
+  peng: {
+    pkg: 'ing',
+    title: ['Gerçekçi 3B anatomi: PENG bloğu (sağ kalça)', 'Realistic 3D anatomy: PENG block (right hip)'],
+    cam: [-0.12, 0.12, 0.2], dist: 0.44,
+    cut: { n: [0, -1, 0], d: -0.015, tr: 'Transvers oblik kesit (USG düzlemi)', en: 'Transverse oblique section (ultrasound plane)' },
+    needle: { from: [-150, -150, 818], tip: [-70, -112, 817] },
+    la: { at: [-68, -110, 820], r: [15, 4, 12] },
+    labels: [['pso'], ['hip'], ['fa'], ['fem'], ['n:fn'], ['n:afn'], ['n:aon']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'Kalça ön kapsülü femoral, aksesuar obturator ve obturator sinirlerin eklem dallarıyla innerve olur. Bu dallar psoas tendonu ile pubik ramus arasında, AİİS ile iliopubik eminens arasından geçer.',
+        'The anterior hip capsule is supplied by articular branches of the femoral, accessory obturator and obturator nerves. They pass between the psoas tendon and the pubic ramus, between the AIIS and the iliopubic eminence.'],
+      ['İğne', 'Needle', 'Konveks prob AİİS hizasında, pubik ramusa paralel. İğne lateralden mediale düzlem içi, psoas tendonunun altına, iliopubik eminens üzerine ilerler.',
+        'Curved probe at the level of the AIIS, parallel to the pubic ramus. The needle advances lateral to medial in plane to the plane beneath the psoas tendon, on the iliopubic eminence.'],
+      ['LA yayılımı', 'LA spread', 'LA psoas tendonu ile periost arasında yayılır ve eklem dallarını kapsar; femoral sinirin motor liflerini büyük ölçüde korur.',
+        'LA spreads between the psoas tendon and the periosteum and covers the articular branches, largely sparing the motor fibres of the femoral nerve.']
+    ],
+    note: ['Eklem dalları, sinirler, iğne ve LA bu modelin kemik işaretlerine göre çizilmiş şematik eklemelerdir.',
+      'Articular branches, nerves, needle and LA are schematic additions placed on this model\'s bony landmarks.']
+  },
+  pop: {
+    title: ['Gerçekçi 3B anatomi: popliteal siyatik blok (sağ diz arkası)', 'Realistic 3D anatomy: popliteal sciatic block (right knee)'],
+    cam: [-0.1, 0.06, -0.2], dist: 0.5,
+    cut: { n: [0, -1, 0], d: 0.0, tr: 'Bifurkasyon düzeyi kesiti (USG düzlemi)', en: 'Section at the bifurcation (ultrasound plane)' },
+    labels: [['bfl'], ['smb'], ['st'], ['pv'], ['fem'], ['n:sci'], ['n:tib'], ['n:cpn']],
+    steps: [
+      ['Anatomi', 'Anatomy', 'Popliteal fossanın üst kısmında siyatik sinir lateralde biseps femoris, medialde semitendinozus ve semimembranozus arasındadır; popliteal damarların arkasında ve yüzeyelinde yer alır. Krizin 5–10 cm üstünde tibial ve ortak peroneal sinire ayrılır.',
+        'In the upper popliteal fossa the sciatic nerve lies between biceps femoris laterally and semitendinosus and semimembranosus medially, behind and superficial to the popliteal vessels. It divides into the tibial and common peroneal nerves 5–10 cm above the crease.'],
+      ['İğne', 'Needle', 'Prob popliteal fossada transvers. İğne lateralden düzlem içi, biseps femoris içinden geçerek sinirin lateral kenarına ilerler.',
+        'Probe transverse in the popliteal fossa. The needle advances in plane from lateral, through biceps femoris, to the lateral edge of the nerve.'],
+      ['LA yayılımı', 'LA spread', 'LA bifurkasyon düzeyinde ortak paranöral kılıfın içinde tibial ve ortak peroneal sinirleri birlikte çevreler ve kılıf boyunca yukarı-aşağı yayılır.',
+        'At the bifurcation LA surrounds the tibial and common peroneal nerves together inside the common paraneural sheath and spreads up and down along it.']
+    ],
+    note: ['Sinirler, iğne ve LA bu modelin hamstring kasları ve popliteal ven hattına göre çizilmiş şematik eklemelerdir. BodyParts3D bu düzeyde popliteal arter içermez.',
+      'Nerves, needle and LA are schematic additions placed between this model\'s hamstrings and along the popliteal vein. BodyParts3D has no popliteal artery at this level.']
   }
 };
 
@@ -166,7 +260,7 @@ export function open(key, source) {
   ov.querySelector('.ag-x').onclick = close;
   S.onkey = function (e) { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', S.onkey);
   ov.querySelector('.ag-x').focus();
-  return Promise.all([fetch('anat/' + key + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('anat/' + key + '.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })])
+  return Promise.all([fetch('anat/' + (R.pkg || key) + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fetch('anat/' + (R.pkg || key) + '.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })])
     .then(function (a) { build(a[0], a[1]); })
     .catch(function (e) { close(); throw e; });
 }
@@ -215,7 +309,7 @@ function build(J, buf) {
     for (var k = 0; k < q.length; k++) { var a = k % 3; pos[k] = J.lo[a] + ((q[k] + 32767) / 65534) * J.span[a]; }
     var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
     var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
-    var kind = p.g === 'ves' ? (VEN[p.id] || /^(fv|gsv)$/.test(p.id) ? 'ven' : 'art') : p.g === 'blk' ? 'la' : p.g;
+    var kind = p.g === 'ves' ? (VEN[p.id] || /^(fv|gsv|eiv|pv)$/.test(p.id) ? 'ven' : 'art') : p.g === 'blk' ? 'la' : p.g;
     var op = p.g === 'sm' ? { transparent: true, opacity: 0.35, depthWrite: false } : p.g === 'blk' ? { transparent: true, opacity: 0.55, depthWrite: false } : p.s ? { transparent: true, opacity: 0.82 } : null;
     if (p.g === 'blk') { g.computeBoundingBox(); var ctr = g.boundingBox.getCenter(new THREE.Vector3()); g.translate(-ctr.x, -ctr.y, -ctr.z); }
     var m = new THREE.Mesh(g, material(kind, op)); m.userData = { id: p.id, name: p.n, kind: kind }; if (p.g === 'sm' || p.g === 'blk') m.renderOrder = 2;

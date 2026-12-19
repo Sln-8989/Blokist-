@@ -164,8 +164,283 @@
         note: ['Yazarların etiketsiz paneli kırpıldı; etiketler aynı şeklin etiketli panelinden aktarıldı. İğne izi ve LA yayılımı BlokNavi\'nin temsilî eğitim katmanıdır.',
           'The authors\' unlabelled panel was cropped; labels were copied from the labelled panel of the same figure. Needle trace and LA spread are an illustrative BlokNavi teaching layer.']
       }
+    },
+
+    /* Femoral sinir (inguinal kıvrım): yazarların etiketsiz A paneli; etiketler aynı şeklin etiketli panellerinden */
+    fnb: {
+      img: 'usg-fnb.jpg', size: [505, 490], box: [0, 0, 505, 490],
+      title: ['Femoral sinir bloğu · gerçek USG (inguinal kıvrım)', 'Femoral nerve block · real ultrasound (inguinal crease)'],
+      mask: [],
+      lab: [
+        ['n', 196, 150, 'FS', 'FN', 'Femoral sinir', 'Femoral nerve'],
+        ['v', 330, 190, 'FA', 'FA', 'Femoral arter', 'Femoral artery'],
+        ['v', 455, 205, 'FV', 'FV', 'Femoral ven', 'Femoral vein'],
+        ['m', 150, 365, 'İliopsoas', 'Iliopsoas', 'İliopsoas kası', 'Iliopsoas muscle'],
+        ['o', 56, 466, 'Lateral', 'Lateral', '', ''],
+        ['o', 450, 466, 'Medial', 'Medial', '', '']
+      ],
+      needle: [[0, 110], [175, 175]], tip: [180, 178],
+      la: { cx: 200, cy: 188, rx: 62, ry: 22 },
+      steps: [
+        ['Sonoanatomi', 'Sonoanatomy',
+          'Prob inguinal kıvrımda transvers. Medialden laterale: femoral ven (FV), femoral arter (FA), femoral sinir (FS). Sinir iliopsoasın üzerinde, parlak fasya iliakanın altındadır.',
+          'Probe transverse at the inguinal crease. From medial to lateral: femoral vein (FV), femoral artery (FA), femoral nerve (FN). The nerve lies on iliopsoas, under the bright fascia iliaca.'],
+        ['İğne yolu', 'Needle path',
+          'İğne lateralden, düzlem içi ilerler ve fasya iliakayı deler.',
+          'The needle advances in plane from lateral and pierces the fascia iliaca.'],
+        ['Uç konumu', 'Tip position',
+          'Uç sinirin lateral kenarında, fasya iliakanın altındadır; artere doğru ilerlenmez.',
+          'The tip sits at the lateral edge of the nerve, under the fascia iliaca; do not advance towards the artery.'],
+        ['LA yayılımı', 'LA spread',
+          'LA fasya iliakanın altında siniri kaldırır ve çevreler. Yayılım çizimi temsilîdir.',
+          'LA lifts and surrounds the nerve under the fascia iliaca. The spread drawing is illustrative.']
+      ],
+      src: {
+        tr: 'Görüntü: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A',
+        en: 'Image: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A',
+        url: 'https://doi.org/10.7759/cureus.21953', lic: 'CC BY 3.0', licUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        note: ['Yazarların etiketsiz paneli kırpılıp büyütüldü; etiketler aynı şeklin etiketli panellerinden aktarıldı. İğne izi ve LA yayılımı BlokNavi\'nin temsilî eğitim katmanıdır.',
+          'The authors\' unlabelled panel was cropped and enlarged; labels were copied from the labelled panels of the same figure. Needle trace and LA spread are an illustrative BlokNavi teaching layer.']
+      }
+    },
+
+    /* Fasya iliaka (infrainguinal): aynı görüntü, iğne lateral üçte birde fasya iliaka altına */
+    fib: {
+      img: 'usg-fnb.jpg', size: [505, 490], box: [0, 0, 505, 490],
+      title: ['Fasya iliaka bloğu (infrainguinal) · gerçek USG', 'Fascia iliaca block (infrainguinal) · real ultrasound'],
+      mask: [],
+      lab: [
+        ['n', 196, 150, 'FS', 'FN', 'Femoral sinir', 'Femoral nerve'],
+        ['v', 330, 190, 'FA', 'FA', 'Femoral arter', 'Femoral artery'],
+        ['m', 150, 365, 'İliopsoas', 'Iliopsoas', 'İliopsoas kası', 'Iliopsoas muscle'],
+        ['o', 56, 466, 'Lateral', 'Lateral', '', ''],
+        ['o', 450, 466, 'Medial', 'Medial', '', '']
+      ],
+      needle: [[0, 150], [105, 212]], tip: [110, 215],
+      la: { cx: 150, cy: 220, rx: 130, ry: 18 },
+      steps: [
+        ['Sonoanatomi', 'Sonoanatomy',
+          'Prob inguinal ligamentin altında transvers. Medialde femoral arter, lateralde iliopsoas ve üstünde parlak fasya iliaka çizgisi görülür.',
+          'Probe transverse below the inguinal ligament. The femoral artery is medial; iliopsoas lies lateral with the bright fascia iliaca line on top.'],
+        ['İğne yolu', 'Needle path',
+          'İğne lateral üçte birden düzlem içi ilerler; fasya lata ve fasya iliaka geçilir.',
+          'The needle advances in plane from the lateral third, through fascia lata and fascia iliaca.'],
+        ['Uç konumu', 'Tip position',
+          'Uç iliopsoasın üzerinde, fasya iliakanın altındadır; sinire doğrudan yaklaşılmaz.',
+          'The tip lies on iliopsoas, under the fascia iliaca; the nerve itself is not approached.'],
+        ['LA yayılımı', 'LA spread',
+          'LA fasya iliakayı kasın üzerinden ayırır, mediale femoral sinire ve laterale yayılır. Yayılım çizimi temsilîdir.',
+          'LA separates the fascia iliaca from the muscle and spreads medially to the femoral nerve and laterally. The spread drawing is illustrative.']
+      ],
+      src: {
+        tr: 'Görüntü: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A',
+        en: 'Image: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A',
+        url: 'https://doi.org/10.7759/cureus.21953', lic: 'CC BY 3.0', licUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        note: ['Femoral sinir bloğuyla aynı kesit kullanıldı. İğne izi ve LA yayılımı BlokNavi\'nin temsilî eğitim katmanıdır.',
+          'The same section as the femoral nerve block is used. Needle trace and LA spread are an illustrative BlokNavi teaching layer.']
+      }
+    },
+
+    /* Suprainguinal fasya iliaka: sagital oblik "papyon" görüntüsü; yazar çizgi ve yazıları kaldırıldı */
+    sifib: {
+      img: 'usg-sifib.jpg', size: [750, 646], box: [0, 0, 750, 646],
+      title: ['Suprainguinal fasya iliaka bloğu · gerçek USG (sagital oblik)', 'Suprainguinal fascia iliaca block · real ultrasound (sagittal oblique)'],
+      mask: [],
+      lab: [
+        ['m', 120, 120, 'Sartorius', 'Sartorius', 'Sartorius kası', 'Sartorius muscle'],
+        ['m', 630, 110, 'İO', 'IO', 'İç oblik kas', 'Internal oblique muscle'],
+        ['o', 330, 230, 'Fasya iliaka', 'Fascia iliaca', 'Fasya iliaka', 'Fascia iliaca'],
+        ['m', 360, 330, 'İliakus', 'Iliacus', 'İliakus kası', 'Iliacus muscle'],
+        ['o', 470, 560, 'İlium', 'Ilium', 'İliyak kemik', 'Iliac bone'],
+        ['o', 60, 625, 'Kaudal', 'Caudal', '', ''],
+        ['o', 680, 625, 'Kraniyal', 'Cranial', '', '']
+      ],
+      needle: [[20, 8], [322, 190]], tip: [328, 196],
+      la: { cx: 420, cy: 212, rx: 150, ry: 20 },
+      steps: [
+        ['Sonoanatomi', 'Sonoanatomy',
+          'Prob ASİS\'in medialinde sagital oblik. Kaudalde sartorius, kraniyalde iç oblik (İO) iliakusun üzerinde birleşir ("papyon"). Derinde iliyak kemik hattı görülür.',
+          'Probe sagittal oblique, medial to the ASIS. Sartorius (caudal) and internal oblique (IO, cranial) meet over iliacus (the "bow tie"). The iliac bone line lies deep.'],
+        ['İğne yolu', 'Needle path',
+          'İğne kaudalden kraniyale, düzlem içi ilerler.',
+          'The needle advances caudal to cranial, in plane.'],
+        ['Uç konumu', 'Tip position',
+          'Uç fasya iliakanın altında, iliakusun üzerindedir.',
+          'The tip lies under the fascia iliaca, on iliacus.'],
+        ['LA yayılımı', 'LA spread',
+          'LA fasya iliakayı iliakustan ayırır ve kraniyale, iliyak fossaya doğru yayılır. Yayılım çizimi temsilîdir.',
+          'LA separates the fascia iliaca from iliacus and spreads cranially into the iliac fossa. The spread drawing is illustrative.']
+      ],
+      src: {
+        tr: 'Görüntü: Desai DJ ve ark. Cureus 2023;15(3):e36374, Şekil 2',
+        en: 'Image: Desai DJ et al. Cureus 2023;15(3):e36374, Figure 2',
+        url: 'https://doi.org/10.7759/cureus.36374', lic: 'CC BY 3.0', licUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        note: ['Yazarların çizgileri, yazıları ve iğne oku görüntüden silinip çevre dokuyla dolduruldu; etiketler, iğne izi ve LA yayılımı BlokNavi\'nin eğitim katmanıdır.',
+          'The authors\' lines, text and needle arrow were removed and filled from surrounding tissue; labels, needle trace and LA spread are a BlokNavi teaching layer.']
+      }
+    },
+
+    /* PENG: konveks prob, AİİS–iliopubik eminens düzlemi; yazar çizgi ve yazıları kaldırıldı */
+    peng: {
+      img: 'usg-peng.jpg', size: [700, 470], box: [0, 0, 700, 470],
+      title: ['PENG bloğu · gerçek USG (konveks prob)', 'PENG block · real ultrasound (curved probe)'],
+      mask: [],
+      lab: [
+        ['m', 395, 205, 'Psoas tendonu', 'Psoas tendon', 'Psoas tendonu', 'Psoas tendon'],
+        ['o', 400, 330, 'İPE', 'IPE', 'İliopubik eminens', 'Iliopubic eminence'],
+        ['o', 120, 250, 'AİİS', 'AIIS', 'Ön alt iliak çıkıntı', 'Anterior inferior iliac spine'],
+        ['v', 565, 150, 'FA', 'FA', 'Femoral arter', 'Femoral artery'],
+        ['o', 70, 445, 'Lateral', 'Lateral', '', ''],
+        ['o', 630, 445, 'Medial', 'Medial', '', '']
+      ],
+      needle: [[130, 30], [340, 272]], tip: [345, 278],
+      la: { cx: 400, cy: 282, rx: 75, ry: 16 },
+      steps: [
+        ['Sonoanatomi', 'Sonoanatomy',
+          'Konveks prob AİİS hizasında, pubik ramusa paralel. Lateralde AİİS, medialde iliopubik eminens (İPE); aralarındaki çukurda psoas tendonu, daha medialde femoral arter (FA).',
+          'Curved probe at the AIIS, parallel to the pubic ramus. AIIS laterally, iliopubic eminence (IPE) medially; the psoas tendon sits in the groove between, the femoral artery (FA) further medial.'],
+        ['İğne yolu', 'Needle path',
+          'İğne lateralden mediale, düzlem içi ilerler ve kemiğe dokunur.',
+          'The needle advances lateral to medial, in plane, and touches bone.'],
+        ['Uç konumu', 'Tip position',
+          'Uç psoas tendonunun altında, iliopubik eminensin periostu üzerindedir.',
+          'The tip lies beneath the psoas tendon, on the periosteum of the iliopubic eminence.'],
+        ['LA yayılımı', 'LA spread',
+          'LA tendonu kemikten kaldırır ve tendon ile periost arasında yayılır. Yayılım çizimi temsilîdir.',
+          'LA lifts the tendon off the bone and spreads between tendon and periosteum. The spread drawing is illustrative.']
+      ],
+      src: {
+        tr: 'Görüntü: Desai DJ ve ark. Cureus 2023;15(3):e36374, Şekil 1',
+        en: 'Image: Desai DJ et al. Cureus 2023;15(3):e36374, Figure 1',
+        url: 'https://doi.org/10.7759/cureus.36374', lic: 'CC BY 3.0', licUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        note: ['Yazarların çizgileri, yazıları ve iğne oku görüntüden silinip çevre dokuyla dolduruldu; etiketler, iğne izi ve LA yayılımı BlokNavi\'nin eğitim katmanıdır.',
+          'The authors\' lines, text and needle arrow were removed and filled from surrounding tissue; labels, needle trace and LA spread are a BlokNavi teaching layer.']
+      }
+    },
+
+    /* Popliteal siyatik: yazarların blok öncesi paneli (Şekil 11A) */
+    pop: {
+      img: 'usg-pop.jpg', size: [708, 532], box: [0, 0, 708, 532],
+      title: ['Popliteal siyatik blok · gerçek USG (bifurkasyon düzeyi)', 'Popliteal sciatic block · real ultrasound (bifurcation level)'],
+      mask: [],
+      lab: [
+        ['n', 352, 140, 'Siyatik', 'Sciatic', 'Siyatik sinir (tibial + ortak peroneal)', 'Sciatic nerve (tibial + common peroneal)'],
+        ['m', 566, 90, 'BF', 'BF', 'Biseps femoris kası', 'Biceps femoris muscle'],
+        ['m', 110, 190, 'ST/SM', 'ST/SM', 'Semitendinozus ve semimembranozus', 'Semitendinosus and semimembranosus'],
+        ['o', 60, 505, 'Medial', 'Medial', '', ''],
+        ['o', 648, 505, 'Lateral', 'Lateral', '', '']
+      ],
+      needle: [[706, 160], [446, 212]], tip: [440, 214],
+      la: { cx: 352, cy: 210, rx: 130, ry: 85 },
+      steps: [
+        ['Sonoanatomi', 'Sonoanatomy',
+          'Prob popliteal kirizin 5–10 cm üstünde transvers. Siyatik sinir lateralde biseps femoris (BF), medialde semitendinozus ve semimembranozus (ST/SM) arasında, yuvarlak bal peteği görünümündedir.',
+          'Probe transverse 5–10 cm above the popliteal crease. The sciatic nerve appears as a round honeycomb between biceps femoris (BF) laterally and semitendinosus/semimembranosus (ST/SM) medially.'],
+        ['İğne yolu', 'Needle path',
+          'İğne lateralden, düzlem içi, biseps femoris içinden ilerler.',
+          'The needle advances in plane from lateral, through biceps femoris.'],
+        ['Uç konumu', 'Tip position',
+          'Uç ortak paranöral kılıfın içinde, sinirin lateral kenarındadır; sinir içine girilmez.',
+          'The tip is inside the common paraneural sheath at the lateral edge of the nerve, never inside the nerve.'],
+        ['LA yayılımı', 'LA spread',
+          'LA kılıf içinde siniri çevreler ve tibial ile ortak peroneal bileşenleri birbirinden ayırır. Yayılım çizimi yazarların blok sonrası paneline (Şekil 11B) göre çizilmiştir.',
+          'LA surrounds the nerve inside the sheath and separates the tibial and common peroneal components. The spread follows the authors\' post-block panel (Figure 11B).']
+      ],
+      src: {
+        tr: 'Görüntü: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 11A',
+        en: 'Image: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 11A',
+        url: 'https://doi.org/10.7759/cureus.21953', lic: 'CC BY 3.0', licUrl: 'https://creativecommons.org/licenses/by/3.0/',
+        note: ['Yazarların blok öncesi paneli kırpıldı ve panel numarası silindi; etiketler, iğne izi ve LA yayılımı BlokNavi\'nin eğitim katmanıdır.',
+          'The authors\' pre-block panel was cropped and its panel number removed; labels, needle trace and LA spread are a BlokNavi teaching layer.']
+      }
     }
   };
+
+  /* İpuçları: ilk kez blok yapacak hekim için sırayla bulunacak sonografik işaretler ve adımlar. [tr, en] */
+  var TIPS = {
+    isb: [
+      ['Lineer prob; hasta sırtüstü, baş karşı tarafa hafif dönük. Probu krikoid (C6) hizasında boyuna dik, transvers koy.', 'Linear probe; patient supine, head turned slightly away. Place the probe transverse at the level of the cricoid (C6).'],
+      ['Ortada karotis arteri ve iç juguler veni bul; sternokleidomastoid (SKM) yüzeydedir.', 'Find the carotid artery and internal jugular vein; sternocleidomastoid (SCM) is superficial.'],
+      ['Probu laterale kaydır: anterior ve orta skalen kaslar arasında üst üste dizilmiş 2–3 yuvarlak hipoekoik yapıyı ("trafik ışığı") bul. Bunlar C5, C6 (ve C7) kökleridir.', 'Slide laterally: between anterior and middle scalene find 2–3 stacked round hypoechoic structures (the "traffic light"). These are the C5, C6 (and C7) roots.'],
+      ['Emin değilsen kökleri supraklaviküler fossaya kadar izle (subklavyen arterin lateralindeki sinir kümesi), sonra yeniden yukarı çık.', 'If unsure, trace the roots down to the supraclavicular fossa (the nerve cluster lateral to the subclavian artery), then come back up.'],
+      ['Renkli Doppler ile iğne yolundaki damarları (vertebral arter, transvers servikal ve dorsal skapular arter) kontrol et.', 'Use colour Doppler to check for vessels in the needle path (vertebral, transverse cervical, dorsal scapular arteries).'],
+      ['İğneyi lateralden düzlem içi, yaklaşık 20–30° sığ açıyla, orta skalen kasın içinden ilerlet; ucu her an gör.', 'Advance the needle in plane from lateral at a shallow angle of about 20–30°, through middle scalene; keep the tip in view.'],
+      ['Uç C5 ile C6 kökleri arasında, kök dışında olsun. Aspirasyondan sonra 1–2 mL test dozu ver; sıvı kökleri birbirinden ayırmalı, kas içinde kaybolmamalı.', 'Place the tip between the C5 and C6 roots, outside the roots. After aspiration give a 1–2 mL test dose; fluid should separate the roots, not vanish into muscle.'],
+      ['LA\'yı (genellikle 10–15 mL) 3–5 mL\'lik bölümlerle ver. Ağrı, parestezi ya da yüksek direnç varsa dur ve iğneyi geri çek.', 'Give the LA (usually 10–15 mL) in 3–5 mL aliquots. Stop and withdraw if there is pain, paraesthesia or high resistance.'],
+      ['Frenik sinir bloğu ve hemidiyafram paralizisi çok sıktır: solunum rezervi düşük hastada blok seçimini yeniden düşün.', 'Phrenic block with hemidiaphragmatic paresis is very common: reconsider the block in patients with poor respiratory reserve.']
+    ],
+    esp: [
+      ['Lineer prob (iri hastada konveks); hasta oturur ya da yan yatar. Probu orta hatta, spinöz çıkıntılar üzerinde parasagital koy.', 'Linear probe (curved in larger patients); patient sitting or lateral. Start parasagittal over the spinous processes.'],
+      ['Seviyeyi say: 12. kaburgadan yukarı ya da C7/T1\'den aşağı. Hedef seviyede (ör. T5) dur.', 'Count the level up from the 12th rib or down from C7/T1. Stop at the target level (e.g. T5).'],
+      ['Probu yaklaşık 3 cm laterale kaydır: yuvarlak kaburgalar ve plevra kayması görüyorsan fazla laterale gittin. Düz, kare biçimli, altı gölgeli transvers çıkıntıları (TP) bul.', 'Slide about 3 cm laterally: rounded ribs with pleural sliding mean you are too lateral. Find the flat, square transverse processes (TP) with acoustic shadows.'],
+      ['TP\'nin üstündeki katmanları tanı: trapez, rhomboid majör ve TP\'ye yapışan erektör spina.', 'Identify the layers above the TP: trapezius, rhomboid major and erector spinae on the TP.'],
+      ['İğneyi kraniyalden kaudale düzlem içi, yaklaşık 30–40° açıyla ilerlet ve TP\'nin arka yüzüne dokun. Kemik teması güvenlik sınırıdır.', 'Advance the needle cranial to caudal in plane at about 30–40° and touch the back of the TP. Bone contact is your safety stop.'],
+      ['1–2 mL test dozu ver: sıvı erektör spina ile TP arasında kraniokaudal açılıp kası kaldırmalı. Kas içinde bulanık yayılımda ucu hafifçe ayarla.', 'Give a 1–2 mL test dose: fluid should open craniocaudally between erector spinae and the TP and lift the muscle. If it spreads within muscle, adjust the tip slightly.'],
+      ['20–30 mL\'yi aspirasyonla, bölerek ver. Bilateral blokta toplam LA dozunu hesapla.', 'Give 20–30 mL in aliquots with aspiration. For bilateral blocks calculate the total LA dose.']
+    ],
+    tap: [
+      ['Lineer prob; hasta sırtüstü. Probu midaksiller hatta, kosta kenarı ile iliak krest arasında transvers koy.', 'Linear probe; patient supine. Place the probe transverse on the mid-axillary line between the costal margin and the iliac crest.'],
+      ['Yüzeyden derine üç kası tanı: dış oblik, iç oblik (genellikle en kalın) ve transversus abdominis (ince, koyu). En altta periton ve hareketli barsak görülür.', 'Identify three muscles from superficial to deep: external oblique, internal oblique (usually thickest) and transversus abdominis (thin, dark). Peritoneum and moving bowel lie beneath.'],
+      ['Hedef, iç oblik ile transversus abdominis arasındaki parlak fasya çizgisidir.', 'The target is the bright fascial line between internal oblique and transversus abdominis.'],
+      ['İğneyi medialden (önden) düzlem içi, yaklaşık 30° açıyla ilerlet; dış ve iç oblik fasyalarını geçerken "pop" hissini fark et.', 'Advance the needle in plane from medial (anterior) at about 30°; feel the "pops" through the external and internal oblique fasciae.'],
+      ['1–2 mL hidrodiseksiyon yap: sıvı iki kas arasında mercek gibi açılmalı. Kas içinde bulanık yayılımda derinliği ayarla.', 'Hydrodissect with 1–2 mL: fluid should open as a lens between the two muscles. If it spreads inside muscle, adjust the depth.'],
+      ['Taraf başına 15–20 mL ver. Ucu her an gör; periton geçilmemeli. Bilateral blokta toplam dozu hesapla.', 'Give 15–20 mL per side. Keep the tip in view; do not cross the peritoneum. For bilateral blocks calculate the total dose.']
+    ],
+    acb: [
+      ['Lineer prob; uyluk hafif dış rotasyonda. Probu uyluk ortasında transvers koy.', 'Linear probe; thigh slightly externally rotated. Place the probe transverse at mid-thigh.'],
+      ['Sartorius kasını bul (yüzeyde, mekik biçimli); altında femoral arteri Doppler ile doğrula.', 'Find sartorius (superficial, boat-shaped) and confirm the femoral artery beneath it with Doppler.'],
+      ['Femoral üçgenin tepesini bul: sartoriusun medial kenarının adduktor longusun medial kenarıyla kesiştiği nokta. Adduktor kanal bunun hemen distalindedir.', 'Find the apex of the femoral triangle, where the medial border of sartorius crosses the medial border of adductor longus. The adductor canal starts just distal to it.'],
+      ['Safen siniri arterin lateralinde ya da önünde küçük hiperekoik bir yapı olarak ara; görülmese de hedef arterin lateralidir.', 'Look for the saphenous nerve as a small hyperechoic dot lateral or anterior to the artery; even if unseen, the target is lateral to the artery.'],
+      ['İğneyi anterolateralden düzlem içi, yaklaşık 30–45° açıyla, vastus medialis üzerinden sartoriusun altına ilerlet.', 'Advance the needle in plane from anterolateral at about 30–45°, over vastus medialis and under sartorius.'],
+      ['Uç arterin lateralinde, sartoriusun altındaki fasyanın altında olsun. Aspirasyon ve test dozu sonrası arteri çevreleyen yayılım ara.', 'Put the tip lateral to the artery under the fascia beneath sartorius. After aspiration and a test dose, look for spread around the artery.'],
+      ['10–20 mL ver; her enjeksiyondan önce aspirasyon yap.', 'Give 10–20 mL, aspirating before each injection.']
+    ],
+    fnb: [
+      ['Lineer prob; hasta sırtüstü. Probu inguinal kıvrımda, ligamente paralel transvers koy.', 'Linear probe; patient supine. Place the probe transverse in the inguinal crease, parallel to the ligament.'],
+      ['Femoral arteri bul (pulsatil, Doppler); medialinde basınca kapanan femoral ven bulunur.', 'Find the femoral artery (pulsatile, Doppler); the compressible femoral vein lies medial to it.'],
+      ['Derin femoral arter ayrılıyorsa (iki arter görüyorsan) probu proksimale kaydır; tek arter görülen seviyede çalış.', 'If the deep femoral artery is branching off (two arteries), slide proximally and work where there is a single artery.'],
+      ['Arterin 1–2 cm lateralinde, iliopsoasın üzerinde üçgen ya da oval hiperekoik femoral siniri bul; üstünde parlak fasya iliaka çizgisi vardır.', 'Find the triangular or oval hyperechoic femoral nerve 1–2 cm lateral to the artery, on iliopsoas, under the bright fascia iliaca line.'],
+      ['İğneyi lateralden düzlem içi, yaklaşık 30° açıyla ilerlet ve fasya iliakayı del ("pop" hissi).', 'Advance the needle in plane from lateral at about 30° and pierce the fascia iliaca (a "pop").'],
+      ['Uç sinirin lateral kenarında, fasya iliakanın altında olsun. Test dozu siniri kaldırmalı ya da çevrelemeli.', 'Put the tip at the lateral edge of the nerve, under the fascia iliaca. The test dose should lift or surround the nerve.'],
+      ['10–20 mL ver. Kuadriseps güçsüzlüğü olacağını ve düşme riskini hastaya ve ekibe bildir.', 'Give 10–20 mL. Warn the patient and team about quadriceps weakness and fall risk.']
+    ],
+    fib: [
+      ['Lineer prob; hasta sırtüstü. Probu inguinal ligamentin hemen altında transvers koy.', 'Linear probe; patient supine. Place the probe transverse just below the inguinal ligament.'],
+      ['Medialde femoral arteri bul; laterale doğru iliakus kasını ve üstündeki parlak fasya iliaka çizgisini izle. Daha lateralde ve yüzeyde sartorius görülür.', 'Find the femoral artery medially; follow iliacus laterally with the bright fascia iliaca line on top. Sartorius lies further lateral and superficial.'],
+      ['Hedef, lateral üçte birde fasya iliaka ile iliakus arasıdır; femoral sinire doğrudan yaklaşılmaz.', 'The target is between fascia iliaca and iliacus in the lateral third; the femoral nerve itself is not approached.'],
+      ['İğneyi lateralden düzlem içi, yaklaşık 30° açıyla ilerlet; fasya lata ve fasya iliakayı geç (iki "pop").', 'Advance in plane from lateral at about 30°, through fascia lata and fascia iliaca (two "pops").'],
+      ['Test dozu fasya iliakayı iliakustan ayırıp mediale ve laterale yaymalı. Kas içinde yayılırsa ucu hafif geri çek.', 'The test dose should separate fascia iliaca from iliacus and spread medially and laterally. If it spreads in muscle, withdraw slightly.'],
+      ['Yüksek hacim (30–40 mL) ve düşük konsantrasyon kullan; maksimum dozu kiloya göre hesapla.', 'Use high volume (30–40 mL) and low concentration; calculate the maximum dose for weight.']
+    ],
+    sifib: [
+      ['Lineer prob; hasta sırtüstü. Probu ASİS üzerinde sagital koy, sonra mediale ve hafif kaudale kaydır.', 'Linear probe; patient supine. Place the probe sagittal over the ASIS, then slide medially and slightly caudally.'],
+      ['ASİS\'in akustik gölgesini gör; altında iliyak kemik hattı ve üstünde iliakus kası uzanır.', 'See the acoustic shadow of the ASIS; the iliac bone line runs beneath with iliacus on top.'],
+      ['"Papyon" işaretini bul: sartorius (kaudalde) ile iç oblik (kraniyalde) kasları iliakusun üzerinde birleşir.', 'Find the "bow tie": sartorius (caudal) and internal oblique (cranial) meet over iliacus.'],
+      ['Fasya iliaka üzerinde derin sirkumfleks iliyak arteri Doppler ile ara; hedef seviyeyi gösterir ve iğne yolundan kaçınılır.', 'Look for the deep circumflex iliac artery on the fascia iliaca with Doppler; it marks the level and should be avoided.'],
+      ['İğneyi kaudalden kraniyale düzlem içi, yaklaşık 30–45° açıyla ilerlet ve fasya iliakayı del.', 'Advance the needle caudal to cranial in plane at about 30–45° and pierce the fascia iliaca.'],
+      ['Test dozu fasya iliakayı iliakustan ayırıp kraniyale, iliyak fossaya doğru açmalı.', 'The test dose should separate fascia iliaca from iliacus and open cranially into the iliac fossa.'],
+      ['30–40 mL düşük konsantrasyonlu LA ver; maksimum dozu hesapla.', 'Give 30–40 mL of low-concentration LA; calculate the maximum dose.']
+    ],
+    peng: [
+      ['Konveks prob; hasta sırtüstü. Probu AİİS hizasında transvers koy, sonra pubik ramusa paralel olacak şekilde yaklaşık 45° döndür.', 'Curved probe; patient supine. Place it transverse at the AIIS, then rotate about 45° to lie parallel to the pubic ramus.'],
+      ['Lateralde AİİS\'i, medialde iliopubik eminensi (İPE) gör; aralarında iliopsoas kası ve parlak psoas tendonu yer alır. Daha medialde femoral arter pulsatildir.', 'See the AIIS laterally and the iliopubic eminence (IPE) medially, with iliopsoas and the bright psoas tendon between them. The femoral artery pulsates further medially.'],
+      ['Hedef, psoas tendonunun altındaki, kemik üzerindeki muskulofasyal plandır.', 'The target is the musculofascial plane beneath the psoas tendon, on bone.'],
+      ['İğneyi lateralden mediale düzlem içi ilerlet ve kemiğe dokun. Dik yaklaşım konveks probla ucu kaybettirir; ucu sürekli gör.', 'Advance the needle in plane lateral to medial and touch bone. Steep angles lose the tip with a curved probe; keep it in view.'],
+      ['Test dozu psoas tendonunu kemikten kaldırmalı. Femoral arter ve sinire yakınlığa dikkat.', 'The test dose should lift the psoas tendon off the bone. Mind the femoral artery and nerve nearby.'],
+      ['15–20 mL ver. Fazla hacim ya da yüzeyel enjeksiyon femoral sinire yayılıp kuadriseps güçsüzlüğü yapabilir.', 'Give 15–20 mL. Larger volumes or superficial injection can reach the femoral nerve and weaken quadriceps.']
+    ],
+    pop: [
+      ['Lineer prob; hasta yan, yüzüstü ya da bacak yükseltilmiş sırtüstü. Probu popliteal kirizde transvers koy.', 'Linear probe; patient lateral, prone or supine with the leg raised. Start transverse at the popliteal crease.'],
+      ['En derindeki pulsatil popliteal arteri bul; üstünde popliteal ven. Tibial sinir venin yüzeyelinde hiperekoik yuvarlak yapıdır.', 'Find the deepest pulsatile structure, the popliteal artery, with the popliteal vein above it. The tibial nerve is the round hyperechoic structure superficial to the vein.'],
+      ['Ortak peroneal siniri lateralde, biseps femorise yakın bul. İki siniri yukarı izle ve birleştikleri bifurkasyon noktasını belirle (kirizin yaklaşık 5–10 cm üstü).', 'Find the common peroneal nerve laterally near biceps femoris. Trace both nerves up to where they join, the bifurcation (about 5–10 cm above the crease).'],
+      ['Sinir silik görünürse probu hafifçe kaudale eğ; anizotropi siniri parlatır.', 'If the nerve looks faint, tilt the probe slightly caudally; anisotropy brightens it.'],
+      ['İğneyi lateralden düzlem içi, biseps femoris içinden ilerlet (yatay ya da sığ açı).', 'Advance the needle in plane from lateral through biceps femoris (horizontal or shallow angle).'],
+      ['Uç ortak paranöral kılıfın içinde, iki sinirin arasında olsun. Test dozu iki siniri birbirinden ayırmalı; sinir içine enjeksiyon yapma.', 'Put the tip inside the common paraneural sheath, between the two nerves. The test dose should separate the nerves; never inject into a nerve.'],
+      ['15–20 mL ver; aspirasyon ve düşük enjeksiyon basıncı kullan.', 'Give 15–20 mL with aspiration and low injection pressure.']
+    ]
+  };
+  var TIPS_ALL = ['Her blokta: monitörizasyon, damar yolu ve lipid emülsiyonu hazır olsun. Her 3–5 mL\'den önce aspirasyon yap, düşük enjeksiyon basıncı kullan, ucu her an gör. Açılar ve hacimler yol göstericidir; hastaya ve kurum protokolüne göre ayarla.',
+    'For every block: monitoring, IV access and lipid emulsion ready. Aspirate before every 3–5 mL, keep injection pressure low and the tip in view. Angles and volumes are a guide; adjust to the patient and your institutional protocol.'];
 
   var CSS = '.usgr{margin:6px 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}' +
     '.usgr .ur-h{display:flex;align-items:center;gap:8px;padding:9px 12px;font:600 14px var(--font-head,system-ui)}' +
@@ -188,6 +463,9 @@
     '.usgr .ur-c .ur-sp{flex:1}' +
     '.usgr .ur-t{padding:4px 12px 2px;font:14px/1.5 var(--font-body,system-ui);min-height:4.5em}' +
     '.usgr .ur-t b{font-family:var(--font-head,system-ui)}' +
+    '.usgr .ur-tips{margin:4px 12px 8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}' +
+    '.usgr .ur-tips ol{margin:0;padding-left:1.4em;font:14px/1.55 var(--font-body,system-ui)}.usgr .ur-tips li{margin:4px 0}' +
+    '.usgr .ur-tips p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}' +
     '.usgr .ur-s{padding:6px 12px 10px;font-size:12px;color:var(--muted)}.usgr .ur-s a{color:inherit}' +
     '@media (prefers-reduced-motion:reduce){.usgr *{transition:none!important;animation:none!important}}';
 
@@ -269,8 +547,10 @@
       '<div class="ur-c">' + btns + '<span class="ur-sp"></span>' +
       '<button type="button" data-ur="play">▶ ' + w('Oynat', 'Play') + '</button>' +
       '<button type="button" data-ur="lab" aria-pressed="true">' + w('Etiketler', 'Labels') + '</button>' +
-      '<button type="button" data-ur="raw" aria-pressed="false">' + w('Yalın görüntü', 'Plain image') + '</button></div>' +
+      '<button type="button" data-ur="raw" aria-pressed="false">' + w('Yalın görüntü', 'Plain image') + '</button>' +
+      (TIPS[k] ? '<button type="button" data-ur="tip" aria-expanded="false" aria-controls="' + id + 't">💡 ' + w('İpuçları', 'Tips') + '</button>' : '') + '</div>' +
       '<p class="ur-t" aria-live="polite"><b>' + esc(w(st[0], st[1])) + ':</b> ' + esc(w(st[2], st[3])) + '</p>' +
+      (TIPS[k] ? '<div class="ur-tips" id="' + id + 't" hidden><ol>' + TIPS[k].map(function (t) { return '<li>' + esc(w(t[0], t[1])) + '</li>'; }).join('') + '</ol><p>' + esc(w(TIPS_ALL[0], TIPS_ALL[1])) + '</p></div>' : '') +
       '<p class="ur-s">' + esc(EN() ? d.src.en : d.src.tr) + ' · <a href="' + d.src.url + '" target="_blank" rel="noopener">' + d.src.url.replace('https://', '') + '</a> · <a href="' + d.src.licUrl + '" target="_blank" rel="noopener">' + d.src.lic + '</a>. ' +
       (d.src.note ? w(d.src.note[0], d.src.note[1]) : w('Yazarların etiketleri kaldırıldı; etiketler, iğne izi ve LA yayılımı BlokNavi\'nin eğitim katmanıdır.', 'The authors\' labels were removed; labels, needle trace and LA spread are a BlokNavi teaching layer.')) + '</p></div>';
   }
@@ -290,6 +570,9 @@
     else if (a === 'lab' || a === 'raw') {
       var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
       el.classList.toggle(a === 'lab' ? 'nolab' : 'raw', a === 'lab' ? !on : on);
+    } else if (a === 'tip') {
+      var op = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', op); b.setAttribute('aria-pressed', op);
+      var p = el.querySelector('.ur-tips'); if (p) p.hidden = !op;
     } else if (a === 'play') {
       if (el._ut) { stop(el); return; }
       var n = R[el.getAttribute('data-k')].steps.length; go(el, 0);

@@ -85,6 +85,41 @@ const REGIONS = {
       ['fv', 'FJ2144', 'ves', 900, ['Femoral ven', 'Femoral vein'], zIn(420, 780)],
       ['gsv', 'FJ2145', 'ves', 600, ['Büyük safen ven', 'Great saphenous vein'], zIn(420, 780)]
     ]
+  },
+  /* kasık bölgesi: femoral sinir, fasya iliaka (infra- ve suprainguinal) ve PENG blokları bu paketi paylaşır;
+     iğne ve LA her blokta anat-gercek.js içinde ayrı tanımlanır */
+  ing: {
+    center: [-75, -110, 830],
+    parts: [
+      ['hip', 'FJ3152', 'bone', 5000, ['İliak kemik (ASİS, AİİS, iliopubik eminens)', 'Hip bone (ASIS, AIIS, iliopubic eminence)'], zIn(740, 970)],
+      ['fem', 'FJ3365', 'bone', 2500, ['Femur başı ve boynu', 'Femoral head and neck'], zIn(700, 840)],
+      ['ili', 'FJ1422', 'dm', 2600, ['İliakus kası', 'Iliacus muscle'], zIn(700, 970)],
+      ['pso', 'FJ1431', 'dm', 2600, ['Psoas majör (tendonu)', 'Psoas major (tendon)'], zIn(700, 1000)],
+      ['pec', 'FJ1427', 'dm', 1800, ['Pektineus', 'Pectineus'], zIn(700, 830)],
+      ['srt', 'FJ1434', 'sm', 2000, ['Sartorius kası', 'Sartorius muscle'], zIn(700, 910)],
+      ['rf', 'FJ1433', 'sm', 1800, ['Rektus femoris', 'Rectus femoris'], zIn(700, 880)],
+      ['tfl', 'FJ1438', 'sm', 1600, ['Tensör fasya lata', 'Tensor fasciae latae'], zIn(700, 930)],
+      ['fa', 'FJ2143', 'ves', 800, ['Femoral arter', 'Femoral artery'], zIn(700, 840)],
+      ['eia', 'FJ3567', 'ves', 600, ['Dış iliyak arter', 'External iliac artery']],
+      ['fv', 'FJ2144', 'ves', 800, ['Femoral ven', 'Femoral vein'], zIn(700, 810)],
+      ['eiv', 'FJ3568', 'ves', 600, ['Dış iliyak ven', 'External iliac vein']]
+    ]
+  },
+  pop: {
+    center: [-75, -60, 470],
+    parts: [
+      ['fem', 'FJ3365', 'bone', 2500, ['Femur (distal)', 'Femur (distal)'], zIn(330, 640)],
+      ['tib', 'FJ3387', 'bone', 1600, ['Tibia (proksimal)', 'Tibia (proximal)'], zIn(270, 400)],
+      ['fib', 'FJ3366', 'bone', 900, ['Fibula başı', 'Fibular head'], zIn(270, 400)],
+      ['bfl', 'FJ1395', 'sm', 2400, ['Biseps femoris uzun başı', 'Biceps femoris long head'], zIn(330, 640)],
+      ['bfs', 'FJ1444', 'dm', 1800, ['Biseps femoris kısa başı', 'Biceps femoris short head'], zIn(330, 640)],
+      ['st', 'FJ1436', 'sm', 1800, ['Semitendinozus', 'Semitendinosus'], zIn(330, 640)],
+      ['smb', 'FJ1435', 'dm', 2200, ['Semimembranozus', 'Semimembranosus'], zIn(330, 640)],
+      ['gl', 'FJ1394', 'sm', 1600, ['Gastroknemius lateral başı', 'Gastrocnemius lateral head'], zIn(300, 430)],
+      ['gm', 'FJ1397', 'sm', 1600, ['Gastroknemius medial başı', 'Gastrocnemius medial head'], zIn(300, 430)],
+      ['pv', 'FJ2171', 'ves', 700, ['Popliteal ven', 'Popliteal vein'], zIn(320, 500)],
+      ['fa', 'FJ2143', 'ves', 600, ['Femoral arter (adduktor hiatusa)', 'Femoral artery (to adductor hiatus)'], zIn(460, 640)]
+    ]
   }
 };
 
@@ -242,6 +277,33 @@ if (REGION === 'tap') {
   for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) { idx.push(g(0, j, k), g(0, j, k + 1), g(0, j + 1, k + 1), g(0, j, k), g(0, j + 1, k + 1), g(0, j + 1, k)); idx.push(g(1, j, k), g(1, j + 1, k + 1), g(1, j, k + 1), g(1, j, k), g(1, j + 1, k), g(1, j + 1, k + 1)); }
   X.meshes.push({ id: 'la', g: 'blk', name: ['Lokal anestezik (temsilî)', 'Local anaesthetic (illustrative)'], v: new Float32Array(v), i: new Uint32Array(idx) });
   X.la = { mesh: 'la' };
+}
+
+if (REGION === 'ing') {
+  /* Ölçülen işaretler (mm): ASİS [-130,-139,896], AİİS [-121,-121,874], iliopubik eminens [-51,-115,804];
+     femoral arter z820 [-48,-120], iliopsoas ön yüzü z820 x-60..-70 y≈-113. Femoral sinir psoas-iliakus oluğunda,
+     fasya iliakanın altında, arterin ~1,5 cm lateralinde iner. */
+  X.nerves.push(['fn', 2.2, ['Femoral sinir (L2–L4)', 'Femoral nerve (L2–L4)'],
+    [[-74, -84, 950], [-77, -100, 915], [-79, -110, 880], [-74, -116, 850], [-64, -120, 820], [-60, -123, 795]]]);
+  X.nerves.push(['sap', 1.2, ['Safen sinir', 'Saphenous nerve'], [[-60, -123, 795], [-57, -129, 770], [-55, -131, 740], [-52, -129, 710]]]);
+  X.nerves.push(['fnm', 1.3, ['Femoral sinir kas dalları', 'Femoral nerve muscular branches'], [[-60, -123, 795], [-70, -126, 772], [-82, -127, 748], [-92, -124, 720]]]);
+  X.nerves.push(['fnc', 1.0, ['Ön femoral kutanöz dallar', 'Anterior femoral cutaneous branches'], [[-61, -124, 792], [-70, -134, 772], [-82, -139, 748], [-92, -141, 722]]]);
+  X.nerves.push(['lfcn', 1.2, ['Lateral femoral kutanöz sinir', 'Lateral femoral cutaneous nerve'],
+    [[-62, -70, 965], [-88, -92, 940], [-110, -114, 914], [-122, -134, 898], [-124, -142, 878], [-127, -142, 845], [-130, -140, 815]]]);
+  /* eklem dalları: femoral sinirden ve medialden (aksesuar obturator/obturator) ön kapsüle, AİİS ile iliopubik eminens arası */
+  X.nerves.push(['afn', 0.8, ['Femoral sinirin eklem dalları (şematik)', 'Articular branches of femoral nerve (schematic)'], [[-76, -114, 862], [-86, -112, 848], [-93, -107, 836], [-96, -103, 826]]]);
+  X.nerves.push(['aon', 0.8, ['Aksesuar obturator / obturator eklem dalları (şematik)', 'Accessory obturator / obturator articular branches (schematic)'], [[-46, -104, 860], [-52, -110, 838], [-62, -112, 824], [-72, -109, 818]]]);
+}
+
+if (REGION === 'pop') {
+  /* Ölçülen kesitler (mm): biseps femoris lateralde x≈-100, semitendinozus/semimembranozus medialde x≈-45;
+     popliteal ven z470 [-78,-78]. Siyatik sinir venin arkasında (+y), iki kas grubunun arasında; bifurkasyon z≈470. */
+  X.nerves.push(['sci', 2.6, ['Siyatik sinir', 'Sciatic nerve'], [[-70, -46, 640], [-71, -48, 600], [-72, -50, 560], [-74, -53, 520], [-75, -55, 480]]]);
+  X.nerves.push(['tib', 2.0, ['Tibial sinir', 'Tibial nerve'], [[-75, -55, 480], [-77, -55, 450], [-80, -51, 415], [-80, -46, 385], [-78, -42, 350], [-76, -44, 320]]]);
+  X.nerves.push(['cpn', 1.6, ['Ortak peroneal sinir', 'Common peroneal nerve'], [[-75, -55, 480], [-84, -53, 455], [-95, -50, 425], [-103, -49, 395], [-111, -53, 368], [-116, -61, 345]]]);
+  const tip = [-84, -54, 470]; X.focus = tip;
+  X.needle = { from: [-142, -32, 470], tip };
+  X.la = { at: [-76, -55, 472], r: [12, 10, 30] };
 }
 
 /* ---- paketleme ---- */
