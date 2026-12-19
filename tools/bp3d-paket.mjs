@@ -15,6 +15,31 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* göğüs duvarı, sağ: PECS I, PECS II ve serratus anterior planı ortak paketi */
+  gog: {
+    center: [-110, -130, 1240],
+    parts: [
+      ['r2', 'FJ3336', 'bone', 1300, ['2. kaburga', '2nd rib']],
+      ['r3', 'FJ3338', 'bone', 1500, ['3. kaburga', '3rd rib']],
+      ['r4', 'FJ3340', 'bone', 1600, ['4. kaburga', '4th rib']],
+      ['r5', 'FJ3342', 'bone', 1600, ['5. kaburga', '5th rib']],
+      ['r6', 'FJ3344', 'bone', 1600, ['6. kaburga', '6th rib']],
+      ['r7', 'FJ3346', 'bone', 1500, ['7. kaburga', '7th rib']],
+      ['clav', 'FJ3362', 'bone', 1000, ['Klavikula', 'Clavicle']],
+      ['ic', 'FJ1454', 'dm', 5000, ['İnterkostal kaslar', 'Intercostal muscles'], (x, y, z) => z > 1130 && z < 1320 && y < -40],
+      ['pmi', 'FJ1456', 'dm', 2600, ['Pektoralis minör', 'Pectoralis minor']],
+      ['sa', 'FJ1459', 'dm', 5200, ['Serratus anterior', 'Serratus anterior'], zIn(1120, 1330)],
+      ['pmc', 'FJ1447', 'sm', 1500, ['Pektoralis majör (klaviküler baş)', 'Pectoralis major (clavicular head)']],
+      ['pms', 'FJ1464', 'sm', 2600, ['Pektoralis majör (sternokostal baş)', 'Pectoralis major (sternocostal head)']],
+      ['pma', 'FJ1446', 'sm', 1000, ['Pektoralis majör (abdominal baş)', 'Pectoralis major (abdominal head)']],
+      ['axa', 'FJ2268', 'ves', 700, ['Aksiller arter', 'Axillary artery']],
+      ['axv', 'FJ2269', 'ves', 700, ['Aksiller ven', 'Axillary vein']],
+      ['taa', 'FJ2304', 'ves', 300, ['Torakoakromiyal arter', 'Thoracoacromial artery']],
+      ['tap', 'FJ2361', 'ves', 400, ['Torakoakromiyal arter, pektoral dal', 'Thoracoacromial artery, pectoral branch']],
+      ['lta', 'FJ1938', 'ves', 600, ['Lateral torasik arter', 'Lateral thoracic artery']],
+      ['tda', 'FJ2305', 'ves', 500, ['Torakodorsal arter', 'Thoracodorsal artery']]
+    ]
+  },
   isb: {
     center: [-30, -80, 1395],
     parts: [
@@ -123,6 +148,9 @@ const REGIONS = {
   }
 };
 
+/* paravertebral: ESP ile aynı omur, kaburga ve kaslar + türetilmiş plevra */
+REGIONS.pvb = { parts: REGIONS.esp.parts };
+
 function findObj(id) {
   for (const d of fs.readdirSync(ROOT)) { const f = path.join(ROOT, d, id + '.obj'); if (fs.existsSync(f)) return f; }
   throw new Error('OBJ yok: ' + id);
@@ -193,7 +221,7 @@ function ribLowerPath(id, n, yMin) { /* kaburganın alt kenarı (kostal oluk), a
   const step = Math.max(1, Math.floor(pts.length / n)); return pts.filter((_, i) => i % step === 0);
 }
 
-if (REGION === 'esp') {
+if (REGION === 'esp' || REGION === 'pvb') {
   const tip = lateralTip('FJ3169'); /* T5 transvers çıkıntı ucu */
   const tip6 = lateralTip('FJ3171');
   X.focus = tip;
@@ -304,6 +332,80 @@ if (REGION === 'pop') {
   const tip = [-84, -54, 470]; X.focus = tip;
   X.needle = { from: [-142, -32, 470], tip };
   X.la = { at: [-76, -55, 472], r: [12, 10, 30] };
+}
+
+/* polar yüzey ızgarası: C çevresinde verilen parçaların en iç (min) ya da en dış (max) yarıçapı */
+function polar(pts, C, TH0, TH1, Z0, Z1, mode, DT = 4, DZ = 5) {
+  const nT = Math.round((TH1 - TH0) / DT) + 1, nZ = Math.round((Z1 - Z0) / DZ) + 1, r = Array.from({ length: nZ }, () => Array(nT).fill(NaN));
+  for (const p of pts) {
+    let a = Math.atan2(p[1] - C[1], p[0] - C[0]) * 180 / Math.PI; if (a < 0) a += 360;
+    const ti = Math.round((a - TH0) / DT), zi = Math.round((p[2] - Z0) / DZ); if (ti < 0 || ti >= nT || zi < 0 || zi >= nZ) continue;
+    const d = Math.hypot(p[0] - C[0], p[1] - C[1]), o = r[zi][ti]; if (isNaN(o) || (mode === 'min' ? d < o : d > o)) r[zi][ti] = d;
+  }
+  const nb = (g, z, t) => [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([a, b]) => g[z + a] && g[z + a][t + b]).filter(v => v > 0);
+  for (let it = 0; it < 40; it++) { const g = r.map(x => x.slice()); for (let z = 0; z < nZ; z++) for (let t = 0; t < nT; t++) if (isNaN(r[z][t])) { const v = nb(g, z, t); if (v.length) r[z][t] = v.reduce((a, b) => a + b, 0) / v.length; } }
+  for (let it = 0; it < 3; it++) { const g = r.map(x => x.slice()); for (let z = 0; z < nZ; z++) for (let t = 0; t < nT; t++) { const v = nb(g, z, t); const m = v.reduce((a, b) => a + b, 0) / v.length; r[z][t] = (g[z][t] + m) / 2; } }
+  return (th, z, d) => { const tf = Math.max(0, Math.min(nT - 1.001, (th - TH0) / DT)), zf = Math.max(0, Math.min(nZ - 1.001, (z - Z0) / DZ)), t = Math.floor(tf), k = Math.floor(zf), u = tf - t, w = zf - k;
+    const q = (1 - u) * (1 - w) * r[k][t] + u * (1 - w) * r[k][t + 1] + (1 - u) * w * r[k + 1][t] + u * w * r[k + 1][t + 1] + d, a = th * Math.PI / 180; return [C[0] + q * Math.cos(a), C[1] + q * Math.sin(a), z]; };
+}
+/* S yüzeyi üzerinde kapalı tabaka: h(u,v) yarı kalınlık, u,v ∈ [0,1] */
+function sheet(S, A, B, Za, Zb, mid, h, nu = 22, nv = 22) {
+  const v = [], idx = [], g = (s, j, k) => s * (nv + 1) * (nu + 1) + j * (nu + 1) + k;
+  for (let s = 0; s < 2; s++) for (let j = 0; j <= nv; j++) for (let k = 0; k <= nu; k++) v.push(...S(A + (B - A) * k / nu, Za + (Zb - Za) * j / nv, mid + (s ? -1 : 1) * h(k / nu, j / nv)));
+  for (let j = 0; j < nv; j++) for (let k = 0; k < nu; k++) { idx.push(g(0, j, k), g(0, j, k + 1), g(0, j + 1, k + 1), g(0, j, k), g(0, j + 1, k + 1), g(0, j + 1, k)); idx.push(g(1, j, k), g(1, j + 1, k + 1), g(1, j, k + 1), g(1, j, k), g(1, j + 1, k), g(1, j + 1, k + 1)); }
+  const wall = (a, b) => idx.push(g(0, ...a), g(1, ...a), g(1, ...b), g(0, ...a), g(1, ...b), g(0, ...b));
+  for (let k = 0; k < nu; k++) { wall([0, k + 1], [0, k]); wall([nv, k], [nv, k + 1]); }
+  for (let j = 0; j < nv; j++) { wall([j, 0], [j + 1, 0]); wall([j + 1, nu], [j, nu]); }
+  return { v, i: idx };
+}
+const joinM = (...m) => { const v = [], i = []; for (const a of m) { const o = v.length / 3; v.push(...a.v); i.push(...a.i.map(n => n + o)); } return { v: new Float32Array(v), i: new Uint32Array(i) }; };
+/* LA tabakası: kare ızgara elipse eşlenir, kalınlık kenara doğru incelir */
+const pool = (S, A, B, Za, Zb, mid, t) => {
+  const ca = (A + B) / 2, cz = (Za + Zb) / 2, ra = (B - A) / 2, rz = (Zb - Za) / 2;
+  return sheet((a, z, d) => { const x = (a - ca) / ra, y = (z - cz) / rz; return S(ca + ra * x * Math.sqrt(1 - y * y / 2), cz + rz * y * Math.sqrt(1 - x * x / 2), d); }, A, B, Za, Zb, mid,
+    (u, v) => { const x = 2 * u - 1, y = 2 * v - 1; return 0.15 + t * Math.sqrt(Math.max(0, 1 - (x * x + y * y - x * x * y * y))); }, 28, 28);
+};
+const LAN = ['Lokal anestezik (temsilî)', 'Local anaesthetic (illustrative)'];
+
+if (REGION === 'pvb') {
+  /* plevra: kaburga, interkostal kas ve omur iç yüzeyinin hemen içinden geçen şematik tabaka */
+  const C = [-60, -95], zk = (x, y, z) => z > 1175 && z < 1305 && x < -6;
+  const P = polar(['FJ3338', 'FJ3340', 'FJ3342', 'FJ3344', 'FJ3346', 'FJ1455', 'FJ3166', 'FJ3169', 'FJ3171', 'FJ3173'].flatMap(id => verts(id, zk)), C, 36, 160, 1185, 1295, 'min');
+  X.meshes.push({ id: 'pleura', g: 'dm', name: ['Paryetal plevra (şematik)', 'Parietal pleura (schematic)'], ...joinM(sheet(P, 40, 156, 1188, 1292, -2.2, () => 0.6, 30, 26)) });
+  const t = X.focus, th = Math.atan2(t[1] - 17 - C[1], t[0] + 6 - C[0]) * 180 / Math.PI, z = t[2] - 12;
+  const tip = P(th, z, 2.2); X.focus = tip; console.log('TP ucu', t, 'PVB uç', tip, 'açı', th);
+  X.needle = { from: [tip[0] - 46, tip[1] + 58, z - 4], tip };
+  X.meshes.push({ id: 'la', g: 'blk', name: LAN, ...joinM(pool(P, th - 16, th + 17, z - 24, z + 24, 2.2, 3.6)) });
+  X.la = { mesh: 'la' };
+}
+
+if (REGION === 'gog') {
+  /* Kesitlerden ölçülen planlar, C çevresinde polar yüzeyler: pektoralis minör dış yüzü (PECS I), serratus/kaburga dış yüzü (PECS II),
+     serratus dış yüzü (yüzeyel SAP). Latissimus dorsi BodyParts3D'de yok: serratusun üstünde şematik tabaka. */
+  const C = [-60, -95], all = (ids, keep) => ids.flatMap(id => verts(id, keep));
+  const PMI = polar(all(['FJ1456']), C, 196, 256, 1195, 1305, 'max');
+  const CW = polar(all(['FJ1459', 'FJ3336', 'FJ3338', 'FJ3340', 'FJ3342', 'FJ1454']), C, 176, 256, 1180, 1300, 'max');
+  const SA = polar(all(['FJ1459']), C, 108, 216, 1120, 1320, 'max');
+  const p1 = PMI(232, 1252, 1.6), p2 = CW(214, 1232, 1.8), p3 = SA(182, 1206, 1.8);
+  X.focus = p1;
+  X.meshes.push({ id: 'lat', g: 'sm', name: ['Latissimus dorsi (şematik)', 'Latissimus dorsi (schematic)'], ...joinM(sheet(SA, 116, 184, 1126, 1246, 8, () => 3.6, 24, 24)) });
+  X.meshes.push({ id: 'la1', g: 'blk', name: LAN, ...joinM(pool(PMI, 212, 250, 1226, 1282, 1.6, 2.8)) });
+  X.meshes.push({ id: 'la2', g: 'blk', name: LAN, ...joinM(pool(PMI, 216, 246, 1234, 1274, 1.6, 2.4), pool(CW, 190, 232, 1202, 1264, 1.8, 3)) });
+  X.meshes.push({ id: 'la3', g: 'blk', name: LAN, ...joinM(pool(SA, 154, 212, 1166, 1246, 1.8, 2.8)) });
+  /* sinirler */
+  X.nerves.push(['lpn', 1.3, ['Lateral pektoral sinir', 'Lateral pectoral nerve'], [[-122, -92, 1312], [-120, -112, 1304], PMI(214, 1290, 2), PMI(222, 1272, 1.6), PMI(230, 1252, 1.6), PMI(238, 1234, 1.6)]]);
+  X.nerves.push(['mpn', 1.1, ['Medial pektoral sinir', 'Medial pectoral nerve'], [[-130, -92, 1304], [-118, -110, 1290], CW(206, 1274, 2), PMI(212, 1256, -5), PMI(216, 1242, 1.4), PMI(222, 1226, 1.6)]]);
+  X.nerves.push(['ltn', 1.2, ['Long torasik sinir', 'Long thoracic nerve'], [SA(170, 1312, 1.4), SA(170, 1280, 1.4), SA(171, 1250, 1.4), SA(172, 1220, 1.4), SA(174, 1190, 1.4), SA(176, 1160, 1.4)]]);
+  X.nerves.push(['tdn', 1.1, ['Torakodorsal sinir', 'Thoracodorsal nerve'], [[-134, -84, 1290], [-135, -78, 1265], SA(158, 1240, 3.4), SA(154, 1210, 3.6), SA(152, 1180, 3.8)]]);
+  for (const [n, rib, a] of [[3, 'FJ3338', 190], [4, 'FJ3340', 187], [5, 'FJ3342', 184], [6, 'FJ3344', 182]]) {
+    /* interkostal sinir kaburganın alt kenarında; orta aksiller hatta lateral kutanöz dal serratusu delip öne ve arkaya ayrılır */
+    const rv = verts(rib), path = [];
+    for (let th = 120; th <= 236; th += 12) { const q = rv.filter(p => { let t = Math.atan2(p[1] - C[1], p[0] - C[0]) * 180 / Math.PI; if (t < 0) t += 360; return Math.abs(t - th) < 5; }); if (q.length < 4) continue; const z = Math.min(...q.map(p => p[2])), c = q.reduce((s, p) => [s[0] + p[0] / q.length, s[1] + p[1] / q.length], [0, 0]); path.push([c[0], c[1], z - 1.5]); }
+    X.nerves.push(['ic' + n, 1.1, ['T' + n + ' interkostal sinir', 'T' + n + ' intercostal nerve'], path]);
+    const s0 = path.reduce((b, p) => { let t = Math.atan2(p[1] - C[1], p[0] - C[0]) * 180 / Math.PI; if (t < 0) t += 360; return !b || Math.abs(t - a) < b.d ? { p, d: Math.abs(t - a) } : b; }, null).p;
+    X.nerves.push(['lc' + n, 0.9, ['T' + n + ' lateral kutanöz dal', 'T' + n + ' lateral cutaneous branch'], [s0, SA(a + 1, s0[2] - 5, -3), SA(a + 4, s0[2] - 9, 2), SA(a + 12, s0[2] - 13, 5), SA(a + 24, s0[2] - 18, 7)]]);
+  }
+  console.log('PECS I', p1, 'PECS II', p2, 'SAP', p3);
 }
 
 /* ---- paketleme ---- */

@@ -19,6 +19,7 @@ var MAT = {
   art: { c: 0xC8262E, r: 0.32, m: 0.0, cc: 0.6 },
   ven: { c: 0x3A5FA6, r: 0.34, m: 0.0, cc: 0.6 },
   nv: { c: 0xF0CF5A, r: 0.4, m: 0.0, cc: 0.4, em: 0x3a2a00 },
+  pl: { c: 0x8FC7D6, r: 0.35, m: 0.0, cc: 0.5 },
   la: { c: 0x27AE60, r: 0.2, m: 0.0, cc: 0.2 }
 };
 var VEN = { ijv: 1 };
@@ -205,7 +206,34 @@ var REG = {
     ],
     note: ['Sinirler, iğne ve LA bu modelin hamstring kasları ve popliteal ven hattına göre çizilmiş şematik eklemelerdir. BodyParts3D bu düzeyde popliteal arter içermez.',
       'Nerves, needle and LA are schematic additions placed between this model\'s hamstrings and along the popliteal vein. BodyParts3D has no popliteal artery at this level.']
-  }
+  },
+  pvb: {"title":["Gerçekçi 3B anatomi: torasik paravertebral blok (T5–T6, sağ)","Realistic 3D anatomy: thoracic paravertebral block (T5–T6, right)"],
+    "cam":[-0.16,0.1,-0.18],"dist":0.34,
+    "cut":{"n":[0,-1,0],"d":0.001,"tr":"Transvers kesit (USG düzlemi)","en":"Transverse section (ultrasound plane)"},
+    "labels":[["t5"],["r5"],["r6"],["lng"],["trp"],["pleura"],["n:vFJ3169"],["n:dFJ3169"]],
+    "steps":[["Anatomi","Anatomy","Paravertebral boşluk kama biçimlidir: medialde omur cismi ve foramen, önde-yanda paryetal plevra, arkada transvers çıkıntı ve superior kostotransvers bağ bulunur. Spinal sinir burada ventral ve dorsal dallarına ayrılır.","The paravertebral space is a wedge: vertebral body and foramen medially, parietal pleura anterolaterally, transverse process and superior costotransverse ligament posteriorly. The spinal nerve divides here into ventral and dorsal rami."],["İğne","Needle","İğne lateralden mediale, düzlem içi; kaslardan geçip transvers çıkıntının lateralinden boşluğun tepesine girer. Plevra hemen önündedir.","The needle runs lateral to medial in plane, through the muscles and past the transverse process into the apex of the space. The pleura lies immediately in front."],["LA yayılımı","LA spread","LA plevrayı öne iter, spinal siniri çevreler ve komşu seviyelere yukarı-aşağı yayılabilir. Epidural ve interkostal yayılım değişkendir.","LA pushes the pleura forward, surrounds the spinal nerve and may spread to adjacent levels. Epidural and intercostal spread vary."]],
+    "note":["Plevra, sinir yolları, iğne ve LA bu modelin omur ve kaburga ölçülerinden türetilmiş şematik eklemelerdir. Superior kostotransvers bağ ve sempatik zincir modelde yoktur.","Pleura, nerve paths, needle and LA are schematic additions derived from this model's vertebrae and ribs. The superior costotransverse ligament and sympathetic chain are not modelled."]},
+  pecs1: {"pkg":"gog","title":["Gerçekçi 3B anatomi: PECS I (interpektoral plan, sağ)","Realistic 3D anatomy: PECS I (interpectoral plane, right)"],
+    "cam":[-0.12,0.05,0.2],"dist":0.46,
+    "cut":{"n":[0,-1,0],"d":0.012,"tr":"Transvers kesit (3. kaburga düzeyi)","en":"Transverse section (3rd rib level)"},
+    "needle":{"from":[-72,-216,1288],"tip":[-105.2,-152.8,1252]},"la":{"mesh":"la1"},
+    "labels":[["pms"],["pmi"],["r3"],["clav"],["axa"],["tap"],["n:lpn"],["n:mpn"]],
+    "steps":[["Anatomi","Anatomy","Pektoralis minör, pektoralis majörün altındadır. Lateral pektoral sinir torakoakromiyal arterin pektoral dalıyla birlikte iki kas arasında seyreder; medial pektoral sinir çoğunlukla pektoralis minörü deler.","Pectoralis minor lies beneath pectoralis major. The lateral pectoral nerve runs between the muscles with the pectoral branch of the thoracoacromial artery; the medial pectoral nerve usually pierces pectoralis minor."],["İğne","Needle","İğne medialden laterale, düzlem içi; pektoralis majörden geçip iki kas arasındaki plana ulaşır.","The needle runs medial to lateral in plane, through pectoralis major to the plane between the muscles."],["LA yayılımı","LA spread","LA pektoralis minörün ön yüzünde yassı bir tabaka hâlinde yayılır ve pektoral sinirleri etkiler.","LA spreads as a flat layer on the front of pectoralis minor and reaches the pectoral nerves."]],
+    "note":["Sinirler, latissimus dorsi, iğne ve LA bu modelin kas ve kaburga yüzeylerine göre çizilmiş şematik eklemelerdir.","Nerves, latissimus dorsi, needle and LA are schematic additions placed on this model's muscle and rib surfaces."]},
+  pecs2: {"pkg":"gog","title":["Gerçekçi 3B anatomi: PECS II (pektoserratus planı, sağ)","Realistic 3D anatomy: PECS II (pectoserratus plane, right)"],
+    "cam":[-0.18,0.04,0.16],"dist":0.46,
+    "cut":{"n":[0,-1,0],"d":-0.008,"tr":"Transvers kesit (4. kaburga düzeyi)","en":"Transverse section (4th rib level)"},
+    "needle":{"from":[-92,-222,1276],"tip":[-114,-131.4,1232]},"la":{"mesh":"la2"},
+    "labels":[["pms"],["pmi"],["sa"],["r4"],["lta"],["n:lpn"],["n:lc4"],["n:ltn"]],
+    "steps":[["Anatomi","Anatomy","Pektoralis minörün altında serratus anterior ve kaburgalar yer alır. İnterkostal sinirlerin lateral kutanöz dalları orta aksiller hat çevresinde serratusu delip yüzeye çıkar; long torasik sinir serratusun üzerinde iner.","Serratus anterior and the ribs lie beneath pectoralis minor. The lateral cutaneous branches of the intercostal nerves pierce serratus near the mid-axillary line; the long thoracic nerve descends on serratus."],["İğne","Needle","İğne iki pektoral kası geçip pektoralis minörün altına, 3.–4. kaburga düzeyine ulaşır.","The needle passes both pectoral muscles to reach beneath pectoralis minor at the 3rd–4th rib."],["LA yayılımı","LA spread","İki tabaka görülür: yüzeyde iki pektoral kas arası, derinde pektoralis minör ile serratus arası. Derin tabaka laterale, aksillaya doğru yayılır.","Two layers are shown: between the pectoral muscles and, deeper, between pectoralis minor and serratus. The deep layer spreads laterally towards the axilla."]],
+    "note":["Sinirler, latissimus dorsi, iğne ve LA bu modelin kas ve kaburga yüzeylerine göre çizilmiş şematik eklemelerdir.","Nerves, latissimus dorsi, needle and LA are schematic additions placed on this model's muscle and rib surfaces."]},
+  sap: {"pkg":"gog","title":["Gerçekçi 3B anatomi: serratus anterior planı (5. kaburga, sağ)","Realistic 3D anatomy: serratus anterior plane (5th rib, right)"],
+    "cam":[-0.24,0.05,0.07],"dist":0.46,
+    "cut":{"n":[0,-1,0],"d":-0.034,"tr":"Transvers kesit (5. kaburga düzeyi)","en":"Transverse section (5th rib level)"},
+    "needle":{"from":[-176,-150,1212],"tip":[-143.9,-97.9,1206]},"la":{"mesh":"la3"},
+    "labels":[["sa"],["lat"],["r5"],["tda"],["pms"],["n:ltn"],["n:lc5"],["n:ic5"]],
+    "steps":[["Anatomi","Anatomy","Serratus anterior kaburgaların dış yüzünü örter; arkada üzerini latissimus dorsi kapatır. Long torasik sinir ve interkostal sinirlerin lateral kutanöz dalları bu bölgededir.","Serratus anterior covers the outer surface of the ribs and is overlapped posteriorly by latissimus dorsi. The long thoracic nerve and the lateral cutaneous branches of the intercostal nerves lie here."],["İğne","Needle","İğne önden arkaya, düzlem içi; serratusun yüzeyine ulaşır. Derin yaklaşımda uç serratusu geçip kaburgaya dayanır.","The needle runs anterior to posterior in plane to the surface of serratus. For the deep approach the tip passes serratus and rests on the rib."],["LA yayılımı","LA spread","Yüzeyel planda LA serratus üzerinde geniş yayılır ve birkaç seviyenin lateral kutanöz dallarını tutabilir.","In the superficial plane LA spreads widely over serratus and can reach the lateral cutaneous branches of several levels."]],
+    "note":["Sinirler, latissimus dorsi, iğne ve LA bu modelin kas ve kaburga yüzeylerine göre çizilmiş şematik eklemelerdir.","Nerves, latissimus dorsi, needle and LA are schematic additions placed on this model's muscle and rib surfaces."]}
 };
 
 var CSS = '#agr{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:#0d161a;color:#E5EEF0;font-family:var(--font-body,system-ui)}' +
@@ -309,7 +337,7 @@ function build(J, buf) {
     for (var k = 0; k < q.length; k++) { var a = k % 3; pos[k] = J.lo[a] + ((q[k] + 32767) / 65534) * J.span[a]; }
     var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
     var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
-    var kind = p.g === 'ves' ? (VEN[p.id] || /^(fv|gsv|eiv|pv)$/.test(p.id) ? 'ven' : 'art') : p.g === 'blk' ? 'la' : p.g;
+    var kind = p.g === 'ves' ? (VEN[p.id] || /^(fv|gsv|eiv|pv|axv)$/.test(p.id) ? 'ven' : 'art') : p.g === 'blk' ? 'la' : p.id === 'pleura' ? 'pl' : p.g;
     var op = p.g === 'sm' ? { transparent: true, opacity: 0.35, depthWrite: false } : p.g === 'blk' ? { transparent: true, opacity: 0.55, depthWrite: false } : p.s ? { transparent: true, opacity: 0.82 } : null;
     if (p.g === 'blk') { g.computeBoundingBox(); var ctr = g.boundingBox.getCenter(new THREE.Vector3()); g.translate(-ctr.x, -ctr.y, -ctr.z); }
     var m = new THREE.Mesh(g, material(kind, op)); m.userData = { id: p.id, name: p.n, kind: kind }; if (p.g === 'sm' || p.g === 'blk') m.renderOrder = 2;
@@ -333,6 +361,8 @@ function build(J, buf) {
   var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0016, 0.012, 16), new THREE.MeshPhysicalMaterial({ color: 0x2f7fd6, roughness: 0.4 }));
   hub.geometry.rotateX(Math.PI / 2); hub.position.copy(nf).addScaledVector(dir.clone().normalize(), -0.006); hub.lookAt(nt);
   var la, LAD = R.la || XX.la;
+  /* ortak pakette yalnız bu bloğun LA yaması kalır */
+  J.parts.forEach(function (p) { var o = byId[p.id]; if (p.g === 'blk' && o && p.id !== LAD.mesh) { S.groups.blk.remove(o); S.meshes = S.meshes.filter(function (x) { return x !== o; }); o.geometry.dispose(); o.material.dispose(); } });
   if (LAD.mesh) { la = byId[LAD.mesh]; la.userData.kind = 'blk'; la.userData.r = [1, 1, 1]; }
   else {
     la = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshPhysicalMaterial({ color: MAT.la.c, transparent: true, opacity: 0.42, roughness: 0.15, transmission: 0, depthWrite: false }));
