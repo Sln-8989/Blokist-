@@ -15,6 +15,68 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* diz ve distal uyluk, sağ: safen, iPACK ve geniküler blok ortak paketi */
+  diz: {
+    center: [-65, -80, 450],
+    parts: [
+      ['fem', 'FJ3365', 'bone', 3000, ['Femur', 'Femur'], zIn(340, 620)],
+      ['tib', 'FJ3387', 'bone', 1500, ['Tibia', 'Tibia'], zIn(270, 400)],
+      ['fib', 'FJ3366', 'bone', 700, ['Fibula', 'Fibula'], zIn(270, 400)],
+      ['pat', 'FJ3381', 'bone', 306, ['Patella', 'Patella']],
+      ['srt', 'FJ1434', 'sm', 1800, ['Sartorius kası', 'Sartorius muscle'], zIn(270, 620)],
+      ['vm', 'FJ1443', 'dm', 2400, ['Vastus medialis', 'Vastus medialis'], zIn(330, 620)],
+      ['am', 'FJ1403', 'dm', 3000, ['Adduktor magnus', 'Adductor magnus'], zIn(370, 620)],
+      ['gr', 'FJ1421', 'sm', 1300, ['Grasilis', 'Gracilis'], zIn(270, 620)],
+      ['st', 'FJ1436', 'sm', 1300, ['Semitendinozus', 'Semitendinosus'], zIn(270, 620)],
+      ['smb', 'FJ1435', 'dm', 2000, ['Semimembranozus', 'Semimembranosus'], zIn(310, 620)],
+      ['bfl', 'FJ1395', 'sm', 1500, ['Biseps femoris uzun başı', 'Biceps femoris long head'], zIn(325, 620)],
+      ['bfs', 'FJ1444', 'dm', 1200, ['Biseps femoris kısa başı', 'Biceps femoris short head'], zIn(325, 620)],
+      ['gm', 'FJ1397', 'sm', 1300, ['Gastroknemius medial başı', 'Gastrocnemius medial head'], zIn(290, 435)],
+      ['gl', 'FJ1394', 'sm', 1300, ['Gastroknemius lateral başı', 'Gastrocnemius lateral head'], zIn(290, 435)],
+      ['fa', 'FJ2143', 'ves', 600, ['Femoral arter', 'Femoral artery'], zIn(460, 620)],
+      ['fv', 'FJ2144', 'ves', 600, ['Femoral ven', 'Femoral vein'], zIn(475, 620)],
+      ['pa', 'FJ2170', 'ves', 1600, ['Popliteal arter', 'Popliteal artery'], zIn(300, 490)],
+      ['pv', 'FJ2171', 'ves', 1400, ['Popliteal ven', 'Popliteal vein'], zIn(315, 500)],
+      ['dga', 'FJ2137', 'ves', 1100, ['İnen genikülar arter', 'Descending genicular artery']],
+      ['smg', 'FJ2166', 'ves', 900, ['Superomedial genikülar arter', 'Superomedial genicular artery']],
+      ['slg', 'FJ2162', 'ves', 800, ['Superolateral genikülar arter', 'Superolateral genicular artery']],
+      ['img', 'FJ2152', 'ves', 800, ['İnferomedial genikülar arter', 'Inferomedial genicular artery']],
+      ['gsv', 'FJ2145', 'ves', 900, ['Büyük safen ven', 'Great saphenous vein'], zIn(270, 620)]
+    ]
+  },
+  /* ayak bileği, sağ */
+  aya: {
+    center: [-65, -70, 20],
+    parts: [
+      ['tib', 'FJ3387', 'bone', 1600, ['Tibia, medial malleol', 'Tibia, medial malleolus'], zIn(-10, 130)],
+      ['fib', 'FJ3366', 'bone', 900, ['Fibula, lateral malleol', 'Fibula, lateral malleolus'], zIn(-30, 130)],
+      ['tal', 'FJ3385', 'bone', 1100, ['Talus', 'Talus']],
+      ['cal', 'FJ3360', 'bone', 1200, ['Kalkaneus', 'Calcaneus']],
+      ['nav', 'FJ3308', 'bone', 400, ['Naviküler kemik', 'Navicular bone']],
+      ['cub', 'FJ3364', 'bone', 400, ['Küboid kemik', 'Cuboid bone']],
+      ['cn1', 'FJ3377', 'bone', 300, ['Medial kuneiform', 'Medial cuneiform']],
+      ['cn2', 'FJ3370', 'bone', 250, ['İntermediyer kuneiform', 'Intermediate cuneiform']],
+      ['cn3', 'FJ3373', 'bone', 250, ['Lateral kuneiform', 'Lateral cuneiform']],
+      ['mt1', 'FJ3351', 'bone', 350, ['1. metatars', '1st metatarsal']],
+      ['mt2', 'FJ3353', 'bone', 300, ['2. metatars', '2nd metatarsal']],
+      ['mt3', 'FJ3355', 'bone', 300, ['3. metatars', '3rd metatarsal']],
+      ['mt4', 'FJ3357', 'bone', 300, ['4. metatars', '4th metatarsal']],
+      ['mt5', 'FJ3359', 'bone', 300, ['5. metatars', '5th metatarsal']],
+      ['tp', 'FJ1440', 'dm', 1200, ['Tibialis posterior', 'Tibialis posterior'], (x, y, z) => z < 130 && y > -150],
+      ['fdl', 'FJ1414', 'dm', 1200, ['Fleksör digitorum longus', 'Flexor digitorum longus'], (x, y, z) => z < 130 && y > -100],
+      ['fhl', 'FJ1415', 'dm', 1200, ['Fleksör hallusis longus', 'Flexor hallucis longus'], (x, y, z) => z < 130 && y > -100],
+      ['ach', 'FJ1405', 'sm', 1200, ['Aşil tendonu', 'Achilles tendon'], (x, y, z) => z < 130],
+      ['ta', 'FJ1439', 'dm', 900, ['Tibialis anterior', 'Tibialis anterior'], (x, y, z) => z < 130],
+      ['flo', 'FJ1410', 'dm', 800, ['Fibularis longus', 'Fibularis longus'], (x, y, z) => z < 130 && z > -45],
+      ['fbr', 'FJ1409', 'dm', 800, ['Fibularis brevis', 'Fibularis brevis'], (x, y, z) => z < 130],
+      ['pta', 'FJ2172', 'ves', 1500, ['Posterior tibial arter', 'Posterior tibial artery'], (x, y, z) => z < 130],
+      ['ptv', 'FJ2173', 'ves', 1200, ['Posterior tibial ven', 'Posterior tibial vein'], (x, y, z) => z < 130],
+      ['ata', 'FJ2130', 'ves', 800, ['Anterior tibial arter', 'Anterior tibial artery'], (x, y, z) => z < 130],
+      ['dpa', 'FJ2055', 'ves', 600, ['Dorsalis pedis arteri', 'Dorsalis pedis artery']],
+      ['gsv', 'FJ2145', 'ves', 800, ['Büyük safen ven', 'Great saphenous vein'], (x, y, z) => z < 130 && y > -170],
+      ['ssv', 'FJ2176', 'ves', 800, ['Küçük safen ven', 'Small saphenous vein'], (x, y, z) => z < 130 && y > -130]
+    ]
+  },
   /* üst ekstremite, sağ: supraklaviküler, infraklaviküler, aksiller ve suprascapular blok ortak paketi */
   ust: {
     center: [-100, -75, 1310],
@@ -536,6 +598,31 @@ if (REGION === 'ust') {
   /* plevra kubbesi: 1. kaburganın iç kenarının altında, arkaya doğru yükselir */
   const D = (a, t, d) => { const q = t * Math.PI / 2, k = Math.sin(q), x = -36 + (22 + d) * k * Math.cos(a), y = -99 + (25 + d) * k * Math.sin(a); return [x, y, 1306 + (33 + d) * Math.cos(q) + (y + 99) * 0.45]; };
   X.meshes.push({ id: 'pleura', g: 'dm', name: ['Plevra kubbesi (şematik)', 'Cupula of the pleura (schematic)'], ...joinM(sheet(D, 0, 2 * Math.PI, 0.02, 1, 0, () => 0.5, 40, 18)) });
+}
+
+if (REGION === 'diz') {
+  X.needle = null; X.la = null;
+  /* safen sinir: kas ve damar kesitleri arasındaki boşluktan geçen, ölçümle bulunmuş hat (mm) */
+  const N = (id, r, tr, en, ...p) => X.nerves.push([id, r, [tr, en], p]);
+  N('sn', 1.4, 'Safen sinir', 'Saphenous nerve', [-39.5, -133, 620], [-38.5, -128, 600], [-35, -116.5, 580], [-37, -112.5, 560], [-39, -112, 540], [-41, -111, 520], [-39, -107, 500], [-36, -102, 480], [-34, -97, 460], [-32, -92, 440], [-32, -88, 420], [-29.5, -80, 395], [-25, -70, 370], [-27, -62, 345]);
+  N('sci', 2.6, 'Siyatik sinir', 'Sciatic nerve', [-71, -48, 610], [-72, -50, 560], [-74, -53, 520], [-75, -55, 480]);
+  N('tib', 2, 'Tibial sinir', 'Tibial nerve', [-75, -55, 480], [-77, -55, 450], [-80, -51, 415], [-80, -46, 385], [-78, -42, 350], [-76, -44, 310]);
+  N('cpn', 1.6, 'Ortak peroneal sinir', 'Common peroneal nerve', [-75, -55, 480], [-84, -53, 455], [-95, -50, 425], [-103, -49, 395], [-111, -53, 368], [-116, -61, 345]);
+  /* genikülar sinirler: modelin aynı adlı arterlerinin hemen proksimalinde / yanında */
+  N('smn', 0.9, 'Superomedial genikülar sinir', 'Superomedial genicular nerve', [-77, -55, 450], [-70, -64, 436], [-60, -71, 430], [-50, -73, 427], [-46, -80, 424], [-42, -86, 418], [-38, -92, 408], [-40, -98, 397]);
+  N('sln', 0.9, 'Superolateral genikülar sinir', 'Superolateral genicular nerve', [-86, -64, 432], [-95, -70, 424], [-104, -71, 418], [-110, -76, 411], [-113, -84, 404], [-110, -93, 397]);
+  N('imn', 0.9, 'İnferomedial genikülar sinir', 'Inferomedial genicular nerve', [-78, -46, 365], [-70, -57, 350], [-57, -60, 341], [-47, -67, 341], [-43, -80, 341], [-45, -91, 341], [-52, -100, 346]);
+}
+
+if (REGION === 'aya') {
+  X.needle = null; X.la = null;
+  const N = (id, r, tr, en, ...p) => X.nerves.push([id, r, [tr, en], p]);
+  N('tn', 2, 'Tibial sinir', 'Tibial nerve', [-67.5, -59.5, 120], [-67, -57, 90], [-62, -53, 60], [-61, -52, 40], [-60, -51, 30], [-56, -50, 20], [-53, -50, 10], [-50, -50, 0], [-48, -50, -12]);
+  /* diğer dört sinir: komşu damarın yanında (derin peroneal, sural, safen) ya da cilt altında (yüzeyel peroneal), şematik */
+  N('dpn', 1, 'Derin peroneal sinir', 'Deep peroneal nerve', [-91, -87, 125], [-91.5, -90, 100], [-86, -95, 60], [-81, -97.5, 40], [-76, -97, 20], [-74, -99, 8], [-76, -112, -2]);
+  N('spn', 1, 'Yüzeyel peroneal sinir', 'Superficial peroneal nerve', [-109, -74, 125], [-107, -82, 80], [-102, -93, 40], [-97, -101, 15], [-93, -115, 0], [-91, -132, -12]);
+  N('sun', 1.1, 'Sural sinir', 'Sural nerve', [-84, -22, 125], [-84, -26, 100], [-84, -32, 60], [-85, -40, 20], [-88, -44, 0], [-92, -50, -20], [-97, -62, -34]);
+  N('sn', 1, 'Safen sinir', 'Saphenous nerve', [-56, -88, 125], [-57, -87, 100], [-57, -87, 60], [-57, -89, 40], [-58, -96, 20], [-62, -107, 6], [-67, -121, -6]);
 }
 
 if (REGION === 'gog') {

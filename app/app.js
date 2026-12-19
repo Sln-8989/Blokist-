@@ -424,7 +424,7 @@ function APP(D){
       import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2],b)}))
     .catch(function(){fallback3D(v[0],v[1],v[2],b)}).finally(function(){b.disabled=false});
   });
-  var GERC={isb:1,esp:1,tap:1,acb:1,fnb:1,fib:1,sifib:1,peng:1,pop:1,pvb:1,pecs1:1,pecs2:1,sap:1,ql1:1,ql2:1,ql3:1,rsb:1,ii:1,mtapa:1,eoi:1,tlip:1,tfpb:1,itp:1,rib:1,spsip:1,icnb:1,rifpb:1,scb:1,icb:1,axb:1,ssn:1};
+  var GERC={isb:1,esp:1,tap:1,acb:1,fnb:1,fib:1,sifib:1,peng:1,pop:1,pvb:1,pecs1:1,pecs2:1,sap:1,ql1:1,ql2:1,ql3:1,rsb:1,ii:1,mtapa:1,eoi:1,tlip:1,tfpb:1,itp:1,rib:1,spsip:1,icnb:1,rifpb:1,scb:1,icb:1,axb:1,ssn:1,saphen:1,ipack:1,gnb:1,ankle:1};
   var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'mtapa',eoi:'eoi',esp:'esp',pvb:'pvb',itp:'itp',rib:'rib',spsip:'spsip',icnb:'icnb',sap:'sap',pecs1:'pecs1',pecs2:'pecs2',tlip:'tlip',rifpb:'rifpb'};
   var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm',peng:'hip',sci:'hip',sifib:'hip',isb:'plexus',scb:'plexus',ccb:'plexus',icb:'plexus',ssn:'plexus',ssna:'plexus',axn:'plexus'};
   var ATLN={leg:'3B atlas: alt ekstremite katmanları',arm:'3B atlas: üst ekstremite katmanları',hip:'3B atlas: kalça ve gluteal bölge',plexus:'3B atlas: brakiyal pleksus yolu ve omuz'};
