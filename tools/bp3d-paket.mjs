@@ -15,6 +15,32 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* sırt, sağ: romboid interkostal, SPSIP, intertransvers proses ve interkostal sinir bloğu ortak paketi */
+  srt: {
+    center: [-58, -22, 1285],
+    parts: [
+      ['t3', 'FJ3163', 'bone', 1300, ['T3 vertebra', 'T3 vertebra']],
+      ['t4', 'FJ3166', 'bone', 1400, ['T4 vertebra', 'T4 vertebra']],
+      ['t5', 'FJ3169', 'bone', 1900, ['T5 vertebra', 'T5 vertebra']],
+      ['t6', 'FJ3171', 'bone', 1900, ['T6 vertebra', 'T6 vertebra']],
+      ['t7', 'FJ3173', 'bone', 1200, ['T7 vertebra', 'T7 vertebra']],
+      ['r2', 'FJ3336', 'bone', 1000, ['2. kaburga', '2nd rib'], (x, y) => y > -95],
+      ['r3', 'FJ3338', 'bone', 1300, ['3. kaburga', '3rd rib'], (x, y) => y > -95],
+      ['r4', 'FJ3340', 'bone', 1300, ['4. kaburga', '4th rib'], (x, y) => y > -95],
+      ['r5', 'FJ3342', 'bone', 1400, ['5. kaburga', '5th rib'], (x, y) => y > -95],
+      ['r6', 'FJ3344', 'bone', 1400, ['6. kaburga', '6th rib'], (x, y) => y > -95],
+      ['r7', 'FJ3346', 'bone', 1100, ['7. kaburga', '7th rib'], (x, y) => y > -95],
+      ['scap', 'FJ3384', 'bone', 4200, ['Skapula', 'Scapula']],
+      ['ei', 'FJ1451', 'dm', 4600, ['Dış interkostal kaslar', 'External intercostal muscles'], (x, y, z) => z > 1195 && z < 1350 && y > -95],
+      ['sps', 'FJ1542', 'dm', 2200, ['Serratus posterior superior', 'Serratus posterior superior']],
+      ['ilc', 'FJ1528', 'dm', 1500, ['İliokostalis torasis', 'Iliocostalis thoracis'], zIn(1195, 1365)],
+      ['lng', 'FJ1535', 'dm', 1800, ['Longissimus torasis', 'Longissimus thoracis'], zIn(1195, 1365)],
+      ['rhm', 'FJ1536', 'sm', 1800, ['Romboid majör', 'Rhomboid major']],
+      ['rmi', 'FJ1537', 'sm', 800, ['Romboid minör', 'Rhomboid minor']],
+      ['trp', 'FJ1520', 'sm', 1900, ['Trapez (alt lifler)', 'Trapezius (lower fibres)'], zIn(1195, 1345)],
+      ['trt', 'FJ1554', 'sm', 1300, ['Trapez (orta lifler)', 'Trapezius (middle fibres)']]
+    ]
+  },
   /* kosta kenarı, sağ: M-TAPA ve dış oblik interkostal (EOI) blok ortak paketi */
   kos: {
     center: [-85, -140, 1095],
@@ -275,7 +301,7 @@ function ribLowerPath(id, n, yMin) { /* kaburganın alt kenarı (kostal oluk), a
   const step = Math.max(1, Math.floor(pts.length / n)); return pts.filter((_, i) => i % step === 0);
 }
 
-if (REGION === 'esp' || REGION === 'pvb') {
+if (REGION === 'esp' || REGION === 'pvb' || REGION === 'srt') {
   const tip = lateralTip('FJ3169'); /* T5 transvers çıkıntı ucu */
   const tip6 = lateralTip('FJ3171');
   X.focus = tip;
@@ -288,6 +314,7 @@ if (REGION === 'esp' || REGION === 'pvb') {
   };
   mk('FJ3169', 'FJ3342', 0, 'T5 spinal sinir', 'T5 spinal nerve');
   mk('FJ3171', 'FJ3344', 0, 'T6 spinal sinir', 'T6 spinal nerve');
+  if (REGION === 'srt') { mk('FJ3163', 'FJ3338', 0, 'T3 spinal sinir', 'T3 spinal nerve'); mk('FJ3166', 'FJ3340', 0, 'T4 spinal sinir', 'T4 spinal nerve'); }
   /* iğne: parasagital düzlemde, kraniyalden kaudale; uç T5 TP'nin arka yüzünde */
   const nt = [tip[0] + 4, tip[1] + 5, tip[2]];
   X.needle = { from: [nt[0], nt[1] + 42, nt[2] + 48], tip: nt };
@@ -433,6 +460,26 @@ if (REGION === 'pvb') {
   X.la = { mesh: 'la' };
 }
 
+if (REGION === 'srt') {
+  const C = [-60, -95], zk = (x, y, z) => z > 1185 && z < 1350 && x < -6, r1 = (p) => p.map(v => +v.toFixed(1)), mesh = (id, g, name, ...m) => X.meshes.push({ id, g, name, ...joinM(...m) });
+  X.needle = null; X.la = null;
+  /* plevra (pvb ile aynı yöntem), romboidin ve serratus posterior superiorun derin yüzleri */
+  const P = polar(['FJ3336', 'FJ3338', 'FJ3340', 'FJ3342', 'FJ3344', 'FJ3346', 'FJ1455', 'FJ3163', 'FJ3166', 'FJ3169', 'FJ3171', 'FJ3173'].flatMap(id => verts(id, zk)), C, 36, 160, 1195, 1335, 'min');
+  mesh('pleura', 'dm', ['Paryetal plevra (şematik)', 'Parietal pleura (schematic)'], sheet(P, 40, 152, 1198, 1332, -2.2, () => 0.6, 30, 30));
+  const RH = polar(verts('FJ1536'), C, 70, 116, 1200, 1345, 'min'), SP = polar(verts('FJ1542'), C, 70, 130, 1270, 1365, 'min');
+  mesh('la1', 'blk', LAN, pool(RH, 81, 101, 1216, 1288, -1.6, 2));
+  mesh('la2', 'blk', LAN, pool(SP, 76, 102, 1290, 1344, -1.2, 2));
+  /* superior kostotransvers ligaman: T5 transvers çıkıntısının alt kenarından 6. kaburga boynunun üst kenarına */
+  const L = (x, z, d) => [x, -25.5 - 5 * (1274 - z) / 13 + d, z];
+  mesh('sctl', 'dm', ['Superior kostotransvers ligaman (şematik)', 'Superior costotransverse ligament (schematic)'], sheet(L, -41, -23, 1260.5, 1275, 0, () => 0.55, 14, 12));
+  mesh('la3', 'blk', LAN, pool(L, -43, -21, 1256, 1277, 3.6, 2.7));
+  /* interkostal sinir bloğu: 5. kaburganın alt kenarı boyunca, plevranın hemen dışında */
+  const low = [[-50, 1272], [-58, 1269], [-65, 1266], [-72, 1263], [-80, 1260], [-88, 1256]], zl = (x) => { const i = Math.max(0, Math.min(low.length - 2, low.findIndex(p => p[0] <= x) - 1)), [a, b] = [low[i], low[i + 1]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+  const K = (th, v, d) => P(th, zl(P(th, 1262, 0)[0]) + v, d);
+  mesh('la4', 'blk', LAN, pool(K, 76, 104, -11, 3, 2, 2.1));
+  console.log(JSON.stringify({ rib: r1(RH(86, 1252, -1.6)), spsip: r1(SP(83, 1325, -1.2)), itp: r1(L(-32, 1267, 3.6)), icnb: r1(K(86, -4, 2)), plevra: r1(P(86, 1262, 0)) }));
+}
+
 if (REGION === 'gog') {
   /* Kesitlerden ölçülen planlar, C çevresinde polar yüzeyler: pektoralis minör dış yüzü (PECS I), serratus/kaburga dış yüzü (PECS II),
      serratus dış yüzü (yüzeyel SAP). Latissimus dorsi BodyParts3D'de yok: serratusun üstünde şematik tabaka. */
@@ -558,7 +605,12 @@ if (REGION === 'kos') {
   lc(6, 'FJ3344', 188); lc(7, 'FJ3346', 186); lc(8, 'FJ3347', 184);
   mesh('la1', 'blk', ...LAN, pool(P, 190, 218, 1026, 1068, D, 2));
   mesh('la2', 'blk', ...LAN, pool(W, 198, 226, 1122, 1180, 1.8, 2.6));
+  /* RIFPB: rektusun 5–7. kıkırdaklara uzanan üst ucu ve kıkırdakların ön yüzü üzerindeki LA tabakası */
+  const CF = polar(all(['FJ3341', 'FJ3343', 'FJ3345'], (x) => x < 4), C, 232, 270, 1100, 1200, 'max');
+  mesh('rau', 'dm', 'Rektus abdominis, kıkırdaklar önünde (şematik)', 'Rectus abdominis over the cartilages (schematic)', sheet((th, v, d) => { const z0 = zm(th) - 4; return CF(th, z0 + (1176 - z0) * v, d); }, 238, 263, 0, 1, 4.2, (u, v) => 0.3 + 1.5 * edge(u) * Math.min(1, 4 * (1 - v)), 22, 26));
+  mesh('la3', 'blk', ...LAN, pool(CF, 240, 262, 1112, 1170, 1.2, 1.7));
   X.focus = P(202, 1046, D);
+  console.log('rifpb', JSON.stringify([CF(251, 1134, 1.2)].map(p => p.map(v => +v.toFixed(1)))));
   const r1 = (p) => p.map(v => +v.toFixed(1));
   console.log(JSON.stringify({ mtapa: [r1(P(202, 1002, 34)), r1(P(203, 1043, D))], eoi: [r1(W(213, 1104, 30)), r1(W(212, 1150, 1.8))], p: r1(P(212, 1150, 0)) }));
 }
@@ -596,6 +648,8 @@ const pushMesh = (id, grp, name, m, sch) => {
 };
 for (const [id, fj, grp, tgt, name, keep] of R.parts) {
   let m = readObj(fj);
+  /* srt: modelin skapulası serratus posterior superiorla örtüşüyor; 3 mm arkaya alınır */
+  if (REGION === 'srt' && id === 'scap') for (let k = 1; k < m.v.length; k += 3) m.v[k] += 3;
   let closed = 0;
   if (keep) { m = compact(crop(m, keep)); const r = closeLoops(m); m = r; closed = r.loops; }
   m = compact(m);

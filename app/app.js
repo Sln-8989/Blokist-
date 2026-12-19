@@ -424,7 +424,7 @@ function APP(D){
       import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2],b)}))
     .catch(function(){fallback3D(v[0],v[1],v[2],b)}).finally(function(){b.disabled=false});
   });
-  var GERC={isb:1,esp:1,tap:1,acb:1,fnb:1,fib:1,sifib:1,peng:1,pop:1,pvb:1,pecs1:1,pecs2:1,sap:1,ql1:1,ql2:1,ql3:1,rsb:1,ii:1,mtapa:1,eoi:1,tlip:1,tfpb:1};
+  var GERC={isb:1,esp:1,tap:1,acb:1,fnb:1,fib:1,sifib:1,peng:1,pop:1,pvb:1,pecs1:1,pecs2:1,sap:1,ql1:1,ql2:1,ql3:1,rsb:1,ii:1,mtapa:1,eoi:1,tlip:1,tfpb:1,itp:1,rib:1,spsip:1,icnb:1,rifpb:1};
   var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'mtapa',eoi:'eoi',esp:'esp',pvb:'pvb',itp:'itp',rib:'rib',spsip:'spsip',icnb:'icnb',sap:'sap',pecs1:'pecs1',pecs2:'pecs2',tlip:'tlip',rifpb:'rifpb'};
   var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm',peng:'hip',sci:'hip',sifib:'hip',isb:'plexus',scb:'plexus',ccb:'plexus',icb:'plexus',ssn:'plexus',ssna:'plexus',axn:'plexus'};
   var ATLN={leg:'3B atlas: alt ekstremite katmanları',arm:'3B atlas: üst ekstremite katmanları',hip:'3B atlas: kalça ve gluteal bölge',plexus:'3B atlas: brakiyal pleksus yolu ve omuz'};
@@ -1032,7 +1032,8 @@ function APP(D){
       l:sT(12,190,'SP','middle')+sT(66,100,'Multifidus','middle')+sT(162,96,'Longissimus','middle')+sT(262,90,'İliokostalis','middle')+sT(160,28,'Torakolomber fasya','middle')+sT(160,180,'Lamina / TP','middle')+sT(100,150,'LA','end')}
   });
   USGRX.push(['ccb',/ostoklaviküler/i],['cpb',/lavipektoral/i],['ftb',/emoral üçgen/i],['gnb',/enikülar/i],['fnb',/emoral (sinir )?blo|emoral \+ siyatik/i],['ankle',/^Ayak bileği bloğu/],['pasc',/arasartoryal|PASC/i],['icb',/radius kırığı: brakiyal pleksus/i],['axb',/radius kırığı: brakiyal pleksus/i],['fnb',/emoral sinir \+ siyatik/i],['pop',/emoral sinir \+ siyatik|öroaksiyel veya periferik blok/i],['spinal',/öroaksiyel veya periferik blok/i],['epidural',/pidural(?!.*(adjuvan|esketamin|deksmedetomidin))/i],['spinal',/\bSpinal\b|\bspinal (anestezi|ile)|ntratekal (morfin|opioid)/i],['icnb',/nterkostal sinir bloğu/i],['itp',/ntertransvers/i],['lpb',/umbar pleksus|soas bloğu/i],['sci',/^Siyatik sinir bloğu|siyatik sinir bloğu$/i],['tlip',/TLIP/]);
-  function usgKeys(n){return USGRX.filter(function(r){return r[1].test(n)}).map(function(r){return r[0]})}
+  /* USGRX Türkçe blok adlarına göre yazılmıştır; İngilizcede aynı bloğun Türkçe adı (D.__ntr) kullanılır */
+  function usgKeys(n){n=(D.__ntr&&D.__ntr[n])||n;return USGRX.filter(function(r){return r[1].test(n)}).map(function(r){return r[0]})}
   function usgRow(n,ph){var rk=Object.keys(USGMAP).filter(function(k){return USGMAP[k]===n});usgKeys(n).forEach(function(k){if(rk.indexOf(k)<0)rk.push(k)});return rk.length?'<div class="anim">'+rk.map(usgSim).join('')+'</div>':ph}
   Object.assign(USGS,{
     pop:{t:'Popliteal siyatik blok, bifurkasyon düzeyi',c:'Lineer prob, popliteal fossada transvers; lateral solda. Tibial ve ortak peroneal sinir ortak paranöral kılıf içinde; iğne in-plane lateralden, LA kılıf içinde iki siniri çevreler.',
@@ -1589,7 +1590,9 @@ function APP(D){
 }
 (window.__DATA?Promise.resolve(window.__DATA):Promise.all(DATA_FILES.map(function(f){return fetch((window.BN_LANG==='en'?'data/en/':'data/')+f+'.json').then(function(r){if(!r.ok)throw new Error(f);return r.json()})}))).then(function(arr){
   var D={__meta:[]};arr.forEach(function(x){D.__meta.push(x._meta);for(var k in x.data)D[k]=x.data[k]});
-  APP(D);
+  if(window.BN_LANG!=='en'||window.__DATA)return APP(D);
+  /* İngilizce blok adı → Türkçe ad; dosya alınamazsa uygulama yine açılır */
+  return fetch('data/cerrahi_bloklar.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){var m={},P=t.data.PROC;Object.keys(D.PROC).forEach(function(k){var q=P[k]&&P[k].items;if(!q||q.length!==D.PROC[k].items.length)return;D.PROC[k].items.forEach(function(it,i){m[it.n]=q[i].n})});D.__ntr=m},function(){}).then(function(){APP(D)});
 }).catch(function(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;color:#A92F2A">İçerik dosyası yüklenemedi: '+e.message+'. Uygulamayı bir web sunucusu üzerinden açın.</p>')});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.Capacitor){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had){had=true;return}var b=document.getElementById('upd');if(b)return;b=document.createElement('div');b.id='upd';b.setAttribute('role','status');b.innerHTML='Yeni sürüm hazır. <button type="button">Yenile</button>';b.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(b)});setInterval(function(){reg.update().catch(function(){})},36e5);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')reg.update().catch(function(){})})}).catch(function(){})})}
 /* Çevrimdışıyken uygulama dışındaki sayfalara (ana sayfa, gizlilik) giden bağlantılar hata sayfası yerine not gösterir. */
