@@ -15,6 +15,41 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* kosta kenarı, sağ: M-TAPA ve dış oblik interkostal (EOI) blok ortak paketi */
+  kos: {
+    center: [-85, -140, 1095],
+    parts: [
+      ['stn', 'FJ3178', 'bone', 900, ['Sternum gövdesi', 'Body of sternum'], (x, y, z) => z < 1235],
+      ['xip', 'FJ3153', 'bone', 400, ['Ksifoid çıkıntı', 'Xiphoid process']],
+      ['r5', 'FJ3342', 'bone', 1300, ['5. kaburga', '5th rib'], (x, y) => y < -55],
+      ['r6', 'FJ3344', 'bone', 1500, ['6. kaburga', '6th rib'], (x, y) => y < -55],
+      ['r7', 'FJ3346', 'bone', 1500, ['7. kaburga', '7th rib'], (x, y) => y < -55],
+      ['r8', 'FJ3347', 'bone', 1500, ['8. kaburga', '8th rib'], (x, y) => y < -55],
+      ['r9', 'FJ3348', 'bone', 1300, ['9. kaburga', '9th rib'], (x, y) => y < -55],
+      ['r10', 'FJ3330', 'bone', 1200, ['10. kaburga', '10th rib'], (x, y) => y < -55],
+      ['c5', 'FJ3341', 'bone', 700, ['5. kostal kıkırdak', '5th costal cartilage']],
+      ['c6', 'FJ3343', 'bone', 900, ['6. kostal kıkırdak', '6th costal cartilage']],
+      ['c7', 'FJ3345', 'bone', 1200, ['7. kostal kıkırdak', '7th costal cartilage'], (x) => x < 6],
+      ['alba', 'FJ1448', 'dm', 500, ['Linea alba', 'Linea alba'], zIn(985, 1180)],
+      ['ei', 'FJ1451', 'dm', 4200, ['Dış interkostal kaslar', 'External intercostal muscles'], (x, y, z) => z > 1015 && z < 1225 && y < -55],
+      ['eo', 'FJ1452', 'sm', 5200, ['Dış oblik kas ve aponevrozu', 'External oblique muscle and aponeurosis'], (x, y, z) => z > 985 && y < -62]
+    ]
+  },
+  /* bel, sağ paraspinal: TLIP */
+  bel: {
+    center: [-24, -45, 982],
+    parts: [
+      ['l1', 'FJ3157', 'bone', 1500, ['L1 vertebra', 'L1 vertebra']],
+      ['l2', 'FJ3159', 'bone', 2000, ['L2 vertebra', 'L2 vertebra']],
+      ['l3', 'FJ3162', 'bone', 2200, ['L3 vertebra', 'L3 vertebra']],
+      ['l4', 'FJ3165', 'bone', 2000, ['L4 vertebra', 'L4 vertebra']],
+      ['l5', 'FJ3168', 'bone', 1500, ['L5 vertebra', 'L5 vertebra']],
+      ['pso', 'FJ1431', 'dm', 1500, ['Psoas majör', 'Psoas major'], zIn(915, 1050)],
+      /* BP3D longissimusu orta hatta kadar uzanır; multifidusun yeri için medialden kırpılır */
+      ['lng', 'FJ1535', 'dm', 2600, ['Longissimus', 'Longissimus'], (x, y, z) => z > 912 && z < 1052 && x < -16],
+      ['ilc', 'FJ1527', 'dm', 2200, ['İliokostalis', 'Iliocostalis'], zIn(912, 1052)]
+    ]
+  },
   /* karın duvarı, sağ: QL 1–3, rektus kılıfı ve ilioinguinal/iliohipogastrik blok ortak paketi */
   kar: {
     center: [-70, -110, 985],
@@ -475,9 +510,76 @@ if (REGION === 'kar') {
   la('la3', pool(Q, 226, 318, 962, 1018, 1.9, 2.6));
   la('la4', pool(P, 237, 260, 962, 1030, -13.2, 2));
   la('la5', pool(P, 194, 220, 900, 934, D, 2.6));
+  /* TFPB: transversusun arka ucundan itibaren, TA'nın derininde */
+  const dT = (th) => -(14.6 * taper(th) + 4.4), TF = (th, z, d) => P(th, z, dT(th) + d);
+  la('la6', pool(TF, 148, 169, 960, 1008, 0, 2.3));
   X.focus = Q(200, 990, 1.8);
+  console.log('tfpb', JSON.stringify([P(188, 990, 36), TF(155, 987, 0)].map(p => p.map(v => +v.toFixed(1)))));
   const r1 = (p) => p.map(v => +v.toFixed(1));
   console.log(JSON.stringify({ ql1: [r1(P(184, 992, 38)), r1(Q(196, 990, 1.8))], ql2: [[-132, -24, 992], r1(Q(128, 990, 1.8))], ql3: [[-104, 2, 992], r1(Q(266, 990, 1.9))], rsb: [r1(P(264, 996, 34)), r1(P(246, 992, -13))], ii: [r1(P(226, 922, 34)), r1(P(206, 914, D))] }));
+}
+
+if (REGION === 'kos') {
+  /* BodyParts3D'de 8–10. kostal kıkırdaklar, iç oblik, transversus ve rektus yok. P = dış obliğin iç yüzü, W = göğüs duvarının dış yüzü. */
+  const C = [0, -100], all = (ids, keep) => ids.flatMap(id => verts(id, keep)), mix = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+  const P = polar(verts('FJ1452', (x, y, z) => z > 980 && z < 1185), C, 160, 266, 985, 1180, 'min');
+  const W = polar(all(['FJ3342', 'FJ3344', 'FJ3346', 'FJ3347', 'FJ3348', 'FJ3330', 'FJ3341', 'FJ3343', 'FJ3345', 'FJ1451'], (x, y, z) => x < 0), C, 160, 250, 1030, 1215, 'max');
+  const mesh = (id, g, tr, en, ...m) => X.meshes.push({ id, g, name: [tr, en], ...joinM(...m) });
+  const ang = (p) => { const a = Math.atan2(p[1] - C[1], p[0] - C[0]) * 180 / Math.PI; return a < 0 ? a + 360 : a; };
+  const tip = (id) => { const v = verts(id), m = v.reduce((b, p) => p[1] < b[1] ? p : b), q = v.filter(p => Math.hypot(p[0] - m[0], p[1] - m[1], p[2] - m[2]) < 7); return q.reduce((s, p) => s.map((x, i) => x + p[i] / q.length), [0, 0, 0]); };
+  const T8 = tip('FJ3347'), T9 = tip('FJ3348'), T10 = tip('FJ3330');
+  console.log('uçlar', [T8, T9, T10].map(p => [p.map(Math.round).join(), Math.round(ang(p))].join(' @')).join(' | '));
+  /* kıkırdak: yol boyunca oval kesit (yarıçap yüzeye dik a, yüzey boyunca b) */
+  const bar = (pts, a, b) => { const v = [], i = [], n = 14, q = []; for (let k = 0; k < pts.length - 1; k++) for (let t = 0; t < 8; t++) { const g = (j) => pts[Math.max(0, Math.min(pts.length - 1, j))], p0 = g(k - 1), p1 = g(k), p2 = g(k + 1), p3 = g(k + 2), u = t / 8; q.push(p1.map((_, m) => 0.5 * (2 * p1[m] + (p2[m] - p0[m]) * u + (2 * p0[m] - 5 * p1[m] + 4 * p2[m] - p3[m]) * u * u + (3 * p1[m] - p0[m] - 3 * p2[m] + p3[m]) * u * u * u))); } q.push(pts[pts.length - 1]);
+    q.forEach((p, k) => { const A = q[Math.max(0, k - 1)], B = q[Math.min(q.length - 1, k + 1)], t = B.map((x, m) => x - A[m]), L = Math.hypot(...t) || 1, th = ang(p) * Math.PI / 180; let N = [Math.cos(th), Math.sin(th), 0]; const d = N.reduce((s, x, m) => s + x * t[m] / L, 0); N = N.map((x, m) => x - d * t[m] / L); const l = Math.hypot(...N); N = N.map(x => x / l); const S = [0, 1, 2].map(m => (t[(m + 1) % 3] * N[(m + 2) % 3] - t[(m + 2) % 3] * N[(m + 1) % 3]) / L), f = k === 0 || k === q.length - 1 ? 0.55 : 1;
+      for (let e = 0; e < n; e++) { const w = e * 2 * Math.PI / n; v.push(...p.map((x, m) => x + f * (a * Math.cos(w) * N[m] + b * Math.sin(w) * S[m]))); } if (k) for (let e = 0; e < n; e++) { const o = (k - 1) * n, c = (e + 1) % n; i.push(o + e, o + n + c, o + c, o + e, o + n + e, o + n + c); } });
+    for (const [o, f, p] of [[0, 0, q[0]], [(q.length - 1) * n, 1, q[q.length - 1]]]) { const c = v.length / 3; v.push(...p); for (let e = 0; e < n; e++) { const k = (e + 1) % n; f ? i.push(c, o + e, o + k) : i.push(c, o + k, o + e); } } return { v, i }; };
+  const K = -6;
+  mesh('c8', 'bone', '8. kostal kıkırdak (şematik)', '8th costal cartilage (schematic)', bar([T8, P(ang(T8) + 5, T8[2] + 3, K), P(219, 1094, K), P(226, 1106, K), P(234, 1119, K)], 3.8, 6));
+  mesh('c9', 'bone', '9. kostal kıkırdak (şematik)', '9th costal cartilage (schematic)', bar([T9, P(ang(T9) + 5, T9[2] + 3, K), P(209, 1069, K), P(215, 1082, K), P(221, 1093, K)], 3.7, 5.6));
+  mesh('c10', 'bone', '10. kostal kıkırdak (şematik)', '10th costal cartilage (schematic)', bar([T10, P(ang(T10) + 5, T10[2] + 3, K), P(200, 1044, K), P(206, 1057, K), P(211, 1068, K)], 3.6, 5.2));
+  /* kosta kenarının alt sınırı */
+  const M = [[160, 1012], [186, 1019], [193, 1027], [200, 1037], [206, 1050], [211, 1061], [219, 1086], [226, 1098], [234, 1111], [246, 1132], [264, 1150]];
+  const zm = (th) => { let i = 0; while (i < M.length - 2 && th > M[i + 1][0]) i++; return mix(M[i][1], M[i + 1][1], (th - M[i][0]) / (M[i + 1][0] - M[i][0])); };
+  const edge = (u) => Math.min(1, 0.15 + 5 * Math.min(u, 1 - u));
+  const lay = (up) => (th, v, d) => P(th, 988 + (zm(th) + up - 988) * v, d);
+  mesh('io', 'dm', 'İç oblik kas (şematik)', 'Internal oblique muscle (schematic)', sheet(lay(0), 166, 236, 0, 1, -5.3, (u) => 3.7 * edge(u), 40, 26));
+  mesh('ta', 'dm', 'Transversus abdominis (şematik)', 'Transversus abdominis (schematic)', sheet(lay(22), 164, 238, 0, 1, -16.6, (u, v) => 2.3 * edge(u) * Math.min(1, 0.2 + 4 * (1 - v)), 40, 34));
+  mesh('ra', 'dm', 'Rektus abdominis (şematik)', 'Rectus abdominis (schematic)', sheet(lay(-2), 236, 263, 0, 1, -6.4, (u) => 0.4 + 4.4 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * u - 1), 3)), 0.5), 22, 40));
+  /* sinirler: kaburganın alt kenarı, sonra kıkırdağın derininden iç oblik-transversus planına */
+  const D = -11.6, nrv = (id, r, tr, en, pts) => X.nerves.push([id, r, [tr, en], pts]);
+  const low = (rib, to) => { const rv = verts(rib), o = []; for (let th = 166; th <= to; th += 8) { const q = rv.filter(p => Math.abs(ang(p) - th) < 4); if (q.length < 4) continue; const z = Math.min(...q.map(p => p[2])), r = q.reduce((s, p) => s + Math.hypot(p[0] - C[0], p[1] - C[1]), 0) / q.length - 2, a = th * Math.PI / 180; o.push([C[0] + r * Math.cos(a), C[1] + r * Math.sin(a), z - 1.5]); } return o; };
+  const lc = (n, rib, a) => { const q = low(rib, 240), s = q.reduce((b, p) => Math.abs(ang(p) - a) < Math.abs(ang(b) - a) ? p : b); nrv('lc' + n, 0.9, 'T' + n + ' lateral kutanöz dal', 'T' + n + ' lateral cutaneous branch', [s, W(a + 2, s[2] - 5, 0.5), W(a + 8, s[2] - 9, 1.6), W(a + 18, s[2] - 13, 1.8), W(a + 28, s[2] - 17, 2.6)]); };
+  nrv('ic6', 1, 'T6 interkostal sinir', 'T6 intercostal nerve', low('FJ3344', 212));
+  nrv('ic7', 1.1, 'T7 interkostal sinir', 'T7 intercostal nerve', [...low('FJ3346', 206), P(218, 1104, D), P(227, 1100, D), P(236, 1096, D)]);
+  nrv('ic8', 1.1, 'T8 interkostal sinir', 'T8 intercostal nerve', [...low('FJ3347', ang(T8) - 6), P(ang(T8) + 5, T8[2] - 3, D), P(220, 1066, D), P(230, 1058, D), P(237, 1054, D)]);
+  nrv('ic9', 1.1, 'T9 interkostal sinir', 'T9 intercostal nerve', [...low('FJ3348', ang(T9) - 6), P(ang(T9) + 5, T9[2] - 3, D), P(212, 1038, D), P(224, 1026, D), P(237, 1018, D)]);
+  nrv('ic10', 1.1, 'T10 interkostal sinir', 'T10 intercostal nerve', [...low('FJ3330', ang(T10) - 6), P(ang(T10) + 5, T10[2] - 4, D), P(208, 1006, D), P(222, 998, D), P(236, 993, D)]);
+  lc(6, 'FJ3344', 188); lc(7, 'FJ3346', 186); lc(8, 'FJ3347', 184);
+  mesh('la1', 'blk', ...LAN, pool(P, 190, 218, 1026, 1068, D, 2));
+  mesh('la2', 'blk', ...LAN, pool(W, 198, 226, 1122, 1180, 1.8, 2.6));
+  X.focus = P(202, 1046, D);
+  const r1 = (p) => p.map(v => +v.toFixed(1));
+  console.log(JSON.stringify({ mtapa: [r1(P(202, 1002, 34)), r1(P(203, 1043, D))], eoi: [r1(W(213, 1104, 30)), r1(W(212, 1150, 1.8))], p: r1(P(212, 1150, 0)) }));
+}
+
+if (REGION === 'bel') {
+  /* multifidus BodyParts3D'de yok: dikensi çıkıntı, lamina ve longissimus arasındaki boşluğu dolduran şematik gövde */
+  const A = (z) => [-10.2, z < 945 ? -40.5 : -42.5], v = [], idx = [], nu = 32, nv = 30, Z0 = 914, Z1 = 1050;
+  const S = (a, z, d) => { const [x, y] = A(z), c = Math.cos(a), s = Math.sin(a), e = (t, p) => Math.sign(t) * Math.pow(Math.abs(t), p), px = (5.6 + d) * e(c, 0.75), py = (10 + d) * e(s, 0.8); return [x + px + py * 0.16, y + py, z]; };
+  for (let j = 0; j <= nv; j++) for (let k = 0; k < nu; k++) v.push(...S(k * 2 * Math.PI / nu, Z0 + (Z1 - Z0) * j / nv, 0));
+  for (let j = 0; j < nv; j++) for (let k = 0; k < nu; k++) { const a = j * nu + k, b = j * nu + (k + 1) % nu; idx.push(a, b, b + nu, a, b + nu, a + nu); }
+  for (const [j, f] of [[0, 1], [nv, 0]]) { const c = v.length / 3, z = Z0 + (Z1 - Z0) * j / nv; v.push(...A(z), z); for (let k = 0; k < nu; k++) { const a = j * nu + k, b = j * nu + (k + 1) % nu; f ? idx.push(c, b, a) : idx.push(c, a, b); } }
+  X.meshes.push({ id: 'mf', g: 'dm', name: ['Multifidus (şematik)', 'Multifidus (schematic)'], ...joinM({ v, i: idx }) });
+  /* multifidus-longissimus aralığı: t 0 = derin (lamina), 1 = yüzeyel */
+  const G = (t, z, d) => [-18.6 + 3.2 * t - d, -51.5 + 19 * t, z];
+  X.meshes.push({ id: 'la1', g: 'blk', name: LAN, ...joinM(pool(G, 0.04, 1.02, 956, 1010, 0, 1.9)) });
+  for (const [n, zf] of [[1, 1016], [2, 987], [3, 958]]) {
+    X.nerves.push(['dr' + n, 1.1, ['L' + n + ' dorsal ramus', 'L' + n + ' dorsal ramus'], [[-19, -78, zf + 1], [-25, -69, zf - 2], [-27, -60, zf - 6], [-24, -54, zf - 10]]]);
+    X.nerves.push(['mb' + n, 0.9, ['L' + n + ' medial dal', 'L' + n + ' medial branch'], [[-24, -54, zf - 10], [-19.5, -51, zf - 13], G(0.35, zf - 16, 0), G(0.7, zf - 20, 0), [-13, -32, zf - 25]]]);
+    X.nerves.push(['lb' + n, 0.9, ['L' + n + ' lateral dal', 'L' + n + ' lateral branch'], [[-24, -54, zf - 10], [-30, -50, zf - 13], [-35, -40, zf - 17], [-37, -30.5, zf - 21], [-42, -24, zf - 27]]]);
+  }
+  X.focus = G(0.5, 983, 0);
 }
 
 /* ---- paketleme ---- */
