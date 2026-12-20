@@ -15,6 +15,26 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* gluteal bölge, sağ: subgluteal siyatik sinir bloğu */
+  glt: {
+    center: [-85, -50, 790],
+    parts: [
+      ['hip', 'FJ3152', 'bone', 4200, ['Kalça kemiği (iskial tüberosite)', 'Hip bone (ischial tuberosity)'], zIn(720, 900)],
+      ['fem', 'FJ3365', 'bone', 2800, ['Femur (büyük trokanter)', 'Femur (greater trochanter)'], zIn(690, 850)],
+      ['sac', 'FJ3393', 'bone', 1600, ['Sakrum', 'Sacrum'], (x, y, z) => z < 900],
+      ['gmx', 'FJ1418', 'sm', 3000, ['Gluteus maksimus', 'Gluteus maximus'], zIn(690, 900)],
+      ['gmd', 'FJ1419', 'dm', 1600, ['Gluteus medius', 'Gluteus medius'], (x, y, z) => z < 900],
+      ['pir', 'FJ1428', 'dm', 1300, ['Piriformis', 'Piriformis']],
+      ['gsu', 'FJ1417', 'dm', 700, ['Gemellus superior', 'Superior gemellus']],
+      ['gin', 'FJ1416', 'dm', 700, ['Gemellus inferior', 'Inferior gemellus']],
+      ['oi', 'FJ1426', 'dm', 1300, ['Obturator internus', 'Obturator internus']],
+      ['qf', 'FJ1432', 'dm', 900, ['Kuadratus femoris', 'Quadratus femoris']],
+      ['am', 'FJ1403', 'dm', 1600, ['Adduktor magnus', 'Adductor magnus'], (x, y, z) => z > 690],
+      ['bfl', 'FJ1395', 'dm', 900, ['Biseps femoris uzun başı', 'Biceps femoris long head'], (x, y, z) => z > 690],
+      ['st', 'FJ1436', 'dm', 900, ['Semitendinozus', 'Semitendinosus'], (x, y, z) => z > 690],
+      ['smb', 'FJ1435', 'dm', 800, ['Semimembranozus', 'Semimembranosus'], (x, y, z) => z > 690]
+    ]
+  },
   /* omuz, sağ: anterior suprascapular ve aksiller sinir bloğu ortak paketi */
   omz: {
     center: [-120, -65, 1310],
@@ -647,6 +667,12 @@ if (REGION === 'aya') {
   N('spn', 1, 'Yüzeyel peroneal sinir', 'Superficial peroneal nerve', [-109, -74, 125], [-107, -82, 80], [-102, -93, 40], [-97, -101, 15], [-93, -115, 0], [-91, -132, -12]);
   N('sun', 1.1, 'Sural sinir', 'Sural nerve', [-84, -22, 125], [-84, -26, 100], [-84, -32, 60], [-85, -40, 20], [-88, -44, 0], [-92, -50, -20], [-97, -62, -34]);
   N('sn', 1, 'Safen sinir', 'Saphenous nerve', [-56, -88, 125], [-57, -87, 100], [-57, -87, 60], [-57, -89, 40], [-58, -96, 20], [-62, -107, 6], [-67, -121, -6]);
+}
+
+if (REGION === 'glt') {
+  X.needle = null; X.la = null;
+  /* siyatik sinir: piriformisin alt kenarından çıkar, gemelluslar ve kuadratus femorisin arkasından, gluteus maksimusun önünden iner (mm) */
+  X.nerves.push(['sci', 3.4, ['Siyatik sinir', 'Sciatic nerve'], [[-50, -52, 858], [-57, -46.5, 842], [-66, -37, 824], [-77, -31, 808], [-86, -33, 795], [-91, -36.5, 780], [-92.5, -40, 765], [-91, -46, 750], [-88, -54, 735], [-83, -63, 715], [-78, -66.5, 692]].map(p => p)]);
 }
 
 if (REGION === 'omz') {
