@@ -15,6 +15,29 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* promontoryum önü: süperior hipogastrik pleksus bloğu (intraoperatif) */
+  pel: {
+    center: [0, -95, 920],
+    parts: [
+      ['l4', 'FJ3165', 'bone', 2400, ['L4 vertebra', 'L4 vertebra']],
+      ['l5', 'FJ3168', 'bone', 2400, ['L5 vertebra', 'L5 vertebra']],
+      ['sac', 'FJ3393', 'bone', 3000, ['Sakrum (promontoryum)', 'Sacrum (promontory)']],
+      ['dsk4', 'FJ3216', 'dm', 1200, ['L4–L5 diski', 'L4–L5 disc']],
+      ['dsk5', 'FJ3217', 'dm', 1200, ['L5–S1 diski', 'L5–S1 disc']],
+      ['aor', 'FJ1932', 'ves', 2400, ['Abdominal aorta', 'Abdominal aorta'], zIn(940, 1050)],
+      ['ria', 'FJ3565', 'ves', 600, ['Sağ ortak iliak arter', 'Right common iliac artery']],
+      ['lia', 'FJ3464', 'ves', 600, ['Sol ortak iliak arter', 'Left common iliac artery']],
+      ['rea', 'FJ3567', 'ves', 600, ['Sağ dış iliak arter', 'Right external iliac artery'], zIn(850, 920)],
+      ['lea', 'FJ3466', 'ves', 600, ['Sol dış iliak arter', 'Left external iliac artery'], zIn(850, 920)],
+      ['rna', 'FJ3569', 'ves', 500, ['Sağ iç iliak arter', 'Right internal iliac artery'], zIn(850, 920)],
+      ['lna', 'FJ3468', 'ves', 500, ['Sol iç iliak arter', 'Left internal iliac artery'], zIn(845, 920)],
+      ['ivc', 'FJ3659', 'ves', 1800, ['İnferior vena kava', 'Inferior vena cava'], zIn(940, 1050)],
+      ['rcv', 'FJ3566', 'ves', 700, ['Sağ ortak iliak ven', 'Right common iliac vein']],
+      ['lcv2', 'FJ3465', 'ves', 800, ['Sol ortak iliak ven', 'Left common iliac vein']],
+      ['rur', 'FJ3146', 'dm', 800, ['Sağ üreter', 'Right ureter'], (x, y, z) => z > 860 && z < 1035 && x > -44],
+      ['lur', 'FJ3144', 'dm', 800, ['Sol üreter', 'Left ureter'], (x, y, z) => z > 860 && z < 1035 && x < 46]
+    ]
+  },
   /* boyun C6, sağ: stellat ganglion bloğu. Sonu ~ olan kimlikler sol modelin aynasıdır (BP3D'de sağ longus colli yok) */
   boy: {
     center: [-25, -90, 1385],
@@ -752,6 +775,32 @@ function boru(P, R, nu = 18, sub = 5, RY = R) {
   for (let k = 0; k < n - 1; k++) for (let u = 0; u < nu; u++) { const a = k * nu + u, b = k * nu + (u + 1) % nu; tri(a, b, a + nu); tri(b, b + nu, a + nu); }
   for (const [k, f] of [[0, 1], [n - 1, 0]]) { const c = v.length / 3; v.push(...Q[k]); for (let u = 0; u < nu; u++) { const a = k * nu + u, b = k * nu + (u + 1) % nu; f ? tri(c, b, a) : tri(c, a, b); } }
   return { v: new Float32Array(v), i: new Uint32Array(i) };
+}
+
+/* sartoriusun üst-dış yüzünde, fasya lata kıvrımında */
+const IFC = [[-97, -139, 760], [-95, -140, 735], [-91, -141.5, 700], [-84, -143, 670], [-78, -143.5, 645], [-73, -145.5, 625], [-66, -145, 600], [-60, -143, 575]];
+
+/* elipsoid (mm): c merkez, r yarıçaplar */
+function elips(c, r, nu = 24, nv = 14) {
+  const v = [], i = [];
+  for (let j = 0; j <= nv; j++) for (let k = 0; k < nu; k++) { const t = Math.PI * j / nv, f = 2 * Math.PI * k / nu; v.push(c[0] + r[0] * Math.sin(t) * Math.cos(f), c[1] + r[1] * Math.sin(t) * Math.sin(f), c[2] + r[2] * Math.cos(t)); }
+  for (let j = 0; j < nv; j++) for (let k = 0; k < nu; k++) { const a = j * nu + k, b = j * nu + (k + 1) % nu; if (j) i.push(a, a + nu, b); if (j < nv - 1) i.push(b, a + nu, b + nu); }
+  return { v: new Float32Array(v), i: new Uint32Array(i) };
+}
+
+if (REGION === 'acb') {
+  X.nerves.push(['ifc', 1, ['İntermedier femoral kutanöz sinir', 'Intermediate femoral cutaneous nerve'], IFC]);
+  X.meshes.push({ id: 'la1', g: 'blk', name: LAN, ...joinM(elips([-55.5, -129.6, 645], [6, 3, 22]), elips([-66, -132, 645], [7, 1.7, 20]), elips([-78, -143, 645], [8, 2, 20])) });
+}
+
+if (REGION === 'pel') {
+  /* pleksus aort çatalının önünden iner, L5 ve promontoryumun önünde, sol ortak iliak venin önünden geçer; altta iki hipogastrik sinire ayrılır (mm) */
+  const G = [[3, -134.5, 972], [4, -134, 960], [4, -131, 950], [3, -125, 941], [2, -115.5, 931], [1, -109, 921], [0, -101.5, 911], [0, -97, 902], [0, -91, 892]];
+  const P = (dx, w, f) => G.map(([x, y, z], k) => [x + dx + w * Math.sin(k * 1.5 + f), y, z]);
+  const N = ['Süperior hipogastrik pleksus (şematik)', 'Superior hypogastric plexus (schematic)'];
+  X.nerves.push(['shp', 1.1, N, P(0, 2.2, 0)], ['shp2', 0.9, N, P(-2.5, 1.6, 2)], ['shp3', 0.9, N, P(2.5, 1.6, 4)]);
+  X.nerves.push(['hr', 1.1, ['Sağ hipogastrik sinir (şematik)', 'Right hypogastric nerve (schematic)'], [[0, -91, 892], [-9, -86, 881], [-18, -80, 868], [-24, -74, 855]]]);
+  X.nerves.push(['hl', 1.1, ['Sol hipogastrik sinir (şematik)', 'Left hypogastric nerve (schematic)'], [[0, -91, 892], [8, -87, 881], [15, -82, 868], [20, -76, 855]]]);
 }
 
 if (REGION === 'boy') {

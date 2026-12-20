@@ -24,7 +24,7 @@ var MAT = {
   org: { c: 0x8A4A42, r: 0.4, m: 0.0, cc: 0.5 },
   la: { c: 0x27AE60, r: 0.2, m: 0.0, cc: 0.2 }
 };
-var VEN = { ijv: 1, scv: 1, bas: 1, ptv: 1, ssv: 1 };
+var VEN = { ijv: 1, scv: 1, bas: 1, ptv: 1, ssv: 1, ivc: 1, rcv: 1, lcv2: 1 };
 
 var GROUPS = [
   ['bone', 'Kemik', 'Bone'], ['dm', 'Derin kaslar', 'Deep muscles'], ['sm', 'Yüzeyel kaslar', 'Superficial muscles'],
@@ -101,6 +101,7 @@ var REG = {
   },
   acb: {
     title: ['Gerçekçi 3B anatomi: adduktor kanal bloğu (sağ uyluk)', 'Realistic 3D anatomy: adductor canal block (right thigh)'],
+    hide: ['n:ifc'],
     cam: [0.13, 0.05, 0.16], dist: 0.46,
     cut: { n: [0, -1, 0], d: 0.0, tr: 'Uyluk ortası kesiti (USG düzlemi)', en: 'Mid-thigh section (ultrasound plane)' },
     labels: [['srt'], ['fa'], ['fv'], ['vm'], ['al'], ['fem'], ['n:sn'], ['n:nvm']],
@@ -418,7 +419,7 @@ var REG = {
     "labels":[["hum"],["tmi"],["tma"],["trl"],["scap"],["pch"],["dsp"],["axa"],["n:axn",[-186,-64,1297]]],
     "steps":[["Anatomi","Anatomy","Aksiller sinir posterior korddan ayrılır ve posterior sirkumfleks humeral arterle birlikte kuadrilateral aralıktan arkaya geçer. Aralığın üstünde teres minör, altında teres majör, medialinde trisepsin uzun başı, lateralinde humerus boynu vardır.","The axillary nerve leaves the posterior cord and passes backwards through the quadrilateral space with the posterior circumflex humeral artery. Teres minor lies above, teres major below, the long head of triceps medially and the neck of the humerus laterally."],["İğne","Needle","İğne arkadan, düzlem içi; deltoidi geçip teres minörün alt kenarında, sinire ve artere varmadan durur.","The needle comes from behind in plane, passes through deltoid and stops at the lower edge of teres minor, before reaching the nerve and artery."],["LA yayılımı","LA spread","LA deltoidin altında, humerus boynunun çevresinde sinir ve arteri sarar.","LA surrounds the nerve and artery beneath deltoid, around the neck of the humerus."]],
     "note":["Pleksus, sinirler, iğne ve LA BodyParts3D'de yoktur; modelin damar, kemik ve kaslarına göre çizilmiş şematik eklemelerdir. Deltoid saydam gösterilmiştir. Arter modelde teres minörün alt kenarına çok yakındır; kişiden kişiye değişir.","The plexus, nerves, needle and LA are not in BodyParts3D; they are schematic additions placed on the model's vessels, bones and muscles. Deltoid is shown translucent. In the model the artery runs very close to the lower edge of teres minor; this varies between people."]},
-  ftb: {"pkg":"acb","hide":["gsv"],"ghost":["srt"],"title":["Gerçekçi 3B anatomi: femoral üçgen bloğu (sağ uyluk)","Realistic 3D anatomy: femoral triangle block (right thigh)"],
+  ftb: {"pkg":"acb","hide":["gsv","n:ifc"],"ghost":["srt"],"title":["Gerçekçi 3B anatomi: femoral üçgen bloğu (sağ uyluk)","Realistic 3D anatomy: femoral triangle block (right thigh)"],
     "cam":[-0.02,0.1,0.2],"dist":0.36,"target":[-62,-125,628],
     "cut":{"n":[0,-1,0],"d":0.026,"tr":"Enine kesit (USG düzlemi)","en":"Transverse section (ultrasound plane)"},
     "needle":{"from":[-104,-167,628],"tip":[-54.5,-129,627]},"la":{"at":[-53,-129,627],"r":[8.5,26,4.5]},
@@ -481,7 +482,21 @@ var REG = {
     "needle":{"from":[-20,12,953],"tip":[-3.7,-65.8,972.3]},"la":{"at":[-1,-67.3,973],"r":[4,13,4]},
     "labels":[["l3",[0,-33,977]],["l4",[-1,-29,957]],["l5",[0,-21,931]],["sac"],["lf",[-6,-57.5,967]],["dura",[-1,-67,985]],["n:ce0"]],
     "steps":[["Anatomi","Anatomy","Omurilik erişkinde çoğu zaman L1–L2 düzeyinde biter. Altında dural kesede BOS içinde kauda ekuina kökleri yüzer.","In adults the spinal cord usually ends at L1–L2. Below it the cauda equina roots float in CSF within the dural sac."],["İğne","Needle","Paramedian yol: iğne iki lamina arasından ligamentum flavumu, epidural aralığı ve durayı sırayla geçer.","Paramedian path: the needle passes between two laminae through the ligamentum flavum, epidural space and dura in turn."],["LA yayılımı","LA spread","İlaç dural kesenin içinde BOS ile karışır. Yayılımı doz, barisite ve hasta pozisyonu belirler.","The drug mixes with CSF inside the dural sac. Dose, baricity and patient position determine its spread."]],
-    "note":["Sinirler, iğne ve LA BodyParts3D'de yoktur; modelin damar, kemik ve kaslarına göre çizilmiş şematik eklemelerdir. Dural kese ve ligamentum flavum da şematiktir. Epidural aralık gerçekte birkaç milimetredir. Sırt kasları, interspinöz bağlar ve epidural damarlar gösterilmemiştir.","The nerves, needle and LA are not in BodyParts3D; they are schematic additions placed on the model's vessels, bones and muscles. The dural sac and ligamentum flavum are schematic too. The epidural space is only a few millimetres deep in life. The back muscles, interspinous ligaments and epidural vessels are not shown."]}
+    "note":["Sinirler, iğne ve LA BodyParts3D'de yoktur; modelin damar, kemik ve kaslarına göre çizilmiş şematik eklemelerdir. Dural kese ve ligamentum flavum da şematiktir. Epidural aralık gerçekte birkaç milimetredir. Sırt kasları, interspinöz bağlar ve epidural damarlar gösterilmemiştir.","The nerves, needle and LA are not in BodyParts3D; they are schematic additions placed on the model's vessels, bones and muscles. The dural sac and ligamentum flavum are schematic too. The epidural space is only a few millimetres deep in life. The back muscles, interspinous ligaments and epidural vessels are not shown."]},
+  pasc: {"pkg":"acb","hide":["gsv"],"ghost":["srt"],"title":["Gerçekçi 3B anatomi: parasartoryal kompartman bloğu (sağ uyluk)","Realistic 3D anatomy: para-sartorial compartments block (right thigh)"],
+    "cam":[-0.06,0.1,0.2],"dist":0.34,"target":[-68,-128,645],
+    "cut":{"n":[0,-1,0],"d":0.045,"tr":"Enine kesit (USG düzlemi)","en":"Transverse section (ultrasound plane)"},
+    "needle":{"from":[-112,-165.5,645],"tip":[-53.5,-130,645]},"la":{"mesh":"la1"},
+    "labels":[["srt",[-60,-140,628]],["fa",[-46,-137,665]],["fv"],["vm"],["al"],["rf"],["gr"],["n:sn"],["n:ifc",[-92,-142,705]]],
+    "steps":[["Anatomi","Anatomy","Sartorius femoral arterin ve safen sinirin üstünü örter. İntermedier femoral kutanöz sinir ise kasın üstünde, üst-dış kenarındadır. Diz ön yüzünün duyusu bu iki katmandaki sinirlerden gelir.","Sartorius covers the femoral artery and saphenous nerve. The intermediate femoral cutaneous nerve lies above the muscle at its superolateral edge. Nerves in both layers supply the skin over the front of the knee."],["İğne","Needle","İğne anterolateralden düzlem içi girer, önce en derindeki hedefe, arterin lateraline iner. Geri çekilirken sartoriusun altında ve üstünde birer kez durur.","The needle enters in plane from anterolateral and first reaches the deepest target, lateral to the artery. While being withdrawn it stops once beneath and once above sartorius."],["LA yayılımı","LA spread","Üç ayrı birikim: arterin lateralinde, sartoriusun altında ve üstünde. Kanal içine verilen fazla hacim yukarı çıkıp femoral siniri tutabilir.","Three separate depots: lateral to the artery, beneath sartorius and above it. Too much volume in the canal can track upwards to the femoral nerve."]],
+    "note":["Sinirler, iğne ve LA BodyParts3D'de yoktur; modelin damar, kemik ve kaslarına göre çizilmiş şematik eklemelerdir. Sartorius saydam gösterilmiştir; modelde arterin biraz lateralinde kalır, gerçekte onu örter. Fasya lata gösterilmemiştir. Üç LA alanı birbirinden ayırt edilsin diye sınırlı çizilmiştir.","The nerves, needle and LA are not in BodyParts3D; they are schematic additions placed on the model's vessels, bones and muscles. Sartorius is shown translucent; in the model it sits slightly lateral to the artery, whereas in life it covers it. Fascia lata is not shown. The three LA areas are drawn small so that they can be told apart."]},
+  shp: {"pkg":"pel","title":["Gerçekçi 3B anatomi: süperior hipogastrik pleksus bloğu (intraoperatif)","Realistic 3D anatomy: superior hypogastric plexus block (intraoperative)"],
+    "cam":[-0.1,0.07,0.24],"dist":0.27,"target":[0,-100,914],
+    "cut":{"n":[1,0,0],"d":0.0005,"tr":"Orta hat sagital kesit","en":"Midline sagittal section","la":1},
+    "needle":{"from":[-7,-162,924],"tip":[-1.5,-100.5,905],"name":["İğne (cerrah, açık karında)","Needle (surgeon, open abdomen)"]},"la":{"at":[0,-98.5,904],"r":[13,12,4.5]},
+    "labels":[["l5",[-14,-97,925]],["sac",[-22,-62,888]],["dsk5",[-15,-84,905]],["aor",[7,-131,985]],["ria",[-16,-123,937]],["lia",[16,-118,934]],["ivc",[-10,-127,970]],["lcv2",[14,-96,917]],["rur"],["lur"],["n:shp",[2,-117,932]],["n:hr",[-18,-80,868]],["n:hl",[15,-82,868]]],
+    "steps":[["Anatomi","Anatomy","Pleksus aort çatalının önünden iner, L5 ve promontoryumun önünde retroperitoneal dokudadır. Altta sağ ve sol hipogastrik sinire ayrılır. Uterusun duyu ve sempatik liflerinin bir bölümünü taşır.","The plexus descends in front of the aortic bifurcation and lies in the retroperitoneal tissue in front of L5 and the promontory. Below, it divides into the right and left hypogastric nerves. It carries part of the sensory and sympathetic supply of the uterus."],["İğne","Needle","Cerrah açık karında, promontoryumun önünde peritonun hemen altına girer. Sol ortak iliak ven hedefin hemen üstünden çaprazlar; üreterler dışta kalır.","With the abdomen open the surgeon enters just beneath the peritoneum in front of the promontory. The left common iliac vein crosses just above the target; the ureters stay lateral."],["LA yayılımı","LA spread","LA promontoryumun önünde iki yana yayılır ve pleksusu sarar.","LA spreads to both sides in front of the promontory and surrounds the plexus."]],
+    "note":["Sinirler, iğne ve LA BodyParts3D'de yoktur; modelin damar, kemik ve kaslarına göre çizilmiş şematik eklemelerdir. Damarlar, kemikler ve üreterler modelin kendisidir. Periton, median sakral damarlar, iç iliak venler, barsak ve uterus gösterilmemiştir. Model erkek bedenidir. Çatal düzeyi ve sol ortak iliak venin yeri kişiden kişiye değişir.","The nerves, needle and LA are not in BodyParts3D; they are schematic additions placed on the model's vessels, bones and muscles. The vessels, bones and ureters are from the model itself. The peritoneum, median sacral vessels, internal iliac veins, bowel and uterus are not shown. The model is a male body. The level of the bifurcation and the position of the left common iliac vein vary between people."]}
 };
 
 var CSS = '#agr{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;background:#0d161a;color:#E5EEF0;font-family:var(--font-body,system-ui)}' +
@@ -586,7 +601,7 @@ function build(J, buf) {
     for (var k = 0; k < q.length; k++) { var a = k % 3; pos[k] = J.lo[a] + ((q[k] + 32767) / 65534) * J.span[a]; }
     var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
     var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
-    var kind = p.g === 'ves' ? (VEN[p.id] || /^(fv|gsv|eiv|pv|axv)$/.test(p.id) ? 'ven' : 'art') : p.g === 'blk' ? 'la' : p.id === 'pleura' || p.id === 'dura' ? 'pl' : p.id === 'lf' || p.id === 'alba' || p.id === 'prs' ? 'fas' : p.id === 'kid' ? 'org' : p.g;
+    var kind = p.g === 'ves' ? (VEN[p.id] || /^(fv|gsv|eiv|pv|axv)$/.test(p.id) ? 'ven' : 'art') : p.g === 'blk' ? 'la' : p.id === 'pleura' || p.id === 'dura' ? 'pl' : p.id === 'lf' || p.id === 'alba' || p.id === 'prs' || /^dsk|^[rl]ur$/.test(p.id) ? 'fas' : p.id === 'kid' ? 'org' : p.g;
     /* R.ghost: bu blokta hedefi örten kaslar yarı saydam çizilir */
     var gh = (R.ghost || []).indexOf(p.id) > -1, op = gh ? { transparent: true, opacity: 0.28, depthWrite: false } : p.g === 'sm' ? { transparent: true, opacity: 0.35, depthWrite: false } : p.g === 'blk' ? { transparent: true, opacity: 0.55, depthWrite: false } : p.s ? { transparent: true, opacity: 0.82 } : null;
     if (p.g === 'blk') { g.computeBoundingBox(); var ctr = g.boundingBox.getCenter(new THREE.Vector3()); g.translate(-ctr.x, -ctr.y, -ctr.z); }
@@ -608,7 +623,7 @@ function build(J, buf) {
   var nf = R.needle ? mm(R.needle.from, c) : new THREE.Vector3().fromArray(XX.needle.from), nt = R.needle ? mm(R.needle.tip, c) : new THREE.Vector3().fromArray(XX.needle.tip), dir = nt.clone().sub(nf), len = dir.length();
   var ng = new THREE.CylinderGeometry(0.00055, 0.00055, 1, 10); ng.translate(0, 0.5, 0); ng.rotateX(Math.PI / 2);
   var needle = new THREE.Mesh(ng, new THREE.MeshPhysicalMaterial({ color: 0xd8dde2, metalness: 1, roughness: 0.22 }));
-  needle.position.copy(nf); needle.lookAt(nt); needle.userData = { id: 'needle', name: ['İğne (düzlem içi)', 'Needle (in plane)'], kind: 'blk', len: len };
+  needle.position.copy(nf); needle.lookAt(nt); needle.userData = { id: 'needle', name: (R.needle && R.needle.name) || ['İğne (düzlem içi)', 'Needle (in plane)'], kind: 'blk', len: len };
   var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0016, 0.012, 16), new THREE.MeshPhysicalMaterial({ color: 0x2f7fd6, roughness: 0.4 }));
   hub.geometry.rotateX(Math.PI / 2); hub.position.copy(nf).addScaledVector(dir.clone().normalize(), -0.006); hub.lookAt(nt);
   var la, LAD = R.la || XX.la;
