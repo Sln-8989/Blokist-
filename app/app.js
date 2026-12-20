@@ -11,7 +11,7 @@ function contentLabel(m){var n=DLAB[m.dosya];return n?n[bnEN()?1:0]:(bnEN()?'Oth
 function metaLine(m){var en=bnEN();return contentLabel(m)+(en?' · version ':' · sürüm ')+m.surum+(en?' · updated ':' · güncellendi ')+fmtD(m.tarih)+(en?' · physician check recorded on ':' · kayıtlı hekim kontrolü ')+fmtD(m.kontrol_tarihi)+(m.durum!=='onaylandı'?(en?' (source review pending)':' (kaynak kontrolü bekleniyor)'):'')}
 function showMeta(M){window.BN_META=M;var en=bnEN();
   window.BN_metaLine=function(f){var m=M.filter(function(x){return x.dosya===f})[0];return m?(en?'Content version: ':'İçerik sürümü: ')+metaLine(m)+'.':''};
-  var last=M.map(function(m){return m.tarih}).filter(Boolean).sort().pop();
+  var last=M.map(function(m){return m.tarih}).concat(window.BNUSG?BNUSG.tarih:[]).filter(Boolean).sort().pop();
   var el=document.getElementById('datameta');
   if(el)el.textContent=(en?'Clinical content last updated: ':'Klinik içerik son güncellemesi: ')+fmtD(last);
   var log=document.getElementById('content-history'),heading=document.getElementById('content-history-title');
