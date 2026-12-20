@@ -15,6 +15,77 @@ await MeshoptSimplifier.ready;
 /* parça: [id, BP3D dosya, grup (bone/dm/sm/ves), hedef üçgen, [tr, en], kırpma(x,y,z) → bool (isteğe bağlı)] */
 const zIn = (a, b) => (x, y, z) => z >= a && z <= b;
 const REGIONS = {
+  /* boyun C6, sağ: stellat ganglion bloğu. Sonu ~ olan kimlikler sol modelin aynasıdır (BP3D'de sağ longus colli yok) */
+  boy: {
+    center: [-25, -90, 1385],
+    parts: [
+      ['c5', 'FJ3167', 'bone', 2000, ['C5 vertebra', 'C5 vertebra']],
+      ['c6', 'FJ3170', 'bone', 2400, ['C6 vertebra (Chassaignac tüberkülü)', 'C6 vertebra (Chassaignac tubercle)']],
+      ['c7', 'FJ3172', 'bone', 2000, ['C7 vertebra', 'C7 vertebra']],
+      ['t1', 'FJ3158', 'bone', 1700, ['T1 vertebra', 'T1 vertebra']],
+      ['r1', 'FJ3334', 'bone', 1600, ['1. kaburga', 'First rib']],
+      ['lcv', 'FJ1601~', 'dm', 900, ['Longus colli', 'Longus colli']],
+      ['lci', 'FJ1557~', 'dm', 700, ['Longus colli (alt oblik parça)', 'Longus colli (inferior oblique part)']],
+      ['lcs', 'FJ1600~', 'dm', 700, ['Longus colli (üst oblik parça)', 'Longus colli (superior oblique part)'], (x, y, z) => z < 1445],
+      ['lca', 'FJ1582', 'dm', 900, ['Longus kapitis', 'Longus capitis'], (x, y, z) => z < 1445],
+      ['asc', 'FJ1592', 'dm', 1300, ['Anterior skalen kas', 'Anterior scalene muscle']],
+      ['msc', 'FJ1593', 'dm', 1300, ['Orta skalen kas', 'Middle scalene muscle']],
+      ['scm', 'FJ1595', 'sm', 2400, ['Sternokleidomastoid kas', 'Sternocleidomastoid muscle'], (x) => x < 4],
+      ['sca', 'FJ3579', 'ves', 450, ['Subklavyen arter', 'Subclavian artery']],
+      ['va', 'FJ1725', 'ves', 800, ['Vertebral arter', 'Vertebral artery']],
+      ['ita', 'FJ2209', 'ves', 300, ['İnferior tiroid arter', 'Inferior thyroid artery']],
+      ['cca', 'FJ3564', 'ves', 600, ['Ana karotis arter', 'Common carotid artery']],
+      ['cri', 'FJ2769', 'bone', 700, ['Krikoid kıkırdak', 'Cricoid cartilage']],
+      ['tra', 'FJ2541', 'dm', 900, ['Trakea', 'Trachea'], (x, y, z) => z > 1325]
+    ]
+  },
+  /* kol ortası, sağ: seçici sinir blokları */
+  kol: {
+    center: [-205, -65, 1100],
+    parts: [
+      ['hum', 'FJ3368', 'bone', 2200, ['Humerus', 'Humerus'], zIn(1025, 1200)],
+      ['trm', 'FJ1480', 'dm', 620, ['Triseps, medial baş', 'Triceps, medial head'], zIn(1025, 1200)],
+      ['trs', 'FJ1477', 'dm', 1300, ['Triseps, lateral baş', 'Triceps, lateral head'], zIn(1025, 1200)],
+      ['trl', 'FJ1479', 'dm', 1000, ['Triseps, uzun baş', 'Triceps, long head'], zIn(1025, 1200)],
+      ['brl', 'FJ1486', 'dm', 1200, ['Brakialis', 'Brachialis'], zIn(1025, 1200)],
+      ['brr', 'FJ1487', 'dm', 900, ['Brakioradialis', 'Brachioradialis'], zIn(1025, 1200)],
+      ['bkl', 'FJ1478', 'dm', 900, ['Biseps, uzun baş', 'Biceps, long head'], zIn(1025, 1200)],
+      ['bks', 'FJ1512', 'dm', 900, ['Biseps, kısa baş', 'Biceps, short head'], zIn(1025, 1200)],
+      ['bra', 'FJ2271', 'ves', 800, ['Brakiyal arter', 'Brachial artery'], zIn(1025, 1200)],
+      ['dba', 'FJ2277', 'ves', 500, ['Derin brakiyal arter', 'Deep brachial artery']]
+    ]
+  },
+  /* önkol ortası, sağ: median, ulnar ve radial sinir blokları */
+  onk: {
+    center: [-238, -100, 900],
+    parts: [
+      ['rad', 'FJ3349', 'bone', 390, ['Radius', 'Radius']],
+      ['uln', 'FJ3391', 'bone', 500, ['Ulna', 'Ulna']],
+      ['brr', 'FJ1487', 'dm', 1100, ['Brakioradialis', 'Brachioradialis'], zIn(815, 985)],
+      ['ecl', 'FJ1490', 'dm', 700, ['Ekstansör karpi radialis longus', 'Extensor carpi radialis longus'], zIn(815, 985)],
+      ['ecb', 'FJ1489', 'dm', 700, ['Ekstansör karpi radialis brevis', 'Extensor carpi radialis brevis'], zIn(815, 985)],
+      ['fcr', 'FJ1496', 'dm', 700, ['Fleksör karpi radialis', 'Flexor carpi radialis'], zIn(815, 985)],
+      ['pl', 'FJ1502', 'dm', 500, ['Palmaris longus', 'Palmaris longus'], zIn(815, 985)],
+      ['fds', 'FJ1475', 'dm', 1300, ['Fleksör digitorum superfisialis', 'Flexor digitorum superficialis'], zIn(815, 985)],
+      ['fdr', 'FJ1499', 'dm', 800, ['Fleksör digitorum superfisialis (radial parça)', 'Flexor digitorum superficialis (radial part)'], zIn(815, 985)],
+      ['fdp', 'FJ1497', 'dm', 1200, ['Fleksör digitorum profundus', 'Flexor digitorum profundus'], zIn(815, 985)],
+      ['fpl', 'FJ1498', 'dm', 700, ['Fleksör pollisis longus', 'Flexor pollicis longus'], zIn(815, 985)],
+      ['fcu', 'FJ1473', 'dm', 800, ['Fleksör karpi ulnaris', 'Flexor carpi ulnaris'], zIn(815, 985)],
+      ['ra', 'FJ2294', 'ves', 1100, ['Radial arter', 'Radial artery'], zIn(815, 985)],
+      ['ua', 'FJ2310', 'ves', 1100, ['Ulnar arter', 'Ulnar artery'], zIn(815, 985)]
+    ]
+  },
+  /* lomber omurga: epidural ve spinal */
+  lom: {
+    center: [0, -55, 965],
+    parts: [
+      ['l2', 'FJ3159', 'bone', 2200, ['L2 vertebra', 'L2 vertebra']],
+      ['l3', 'FJ3162', 'bone', 2600, ['L3 vertebra', 'L3 vertebra']],
+      ['l4', 'FJ3165', 'bone', 2600, ['L4 vertebra', 'L4 vertebra']],
+      ['l5', 'FJ3168', 'bone', 2200, ['L5 vertebra', 'L5 vertebra']],
+      ['sac', 'FJ3393', 'bone', 2400, ['Sakrum', 'Sacrum']]
+    ]
+  },
   /* gluteal bölge, sağ: subgluteal siyatik sinir bloğu */
   glt: {
     center: [-85, -50, 790],
@@ -52,7 +123,7 @@ const REGIONS = {
       ['tmi', 'FJ1508', 'dm', 392, ['Teres minör', 'Teres minor']],
       ['tma', 'FJ1507', 'dm', 900, ['Teres majör', 'Teres major']],
       ['trl', 'FJ1479', 'dm', 1100, ['Triseps, uzun baş', 'Triceps, long head'], (x, y, z) => z > 1170],
-      ['trs', 'FJ1480', 'dm', 620, ['Triseps, lateral baş', 'Triceps, lateral head'], (x, y, z) => z > 1170],
+      ['trs', 'FJ1480', 'dm', 620, ['Triseps, medial baş', 'Triceps, medial head'], (x, y, z) => z > 1170],
       ['sca', 'FJ3579', 'ves', 450, ['Subklavyen arter', 'Subclavian artery']],
       ['ssa', 'FJ2303', 'ves', 900, ['Suprascapular arter', 'Suprascapular artery']],
       ['axa', 'FJ2268', 'ves', 900, ['Aksiller arter', 'Axillary artery']],
@@ -669,6 +740,58 @@ if (REGION === 'aya') {
   N('sn', 1, 'Safen sinir', 'Saphenous nerve', [-56, -88, 125], [-57, -87, 100], [-57, -87, 60], [-57, -89, 40], [-58, -96, 20], [-62, -107, 6], [-67, -121, -6]);
 }
 
+/* kapalı boru: P merkez yolu (mm), R yarıçap */
+function boru(P, R, nu = 18, sub = 5, RY = R) {
+  const Q = []; for (let k = 0; k < P.length - 1; k++) for (let j = 0; j < sub; j++) { /* Catmull-Rom */
+    const a = P[Math.max(0, k - 1)], b = P[k], c = P[k + 1], d = P[Math.min(P.length - 1, k + 2)], t = j / sub;
+    Q.push(b.map((_, i) => 0.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t * t * t))); }
+  Q.push(P[P.length - 1]);
+  const v = [], i = [], n = Q.length;
+  for (const q of Q) for (let u = 0; u < nu; u++) { const a = u / nu * 2 * Math.PI; v.push(q[0] + R * Math.cos(a), q[1] + RY * Math.sin(a), q[2]); }
+  const up = P[P.length - 1][2] > P[0][2], tri = (a, b, c) => up ? i.push(a, b, c) : i.push(a, c, b);
+  for (let k = 0; k < n - 1; k++) for (let u = 0; u < nu; u++) { const a = k * nu + u, b = k * nu + (u + 1) % nu; tri(a, b, a + nu); tri(b, b + nu, a + nu); }
+  for (const [k, f] of [[0, 1], [n - 1, 0]]) { const c = v.length / 3; v.push(...Q[k]); for (let u = 0; u < nu; u++) { const a = k * nu + u, b = k * nu + (u + 1) % nu; f ? tri(c, b, a) : tri(c, a, b); } }
+  return { v: new Float32Array(v), i: new Uint32Array(i) };
+}
+
+if (REGION === 'boy') {
+  /* BP3D'de C7 üstünde karotis ve juguler gövdesi yok; üst parçalar şematik */
+  X.meshes.push({ id: 'ccu', g: 'ves', name: ['Ana karotis arter (üst parça, şematik)', 'Common carotid artery (upper part, schematic)'], ...boru([[-17, -111.5, 1365], [-20.5, -106.5, 1376], [-23, -101.5, 1385], [-24, -99, 1394], [-25, -98, 1410], [-26, -98, 1428]], 3.3) });
+  X.meshes.push({ id: 'ijv', g: 'ves', name: ['İç juguler ven (şematik)', 'Internal jugular vein (schematic)'], ...boru([[-24, -117, 1342], [-25, -114, 1358], [-27, -109.5, 1372], [-30, -103.6, 1382], [-31.4, -98.9, 1394], [-32.4, -96, 1410], [-33, -94.6, 1428]], 3.6, 18, 5, 2.3) });
+  X.nerves.push(['sym', 1.3, ['Servikal sempatik zincir', 'Cervical sympathetic chain'], [[-19, -93, 1428], [-18.5, -94, 1404], [-17.5, -94.2, 1393], [-18, -91.5, 1376], [-19.5, -86.5, 1363], [-20, -84, 1356]]]);
+  X.nerves.push(['sg', 3.2, ['Stellat ganglion', 'Stellate ganglion'], [[-20, -84.5, 1358], [-20.3, -83.5, 1354], [-20.8, -82.5, 1349]]]);
+  X.nerves.push(['phr', 1, ['Frenik sinir', 'Phrenic nerve'], [[-33, -86, 1425], [-33, -88, 1410], [-33, -92.5, 1394], [-35.5, -95.5, 1378], [-39, -97, 1364], [-40, -101, 1354], [-38, -105, 1345]]]);
+}
+
+if (REGION === 'kol') {
+  X.nerves.push(['rn', 2.3, ['Radial sinir', 'Radial nerve'], [[-184, -64, 1195], [-189, -56, 1175], [-191.5, -52, 1160], [-195, -49.5, 1140], [-198.5, -48.5, 1120], [-204, -49.5, 1108], [-210, -50.5, 1096], [-218, -50, 1085], [-227, -49.5, 1072], [-240, -56, 1060], [-243.5, -63, 1048], [-239, -71.5, 1035]]]);
+  X.nerves.push(['mn', 2, ['Median sinir', 'Median nerve'], [[-183, -80.5, 1195], [-177.5, -80.5, 1180], [-174, -76, 1165], [-174.5, -79, 1135], [-176.5, -86, 1120], [-183, -89, 1105], [-190, -91, 1085], [-194, -90.5, 1060], [-197, -91, 1035]]]);
+  X.nerves.push(['un', 2, ['Ulnar sinir', 'Ulnar nerve'], [[-175.5, -71.5, 1195], [-174, -71, 1175], [-174, -69, 1150], [-173, -68, 1125], [-172, -65, 1095], [-174, -59, 1065], [-178, -54, 1040]]]);
+  X.nerves.push(['mc', 1.5, ['Muskulokutanöz sinir', 'Musculocutaneous nerve'], [[-192, -88, 1195], [-198, -79.3, 1165], [-204, -76, 1140], [-204.5, -75.6, 1120], [-207, -76.2, 1100], [-210, -81.2, 1080], [-216, -88.5, 1060], [-221, -93, 1035]]]);
+}
+
+if (REGION === 'onk') {
+  X.nerves.push(['srn', 1.5, ['Radial sinir (yüzeyel dal)', 'Radial nerve (superficial branch)'], [[-256.5, -83, 975], [-259, -86, 955], [-262, -89, 935], [-263, -91, 918], [-264, -94, 900], [-267, -98.5, 880], [-269, -102, 860], [-271, -103, 835]]]);
+  X.nerves.push(['mn', 2, ['Median sinir', 'Median nerve'], [[-227, -91.5, 975], [-233.5, -93, 955], [-238, -98.3, 935], [-238, -108, 918], [-238.5, -113.5, 900], [-238, -116.8, 880], [-238.5, -118.3, 860], [-243, -120.5, 835]]]);
+  X.nerves.push(['un', 1.8, ['Ulnar sinir', 'Ulnar nerve'], [[-209, -89, 975], [-211, -94, 955], [-212, -96.2, 935], [-212.5, -95.3, 918], [-215, -101.5, 900], [-222.5, -106.5, 880], [-227.5, -114, 860], [-232, -119.5, 835]]]);
+}
+
+if (REGION === 'lom') {
+  const D = [[-0.8, -73, 1022], [-0.8, -72.5, 1000], [-0.8, -70, 985], [-0.8, -67, 970], [-0.8, -62.5, 957], [-0.8, -58.5, 945], [-0.8, -54, 935], [-0.8, -49, 925], [-0.8, -46.5, 914]];
+  X.meshes.push({ id: 'dura', g: 'dm', name: ['Dural kese (şematik)', 'Dural sac (schematic)'], ...boru(D, 5.5) });
+  /* ligamentum flavum: laminalar arası, orta hatta arkaya açılan V */
+  const V = [], I = [];
+  for (const [za, ya, zb, yb] of [[1005, -66, 993, -66], [979, -61, 964, -58], [957, -51, 935, -47], [930, -43, 907, -38]]) {
+    const n = 12, o = V.length / 3, g = (q, j, k) => o + q * (n + 1) * (n + 1) + j * (n + 1) + k;
+    for (const q of [-1.2, 1.2]) for (let j = 0; j <= n; j++) for (let k = 0; k <= n; k++) { const x = -10 + 20 * k / n, t = j / n; V.push(x - 0.8, ya + (yb - ya) * t + 2 * (1 - Math.abs(x) / 10) + q, za + (zb - za) * t); }
+    const w = (a, b) => I.push(g(0, ...a), g(1, ...a), g(1, ...b), g(0, ...a), g(1, ...b), g(0, ...b));
+    for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) { I.push(g(0, j, k), g(0, j + 1, k + 1), g(0, j, k + 1), g(0, j, k), g(0, j + 1, k), g(0, j + 1, k + 1)); I.push(g(1, j, k), g(1, j, k + 1), g(1, j + 1, k + 1), g(1, j, k), g(1, j + 1, k + 1), g(1, j + 1, k)); }
+    for (let k = 0; k < n; k++) { w([0, k], [0, k + 1]); w([n, k + 1], [n, k]); w([k + 1, 0], [k, 0]); w([k, n], [k + 1, n]); }
+  }
+  X.meshes.push({ id: 'lf', g: 'dm', name: ['Ligamentum flavum (şematik)', 'Ligamentum flavum (schematic)'], v: new Float32Array(V), i: new Uint32Array(I) });
+  [[-2.6, -1.6], [2.4, -1.8], [-1, -3.2], [1.2, -2.8], [-3.2, 0.6], [3, 0.5]].forEach(([a, b], k) => X.nerves.push(['ce' + k, 0.55, ['Kauda ekuina', 'Cauda equina'], D.map(p => [p[0] + a, p[1] + b, p[2]])]));
+}
+
 if (REGION === 'glt') {
   X.needle = null; X.la = null;
   /* siyatik sinir: piriformisin alt kenarından çıkar, gemelluslar ve kuadratus femorisin arkasından, gluteus maksimusun önünden iner (mm) */
@@ -854,7 +977,8 @@ const pushMesh = (id, grp, name, m, sch) => {
   meshes.push({ id, grp, name, v: o, i: m.i, sch });
 };
 for (const [id, fj, grp, tgt, name, keep] of R.parts) {
-  let m = readObj(fj);
+  const mir = fj.endsWith('~'); let m = readObj(mir ? fj.slice(0, -1) : fj);
+  if (mir) m = { v: m.v.map((c, k) => k % 3 ? c : -c), i: m.i.slice().reverse() };
   /* srt: modelin skapulası serratus posterior superiorla örtüşüyor; 3 mm arkaya alınır */
   if (REGION === 'srt' && id === 'scap') for (let k = 1; k < m.v.length; k += 3) m.v[k] += 3;
   let closed = 0;

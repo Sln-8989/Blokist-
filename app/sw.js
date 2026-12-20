@@ -1,10 +1,10 @@
 /* Uygulama kabuğu önbellekte tutulur (internetsiz çalışır).
    İçerik (data/*.json) önce ağdan istenir, ağ yoksa önbellekten gelir; böylece içerik güncellemesi için bu dosyayı değiştirmek gerekmez.
    index.html, app.js veya ikonlar değişince KABUK_SURUMU'nu ve index.html/KABUK içindeki ?v= değerini birlikte artırın (CDN eski dosyayı vermesin). */
-var KABUK_SURUMU = 'rbr-kabuk-120';
+var KABUK_SURUMU = 'rbr-kabuk-121';
 var ICERIK = 'rbr-icerik';
 var DATA = ['kaynaklar','cerrahi_bloklar','antitrombotik','komorbidite','kanit_panelleri','usg_baglantilari','dogrulama'].reduce(function (a, f) { return a.concat(['data/' + f + '.json', 'data/en/' + f + '.json']); }, []);
-var KABUK = ['./', 'index.html', 'app.js?v=115', 'usg-gercek.js?v=115', 'usg-isb.jpg', 'usg-esp.jpg', 'usg-tap.jpg', 'usg-acb.jpg', 'usg-fnb.jpg', 'usg-sifib.jpg', 'usg-peng.jpg', 'usg-pop.jpg', 'usg-pvb.jpg', 'usg-pecs1.jpg', 'usg-pecs2.jpg', 'usg-sap.jpg', 'usg-ql1.jpg', 'usg-ql2.jpg', 'usg-ql3.jpg', 'usg-rsb.jpg', 'usg-ii.jpg', 'usg-mtapa.jpg', 'usg-eoi.jpg', 'usg-tlip.jpg', 'usg-tfpb.jpg', 'usg-itp.jpg', 'usg-rib.jpg', 'usg-spsip.jpg', 'usg-icnb.jpg', 'usg-rifpb.jpg', 'usg-scb.jpg', 'usg-icb.jpg', 'usg-axb.jpg', 'usg-ssn.jpg', 'usg-ccb.jpg', 'usg-cpb.jpg', 'usg-ssna.jpg', 'usg-axn.jpg', 'usg-ftb.jpg', 'usg-sci.jpg', 'usg-lfcn.jpg', 'usg-lpb.jpg', 'usg-saphen.jpg', 'usg-ipack.jpg', 'usg-gnb.jpg', 'usg-ankle.jpg', 'anat-gercek.js', 'atlas-style.js', 'vendor/three.module.min.js', 'anat/isb.json', 'anat/isb.bin', 'anat/esp.json', 'anat/esp.bin', 'anat/tap.json', 'anat/tap.bin', 'anat/acb.json', 'anat/acb.bin', 'anat/ing.json', 'anat/ing.bin', 'anat/pop.json', 'anat/pop.bin', 'anat/pvb.json', 'anat/pvb.bin', 'anat/gog.json', 'anat/gog.bin', 'anat/kar.json', 'anat/kar.bin', 'anat/kos.json', 'anat/kos.bin', 'anat/bel.json', 'anat/bel.bin', 'anat/srt.json', 'anat/srt.bin', 'anat/ust.json', 'anat/ust.bin', 'anat/omz.json', 'anat/omz.bin', 'anat/glt.json', 'anat/glt.bin', 'anat/diz.json', 'anat/diz.bin', 'anat/aya.json', 'anat/aya.bin', 'i18n.js?v=103', 'i18n-ui.js?v=103', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
+var KABUK = ['./', 'index.html', 'app.js?v=116', 'usg-gercek.js?v=116', 'usg-isb.jpg', 'usg-esp.jpg', 'usg-tap.jpg', 'usg-acb.jpg', 'usg-fnb.jpg', 'usg-sifib.jpg', 'usg-peng.jpg', 'usg-pop.jpg', 'usg-pvb.jpg', 'usg-pecs1.jpg', 'usg-pecs2.jpg', 'usg-sap.jpg', 'usg-ql1.jpg', 'usg-ql2.jpg', 'usg-ql3.jpg', 'usg-rsb.jpg', 'usg-ii.jpg', 'usg-mtapa.jpg', 'usg-eoi.jpg', 'usg-tlip.jpg', 'usg-tfpb.jpg', 'usg-itp.jpg', 'usg-rib.jpg', 'usg-spsip.jpg', 'usg-icnb.jpg', 'usg-rifpb.jpg', 'usg-scb.jpg', 'usg-icb.jpg', 'usg-axb.jpg', 'usg-ssn.jpg', 'usg-ccb.jpg', 'usg-cpb.jpg', 'usg-ssna.jpg', 'usg-axn.jpg', 'usg-ftb.jpg', 'usg-sci.jpg', 'usg-lfcn.jpg', 'usg-lpb.jpg', 'usg-sgb.jpg', 'usg-fam.jpg', 'usg-uas.jpg', 'usg-epidural.jpg', 'usg-spinal.jpg', 'usg-saphen.jpg', 'usg-ipack.jpg', 'usg-gnb.jpg', 'usg-ankle.jpg', 'anat-gercek.js', 'atlas-style.js', 'vendor/three.module.min.js', 'anat/isb.json', 'anat/isb.bin', 'anat/esp.json', 'anat/esp.bin', 'anat/tap.json', 'anat/tap.bin', 'anat/acb.json', 'anat/acb.bin', 'anat/ing.json', 'anat/ing.bin', 'anat/pop.json', 'anat/pop.bin', 'anat/pvb.json', 'anat/pvb.bin', 'anat/gog.json', 'anat/gog.bin', 'anat/kar.json', 'anat/kar.bin', 'anat/kos.json', 'anat/kos.bin', 'anat/bel.json', 'anat/bel.bin', 'anat/srt.json', 'anat/srt.bin', 'anat/ust.json', 'anat/ust.bin', 'anat/omz.json', 'anat/omz.bin', 'anat/glt.json', 'anat/glt.bin', 'anat/boy.json', 'anat/boy.bin', 'anat/kol.json', 'anat/kol.bin', 'anat/onk.json', 'anat/onk.bin', 'anat/lom.json', 'anat/lom.bin', 'anat/diz.json', 'anat/diz.bin', 'anat/aya.json', 'anat/aya.bin', 'i18n.js?v=103', 'i18n-ui.js?v=103', 'manifest.webmanifest', 'icon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '../gizlilik.html'];
 
 /* LAST dosyaları birbirinden ve zorunlu kabuktan bağımsız önbelleğe alınır.
    Kabuk ve 3B dosyalarının adresleri değişmediğinden mevcut 103 önbelleği korunur. */
@@ -23,12 +23,18 @@ function lastDosya(c, url, mime) {
   return c.match(url, { ignoreSearch: true }).catch(function () { return null; }).then(function (r) {
     if (lastTamDosya(r, mime)) return r;
     var controller = new AbortController();
-    var timeout = setTimeout(function () { controller.abort(); }, 5000);
+    var timeout = setTimeout(function () { controller.abort(); }, 20000);
     return fetch(new Request(url, { cache: 'reload', signal: controller.signal })).then(function (n) {
       if (!lastTamDosya(n, mime)) return null;
       // Cache.put tamamlanana kadar zaman aşımı gövdenin indirilmesini de kapsar.
       return c.put(url, n.clone()).catch(function () {}).then(function () { return n; });
-    }).catch(function () { return null; }).finally(function () { clearTimeout(timeout); });
+    }).catch(function () { return null; }).then(function (n) {
+      // Ağdan alınamazsa önceki sürümün önbelleğindeki kopyayı yeni önbelleğe taşı.
+      return n || caches.match(url, { ignoreSearch: true }).then(function (eski) {
+        if (!lastTamDosya(eski, mime)) return null;
+        return c.put(url, eski.clone()).catch(function () {}).then(function () { return eski; });
+      }).catch(function () { return null; });
+    }).finally(function () { clearTimeout(timeout); });
   });
 }
 
@@ -65,9 +71,9 @@ function lastAralik(r, header) {
 self.addEventListener('install', function (e) {
   e.waitUntil(Promise.all([
     caches.open(KABUK_SURUMU).then(function (c) { return c.addAll(KABUK.map(function (u) { return new Request(u, { cache: 'reload' }); })); }),
-    caches.open(ICERIK).then(function (c) { return c.addAll(DATA); }),
-    lastHazirla()
-  ]).then(function () { return self.skipWaiting(); }));
+    caches.open(ICERIK).then(function (c) { return c.addAll(DATA); })
+  ]).then(lastHazirla) // LAST dosyaları kabukla yarışıp zaman aşımına düşmesin diye sonra iner; hatası kurulumu durdurmaz.
+    .then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {
