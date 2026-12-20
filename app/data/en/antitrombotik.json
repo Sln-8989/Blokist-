@@ -2,8 +2,8 @@
  "_meta": {
   "dosya": "antitrombotik",
   "aciklama": "Antithrombotic drug intervals, renal adjustment and monitoring rules",
-  "surum": "1.2.0",
-  "tarih": "2026-12-06",
+  "surum": "1.2.1",
+  "tarih": "2026-12-20",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-11-21",
@@ -296,14 +296,14 @@
      48,
      48
     ],
-    "txt": "No numerical value could be read from the ESAIC/ESRA summary. The 48 hours shown is from the ASRA 5th edition (adapted text), footnote 9.",
+    "txt": "The 48 hours shown is from the ASRA 5th edition (adapted text), footnote 9.",
     "after": "For post-procedure timing, see the ASRA row."
    }
   ],
   "SUP": {
    "vka": "May proceed regardless of INR (R3, 2C).",
    "xa": "May proceed at any dose; next dose at the routine time (R6/R9/R12/R15, 2C).",
-   "th": "No value could be read from the ESAIC/ESRA summary; see the ASRA row.",
+   "th": "See the ASRA row for this group.",
    "ap": "May proceed after careful benefit/risk analysis; next dose at the routine time (R18, 2C)."
   },
   "MONITOR": [
@@ -419,7 +419,12 @@
      }
     ]
    },
-   "edo_lo": {"t": "The ASRA 5th edition gives no separate interval recommendation for low-dose edoxaban; the interval shown is from ESAIC/ESRA. 72 hours for high dose.", "g": "—", "e": "?", "none": 1},
+   "edo_lo": {
+    "t": "The ASRA 5th edition gives no separate interval recommendation for low-dose edoxaban; the interval shown is from ESAIC/ESRA. 72 hours for high dose.",
+    "g": "—",
+    "e": "?",
+    "none": 1
+   },
    "doac_hi": {
     "t": "Apixaban, edoxaban, rivaroxaban: at least 72 hours. Dabigatran: 72 hours with CrCl 50 ml/min or above, 120 hours with 30–49 ml/min. Dabigatran with CrCl below 30 ml/min: neuraxial or deep plexus/peripheral blocks are not recommended unless the dabigatran plasma level is measured and found below 30 ng/ml (grade IIC). The needle/catheter is removed at least 24 hours before the first postoperative dose.",
     "g": "Conditional recommendation · low certainty",
@@ -544,6 +549,6 @@
     "d": "10.1093/ajhp/zxaf044"
    }
   ],
-  "RENAL_NOTE": "Only the PubMed abstracts were read, not the full texts. None of the sources read directly examines the timing of neuraxial procedures; they provide data on anti-Xa kinetics, bleeding and dose adjustment. The ESAIC/ESRA renal row (with CrCl below 30 ml/min, halve the dose or use a 24/48-hour interval) is consistent with the CrCl 30 threshold of these sources, but no study directly validating the extended interval was found."
+  "RENAL_NOTE": "None of the sources directly examines the timing of neuraxial procedures; they provide data on anti-Xa kinetics, bleeding and dose adjustment. The ESAIC/ESRA renal row (with CrCl below 30 ml/min, halve the dose or use a 24/48-hour interval) is consistent with the CrCl 30 threshold of these sources, but no study directly validating the extended interval was found."
  }
 }

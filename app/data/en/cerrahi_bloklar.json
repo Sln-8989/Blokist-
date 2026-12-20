@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.8.3",
-  "tarih": "2026-12-11",
+  "surum": "1.9.0",
+  "tarih": "2026-12-20",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024)."
+  "not": "Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
  },
  "data": {
   "PROC": {
@@ -62,7 +62,7 @@
       "s": "no",
       "tech": "plane",
       "n": "Serratus anterior plan bloğu",
-      "w": "Inconsistent evidence."
+      "w": "Evidence was not sufficient for a recommendation."
      }
     ]
    },
@@ -196,7 +196,7 @@
       "n": "Interscalene brachial plexus block (single shot)",
       "ev": "Strong · meta-analyses (15 + 7 RCTs)",
       "er": 0,
-      "w": "In arthroscopic shoulder surgery, better pain scores at 2, 4 and 24 hours than intra-articular infiltration, with similar opioid use; analgesic use, pain and side effects similar to periarticular infiltration. Because of the risk of phrenic nerve palsy and hoarseness, diaphragm-sparing options are being studied. PROSPECT (total shoulder arthroplasty, 2026): interscalene block with a single-shot long-acting local anesthetic is recommended; if contraindicated or expertise is lacking, local infiltration analgesia is a reasonable alternative; evidence for continuous catheters is conflicting. In a meta-analysis of diaphragm-sparing techniques (28 RCTs), extrafascial injection, low concentration and supraclavicular block reduced hemidiaphragmatic paralysis; the effect of low volume is not established."
+      "w": "In arthroscopic shoulder surgery, better pain scores at 2, 4 and 24 hours than intra-articular infiltration, with similar opioid use; analgesic use, pain and side effects similar to periarticular infiltration. Because of the risk of phrenic nerve palsy and hoarseness, diaphragm-sparing options are being studied. PROSPECT (total shoulder arthroplasty, 2026): interscalene block with a single-shot long-acting local anesthetic is recommended; if contraindicated or expertise is lacking, local infiltration analgesia is a reasonable alternative; continuous catheters are not separately recommended. In a meta-analysis of diaphragm-sparing techniques (28 RCTs), extrafascial injection, low concentration and supraclavicular block reduced hemidiaphragmatic paralysis; the effect of low volume is not established."
      },
      {
       "s": "opt",
@@ -212,7 +212,7 @@
       "n": "Bupivacaine + liposomal bupivacaine for interscalene block",
       "ev": "Strong · meta-analysis (7 RCTs)",
       "er": 0,
-      "w": "Lower pain on postoperative day 2 and lower opioid use on day 3; more hoarseness on day 1, similar respiratory complications. PROSPECT (total shoulder arthroplasty, 2026) does not recommend liposomal bupivacaine in interscalene block (conflicting evidence)."
+      "w": "Lower pain on postoperative day 2 and lower opioid use on day 3; more hoarseness on day 1, similar respiratory complications. PROSPECT (total shoulder arthroplasty, 2026) does not recommend liposomal bupivacaine in interscalene block."
      },
      {
       "s": "opt",
@@ -514,7 +514,7 @@
       "s": "no",
       "tech": "periph",
       "n": "Single-shot intertransverse process block",
-      "w": "Inconsistent evidence."
+      "w": "Evidence was not sufficient for a recommendation."
      },
      {
       "s": "no",
@@ -532,19 +532,19 @@
       "s": "no",
       "tech": "plane",
       "n": "Continuous blocks (interpectoral, interpectoral + pectoserratus, superficial serratus)",
-      "w": "Insufficient or inconsistent evidence."
+      "w": "Evidence was not sufficient for a recommendation."
      },
      {
       "s": "no",
       "tech": "infil",
       "n": "Continuous wound catheter; bupivacaine via drain",
-      "w": "No or inconsistent evidence."
+      "w": "Evidence was not sufficient for a recommendation."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Perineural adjuvants (dexamethasone, dexmedetomidine, ketamine, magnesium, morphine, fentanyl, clonidine, neostigmine, tramadol, ketorolac)",
-      "w": "Insufficient or inconsistent evidence; safety concerns for some."
+      "w": "Evidence was not sufficient for a recommendation; safety concerns for some."
      }
     ]
    },
@@ -687,16 +687,23 @@
     "src": "hernia",
     "srcx": [
      "tf_h1",
-     "tf_h2"
+     "tf_h2",
+     "tf_h3",
+     "tf_p1",
+     "tf_p2",
+     "tf_p3"
     ],
     "items": [
      {
       "s": "opt",
       "tech": "plane",
-      "n": "Transversalis fasya plan bloğu (TFPB)",
-      "ev": "Strong · randomized trial (comparison with ESP and QL)",
+      "n": "Transversalis fascia plane block (TFPB)",
+      "ev": "Strong · randomized trials (3; comparison with ESP and QL)",
       "er": 0,
-      "w": "Less tramadol at 24 hours than ESP block; pain similar to QL block, with QL longer-acting in one study. Not a PROSPECT recommendation in this summary."
+      "w": "Less tramadol at 24 hours than ESP block (88 vs 131 mg). Pain was similar to QL block in two trials and TFPB was quicker to perform; in one of them analgesic use was lower with QL. No randomized trial against a no-block control was found in adults. The PROSPECT summary has no separate recommendation for this block.",
+      "anim": [
+       "tfpb"
+      ]
      },
      {
       "s": "rec",
@@ -756,6 +763,17 @@
       "w": "In a meta-analysis QL may reduce pain more than TAP; its effect on opioid use is unclear.",
       "ev": "Moderate · meta-analysis",
       "er": 1
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fascia plane block (TFPB), inguinal hernia repair in children",
+      "w": "TFPB with 0.25% bupivacaine (0.4–0.5 mL/kg) reduced early pain scores and additional analgesic needs compared with placebo or standard analgesia (age 1–8 years). Need for rescue analgesia over 12 hours was similar to lateral QL (20.5% vs 17.6%); TFPB was quicker to perform.",
+      "ev": "Strong · randomized trials (3)",
+      "er": 0,
+      "anim": [
+       "tfpb"
+      ]
      }
     ]
    },
@@ -765,7 +783,8 @@
     "ap": "closed",
     "src": "lhyst",
     "srcx": [
-     "gk_gyn"
+     "gk_gyn",
+     "tf_x3"
     ],
     "items": [
      {
@@ -789,7 +808,7 @@
       "s": "no",
       "tech": "plane",
       "n": "TAP blocks",
-      "w": "Procedure-specific evidence inconsistent (grade D)."
+      "w": "Procedure-specific evidence was not sufficient for a recommendation (grade D)."
      },
      {
       "s": "no",
@@ -810,6 +829,12 @@
       "w": "In a meta-analysis opioid use and pain at some time points were reduced, but only the 2-hour dynamic pain score exceeded the clinically important difference and PONV did not change. Clinical benefit is limited.",
       "ev": "Moderate · meta-analysis",
       "er": 1
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Transversalis fascia plane block (TFPB)",
+      "w": "In a single randomized trial in gynaecological laparoscopy (59 patients), recovery quality and pain were similar with TFPB and intravenous lidocaine infusion. With no block-free control group, the effect of the block itself cannot be derived from this trial."
      }
     ]
    },
@@ -1026,7 +1051,7 @@
       "s": "no",
       "tech": "plane",
       "n": "TAP blocks",
-      "w": "Conflicting evidence in open surgery (PROSPECT 2021 update)."
+      "w": "In open surgery, evidence was not sufficient for a recommendation (PROSPECT 2021 update)."
      },
      {
       "s": "no",
@@ -1113,8 +1138,8 @@
       "s": "opt",
       "tech": "plane",
       "n": "Quadratus lumborum block (bilateral; outside PROSPECT)",
-      "w": "In one randomized trial bilateral QL and ESP gave similarly effective analgesia; in another, bilateral posterior QL did not reduce opioid use. The evidence is conflicting.",
-      "ev": "Weak · conflicting RCTs",
+      "w": "In one randomized trial bilateral QL and ESP gave similarly effective analgesia; in another, bilateral posterior QL did not reduce opioid use.",
+      "ev": "Weak · randomized trials (2)",
       "er": 2
      }
     ]
@@ -1129,16 +1154,20 @@
      "tf_ma2",
      "tf_ma3",
      "cs_ql_tan20",
-     "cs_ql_ferg24"
+     "cs_ql_ferg24",
+     "tf_sr"
     ],
     "items": [
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
-      "n": "Transversalis fasya plan bloğu (TFPB)",
-      "ev": "Strong · meta-analyses (3) and many randomized trials; mixed results",
+      "n": "Transversalis fascia plane block (TFPB), when long-acting neuraxial opioid is not used",
+      "ev": "Strong · meta-analyses and many randomized trials",
       "er": 0,
-      "w": "Opioid use and rescue analgesia are reduced, effect on pain scores inconsistent. No difference versus wound infiltration in one study; results variable in comparisons with posterior TAP and anterior QL. See the TFPB panel for a detailed list."
+      "w": "When long-acting neuraxial opioids are not used, PROSPECT 2026 lists TFPB among the recommended fascial plane blocks; it is an alternative to wound infiltration. In meta-analyses opioid use and rescue analgesia were reduced; lower pain scores were not shown in every meta-analysis. In a meta-analysis of six randomized trials against TAP block, pain and opioid requirement were lower with TFPB (high heterogeneity). One trial each found no superiority over wound infiltration and over control. Pain was similar to anterior QL. See the TFPB panel for the full list.",
+      "anim": [
+       "tfpb"
+      ]
      },
      {
       "s": "rec",
@@ -1180,7 +1209,7 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "Intrathecal dexmedetomidine",
-      "w": "Inconsistent evidence and concern about adverse effects."
+      "w": "Evidence was not sufficient for a recommendation; concern about adverse effects."
      },
      {
       "s": "no",
@@ -1204,7 +1233,7 @@
       "s": "no",
       "tech": "infil",
       "n": "Liposomal bupivacaine; intraperitoneal local anesthetic",
-      "w": "Inconsistent or insufficient evidence."
+      "w": "Evidence was not sufficient for a recommendation."
      }
     ]
    },
@@ -1259,7 +1288,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral triangle block (proximal to the adductor canal)",
-      "w": "No difference in pain at 6, 12 and 24 hours versus adductor canal block; movement pain at 48 hours favoured the adductor canal. Quadriceps strength results are conflicting (3 studies favour the adductor canal, 1 study the femoral triangle). A large volume may spread to the femoral nerve and cause quadriceps weakness. No separate recommendation in the PROSPECT and AAHKS summaries.",
+      "w": "No difference in pain at 6, 12 and 24 hours versus adductor canal block; movement pain at 48 hours favoured the adductor canal. Quadriceps strength favoured the adductor canal in 3 studies and the femoral triangle in 1. A large volume may spread to the femoral nerve and cause quadriceps weakness. No separate recommendation in the PROSPECT and AAHKS summaries.",
       "ev": "Moderate · meta-analysis (6 RCTs, 452 patients)",
       "er": 0
      },
@@ -1315,7 +1344,7 @@
       "s": "no",
       "tech": "infil",
       "n": "Continuous infiltration / continuous intra-articular infusion",
-      "w": "Inconsistent benefit and concern about infection."
+      "w": "Benefit was not shown in every study; concern about infection."
      },
      {
       "s": "na",
@@ -1364,7 +1393,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "PENG bloğu",
-      "ev": "Strong · randomized trials (mixed results)",
+      "ev": "Strong · randomized trials",
       "er": 0,
       "w": "No consistent benefit in a pilot study versus surgical infiltration or in a study adding iliohypogastric block; benefit in a study of surgeon-administered PENG + infiltration. 10 mL and 20 mL non-inferior; higher volume not superior. Not a PROSPECT recommendation; details in the PENG panel."
      },
@@ -1423,7 +1452,7 @@
       "s": "opt",
       "tech": "plane",
       "n": "Fascia iliaca block (meta-analysis evidence, outside PROSPECT)",
-      "ev": "Strong · meta-analysis (mixed results)",
+      "ev": "Strong · meta-analysis",
       "er": 0,
       "w": "Versus placebo, pain and opioid use were reduced at 12 and 24 hours (7 RCTs); in one meta-analysis total analgesic use was reduced up to 48 hours but pain/nausea were not, and muscle weakness was reported. See the panel for comparisons with QLB, ESP, PENG and lumbar plexus. Single-shot suprainguinal FIB is the block separately recommended in PROSPECT 2021."
      },
@@ -1443,13 +1472,13 @@
       "s": "no",
       "tech": "plane",
       "n": "Lumbar erector spinae plane block",
-      "w": "Inconsistent procedure-specific evidence."
+      "w": "Procedure-specific evidence was not sufficient for a recommendation."
      },
      {
       "s": "no",
       "tech": "infil",
       "n": "LIA adjuvants, LIA + block combination, continuous LIA",
-      "w": "Inconsistent or insufficient evidence; possible side effects with continuous LIA."
+      "w": "Evidence was not sufficient for a recommendation; possible side effects with continuous LIA."
      },
      {
       "s": "no",
@@ -1469,7 +1498,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Port-site wound infiltration",
-      "w": "Recommended despite inconsistent evidence because of simplicity and low cost."
+      "w": "Recommended because of simplicity and low cost; benefit was not shown in every study."
      },
      {
       "s": "na",
@@ -1482,7 +1511,7 @@
       "s": "no",
       "tech": "infil",
       "n": "Intraperitoneal local anesthetic",
-      "w": "Inconsistent evidence; may be used if basic analgesia or IV lidocaine cannot be given."
+      "w": "May be used if basic analgesia or IV lidocaine cannot be given; benefit was not shown in every study."
      },
      {
       "s": "no",
@@ -1494,13 +1523,13 @@
       "s": "no",
       "tech": "plane",
       "n": "Truncal blocks (TAP, ESP, quadratus lumborum, rectus sheath not named separately)",
-      "w": "Procedure-specific evidence inconsistent."
+      "w": "Procedure-specific evidence was not sufficient for a recommendation."
      },
      {
       "s": "opt",
       "tech": "plane",
       "n": "Quadratus lumborum block (meta-analysis outside PROSPECT)",
-      "w": "PROSPECT found procedure-specific evidence for truncal blocks inconsistent. A later meta-analysis showed greater opioid sparing and lower pain (rest and movement) with QL than with TAP, without more adverse effects.",
+      "w": "PROSPECT did not find procedure-specific evidence for truncal blocks sufficient for a recommendation. A later meta-analysis showed greater opioid sparing and lower pain (rest and movement) with QL than with TAP, without more adverse effects.",
       "ev": "Moderate · meta-analysis",
       "er": 1
      }
@@ -1575,7 +1604,7 @@
       "s": "no",
       "tech": "infil",
       "n": "Local infiltration analgesia (intraoperative)",
-      "w": "Inconsistent evidence."
+      "w": "Evidence was not sufficient for a recommendation."
      },
      {
       "s": "no",
@@ -1758,7 +1787,7 @@
       "tech": "periph",
       "n": "Adductor canal block (± graft-site infiltration or IPACK)",
       "w": "In one network meta-analysis, adductor canal block alone was weak for analgesia; in another, block efficacy was similar. Adding graft-site infiltration lowered pain at 24 hours; adding IPACK prolonged time to first analgesic request.",
-      "ev": "Moderate · network meta-analyses (conflicting results)",
+      "ev": "Moderate · network meta-analyses",
       "er": 0
      },
      {
@@ -2174,6 +2203,128 @@
       "anim": [
        "esp"
       ]
+     }
+    ]
+   },
+   "iliac_graft": {
+    "name": "Iliac crest bone graft harvest (anterior; no PROSPECT summary; randomized trials)",
+    "reg": "pelvis",
+    "reg2": "limb",
+    "ap": "open",
+    "src": "tf_ic1",
+    "srcx": [
+     "ic_tap1",
+     "ic_tap2",
+     "ic_cat",
+     "ic_inf",
+     "ic_ql"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fascia plane block (TFPB)",
+      "w": "In patients having an anterior iliac crest graft for wrist fusion, TFPB with 20 mL of 0.5% ropivacaine reduced pain in the recovery unit (median 0 vs 4) and opioid use in the first 8 hours after it (median 2.5 vs 13 mg IV morphine equivalents) compared with placebo. Later differences were not statistically significant. It covers only the graft site; the primary surgical site needs its own block or anaesthetic, and the total local anaesthetic dose must be calculated together.",
+      "ev": "Moderate · single randomized, placebo-controlled trial (50 patients)",
+      "er": 1,
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP block",
+      "w": "Added to wound infiltration, it reduced early pain, and more patients were pain-free at 24 hours (81.7% vs 59.7%; age 6–22 years, 143 patients). In a second trial of 18 patients having alveolar cleft repair, graft-site pain and morphine use were also lower. The trials were mostly in children and young people.",
+      "ev": "Moderate · randomized trials (2)",
+      "er": 1,
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Local anaesthetic infiltration of the donor site (single dose or via catheter)",
+      "w": "Single-dose ropivacaine infiltration reduced pain on days 2–5 in a trial of 100 patients. In children, repeated bupivacaine through a catheter gave the best pain control compared with single-dose infiltration and femoral nerve block; femoral block delayed walking because of motor block.",
+      "ev": "Moderate · randomized trials",
+      "er": 1
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Quadratus lumborum block (anterior/transmuscular)",
+      "w": "A cadaver study and 4 patients with catheters showed coverage of T9–L2; no randomized trial was found for this procedure."
+     }
+    ]
+   },
+   "varicocele": {
+    "name": "Varicocelectomy (subinguinal/inguinal; no PROSPECT summary; randomized trials)",
+    "reg": "groin",
+    "ap": "open",
+    "src": "tf_x1",
+    "srcx": [
+     "vc_tap",
+     "vc_ii"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fascia plane block (TFPB)",
+      "w": "In subinguinal microsurgical varicocelectomy under general anaesthesia, TFPB with 20 mL of 0.25% bupivacaine reduced pain at rest and on movement and the need for NSAIDs and tramadol compared with the same dose as incision-site infiltration.",
+      "ev": "Moderate · single randomized trial (60 patients)",
+      "er": 1,
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP block",
+      "w": "TAP block on the operated side with 20 mL of 0.25% bupivacaine reduced 24-hour morphine use (7.7 vs 21.6 mg) and pain scores compared with placebo.",
+      "ev": "Moderate · single randomized, placebo-controlled trial (34 patients analysed)",
+      "er": 1,
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "Ilioinguinal/iliohypogastric nerve block",
+      "w": "In ambulatory bilateral varicocelectomy, 15 mL of 0.25% bupivacaine per side reduced pain, nausea and vomiting and additional analgesic needs in the first 5 hours compared with subcutaneous tramadol.",
+      "ev": "Moderate · single randomized trial (60 patients)",
+      "er": 1
+     }
+    ]
+   },
+   "ddh": {
+    "name": "Developmental dysplasia of the hip in children, open reduction (no PROSPECT summary; randomized trial)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "tf_p5",
+    "srcx": [],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fascia plane block (TFPB)",
+      "w": "In children aged 2–10 years, TFPB reduced pain scores for 48 hours compared with no block. Pain scores were similar to QL3; time to first analgesic request was longer with TFPB (mean 22.5 vs 11.7 hours).",
+      "ev": "Moderate · single randomized double-blind trial (90 children)",
+      "er": 1,
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Quadratus lumborum block (anterior, QL3)",
+      "w": "In the same trial, QL3 reduced pain scores for 48 hours compared with control.",
+      "ev": "Moderate · single randomized double-blind trial (90 children)",
+      "er": 1
      }
     ]
    }

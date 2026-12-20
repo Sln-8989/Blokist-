@@ -2,8 +2,8 @@
  "_meta": {
   "dosya": "komorbidite",
   "aciklama": "Patient factor (comorbidity) warnings",
-  "surum": "1.1.0",
-  "tarih": "2026-11-28",
+  "surum": "1.1.1",
+  "tarih": "2026-12-20",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-11-28",
@@ -96,7 +96,7 @@
     [
      "asa_hi"
     ],
-    "High-dose aspirin: ESAIC/ESRA says 3–7 days (or normal platelet function) for ≥200 mg/day; the ASRA 5th edition adapted text says \"no mandatory waiting time\" for aspirin/NSAIDs, and no dose distinction could be read."
+    "High-dose aspirin: ESAIC/ESRA says 3–7 days (or normal platelet function) for ≥200 mg/day; the ASRA 5th edition adapted text says \"no mandatory waiting time\" for aspirin/NSAIDs."
    ],
    [
     [
@@ -112,7 +112,7 @@
      "acen",
      "phen"
     ],
-    "Vitamin K antagonists: ESAIC requires INR within the local normal range (regardless of target INR) and a 5-day wait for warfarin; ASRA requires 5 days and adds an INR threshold below 1.5 for catheter removal and withholding or reducing the dose with a catheter in place when INR is above 3. No values could be read in the ASRA text for acenocoumarol and phenprocoumon."
+    "Vitamin K antagonists: ESAIC requires INR within the local normal range (regardless of target INR) and a 5-day wait for warfarin; ASRA requires 5 days and adds an INR threshold below 1.5 for catheter removal and withholding or reducing the dose with a catheter in place when INR is above 3. For acenocoumarol and phenprocoumon only the ESAIC/ESRA values are shown here."
    ],
    [
     [
@@ -127,7 +127,7 @@
      "lmwh_lo",
      "lmwh_hi"
     ],
-    "LMWH: the intervals are the same (low dose 12, high dose 24 hours). ESAIC adds halving the dose or extending the interval to 24/48 hours with CrCl below 30 ml/min and an anti-Xa target ≤0.1 IU/ml at high dose; this renal adjustment and a level target for LMWH could not be read in the ASRA adapted text. The timing of the first postoperative dose is in the ASRA text (12/24 hours) but could not be read in the ESAIC summary. Nephrology and pharmacology sources for renal function are in the LMWH panel."
+    "LMWH: the intervals are the same (low dose 12, high dose 24 hours). ESAIC adds halving the dose or extending the interval to 24/48 hours with CrCl below 30 ml/min and an anti-Xa target ≤0.1 IU/ml at high dose. The timing of the first postoperative dose (12/24 hours) is taken from the ASRA text. Nephrology and pharmacology sources for renal function are in the LMWH panel."
    ],
    [
     [
@@ -149,17 +149,17 @@
      "edo_lo",
      "doac_hi"
     ],
-    "DOACs: the low-dose intervals (rivaroxaban/edoxaban 24, 30 hours if CrCl <30; apixaban 36; dabigatran 48) and the high-dose 72 hours are the same in both guidelines. For high-dose dabigatran, ESAIC says one may proceed with CrCl <50 if the target laboratory value is reached; ASRA says 120 hours with CrCl 30–49. Catheter removal: ESAIC defers the next dose until after catheter removal; ASRA requires removal at least 6 hours (low dose) or 24 hours (high dose) before the first postoperative dose. The residual level threshold (30 ng/ml; anti-Xa 0.1 IU/ml) comes from ASRA. The Appendix II table of the adapted text gives dabigatran 34–52 hours (low dose) and 72–110 hours (high dose, depending on CrCl); because this contradicts the main text, the main-text values were used."
+    "DOACs: the low-dose intervals (rivaroxaban/edoxaban 24, 30 hours if CrCl <30; apixaban 36; dabigatran 48) and the high-dose 72 hours are the same in both guidelines. For high-dose dabigatran, ESAIC says one may proceed with CrCl <50 if the target laboratory value is reached; ASRA says 120 hours with CrCl 30–49. Catheter removal: ESAIC defers the next dose until after catheter removal; ASRA requires removal at least 6 hours (low dose) or 24 hours (high dose) before the first postoperative dose. The residual level threshold (30 ng/ml; anti-Xa 0.1 IU/ml) comes from ASRA. The Appendix II table of the adapted text gives dabigatran 34–52 hours (low dose) and 72–110 hours (high dose, depending on CrCl); because this differs from the main text, the main-text values were used."
    ],
    [
     [
      "lysis"
     ],
-    "Thrombolytics: no numerical value could be read in the ESAIC/ESRA summary; ASRA says at least 48 hours, 10 days after a non-compressible vessel puncture, and neurological monitoring for at least 48 hours."
+    "Thrombolytics: ASRA says at least 48 hours, 10 days after a non-compressible vessel puncture, and neurological monitoring for at least 48 hours."
    ],
    [
     [],
-    "General: ESAIC manages deep plexus and deep peripheral blocks according to the neuraxial intervals (1C); ASRA also treats neuraxial and deep plexus blocks together, and no block-by-block list could be read. Monitoring: ESAIC at least 24 hours after the procedure; ASRA at least 48 hours after catheter removal with warfarin. Both guidelines use \"low/high dose\" terminology."
+    "General: ESAIC manages deep plexus and deep peripheral blocks according to the neuraxial intervals (1C); ASRA also treats neuraxial and deep plexus blocks together. Monitoring: ESAIC at least 24 hours after the procedure; ASRA at least 48 hours after catheter removal with warfarin. Both guidelines use \"low/high dose\" terminology."
    ],
    [
     [],

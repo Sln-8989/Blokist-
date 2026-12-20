@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.8.3",
-  "tarih": "2026-12-11",
+  "surum": "1.9.0",
+  "tarih": "2026-12-20",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024)."
+  "not": "Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
  },
  "data": {
   "PROC": {
@@ -62,7 +62,7 @@
       "s": "no",
       "tech": "plane",
       "n": "Serratus anterior plan bloğu",
-      "w": "Tutarsız kanıt."
+      "w": "Kanıt, öneri için yeterli bulunmadı."
      }
     ]
    },
@@ -196,7 +196,7 @@
       "n": "İnterskalen brakiyal pleksus bloğu (tek doz)",
       "ev": "Güçlü · meta-analizler (15 + 7 RCT)",
       "er": 0,
-      "w": "Artroskopik omuzda intraartiküler infiltrasyona göre 2, 4 ve 24. saatte ağrı skorları daha iyi, opioid tüketimi benzer; periartiküler infiltrasyonla analjezik tüketim, ağrı ve yan etkiler benzer. Frenik sinir felci ve ses kısıklığı riski nedeniyle diyafram koruyucu seçenekler araştırılıyor. PROSPECT (total omuz artroplastisi, 2026): tek doz uzun etkili lokal anestezikle interskalen blok önerilir; kontrendikasyon veya deneyim yoksa lokal infiltrasyon analjezisi makul alternatif; sürekli kateter için kanıt çelişkili. Diyafram koruyucu tekniklerin meta-analizinde (28 RCT) ekstrafasyal enjeksiyon, düşük konsantrasyon ve supraklaviküler blok hemidiyafram felcini azalttı; düşük hacmin etkisi kesinleşmedi."
+      "w": "Artroskopik omuzda intraartiküler infiltrasyona göre 2, 4 ve 24. saatte ağrı skorları daha iyi, opioid tüketimi benzer; periartiküler infiltrasyonla analjezik tüketim, ağrı ve yan etkiler benzer. Frenik sinir felci ve ses kısıklığı riski nedeniyle diyafram koruyucu seçenekler araştırılıyor. PROSPECT (total omuz artroplastisi, 2026): tek doz uzun etkili lokal anestezikle interskalen blok önerilir; kontrendikasyon veya deneyim yoksa lokal infiltrasyon analjezisi makul alternatif; sürekli kateter ayrıca önerilmiyor. Diyafram koruyucu tekniklerin meta-analizinde (28 RCT) ekstrafasyal enjeksiyon, düşük konsantrasyon ve supraklaviküler blok hemidiyafram felcini azalttı; düşük hacmin etkisi kesinleşmedi."
      },
      {
       "s": "opt",
@@ -212,7 +212,7 @@
       "n": "İnterskalen blokta bupivakain + lipozomal bupivakain",
       "ev": "Güçlü · meta-analiz (7 RCT)",
       "er": 0,
-      "w": "Postoperatif 2. günde ağrı ve 3. günde opioid tüketimi daha düşük; 1. günde ses kısıklığı artmış, solunum komplikasyonları benzer. PROSPECT (total omuz artroplastisi, 2026) interskalen blokta lipozomal bupivakaini önermiyor (kanıt çelişkili)."
+      "w": "Postoperatif 2. günde ağrı ve 3. günde opioid tüketimi daha düşük; 1. günde ses kısıklığı artmış, solunum komplikasyonları benzer. PROSPECT (total omuz artroplastisi, 2026) interskalen blokta lipozomal bupivakaini önermiyor."
      },
      {
       "s": "opt",
@@ -514,7 +514,7 @@
       "s": "no",
       "tech": "periph",
       "n": "Tek doz intertransvers proses bloğu",
-      "w": "Tutarsız kanıt."
+      "w": "Kanıt, öneri için yeterli bulunmadı."
      },
      {
       "s": "no",
@@ -532,19 +532,19 @@
       "s": "no",
       "tech": "plane",
       "n": "Sürekli bloklar (interpektoral, interpektoral + pektoserratus, yüzeyel serratus)",
-      "w": "Yetersiz veya tutarsız kanıt."
+      "w": "Kanıt, öneri için yeterli bulunmadı."
      },
      {
       "s": "no",
       "tech": "infil",
       "n": "Sürekli yara kateteri; dren yoluyla bupivakain",
-      "w": "Kanıt yok veya tutarsız."
+      "w": "Kanıt, öneri için yeterli bulunmadı."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Perineural adjuvanlar (deksametazon, deksmedetomidin, ketamin, magnezyum, morfin, fentanil, klonidin, neostigmin, tramadol, ketorolak)",
-      "w": "Yetersiz veya tutarsız kanıt; bir kısmında yan etki kaygısı."
+      "w": "Kanıt, öneri için yeterli bulunmadı; bir kısmında yan etki kaygısı var."
      }
     ]
    },
@@ -687,16 +687,23 @@
     "src": "hernia",
     "srcx": [
      "tf_h1",
-     "tf_h2"
+     "tf_h2",
+     "tf_h3",
+     "tf_p1",
+     "tf_p2",
+     "tf_p3"
     ],
     "items": [
      {
       "s": "opt",
       "tech": "plane",
       "n": "Transversalis fasya plan bloğu (TFPB)",
-      "ev": "Güçlü · randomize çalışma (ESP ve QL ile karşılaştırma)",
+      "ev": "Güçlü · randomize çalışmalar (3; ESP ve QL ile karşılaştırma)",
       "er": 0,
-      "w": "ESP bloğuna göre 24 saatte daha az tramadol; QL bloğuyla ağrı benzer, bir çalışmada QL daha uzun etkili. Bu özetteki PROSPECT önerisi değildir."
+      "w": "ESP bloğuna göre 24 saatte daha az tramadol (88 ve 131 mg). QL bloğuyla iki çalışmada ağrı benzerdi ve TFPB daha kısa sürede uygulandı; birinde analjezik tüketimi QL ile daha düşüktü. Erişkinde bloksuz kontrol grubuyla karşılaştıran randomize çalışma bulunamadı. PROSPECT özetinde bu blok için ayrı öneri yoktur.",
+      "anim": [
+       "tfpb"
+      ]
      },
      {
       "s": "rec",
@@ -756,6 +763,17 @@
       "w": "Meta-analizde QL, TAP bloğuna göre ağrıyı daha çok azaltabildi; opioid tüketimine etkisi belirsiz.",
       "ev": "Orta · meta-analiz",
       "er": 1
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB), çocukta inguinal herni onarımı",
+      "w": "%0,25 bupivakainle (0,4–0,5 mL/kg) yapılan TFPB, plasebo veya standart analjeziye göre erken ağrı skorlarını ve ek analjezik gereksinimini azalttı (1–8 yaş). Lateral QL ile 12 saatte kurtarma analjezisi gereksinimi benzerdi (%20,5 ve %17,6); TFPB daha kısa sürede uygulandı.",
+      "ev": "Güçlü · randomize çalışmalar (3)",
+      "er": 0,
+      "anim": [
+       "tfpb"
+      ]
      }
     ]
    },
@@ -765,7 +783,8 @@
     "ap": "closed",
     "src": "lhyst",
     "srcx": [
-     "gk_gyn"
+     "gk_gyn",
+     "tf_x3"
     ],
     "items": [
      {
@@ -789,7 +808,7 @@
       "s": "no",
       "tech": "plane",
       "n": "TAP blokları",
-      "w": "Prosedüre özgü kanıt tutarsız (derece D)."
+      "w": "Prosedüre özgü kanıt, öneri için yeterli bulunmadı (derece D)."
      },
      {
       "s": "no",
@@ -810,6 +829,12 @@
       "w": "Meta-analizde opioid tüketimi ve bazı zaman noktalarında ağrı azaldı; ancak yalnızca 2. saatte hareketle ağrı klinik anlamlı eşiği aştı, bulantı-kusma değişmedi. Klinik yararı sınırlıdır.",
       "ev": "Orta · meta-analiz",
       "er": 1
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "w": "Jinekolojik laparoskopide tek randomize çalışmada (59 hasta) TFPB ile intravenöz lidokain infüzyonu arasında iyileşme kalitesi ve ağrı benzerdi. Bloksuz kontrol grubu olmadığı için bloğun kendi etkisi bu çalışmadan çıkarılamaz."
      }
     ]
    },
@@ -1026,7 +1051,7 @@
       "s": "no",
       "tech": "plane",
       "n": "TAP blokları",
-      "w": "Açık cerrahide kanıt çelişkili (PROSPECT 2021 güncellemesi)."
+      "w": "Açık cerrahide kanıt, öneri için yeterli bulunmadı (PROSPECT 2021 güncellemesi)."
      },
      {
       "s": "no",
@@ -1113,8 +1138,8 @@
       "s": "opt",
       "tech": "plane",
       "n": "Kuadratus lumborum bloğu (bilateral; PROSPECT dışı)",
-      "w": "Bir randomize çalışmada bilateral QL ile ESP benzer etkili analjezi sağladı; başka bir randomize çalışmada bilateral posterior QL opioid tüketimini azaltmadı. Kanıt çelişkilidir.",
-      "ev": "Zayıf · çelişkili RCT",
+      "w": "Bir randomize çalışmada bilateral QL ile ESP benzer etkili analjezi sağladı; başka bir randomize çalışmada bilateral posterior QL opioid tüketimini azaltmadı.",
+      "ev": "Zayıf · randomize çalışmalar (2)",
       "er": 2
      }
     ]
@@ -1129,16 +1154,20 @@
      "tf_ma2",
      "tf_ma3",
      "cs_ql_tan20",
-     "cs_ql_ferg24"
+     "cs_ql_ferg24",
+     "tf_sr"
     ],
     "items": [
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
-      "n": "Transversalis fasya plan bloğu (TFPB)",
-      "ev": "Güçlü · meta-analizler (3) ve çok sayıda randomize çalışma; sonuçlar karışık",
+      "n": "Transversalis fasya plan bloğu (TFPB), uzun etkili nöroaksiyel opioid kullanılmadığında",
+      "ev": "Güçlü · meta-analizler ve çok sayıda randomize çalışma",
       "er": 0,
-      "w": "Opioid tüketimi ve kurtarma analjezisi azalıyor, ağrı skorunda etki tutarsız. Yara infiltrasyonuna karşı bir çalışmada fark yok, posterior TAP ve anterior QL ile karşılaştırmalarda sonuçlar değişken. Ayrıntılı liste için TFPB panelinde."
+      "w": "PROSPECT 2026, uzun etkili nöroaksiyel opioid kullanılmadığında TFPB’yi önerilen fasyal plan blokları arasında sayar; yara infiltrasyonuna alternatiftir. Meta-analizlerde opioid tüketimi ve kurtarma analjezisi azaldı; ağrı skorundaki azalma her meta-analizde gösterilmedi. TAP bloğuyla karşılaştıran altı randomize çalışmanın meta-analizinde ağrı ve opioid gereksinimi TFPB ile daha düşüktü (heterojenite yüksek). Birer çalışmada yara infiltrasyonuna ve kontrole göre üstünlük saptanmadı. Anterior QL ile ağrı benzerdi. Ayrıntılı liste TFPB panelindedir.",
+      "anim": [
+       "tfpb"
+      ]
      },
      {
       "s": "rec",
@@ -1180,7 +1209,7 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "İntratekal deksmedetomidin",
-      "w": "Tutarsız kanıt ve advers etki kaygısı."
+      "w": "Kanıt, öneri için yeterli bulunmadı; advers etki kaygısı var."
      },
      {
       "s": "no",
@@ -1204,7 +1233,7 @@
       "s": "no",
       "tech": "infil",
       "n": "Liposomal bupivakain; intraperitoneal lokal anestezik",
-      "w": "Tutarsız veya yetersiz kanıt."
+      "w": "Kanıt, öneri için yeterli bulunmadı."
      }
     ]
    },
@@ -1259,7 +1288,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral üçgen bloğu (aduktör kanalın proksimali)",
-      "w": "Aduktör kanal bloğuyla 6, 12 ve 24. saatte ağrı farkı yok; 48. saatte hareket ağrısı aduktör kanal lehine. Kuadriseps gücü sonuçları çelişkili (3 çalışma aduktör kanal, 1 çalışma femoral üçgen lehine). Büyük hacim femoral sinire yayılıp kuadriseps güçsüzlüğü yapabilir. PROSPECT ve AAHKS özetlerinde ayrı öneri yok.",
+      "w": "Aduktör kanal bloğuyla 6, 12 ve 24. saatte ağrı farkı yok; 48. saatte hareket ağrısı aduktör kanal lehine. Kuadriseps gücü 3 çalışmada aduktör kanal, 1 çalışmada femoral üçgen lehineydi. Büyük hacim femoral sinire yayılıp kuadriseps güçsüzlüğü yapabilir. PROSPECT ve AAHKS özetlerinde ayrı öneri yok.",
       "ev": "Orta · meta-analiz (6 RCT, 452 hasta)",
       "er": 0
      },
@@ -1315,7 +1344,7 @@
       "s": "no",
       "tech": "infil",
       "n": "Sürekli infiltrasyon / sürekli intraartiküler infüzyon",
-      "w": "Tutarsız yarar ve enfeksiyon kaygısı."
+      "w": "Yarar her çalışmada gösterilmedi; enfeksiyon kaygısı var."
      },
      {
       "s": "na",
@@ -1364,7 +1393,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "PENG bloğu",
-      "ev": "Güçlü · randomize çalışmalar (sonuçlar karışık)",
+      "ev": "Güçlü · randomize çalışmalar",
       "er": 0,
       "w": "Cerrahi infiltrasyona karşı pilot çalışmada ve iliohipogastrik blok eklenen çalışmada tutarlı yarar yok; cerrah uygulamalı PENG + infiltrasyon çalışmasında yarar var. 10 mL ve 20 mL non-inferior, yüksek hacim üstün değil. PROSPECT önerisi değildir; ayrıntı PENG panelinde."
      },
@@ -1423,7 +1452,7 @@
       "s": "opt",
       "tech": "plane",
       "n": "Fasiya iliaka bloğu (meta-analiz kanıtı, PROSPECT dışı)",
-      "ev": "Güçlü · meta-analiz (sonuçlar karışık)",
+      "ev": "Güçlü · meta-analiz",
       "er": 0,
       "w": "Plaseboya karşı 12 ve 24. saatte ağrı ve opioid tüketimi azaldı (7 RCT); bir meta-analizde toplam analjezik tüketimi 48 saate kadar azaldı ama ağrı/bulantı azalmadı ve kas güçsüzlüğü bildirildi. QLB, ESP, PENG ve lomber pleksus ile karşılaştırmalar için panele bakın. Suprainguinal tek doz FIB PROSPECT 2021'de ayrıca önerilen bloktur."
      },
@@ -1443,13 +1472,13 @@
       "s": "no",
       "tech": "plane",
       "n": "Lomber erector spinae plan bloğu",
-      "w": "Tutarsız prosedüre özgü kanıt."
+      "w": "Prosedüre özgü kanıt, öneri için yeterli bulunmadı."
      },
      {
       "s": "no",
       "tech": "infil",
       "n": "LIA adjuvanları, LIA + blok kombinasyonu, sürekli LIA",
-      "w": "Tutarsız veya yetersiz kanıt; sürekli LIA için olası yan etki."
+      "w": "Kanıt, öneri için yeterli bulunmadı; sürekli LIA için olası yan etki."
      },
      {
       "s": "no",
@@ -1469,7 +1498,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Port yeri yara infiltrasyonu",
-      "w": "Tutarsız kanıta rağmen basitlik ve düşük maliyet nedeniyle önerilir."
+      "w": "Basitliği ve düşük maliyeti nedeniyle önerilir; yarar her çalışmada gösterilmedi."
      },
      {
       "s": "na",
@@ -1482,7 +1511,7 @@
       "s": "no",
       "tech": "infil",
       "n": "İntraperitoneal lokal anestezik",
-      "w": "Tutarsız kanıt; temel analjezi veya IV lidokain verilemiyorsa kullanılabilir."
+      "w": "Temel analjezi veya IV lidokain verilemiyorsa kullanılabilir; yarar her çalışmada gösterilmedi."
      },
      {
       "s": "no",
@@ -1494,13 +1523,13 @@
       "s": "no",
       "tech": "plane",
       "n": "Gövde blokları (TAP, ESP, kuadratus lumborum, rektus kılıfı ayrı ayrı adlandırılmamış)",
-      "w": "Prosedüre özgü kanıt tutarsız."
+      "w": "Prosedüre özgü kanıt, öneri için yeterli bulunmadı."
      },
      {
       "s": "opt",
       "tech": "plane",
       "n": "Kuadratus lumborum bloğu (PROSPECT dışı meta-analiz)",
-      "w": "PROSPECT gövde blokları için prosedüre özgü kanıtı tutarsız bulmuştur. Sonraki meta-analizde QL, TAP bloğuna göre daha fazla opioid tasarrufu ve daha düşük ağrı (istirahat ve hareket) sağladı; yan etkileri artırmadı.",
+      "w": "PROSPECT, gövde blokları için prosedüre özgü kanıtı öneri için yeterli bulmamıştır. Sonraki meta-analizde QL, TAP bloğuna göre daha fazla opioid tasarrufu ve daha düşük ağrı (istirahat ve hareket) sağladı; yan etkileri artırmadı.",
       "ev": "Orta · meta-analiz",
       "er": 1
      }
@@ -1575,7 +1604,7 @@
       "s": "no",
       "tech": "infil",
       "n": "Lokal infiltrasyon analjezisi (intraoperatif)",
-      "w": "Tutarsız kanıt."
+      "w": "Kanıt, öneri için yeterli bulunmadı."
      },
      {
       "s": "no",
@@ -1758,7 +1787,7 @@
       "tech": "periph",
       "n": "Aduktör kanal bloğu (± greft alanı infiltrasyonu veya IPACK)",
       "w": "Bir ağ meta-analizinde tek başına aduktör kanal bloğu analjezide zayıf; bir diğerinde blokların etkinliği benzer. Greft alanı infiltrasyonu eklenince 24. saat ağrısı daha düşük; IPACK eklenince ilk analjezik isteğine süre uzun.",
-      "ev": "Orta · ağ meta-analizleri (sonuçlar çelişkili)",
+      "ev": "Orta · ağ meta-analizleri",
       "er": 0
      },
      {
@@ -2174,6 +2203,128 @@
       "anim": [
        "esp"
       ]
+     }
+    ]
+   },
+   "iliac_graft": {
+    "name": "İliak krest kemik grefti alımı (ön; PROSPECT özeti yok; randomize çalışmalar)",
+    "reg": "pelvis",
+    "reg2": "limb",
+    "ap": "open",
+    "src": "tf_ic1",
+    "srcx": [
+     "ic_tap1",
+     "ic_tap2",
+     "ic_cat",
+     "ic_inf",
+     "ic_ql"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "w": "El bileği füzyonu için ön iliak krestten greft alınan hastalarda 20 mL %0,5 ropivakainle TFPB, plaseboya göre derlenme ünitesindeki ağrıyı (ortanca 0 ve 4) ve derlenme sonrası ilk 8 saatteki opioid tüketimini (ortanca 2,5 ve 13 mg IV morfin eşdeğeri) azalttı. Sonraki saatlerde fark istatistiksel olarak anlamlı değildi. Yalnızca greft alanını kapsar; asıl ameliyat bölgesi için ayrı blok veya anestezi gerekir, toplam lokal anestezik dozu birlikte hesaplanmalıdır.",
+      "ev": "Orta · tek randomize, plasebo kontrollü çalışma (50 hasta)",
+      "er": 1,
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP bloğu",
+      "w": "Yara infiltrasyonuna eklendiğinde erken ağrıyı azalttı; 24. saatte ağrısız hasta oranı daha yüksekti (%81,7 ve %59,7; 6–22 yaş, 143 hasta). Yarık damak cerrahisinde 18 hastalık ikinci çalışmada da greft alanı ağrısı ve morfin tüketimi daha düşüktü. Çalışmalar çoğunlukla çocuk ve gençlerdedir.",
+      "ev": "Orta · randomize çalışmalar (2)",
+      "er": 1,
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Donör alanına lokal anestezik infiltrasyonu (tek doz veya kateterden)",
+      "w": "Tek doz ropivakain infiltrasyonu, 100 hastalık çalışmada 2.–5. günlerde ağrıyı azalttı. Çocuklarda kateterden tekrarlanan bupivakain, tek doz infiltrasyona ve femoral sinir bloğuna göre en iyi ağrı kontrolünü sağladı; femoral blok motor blok nedeniyle yürümeyi geciktirdi.",
+      "ev": "Orta · randomize çalışmalar",
+      "er": 1
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (anterior/transmusküler)",
+      "w": "Kadavra çalışması ve kateter uygulanan 4 hastada T9–L2 alanını kapsadığı bildirildi; bu girişimde randomize çalışma bulunamadı."
+     }
+    ]
+   },
+   "varicocele": {
+    "name": "Varikoselektomi (subinguinal/inguinal; PROSPECT özeti yok; randomize çalışmalar)",
+    "reg": "groin",
+    "ap": "open",
+    "src": "tf_x1",
+    "srcx": [
+     "vc_tap",
+     "vc_ii"
+    ],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "w": "Genel anestezi altında subinguinal mikrocerrahi varikoselektomide 20 mL %0,25 bupivakainle TFPB, aynı doz kesi yeri infiltrasyonuna göre istirahatte ve hareketle ağrıyı, NSAİİ ve tramadol gereksinimini azalttı.",
+      "ev": "Orta · tek randomize çalışma (60 hasta)",
+      "er": 1,
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "TAP bloğu",
+      "w": "Ameliyat tarafına 20 mL %0,25 bupivakainle TAP bloğu, plaseboya göre 24 saatlik morfin tüketimini (7,7 ve 21,6 mg) ve ağrı skorlarını azalttı.",
+      "ev": "Orta · tek randomize, plasebo kontrollü çalışma (34 hasta analiz edildi)",
+      "er": 1,
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "periph",
+      "n": "İlioinguinal/iliohipogastrik sinir bloğu",
+      "w": "Günübirlik iki taraflı varikoselektomide her tarafa 15 mL %0,25 bupivakain, deri altı tramadole göre ilk 5 saatte ağrıyı, bulantı-kusmayı ve ek analjezik gereksinimini azalttı.",
+      "ev": "Orta · tek randomize çalışma (60 hasta)",
+      "er": 1
+     }
+    ]
+   },
+   "ddh": {
+    "name": "Çocukta gelişimsel kalça displazisi, açık redüksiyon (PROSPECT özeti yok; randomize çalışma)",
+    "reg": "limb",
+    "ap": "open",
+    "src": "tf_p5",
+    "srcx": [],
+    "items": [
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "w": "2–10 yaş çocuklarda TFPB, blok yapılmayan kontrole göre 48 saat boyunca ağrı skorlarını azalttı. Ağrı skorları QL3 ile benzerdi; ilk analjezi talebine kadar geçen süre TFPB ile daha uzundu (ortalama 22,5 ve 11,7 saat).",
+      "ev": "Orta · tek randomize çift kör çalışma (90 çocuk)",
+      "er": 1,
+      "anim": [
+       "tfpb"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (anterior, QL3)",
+      "w": "Aynı çalışmada QL3, kontrole göre 48 saat boyunca ağrı skorlarını azalttı.",
+      "ev": "Orta · tek randomize çift kör çalışma (90 çocuk)",
+      "er": 1
      }
     ]
    }

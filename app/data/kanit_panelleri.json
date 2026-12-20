@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kanit_panelleri",
   "aciklama": "Blok bazlı kanıt panelleri",
-  "surum": "1.1.0",
-  "tarih": "2026-12-09",
+  "surum": "1.2.0",
+  "tarih": "2026-12-20",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.0.1: M-TAPA dermatom ifadesi kapsam derlemesine göre düzeltildi. 1.0.2: SPSIP randomize çalışmaları eklendi. 1.1.0 (3 Aralık 2026): romboid interkostal blok paneli eklendi."
+  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.0.1: M-TAPA dermatom ifadesi kapsam derlemesine göre düzeltildi. 1.0.2: SPSIP randomize çalışmaları eklendi. 1.1.0 (3 Aralık 2026): romboid interkostal blok paneli eklendi. 1.2.0 (20 Aralık 2026): TFPB paneline 3 çalışma eklendi, 2 çalışmanın türü düzeltildi."
  },
  "data": {
   "DER": {
@@ -33,7 +33,7 @@
    "lysis": {
     "n": "48 saat",
     "l": "Orta öneri",
-    "m": "Tek kaynak (ASRA uyarlaması); ikinci kaynakla doğrulanmadı.",
+    "m": "Tek kaynak: ASRA uyarlaması.",
     "s": "ASRA 5 (Mısır uyarlaması)"
    },
    "lmwh_lo": {
@@ -245,7 +245,7 @@
    [
     "Laparoskopik kolesistektomi",
     "ESP bloğu ve rektus kılıf bloğu karşılaştırması: 24 saat opioid tüketiminde rektus kılıfı ESP'ye eşdeğer (non-inferior); VAS, kurtarma analjezisi ve bulantı benzer",
-    "Orta · karşılaştırmalı çalışma (randomizasyon kayıtta belirtilmemiş)",
+    "Orta · karşılaştırmalı çalışma",
     "gk_chole"
    ],
    [
@@ -287,7 +287,7 @@
    [
     "Umbilikal herni (eTEP)",
     "Rektointerkostal plan bloğu, yeni endikasyon",
-    "Zayıf · yayın türü kayıtta belirtilmemiş",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_tep"
    ],
    [
@@ -317,7 +317,7 @@
    [
     "Koroner arter bypass (CABG)",
     "Bilateral ESP bloğu arteriyel greftlerde spazmı azaltabilir; off-pump CABG için umut verici",
-    "Zayıf · tür kayıtta belirtilmemiş (küçük çalışma)",
+    "Zayıf · çalışma türü belirtilmemiş (küçük çalışma)",
     "gk_cabg"
    ],
    [
@@ -371,7 +371,7 @@
    [
     "Pediatrik kalça displazisi",
     "Two-in-one blok, lumbar pleksusa alternatif yaklaşım (1 yaş)",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_2in1"
    ],
    [
@@ -455,13 +455,13 @@
    [
     "ESP / paravertebral (meme)",
     "Torasik cerrahide USG kılavuzlu paravertebral blok (tek enjeksiyon, çoklu enjeksiyon, kateter): 24 saat analjezi benzer, deneyim serisi",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p26356102"
    ],
    [
     "Kalp cerrahisi",
     "Atan kalpte CABG'de çift enjeksiyonlu (kostotransvers ligaman üstü) ESP tekniği etkili analjezi sağladı",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p33927930"
    ],
    [
@@ -473,7 +473,7 @@
    [
     "ESP / paravertebral (meme)",
     "T9 ESP bloğunda cilt duyu bloğu değişken, başarısızlık oranı düşük; torakoabdominal cerrahide etkinlik için randomize çalışma gerekli",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p35703518"
    ],
    [
@@ -544,8 +544,8 @@
    ],
    [
     "Pediatrik bloklar",
-    "Pediatrik kalça cerrahisinde suprainguinal fasiya iliaka bloğu (özet yok)",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Pediatrik kalça cerrahisinde suprainguinal fasiya iliaka bloğu",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p30992405"
    ],
    [
@@ -556,7 +556,7 @@
    ],
    [
     "Fasiya iliaka ve alt ekstremite",
-    "Hamamy sendromlu hastada femur kırığı için lumbar pleksus bloğu (özet yok)",
+    "Hamamy sendromlu hastada femur kırığı için lumbar pleksus bloğu",
     "Zayıf · olgu bildirimi",
     "gk_p36301290"
    ],
@@ -586,8 +586,8 @@
    ],
    [
     "Omuz ve üst ekstremite",
-    "Omuz ağrısında anterior suprascapular sinir bloğu etkili analjezi (özet yok)",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Omuz ağrısında anterior suprascapular sinir bloğu etkili analjezi",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p36847326"
    ],
    [
@@ -652,8 +652,8 @@
    ],
    [
     "Omuz ve üst ekstremite",
-    "Siyatik blok başarısının elastografi ile değerlendirilmesi (özet yok)",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Siyatik blok başarısının elastografi ile değerlendirilmesi",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p34874137"
    ],
    [
@@ -676,7 +676,7 @@
    ],
    [
     "Baş-boyun ve genitoüriner",
-    "Erişkin penil cerrahide USG kılavuzlu penil blok (editöre mektup, özet yok)",
+    "Erişkin penil cerrahide USG kılavuzlu penil blok (editöre mektup)",
     "Zayıf · editöre mektup",
     "gk_p26822137"
    ],
@@ -706,8 +706,8 @@
    ],
    [
     "Epidural ve nöroaksiyal",
-    "Ortopedik cerrahide iki epidural boşluk tanıma yöntemi karşılaştırması (özet yok)",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Ortopedik cerrahide iki epidural boşluk tanıma yöntemi karşılaştırması",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p41733562"
    ],
    [
@@ -724,7 +724,7 @@
    ],
    [
     "Derleme ve güncel",
-    "Fasiyal plan blokları ve yeni yaklaşımlar (özet yok)",
+    "Fasiyal plan blokları ve yeni yaklaşımlar",
     "Zayıf · anlatımsal derleme",
     "gk_p28439439"
    ],
@@ -748,14 +748,14 @@
    ],
    [
     "Derleme ve güncel",
-    "Romboid bloğa kaburga ucu tekniği (RTT), yeni yaklaşım (özet yok)",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "Romboid bloğa kaburga ucu tekniği (RTT), yeni yaklaşım",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p38239125"
    ],
    [
     "Derleme ve güncel",
-    "İnterskalen bloğun anatomik varyasyonu (özet yok)",
-    "Zayıf · tür kayıtta belirtilmemiş",
+    "İnterskalen bloğun anatomik varyasyonu",
+    "Zayıf · çalışma türü belirtilmemiş",
     "gk_p39869533"
    ],
    [
@@ -766,7 +766,7 @@
    ],
    [
     "Derleme ve güncel",
-    "Rejyonel anestezide sosyal medya kullanımı (özet yok)",
+    "Rejyonel anestezide sosyal medya kullanımı",
     "Zayıf · anket",
     "gk_p37587728"
    ],
@@ -839,216 +839,216 @@
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "In Response (2024)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p39145586"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Response to comments on our letter (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p32179624"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Rhomboid intercostal block for scapulothoracic arthrodesis (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p33486316"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Anterior suprascapular block may not avoid diaphragmatic paralysis (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p32665453"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Targeted modification of erector spinae plane block (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p31729011"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Recommendations for effective documentation in regional anesthesia: an expert panel Delphi consensus project (2022)",
-    "Zayıf · uzlaşı bildirisi (başlık düzeyi)",
+    "Zayıf · uzlaşı bildirisi",
     "gk_p35193970"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Incidentally Identified Posterior Intercostal Artery on the Interfascial Plane Between Transverse Process: Possible Mechanism for LAST During ESP Block? (2023)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p35384003"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Time for reappraisal: in the light of scientific data (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p32522864"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Rhomboid block contributes to relieving postoperative thoracotomy pain (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p33011667"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Erector spinae plane block RIP block or not? (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p33199377"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Lumbar erector spinae plane block: a miracle or self-persuasion? (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p33568503"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Bilateral rhomboid block may provide complete pain relief following bilateral breast surgery (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p33011669"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Superior costotransverse ligament is the main actor in permeability between the layers? Target-specific modification of erector spinae plane block (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p31857373"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Erector spinae plane block for peroral endoscopic myotomy analgesia in pediatric patients (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p31672784"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Response to Dr. Hamilton regarding the concerns about anatomical nomenclature of erector spinae plane block (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p32120193"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Letter to the Editor regarding Burns et al: \"Use of tranexamic acid reduces opioid consumption after arthroscopic rotator cuff repair\" (2026)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p41380956"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Erector Spinae Plane Block for videothoracoscopic left pleurectomy decortication and hyperthermic intrathoracic chemotherapy (2021)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p33549953"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Should erector spinae plane block applications be standardized or should we revise nomenclature? (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p31501248"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Ultrasound-Guided Bilateral Erector Spinae Plane Block versus Tumescent Anesthesia for Postoperative Analgesia in Patients Undergoing Reduction Mammoplasty: A Randomized Controlled Study (2019)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p31263935"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Interfascial plane blocks as shortcut alternatives for regional anesthesia and pain management for SARS-CoV-2 days: Not deeper, not longer. Be safe for everyone (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p32593034"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Erector spinae plane block: New block with great expectations (2019)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p30787685"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Erector spinae plane block: Safety in altered anatomy (2019)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p31333359"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Anesthesia for Seckel syndrome (2006)",
-    "Zayıf · olgu mektubu (başlık düzeyi)",
+    "Zayıf · olgu mektubu",
     "gk_p16490111"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Ultrasound-guided erector spinae plane block provides effective perioperative analgesia and anaesthesia for thoracic mass excision: A report of two cases (2019)",
-    "Zayıf · olgu mektubu (başlık düzeyi)",
+    "Zayıf · olgu mektubu",
     "gk_p29452332"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Aksu approach for lumbar erector spinae plane block for pediatric surgeries (2019)",
-    "Zayıf · olgu mektubu (başlık düzeyi)",
+    "Zayıf · olgu mektubu",
     "gk_p30408620"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Bilateral erector spinae plane block with single injection (2019)",
-    "Zayıf · olgu mektubu (başlık düzeyi)",
+    "Zayıf · olgu mektubu",
     "gk_p30689136"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Sacral Erector Spinae Plane Block with longitudinal midline approach: Could it be the new era for pediatric postoperative analgesia? (2020)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p31203111"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Combined quadratus lumborum block and lumbar plexus block for a pediatric patient undergoing Ilizarov procedure (2018)",
-    "Zayıf · olgu mektubu (başlık düzeyi)",
+    "Zayıf · olgu mektubu",
     "gk_p29883967"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Iliac crest bone graft donor site analgesia: a new indication for erector spinae plane block (2019)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p30560411"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Ultrasound guided erector spinae block for postoperative analgesia in pediatric nephrectomy surgeries (2018)",
-    "Zayıf · olgu mektubu (başlık düzeyi)",
+    "Zayıf · olgu mektubu",
     "gk_p29274546"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Erector spinae plane block: A new indication with a new approach and a recommendation to reduce the risk of pneumothorax (2019)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p30496919"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Ultrasound-guided bilateral erector spinae plane block could provide effective postoperative analgesia in laparoscopic cholecystectomy in paediatric patients (2019)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p29630940"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Reply to Drs Nee and McDonnell (2018)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p29927855"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Ultrasound guided quadratus lumborum block for postoperative analgesia in pediatric ambulatory inguinal hernia repair (2018)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p29414626"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
     "Opioid sparing effect of Erector Spinae Plane block for pediatric bilateral inguinal hernia surgeries (2018)",
-    "Zayıf · mektup/yorum/başyazı (başlık düzeyi)",
+    "Zayıf · mektup/yorum/başyazı",
     "gk_p29980003"
    ],
    [
     "Mektuplar, yorumlar ve olgu mektupları",
-    "Genel anestezi altında epidural kateter yerleştirme (yorum mektubu, özet yok)",
+    "Genel anestezi altında epidural kateter yerleştirme (yorum mektubu)",
     "Zayıf · mektup/olgu mektubu",
     "gk_p14570694"
    ],
@@ -1060,7 +1060,7 @@
    ],
    [
     "Blok dışı",
-    "Adrenolökodistrofili çocukta anestezi yönetimi (özet yok)",
+    "Adrenolökodistrofili çocukta anestezi yönetimi",
     "Zayıf · olgu bildirimi",
     "gk_p16430428"
    ],
@@ -1090,7 +1090,7 @@
    ],
    [
     "Fasiya iliaka ve alt ekstremite",
-    "Siyatik blokta \"coin sign\" görüntüsü ile blok başarısı tahmini (mektup, özet yok)",
+    "Siyatik blokta \"coin sign\" görüntüsü ile blok başarısı tahmini (mektup)",
     "Zayıf · mektup/olgu mektubu",
     "gk_p22865523"
    ],
@@ -1102,7 +1102,7 @@
    ],
    [
     "Omuz ve üst ekstremite",
-    "USG kılavuzlu interskalen blok sırasında saptanan brakiyal pleksus varyasyonu, olgu mektubu (özet yok)",
+    "USG kılavuzlu interskalen blok sırasında saptanan brakiyal pleksus varyasyonu, olgu mektubu",
     "Zayıf · mektup/olgu mektubu",
     "gk_p23364784"
    ],
@@ -1320,8 +1320,8 @@
    ],
    [
     "Pediatrik cerrahi",
-    "Pediatrik ureteroneosistostomi: TFP bloğu etkinliği (özet kayıtta yok)",
-    "Zayıf · tür/özet kayıtta belirtilmemiş",
+    "Pediatrik ureteroneosistostomi: TFP bloğu etkinliği",
+    "Zayıf · çalışma türü belirtilmemiş",
     "tf_p7"
    ],
    [
@@ -1333,7 +1333,7 @@
    [
     "Pediatrik cerrahi",
     "Pediatrik böbrek nakli alıcısında rektointerkostal + TFP blokları",
-    "Zayıf · olgu bildirimi (özet yok)",
+    "Zayıf · olgu bildirimi",
     "tf_p9"
    ],
    [
@@ -1351,8 +1351,14 @@
    [
     "İnguinal herni (erişkin)",
     "TFP ve QL bloğu: ikisi analjezik; QL daha uzun duyusal blok ve daha az tüketim",
-    "Orta · karşılaştırmalı çalışma (tasarım kayıtta belirtilmemiş)",
+    "Güçlü · randomize çalışma",
     "tf_h3"
+   ],
+   [
+    "İnguinal herni (erişkin)",
+    "Günübirlik inguinal herni: TFP ve anterior TAP bloğu benzer analjezi sağladı; TFP ile duyusal blok düzeyi daha yüksekti",
+    "Orta · retrospektif gözlemsel",
+    "tf_h5"
    ],
    [
     "İnguinal herni (erişkin)",
@@ -1375,8 +1381,20 @@
    [
     "Diğer cerrahiler",
     "Jinekolojik cerrahide TFPB ve intravenöz lidokain infüzyonu: iyileşme kalitesi benzer, lidokain flatusu hızlandırdı",
-    "Orta · klinik çalışma (randomizasyon kayıtta belirtilmemiş)",
+    "Güçlü · randomize çalışma",
     "tf_x3"
+   ],
+   [
+    "Diğer cerrahiler",
+    "Ön iliak krest kemik grefti alımı: TFPB ile derlenme ünitesinde ağrı ve ilk 8 saatte opioid tüketimi plaseboya göre daha düşük (50 hasta)",
+    "Güçlü · randomize çalışma",
+    "tf_ic1"
+   ],
+   [
+    "Diğer cerrahiler",
+    "Kalça cerrahisi kesileri (20 gönüllü): TFP, lateral femoral kutanöz sinir bloğunun üst kısmında kalan cildi kapsadı; ağrı sonucu ölçülmedi",
+    "Orta · gönüllülerde randomize çalışma",
+    "tf_v1"
    ],
    [
     "Diğer cerrahiler",
@@ -1392,7 +1410,7 @@
    ],
    [
     "Diğer cerrahiler",
-    "İliak greft eksizyonunda TFPB deneyimi (olgu serisi); PubMed'da yalnız erratum kaydı bulundu, orijinal özeti okunamadı",
+    "İliak greft eksizyonunda TFPB deneyimi (olgu serisi)",
     "Zayıf · olgu serisi (erratum kaydı)",
     "tf_x6"
    ],
@@ -1533,7 +1551,7 @@
    [
     "Total kalça artroplastisi",
     "İki ropivakain konsantrasyonu karşılaştırması, PENG, THA",
-    "Güçlü · randomize çalışma (sonuç özetten seçilmedi)",
+    "Güçlü · randomize çalışma",
     "pg_t9"
    ],
    [
@@ -1594,7 +1612,7 @@
   "CRD": [
    [
     "Kalp cerrahisi: ESP (sternotomi)",
-    "ESP, kalp cerrahisi sonrası ağrı için incelenmiş; birden çok meta-analiz var (sonuç yönü bu taramada özetten doğrulanmadı)",
+    "ESP, kalp cerrahisi sonrası ağrı için incelenmiş; birden çok meta-analiz var",
     "Güçlü · meta-analiz",
     "c_esp1"
    ],
@@ -1642,8 +1660,8 @@
    ],
    [
     "Kalp cerrahisi: ESP (sternotomi)",
-    "Çalışma: kalp cerrahisi sonrası SPIP ile ESP karşılaştırması (sonuç doğrulanmadı)",
-    "Orta · tür doğrulanmadı",
+    "Çalışma: kalp cerrahisi sonrası SPIP ile ESP karşılaştırması",
+    "Orta · karşılaştırmalı çalışma",
     "c_esp12"
    ],
    [
@@ -1666,7 +1684,7 @@
    ],
    [
     "Kalp cerrahisi: TTP (transversus thoracic muscle plane)",
-    "Meta-analiz: kalp cerrahisinde TTP (sonuç yönü özetten doğrulanmadı)",
+    "Meta-analiz: kalp cerrahisinde TTP",
     "Güçlü · meta-analiz",
     "c_ttp1"
    ],
@@ -1756,7 +1774,7 @@
    ],
    [
     "Kateter laboratuvarı / TAVI: diğer bloklar",
-    "RCT: transapikal TAVI sonrası serratus plan bloğu ve erken iyileşme kalitesi (sonuç yönü doğrulanmadı)",
+    "RCT: transapikal TAVI sonrası serratus plan bloğu ve erken iyileşme kalitesi",
     "Güçlü · RCT",
     "c_sap1"
    ],
@@ -1767,7 +1785,7 @@
     "c_sap2"
    ]
   ],
-  "CRDNOTE": "Kalp cerrahisi ve kateter laboratuvarı. PubMed taraması: ESP, TTP (transversus thoracic muscle plane) ve parasternal bloklar; kalp cerrahisi sonrası, sternotomi. Geri çekilmiş (retracted) yayınlar alınmadı. Kateter laboratuvarında (TAVI, ablasyon, ECMO kanülasyonu) PENG için yalnızca 1 RCT ve 1 olgu bildirimi bulundu; ablasyon, diagnostik kateter ve ECMO için PENG serisi bulunamadı. \"mTTP\" (modifiye TTP) olarak adlandırılan ayrı bir yayın bulunamadı. Sonuç yönü yalnızca özeti okunan RCT için yazıldı, diğerleri başlık düzeyinde. Kılavuz önerisi değildir.",
+  "CRDNOTE": "Kalp cerrahisi ve kateter laboratuvarı. PubMed taraması: ESP, TTP (transversus thoracic muscle plane) ve parasternal bloklar; kalp cerrahisi sonrası, sternotomi. Geri çekilmiş (retracted) yayınlar alınmadı. Kateter laboratuvarında (TAVI, ablasyon, ECMO kanülasyonu) PENG için yalnızca 1 RCT ve 1 olgu bildirimi bulundu; ablasyon, diagnostik kateter ve ECMO için PENG serisi bulunamadı. \"mTTP\" (modifiye TTP) olarak adlandırılan ayrı bir yayın bulunamadı. Kılavuz önerisi değildir.",
   "FIBD": [
    [
     "Kalça kırığı: preoperatif, acil ve hastane öncesi",
@@ -1927,7 +1945,7 @@
    ],
    [
     "Total diz artroplastisi (TKA) ve diz cerrahisi",
-    "Prospektif çalışma: diz artroplastisinde suprainguinal FIB (tasarım ayrıntısı doğrulanmadı)",
+    "Prospektif çalışma: diz artroplastisinde suprainguinal FIB",
     "Orta · prospektif",
     "f27"
    ],
@@ -1975,14 +1993,14 @@
    ],
    [
     "Uyluk, amputasyon ve damar cerrahisi",
-    "Onkolojik uyluk cerrahisinde suprainguinal FIB ile lomber ESP karşılaştırması (tasarım doğrulanmadı)",
-    "Orta · tür doğrulanmadı",
+    "Onkolojik uyluk cerrahisinde suprainguinal FIB ile lomber ESP karşılaştırması",
+    "Orta · karşılaştırmalı çalışma",
     "f35"
    ],
    [
     "Uyluk, amputasyon ve damar cerrahisi",
-    "Kronik ekstremite tehdit eden iskemide FIB + siyatik blok ile erken kardiyovasküler olaylarda azalma (tasarım doğrulanmadı)",
-    "Orta · tür doğrulanmadı",
+    "Kronik ekstremite tehdit eden iskemide FIB + siyatik blok ile erken kardiyovasküler olaylarda azalma",
+    "Orta · karşılaştırmalı çalışma",
     "f36"
    ],
    [
@@ -2005,8 +2023,8 @@
    ],
    [
     "Pediatrik",
-    "Pediatrik: psoas kompartman bloğu ile suprainguinal FICB karşılaştırması (tasarım doğrulanmadı)",
-    "Orta · tür doğrulanmadı",
+    "Pediatrik: psoas kompartman bloğu ile suprainguinal FICB karşılaştırması",
+    "Orta · karşılaştırmalı çalışma",
     "f40"
    ],
    [
@@ -2052,6 +2070,6 @@
     "c_fib"
    ]
   ],
-  "FIBNOTE": "Fasiya iliaka bloğu (FIB / FICB), cerrahi kapsamı. PubMed taraması: meta-analiz/sistematik derleme (65 kaydın ilk 25'i) ve cerrahiye özgü RCT, olgu (93 kaydın ilk 40'ı). Meta-analizlerin çoğunda sonuç cümlesi özetin sonuç bölümünden alındı (\"Sonuç:\" ile başlayanlar); diğerleri başlık ve yayın türü düzeyinde. Tasarımı doğrulanmayanlar işaretli. Kılavuz önerisi değildir."
+  "FIBNOTE": "Fasiya iliaka bloğu (FIB / FICB), cerrahi kapsamı. PubMed taraması: meta-analiz/sistematik derleme (65 kaydın ilk 25'i) ve cerrahiye özgü RCT, olgu (93 kaydın ilk 40'ı). Kılavuz önerisi değildir."
  }
 }

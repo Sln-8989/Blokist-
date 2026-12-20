@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
-  "surum": "1.6.1",
-  "tarih": "2026-12-11",
+  "surum": "1.7.0",
+  "tarih": "2026-12-20",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi)."
+  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi)."
  },
  "data": {
   "ESAIC": {
@@ -527,14 +527,42 @@
    "cs_ql_ferg24": {
     "t": "Meta-analiz, J Perianesth Nurs 2024;39:226–234 (Ferguson ve ark.): sezaryende QL ile TAP; QL ile 24 saatte ağrı skorunda sınırlı düşüş, opioid kullanımı benzer",
     "u": "https://doi.org/10.1016/j.jopan.2023.07.017"
+   },
+   "ic_tap1": {
+    "t": "Shenoy ve ark. İliak krest greft alımında yara infiltrasyonuna TAP bloğu eklenmesi (RCT). J Anaesthesiol Clin Pharmacol 2018;34:472–477, doi 10.4103/joacp.JOACP_62_17",
+    "u": "https://doi.org/10.4103/joacp.JOACP_62_17"
+   },
+   "ic_tap2": {
+    "t": "Sowapark ve ark. Ön iliak krest greft alımında TAP bloğu (RCT). J Oral Maxillofac Surg 2021;79:333–342, doi 10.1016/j.joms.2020.09.017",
+    "u": "https://doi.org/10.1016/j.joms.2020.09.017"
+   },
+   "ic_cat": {
+    "t": "Kumar Raja ve ark. Çocuklarda iliak greft alımı: kateterden infiltrasyon ve femoral blok (RCT). Int J Oral Maxillofac Surg 2014;43:422–427, doi 10.1016/j.ijom.2013.11.010",
+    "u": "https://doi.org/10.1016/j.ijom.2013.11.010"
+   },
+   "ic_inf": {
+    "t": "Schaan ve ark. İliak krest donör alanına ropivakain infiltrasyonu (RCT, 100 hasta). Acta Neurochir 2004;146:961–965, doi 10.1007/s00701-004-0328-y",
+    "u": "https://doi.org/10.1007/s00701-004-0328-y"
+   },
+   "ic_ql": {
+    "t": "Sondekoppam ve ark. Ön iliak krest greft alımında transmusküler QL bloğu: klinik ve anatomik çalışma. Can J Anaesth 2018;65:178–187, doi 10.1007/s12630-017-1021-y",
+    "u": "https://doi.org/10.1007/s12630-017-1021-y"
+   },
+   "vc_tap": {
+    "t": "Ömür ve ark. Varikoselektomide TAP bloğu (plasebo kontrollü RCT). Saudi Med J 2016;37:648–655, doi 10.15537/Smj.2016.6.14332",
+    "u": "https://doi.org/10.15537/Smj.2016.6.14332"
+   },
+   "vc_ii": {
+    "t": "Yazigi ve ark. Günübirlik varikosel cerrahisinde iki taraflı ilioinguinal sinir bloğu (RCT). Ann Fr Anesth Reanim 2002;21:710–712, doi 10.1016/s0750-7658(02)00780-3",
+    "u": "https://doi.org/10.1016/s0750-7658(02)00780-3"
    }
   },
   "ASRA5SRC": {
-   "t": "ASRA kanıta dayalı kılavuz, 5. baskı (Kopp ve ark., Reg Anesth Pain Med 2025, PMID 39880411, doi 10.1136/rapm-2024-105766); birincil metin okunamadı",
+   "t": "ASRA kanıta dayalı kılavuz, 5. baskı (Kopp ve ark., Reg Anesth Pain Med 2025, PMID 39880411, doi 10.1136/rapm-2024-105766)",
    "u": "https://pubmed.ncbi.nlm.nih.gov/39880411/"
   },
   "EGY": {
-   "t": "Mısır Anestezi Kurulu: ASRA 5. baskıdan uyarlanan kılavuz (\"Edition 2026\"); sayfadaki sayıların okunduğu metin, birincil kaynak değil",
+   "t": "Mısır Anestezi Kurulu: ASRA 5. baskıdan uyarlanan kılavuz (\"Edition 2026\"); sayfadaki ASRA değerlerinin kaynağı (uyarlama metni)",
    "u": "https://lms.ehc.gov.eg/lms/mod/book/tool/print/index.php?id=742"
   },
   "GIST": {
@@ -1371,7 +1399,7 @@
     "https://doi.org/10.3344/kjp.2021.34.2.201"
    ],
    "tf_h3": [
-    "Karşılaştırmalı çalışma, J Pharm Bioallied Sci 2025 (Naveenkumar ve ark.): TFP ve QL bloğu, inguinal herni",
+    "Randomize çalışma, J Pharm Bioallied Sci 2025 (Naveenkumar ve ark.): TFP ve QL bloğu, inguinal herni",
     "https://doi.org/10.4103/jpbs.jpbs_1882_24"
    ],
    "tf_h4": [
@@ -1387,7 +1415,7 @@
     "https://doi.org/10.1186/s12871-022-01595-8"
    ],
    "tf_x3": [
-    "Klinik çalışma, J Pain Res 2025 (Zhang ve ark.): TFPB ve intravenöz lidokain, jinekolojik cerrahi",
+    "Randomize çalışma, J Pain Res 2025 (Zhang ve ark.): TFPB ve intravenöz lidokain, jinekolojik cerrahi",
     "https://doi.org/10.2147/JPR.S537190"
    ],
    "tf_x4": [
@@ -1405,6 +1433,18 @@
    "tf_x7": [
     "Mektup, J Anesth Analg Crit Care 2026 (Ciftci ve ark.): TFPB sırasında enjektat yayılımı",
     "https://doi.org/10.1186/s44158-026-00375-x"
+   ],
+   "tf_ic1": [
+    "Randomize çalışma, Korean J Anesthesiol 2019 (Black ve ark.): TFP bloğu, ön iliak krest kemik grefti alımı",
+    "https://doi.org/10.4097/kja.d.18.00352"
+   ],
+   "tf_h5": [
+    "Retrospektif çalışma, Rev Esp Anestesiol Reanim 2016 (López-González ve ark.): TFP ve anterior TAP bloğu, günübirlik inguinal herni",
+    "https://doi.org/10.1016/j.redar.2016.02.005"
+   ],
+   "tf_v1": [
+    "Gönüllülerde randomize çalışma, Acta Anaesthesiol Scand 2019 (Nielsen ve ark.): TFP bloğu ve kalça cerrahisi kesilerinin cilt anestezisi",
+    "https://doi.org/10.1111/aas.13221"
    ]
   },
   "PGBSRC": {

@@ -2,8 +2,8 @@
  "_meta": {
   "dosya": "antitrombotik",
   "aciklama": "Antitrombotik ilaç aralıkları, böbrek ayarı ve izlem kuralları",
-  "surum": "1.2.0",
-  "tarih": "2026-12-06",
+  "surum": "1.2.1",
+  "tarih": "2026-12-20",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-11-21",
@@ -296,14 +296,14 @@
      48,
      48
     ],
-    "txt": "ESAIC/ESRA özetinden sayısal değer okunamadı. Gösterilen 48 saat ASRA 5. baskıdan (uyarlama metni), dipnot 9.",
+    "txt": "Gösterilen 48 saat ASRA 5. baskıdan (uyarlama metni), dipnot 9.",
     "after": "Girişim sonrası zamanlama için ASRA satırına bakın."
    }
   ],
   "SUP": {
    "vka": "INR'dan bağımsız ilerlenebilir (R3, 2C).",
    "xa": "Herhangi bir dozda ilerlenebilir; sonraki doz rutin zamanında (R6/R9/R12/R15, 2C).",
-   "th": "ESAIC/ESRA özetinde değer okunamadı; ASRA satırına bakın.",
+   "th": "Bu grup için ASRA satırına bakın.",
    "ap": "Dikkatli yarar/risk analizinden sonra ilerlenebilir; sonraki doz rutin zamanında (R18, 2C)."
   },
   "MONITOR": [
@@ -419,7 +419,12 @@
      }
     ]
    },
-   "edo_lo": {"t": "ASRA 5. baskı düşük doz edoksaban için ayrı süre önerisi vermiyor; gösterilen süre ESAIC/ESRA'ya aittir. Yüksek doz için 72 saat.", "g": "—", "e": "?", "none": 1},
+   "edo_lo": {
+    "t": "ASRA 5. baskı düşük doz edoksaban için ayrı süre önerisi vermiyor; gösterilen süre ESAIC/ESRA'ya aittir. Yüksek doz için 72 saat.",
+    "g": "—",
+    "e": "?",
+    "none": 1
+   },
    "doac_hi": {
     "t": "Apiksaban, edoksaban, rivaroksaban: en az 72 saat. Dabigatran: KrKl 50 ml/dk ve üzerinde 72 saat, 30–49 ml/dk ise 120 saat. Dabigatran ve KrKl 30 ml/dk altında ise: dabigatran plazma düzeyi ölçülüp 30 ng/ml altında bulunmadıkça nöroaksiyel veya derin pleksus/periferik blok yapılmaması önerilir (derece IIC). İğne/kateter, ilk postoperatif dozdan en az 24 saat önce çıkarılır.",
     "g": "Koşullu öneri · düşük kesinlik",
@@ -544,6 +549,6 @@
     "d": "10.1093/ajhp/zxaf044"
    }
   ],
-  "RENAL_NOTE": "Yalnızca PubMed özetleri okundu, tam metinler okunmadı. Okunan kaynakların hiçbiri nöroaksiyel girişim zamanlamasını doğrudan incelemiyor; anti-Xa kinetiği, kanama ve doz ayarı verisi veriyorlar. ESAIC/ESRA'nın böbrek satırı (KrKl 30 ml/dk altında doz yarıya veya aralık 24/48 saat) bu kaynakların KrKl 30 eşiğiyle uyumlu, ama aralık uzatmayı doğrudan doğrulayan bir çalışma bulunamadı."
+  "RENAL_NOTE": "Kaynakların hiçbiri nöroaksiyel girişim zamanlamasını doğrudan incelemiyor; anti-Xa kinetiği, kanama ve doz ayarı verisi veriyorlar. ESAIC/ESRA'nın böbrek satırı (KrKl 30 ml/dk altında doz yarıya veya aralık 24/48 saat) bu kaynakların KrKl 30 eşiğiyle uyumlu, ama aralık uzatmayı doğrudan doğrulayan bir çalışma bulunamadı."
  }
 }

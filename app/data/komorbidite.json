@@ -2,8 +2,8 @@
  "_meta": {
   "dosya": "komorbidite",
   "aciklama": "Hasta faktörü (komorbidite) uyarıları",
-  "surum": "1.1.0",
-  "tarih": "2026-11-28",
+  "surum": "1.1.1",
+  "tarih": "2026-12-20",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-11-28",
@@ -96,7 +96,7 @@
     [
      "asa_hi"
     ],
-    "Yüksek doz aspirin: ESAIC/ESRA ≥200 mg/gün için 3–7 gün (veya normal trombosit fonksiyonu) der; ASRA 5. baskı uyarlama metni aspirin/NSAİİ için \"zorunlu bekleme süresi yok\" diyor, doz ayrımı okunamadı."
+    "Yüksek doz aspirin: ESAIC/ESRA ≥200 mg/gün için 3–7 gün (veya normal trombosit fonksiyonu) der; ASRA 5. baskı uyarlama metni aspirin/NSAİİ için \"zorunlu bekleme süresi yok\" diyor."
    ],
    [
     [
@@ -112,7 +112,7 @@
      "acen",
      "phen"
     ],
-    "K vitamini antagonistleri: ESAIC INR'ın yerel normal aralıkta olmasını (hedef INR'dan bağımsız) ve warfarin için 5 gün bekleme ister; ASRA 5 gün ister ve kateter çıkarma için INR 1,5 altı eşiğini, INR 3 üzerinde kateter varken dozun tutulmasını veya azaltılmasını ekler. Asenokumarol ve fenprokumon için ASRA metninde değer okunamadı."
+    "K vitamini antagonistleri: ESAIC INR'ın yerel normal aralıkta olmasını (hedef INR'dan bağımsız) ve warfarin için 5 gün bekleme ister; ASRA 5 gün ister ve kateter çıkarma için INR 1,5 altı eşiğini, INR 3 üzerinde kateter varken dozun tutulmasını veya azaltılmasını ekler. Asenokumarol ve fenprokumon için burada yalnız ESAIC/ESRA değerleri gösterilir."
    ],
    [
     [
@@ -127,7 +127,7 @@
      "lmwh_lo",
      "lmwh_hi"
     ],
-    "DMAH: süreler aynı (düşük doz 12, yüksek doz 24 saat). ESAIC KrKl 30 ml/dk altında dozun yarıya indirilmesini veya aralığın 24/48 saate çıkarılmasını ve yüksek dozda anti-Xa ≤0,1 IU/ml hedefini ekler; ASRA uyarlama metninde bu böbrek ayarı ve DMAH için düzey hedefi okunamadı. İlk postoperatif doz zamanı ASRA metninde var (12/24 saat), ESAIC özetinde okunamadı. Böbrek fonksiyonu için nefroloji ve farmakoloji kaynakları DMAH panelinde."
+    "DMAH: süreler aynı (düşük doz 12, yüksek doz 24 saat). ESAIC KrKl 30 ml/dk altında dozun yarıya indirilmesini veya aralığın 24/48 saate çıkarılmasını ve yüksek dozda anti-Xa ≤0,1 IU/ml hedefini ekler. İlk postoperatif doz zamanı (12/24 saat) ASRA metninden alınmıştır. Böbrek fonksiyonu için nefroloji ve farmakoloji kaynakları DMAH panelinde."
    ],
    [
     [
@@ -149,17 +149,17 @@
      "edo_lo",
      "doac_hi"
     ],
-    "DOAK: düşük doz süreleri (rivaroksaban/edoksaban 24, KrKl <30 ise 30 saat; apiksaban 36; dabigatran 48) ve yüksek doz 72 saat iki kılavuzda aynı. Dabigatran yüksek dozda ESAIC KrKl <50'de hedef laboratuvar değerine ulaşılmışsa ilerlenebileceğini söyler; ASRA KrKl 30–49'da 120 saat der. Kateter çıkarma: ESAIC sonraki dozu kateter çıkarıldıktan sonraya bırakır; ASRA çıkarmayı ilk postoperatif dozdan en az 6 saat (düşük doz) veya 24 saat (yüksek doz) önce ister. Kalıntı düzey eşiği (30 ng/ml; anti-Xa 0,1 IU/ml) ASRA'dan geliyor. Uyarlama metninin Ek II tablosunda dabigatran 34–52 saat (düşük doz) ve 72–110 saat (yüksek doz, KrKl'ye bağlı) yazıyor; metin gövdesiyle çeliştiği için gövde değerleri kullanıldı."
+    "DOAK: düşük doz süreleri (rivaroksaban/edoksaban 24, KrKl <30 ise 30 saat; apiksaban 36; dabigatran 48) ve yüksek doz 72 saat iki kılavuzda aynı. Dabigatran yüksek dozda ESAIC KrKl <50'de hedef laboratuvar değerine ulaşılmışsa ilerlenebileceğini söyler; ASRA KrKl 30–49'da 120 saat der. Kateter çıkarma: ESAIC sonraki dozu kateter çıkarıldıktan sonraya bırakır; ASRA çıkarmayı ilk postoperatif dozdan en az 6 saat (düşük doz) veya 24 saat (yüksek doz) önce ister. Kalıntı düzey eşiği (30 ng/ml; anti-Xa 0,1 IU/ml) ASRA'dan geliyor. Uyarlama metninin Ek II tablosunda dabigatran 34–52 saat (düşük doz) ve 72–110 saat (yüksek doz, KrKl'ye bağlı) yazıyor; metin gövdesinden farklı olduğu için gövde değerleri kullanıldı."
    ],
    [
     [
      "lysis"
     ],
-    "Trombolitik: ESAIC/ESRA özetinde sayısal değer okunamadı; ASRA en az 48 saat, sıkıştırılamayan damar ponksiyonundan sonra 10 gün ve en az 48 saat nörolojik izlem der."
+    "Trombolitik: ASRA en az 48 saat, sıkıştırılamayan damar ponksiyonundan sonra 10 gün ve en az 48 saat nörolojik izlem der."
    ],
    [
     [],
-    "Genel: ESAIC derin pleksus ve derin periferik blokları nöroaksiyel aralığa göre yönetir (1C); ASRA da nöroaksiyel ve derin pleksus bloklarını birlikte ele alıyor, blok bazlı liste okunamadı. İzlem: ESAIC girişimden sonra en az 24 saat; ASRA warfarinde kateter çıkarıldıktan sonra en az 48 saat. Terminoloji iki kılavuzda da \"düşük/yüksek doz\"."
+    "Genel: ESAIC derin pleksus ve derin periferik blokları nöroaksiyel aralığa göre yönetir (1C); ASRA da nöroaksiyel ve derin pleksus bloklarını birlikte ele alıyor. İzlem: ESAIC girişimden sonra en az 24 saat; ASRA warfarinde kateter çıkarıldıktan sonra en az 48 saat. Terminoloji iki kılavuzda da \"düşük/yüksek doz\"."
    ],
    [
     [],

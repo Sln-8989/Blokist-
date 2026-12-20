@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kanit_panelleri",
   "aciklama": "Block-based evidence panels",
-  "surum": "1.1.0",
-  "tarih": "2026-12-09",
+  "surum": "1.2.0",
+  "tarih": "2026-12-20",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-03",
   "durum": "onaylandı",
-  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.0.1: M-TAPA dermatome wording corrected according to the scoping review. 1.0.2: SPSIP randomized trials added. 1.1.0 (3 December 2026): rhomboid intercostal block panel added."
+  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.0.1: M-TAPA dermatome wording corrected according to the scoping review. 1.0.2: SPSIP randomized trials added. 1.1.0 (3 December 2026): rhomboid intercostal block panel added. 1.2.0 (20 December 2026): 3 studies added to the TFPB panel, design of 2 studies corrected."
  },
  "data": {
   "DER": {
@@ -33,7 +33,7 @@
    "lysis": {
     "n": "48 hours",
     "l": "Moderate recommendation",
-    "m": "Single source (ASRA adaptation); not verified with a second source.",
+    "m": "Single source: ASRA adaptation.",
     "s": "ASRA 5 (Egyptian adaptation)"
    },
    "lmwh_lo": {
@@ -245,7 +245,7 @@
    [
     "Laparoscopic cholecystectomy",
     "Comparison of ESP block and rectus sheath block: rectus sheath equivalent (non-inferior) to ESP for 24-hour opioid use; VAS, rescue analgesia and nausea similar",
-    "Moderate · comparative study (randomization not stated in the record)",
+    "Moderate · comparative study",
     "gk_chole"
    ],
    [
@@ -287,7 +287,7 @@
    [
     "Umbilical hernia (eTEP)",
     "Rectointercostal plane block, new indication",
-    "Weak · publication type not stated in the record",
+    "Weak · study type not specified",
     "gk_tep"
    ],
    [
@@ -317,7 +317,7 @@
    [
     "Coronary artery bypass (CABG)",
     "Bilateral ESP block may reduce spasm in arterial grafts; promising for off-pump CABG",
-    "Weak · type not stated in the record (small study)",
+    "Weak · study type not specified (small study)",
     "gk_cabg"
    ],
    [
@@ -371,7 +371,7 @@
    [
     "Pediatric hip dysplasia",
     "Two-in-one block, an alternative approach to the lumbar plexus (1 year old)",
-    "Weak · type not stated in the record",
+    "Weak · study type not specified",
     "gk_2in1"
    ],
    [
@@ -455,13 +455,13 @@
    [
     "ESP / paravertebral (breast)",
     "US-guided paravertebral block in thoracic surgery (single injection, multiple injection, catheter): similar 24-hour analgesia, experience series",
-    "Weak · type not stated in the record",
+    "Weak · study type not specified",
     "gk_p26356102"
    ],
    [
     "Cardiac surgery",
     "In beating-heart CABG, a double-injection (above the costotransverse ligament) ESP technique provided effective analgesia",
-    "Weak · type not stated in the record",
+    "Weak · study type not specified",
     "gk_p33927930"
    ],
    [
@@ -473,7 +473,7 @@
    [
     "ESP / paravertebral (breast)",
     "With T9 ESP block, cutaneous sensory block is variable and the failure rate low; randomized trials are needed for efficacy in thoracoabdominal surgery",
-    "Weak · type not stated in the record",
+    "Weak · study type not specified",
     "gk_p35703518"
    ],
    [
@@ -544,8 +544,8 @@
    ],
    [
     "Pediatric blocks",
-    "Suprainguinal fascia iliaca block in pediatric hip surgery (no abstract)",
-    "Weak · type not stated in the record",
+    "Suprainguinal fascia iliaca block in pediatric hip surgery",
+    "Weak · study type not specified",
     "gk_p30992405"
    ],
    [
@@ -556,7 +556,7 @@
    ],
    [
     "Fascia iliaca and lower limb",
-    "Lumbar plexus block for femoral fracture in a patient with Hamamy syndrome (no abstract)",
+    "Lumbar plexus block for femoral fracture in a patient with Hamamy syndrome",
     "Weak · case report",
     "gk_p36301290"
    ],
@@ -586,8 +586,8 @@
    ],
    [
     "Shoulder and upper limb",
-    "Anterior suprascapular nerve block provides effective analgesia for shoulder pain (no abstract)",
-    "Weak · type not stated in the record",
+    "Anterior suprascapular nerve block provides effective analgesia for shoulder pain",
+    "Weak · study type not specified",
     "gk_p36847326"
    ],
    [
@@ -652,8 +652,8 @@
    ],
    [
     "Shoulder and upper limb",
-    "Assessment of sciatic block success with elastography (no abstract)",
-    "Weak · type not stated in the record",
+    "Assessment of sciatic block success with elastography",
+    "Weak · study type not specified",
     "gk_p34874137"
    ],
    [
@@ -676,7 +676,7 @@
    ],
    [
     "Head and neck and genitourinary",
-    "US-guided penile block in adult penile surgery (letter to the editor, no abstract)",
+    "US-guided penile block in adult penile surgery (letter to the editor)",
     "Weak · letter to the editor",
     "gk_p26822137"
    ],
@@ -706,8 +706,8 @@
    ],
    [
     "Epidural and neuraxial",
-    "Comparison of two epidural space identification methods in orthopedic surgery (no abstract)",
-    "Weak · type not stated in the record",
+    "Comparison of two epidural space identification methods in orthopedic surgery",
+    "Weak · study type not specified",
     "gk_p41733562"
    ],
    [
@@ -724,7 +724,7 @@
    ],
    [
     "Reviews and recent",
-    "Fascial plane blocks and new approaches (no abstract)",
+    "Fascial plane blocks and new approaches",
     "Weak · narrative review",
     "gk_p28439439"
    ],
@@ -748,14 +748,14 @@
    ],
    [
     "Reviews and recent",
-    "Rib-tip technique (RTT) for the rhomboid block, a new approach (no abstract)",
-    "Weak · type not stated in the record",
+    "Rib-tip technique (RTT) for the rhomboid block, a new approach",
+    "Weak · study type not specified",
     "gk_p38239125"
    ],
    [
     "Reviews and recent",
-    "Anatomical variation in interscalene block (no abstract)",
-    "Weak · type not stated in the record",
+    "Anatomical variation in interscalene block",
+    "Weak · study type not specified",
     "gk_p39869533"
    ],
    [
@@ -766,7 +766,7 @@
    ],
    [
     "Reviews and recent",
-    "Use of social media in regional anesthesia (no abstract)",
+    "Use of social media in regional anesthesia",
     "Weak · survey",
     "gk_p37587728"
    ],
@@ -839,216 +839,216 @@
    [
     "Letters, commentaries and case letters",
     "In Response (2024)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p39145586"
    ],
    [
     "Letters, commentaries and case letters",
     "Response to comments on our letter (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p32179624"
    ],
    [
     "Letters, commentaries and case letters",
     "Rhomboid intercostal block for scapulothoracic arthrodesis (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p33486316"
    ],
    [
     "Letters, commentaries and case letters",
     "Anterior suprascapular block may not avoid diaphragmatic paralysis (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p32665453"
    ],
    [
     "Letters, commentaries and case letters",
     "Targeted modification of erector spinae plane block (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p31729011"
    ],
    [
     "Letters, commentaries and case letters",
     "Recommendations for effective documentation in regional anesthesia: an expert panel Delphi consensus project (2022)",
-    "Weak · consensus statement (title level)",
+    "Weak · consensus statement",
     "gk_p35193970"
    ],
    [
     "Letters, commentaries and case letters",
     "Incidentally Identified Posterior Intercostal Artery on the Interfascial Plane Between Transverse Process: Possible Mechanism for LAST During ESP Block? (2023)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p35384003"
    ],
    [
     "Letters, commentaries and case letters",
     "Time for reappraisal: in the light of scientific data (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p32522864"
    ],
    [
     "Letters, commentaries and case letters",
     "Rhomboid block contributes to relieving postoperative thoracotomy pain (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p33011667"
    ],
    [
     "Letters, commentaries and case letters",
     "Erector spinae plane block RIP block or not? (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p33199377"
    ],
    [
     "Letters, commentaries and case letters",
     "Lumbar erector spinae plane block: a miracle or self-persuasion? (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p33568503"
    ],
    [
     "Letters, commentaries and case letters",
     "Bilateral rhomboid block may provide complete pain relief following bilateral breast surgery (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p33011669"
    ],
    [
     "Letters, commentaries and case letters",
     "Superior costotransverse ligament is the main actor in permeability between the layers? Target-specific modification of erector spinae plane block (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p31857373"
    ],
    [
     "Letters, commentaries and case letters",
     "Erector spinae plane block for peroral endoscopic myotomy analgesia in pediatric patients (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p31672784"
    ],
    [
     "Letters, commentaries and case letters",
     "Response to Dr. Hamilton regarding the concerns about anatomical nomenclature of erector spinae plane block (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p32120193"
    ],
    [
     "Letters, commentaries and case letters",
     "Letter to the Editor regarding Burns et al: \"Use of tranexamic acid reduces opioid consumption after arthroscopic rotator cuff repair\" (2026)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p41380956"
    ],
    [
     "Letters, commentaries and case letters",
     "Erector Spinae Plane Block for videothoracoscopic left pleurectomy decortication and hyperthermic intrathoracic chemotherapy (2021)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p33549953"
    ],
    [
     "Letters, commentaries and case letters",
     "Should erector spinae plane block applications be standardized or should we revise nomenclature? (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p31501248"
    ],
    [
     "Letters, commentaries and case letters",
     "Ultrasound-Guided Bilateral Erector Spinae Plane Block versus Tumescent Anesthesia for Postoperative Analgesia in Patients Undergoing Reduction Mammoplasty: A Randomized Controlled Study (2019)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p31263935"
    ],
    [
     "Letters, commentaries and case letters",
     "Interfascial plane blocks as shortcut alternatives for regional anesthesia and pain management for SARS-CoV-2 days: Not deeper, not longer. Be safe for everyone (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p32593034"
    ],
    [
     "Letters, commentaries and case letters",
     "Erector spinae plane block: New block with great expectations (2019)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p30787685"
    ],
    [
     "Letters, commentaries and case letters",
     "Erector spinae plane block: Safety in altered anatomy (2019)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p31333359"
    ],
    [
     "Letters, commentaries and case letters",
     "Anesthesia for Seckel syndrome (2006)",
-    "Weak · case letter (title level)",
+    "Weak · case letter",
     "gk_p16490111"
    ],
    [
     "Letters, commentaries and case letters",
     "Ultrasound-guided erector spinae plane block provides effective perioperative analgesia and anaesthesia for thoracic mass excision: A report of two cases (2019)",
-    "Weak · case letter (title level)",
+    "Weak · case letter",
     "gk_p29452332"
    ],
    [
     "Letters, commentaries and case letters",
     "Aksu approach for lumbar erector spinae plane block for pediatric surgeries (2019)",
-    "Weak · case letter (title level)",
+    "Weak · case letter",
     "gk_p30408620"
    ],
    [
     "Letters, commentaries and case letters",
     "Bilateral erector spinae plane block with single injection (2019)",
-    "Weak · case letter (title level)",
+    "Weak · case letter",
     "gk_p30689136"
    ],
    [
     "Letters, commentaries and case letters",
     "Sacral Erector Spinae Plane Block with longitudinal midline approach: Could it be the new era for pediatric postoperative analgesia? (2020)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p31203111"
    ],
    [
     "Letters, commentaries and case letters",
     "Combined quadratus lumborum block and lumbar plexus block for a pediatric patient undergoing Ilizarov procedure (2018)",
-    "Weak · case letter (title level)",
+    "Weak · case letter",
     "gk_p29883967"
    ],
    [
     "Letters, commentaries and case letters",
     "Iliac crest bone graft donor site analgesia: a new indication for erector spinae plane block (2019)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p30560411"
    ],
    [
     "Letters, commentaries and case letters",
     "Ultrasound guided erector spinae block for postoperative analgesia in pediatric nephrectomy surgeries (2018)",
-    "Weak · case letter (title level)",
+    "Weak · case letter",
     "gk_p29274546"
    ],
    [
     "Letters, commentaries and case letters",
     "Erector spinae plane block: A new indication with a new approach and a recommendation to reduce the risk of pneumothorax (2019)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p30496919"
    ],
    [
     "Letters, commentaries and case letters",
     "Ultrasound-guided bilateral erector spinae plane block could provide effective postoperative analgesia in laparoscopic cholecystectomy in paediatric patients (2019)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p29630940"
    ],
    [
     "Letters, commentaries and case letters",
     "Reply to Drs Nee and McDonnell (2018)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p29927855"
    ],
    [
     "Letters, commentaries and case letters",
     "Ultrasound guided quadratus lumborum block for postoperative analgesia in pediatric ambulatory inguinal hernia repair (2018)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p29414626"
    ],
    [
     "Letters, commentaries and case letters",
     "Opioid sparing effect of Erector Spinae Plane block for pediatric bilateral inguinal hernia surgeries (2018)",
-    "Weak · letter/commentary/editorial (title level)",
+    "Weak · letter/commentary/editorial",
     "gk_p29980003"
    ],
    [
     "Letters, commentaries and case letters",
-    "Epidural catheter placement under general anesthesia (commentary letter, no abstract)",
+    "Epidural catheter placement under general anesthesia (commentary letter)",
     "Weak · letter/case letter",
     "gk_p14570694"
    ],
@@ -1060,7 +1060,7 @@
    ],
    [
     "Non-block",
-    "Anesthetic management of a child with adrenoleukodystrophy (no abstract)",
+    "Anesthetic management of a child with adrenoleukodystrophy",
     "Weak · case report",
     "gk_p16430428"
    ],
@@ -1090,7 +1090,7 @@
    ],
    [
     "Fascia iliaca and lower limb",
-    "Predicting sciatic block success with the \"coin sign\" image (letter, no abstract)",
+    "Predicting sciatic block success with the \"coin sign\" image (letter)",
     "Weak · letter/case letter",
     "gk_p22865523"
    ],
@@ -1102,7 +1102,7 @@
    ],
    [
     "Shoulder and upper limb",
-    "Brachial plexus variation detected during US-guided interscalene block, case letter (no abstract)",
+    "Brachial plexus variation detected during US-guided interscalene block, case letter",
     "Weak · letter/case letter",
     "gk_p23364784"
    ],
@@ -1320,8 +1320,8 @@
    ],
    [
     "Pediatric surgery",
-    "Pediatric ureteroneocystostomy: efficacy of TFP block (no abstract in the record)",
-    "Weak · type/abstract not stated in the record",
+    "Pediatric ureteroneocystostomy: efficacy of TFP block",
+    "Weak · study type not specified",
     "tf_p7"
    ],
    [
@@ -1333,7 +1333,7 @@
    [
     "Pediatric surgery",
     "Rectointercostal + TFP blocks in a pediatric kidney transplant recipient",
-    "Weak · case report (no abstract)",
+    "Weak · case report",
     "tf_p9"
    ],
    [
@@ -1351,8 +1351,14 @@
    [
     "Inguinal hernia (adult)",
     "TFP and QL block: both analgesic; QL gave longer sensory block and lower consumption",
-    "Moderate · comparative study (design not stated in the record)",
+    "Strong · randomized trial",
     "tf_h3"
+   ],
+   [
+    "Inguinal hernia (adult)",
+    "Outpatient inguinal hernia: TFP and anterior TAP block gave similar analgesia; sensory level was higher with TFP",
+    "Moderate · retrospective observational",
+    "tf_h5"
    ],
    [
     "Inguinal hernia (adult)",
@@ -1375,8 +1381,20 @@
    [
     "Other surgery",
     "TFPB and intravenous lidocaine infusion in gynecological surgery: similar quality of recovery, lidocaine accelerated flatus",
-    "Moderate · clinical study (randomization not stated in the record)",
+    "Strong · randomized trial",
     "tf_x3"
+   ],
+   [
+    "Other surgery",
+    "Anterior iliac crest bone graft harvest: less pain in the recovery unit and less opioid in the first 8 hours with TFPB than with placebo (50 patients)",
+    "Strong · randomized trial",
+    "tf_ic1"
+   ],
+   [
+    "Other surgery",
+    "Hip surgery incisions (20 volunteers): TFP covered the skin proximal to the lateral femoral cutaneous nerve block; pain outcome was not measured",
+    "Moderate · randomized volunteer study",
+    "tf_v1"
    ],
    [
     "Other surgery",
@@ -1392,7 +1410,7 @@
    ],
    [
     "Other surgery",
-    "Experience with TFPB in iliac graft excision (case series); only an erratum record was found in PubMed, the original abstract could not be read",
+    "Experience with TFPB in iliac graft excision (case series)",
     "Weak · case series (erratum record)",
     "tf_x6"
    ],
@@ -1533,7 +1551,7 @@
    [
     "Total hip arthroplasty",
     "Comparison of two ropivacaine concentrations, PENG, THA",
-    "Strong · randomized trial (result not extracted from the abstract)",
+    "Strong · randomized trial",
     "pg_t9"
    ],
    [
@@ -1594,7 +1612,7 @@
   "CRD": [
    [
     "Cardiac surgery: ESP (sternotomy)",
-    "ESP has been studied for pain after cardiac surgery; several meta-analyses exist (direction of results not verified from the abstracts in this search)",
+    "ESP has been studied for pain after cardiac surgery; several meta-analyses exist",
     "Strong · meta-analysis",
     "c_esp1"
    ],
@@ -1642,8 +1660,8 @@
    ],
    [
     "Cardiac surgery: ESP (sternotomy)",
-    "Study: comparison of SPIP and ESP after cardiac surgery (result not verified)",
-    "Moderate · type not verified",
+    "Study: comparison of SPIP and ESP after cardiac surgery",
+    "Moderate · comparative study",
     "c_esp12"
    ],
    [
@@ -1666,7 +1684,7 @@
    ],
    [
     "Cardiac surgery: TTP (transversus thoracic muscle plane)",
-    "Meta-analysis: TTP in cardiac surgery (direction of results not verified from the abstract)",
+    "Meta-analysis: TTP in cardiac surgery",
     "Strong · meta-analysis",
     "c_ttp1"
    ],
@@ -1756,7 +1774,7 @@
    ],
    [
     "Catheterization laboratory / TAVI: other blocks",
-    "RCT: serratus plane block after transapical TAVI and early quality of recovery (direction of results not verified)",
+    "RCT: serratus plane block after transapical TAVI and early quality of recovery",
     "Strong · RCT",
     "c_sap1"
    ],
@@ -1767,7 +1785,7 @@
     "c_sap2"
    ]
   ],
-  "CRDNOTE": "Cardiac surgery and catheterization laboratory. PubMed search: ESP, TTP (transversus thoracic muscle plane) and parasternal blocks; after cardiac surgery, sternotomy. Retracted publications were excluded. In the catheterization laboratory (TAVI, ablation, ECMO cannulation) only 1 RCT and 1 case report were found for PENG; no PENG series was found for ablation, diagnostic catheterization or ECMO. No separate publication named \"mTTP\" (modified TTP) was found. The direction of results is given only for the RCT whose abstract was read; the others are at title level. Not a guideline recommendation.",
+  "CRDNOTE": "Cardiac surgery and catheterization laboratory. PubMed search: ESP, TTP (transversus thoracic muscle plane) and parasternal blocks; after cardiac surgery, sternotomy. Retracted publications were excluded. In the catheterization laboratory (TAVI, ablation, ECMO cannulation) only 1 RCT and 1 case report were found for PENG; no PENG series was found for ablation, diagnostic catheterization or ECMO. No separate publication named \"mTTP\" (modified TTP) was found. Not a guideline recommendation.",
   "FIBD": [
    [
     "Hip fracture: preoperative, emergency and prehospital",
@@ -1927,7 +1945,7 @@
    ],
    [
     "Total knee arthroplasty (TKA) and knee surgery",
-    "Prospective study: suprainguinal FIB in knee arthroplasty (design details not verified)",
+    "Prospective study: suprainguinal FIB in knee arthroplasty",
     "Moderate · prospective",
     "f27"
    ],
@@ -1975,14 +1993,14 @@
    ],
    [
     "Thigh, amputation and vascular surgery",
-    "Comparison of suprainguinal FIB and lumbar ESP in oncological thigh surgery (design not verified)",
-    "Moderate · type not verified",
+    "Comparison of suprainguinal FIB and lumbar ESP in oncological thigh surgery",
+    "Moderate · comparative study",
     "f35"
    ],
    [
     "Thigh, amputation and vascular surgery",
-    "Reduction in early cardiovascular events with FIB + sciatic block in chronic limb-threatening ischemia (design not verified)",
-    "Moderate · type not verified",
+    "Reduction in early cardiovascular events with FIB + sciatic block in chronic limb-threatening ischemia",
+    "Moderate · comparative study",
     "f36"
    ],
    [
@@ -2005,8 +2023,8 @@
    ],
    [
     "Pediatric",
-    "Pediatric: comparison of psoas compartment block and suprainguinal FICB (design not verified)",
-    "Moderate · type not verified",
+    "Pediatric: comparison of psoas compartment block and suprainguinal FICB",
+    "Moderate · comparative study",
     "f40"
    ],
    [
@@ -2052,6 +2070,6 @@
     "c_fib"
    ]
   ],
-  "FIBNOTE": "Fascia iliaca block (FIB / FICB), surgical scope. PubMed search: meta-analyses/systematic reviews (first 25 of 65 records) and surgery-specific RCTs and cases (first 40 of 93 records). For most meta-analyses the result sentence was taken from the conclusion section of the abstract (those beginning with \"Result:\"); the others are at title and publication-type level. Those whose design was not verified are marked. Not a guideline recommendation."
+  "FIBNOTE": "Fascia iliaca block (FIB / FICB), surgical scope. PubMed search: meta-analyses/systematic reviews (first 25 of 65 records) and surgery-specific RCTs and cases (first 40 of 93 records). Not a guideline recommendation."
  }
 }

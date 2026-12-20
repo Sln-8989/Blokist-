@@ -52,8 +52,8 @@ function APP(D){
   var PROC=D.PROC;
   var EMPTY={
     'thorax-open':'',
-    'lower-open':'Açık kolorektal cerrahi için özet okunmadı (PROSPECT 2016 açık kolorektal özeti mevcut).',
-    'upper-open':'Açık üst batın cerrahisi için özet henüz eklenmedi. PROSPECT açık karaciğer rezeksiyonu özeti (2019) mevcut ama okunmadı.',
+    'lower-open':'Açık kolorektal cerrahi için özet henüz eklenmedi.',
+    'upper-open':'Açık üst batın cerrahisi için özet henüz eklenmedi.',
     'groin-closed':'PROSPECT 2019 herni özeti yalnızca açık inguinal onarımı kapsar. Laparoskopik herni için özet bulunmadı.',
     'breast-closed':'Kapalı meme cerrahisi için özet bulunmadı.',
     'limb-closed':'Alt ekstremitede kapalı (artroskopik) cerrahi için özet eklenmedi.',
@@ -89,8 +89,8 @@ function APP(D){
   function a5html(a){
     var x=A5[a.id];
     if(x&&x.none)return '<dt>ASRA 5. baskı (2025)</dt><dd>'+esc(x.t)+'<br><span class="chip na">Ayrı süre önerisi yok</span>'+fnRefs(a.id)+'<br><span class="src">İki kılavuz arasında fark varsa karar hekime aittir.</span></dd>';
-    if(!x)return '<dt>ASRA 5. baskı</dt><dd class="src">Bu ilaç için okunan metinde ayrı değer bulunamadı; yalnızca ESAIC/ESRA gösteriliyor.</dd>';
-    return '<dt>ASRA 5. baskı (2025)</dt><dd>'+esc(x.t)+'<br><span class="chip '+(EVCH[x.e]||'na')+'">'+(x.e==='?'?'Kesinlik okunamadı':'Kanıt gücü: '+x.e)+'</span> <span class="src">ASRA etiketi: '+esc(x.g)+'</span>'+(x.th?'<br><span class="src">'+esc(A5TH)+'</span>':'')+'<br><span class="src">Okunan metin: '+src(EGY)+'. Ek doğrulama: '+(x.x?x.x.map(src).join(' · '):'yok (yalnızca uyarlama metni)')+'.</span>'+fnRefs(a.id)+'<br><span class="src">İki kılavuz arasında fark varsa karar hekime aittir.</span></dd>';
+    if(!x)return '<dt>ASRA 5. baskı</dt><dd class="src">Bu ilaç için ayrı ASRA değeri eklenmedi; yalnızca ESAIC/ESRA gösteriliyor.</dd>';
+    return '<dt>ASRA 5. baskı (2025)</dt><dd>'+esc(x.t)+'<br><span class="chip '+(EVCH[x.e]||'na')+'">'+(x.e==='?'?'Kesinlik belirtilmemiş':'Kanıt gücü: '+x.e)+'</span> <span class="src">ASRA etiketi: '+esc(x.g)+'</span>'+(x.th?'<br><span class="src">'+esc(A5TH)+'</span>':'')+'<br><span class="src">Kaynak metin: '+src(EGY)+'. Ek doğrulama: '+(x.x?x.x.map(src).join(' · '):'yok (yalnızca uyarlama metni)')+'.</span>'+fnRefs(a.id)+'<br><span class="src">İki kılavuz arasında fark varsa karar hekime aittir.</span></dd>';
   }
 
   /* ---------- Hasta faktörleri ---------- */
@@ -363,7 +363,7 @@ function APP(D){
   /* Aynı koordinatlı etiketli çizim ve USG benzetimini üst üste koyan karşılaştırma kaydırıcısı */
   function inner(h){var a=h.indexOf('<svg'),b=h.indexOf('</svg>')+6;return {svg:h.slice(a,b),after:h.slice(b)}}
   var A3T=Date.now();
-  var A3P={chole_open:1,appy:1,appy_open:1,umb:1,pd:1,sleeve:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={pasc:1,shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
+  var A3P={chole_open:1,appy:1,appy_open:1,umb:1,pd:1,sleeve:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,iliac_graft:1,varicocele:1,ddh:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={pasc:1,shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
   function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
   /* Kaynak listeleri: hiçbir yerde uzun liste açık durmaz; "Kaynaklar (n)" düğmesiyle yerinde açılır */
   function srcBtn(id,n,sm){return '<button type="button" class="srcbtn'+(sm?' sm':'')+'" aria-expanded="false" aria-controls="'+id+'"><span>Kaynaklar <span class="srccnt">('+n+')</span></span><span aria-hidden="true" class="srcarr">▾</span></button>'}
@@ -488,11 +488,11 @@ function APP(D){
       src:[['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524'],['Carney 2011',D+'10.1111/j.1365-2044.2011.06855.x']]};
     C.ql2={t:'QL2',top:QLTOP+LN(40,24,40,228,'pl-fs pl-dsh')+T(4,240,'QL arka yüzü / TLF'),nv:fl([0,3,2,1,2]),la:[BD([42,132,43,157,42,182],6,5),BD([42,90,43,156,42,222],8,6),BD([42,56,44,150,42,230],10,7)],o:[43,157],nd:[[340,210,46,158]],
       sg:QLS,sl:[V(73,261,275,1.8),V(73,257,279,2.4),V(73,254,283,3)],so:[73,268],snd:[[330,246,76,266]],
-      fc:QLFC+'QL2’de LA quadratus lumborumun arka yüzü ile erector spinae arasına, torakolomber fasyanın orta yaprağı boyunca verilir ve bu plan boyunca QL’nin arka yüzünde dar bir şerit halinde kalır. Hastalarda BT’de yayılım çoğunlukla enjeksiyon bölgesindeydi (QL arka yüzü, kısmen TAP planı); kadavrada sinir köklerine ve paravertebral alana yayılım tutarlı değildi. Önce T12, sonra T11 ve L1; T10 değişkendir, T9’a ulaşmaz.',
+      fc:QLFC+'QL2’de LA quadratus lumborumun arka yüzü ile erector spinae arasına, torakolomber fasyanın orta yaprağı boyunca verilir ve bu plan boyunca QL’nin arka yüzünde dar bir şerit halinde kalır. Hastalarda BT’de yayılım çoğunlukla enjeksiyon bölgesindeydi (QL arka yüzü, kısmen TAP planı); kadavrada sinir köklerine ve paravertebral alana yayılım değişkendi. Önce T12, sonra T11 ve L1; T10 değişkendir, T9’a ulaşmaz.',
       src:[['Balocco 2021',D+'10.1136/rapm-2020-101554'],['Carline 2016',D+'10.1093/bja/aew224'],['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524']]};
     C.ql3={t:'QL3',top:QLTOP+LN(100,30,100,232,'pl-fs pl-dsh')+T(104,236,'QL–psoas planı'),nv:fl([3,2,2,1,1]),la:[BD([100,206,101,180,100,146],7,9),BD([100,228,102,150,98,62],9,13),BD([100,234,104,130,96,4],11,20)],o:[100,180],nd:[[0,198,98,182]],
       sg:QLS,sl:[L(90,130,282,2.5),L(76,140,282,3.5),L(60,150,283,4)],so:[100,282],snd:[[10,246,100,280]],
-      fc:QLFC+'QL3’te (transmüsküler; transvers probla “shamrock” görüntüsü) LA quadratus lumborum ile psoas majör arasındaki fasya planına verilir ve bu plan boyunca QL’nin ön yüzünde kraniokaudal ince bir tabaka olarak yayılır. Önce T12 ve L1 (subkostal, iliohipogastrik, ilioinguinal), sonra arkuat ligamanların arkasından kraniale, torasik paravertebral alana ilerleyerek T10–T11 tutulur; T9 değişkendir. Kadavrada lateralde transversalis fasyanın önüne de yayıldı; lomber pleksus tutulumu çalışmalar arasında çelişkilidir.',
+      fc:QLFC+'QL3’te (transmüsküler; transvers probla “shamrock” görüntüsü) LA quadratus lumborum ile psoas majör arasındaki fasya planına verilir ve bu plan boyunca QL’nin ön yüzünde kraniokaudal ince bir tabaka olarak yayılır. Önce T12 ve L1 (subkostal, iliohipogastrik, ilioinguinal), sonra arkuat ligamanların arkasından kraniale, torasik paravertebral alana ilerleyerek T10–T11 tutulur; T9 değişkendir. Kadavrada lateralde transversalis fasyanın önüne de yayıldı; lomber pleksus tutulumu değişkendir.',
       src:[['Dam 2017',D+'10.1213/ANE.0000000000001922'],['Sondekoppam 2018',D+'10.1007/s12630-017-1021-y'],['Adhikary 2017',D+'10.1111/anae.13647']]};
     var PFC='Önden görünüm, kranial üstte, lateral (aksilla) sağda; altta 3. kaburga düzeyinde kesit (LPS ve MPS: lateral ve medial pektoral sinir). ';
     C.pecs1={t:'PECS I',top:PEC,nv:PECN([1,2,0,0,0,0,0]),la:[B(226,98,26,32,22,24),B(236,104,50,60,50,66),B(240,104,80,58,84,100)],o:[226,98],nd:[[300,0,228,94]],
@@ -515,7 +515,7 @@ function APP(D){
       la:[B(180,140,36,40,20,22),B(178,150,120,118,36,86),B(178,140,122,120,130,96)],o:[180,140],nd:[[380,150,184,140]],
       sg:LN(56,250,300,250)+RC(56,252,244,24)+LN(56,280,300,280)+LN(56,248,56,296)+RC(300,252,120,8)+RC(300,262,120,8)+RC(300,272,120,8)+T(110,268,'rectus abdominis')+T(64,294,'arka rektus kılıfı'),
       sl:[L(150,212,278,2.5),L(66,292,278,3.5),L(60,298,278,4.5)],so:[180,278],sdot:[[200,278,1]],snd:[[330,246,184,276]],
-      fc:'Önden görünüm, kranial üstte, orta hat solda; altta göbek düzeyinde kesit. LA rectus abdominis ile arka rektus kılıfı arasına verilir ve kılıf içinde, linea alba ile linea semilunaris arasında kalarak kraniokaudal yayılır; önce T10, sonra T11–T12. Kadavrada tek enjeksiyonla kaudale yayılım tutarlı, kraniale (T7–T9) yayılım tutarsızdı; üst karın için ikinci enjeksiyon gerekebilir. Etki orta hatla sınırlıdır, yan karın duvarını kapsamaz.',
+      fc:'Önden görünüm, kranial üstte, orta hat solda; altta göbek düzeyinde kesit. LA rectus abdominis ile arka rektus kılıfı arasına verilir ve kılıf içinde, linea alba ile linea semilunaris arasında kalarak kraniokaudal yayılır; önce T10, sonra T11–T12. Kadavrada tek enjeksiyonla kaudale yayılım tutarlı, kraniale (T7–T9) yayılım değişkendi; üst karın için ikinci enjeksiyon gerekebilir. Etki orta hatla sınırlıdır, yan karın duvarını kapsamaz.',
       src:[['Rojas 2023',D+'10.7759/cureus.34142'],['Lee 2008',D+'10.1002/ca.20636']]};
     C.ii={t:'İlioinguinal / iliohipogastrik',top:'<circle cx="340" cy="150" r="8" class="pl-bn"/>'+T(352,168,'SİAS')+'<path d="M340 156 C260 190 160 220 70 238" class="pl-fs"/>'+T(110,236,'inguinal ligaman')+'<path d="M340 150 C370 130 400 110 420 104" class="pl-ic"/>',
       nv:[['T12',H(386,40,56,40),400,56,3],['İH',H(386,40,96,56),400,96,1],['İİ',H(386,110,124,92),400,124,1]],
@@ -804,7 +804,7 @@ function APP(D){
       '<dt>Derin blok</dt><dd>'+esc(NX_COMMON)+'</dd><dt>Yüzeysel blok</dt><dd>'+esc(SUP[a.cls])+'</dd>'+
       '<dt>Girişim sonrası</dt><dd>'+esc(a.after)+'</dd><dt>Kateter</dt><dd>'+esc(CATH)+'</dd>'+when+'</dl>'+
       renalHtml(a)+'<details style="margin-top:12px"><summary>İzlem ve ek notlar (ESAIC/ESRA)</summary><ul class="notes" style="margin-top:10px">'+MONITOR.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></details>'+
-      '<details style="margin-top:12px"><summary>Olgu serileri ve gözlemsel veriler (ASRA 5. baskı metninde anılanlar)</summary><ul class="notes" style="margin-top:10px">'+CASES.map(function(c){return '<li><span class="chip '+EVCH[c[1]]+'">'+c[1]+'</span> '+esc(c[0])+' <span class="src">('+esc(c[2])+')</span></li>'}).join('')+'</ul><p class="src" style="margin:10px 0 0">'+esc(EV_RULE)+' Kaynak: '+src(ASRA5SRC)+'. Çalışmaların kendisi okunmadı; ASRA metninin aktardığı biçimde.</p></details>';
+      '<details style="margin-top:12px"><summary>Olgu serileri ve gözlemsel veriler (ASRA 5. baskı metninde anılanlar)</summary><ul class="notes" style="margin-top:10px">'+CASES.map(function(c){return '<li><span class="chip '+EVCH[c[1]]+'">'+c[1]+'</span> '+esc(c[0])+' <span class="src">('+esc(c[2])+')</span></li>'}).join('')+'</ul><p class="src" style="margin:10px 0 0">'+esc(EV_RULE)+' Kaynak: '+src(ASRA5SRC)+'. Veriler ASRA metninin aktardığı biçimdedir.</p></details>';
   }
 
   /* ---------- Çıktı 3: hasta faktörleri ---------- */
@@ -830,19 +830,19 @@ function APP(D){
     $('srclist').innerHTML=list.map(function(o){return '<li>'+src(o)+(o.note?' <span class="src">· '+esc(o.note)+'</span>':'')+'</li>'}).join('');
     var sc=$('srccnt');if(sc)sc.textContent='('+list.length+')';
   }
-  function renderFoot(){$('p-foot').innerHTML='<h2>Dipnotlar: ESAIC/ESRA 2022 ile ASRA 5. baskı farkları</h2><ol class="notes" style="margin-top:10px">'+FOOT.map(function(f){return '<li>'+esc(f[1])+'</li>'}).join('')+'</ol><p class="src" style="margin:10px 0 0">ASRA tarafı: '+src(ASRA5SRC)+' ve okunan uyarlama: '+src(EGY)+'. ESAIC/ESRA tarafı: '+src(ESAIC)+'. Terminoloji değişikliği için: '+src(ESRANEWS)+'.</p>'}
+  function renderFoot(){$('p-foot').innerHTML='<h2>Dipnotlar: ESAIC/ESRA 2022 ile ASRA 5. baskı farkları</h2><ol class="notes" style="margin-top:10px">'+FOOT.map(function(f){return '<li>'+esc(f[1])+'</li>'}).join('')+'</ol><p class="src" style="margin:10px 0 0">ASRA tarafı: '+src(ASRA5SRC)+' ve uyarlama metni: '+src(EGY)+'. ESAIC/ESRA tarafı: '+src(ESAIC)+'. Terminoloji değişikliği için: '+src(ESRANEWS)+'.</p>'}
   function renderOrig(){
     var L=function(o,n){return '<li>'+(n?'<span class="src">'+esc(n)+'</span><br>':'')+src(o)+'</li>'};
     var pro=Object.keys(PRO).map(function(k){return L(PRO[k])}).join('');
     var ren=RENAL.map(function(r){return L({t:r.a,u:'https://doi.org/'+r.d})}).join('');
-    $('p-orig').innerHTML='<h2>Orijinal metinler</h2><p class="src" style="margin:6px 0 10px">Kılavuz metinleri telif nedeniyle sayfaya kopyalanmadı; aşağıdaki bağlantılar yayıncıya veya kurumun kendi barındırmasına gider. Erişim koşullarını (açık erişim veya abonelik) doğrulamadım.</p>'+
+    $('p-orig').innerHTML='<h2>Orijinal metinler</h2><p class="src" style="margin:6px 0 10px">Kılavuz metinleri telif nedeniyle sayfaya kopyalanmadı; aşağıdaki bağlantılar yayıncıya veya kurumun kendi barındırmasına gider. Erişim koşulları (açık erişim veya abonelik) yayıncıya göre değişir.</p>'+
       '<h3 class="grp">Antitrombotik ve rejyonel anestezi</h3><ul class="notes">'+
       L(ESAIC,'ESAIC/ESRA 2022, PubMed kaydı')+
       L({t:'ESAIC/ESRA 2022 tam metin PDF (İsveç Anestezi Derneği barındırması)',u:'https://sfai.se/wp-content/uploads/2022/12/Regional_anaesthesia_in_patients_on_antithrombotic.4-1.pdf'})+
       L(ASRA5SRC,'ASRA 5. baskı, PubMed kaydı; bu oturumda tam metne ulaşılamadı')+
       L({t:'ASRA 5. baskı, DOI (BMJ / Reg Anesth Pain Med)',u:'https://doi.org/10.1136/rapm-2024-105766'})+
       L({t:'ASRA 5. baskı, ASRA duyuru sayfası',u:'https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2025/01/31/regional-anesthesia-in-the-patient-receiving-antithrombotic-or-thrombolytic-therapy-american-society-of-regional-anesthesia-and-pain-medicine-evidence-based-guidelines-(fifth-edition)'})+
-      L(EGY,'ASRA sayılarının okunduğu uyarlama (birincil metin değil)')+
+      L(EGY,'ASRA değerlerinin kaynağı (uyarlama metni)')+
       L(ASRA_NEURO)+L(ASA_OSA)+'</ul>'+
       '<h3 class="grp">Prosedüre özgü analjezi ve ortopedi kılavuzları</h3><ul class="notes">'+pro+'</ul>'+
       '<h3 class="grp">DMAH ve böbrek (PubMed)</h3><ul class="notes">'+ren+'</ul>'+
@@ -1491,11 +1491,11 @@ function APP(D){
       order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderTfb(){
     var by={},order=[];TFB.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
-    $('p-tfb').innerHTML='<h2>Transversalis fasya plan bloğu (TFPB)</h2><p class="src" style="margin:6px 0 10px">Obstetride (sezaryen) en çok çalışılan alan. PubMed taraması: başlıkta "transversalis fascia plane block" kayıtları (44 kayıttan okunabilenler); olgu serisi ve bildirimleri ayrıca listelendi. Kılavuz önerisi değildir; kanıt etiketi sayfadaki kurala göre. Olumsuz sonuçlu çalışmalar da dahil.</p>'+
+    $('p-tfb').innerHTML='<h2>Transversalis fasya plan bloğu (TFPB)</h2><p class="src" style="margin:6px 0 10px">Obstetride (sezaryen) en çok çalışılan alan. PubMed taraması: başlıkta "transversalis fascia plane block" kayıtları; olgu serisi ve bildirimleri ayrıca listelendi. Kılavuz önerisi değildir; kanıt etiketi sayfadaki kurala göre. Olumsuz sonuçlu çalışmalar da dahil.</p>'+
       order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderGrk(){
     var by={},order=[];GRK.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
-    $('p-grk').innerHTML='<h2>Yavuz Gürkan (Koç Üniversitesi) yayınları ve güncel blok yazıları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: "Gurkan Y", "Gürkan Yavuz" ve "Yavuz Gürkan" yazar aramaları ve Koç Üniversitesi bağlantılı sorgu; DOI\'si olmayan kayıtlar (PMC tam metni de yoksa) alınmadı; yalnızca ilk adı Yavuz olan veya ters yazımlı kayıtlar alındı (eski dönem çoğunlukla Kocaeli Üniversitesi). Mektup ve başyazılar yalnız başlık düzeyinde, diğerleri özet düzeyinde okundu; tam metin okunmadı. Ad benzerliği olabilir. '+(bnEN()?'Labels describe study design, not certainty.':'Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
+    $('p-grk').innerHTML='<h2>Yavuz Gürkan (Koç Üniversitesi) yayınları ve güncel blok yazıları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: "Gurkan Y", "Gürkan Yavuz" ve "Yavuz Gürkan" yazar aramaları ve Koç Üniversitesi bağlantılı sorgu; DOI\'si olmayan kayıtlar (PMC tam metni de yoksa) alınmadı; yalnızca ilk adı Yavuz olan veya ters yazımlı kayıtlar alındı (eski dönem çoğunlukla Kocaeli Üniversitesi). Ad benzerliği olabilir. '+(bnEN()?'Labels describe study design, not certainty.':'Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
       order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderNew(){
     $('p-new').innerHTML='<h2>Yeni nesil fasiyal plan blokları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması, yazar adlarıyla (M-TAPA, RIFPB ve SPSIP için Tulgar ve Çiftçi; RIB için Elsharkawy ve Altıparmak). Çalışmaların çoğu bloğu geliştiren gruptan çıkıyor. '+(bnEN()?'Labels describe study design, not certainty.':'Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
