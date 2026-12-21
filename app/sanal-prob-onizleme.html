@@ -1,0 +1,8 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlokNavi · Sanal prob (deneme)</title>
+<style>html,body{margin:0;background:#0d161a}</style></head><body>
+<script>window.BN_LANG=/[?&]lang=en/.test(location.search)?'en':'tr';</script>
+<script type="module">
+import { open } from './sanal-prob.js';
+open('fnb').catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="color:#fff;padding:20px">Model yüklenemedi: '+String(e)+'</p>');});
+</script>
+</body></html>
