@@ -79,9 +79,13 @@ var BLOK = {
   icb: {
     pkg: 'ust', name: ['İnfraklaviküler blok', 'Infraclavicular block'],
     title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
-    up: [0, 0, 1], pn: [1, 0, 0], tgt: [-112, -88, 1320], tip3: [-112, -85.5, 1324], la3: { at: [-112, -88, 1320], r: [14, 9, 9] },
-    hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","trt","sa","sm","ssa","sca","scv"],
+    up: [0, 0, 1], upFixed: 1, skinAll: 1, pn: [0.874, 0.485, 0], tiltFix: 0, tgt: [-117, -93, 1320], tip3: [-117, -89, 1322], la3: { at: [-117, -89, 1320], r: [14, 9, 9] },
+    hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","trt","sa","sm","ssa","sca","scv","n:mcn","n:mn","n:un","n:rn"],
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'n:pc', anchors: [['axa', [499, 476]], ['n:pc', [499, 585]]],
+    /* kordlar arterin çevresinde (Sauter 2006; gerçek kare): LK kranial, MK kaudal-yüzeyel (arter-ven arası), PK arterin derininde */
+    rel: { art: 'axa', nv: { lc: [7, -0.5, 2.2], mc: [-5.5, -2, 2], pc: [0, 7.5, 2.2] }, ves: { axv: [-12, 2] } },
+    /* modelde pektoral kaslar arterin önüne düşmüyor (kol addüksiyonda, BodyParts3D duruşu): kesitte Sauter 2006 katmanı şematik */
+    bands: [{ id: 'pmj', of: ['pmj', 'pmk'], t: [3, 12], lx: -12 }, { id: 'pmin', of: ['pmin'], t: [14, 19], lx: -12 }],
     img: 'usg-icb.jpg', size: [656, 675], box: [0, 0, 656, 675], lab: [["m", 190, 90, "P. majör", "P. major"], ["m", 190, 255, "P. minör", "P. minor"], ["v", 499, 476, "AA", "AA"], ["v", 313, 517, "AV", "AV"], ["n", 596, 471, "LK", "LC"], ["n", 423, 443, "MK", "MC"], ["n", 499, 585, "PK", "PC"], ["o", 50, 655, "Kaudal", "Caudal"], ["o", 604, 655, "Kranial", "Cranial"]],
     needle: [[648, 330], [529, 531]], tip: [526, 536], la: {"cx": 495, "cy": 546, "rx": 95, "ry": 24, "rot": 0}, art: [[485, 477, 62], [307, 519, 80]],
     ev: [[0, 3000, ['İğne kranialden düzlem içi, pektoral kaslardan geçer.', 'The needle advances in plane from cranial through the pectoral muscles.']],
@@ -94,11 +98,19 @@ var BLOK = {
   axb: {
     pkg: 'ust', name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
-    up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -69.8, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
+    up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
     hide: ["r1","r2","sa","sm","scl","pleura","trt","ssp","isp","ssa","sca","scv","pmj","pmk","pmin"],
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:mn', anchors: [['bra', [343, 185]], ['n:mn', [328, 100]]],
+    /* arter çevresinde (Retzl 2001, Gili 2019; gerçek kare): M lateral-yüzeyel, U medial-yüzeyel, R posteromedial, MK lateralde korakobrakialiste; ven medial-yüzeyel */
+    rel: { art: 'bra', nv: { mn: [-1, -4.5, 1.8], un: [7, -3, 1.6], rn: [4.5, 1, 1.6], mcn: [-8, 6.5, 1.5] }, ves: { bas: [11, -4] } },
     img: 'usg-axb.jpg', size: [684, 540], box: [0, 0, 684, 540], lab: [["v", 343, 185, "AA", "AA"], ["n", 328, 100, "M", "M"], ["n", 474, 128, "U", "U"], ["n", 424, 200, "R", "R"], ["n", 196, 304, "MK", "MC"], ["m", 190, 78, "Biseps", "Biceps"], ["m", 82, 340, "KB", "CB"], ["o", 600, 168, "Konjoint tendon", "Conjoint tendon"], ["b", 150, 505, "Humerus", "Humerus"], ["o", 632, 522, "Medial", "Medial"], ["o", 42, 450, "Lateral", "Lateral"]],
     needle: [[0, 92], [182, 236]], tip: [186, 239], la: {"cx": 165, "cy": 262, "rx": 90, "ry": 20, "rot": 8}, art: [[342, 201, 32]],
+    /* ikinci enjeksiyon arterin derinine (saat 6): LA M, U, R'yi sarar (perivasküler; Bernucci 2012, NYSORA) */
+    tip2: [345, 246], la2: { cx: 372, cy: 226, rx: 78, ry: 30, rot: -8 },
+    ev: [[0, 3000, ['İğne lateralden düzlem içi ilerler; önce korakobrakialisteki MK hedeflenir.', 'The needle advances in plane from lateral; first target is the MC nerve in coracobrachialis.']],
+      [3000, 5200, ['1. MK sinirinin çevresine LA verilir.', '1. LA is injected around the musculocutaneous nerve.']],
+      [5200, 7800, ['2. İğne arterin derinine (saat 6) yönlendirilir.', '2. The needle is redirected deep to the artery (6 o\'clock).']],
+      [7800, 11000, ['3. LA arterin çevresinde M, U ve R\'yi sarar; arter ve ven lümenine girmez.', '3. LA surrounds M, U and R around the artery; it does not enter the artery or vein lumen.']]],
     refs: 'Gili 2019 Clin Anat 10.1002/ca.23225; NYSORA aksiller blok (kol uzun eksenine dik, in-plane)',
     src: ['Gerçek kare: Satapathy AR, Coventry DM. Anesthesiol Res Pract 2011;2011:173796, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Satapathy AR, Coventry DM. Anesthesiol Res Pract 2011;2011:173796, Figure 2. Needle and LA drawing are illustrative.']
   }
@@ -197,16 +209,16 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
 
 /* paketi blok çerçevesinde hazırla (gizli parçalar hiç kullanılmaz: deri, kesit ve 3B'de yok) */
 function prep(J, buf, B) {
-  var F = blockFrame(B, J), hide = B.hide || [], parts = [];
+  var F = blockFrame(B, J), hide = B.hide || [], parts = [], extra = [];
   J.parts.forEach(function (p) {
-    if (p.g === 'blk' || hide.indexOf(p.id) > -1) return;
+    if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll)) return;
     var q = new Int16Array(buf, p.vo, p.vc * 3), pos = new Float32Array(p.vc * 3), v = new THREE.Vector3();
     for (var k = 0; k < p.vc; k++) {
       v.set(J.lo[0] + ((q[k * 3] + 32767) / 65534) * J.span[0], J.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * J.span[1], J.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * J.span[2]);
       pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z);
     }
     var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
-    parts.push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: p.vc });
+    (hide.indexOf(p.id) > -1 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: p.vc });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
     : ((J.x && J.x.nerves) || []).map(function (n) { return [n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q); })]; });
@@ -219,21 +231,68 @@ function prep(J, buf, B) {
   if (B.tgt) X.tgt = toB(mm(B.tgt, J.c), F);
   if (B.tip3) X.tip = toB(mm(B.tip3, J.c), F);
   if (B.la3) X.la = { at: toB(mm(B.la3.at, J.c), F), r: B.la3.r.map(function (v) { return v / 1000; }) };
-  return { F: F, parts: parts, X: X };
+  return { F: F, parts: parts, X: X, skin: extra.length ? parts.concat(extra) : null };
 }
 
 /* paket + deri + uzman pozu. Deri normali hedefin üstünde "up"tan >12° saparsa çerçeve gerçek deri normaline göre bir kez yenilenir */
 function setup(J, buf) {
-  var B = S.B, P = prep(J, buf, B); S.F = P.F; S.parts = P.parts; S.X = P.X; S.side = Math.sign(J.c[0]) || -1;
+  var B = S.B, P = prep(J, buf, B); S.F = P.F; S.parts = P.parts; S.X = P.X; S.skinParts = P.skin; S.side = Math.sign(J.c[0]) || -1;
   buildSkin(null, null);
   if (!B.uzman && S.X.tgt && !B.upFixed) {
     var N = skinN(S.X.tgt.x, S.X.tgt.y), Nl = S.F.x.clone().multiplyScalar(N.x).addScaledVector(S.F.y, N.y).addScaledVector(S.F.z, N.z);
     if (N.z < Math.cos(12 * Math.PI / 180)) {
       B.up = Nl.toArray().map(function (v) { return +v.toFixed(3); }); B.upFixed = 1;
-      P = prep(J, buf, B); S.F = P.F; S.parts = P.parts; S.X = P.X; buildSkin(null, null);
+      P = prep(J, buf, B); S.F = P.F; S.parts = P.parts; S.X = P.X; S.skinParts = P.skin; buildSkin(null, null);
     }
   }
   if (!B.uzman) B.uzman = solveExpert();
+  if (B.rel) relocate(B.rel);
+}
+
+/* modeldeki kas bu bölgede yerinde değilse (ör. infraklaviküler pektoral kaslar) kesitte literatürdeki katman şeması çizilir.
+   Yalnız o kaslar kesitteyken: gerçek kesitleri çıkarılır, yerine düz bant eklenir (t mm, derinden yüzeye). */
+function bands(sec) {
+  var B = S.B.bands, ids = B.reduce(function (a, b) { return a.concat(b.of); }, []);
+  if (!sec.some(function (o) { return ids.indexOf(o.id) > -1; })) return;
+  for (var i = sec.length - 1; i >= 0; i--) if (ids.indexOf(sec[i].id) > -1) sec.splice(i, 1);
+  B.forEach(function (b) {
+    var t0 = b.t[0] / 1000, t1 = b.t[1] / 1000, L = [], n = 24;
+    for (var k = 0; k <= n; k++) { var x = -0.03 + 0.06 * k / n; L.push([x, t0 + 0.0008 * Math.sin(k * 1.3)]); }
+    for (k = n; k >= 0; k--) { x = -0.03 + 0.06 * k / n; L.push([x, t1 + 0.0008 * Math.cos(k * 1.1)]); }
+    sec.push({ id: b.id, kind: 'dm', loops: [L], c: [b.lx / 1000, (t0 + t1) / 2] });
+  });
+}
+
+/* paketteki sinir yolları şematiktir. B.rel: uzman kesitinde arter merkezine göre literatür/gerçek kare konumu (mm, s=yatay, t=derinlik).
+   Sinir arter boyunca ona paralel yeniden çizilir; damar (ör. ven) bütün olarak kaydırılır. */
+function relocate(R) {
+  var f = frame(S.B.uzman), art = S.parts.find(function (p) { return p.id === R.art; }); if (!art) return;
+  var bins = new Map(), v = new THREE.Vector3(), C0 = null;
+  for (var i = 0; i < art.n; i++) {
+    v.set(art.pos[i * 3], art.pos[i * 3 + 1], art.pos[i * 3 + 2]); var e = v.clone().sub(f.C).dot(f.E);
+    if (Math.abs(e) > 0.045) continue; var k = Math.round(e / 0.005), b = bins.get(k) || bins.set(k, [new THREE.Vector3(), 0]).get(k); b[0].add(v); b[1]++;
+  }
+  var cl = Array.from(bins.keys()).sort(function (a, b) { return a - b; }).map(function (k) { var b = bins.get(k); return b[0].multiplyScalar(1 / b[1]); });
+  if (cl.length < 2) return;
+  /* merkez çizgisinin kesitteki noktası */
+  var sec0 = section(f).find(function (o) { return o.id === R.art; }); if (!sec0) return;
+  C0 = f.C.clone().addScaledVector(f.L, sec0.c[0]).addScaledVector(f.D, sec0.c[1]);
+  var near = cl.reduce(function (a, q) { return a.distanceTo(C0) < q.distanceTo(C0) ? a : q; }), sh = C0.clone().sub(near);
+  cl = cl.map(function (q) { return q.clone().add(sh); });
+  Object.keys(R.nv || {}).forEach(function (id) {
+    var o = R.nv[id], d = f.L.clone().multiplyScalar(o[0] / 1000).addScaledVector(f.D, o[1] / 1000), r = (o[2] || 2) / 1000;
+    var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cl.map(function (q) { return q.clone().add(d); })), 48, r, 10, false);
+    S.parts = S.parts.filter(function (p) { return p.id !== 'n:' + id; });
+    S.parts.push({ id: 'n:' + id, kind: 'nv', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg });
+  });
+  Object.keys(R.ves || {}).forEach(function (id) {
+    var p = S.parts.find(function (q) { return q.id === id; }), o = R.ves[id]; if (!p) return;
+    var so = section(f).find(function (q) { return q.id === id; }); if (!so) return;
+    var want = f.L.clone().multiplyScalar(sec0.c[0] + o[0] / 1000).addScaledVector(f.D, sec0.c[1] + o[1] / 1000),
+      has = f.L.clone().multiplyScalar(so.c[0]).addScaledVector(f.D, so.c[1]), m = want.sub(has);
+    for (var j = 0; j < p.n; j++) { p.pos[j * 3] += m.x; p.pos[j * 3 + 1] += m.y; p.pos[j * 3 + 2] += m.z; }
+    p.d = null;
+  });
 }
 
 /* uzman pozu: prob hedefin üstünde, düzlem normali bloğun USG düzlemi normaline (pn) eşit olacak döndürme/eğim */
@@ -314,7 +373,8 @@ function build(J, buf, img) {
 /* deri: paketteki yapıların ön zarfı + ciltaltı kalınlığı, yumuşatılmış */
 function buildSkin(M, clips) {
   var bx = [1, -1], by = [1, -1];
-  S.parts.forEach(function (p) { if (p.kind === 'nv') return; for (var i = 0; i < p.n; i++) { var x = p.pos[i * 3], y = p.pos[i * 3 + 1]; if (x < bx[0]) bx[0] = x; if (x > bx[1]) bx[1] = x; if (y < by[0]) by[0] = y; if (y > by[1]) by[1] = y; } });
+  var SP = S.skinParts || S.parts;
+  SP.forEach(function (p) { if (p.kind === 'nv') return; for (var i = 0; i < p.n; i++) { var x = p.pos[i * 3], y = p.pos[i * 3 + 1]; if (x < bx[0]) bx[0] = x; if (x > bx[1]) bx[1] = x; if (y < by[0]) by[0] = y; if (y > by[1]) by[1] = y; } });
   var st = 0.004, x0 = bx[0] - 0.012, y0 = by[0] - 0.012, nx = Math.ceil((bx[1] - bx[0] + 0.024) / st) + 1, ny = Math.ceil((by[1] - by[0] + 0.024) / st) + 1, E = new Float32Array(nx * ny).fill(-1);
   S.lim = { x: [bx[0], bx[1]], y: [by[0], by[1]] };
   function put(x, y, z) {
@@ -324,7 +384,7 @@ function buildSkin(M, clips) {
   }
   /* üçgen yüzeyinden yoğun örnek: köşeler, kenar ortaları, ağırlık merkezi ve ara noktalar */
   var BW = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, 0], [0, .5, .5], [.5, 0, .5], [1 / 3, 1 / 3, 1 / 3], [.67, .17, .16], [.16, .67, .17], [.17, .16, .67]];
-  S.parts.forEach(function (p) {
+  SP.forEach(function (p) {
     if (p.kind === 'nv' || !p.idx) return;
     var P = p.pos, I = p.idx;
     for (var t = 0; t < I.length; t += 3) {
@@ -644,6 +704,17 @@ function drawAnim(g, now) {
   var t = now - S.anim.t0, B = S.B, bx = B.box[0], by = B.box[1], n0 = [B.needle[0][0] - bx, B.needle[0][1] - by], tip = [B.tip[0] - bx, B.tip[1] - by], la = B.la;
   var u = Math.min(1, t / 3000), nx = n0[0] + (tip[0] - n0[0]) * u, ny = n0[1] + (tip[1] - n0[1]) * u;
   var ph = t < 3000 ? 0 : t < 5200 ? 0.28 * smooth(3000, 5200, t) : t < 7800 ? 0.28 + 0.4 * smooth(5200, 7800, t) : 0.68 + 0.6 * smooth(7800, 11000, t);
+  /* ikinci enjeksiyon (ör. aksiller: MK'den sonra arterin derini): iğne tip2'ye yönlenir, LA la2'de açılır */
+  var L2 = [[la, B.la2 ? Math.min(ph, 0.75) : ph]];
+  if (B.tip2 && t > 5200) { var u2 = smooth(5200, 6500, t), t2 = [B.tip2[0] - bx, B.tip2[1] - by]; nx = tip[0] + (t2[0] - tip[0]) * u2; ny = tip[1] + (t2[1] - tip[1]) * u2; }
+  if (B.la2 && t > 6000) L2.push([B.la2, 0.3 + 0.95 * smooth(6000, 11000, t)]);
+  L2.forEach(function (Q) { drawLA(g, Q[0], Q[1], B, bx, by); });
+  g.save(); g.strokeStyle = '#eef3f6'; g.lineWidth = 3; g.shadowColor = '#fff'; g.shadowBlur = 6;
+  g.beginPath(); g.moveTo(n0[0], n0[1]); g.lineTo(nx, ny); g.stroke();
+  g.beginPath(); g.arc(nx, ny, 3.5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.restore();
+  drawAnimRest(g, t, u, ph);
+}
+function drawLA(g, la, ph, B, bx, by) {
   if (ph > 0) {
     /* LA geniş yayılır ama damar lümenlerine (B.art) girmez: lümenler kırpma ile dışarıda bırakılır */
     var rx = la.rx * 1.3 * ph, ry = la.ry * 1.3 * Math.max(ph, 0.35);
@@ -656,10 +727,9 @@ function drawAnim(g, now) {
     g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     g.fillStyle = rg; g.fill(); g.setLineDash([5, 4]); g.strokeStyle = '#27AE60'; g.lineWidth = 1.5; g.stroke(); g.restore();
   }
-  g.save(); g.strokeStyle = '#eef3f6'; g.lineWidth = 3; g.shadowColor = '#fff'; g.shadowBlur = 6;
-  g.beginPath(); g.moveTo(n0[0], n0[1]); g.lineTo(nx, ny); g.stroke();
-  g.beginPath(); g.arc(nx, ny, 3.5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.restore();
-  var ev = (B.ev || GEN_EV).filter(function (e) { return t >= e[0]; }).pop();
+}
+function drawAnimRest(g, t, u, ph) {
+  var B = S.B, ev = (B.ev || GEN_EV).filter(function (e) { return t >= e[0]; }).pop();
   if (ev) { g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'left'; wrapText(g, w(ev[2][0], ev[2][1]), 12, 30, Math.min(480, g.canvas.width - 30)); }
   /* 3B */
   var la3 = S.la3d;
@@ -832,6 +902,7 @@ function loop() {
     var ids = S.sec.map(function (o) { return o.id; });
     var dd = S.B.dedupe || []; S.sec = S.sec.filter(function (o) { return !dd.some(function (d) { return o.id === d[0] && ids.indexOf(d[1]) > -1; }); });
     if (S.B.fi) seat(S.sec);
+    if (S.B.bands) bands(S.sec);
     S.m = match(S.pose);
     /* 3B kesit: prob düzleminin kranial yarısı kaldırılır */
     if (S.cut) { var nW = S.f.E.clone().negate().transformDirection(S.M.matrixWorld), cW = S.f.C.clone().applyMatrix4(S.M.matrixWorld); S.clip.setFromNormalAndCoplanarPoint(nW, cW); }
@@ -912,4 +983,4 @@ var CSS =
   '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
-export var __test = { setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
+export var __test = { bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
