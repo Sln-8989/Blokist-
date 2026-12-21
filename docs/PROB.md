@@ -45,9 +45,19 @@ Uzman pozları çözücüyle hesaplandı (blok çerçevesinde). Kaynaklar `anat3
 | isb | C6, lateral boyun, transvers (oblik aksiyel), deriye dik (`tiltFix 0`); iğne lateralden | C5–C6 kökleri ön ve orta skalen arasında, 1,8–2,3 cm; frenik ön skalen üstünde | Renes 2009 10.1097/AAP.0b013e3181b49256; Kim 2019 10.1097/ALN.0000000000002841 |
 | ssna | supraklaviküler fossa, koronal, ışın kaudale (+10°); iğne lateralden | SSS omohyoid altında, ~2,2 cm | Auyong 2018 10.1097/ALN.0000000000002208; Tran 2017 10.1097/AAP.0000000000000529 |
 | ccb | klavikula altı, klavikulaya paralel, ışın kraniale (`tiltFix 20`); iğne lateralden | aksiller arter ~2,3 cm, kordlar lateralinde, ven medialde | Li 2017 10.1097/AAP.0000000000000566; Sala-Blanch 2016 10.1097/AAP.0000000000000393 |
-| icb | korakoidin medial–kaudali, parasagital (+12°); iğne kranialden | aksiller arter ~2,9 cm; LK üstte, PK arkada (saat 6), MK medialde; ven medial-yüzeyel | Dingemans 2007 10.1213/01.ane.0000226101.63736.20; Tran 2017 |
-| axb | aksilla, kol uzun eksenine dik (+12°); iğne lateralden (biseps tarafı) | brakiyal arter ~2,2 cm; median, ulnar, radyal çevresinde | Gili 2019 10.1002/ca.23225; NYSORA aksiller blok |
+| icb | korakoidin medial–kaudali, parasagital (düzlem artere dik, ışın dik); iğne kranialden | aksiller arter ~2,7 cm; üstte P. majör ve P. minör (şematik bant), LK kranialde, MK arter–ven arasında, PK derinde (saat 6), AV kaudalde | Dingemans 2007 10.1213/01.ane.0000226101.63736.20; Tran 2017; Sauter 2006 |
+| axb | aksilla, kol uzun eksenine dik; sol = lateral (biseps), sağ = medial (triseps); iğne lateralden | brakiyal arter ~2,2 cm; M lateral-yüzeyel, U medial-yüzeyel, R posteromedial, MK lateralde korakobrakialiste, BV medial-yüzeyel; LA önce MK, sonra arterin derini (saat 6) | Gili 2019 10.1002/ca.23225; Retzl 2001; Bernucci 2012; NYSORA |
 Not: `ust` paketinde kol gövde yanında (addüksiyonda); 3B atlas animasyonundaki 90° abdüksiyon burada yok. Kostoklaviküler ve infraklavikülerde modelin derisi kraniale ~45° bakıyor; yön tuşları bu deriye göre etiketlenir.
+
+### Grup 1 düzeltmesi (21 Ara 2026, Sln: "Aksiler ve infraklaviküler usg görüntülerinde hata var")
+- axb: kesit ayna görüntüsüydü (triseps lateralde). İğne ucu (tip3) ön tarafa alındı; sol = biseps.
+- axb: paket sinirleri şematik ve sırası yanlış. `rel` ile M/U/R/MK arterin çevresine gerçek kare ve literatür konumunda yeniden çizildi; bazilik ven medial-yüzeyele kaydırıldı.
+- axb: LA yalnız MK çevresindeydi. İkinci enjeksiyon eklendi (`tip2`, `la2`): arterin derini, M/U/R'yi sarar; lümene girmez.
+- icb: uzman pozu klavikulanın üstüne düşüyordu (deri normali 44° kraniale). `upFixed` + `skinAll` (gizli omuz parçaları deriye katılır), hedef kord düzeyine alındı, düzlem artere dik, ışın dik (`tiltFix 0`).
+- icb: kesitte distal dallar (mn, mcn) ve çift "MK" vardı: dallar gizlendi; kordlar `rel` ile (LK kranial, MK arter–ven arası, PK saat 6), ven kaudale kaydırıldı.
+- icb: modelde pektoral kaslar arterin önüne düşmüyor (BodyParts3D duruşu). `bands`: P. majör 3–12 mm, P. minör 14–19 mm şematik bant; yalnız o kaslar kesitteyken.
+- Yeni şema alanları: `rel {art, nv{id:[s,t,r]}, ves{id:[s,t]}}` (mm, uzman kesitinde arter merkezine göre), `bands`, `skinAll`, `tip2`, `la2`.
+- Kol açısı: paket kolu addüksiyonda; Sln kuralı (aksillerde ~83° abdüksiyon) modelde yok, kesit buna göre yeniden düzenlendi. Kolu döndürmek ayrı iş.
 
 ## Blok durumu
 | Blok | Durum | Not |
