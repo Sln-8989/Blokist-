@@ -12,7 +12,7 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 6. Görsel referans Anatomy Learning 3D atlas uygulamasıdır. Bu ticari bir uygulama olduğu için modelleri kopyalanmaz; konum ve şekil karşılaştırması için kullanılır.
 7. Her blokta etki alanı (dermatom) ve miyotom / motor etki gösterilir; kaynakta dermatomal olmayan alan (TAP) düz renkle, dermatomal olanlar bantla boyanır.
 8. İğne yönü her blokta kendi tanımlayıcı kaynağına göredir (ör. PENG lateralden mediale).
-9. Prob gerçek blokta olduğu gibi konur: tarama yüzü (lineerde düz, konvekste kavisli) deriye tam oturur, sap deri yüzeyine 90°; uzun eksen kesit düzlemini (transvers/sagital/oblik) gösterir. Konveks prob için `cvx: 1`.
+9. (Prob kurallarının tek kaynağı `docs/PROB.md`.) Prob gerçek blokta olduğu gibi konur: tarama yüzü (lineerde düz, konvekste kavisli) deriye tam oturur, sap deri yüzeyine 90°; uzun eksen kesit düzlemini (transvers/sagital/oblik) gösterir. Konveks prob için `cvx: 1`.
 10. Animasyonda OpenMontage çekim dili, arayüzde UI/UX Pro Max kuralları uygulanır.
 
 ## Kapsam ve durum
@@ -514,11 +514,5 @@ Kullanıcı isteği: 3B görselleri klasik tıp atlası görünümüne taşımak
 
 - v100 (2026-12-13): Blok penceresinde "Atlas katmanları" ile sonradan yüklenen derin katmanlar da konturlanır (`inkAdd` in atlas-style.js); prob yakın görünümü (PIP) atlas açıkken kâğıt zeminle çizilir, çerçeve kahverengi. LA yayılımları konturlanmaz.
 
-## 2026-12-21 · Sanal prob denemesi: femoral sinir bloğu (dal `sanal-prob-femoral`, yayında değil)
-- Kod `app/sanal-prob.js` (`open('fnb')`), deneme sayfası `app/sanal-prob-onizleme.html`. Uygulamaya düğme bağlanmadı; mevcut prob animasyonu, PIP ve evreli LA yayılımı değişmedi.
-- Model: `anat/ing` kasık paketi. Paket deri içermediği için deri yüzeyi yapıların ön zarfından türetilir (≈1 cm ciltaltı).
-- Kullanıcı probu kaydırır (sürükle / ok tuşları), döndürür (Q/E, kaydırıcı) ve eğer (W/S, kaydırıcı). Prob düzleminde modelden canlı kesit ultrason görünümünde çizilir: kas çizgili, damar anekoik + arka güçlenme, kemik parlak + gölge, sinir bal peteği, fasya lata ve fasya iliaka çizgisi. Ekran solu lateral; işaret noktası lateral uçta.
-- Uzman pozu: inguinal kıvrım, inguinal ligamentin hemen distali, transvers (kıvrıma paralel), sap deriye dik ya da hafif kranial (+8°); görüntüde lateralden mediale sinir, arter, ven. Tolerans ±12 mm, döndürme ±20°, eğim ±15°; toleransın 1,8 katı içinde bırakılan prob uzman pozuna yumuşakça yakalanır. Telefonda parmak varsayılan olarak probu kaydırır ("Parmak: kamera" ile çevirme), yön tuşları basılı tutunca sürer, "Uzman pozuna götür" düğmesi var. Pozda görüntü gerçek kareye (`usg-fnb.jpg`) yumuşak geçer; sinir ve arter işaretleri kareye ölçek/kaydırma ile hizalanır. Uzaklaşınca kesite döner. Uzman pozunda "İğne ve LA": düzlem içi lateralden mediale iğne, LA 3 evrede (test dozu → kaldırma → çevreleme), geniş yayılım.
-- Kaynak: NYSORA, Ultrasound-guided femoral nerve block (prob transvers kıvrımda, sinir 2–4 cm, hafif kranial/kaudal eğme siniri belirginleştirir, derin femoral arter ayrılmadan proksimal, iğne düzlem içi lateral→medial); Ogami 2017 Clin Anat 30:413, 10.1002/ca.22852 (lateral→medial düzlem içi standart, distal sınır ilk femoral arter dalı); Marhofer 1997 Anesth Analg 85:854, 10.1097/00000539-199710000-00026.
-- Model sınırlaması: paketin şematik femoral sinir yolu −25 mm düzeyinde pektineus üstüne düşüyor; uzman düzeyi bu yüzden +3 mm'ye (sinir psoas üzerinde) alındı. Kesitte sinir iliopsoasa ≤7 mm uzaktaysa kas yüzüne oturtulur.
-- 2026-12-21 (kullanıcı): LA femoral artere taşmaz. Gerçek karede LA'nın medial kenarı arter duvarının lateralinde sabit, yayılım laterale açılır, arter lümeni kırpılır; 3B'de LA'nın medial kenarı arterin lateral duvarından 2 mm uzakta kalır. Yaklaşmak yeterlidir: toleransın 1,8 katı içinde gerçek kare görünür ve iğne/LA kendiliğinden oynar; yakınlık %50'yi geçince prob kendiliğinden uzman pozuna oturur (%35'in altına uzaklaşana dek yeniden çekilmez). Yakınlık yüzdesi kesit penceresinde ve çubukta gösterilir.
+## 2026-12-21 · Sanal prob
+Bütün prob kuralları, sanal prob motoru, blok verileri ve durum tablosu tek kaynakta: `docs/PROB.md`.
