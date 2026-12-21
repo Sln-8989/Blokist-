@@ -28,6 +28,7 @@ var BLOK = {
       ['m', 150, 365, 'İliopsoas', 'Iliopsoas'], ['o', 56, 466, 'Lateral', 'Lateral'], ['o', 450, 466, 'Medial', 'Medial']
     ],
     needle: [[0, 110], [175, 175]], tip: [180, 178], la: { cx: 200, cy: 188, rx: 62, ry: 22 },
+    art: { cx: 332, cy: 183, r: 56 }, /* gerçek karede femoral arter lümeni: LA buraya girmez */
     src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A. İğne ve LA çizimi temsilîdir.',
       'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A. Needle and LA drawing are illustrative.']
   }
@@ -316,14 +317,16 @@ function match(p) {
   var U = S.B.uzman, T = S.B.tol;
   var dpos = Math.hypot(p.x - U.x, p.y - U.y) * 1000, dyaw = ((p.yaw - U.yaw + 540) % 360) - 180, dtilt = p.tilt - U.tilt;
   var e = Math.max(dpos / T.pos, Math.abs(dyaw) / T.yaw, Math.abs(dtilt) / T.tilt);
+  /* yaklaşma yeterli: toleransın YAKIN katı içinde gerçek kare ve iğne/LA görünür; uzaklaşınca kesite dönülür */
   return { e: e, dpos: dpos, dx: (U.x - p.x) * 1000, dy: (U.y - p.y) * 1000, dyaw: dyaw, dtilt: dtilt,
-    prox: 1 - smooth(1, 3.2, e), alpha: 1 - smooth(1, 1.6, e), ok: e <= 1 };
+    prox: 1 - smooth(YAKIN, YAKIN + 2.2, e), alpha: 1 - smooth(YAKIN, YAKIN + 0.6, e), ok: e <= YAKIN };
 }
+var YAKIN = 1.8;
 function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
 
 function hints(m) {
   var H = [], B = S.B, T = B.tol, med = B.lat < 0 ? 1 : -1;
-  var ok = m.dpos <= T.pos;
+  var ok = m.dpos <= T.pos * YAKIN;
   if (ok) H.push([1, w('Konum: inguinal kıvrımda, arter ile sinir görüntüde', 'Position: at the inguinal crease, artery and nerve in view')]);
   else {
     var parts = [];
@@ -331,9 +334,9 @@ function hints(m) {
     if (Math.abs(m.dy) > 3) parts.push(Math.round(Math.abs(m.dy)) + ' mm ' + (m.dy > 0 ? w('kraniale', 'cranially') : w('kaudale', 'caudally')));
     H.push([0, w('Probu ', 'Slide the probe ') + parts.join(w(' ve ', ' and ')) + w(' kaydır.', '.')]);
   }
-  if (Math.abs(m.dyaw) <= T.yaw) H.push([1, w('Yön: kıvrıma paralel, transvers', 'Orientation: parallel to the crease, transverse')]);
+  if (Math.abs(m.dyaw) <= T.yaw * YAKIN) H.push([1, w('Yön: kıvrıma paralel, transvers', 'Orientation: parallel to the crease, transverse')]);
   else H.push([0, w('Probu ', 'Rotate the probe ') + Math.round(Math.abs(m.dyaw)) + '° ' + (m.dyaw > 0 ? w('lateral ucu kraniale gelecek şekilde', 'bringing the lateral end cranially') : w('lateral ucu kaudale gelecek şekilde', 'bringing the lateral end caudally')) + w(' döndür; uzun eksen kıvrıma paralel olsun.', ' so the long axis lies parallel to the crease.')]);
-  if (Math.abs(m.dtilt) <= T.tilt) H.push([1, w('Eğim: deriye dik ya da hafif kranial; sinir en parlak görünüyor', 'Tilt: perpendicular or slightly cranial; the nerve looks brightest')]);
+  if (Math.abs(m.dtilt) <= T.tilt * YAKIN) H.push([1, w('Eğim: deriye dik ya da hafif kranial; sinir en parlak görünüyor', 'Tilt: perpendicular or slightly cranial; the nerve looks brightest')]);
   else H.push([0, w('Işını ', 'Tilt the beam ') + Math.round(Math.abs(m.dtilt)) + '° ' + (m.dtilt > 0 ? w('kaudale eğ', 'caudally') : w('kraniale eğ', 'cranially')) + w('; sap deriye dik olsun.', ' so the handle is perpendicular to the skin.')]);
   return H;
 }
@@ -479,7 +482,7 @@ var EV = [
   [0, 3000, ['İğne lateralden düzlem içi ilerler, fasya iliakayı deler.', 'The needle advances in plane from lateral and pierces the fascia iliaca.']],
   [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, sinirin lateral kenarında görünür.', '1. Test dose: LA appears under the fascia iliaca at the lateral edge of the nerve.']],
   [5200, 7800, ['2. LA fasya iliaka ile iliopsoas arasında açılır, siniri kaldırır.', '2. LA opens between fascia iliaca and iliopsoas, lifting the nerve.']],
-  [7800, 11000, ['3. LA siniri çevreler; arterin derinine ve sinirin üstüne yayılır.', '3. LA surrounds the nerve, spreading deep to the artery and over the nerve.']]
+  [7800, 11000, ['3. LA fasya iliakanın altında siniri çevreler ve arterin lateralinde kalır; arter lümenine geçmez.', '3. LA surrounds the nerve under the fascia iliaca and stays lateral to the artery; it does not enter the lumen.']]
 ];
 function drawAnim(g, now) {
   var t = now - S.anim.t0, B = S.B, n0 = B.needle[0], tip = B.tip, la = B.la;
@@ -487,9 +490,14 @@ function drawAnim(g, now) {
   var ph = t < 3000 ? 0 : t < 5200 ? 0.28 : t < 7800 ? 0.28 + 0.4 * smooth(5200, 7800, t) : 0.68 + 0.6 * smooth(7800, 11000, t);
   if (t >= 3000 && t < 5200) ph = 0.28 * smooth(3000, 5200, t);
   if (ph > 0) {
-    g.save(); g.translate(la.cx, la.cy);
-    var rg = g.createRadialGradient(0, 0, 2, 0, 0, la.rx * 1.3 * ph); rg.addColorStop(0, 'rgba(39,174,96,.55)'); rg.addColorStop(1, 'rgba(39,174,96,.12)');
-    g.beginPath(); g.ellipse(0, 0, la.rx * 1.3 * ph, la.ry * 1.3 * Math.max(ph, 0.35), 0, 0, Math.PI * 2);
+    /* LA fasya iliakanın altında sinirin çevresinde ve arterin lateralinde kalır: medial kenar arter duvarının 10 px lateralinde sabit,
+       büyüdükçe laterale açılır; arter lümeni ayrıca kırpma ile dışarıda bırakılır */
+    var A = B.art, lim = A.cx - A.r - 10, rx = la.rx * 1.3 * ph, ry = la.ry * 1.3 * Math.max(ph, 0.35), cx = Math.min(la.cx, lim - rx);
+    g.save();
+    g.beginPath(); g.rect(0, 0, 505, 490); g.arc(A.cx, A.cy, A.r + 8, 0, Math.PI * 2, true); g.clip('evenodd');
+    g.translate(cx, la.cy);
+    var rg = g.createRadialGradient(0, 0, 2, 0, 0, rx); rg.addColorStop(0, 'rgba(39,174,96,.55)'); rg.addColorStop(1, 'rgba(39,174,96,.12)');
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     g.fillStyle = rg; g.fill(); g.setLineDash([5, 4]); g.strokeStyle = '#27AE60'; g.lineWidth = 1.5; g.stroke(); g.restore();
   }
   g.save(); g.strokeStyle = '#eef3f6'; g.lineWidth = 3; g.shadowColor = '#fff'; g.shadowBlur = 6;
@@ -503,9 +511,11 @@ function drawAnim(g, now) {
     S.ndl.visible = true; S.ndl.position.copy(la3.entry); S.ndl.lookAt(S.M.localToWorld(la3.tip.clone())); S.ndl.scale.set(1, 1, la3.len * Math.max(0.001, u));
     S.ndl.matrixAutoUpdate = true;
     S.la3.visible = ph > 0; var r = Math.max(0.001, ph);
-    S.la3.position.copy(la3.tip).addScaledVector(f.L, 0.004 * r);
+    /* 3B: LA'nın medial kenarı femoral arterin lateral duvarından 2 mm uzakta kalır */
+    var hw = 0.012 * r, cs = la3.ts + 0.004 * r; if (la3.lim != null) cs = Math.min(cs, la3.lim - hw);
+    S.la3.position.copy(f.C).addScaledVector(f.L, cs).addScaledVector(f.D, la3.tt);
     S.la3.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.L, f.E, f.D.clone().negate()));
-    S.la3.scale.set(0.012 * r, 0.018 * r, 0.005 * Math.max(r, 0.4));
+    S.la3.scale.set(hw, 0.018 * r, 0.005 * Math.max(r, 0.4));
   }
 }
 function wrapText(g, s, x, y, mw) {
@@ -534,7 +544,7 @@ function bindUI() {
   tog('.b-real', 'real', function () { S.anim = null; realLabel(); changed(); });
   R.querySelector('.z-in').onclick = function () { S.orb.r = clamp(S.orb.r * 0.85, 0.15, 0.8); };
   R.querySelector('.z-out').onclick = function () { S.orb.r = clamp(S.orb.r / 0.85, 0.15, 0.8); };
-  R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; S.snap = false; S.real = true; R.querySelector('.b-real').setAttribute('aria-pressed', 'true'); S.realLabel(); changed(); };
+  R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; S.snap = false; S.locked = false; S.real = true; R.querySelector('.b-real').setAttribute('aria-pressed', 'true'); S.realLabel(); changed(); };
   R.querySelector('.b-ndl').onclick = function () { if (S.m && S.m.ok) { S.anim = { t0: performance.now() }; prepNeedle3d(); } };
 
   /* sürükleme: probta → kaydır; boşlukta → kamerayı çevir */
@@ -565,6 +575,7 @@ function bindUI() {
     }
     else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 1.45); drag.x = e.clientX; drag.y = e.clientY; }
   });
+  S.cancelDrag = function () { drag = null; c3.style.cursor = 'default'; };
   function endDrag() { if (drag && drag.mode === 'p') trySnap(); drag = null; c3.style.cursor = 'default'; }
   c3.addEventListener('pointerup', endDrag); c3.addEventListener('pointercancel', endDrag);
   /* yön tuşları: basılı tutunca tekrar eder */
@@ -599,14 +610,16 @@ function bindUI() {
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function changed() { S.dirty = true; S.syncSliders(); }
 /* yakalama: bırakıldığında uzman pozuna toleransın 1,8 katı kadar yakınsa prob yumuşakça yerine oturur */
-function trySnap() { if (match(S.pose).e <= 1.8) S.snap = true; }
+function trySnap() { if (match(S.pose).e <= YAKIN) S.snap = true; }
 
 function prepNeedle3d() {
   var f = S.f, nv = S.sec.find(function (o) { return o.id === 'n:fn'; });
   if (!nv) { S.la3d = null; return; }
   var ts = nv.c[0] - 0.005, tt = nv.c[1], es = -0.026;
   var tip = f.C.clone().addScaledVector(f.L, ts).addScaledVector(f.D, tt), entry = f.C.clone().addScaledVector(f.L, es).addScaledVector(f.D, 0.002);
-  S.la3d = { tip: tip, entry: entry, len: tip.distanceTo(entry) };
+  var ar = S.sec.find(function (o) { return o.id === 'fa'; }) || S.sec.find(function (o) { return o.id === 'eia'; }), lim = null;
+  if (ar) { lim = Infinity; ar.loops.forEach(function (l) { l.forEach(function (q) { if (q[0] < lim) lim = q[0]; }); }); lim -= 0.002; }
+  S.la3d = { tip: tip, entry: entry, len: tip.distanceTo(entry), ts: ts, tt: tt, lim: lim };
 }
 
 function resize() {
@@ -620,7 +633,7 @@ function loop() {
   if (S.snap) {
     var U = S.B.uzman, p = S.pose, k = 0.18, done = true;
     ['x', 'y', 'yaw', 'tilt'].forEach(function (q) { var d = U[q] - p[q]; if (Math.abs(d) > (q === 'x' || q === 'y' ? 0.0002 : 0.3)) { p[q] += d * k; done = false; } else p[q] = U[q]; });
-    if (done) S.snap = false;
+    if (done) { S.snap = false; S.locked = true; }
     changed();
   }
   if (S.dirty) {
@@ -638,15 +651,22 @@ function loop() {
     var R = S.root, m = S.m;
     R.querySelector('.svp-qb i').style.width = Math.round(m.prox * 100) + '%';
     R.querySelector('.svp-qb').classList.toggle('ok', m.ok);
-    R.querySelector('.svp-qt').textContent = m.ok ? w('Uzman pozundasın', 'You are at the expert pose') : w('Uzman pozuna yakınlık: %', 'Closeness to expert pose: ') + Math.round(m.prox * 100) + (EN ? '%' : '');
+    var pc = Math.round(m.prox * 100); S.pc = pc;
+    R.querySelector('.svp-qt').textContent = m.ok ? w('%100 · Uzman pozundasın', '100% · At the expert pose') : w('Uzman pozuna yakınlık: %' + pc + (pc < 50 ? ' (%50\'de prob kendiliğinden oturur)' : ''), 'Closeness to expert pose: ' + pc + '%' + (pc < 50 ? ' (the probe settles itself at 50%)' : ''));
     R.querySelector('.svp-hint').innerHTML = hints(m).map(function (h) { return '<li class="' + (h[0] ? 'ok' : '') + '">' + (h[0] ? '✓ ' : '→ ') + h[1] + '</li>'; }).join('');
     R.querySelector('.b-ndl').disabled = !(m.ok && S.real);
     if (!m.ok && S.anim) { S.anim = null; }
+    /* uzman bölgesine girince iğne ve LA kendiliğinden oynar (bir kez); düğme tekrar oynatır */
+    if (m.ok && !S.wasOk && S.real && !S.anim) { S.anim = { t0: performance.now() + 600 }; prepNeedle3d(); }
+    S.wasOk = m.ok;
+    /* yakınlık %50'yi geçince prob kendiliğinden uzman pozuna oturur; oturduktan sonra %35'in altına uzaklaşana dek yeniden çekilmez */
+    if (S.locked && m.prox < 0.35) S.locked = false;
+    if (!S.snap && !S.locked && m.prox > 0.5) { S.snap = true; if (S.cancelDrag) S.cancelDrag(); }
     if (!S.anim) { S.ndl.visible = false; S.la3.visible = false; }
   }
   /* yumuşak geçiş */
   var target = S.real ? S.m.alpha : 0; S.alpha += (target - S.alpha) * 0.12; if (Math.abs(target - S.alpha) < 0.002) S.alpha = target;
-  S.root.querySelector('.svp-mode').textContent = S.alpha > 0.5 ? w('Gerçek USG (uzman pozu)', 'Real ultrasound (expert pose)') : w('Modelden canlı kesit', 'Live section from model');
+  S.root.querySelector('.svp-mode').textContent = S.alpha > 0.5 ? w('Gerçek USG (uzman pozu)', 'Real ultrasound (expert pose)') : w('Modelden canlı kesit · %', 'Live section from model · ') + S.pc + (EN ? '%' : '');
   /* kamera */
   var o = S.orb; S.tgW.copy(o.tg).applyMatrix4(S.M.matrixWorld);
   S.cam.position.set(S.tgW.x + o.r * Math.sin(o.ph) * Math.sin(o.th), S.tgW.y + o.r * Math.cos(o.ph), S.tgW.z + o.r * Math.sin(o.ph) * Math.cos(o.th));
