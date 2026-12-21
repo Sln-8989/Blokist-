@@ -18,7 +18,7 @@ var BLOK = {
     title: ['Sanal prob · Femoral sinir bloğu (sağ kasık)', 'Virtual probe · Femoral nerve block (right groin)'],
     /* model koordinatı (m): +x hastanın solu (sağ kasıkta mediale), +y kraniale, +z öne */
     uzman: { x: 0.020, y: 0.003, yaw: 0, tilt: 8 }, /* inguinal ligamentin hemen distali; sinir iliopsoas üzerinde */
-    tol: { pos: 10, yaw: 20, tilt: 15 }, /* mm, derece, derece */
+    tol: { pos: 12, yaw: 20, tilt: 15 }, /* mm, derece, derece; 1,8 katı içinde bırakınca prob uzman pozuna yakalanır */
     start: { x: -0.035, y: 0.035, yaw: 40, tilt: 18 },
     lat: -1, /* sağ kasık: lateral = -x */
     img: 'usg-fnb.jpg', size: [505, 490],
@@ -62,11 +62,19 @@ export function open(key, host) {
     '<label>' + w('Eğ (kranial +)', 'Tilt (cranial +)') + ' <input type="range" class="r-tilt" min="-40" max="40" step="1"><output class="o-tilt"></output></label>' +
     '<label>' + w('Derinlik', 'Depth') + ' <input type="range" class="r-dep" min="30" max="60" step="5"><output class="o-dep"></output></label>' +
     '</div>' +
+    '<div class="svp-pad" aria-label="' + w('Prob tuşları (basılı tutunca sürer)', 'Probe buttons (hold to repeat)') + '">' +
+    '<button type="button" data-a="y+">↑ ' + w('Kranial', 'Cranial') + '</button><button type="button" data-a="y-">↓ ' + w('Kaudal', 'Caudal') + '</button>' +
+    '<button type="button" data-a="x-">← ' + w('Lateral', 'Lateral') + '</button><button type="button" data-a="x+">→ ' + w('Medial', 'Medial') + '</button>' +
+    '<button type="button" data-a="r-">⟲ ' + w('Döndür', 'Rotate') + '</button><button type="button" data-a="r+">⟳ ' + w('Döndür', 'Rotate') + '</button>' +
+    '<button type="button" data-a="t+">' + w('Eğ kranial', 'Tilt cranial') + '</button><button type="button" data-a="t-">' + w('Eğ kaudal', 'Tilt caudal') + '</button>' +
+    '</div>' +
     '<div class="svp-b">' +
+    '<button type="button" class="b-fing"></button>' +
+    '<button type="button" class="b-snap">' + w('Uzman pozuna götür', 'Go to expert pose') + '</button>' +
     '<button type="button" class="b-ghost" aria-pressed="false">' + w('Uzman pozunu göster', 'Show expert pose') + '</button>' +
     '<button type="button" class="b-lab" aria-pressed="true">' + w('Etiketler', 'Labels') + '</button>' +
     '<button type="button" class="b-cut" aria-pressed="true">' + w('3B kesit', '3D section') + '</button>' +
-    '<button type="button" class="b-real" aria-pressed="true">' + w('Gerçek kareye geç', 'Switch to real frame') + '</button>' +
+    '<button type="button" class="b-real" aria-pressed="true"></button>' +
     '<button type="button" class="b-ndl" disabled>' + w('İğne ve LA', 'Needle and LA') + '</button>' +
     '<button type="button" class="b-rst">' + w('Sıfırla', 'Reset') + '</button>' +
     '</div>' +
@@ -74,7 +82,7 @@ export function open(key, host) {
     w(B.src[0], B.src[1]) + '</p>';
   host.appendChild(root);
   S = { B: B, root: root, key: key || 'fnb', parts: [], meshes: [], pose: Object.assign({}, B.start), depth: 40, ghost: false, labels: true, cut: true, real: true,
-    dirty: true, sec: null, anim: null, alpha: 0, raf: 0, t0: performance.now() };
+    dirty: true, snap: false, fmode: (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 'prob' : 'oto', sec: null, anim: null, alpha: 0, raf: 0, t0: performance.now() };
   var J = 'anat/' + B.pkg;
   return Promise.all([fetch(J + '.json').then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); }),
     (window.BN_ANAT_B64 ? Promise.resolve(Uint8Array.from(atob(window.BN_ANAT_B64), function (c) { return c.charCodeAt(0); }).buffer) /* önizleme: ikili dosya sunulamayan ortam */
@@ -519,29 +527,62 @@ function bindUI() {
   rd.oninput = function () { S.depth = +rd.value; syncSliders(); };
   function tog(sel, prop, after) { var b = R.querySelector(sel); b.onclick = function () { S[prop] = !S[prop]; b.setAttribute('aria-pressed', S[prop]); if (after) after(); }; }
   tog('.b-ghost', 'ghost', function () { S.ghostP.visible = S.ghost; });
-  tog('.b-lab', 'labels'); tog('.b-cut', 'cut', changed); tog('.b-real', 'real', function () { S.anim = null; changed(); });
+  tog('.b-lab', 'labels'); tog('.b-cut', 'cut', changed);
+  /* gerçek kare anahtarı: durumu yazıyla gösterir (önceki "Gerçek kareye geç" etiketi dokununca kareyi kapatıyordu) */
+  function realLabel() { R.querySelector('.b-real').textContent = S.real ? w('Uzman pozunda gerçek kare: açık', 'Real frame at expert pose: on') : w('Uzman pozunda gerçek kare: kapalı', 'Real frame at expert pose: off'); }
+  S.realLabel = realLabel; realLabel();
+  tog('.b-real', 'real', function () { S.anim = null; realLabel(); changed(); });
   R.querySelector('.z-in').onclick = function () { S.orb.r = clamp(S.orb.r * 0.85, 0.15, 0.8); };
   R.querySelector('.z-out').onclick = function () { S.orb.r = clamp(S.orb.r / 0.85, 0.15, 0.8); };
-  R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; changed(); };
+  R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; S.snap = false; S.real = true; R.querySelector('.b-real').setAttribute('aria-pressed', 'true'); S.realLabel(); changed(); };
   R.querySelector('.b-ndl').onclick = function () { if (S.m && S.m.ok) { S.anim = { t0: performance.now() }; prepNeedle3d(); } };
 
   /* sürükleme: probta → kaydır; boşlukta → kamerayı çevir */
   var ray = new THREE.Raycaster(), mv = new THREE.Vector2(), drag = null;
   function ndc(e) { var r = c3.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, S.cam); }
   function skinHit() { var h = ray.intersectObject(S.skin, false)[0]; return h ? S.M.worldToLocal(h.point.clone()) : null; }
+  /* parmak/fare: "prob" kipinde deriye her dokunuş probu kaydırır (göreli); "kamera" kipinde çevirir;
+     "oto" (fare) kipinde proba yakın başlayan sürükleme probu, uzak olan kamerayı oynatır */
+  function fingLabel() { var b = R.querySelector('.b-fing'); b.textContent = S.fmode === 'kamera' ? w('Parmak: kamera', 'Finger: camera') : w('Parmak: prob', 'Finger: probe'); b.setAttribute('aria-pressed', S.fmode !== 'kamera'); }
+  fingLabel();
+  R.querySelector('.b-fing').onclick = function () { S.fmode = S.fmode === 'kamera' ? 'prob' : 'kamera'; fingLabel(); };
   c3.addEventListener('pointerdown', function (e) {
-    ndc(e); c3.setPointerCapture(e.pointerId);
-    var onP = ray.intersectObject(S.probe, true).length > 0, sh = skinHit();
-    if (!onP && sh && Math.hypot(sh.x - S.pose.x, sh.y - S.pose.y) < 0.022) onP = true;
-    drag = onP && sh ? { mode: 'p', ox: S.pose.x - sh.x, oy: S.pose.y - sh.y } : { mode: 'o', x: e.clientX, y: e.clientY };
+    ndc(e); try { c3.setPointerCapture(e.pointerId); } catch (_) {}
+    S.snap = false;
+    var sh = skinHit(), onP = ray.intersectObject(S.probe, true).length > 0;
+    if (!onP && sh && Math.hypot(sh.x - S.pose.x, sh.y - S.pose.y) < 0.035) onP = true;
+    var probe = S.fmode === 'prob' || (S.fmode === 'oto' && onP);
+    if (S.fmode === 'kamera') probe = false;
+    drag = probe ? { mode: 'p', ox: sh ? S.pose.x - sh.x : null, oy: sh ? S.pose.y - sh.y : null } : { mode: 'o', x: e.clientX, y: e.clientY };
     c3.style.cursor = drag.mode === 'p' ? 'grabbing' : 'move';
   });
   c3.addEventListener('pointermove', function (e) {
     if (!drag) { ndc(e); c3.style.cursor = ray.intersectObject(S.probe, true).length ? 'grab' : 'default'; return; }
-    if (drag.mode === 'p') { ndc(e); var h = skinHit(); if (h) { S.pose.x = clamp(h.x + drag.ox, -0.075, 0.06); S.pose.y = clamp(h.y + drag.oy, -0.115, 0.115); changed(); } }
+    if (drag.mode === 'p') {
+      ndc(e); var h = skinHit(); if (!h) return;
+      if (drag.ox == null) { drag.ox = S.pose.x - h.x; drag.oy = S.pose.y - h.y; return; }
+      S.pose.x = clamp(h.x + drag.ox, -0.075, 0.06); S.pose.y = clamp(h.y + drag.oy, -0.115, 0.115); changed();
+    }
     else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 1.45); drag.x = e.clientX; drag.y = e.clientY; }
   });
-  c3.addEventListener('pointerup', function () { drag = null; c3.style.cursor = 'default'; });
+  function endDrag() { if (drag && drag.mode === 'p') trySnap(); drag = null; c3.style.cursor = 'default'; }
+  c3.addEventListener('pointerup', endDrag); c3.addEventListener('pointercancel', endDrag);
+  /* yön tuşları: basılı tutunca tekrar eder */
+  var rep = null;
+  function step(a) {
+    var p = S.pose, med = S.B.lat < 0 ? 1 : -1;
+    if (a === 'y+') p.y += 0.002; else if (a === 'y-') p.y -= 0.002; else if (a === 'x+') p.x += 0.002 * med; else if (a === 'x-') p.x -= 0.002 * med;
+    else if (a === 'r+') p.yaw += 3; else if (a === 'r-') p.yaw -= 3; else if (a === 't+') p.tilt += 2; else if (a === 't-') p.tilt -= 2;
+    p.x = clamp(p.x, -0.075, 0.06); p.y = clamp(p.y, -0.115, 0.115); p.yaw = clamp(p.yaw, -90, 90); p.tilt = clamp(p.tilt, -40, 40); changed();
+  }
+  [].forEach.call(R.querySelectorAll('.svp-pad button'), function (b) {
+    var a = b.getAttribute('data-a');
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); S.snap = false; step(a); clearInterval(rep); var t0 = setTimeout(function () { rep = setInterval(function () { step(a); }, 70); }, 300); b._t = t0; });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(b._t); if (rep) { clearInterval(rep); rep = null; } if (ev === 'pointerup') trySnap(); }); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(a); trySnap(); } });
+  });
+  R.querySelector('.b-snap').onclick = function () { S.snap = true; };
+  ry.addEventListener('change', trySnap); rt.addEventListener('change', trySnap);
   c3.addEventListener('wheel', function (e) { e.preventDefault(); S.orb.r = clamp(S.orb.r * (1 + Math.sign(e.deltaY) * 0.1), 0.15, 0.8); }, { passive: false });
   S.onkey = function (e) {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
@@ -551,12 +592,14 @@ function bindUI() {
       case 'q': case 'Q': p.yaw -= 3; break; case 'e': case 'E': p.yaw += 3; break; case 'w': case 'W': p.tilt += 2; break; case 's': case 'S': p.tilt -= 2; break;
       default: u = false;
     }
-    if (u) { e.preventDefault(); p.yaw = clamp(p.yaw, -90, 90); p.tilt = clamp(p.tilt, -40, 40); changed(); }
+    if (u) { e.preventDefault(); S.snap = false; p.yaw = clamp(p.yaw, -90, 90); p.tilt = clamp(p.tilt, -40, 40); changed(); }
   };
   window.addEventListener('keydown', S.onkey);
 }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function changed() { S.dirty = true; S.syncSliders(); }
+/* yakalama: bırakıldığında uzman pozuna toleransın 1,8 katı kadar yakınsa prob yumuşakça yerine oturur */
+function trySnap() { if (match(S.pose).e <= 1.8) S.snap = true; }
 
 function prepNeedle3d() {
   var f = S.f, nv = S.sec.find(function (o) { return o.id === 'n:fn'; });
@@ -574,6 +617,12 @@ function resize() {
 function loop() {
   S.raf = requestAnimationFrame(loop);
   var now = performance.now();
+  if (S.snap) {
+    var U = S.B.uzman, p = S.pose, k = 0.18, done = true;
+    ['x', 'y', 'yaw', 'tilt'].forEach(function (q) { var d = U[q] - p[q]; if (Math.abs(d) > (q === 'x' || q === 'y' ? 0.0002 : 0.3)) { p[q] += d * k; done = false; } else p[q] = U[q]; });
+    if (done) S.snap = false;
+    changed();
+  }
   if (S.dirty) {
     S.dirty = false;
     S.f = setProbeObj(S.probe, S.pose);
@@ -647,10 +696,11 @@ var CSS =
   '.svp-qb i{display:block;height:100%;width:0;background:#c98b2b;transition:width .2s}.svp-qb.ok i{background:#27AE60}.svp-qt{font-weight:600;min-width:13em;text-align:right}' +
   '.svp-hint{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.45}.svp-hint li{color:#F2C94C}.svp-hint li.ok{color:#7fd39a}' +
   '.svp-k{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 14px}.svp-k label{display:flex;align-items:center;gap:8px;min-height:44px}.svp-k input{width:150px}.svp-k output{min-width:3.2em;color:#9AADB4}' +
+  '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
   '.svp-b button[aria-pressed=true]{background:#0B6E7F;border-color:#0B6E7F}.svp-b button:disabled{opacity:.45;cursor:not-allowed}.svp-b .b-ndl:not(:disabled){background:#1f7a46;border-color:#27AE60}' +
   '.svp-s{margin:0;padding:4px 14px 10px;font-size:13px;color:#9AADB4}' +
-  '@media (max-width:820px){.svp{overflow:auto}.svp-m{flex-direction:column;flex:none}.svp-3d{height:46vh;flex:none}.svp-uw{max-height:none}.svp-qt{min-width:0}}';
+  '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
 export var __test = { set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
