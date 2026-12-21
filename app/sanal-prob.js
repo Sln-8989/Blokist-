@@ -11,34 +11,110 @@ import * as THREE from './vendor/three.module.min.js';
 var EN = window.BN_LANG === 'en';
 function w(tr, en) { return EN ? en : tr; }
 
-/* ---------- blok tanımı ---------- */
+/* ---------- blok tanımı ----------
+   Ortak alanlar docs/PROB.md'deki şemadadır. Koordinatlar: paket yerel çerçevesi (m; +x hastanın solu, +y kranial, +z ön)
+   ya da BP3D mm (anat-gercek.js ile aynı; mm() ile çevrilir). up: probun oturduğu derinin dışa yönü; pn: USG düzleminin normali. */
+var GEN_EV = [
+  [0, 3000, ['İğne düzlem içi hedefe ilerler.', 'The needle advances in plane to the target.']],
+  [3000, 5200, ['1. Test dozu: LA hedefte görünür.', '1. Test dose: LA appears at the target.']],
+  [5200, 7800, ['2. LA fasya düzleminde açılır.', '2. LA opens along the fascial plane.']],
+  [7800, 11000, ['3. LA hedefi geniş çevreler; damar lümenine girmez.', '3. LA surrounds the target widely; it does not enter a vessel lumen.']]
+];
 var BLOK = {
   fnb: {
-    pkg: 'ing',
+    pkg: 'ing', name: ['Femoral sinir bloğu', 'Femoral nerve block'],
     title: ['Sanal prob · Femoral sinir bloğu (sağ kasık)', 'Virtual probe · Femoral nerve block (right groin)'],
-    /* model koordinatı (m): +x hastanın solu (sağ kasıkta mediale), +y kraniale, +z öne */
+    up: [0, 0, 1], pn: [0, 1, 0],
     uzman: { x: 0.020, y: 0.003, yaw: 0, tilt: 8 }, /* inguinal ligamentin hemen distali; sinir iliopsoas üzerinde */
-    tol: { pos: 12, yaw: 20, tilt: 15 }, /* mm, derece, derece; 1,8 katı içinde bırakınca prob uzman pozuna yakalanır */
-    start: { x: -0.035, y: 0.035, yaw: 40, tilt: 18 },
-    lat: -1, /* sağ kasık: lateral = -x */
-    img: 'usg-fnb.jpg', size: [505, 490],
-    anchor: { n: [196, 150], a: [330, 190] },
-    lab: [
-      ['n', 196, 150, 'FS', 'FN'], ['v', 330, 190, 'FA', 'FA'], ['ve', 455, 205, 'FV', 'FV'],
-      ['m', 150, 365, 'İliopsoas', 'Iliopsoas'], ['o', 56, 466, 'Lateral', 'Lateral'], ['o', 450, 466, 'Medial', 'Medial']
-    ],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, fi: 1, dedupe: [['eia', 'fa'], ['eiv', 'fv']],
+    nerve: 'n:fn', anchors: [['n:fn', [196, 150]], ['fa', [330, 190]]],
+    img: 'usg-fnb.jpg', size: [505, 490], box: [0, 0, 505, 490],
+    lab: [['n', 196, 150, 'FS', 'FN'], ['v', 330, 190, 'FA', 'FA'], ['ve', 455, 205, 'FV', 'FV'], ['m', 150, 365, 'İliopsoas', 'Iliopsoas'], ['o', 56, 466, 'Lateral', 'Lateral'], ['o', 450, 466, 'Medial', 'Medial']],
     needle: [[0, 110], [175, 175]], tip: [180, 178], la: { cx: 200, cy: 188, rx: 62, ry: 22 },
-    art: { cx: 332, cy: 183, r: 56 }, /* gerçek karede femoral arter lümeni: LA buraya girmez */
-    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A. İğne ve LA çizimi temsilîdir.',
-      'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A. Needle and LA drawing are illustrative.']
+    art: [[332, 183, 56], [440, 205, 52]],
+    ev: [[0, 3000, ['İğne lateralden düzlem içi ilerler, fasya iliakayı deler.', 'The needle advances in plane from lateral and pierces the fascia iliaca.']],
+      [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, sinirin lateral kenarında görünür.', '1. Test dose: LA appears under the fascia iliaca at the lateral edge of the nerve.']],
+      [5200, 7800, ['2. LA fasya iliaka ile iliopsoas arasında açılır, siniri kaldırır.', '2. LA opens between fascia iliaca and iliopsoas, lifting the nerve.']],
+      [7800, 11000, ['3. LA fasya iliakanın altında siniri çevreler ve arterin lateralinde kalır; arter lümenine geçmez.', '3. LA surrounds the nerve under the fascia iliaca and stays lateral to the artery; it does not enter the lumen.']]],
+    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A. Needle and LA drawing are illustrative.']
+  },
+  isb: {
+    pkg: 'isb', name: ['İnterskalen blok', 'Interscalene block'],
+    title: ['Sanal prob · İnterskalen blok (sağ, C6)', 'Virtual probe · Interscalene block (right, C6)'],
+    up: [-0.857, 0, 0.514], pn: [0, 1, 0], tiltFix: 0, /* prob deriye dik, oblik aksiyel */ tgt: [-38, -84, 1388], tip3: [-40, -84, 1392], la3: { at: [-41, -84, 1390], r: [7, 13, 6] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:c6', anchors: [['n:c5', [453, 105]], ['n:c7', [470, 297]]],
+    nerves: [["c5",2,[[-24,-74,1410],[-30,-80,1404],[-35,-83,1398],[-43,-84,1388],[-52,-85,1376]]],["c6",2.2,[[-25,-74,1398],[-31,-80,1393],[-37,-84,1387],[-45,-85,1378],[-53,-85,1371]]],["c7",2.3,[[-27,-72,1386],[-33,-79,1381],[-39,-84,1376],[-48,-86,1366],[-58,-87,1357]]],["c8",2.3,[[-30,-70,1373],[-36,-78,1369],[-43,-84,1364],[-52,-86,1355],[-60,-88,1349]]],["t1",2,[[-33,-67,1356],[-40,-76,1352],[-47,-83,1350],[-55,-86,1347],[-61,-88,1346]]],["ut",3,[[-52,-85,1374],[-62,-87,1362],[-75,-89,1348],[-90,-92,1335],[-104,-94,1326]]],["mt",2.6,[[-58,-87,1357],[-68,-89,1348],[-80,-91,1338],[-95,-94,1328],[-108,-96,1320]]],["lt",2.8,[[-60,-88,1348],[-70,-90,1342],[-82,-92,1334],[-96,-95,1324],[-110,-98,1314]]],["phr",1.2,[[-33,-86,1425],[-33,-89,1410],[-31,-93,1395],[-31,-97,1378],[-30,-99,1360],[-26,-101,1340]]],["dsn",1,[[-35,-80,1403],[-42,-78,1400],[-50,-74,1394],[-58,-70,1384]]]],
+    img: 'usg-isb.jpg', img2: 'usg-isb-temiz.jpg', /* yazarların gömülü etiketleri usg-gercek.js maskeleriyle temizlendi */ size: [770, 449], box: [6, 6, 758, 435], lab: [["m", 333, 107, "OSK", "MS"], ["m", 534, 107, "ASK", "AS"], ["m", 676, 77, "SKM", "SCM"], ["n", 453, 105, "C5", "C5"], ["n", 453, 204, "C6", "C6"], ["n", 441, 243, "C6", "C6"], ["n", 470, 297, "C7", "C7"], ["o", 54, 385, "Lateral", "Lateral"], ["o", 698, 385, "Medial", "Medial"]],
+    needle: [[22, 150], [470, 153]], tip: [478, 156], la: {"cx": 462, "cy": 172, "rx": 44, "ry": 62}, art: [],
+    ev: [[0, 3000, ['İğne lateralden düzlem içi, orta skalen içinden ilerler.', 'The needle advances in plane from lateral through middle scalene.']],
+      [3000, 5200, ['1. Test dozu: LA C5–C6 köklerinin yanında görünür.', '1. Test dose: LA appears beside the C5–C6 roots.']],
+      [5200, 7800, ['2. LA interskalen olukta açılır.', '2. LA opens in the interscalene groove.']],
+      [7800, 11000, ['3. LA C5–C6 köklerini geniş çevreler; damar lümenine girmez.', '3. LA widely surrounds the C5–C6 roots; it does not enter a vessel lumen.']]],
+    refs: 'Renes 2009 RAPM 10.1097/AAP.0b013e3181b49256; Kim 2019 Anesthesiology 10.1097/ALN.0000000000002841',
+    src: ['Gerçek kare: Pascarella G ve ark. J Clin Med 2021;10(4):781, Şekil 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Pascarella G et al. J Clin Med 2021;10(4):781, Figure 3. Needle and LA drawing are illustrative.']
+  },
+  ssna: {
+    pkg: 'omz', name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
+    title: ['Sanal prob · Ön supraskapular sinir bloğu (sağ)', 'Virtual probe · Anterior suprascapular nerve block (right)'],
+    up: [-0.371, 0.928, 0], pn: [0, 0, 1], tgt: [-76, -76, 1345], tip3: [-77.5, -67.5, 1346], la3: { at: [-75, -69, 1344.5], r: [10, 4, 7] },
+    hide: ["hum","dsp","dac","tmi","tma","trl","trs","pch","axa","n:axn","n:pc"],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:ssn', anchors: [['n:ssn', [325, 135]], ['sca', [24, 214]]],
+    img: 'usg-ssna.jpg', size: [702, 420], box: [0, 0, 702, 420], lab: [["v", 24, 214, "SkA", "ScA"], ["n", 70, 160, "ÜGa", "UTa"], ["n", 212, 158, "ÜGp", "UTp"], ["n", 325, 135, "SSS", "SSN"], ["o", 44, 18, "Medial", "Medial"], ["o", 656, 18, "Lateral", "Lateral"]],
+    needle: [[640, 0], [356, 122]], tip: [352, 124], la: {"cx": 325, "cy": 136, "rx": 60, "ry": 25, "rot": 0}, art: [[42, 205, 50]],
+    refs: 'Auyong 2018 Anesthesiology 10.1097/ALN.0000000000002208; Tran 2017 RAPM 10.1097/AAP.0000000000000529',
+    src: ['Gerçek kare: Coşarcan SK ve ark. Cureus 2022;14(11):e31350, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Coşarcan SK et al. Cureus 2022;14(11):e31350, Figure 1. Needle and LA drawing are illustrative.']
+  },
+  ccb: {
+    pkg: 'ust', name: ['Kostoklaviküler blok', 'Costoclavicular block'],
+    title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
+    /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
+    up: [0, 0, 1], pn: [0, 0.906, 0.423], tiltFix: 20, /* ışın kraniale */ tgt: [-92, -92, 1328], tip3: [-93, -82.5, 1328.5], la3: { at: [-92, -82, 1325.5], r: [11, 7, 8] },
+    hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","trt","sa","sm","ssa","sub","sca","scv"],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:lc', anchors: [['axa', [565, 437]], ['n:lc', [388, 415]]],
+    img: 'usg-ccb.jpg', size: [662, 746], box: [0, 0, 662, 746], lab: [["m", 540, 78, "PMaj", "PMaj"], ["m", 371, 190, "Subklavius", "Subclavius"], ["v", 565, 437, "AA", "AA"], ["n", 388, 415, "LK", "LC"], ["n", 205, 520, "PK", "PC"], ["n", 425, 502, "MK", "MC"], ["m", 109, 665, "SA", "SA"], ["o", 590, 690, "Plevra", "Pleura"], ["o", 48, 20, "Lateral", "Lateral"], ["o", 612, 20, "Medial", "Medial"]],
+    needle: [[0, 262], [280, 432]], tip: [284, 435], la: {"cx": 312, "cy": 450, "rx": 78, "ry": 46, "rot": 14}, art: [[572, 435, 62]],
+    refs: 'Li 2017 RAPM 10.1097/AAP.0000000000000566; Sala-Blanch 2016 RAPM 10.1097/AAP.0000000000000393',
+    src: ['Gerçek kare: Reeves MT ve ark. Clin Pract Cases Emerg Med 2023;7(4):221, Görüntü 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Reeves MT et al. Clin Pract Cases Emerg Med 2023;7(4):221, Image 3. Needle and LA drawing are illustrative.']
+  },
+  icb: {
+    pkg: 'ust', name: ['İnfraklaviküler blok', 'Infraclavicular block'],
+    title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
+    up: [0, 0, 1], pn: [1, 0, 0], tgt: [-112, -88, 1320], tip3: [-112, -85.5, 1324], la3: { at: [-112, -88, 1320], r: [14, 9, 9] },
+    hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","trt","sa","sm","ssa","sca","scv"],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'n:pc', anchors: [['axa', [499, 476]], ['n:pc', [499, 585]]],
+    img: 'usg-icb.jpg', size: [656, 675], box: [0, 0, 656, 675], lab: [["m", 190, 90, "P. majör", "P. major"], ["m", 190, 255, "P. minör", "P. minor"], ["v", 499, 476, "AA", "AA"], ["v", 313, 517, "AV", "AV"], ["n", 596, 471, "LK", "LC"], ["n", 423, 443, "MK", "MC"], ["n", 499, 585, "PK", "PC"], ["o", 50, 655, "Kaudal", "Caudal"], ["o", 604, 655, "Kranial", "Cranial"]],
+    needle: [[648, 330], [529, 531]], tip: [526, 536], la: {"cx": 495, "cy": 546, "rx": 95, "ry": 24, "rot": 0}, art: [[485, 477, 62], [307, 519, 80]],
+    ev: [[0, 3000, ['İğne kranialden düzlem içi, pektoral kaslardan geçer.', 'The needle advances in plane from cranial through the pectoral muscles.']],
+      [3000, 5200, ['1. Test dozu: LA aksiller arterin arkasında (saat 6) görünür.', '1. Test dose: LA appears behind the axillary artery (6 o\'clock).']],
+      [5200, 7800, ['2. LA arterin arkasında U biçiminde açılır.', '2. LA opens in a U shape behind the artery.']],
+      [7800, 11000, ['3. LA kordları sarar; arter ve ven lümenine girmez.', '3. LA surrounds the cords; it does not enter the artery or vein lumen.']]],
+    refs: 'Dingemans 2007 Anesth Analg 10.1213/01.ane.0000226101.63736.20; Tran 2017 RAPM 10.1097/AAP.0000000000000529',
+    src: ['Gerçek kare: Petrov PP ve ark. J Clin Med 2026;15(17):6892, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Petrov PP et al. J Clin Med 2026;15(17):6892, Figure 2. Needle and LA drawing are illustrative.']
+  },
+  axb: {
+    pkg: 'ust', name: ['Aksiller blok', 'Axillary block'],
+    title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
+    up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -69.8, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
+    hide: ["r1","r2","sa","sm","scl","pleura","trt","ssp","isp","ssa","sca","scv","pmj","pmk","pmin"],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:mn', anchors: [['bra', [343, 185]], ['n:mn', [328, 100]]],
+    img: 'usg-axb.jpg', size: [684, 540], box: [0, 0, 684, 540], lab: [["v", 343, 185, "AA", "AA"], ["n", 328, 100, "M", "M"], ["n", 474, 128, "U", "U"], ["n", 424, 200, "R", "R"], ["n", 196, 304, "MK", "MC"], ["m", 190, 78, "Biseps", "Biceps"], ["m", 82, 340, "KB", "CB"], ["o", 600, 168, "Konjoint tendon", "Conjoint tendon"], ["b", 150, 505, "Humerus", "Humerus"], ["o", 632, 522, "Medial", "Medial"], ["o", 42, 450, "Lateral", "Lateral"]],
+    needle: [[0, 92], [182, 236]], tip: [186, 239], la: {"cx": 165, "cy": 262, "rx": 90, "ry": 20, "rot": 8}, art: [[342, 201, 32]],
+    refs: 'Gili 2019 Clin Anat 10.1002/ca.23225; NYSORA aksiller blok (kol uzun eksenine dik, in-plane)',
+    src: ['Gerçek kare: Satapathy AR, Coventry DM. Anesthesiol Res Pract 2011;2011:173796, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Satapathy AR, Coventry DM. Anesthesiol Res Pract 2011;2011:173796, Figure 2. Needle and LA drawing are illustrative.']
   }
 };
 
-/* USG'de doku türü */
-var VEN = { fv: 1, eiv: 1, gsv: 1 };
+/* USG'de doku türü ve kısa adlar */
+var VEN = { fv: 1, eiv: 1, gsv: 1, ijv: 1, scv: 1, axv: 1, bas: 1 };
 var NAMES = { fa: ['FA', 'FA'], eia: ['FA', 'FA'], fv: ['FV', 'FV'], eiv: ['FV', 'FV'], ili: ['İliakus', 'Iliacus'], pso: ['Psoas', 'Psoas'],
   srt: ['Sartorius', 'Sartorius'], rf: ['Rektus femoris', 'Rectus femoris'], pec: ['Pektineus', 'Pectineus'], tfl: ['TFL', 'TFL'],
-  fem: ['Femur başı', 'Femoral head'], hip: ['İlium', 'Ilium'], 'n:fn': ['FS', 'FN'] };
+  fem: ['Femur başı', 'Femoral head'], hip: ['İlium', 'Ilium'], 'n:fn': ['FS', 'FN'],
+  sca: ['SkA', 'ScA'], cca: ['KKA', 'CCA'], ijv: ['İJV', 'IJV'], va: ['VA', 'VA'], scm: ['SKM', 'SCM'], sa: ['ASK', 'AS'], sm: ['OSK', 'MS'], omo: ['Omohyoid', 'Omohyoid'],
+  axa: ['AA', 'AA'], axv: ['AV', 'AV'], pmj: ['P. majör', 'P. major'], pmin: ['P. minör', 'P. minor'], scl: ['Subklavius', 'Subclavius'], clav: ['Klavikula', 'Clavicle'],
+  bks: ['Biseps', 'Biceps'], cbm: ['KB', 'CB'], hum: ['Humerus', 'Humerus'], trt: ['Trapez', 'Trapezius'],
+  'n:c5': ['C5', 'C5'], 'n:c6': ['C6', 'C6'], 'n:c7': ['C7', 'C7'], 'n:ssn': ['SSS', 'SSN'], 'n:ut': ['ÜG', 'UT'], 'n:lc': ['LK', 'LC'], 'n:pc': ['PK', 'PC'], 'n:mc': ['MK', 'MC'],
+  bra: ['BA', 'BA'], bas: ['BV', 'BV'], ssa: ['SSA', 'SSA'],
+  'n:mn': ['M', 'M'], 'n:un': ['U', 'U'], 'n:rn': ['R', 'R'], 'n:mcn': ['MK', 'MC'] };
 
 var S = null;
 
@@ -49,25 +125,26 @@ export function open(key, host) {
   host = host || document.body;
   var root = document.createElement('div'); root.className = 'svp'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', w(B.title[0], B.title[1]));
   root.innerHTML = '<style>' + CSS + '</style>' +
-    '<div class="svp-h"><b>' + w(B.title[0], B.title[1]) + '</b><span class="svp-tag">' + w('Deneme', 'Prototype') + '</span></div>' +
+    '<div class="svp-h"><b>' + w(B.title[0], B.title[1]) + '</b><span class="svp-tag">' + w('Deneme', 'Prototype') + '</span>' +
+    '<label class="svp-sel">' + w('Blok', 'Block') + ' <select class="s-blk">' + Object.keys(BLOK).map(function (k) { return '<option value="' + k + '"' + (k === (key || 'fnb') ? ' selected' : '') + '>' + w(BLOK[k].name[0], BLOK[k].name[1]) + '</option>'; }).join('') + '</select></label></div>' +
     '<div class="svp-m">' +
     '<div class="svp-3d"><canvas class="svp-c3"></canvas><div class="svp-load">' + w('Model yükleniyor…', 'Loading model…') + '</div>' +
     '<div class="svp-z"><button type="button" class="z-in" aria-label="' + w('Yakınlaştır', 'Zoom in') + '">+</button><button type="button" class="z-out" aria-label="' + w('Uzaklaştır', 'Zoom out') + '">−</button></div>' +
     '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı sürükleyerek çevir · tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space to orbit · wheel to zoom') + '</div></div>' +
-    '<div class="svp-us"><div class="svp-uw"><canvas class="svp-cu" width="505" height="490"></canvas><div class="svp-mode"></div></div>' +
+    '<div class="svp-us"><div class="svp-uw"><canvas class="svp-cu" width="' + B.box[2] + '" height="' + B.box[3] + '"></canvas><div class="svp-mode"></div></div>' +
     '<div class="svp-q"><div class="svp-qb"><i></i></div><span class="svp-qt"></span></div>' +
     '<ul class="svp-hint" aria-live="polite"></ul></div>' +
     '</div>' +
     '<div class="svp-k">' +
     '<label>' + w('Döndür', 'Rotate') + ' <input type="range" class="r-yaw" min="-90" max="90" step="1"><output class="o-yaw"></output></label>' +
-    '<label>' + w('Eğ (kranial +)', 'Tilt (cranial +)') + ' <input type="range" class="r-tilt" min="-40" max="40" step="1"><output class="o-tilt"></output></label>' +
+    '<label>' + w('Eğ', 'Tilt') + ' <input type="range" class="r-tilt" min="-40" max="40" step="1"><output class="o-tilt"></output></label>' +
     '<label>' + w('Derinlik', 'Depth') + ' <input type="range" class="r-dep" min="30" max="60" step="5"><output class="o-dep"></output></label>' +
     '</div>' +
     '<div class="svp-pad" aria-label="' + w('Prob tuşları (basılı tutunca sürer)', 'Probe buttons (hold to repeat)') + '">' +
-    '<button type="button" data-a="y+">↑ ' + w('Kranial', 'Cranial') + '</button><button type="button" data-a="y-">↓ ' + w('Kaudal', 'Caudal') + '</button>' +
-    '<button type="button" data-a="x-">← ' + w('Lateral', 'Lateral') + '</button><button type="button" data-a="x+">→ ' + w('Medial', 'Medial') + '</button>' +
+    '<button type="button" data-a="a+"></button><button type="button" data-a="a-"></button>' +
+    '<button type="button" data-a="b-"></button><button type="button" data-a="b+"></button>' +
     '<button type="button" data-a="r-">⟲ ' + w('Döndür', 'Rotate') + '</button><button type="button" data-a="r+">⟳ ' + w('Döndür', 'Rotate') + '</button>' +
-    '<button type="button" data-a="t+">' + w('Eğ kranial', 'Tilt cranial') + '</button><button type="button" data-a="t-">' + w('Eğ kaudal', 'Tilt caudal') + '</button>' +
+    '<button type="button" data-a="t+"></button><button type="button" data-a="t-"></button>' +
     '</div>' +
     '<div class="svp-b">' +
     '<button type="button" class="b-fing"></button>' +
@@ -82,13 +159,13 @@ export function open(key, host) {
     '<p class="svp-s">' + w('Şematik maket ve modelden türetilmiş temsilî ultrason kesiti; gerçek kare uzman pozunda gösterilir. Hekim kararı esastır. ', 'Schematic model and an illustrative ultrasound section derived from it; the real frame appears at the expert pose. Clinical judgement prevails. ') +
     w(B.src[0], B.src[1]) + '</p>';
   host.appendChild(root);
-  S = { B: B, root: root, key: key || 'fnb', parts: [], meshes: [], pose: Object.assign({}, B.start), depth: 40, ghost: false, labels: true, cut: true, real: true,
+  S = { B: B, root: root, key: key || 'fnb', parts: [], meshes: [], pose: null, depth: B.depth || 40, ghost: false, labels: true, cut: true, real: true,
     dirty: true, snap: false, fmode: (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 'prob' : 'oto', sec: null, anim: null, alpha: 0, raf: 0, t0: performance.now() };
   var J = 'anat/' + B.pkg;
   return Promise.all([fetch(J + '.json').then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); }),
-    (window.BN_ANAT_B64 ? Promise.resolve(Uint8Array.from(atob(window.BN_ANAT_B64), function (c) { return c.charCodeAt(0); }).buffer) /* önizleme: ikili dosya sunulamayan ortam */
+    (window.BN_ANAT_B64 && window.BN_ANAT_B64[B.pkg] ? Promise.resolve(Uint8Array.from(atob(window.BN_ANAT_B64[B.pkg]), function (c) { return c.charCodeAt(0); }).buffer) /* önizleme: ikili dosya sunulamayan ortam */
       : fetch(J + '.bin').then(function (r) { if (!r.ok) throw new Error('bin'); return r.arrayBuffer(); })),
-    new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = B.img; })])
+    new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = B.img2 || B.img; })])
     .then(function (a) { build(a[0], a[1], a[2]); });
 }
 
@@ -101,6 +178,83 @@ export function close() {
 }
 
 /* ---------- yapım ---------- */
+/* blok çerçevesi: z' = up (derinin dışı), y' = USG düzleminin normali, x' = y' × z' (ekran sağı).
+   İğnenin girdiği taraf gerçek karedeki tarafla aynı olacak biçimde x' (ve y') işareti seçilir. */
+function blockFrame(B, J) {
+  var z = new THREE.Vector3().fromArray(B.up).normalize(), n = new THREE.Vector3().fromArray(B.pn);
+  var y = n.clone().addScaledVector(z, -n.dot(z)).normalize(), x = new THREE.Vector3().crossVectors(y, z);
+  if (B.tip3 && B.needle) {
+    var cs = J.c, tip = mm(B.tip3, cs), tg = mm(B.tgt || B.tip3, cs), ent = tip.clone().sub(tg);
+    var fromLeft = B.needle[0][0] < (B.box[0] + B.box[2] / 2);
+    var side = ent.dot(x); if (Math.abs(side) < 1e-4) side = mm(B.tip3, cs).dot(x) - mm(B.tgt || B.tip3, cs).dot(x);
+    /* iğne ucu hedefin iğne tarafındadır; yoksa iğne yönünü kare tarafına göre kullan */
+    if ((fromLeft && side > 0) || (!fromLeft && side < 0)) { x.negate(); y.negate(); }
+  }
+  return { x: x, y: y, z: z };
+}
+function mm(p, c) { return new THREE.Vector3((p[0] - c[0]) / 1000, (p[2] - c[2]) / 1000, -(p[1] - c[1]) / 1000); }
+function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)); }
+
+/* paketi blok çerçevesinde hazırla (gizli parçalar hiç kullanılmaz: deri, kesit ve 3B'de yok) */
+function prep(J, buf, B) {
+  var F = blockFrame(B, J), hide = B.hide || [], parts = [];
+  J.parts.forEach(function (p) {
+    if (p.g === 'blk' || hide.indexOf(p.id) > -1) return;
+    var q = new Int16Array(buf, p.vo, p.vc * 3), pos = new Float32Array(p.vc * 3), v = new THREE.Vector3();
+    for (var k = 0; k < p.vc; k++) {
+      v.set(J.lo[0] + ((q[k * 3] + 32767) / 65534) * J.span[0], J.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * J.span[1], J.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * J.span[2]);
+      pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z);
+    }
+    var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
+    parts.push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: p.vc });
+  });
+  var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
+    : ((J.x && J.x.nerves) || []).map(function (n) { return [n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q); })]; });
+  NV.forEach(function (n) {
+    if (hide.indexOf('n:' + n[0]) > -1) return;
+    var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
+    parts.push({ id: 'n:' + n[0], kind: 'nv', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg });
+  });
+  var X = {};
+  if (B.tgt) X.tgt = toB(mm(B.tgt, J.c), F);
+  if (B.tip3) X.tip = toB(mm(B.tip3, J.c), F);
+  if (B.la3) X.la = { at: toB(mm(B.la3.at, J.c), F), r: B.la3.r.map(function (v) { return v / 1000; }) };
+  return { F: F, parts: parts, X: X };
+}
+
+/* paket + deri + uzman pozu. Deri normali hedefin üstünde "up"tan >12° saparsa çerçeve gerçek deri normaline göre bir kez yenilenir */
+function setup(J, buf) {
+  var B = S.B, P = prep(J, buf, B); S.F = P.F; S.parts = P.parts; S.X = P.X; S.side = Math.sign(J.c[0]) || -1;
+  buildSkin(null, null);
+  if (!B.uzman && S.X.tgt && !B.upFixed) {
+    var N = skinN(S.X.tgt.x, S.X.tgt.y), Nl = S.F.x.clone().multiplyScalar(N.x).addScaledVector(S.F.y, N.y).addScaledVector(S.F.z, N.z);
+    if (N.z < Math.cos(12 * Math.PI / 180)) {
+      B.up = Nl.toArray().map(function (v) { return +v.toFixed(3); }); B.upFixed = 1;
+      P = prep(J, buf, B); S.F = P.F; S.parts = P.parts; S.X = P.X; buildSkin(null, null);
+    }
+  }
+  if (!B.uzman) B.uzman = solveExpert();
+}
+
+/* uzman pozu: prob hedefin üstünde, düzlem normali bloğun USG düzlemi normaline (pn) eşit olacak döndürme/eğim */
+function solveExpert() {
+  var B = S.B, n = toB(new THREE.Vector3().fromArray(B.pn).normalize(), S.F), T = S.X.tgt;
+  var p = { x: T.x, y: T.y, yaw: 0, tilt: 0 }, best = null;
+  for (var it = 0; it < 4; it++) {
+    best = null;
+    var t0 = B.tiltFix != null ? B.tiltFix : -40, t1 = B.tiltFix != null ? B.tiltFix : 40;
+    for (var yw = -70; yw <= 70; yw += 2) for (var tl = t0; tl <= t1; tl += 2) {
+      var f = frame({ x: p.x, y: p.y, yaw: yw, tilt: tl }), d = 1 - Math.abs(f.E.dot(n));
+      if (!best || d < best.d) best = { d: d, yaw: yw, tilt: tl, sgn: Math.sign(f.E.dot(n)) };
+    }
+    p.yaw = best.yaw; p.tilt = best.tilt;
+    /* hedef düzlemde ve ortada olsun: C'yi düzlem içinde ve uzun eksende kaydır */
+    var f2 = frame(p), r = T.clone().sub(f2.C), off = r.dot(f2.E), s = r.dot(f2.L);
+    p.x += f2.E.x * off + f2.L.x * s; p.y += f2.E.y * off + f2.L.y * s;
+  }
+  return { x: +p.x.toFixed(4), y: +p.y.toFixed(4), yaw: p.yaw, tilt: p.tilt };
+}
+
 function build(J, buf, img) {
   var root = S.root, c3 = root.querySelector('.svp-c3');
   root.querySelector('.svp-load').remove();
@@ -114,31 +268,24 @@ function build(J, buf, img) {
   var kl = new THREE.DirectionalLight(0xffffff, 2.0); kl.position.set(-0.5, 1, 0.6); scene.add(kl);
   var fl = new THREE.DirectionalLight(0xcfe6ff, 0.6); fl.position.set(0.8, 0.4, -0.5); scene.add(fl);
 
-  /* hasta sırtüstü: modelin ön yüzü (+z) yukarı bakar, kranial uzağa */
-  var M = new THREE.Group(); M.rotation.x = -Math.PI / 2; scene.add(M); S.M = M;
+  setup(J, buf);
+  /* hasta sırtüstü (ön yüz yukarı, kranial uzağa); iç grup blok çerçevesini paketin gerçek duruşuna geri döndürür */
+  var sup = new THREE.Group(); sup.rotation.x = -Math.PI / 2; scene.add(sup);
+  var M = new THREE.Group(); M.matrixAutoUpdate = false; M.matrix.makeBasis(S.F.x, S.F.y, S.F.z); sup.add(M); S.M = M;
   S.clip = new THREE.Plane(); var clips = [S.clip];
-
   var COL = { bone: 0xE9DFC6, dm: 0xA83E38, sm: 0xBF5A4E, art: 0xC8262E, ven: 0x3A5FA6, nv: 0xF2C94C };
-  J.parts.forEach(function (p) {
-    var q = new Int16Array(buf, p.vo, p.vc * 3), pos = new Float32Array(p.vc * 3);
-    for (var k = 0; k < q.length; k++) { var a = k % 3; pos[k] = J.lo[a] + ((q[k] + 32767) / 65534) * J.span[a]; }
-    var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
-    if (p.g === 'blk') return;
-    var kind = p.g === 'ves' ? (VEN[p.id] ? 'ven' : 'art') : p.g;
-    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
-    var m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: COL[kind], roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, transparent: kind === 'sm', opacity: kind === 'sm' ? 0.55 : 1 }));
-    M.add(m);
-    S.parts.push({ id: p.id, kind: kind, pos: pos, idx: idx, n: p.vc });
-  });
-  /* sinirler: paketteki şematik yollar, tüp olarak */
-  ((J.x && J.x.nerves) || []).forEach(function (n) {
-    var pts = n[3].map(function (p) { return new THREE.Vector3().fromArray(p); });
-    var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, n[1], 10, false);
-    var m = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips })); M.add(m);
-    S.parts.push({ id: 'n:' + n[0], kind: 'nv', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count });
+  S.parts.forEach(function (p) {
+    var g = p.geo;
+    if (!g) { g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setIndex(new THREE.BufferAttribute(p.idx, 1)); g.computeVertexNormals(); }
+    var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips })
+      : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
+    M.add(new THREE.Mesh(g, mat));
   });
 
   buildSkin(M, clips);
+  var so = S.B.startOff || { dx: -0.03, dy: 0.03, yaw: 30, tilt: 15 }, U = S.B.uzman;
+  S.B.start = S.B.start || { x: U.x + so.dx, y: U.y + so.dy, yaw: clamp(U.yaw + so.yaw, -90, 90), tilt: clamp(U.tilt + so.tilt, -40, 40) };
+  S.pose = Object.assign({}, S.B.start);
   S.probe = makeProbe(false); M.add(S.probe);
   S.ghostP = makeProbe(true); S.ghostP.visible = false; M.add(S.ghostP);
   setProbeObj(S.ghostP, S.B.uzman);
@@ -148,9 +295,12 @@ function build(J, buf, img) {
   S.la3 = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.MeshStandardMaterial({ color: 0x27AE60, transparent: true, opacity: 0.5, depthWrite: false }));
   S.la3.visible = false; M.add(S.la3);
 
-  /* kamera: hastanın sağında, ayak tarafından kasığa bakış */
-  S.orb = { th: -0.75, ph: 0.85, r: 0.30, tg: new THREE.Vector3(0.0, 0.008, 0.02) };
-  S.tgW = new THREE.Vector3(); M.updateMatrixWorld(true);
+  /* kamera: derinin dışından, uzman pozuna bakış */
+  scene.updateMatrixWorld(true);
+  var tgB = new THREE.Vector3(U.x, U.y, skinH(U.x, U.y) - 0.01), tW = tgB.clone().applyMatrix4(M.matrixWorld);
+  var dW = new THREE.Vector3(0.35, -0.55, 1).applyMatrix4(M.matrixWorld).sub(new THREE.Vector3().applyMatrix4(M.matrixWorld)).normalize();
+  S.orb = { th: Math.atan2(dW.x, dW.z), ph: clamp(Math.acos(clamp(dW.y, -1, 1)), 0.15, 1.45), r: 0.30, tg: tgB };
+  S.tgW = tW;
 
   /* ultrason kanvası ve desenleri */
   S.cu = root.querySelector('.svp-cu'); S.cx = S.cu.getContext('2d');
@@ -163,7 +313,10 @@ function build(J, buf, img) {
 
 /* deri: paketteki yapıların ön zarfı + ciltaltı kalınlığı, yumuşatılmış */
 function buildSkin(M, clips) {
-  var x0 = -0.095, y0 = -0.135, st = 0.004, nx = 44, ny = 69, E = new Float32Array(nx * ny).fill(-1);
+  var bx = [1, -1], by = [1, -1];
+  S.parts.forEach(function (p) { if (p.kind === 'nv') return; for (var i = 0; i < p.n; i++) { var x = p.pos[i * 3], y = p.pos[i * 3 + 1]; if (x < bx[0]) bx[0] = x; if (x > bx[1]) bx[1] = x; if (y < by[0]) by[0] = y; if (y > by[1]) by[1] = y; } });
+  var st = 0.004, x0 = bx[0] - 0.012, y0 = by[0] - 0.012, nx = Math.ceil((bx[1] - bx[0] + 0.024) / st) + 1, ny = Math.ceil((by[1] - by[0] + 0.024) / st) + 1, E = new Float32Array(nx * ny).fill(-1);
+  S.lim = { x: [bx[0], bx[1]], y: [by[0], by[1]] };
   function put(x, y, z) {
     var ix = Math.round((x - x0) / st), iy = Math.round((y - y0) / st);
     if (ix < 0 || iy < 0 || ix >= nx || iy >= ny) return;
@@ -203,6 +356,7 @@ function buildSkin(M, clips) {
   for (k = 0; k < H.length; k++) H[k] = Math.max(H[k], E[k] + 0.005);
   H = blur(H, nx, ny, 1);
   S.sk = { x0: x0, y0: y0, st: st, nx: nx, ny: ny, H: H };
+  if (!M) return;
   var g = new THREE.PlaneGeometry((nx - 1) * st, (ny - 1) * st, nx - 1, ny - 1), P = g.attributes.position;
   for (var i = 0; i < P.count; i++) {
     var x = P.getX(i) + x0 + (nx - 1) * st / 2, y = P.getY(i) + y0 + (ny - 1) * st / 2;
@@ -233,9 +387,8 @@ function skinN(x, y) {
 function frame(p) {
   var C = new THREE.Vector3(p.x, p.y, skinH(p.x, p.y)), N = skinN(p.x, p.y);
   var L = new THREE.Vector3(1, 0, 0); L.addScaledVector(N, -L.dot(N)).normalize();
-  if (S.B.lat > 0) L.negate();
-  L.applyAxisAngle(N, THREE.MathUtils.degToRad(p.yaw) * (S.B.lat < 0 ? 1 : -1));
-  var D = N.clone().negate().applyAxisAngle(L, THREE.MathUtils.degToRad(p.tilt) * (S.B.lat < 0 ? 1 : -1));
+  L.applyAxisAngle(N, THREE.MathUtils.degToRad(p.yaw));
+  var D = N.clone().negate().applyAxisAngle(L, THREE.MathUtils.degToRad(p.tilt));
   var E = new THREE.Vector3().crossVectors(L, D).normalize();
   return { C: C, L: L, D: D, E: E, N: N };
 }
@@ -324,36 +477,43 @@ function match(p) {
 var YAKIN = 1.8;
 function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
 
+/* blok çerçevesindeki bir yön → anatomik sözcük (sağ taraf: +x medial) */
+function anat(vB) {
+  var F = S.F, v = F.x.clone().multiplyScalar(vB[0]).addScaledVector(F.y, vB[1]).addScaledVector(F.z, vB[2] || 0);
+  var med = S.side < 0 ? 1 : -1, c = [v.x * med, v.y, v.z], i = 0;
+  for (var k = 1; k < 3; k++) if (Math.abs(c[k]) > Math.abs(c[i])) i = k;
+  var W2 = [[w('mediale', 'medially'), w('laterale', 'laterally')], [w('kraniale', 'cranially'), w('kaudale', 'caudally')], [w('öne', 'anteriorly'), w('arkaya', 'posteriorly')]];
+  return W2[i][c[i] >= 0 ? 0 : 1];
+}
 function hints(m) {
-  var H = [], B = S.B, T = B.tol, med = B.lat < 0 ? 1 : -1;
-  var ok = m.dpos <= T.pos * YAKIN;
-  if (ok) H.push([1, w('Konum: inguinal kıvrımda, arter ile sinir görüntüde', 'Position: at the inguinal crease, artery and nerve in view')]);
+  var H = [], T = S.B.tol, nm = w(S.B.name[0], S.B.name[1]);
+  if (m.dpos <= T.pos * YAKIN) H.push([1, w('Konum: hedef ve işaret yapılar görüntüde', 'Position: target and landmarks in view')]);
   else {
-    var parts = [];
-    if (Math.abs(m.dx) > 3) parts.push(Math.round(Math.abs(m.dx)) + ' mm ' + (m.dx * med > 0 ? w('mediale', 'medially') : w('laterale', 'laterally')));
-    if (Math.abs(m.dy) > 3) parts.push(Math.round(Math.abs(m.dy)) + ' mm ' + (m.dy > 0 ? w('kraniale', 'cranially') : w('kaudale', 'caudally')));
-    H.push([0, w('Probu ', 'Slide the probe ') + parts.join(w(' ve ', ' and ')) + w(' kaydır.', '.')]);
+    var ps = [], ax = Math.abs(m.dx) >= Math.abs(m.dy) ? [[m.dx, [1, 0]], [m.dy, [0, 1]]] : [[m.dy, [0, 1]], [m.dx, [1, 0]]];
+    ax.forEach(function (a) { if (Math.abs(a[0]) > 3) ps.push(Math.round(Math.abs(a[0])) + ' mm ' + anat([a[1][0] * Math.sign(a[0]), a[1][1] * Math.sign(a[0])])); });
+    H.push([0, w('Probu ', 'Slide the probe ') + ps.join(w(' ve ', ' and ')) + w(' kaydır.', '.')]);
   }
-  if (Math.abs(m.dyaw) <= T.yaw * YAKIN) H.push([1, w('Yön: kıvrıma paralel, transvers', 'Orientation: parallel to the crease, transverse')]);
-  else H.push([0, w('Probu ', 'Rotate the probe ') + Math.round(Math.abs(m.dyaw)) + '° ' + (m.dyaw > 0 ? w('lateral ucu kraniale gelecek şekilde', 'bringing the lateral end cranially') : w('lateral ucu kaudale gelecek şekilde', 'bringing the lateral end caudally')) + w(' döndür; uzun eksen kıvrıma paralel olsun.', ' so the long axis lies parallel to the crease.')]);
-  if (Math.abs(m.dtilt) <= T.tilt * YAKIN) H.push([1, w('Eğim: deriye dik ya da hafif kranial; sinir en parlak görünüyor', 'Tilt: perpendicular or slightly cranial; the nerve looks brightest')]);
-  else H.push([0, w('Işını ', 'Tilt the beam ') + Math.round(Math.abs(m.dtilt)) + '° ' + (m.dtilt > 0 ? w('kaudale eğ', 'caudally') : w('kraniale eğ', 'cranially')) + w('; sap deriye dik olsun.', ' so the handle is perpendicular to the skin.')]);
+  if (Math.abs(m.dyaw) <= T.yaw * YAKIN) H.push([1, w('Yön: ', 'Orientation: ') + nm + w(' için uzun eksen doğru', ' long axis correct')]);
+  else H.push([0, w('Probu ', 'Rotate the probe ') + Math.round(Math.abs(m.dyaw)) + '° ' + (m.dyaw > 0 ? '⟲' : '⟳') + w(' yönünde döndür.', ' way.')]);
+  if (Math.abs(m.dtilt) <= T.tilt * YAKIN) H.push([1, w('Eğim: uzman eğimine yakın', 'Tilt: close to the expert tilt')]);
+  else H.push([0, w('Işını ', 'Tilt the beam ') + Math.round(Math.abs(m.dtilt)) + '° ' + anat([0, m.dtilt > 0 ? -1 : 1, 0]) + w(' eğ.', '.')]);
   return H;
 }
 
 /* ---------- çizim: ultrason ---------- */
 function drawUS(now) {
-  var g = S.cx, W = 505, Hh = 490, k = Hh / S.depth, half = 19 * k, cx0 = W / 2;
+  var g = S.cx, W = S.cu.width, Hh = S.cu.height, k = Hh / S.depth, half = 19 * k, cx0 = W / 2, bx = S.B.box[0], by = S.B.box[1];
   var m = S.m, sec = S.sec, alpha = S.real ? S.alpha : 0;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh);
 
   /* kesit → piksel; uzman pozunda gerçek karenin işaretlerine doğru ölçek/kaydırma (dönme yok) */
   var tr = { s: 1, tx: 0, ty: 0 };
-  var nv = sec.find(function (o) { return o.id === 'n:fn'; }), ar = sec.find(function (o) { return o.id === 'fa'; }) || sec.find(function (o) { return o.id === 'eia'; });
-  if (alpha > 0 && nv && ar && S.img) {
-    var A = S.B.anchor, p1 = [cx0 + nv.c[0] * 1000 * k, nv.c[1] * 1000 * k], p2 = [cx0 + ar.c[0] * 1000 * k, ar.c[1] * 1000 * k];
-    var sc = Math.max(0.5, Math.min(2, (A.a[0] - A.n[0]) / Math.max(20, p2[0] - p1[0])));
-    var mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2, ix = (A.n[0] + A.a[0]) / 2, iy = (A.n[1] + A.a[1]) / 2;
+  var AN = S.B.anchors, o1 = sec.find(function (o) { return o.id === AN[0][0]; }), o2 = sec.find(function (o) { return o.id === AN[1][0]; });
+  if (alpha > 0 && o1 && o2 && S.img) {
+    var q1 = [AN[0][1][0] - bx, AN[0][1][1] - by], q2 = [AN[1][1][0] - bx, AN[1][1][1] - by];
+    var p1 = [cx0 + o1.c[0] * 1000 * k, o1.c[1] * 1000 * k], p2 = [cx0 + o2.c[0] * 1000 * k, o2.c[1] * 1000 * k];
+    var sc = Math.max(0.5, Math.min(2, Math.hypot(q2[0] - q1[0], q2[1] - q1[1]) / Math.max(20, Math.hypot(p2[0] - p1[0], p2[1] - p1[1]))));
+    var mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2, ix = (q1[0] + q2[0]) / 2, iy = (q1[1] + q2[1]) / 2;
     var a = smooth(0, 1, alpha); tr = { s: 1 + (sc - 1) * a, tx: (ix - mx * sc) * a, ty: (iy - my * sc) * a };
   }
   g.save();
@@ -379,7 +539,7 @@ function drawUS(now) {
   /* fasya lata: yapıların üst zarfı, geniş pencerede düzleştirilmiş, ~2 mm üstte */
   fasLata(g, P, sec.filter(function (o) { return o.kind !== 'bone' && o.kind !== 'nv'; }));
   /* fasya iliaka: lateralde iliopsoas yüzü → sinirin üstü → femoral damarların derini */
-  fasIliaca(g, P, sec);
+  if (S.B.fi) fasIliaca(g, P, sec);
   /* damarlar: anekoik lümen, parlak duvar, arkasında akustik güçlenme; arter atımı */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var puls = reduce ? 1 : 1 + 0.045 * Math.max(0, Math.sin(now / 1000 * 2 * Math.PI * 1.2));
@@ -393,9 +553,11 @@ function drawUS(now) {
   sec.filter(function (o) { return o.kind === 'nv'; }).forEach(function (o) {
     var c = P(o.c);
     g.save(); g.translate(c[0], c[1]);
-    var rx = (o.id === 'n:fn' ? 4.5 : 1.4) * k, ry = (o.id === 'n:fn' ? 2.2 : 1.0) * k;
+    /* sinir kesiti: hedef femoral sinir yassı oval (literatür), diğerleri kesit boyutunda */
+    var ex = [0, 0]; o.loops.forEach(function (l) { l.forEach(function (q) { ex[0] = Math.max(ex[0], Math.abs(q[0] - o.c[0])); ex[1] = Math.max(ex[1], Math.abs(q[1] - o.c[1])); }); });
+    var big = S.B.fi && o.id === S.B.nerve, rx = (big ? 4.5 : clamp(ex[0] * 1000, 1.2, 4)) * k, ry = (big ? 2.2 : clamp(ex[1] * 1000, 1.0, 3)) * k;
     g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = '#cfcfcf'; g.fill();
-    if (o.id === 'n:fn') { g.save(); g.clip(); g.fillStyle = S.honey; g.fillRect(-rx, -ry, 2 * rx, 2 * ry); g.restore(); g.strokeStyle = '#f5f5f5'; g.lineWidth = 2; g.stroke(); }
+    if (rx > 2 * k) { g.save(); g.clip(); g.fillStyle = S.honey; g.fillRect(-rx, -ry, 2 * rx, 2 * ry); g.restore(); g.strokeStyle = '#f5f5f5'; g.lineWidth = 2; g.stroke(); }
     g.restore();
   });
   /* benek, derinlik zayıflaması, deri çizgisi */
@@ -420,10 +582,10 @@ function drawUS(now) {
   }
   /* gerçek kare */
   if (alpha > 0 && S.img) {
-    g.save(); g.globalAlpha = smooth(0.15, 1, alpha); g.drawImage(S.img, 0, 0, W, Hh);
+    g.save(); g.globalAlpha = smooth(0.15, 1, alpha); g.drawImage(S.img, bx, by, W, Hh, 0, 0, W, Hh);
     if (S.labels && alpha > 0.6) {
       g.globalAlpha = smooth(0.6, 1, alpha); g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'center';
-      S.B.lab.forEach(function (l) { var col = { n: '#F2C94C', v: '#ff6b6b', ve: '#7fa8ff', m: '#e9e1cf', o: '#ffffff' }[l[0]]; lbl(g, w(l[3], l[4]), l[1], l[2], col, l[0] === 'o'); });
+      S.B.lab.forEach(function (l) { var col = { n: '#F2C94C', v: '#ff6b6b', ve: '#7fa8ff', m: '#e9e1cf', b: '#EDE3C4', o: '#ffffff' }[l[0]] || '#ffffff'; lbl(g, w(l[3], l[4]), l[1] - bx, l[2] - by, col, l[0] === 'o'); });
     }
     g.restore();
     if (S.anim) drawAnim(g, now);
@@ -478,24 +640,18 @@ function lbl(g, t, x, y, col, plain) {
 }
 
 /* iğne ve evreli LA yayılımı (gerçek kare üzerinde; 3B ile eş zamanlı) */
-var EV = [
-  [0, 3000, ['İğne lateralden düzlem içi ilerler, fasya iliakayı deler.', 'The needle advances in plane from lateral and pierces the fascia iliaca.']],
-  [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, sinirin lateral kenarında görünür.', '1. Test dose: LA appears under the fascia iliaca at the lateral edge of the nerve.']],
-  [5200, 7800, ['2. LA fasya iliaka ile iliopsoas arasında açılır, siniri kaldırır.', '2. LA opens between fascia iliaca and iliopsoas, lifting the nerve.']],
-  [7800, 11000, ['3. LA fasya iliakanın altında siniri çevreler ve arterin lateralinde kalır; arter lümenine geçmez.', '3. LA surrounds the nerve under the fascia iliaca and stays lateral to the artery; it does not enter the lumen.']]
-];
 function drawAnim(g, now) {
-  var t = now - S.anim.t0, B = S.B, n0 = B.needle[0], tip = B.tip, la = B.la;
+  var t = now - S.anim.t0, B = S.B, bx = B.box[0], by = B.box[1], n0 = [B.needle[0][0] - bx, B.needle[0][1] - by], tip = [B.tip[0] - bx, B.tip[1] - by], la = B.la;
   var u = Math.min(1, t / 3000), nx = n0[0] + (tip[0] - n0[0]) * u, ny = n0[1] + (tip[1] - n0[1]) * u;
-  var ph = t < 3000 ? 0 : t < 5200 ? 0.28 : t < 7800 ? 0.28 + 0.4 * smooth(5200, 7800, t) : 0.68 + 0.6 * smooth(7800, 11000, t);
-  if (t >= 3000 && t < 5200) ph = 0.28 * smooth(3000, 5200, t);
+  var ph = t < 3000 ? 0 : t < 5200 ? 0.28 * smooth(3000, 5200, t) : t < 7800 ? 0.28 + 0.4 * smooth(5200, 7800, t) : 0.68 + 0.6 * smooth(7800, 11000, t);
   if (ph > 0) {
-    /* LA fasya iliakanın altında sinirin çevresinde ve arterin lateralinde kalır: medial kenar arter duvarının 10 px lateralinde sabit,
-       büyüdükçe laterale açılır; arter lümeni ayrıca kırpma ile dışarıda bırakılır */
-    var A = B.art, lim = A.cx - A.r - 10, rx = la.rx * 1.3 * ph, ry = la.ry * 1.3 * Math.max(ph, 0.35), cx = Math.min(la.cx, lim - rx);
+    /* LA geniş yayılır ama damar lümenlerine (B.art) girmez: lümenler kırpma ile dışarıda bırakılır */
+    var rx = la.rx * 1.3 * ph, ry = la.ry * 1.3 * Math.max(ph, 0.35);
     g.save();
-    g.beginPath(); g.rect(0, 0, 505, 490); g.arc(A.cx, A.cy, A.r + 8, 0, Math.PI * 2, true); g.clip('evenodd');
-    g.translate(cx, la.cy);
+    g.beginPath(); g.rect(0, 0, g.canvas.width, g.canvas.height);
+    (B.art || []).forEach(function (A) { g.moveTo(A[0] - bx + A[2] + 8, A[1] - by); g.arc(A[0] - bx, A[1] - by, A[2] + 8, 0, Math.PI * 2, true); });
+    g.clip('evenodd');
+    g.translate(la.cx - bx, la.cy - by); if (la.rot) g.rotate(la.rot * Math.PI / 180);
     var rg = g.createRadialGradient(0, 0, 2, 0, 0, rx); rg.addColorStop(0, 'rgba(39,174,96,.55)'); rg.addColorStop(1, 'rgba(39,174,96,.12)');
     g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     g.fillStyle = rg; g.fill(); g.setLineDash([5, 4]); g.strokeStyle = '#27AE60'; g.lineWidth = 1.5; g.stroke(); g.restore();
@@ -503,20 +659,30 @@ function drawAnim(g, now) {
   g.save(); g.strokeStyle = '#eef3f6'; g.lineWidth = 3; g.shadowColor = '#fff'; g.shadowBlur = 6;
   g.beginPath(); g.moveTo(n0[0], n0[1]); g.lineTo(nx, ny); g.stroke();
   g.beginPath(); g.arc(nx, ny, 3.5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.restore();
-  var ev = EV.filter(function (e) { return t >= e[0]; }).pop();
-  if (ev) { g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'left'; wrapText(g, w(ev[2][0], ev[2][1]), 12, 30, 480); }
+  var ev = (B.ev || GEN_EV).filter(function (e) { return t >= e[0]; }).pop();
+  if (ev) { g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'left'; wrapText(g, w(ev[2][0], ev[2][1]), 12, 30, Math.min(480, g.canvas.width - 30)); }
   /* 3B */
-  var f = S.f, la3 = S.la3d;
+  var la3 = S.la3d;
   if (la3) {
     S.ndl.visible = true; S.ndl.position.copy(la3.entry); S.ndl.lookAt(S.M.localToWorld(la3.tip.clone())); S.ndl.scale.set(1, 1, la3.len * Math.max(0.001, u));
     S.ndl.matrixAutoUpdate = true;
-    S.la3.visible = ph > 0; var r = Math.max(0.001, ph);
-    /* 3B: LA'nın medial kenarı femoral arterin lateral duvarından 2 mm uzakta kalır */
-    var hw = 0.012 * r, cs = la3.ts + 0.004 * r; if (la3.lim != null) cs = Math.min(cs, la3.lim - hw);
-    S.la3.position.copy(f.C).addScaledVector(f.L, cs).addScaledVector(f.D, la3.tt);
-    S.la3.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.L, f.E, f.D.clone().negate()));
-    S.la3.scale.set(hw, 0.018 * r, 0.005 * Math.max(r, 0.4));
+    S.la3.visible = ph > 0; var r = Math.max(0.05, ph) * 1.2;
+    var R3 = la3.r.map(function (v) { return v * r; }), sc = vesselFit(la3.at, R3);
+    S.la3.position.copy(la3.at); S.la3.scale.set(R3[0] * sc, R3[1] * sc, R3[2] * sc);
   }
+}
+/* 3B LA elipsoidi hiçbir damar köşesini içine almayacak kadar küçültülür (damar lümenine girmez) */
+function vesselFit(c, R) {
+  var sc = 1;
+  for (var it = 0; it < 12; it++) {
+    var hit = false;
+    S.parts.forEach(function (p) {
+      if (hit || (p.kind !== 'art' && p.kind !== 'ven')) return;
+      for (var i = 0; i < p.n; i++) { var dx = (p.pos[i * 3] - c.x) / (R[0] * sc), dy = (p.pos[i * 3 + 1] - c.y) / (R[1] * sc), dz = (p.pos[i * 3 + 2] - c.z) / (R[2] * sc); if (dx * dx + dy * dy + dz * dz < 1) { hit = true; return; } }
+    });
+    if (!hit) break; sc *= 0.85;
+  }
+  return sc;
 }
 function wrapText(g, s, x, y, mw) {
   var words = s.split(' '), line = '', lines = [];
@@ -571,7 +737,7 @@ function bindUI() {
     if (drag.mode === 'p') {
       ndc(e); var h = skinHit(); if (!h) return;
       if (drag.ox == null) { drag.ox = S.pose.x - h.x; drag.oy = S.pose.y - h.y; return; }
-      S.pose.x = clamp(h.x + drag.ox, -0.075, 0.06); S.pose.y = clamp(h.y + drag.oy, -0.115, 0.115); changed();
+      S.pose.x = h.x + drag.ox; S.pose.y = h.y + drag.oy; limPose(S.pose); changed();
     }
     else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 1.45); drag.x = e.clientX; drag.y = e.clientY; }
   });
@@ -580,11 +746,25 @@ function bindUI() {
   c3.addEventListener('pointerup', endDrag); c3.addEventListener('pointercancel', endDrag);
   /* yön tuşları: basılı tutunca tekrar eder */
   var rep = null;
+  /* yön tuşları anatomik: derinin üstünde en çok görünen iki eksen (kranial–kaudal, medial–lateral ya da ön–arka) */
+  var med = S.side < 0 ? 1 : -1, AX = [[[0, 1, 0], ['Kranial', 'Cranial'], ['Kaudal', 'Caudal']], [[med, 0, 0], ['Medial', 'Medial'], ['Lateral', 'Lateral']], [[0, 0, 1], ['Ön', 'Anterior'], ['Arka', 'Posterior']]]
+    .map(function (a) { var v = new THREE.Vector3().fromArray(a[0]), t = [v.dot(S.F.x), v.dot(S.F.y)], l = Math.hypot(t[0], t[1]); return { d: [t[0] / (l || 1), t[1] / (l || 1)], l: l, n: a }; })
+  ;
+  /* klinik okunuş için önce kranial–kaudal ve medial–lateral; deri üstünde yeterince görünmüyorsa ön–arka */
+  var pref = AX.filter(function (a) { return a.l >= 0.35; });
+  AX = pref.length >= 2 ? pref : AX.slice().sort(function (a, b) { return b.l - a.l; });
+  var PA = { 'a+': [AX[0].d, 1], 'a-': [AX[0].d, -1], 'b+': [AX[1].d, 1], 'b-': [AX[1].d, -1] };
+  function plab(sel, t) { var b = R.querySelector('.svp-pad [data-a="' + sel + '"]'); if (b) b.textContent = t; }
+  plab('a+', '↑ ' + w(AX[0].n[1][0], AX[0].n[1][1])); plab('a-', '↓ ' + w(AX[0].n[2][0], AX[0].n[2][1]));
+  plab('b+', '→ ' + w(AX[1].n[1][0], AX[1].n[1][1])); plab('b-', '← ' + w(AX[1].n[2][0], AX[1].n[2][1]));
+  var tw = anat([0, 1, 0]), tw2 = anat([0, -1, 0]);
+  function cap(x) { return x.charAt(0).toLocaleUpperCase('tr') + x.slice(1); }
+  plab('t+', w(cap(tw) + ' eğ', 'Tilt ' + tw)); plab('t-', w(cap(tw2) + ' eğ', 'Tilt ' + tw2));
   function step(a) {
-    var p = S.pose, med = S.B.lat < 0 ? 1 : -1;
-    if (a === 'y+') p.y += 0.002; else if (a === 'y-') p.y -= 0.002; else if (a === 'x+') p.x += 0.002 * med; else if (a === 'x-') p.x -= 0.002 * med;
+    var p = S.pose;
+    if (PA[a]) { p.x += PA[a][0][0] * 0.002 * PA[a][1]; p.y += PA[a][0][1] * 0.002 * PA[a][1]; }
     else if (a === 'r+') p.yaw += 3; else if (a === 'r-') p.yaw -= 3; else if (a === 't+') p.tilt += 2; else if (a === 't-') p.tilt -= 2;
-    p.x = clamp(p.x, -0.075, 0.06); p.y = clamp(p.y, -0.115, 0.115); p.yaw = clamp(p.yaw, -90, 90); p.tilt = clamp(p.tilt, -40, 40); changed();
+    limPose(p); changed();
   }
   [].forEach.call(R.querySelectorAll('.svp-pad button'), function (b) {
     var a = b.getAttribute('data-a');
@@ -592,6 +772,7 @@ function bindUI() {
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(b._t); if (rep) { clearInterval(rep); rep = null; } if (ev === 'pointerup') trySnap(); }); });
     b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(a); trySnap(); } });
   });
+  R.querySelector('.s-blk').onchange = function (e) { var k = e.target.value, h = S.root.parentNode; close(); open(k, h); };
   R.querySelector('.b-snap').onclick = function () { S.snap = true; };
   ry.addEventListener('change', trySnap); rt.addEventListener('change', trySnap);
   c3.addEventListener('wheel', function (e) { e.preventDefault(); S.orb.r = clamp(S.orb.r * (1 + Math.sign(e.deltaY) * 0.1), 0.15, 0.8); }, { passive: false });
@@ -603,23 +784,30 @@ function bindUI() {
       case 'q': case 'Q': p.yaw -= 3; break; case 'e': case 'E': p.yaw += 3; break; case 'w': case 'W': p.tilt += 2; break; case 's': case 'S': p.tilt -= 2; break;
       default: u = false;
     }
-    if (u) { e.preventDefault(); S.snap = false; p.yaw = clamp(p.yaw, -90, 90); p.tilt = clamp(p.tilt, -40, 40); changed(); }
+    if (u) { e.preventDefault(); S.snap = false; limPose(p); changed(); }
   };
   window.addEventListener('keydown', S.onkey);
 }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function limPose(p) { var L = S.lim; p.x = clamp(p.x, L.x[0], L.x[1]); p.y = clamp(p.y, L.y[0], L.y[1]); p.yaw = clamp(p.yaw, -90, 90); p.tilt = clamp(p.tilt, -40, 40); }
 function changed() { S.dirty = true; S.syncSliders(); }
 /* yakalama: bırakıldığında uzman pozuna toleransın 1,8 katı kadar yakınsa prob yumuşakça yerine oturur */
 function trySnap() { if (match(S.pose).e <= YAKIN) S.snap = true; }
 
 function prepNeedle3d() {
-  var f = S.f, nv = S.sec.find(function (o) { return o.id === 'n:fn'; });
-  if (!nv) { S.la3d = null; return; }
-  var ts = nv.c[0] - 0.005, tt = nv.c[1], es = -0.026;
-  var tip = f.C.clone().addScaledVector(f.L, ts).addScaledVector(f.D, tt), entry = f.C.clone().addScaledVector(f.L, es).addScaledVector(f.D, 0.002);
-  var ar = S.sec.find(function (o) { return o.id === 'fa'; }) || S.sec.find(function (o) { return o.id === 'eia'; }), lim = null;
-  if (ar) { lim = Infinity; ar.loops.forEach(function (l) { l.forEach(function (q) { if (q[0] < lim) lim = q[0]; }); }); lim -= 0.002; }
-  S.la3d = { tip: tip, entry: entry, len: tip.distanceTo(entry), ts: ts, tt: tt, lim: lim };
+  var f = S.f, B = S.B, side = (B.needle[0][0] - B.box[0]) < B.box[2] / 2 ? -1 : 1, X = S.X, tip, at, R;
+  if (X.tip && X.la) {
+    /* uç ve LA paketin doğrulanmış 3B değerlerinden; düzleme izdüşürülür */
+    var r = X.tip.clone().sub(f.C); tip = f.C.clone().addScaledVector(f.L, r.dot(f.L)).addScaledVector(f.D, r.dot(f.D));
+    var r2 = X.la.at.clone().sub(f.C); at = f.C.clone().addScaledVector(f.L, r2.dot(f.L)).addScaledVector(f.D, r2.dot(f.D)); R = X.la.r;
+  } else {
+    var nv = S.sec.find(function (o) { return o.id === B.nerve; }); if (!nv) { S.la3d = null; return; }
+    tip = f.C.clone().addScaledVector(f.L, nv.c[0] + 0.005 * side).addScaledVector(f.D, nv.c[1]);
+    at = tip.clone().addScaledVector(f.L, -0.004 * side); R = [0.012, 0.018, 0.005];
+  }
+  var entry = f.C.clone().addScaledVector(f.L, 0.026 * side).addScaledVector(f.D, 0.002);
+  S.la3d = { tip: tip, entry: entry, len: tip.distanceTo(entry), at: at, r: R };
+  S.la3.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.L, f.E, f.D.clone().negate()));
 }
 
 function resize() {
@@ -642,8 +830,8 @@ function loop() {
     S.sec = section(S.f);
     /* dış iliak parçaları femoral damarla üst üste binerse kesitte yalnız femoral damar kalır */
     var ids = S.sec.map(function (o) { return o.id; });
-    S.sec = S.sec.filter(function (o) { return !(o.id === 'eia' && ids.indexOf('fa') > -1) && !(o.id === 'eiv' && ids.indexOf('fv') > -1); });
-    seat(S.sec);
+    var dd = S.B.dedupe || []; S.sec = S.sec.filter(function (o) { return !dd.some(function (d) { return o.id === d[0] && ids.indexOf(d[1]) > -1; }); });
+    if (S.B.fi) seat(S.sec);
     S.m = match(S.pose);
     /* 3B kesit: prob düzleminin kranial yarısı kaldırılır */
     if (S.cut) { var nW = S.f.E.clone().negate().transformDirection(S.M.matrixWorld), cW = S.f.C.clone().applyMatrix4(S.M.matrixWorld); S.clip.setFromNormalAndCoplanarPoint(nW, cW); }
@@ -701,6 +889,7 @@ function makeHoney() {
 var CSS =
   '.svp{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#0d161a;color:#E5EEF0;font:14px var(--font-body,system-ui,-apple-system,sans-serif)}' +
   '.svp-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #22343b}' +
+  '.svp-sel{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#9AADB4}.svp-sel select{min-height:40px;font-size:16px;border-radius:8px;background:#15242b;color:#E5EEF0;border:1px solid #2c444c;padding:0 8px}' +
   '.svp-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;background:#3b2f12;color:#F2C94C}' +
   '.svp-m{flex:1;min-height:0;display:flex;gap:8px;padding:8px}' +
   '.svp-3d{flex:1.15;position:relative;min-width:0;border-radius:10px;overflow:hidden;background:#0a1215}' +
@@ -723,4 +912,4 @@ var CSS =
   '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
-export var __test = { set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
+export var __test = { setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };

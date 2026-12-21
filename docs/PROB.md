@@ -14,20 +14,23 @@ Bütün prob kurallarının tek kaynağı bu dosyadır (3B animasyonlardaki prob
 - Token tasarrufu: az ekran görüntüsü, kısa rapor; 5 blokluk gruplar hâlinde ilerle.
 
 ## Mimari
-- `app/sanal-prob.js` – motor; `open(key)` ile açılır. `app/sanal-prob-onizleme.html` – deneme sayfası (`?b=<blok>` ile blok seçimi).
+- `app/sanal-prob.js` – motor; `open(key)` ile açılır, başlıktaki seçiciyle blok değişir. `app/sanal-prob-onizleme.html` – deneme sayfası.
 - Model: `anat/<pkg>.json|bin` (BP3D tabanlı sadeleştirilmiş). Deri yüzeyi paket yapılarının dış zarfından (blok çerçevesinde +z) türetilir, ≈1 cm ciltaltı.
-- Blok çerçevesi: paket koordinatları bloğun `up` (deri dışarı) ve `ax` (ekran sağı/uzun eksen) vektörleriyle döndürülür; motor bu çerçevede deri, prob, kesit ve yakınlık hesaplar.
+- Blok çerçevesi: z' = `up` (deri dışı), y' = `pn` (USG düzlemi normali, z''ye dik bileşeni), x' = y'×z'; iğnenin girdiği taraf gerçek karedekiyle aynı olacak biçimde x'/y' işareti seçilir. Deri normali hedefin üstünde `up`tan >12° saparsa çerçeve gerçek deri normaline göre bir kez yenilenir. Motor bu çerçevede deri, prob, kesit ve yakınlık hesaplar; 3B'de paket gerçek duruşunda gösterilir.
+- Uzman pozu `uzman` yazılmamışsa çözülür: prob hedefin (`tgt`) üstünde, düzlem normali `pn` olacak döndürme/eğim (eğim literatürle sabitse `tiltFix`).
+- LA: karede `art` lümenleri kırpılır; 3B'de elipsoit hiçbir damar köşesini içine almayacak kadar küçültülür.
+- Yön tuşları anatomik (önce kranial–kaudal, medial–lateral; deri üstünde görünmüyorsa ön–arka).
 - Kesit: üçgen–düzlem kesişimi → kapalı halkalar → ultrason görünümü (kas çizgili, damar anekoik + arka güçlenme, kemik parlak + gölge, sinir bal peteği).
 - Uzman pozunda gerçek kare (`usg-*.jpg`, `usg-gercek.js` verisinden kopyalanan etiket/iğne/LA alanları); sinir–damar işaretleriyle ölçek/kaydırma hizası, yumuşak geçiş.
 - Önizleme (özel Claude sayfası): https://claude.ai/artifact/AzDWS5UvykdGCXh1hUg5ws — kaynak `/mnt/project-files/bloknavi/sanal-prob-onizleme/` (three.js jsdelivr 0.170.0; `.bin` sunulamadığı için base64 `anat/<pkg>-bin.js`).
 - Yerel dal: `sanal-prob-femoral`; yamalar `/mnt/project-files/bloknavi/*.patch`.
 
 ## Blok verisi şeması (`BLOK[key]`)
-- `pkg` paket; `hide` gizlenecek parça kimlikleri; `up`, `ax` blok çerçevesi; `lat` ekran solu tarafı (−1/+1).
+- `pkg` paket; `hide` kullanılmayan parçalar (deri, kesit ve 3B'den çıkar); `up`, `pn` çerçeve; `tiltFix` sabit eğim; `nerves` (paket sinir içermiyorsa, BP3D mm).
 - `uzman {x,y,yaw,tilt}` (blok çerçevesi, m ve derece); `tol {pos mm, yaw °, tilt °}`; `start` başlangıç pozu.
-- `nerve` hedef sinir kimliği, `vessel` işaret damarı kimliği (hiza ve LA sınırı için).
-- Gerçek kare: `img, size, lab, needle, tip, la {cx,cy,rx,ry,rot}, art [{cx,cy,r}]` (LA'nın giremeyeceği damar lümenleri), `anchor {n, a}` (karede sinir ve damar).
-- `steps` (LA evre yazıları), `src` (görüntü kaynağı), `refs` (prob pozu kaynakları).
+- `tgt` hedef, `tip3` iğne ucu, `la3 {at, r}` 3B LA (BP3D mm, `anat-gercek.js`'ten); `nerve` hedef sinir; `anchors [[kimlik,[x,y]],…]` iki yapı ↔ karedeki yeri (hiza için).
+- Gerçek kare: `img` (`img2` maskesi temizlenmiş kopya), `size, box, lab, needle, tip, la {cx,cy,rx,ry,rot}`, `art [[cx,cy,r]]` (LA'nın giremeyeceği damar lümenleri; karedeki koyu lümenden otomatik ölçüldü).
+- `ev` (iğne/LA evre yazıları; yoksa genel), `src` (görüntü kaynağı), `refs` (prob pozu kaynakları), `fi` (femoral'e özgü fasya iliaka ve siniri kasa oturtma).
 
 ## Femoral (fnb) – doğrulanmış
 - Uzman: inguinal kıvrım, ligamentin hemen distali, transvers/kıvrıma paralel, sap dik ya da hafif kranial (+8°); karede lateralden mediale sinir, arter, ven. `uzman {x .020, y .003, yaw 0, tilt 8}`, `tol {12, 20, 15}`.
@@ -35,22 +38,33 @@ Bütün prob kurallarının tek kaynağı bu dosyadır (3B animasyonlardaki prob
 - LA: karede arter lümeni `{332,183,56}` dışı; 3B'de arter lateral duvarından 2 mm uzak.
 - Kaynaklar: NYSORA femoral sinir bloğu sayfası; Ogami 2017 Clin Anat 30:413, 10.1002/ca.22852; Marhofer 1997 Anesth Analg 85:854, 10.1097/00000539-199710000-00026; kare Sonawane 2022 Cureus e21953 (CC BY 3.0).
 
+## Grup 1 – üst ekstremite (21 Ara 2026, önizlemede)
+Uzman pozları çözücüyle hesaplandı (blok çerçevesinde). Kaynaklar `anat3d.js` BLK `s` listesindeki PubMed'de doğrulanmış çalışmalardır.
+| Blok | Uzman pozu (prob, düzlem) | Kesitte uzmanda | Kaynak |
+|---|---|---|---|
+| isb | C6, lateral boyun, transvers (oblik aksiyel), deriye dik (`tiltFix 0`); iğne lateralden | C5–C6 kökleri ön ve orta skalen arasında, 1,8–2,3 cm; frenik ön skalen üstünde | Renes 2009 10.1097/AAP.0b013e3181b49256; Kim 2019 10.1097/ALN.0000000000002841 |
+| ssna | supraklaviküler fossa, koronal, ışın kaudale (+10°); iğne lateralden | SSS omohyoid altında, ~2,2 cm | Auyong 2018 10.1097/ALN.0000000000002208; Tran 2017 10.1097/AAP.0000000000000529 |
+| ccb | klavikula altı, klavikulaya paralel, ışın kraniale (`tiltFix 20`); iğne lateralden | aksiller arter ~2,3 cm, kordlar lateralinde, ven medialde | Li 2017 10.1097/AAP.0000000000000566; Sala-Blanch 2016 10.1097/AAP.0000000000000393 |
+| icb | korakoidin medial–kaudali, parasagital (+12°); iğne kranialden | aksiller arter ~2,9 cm; LK üstte, PK arkada (saat 6), MK medialde; ven medial-yüzeyel | Dingemans 2007 10.1213/01.ane.0000226101.63736.20; Tran 2017 |
+| axb | aksilla, kol uzun eksenine dik (+12°); iğne lateralden (biseps tarafı) | brakiyal arter ~2,2 cm; median, ulnar, radyal çevresinde | Gili 2019 10.1002/ca.23225; NYSORA aksiller blok |
+Not: `ust` paketinde kol gövde yanında (addüksiyonda); 3B atlas animasyonundaki 90° abdüksiyon burada yok. Kostoklaviküler ve infraklavikülerde modelin derisi kraniale ~45° bakıyor; yön tuşları bu deriye göre etiketlenir.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
 | fnb femoral | Önizlemede | Sln düzeltmeleri işlendi; siteye çıkış onay bekliyor |
-| isb interskalen | Sırada (grup 1) | |
-| ssna ön supraskapular | Sırada (grup 1) | |
-| ccb kostoklaviküler | Sırada (grup 1) | |
-| icb infraklaviküler | Sırada (grup 1) | |
-| axb aksiller | Sırada (grup 1) | |
+| isb interskalen | Önizlemede (grup 1) | kare maskeleri temizlendi (`usg-isb-temiz.jpg`) |
+| ssna ön supraskapular | Önizlemede (grup 1) | |
+| ccb kostoklaviküler | Önizlemede (grup 1) | |
+| icb infraklaviküler | Önizlemede (grup 1) | |
+| axb aksiller | Önizlemede (grup 1) | |
 | pecs1, pecs2, tap, mtapa | Sırada (grup 2) | gerçek karesi doğrulanmış |
 | diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
 
 ## Yeni blok ekleme adımları
-1. `anat-gercek.js` girdisinden `pkg`, `hide`, `cut` (USG düzlemi), `needle`, `la` değerlerini al; `usg-gercek.js` girdisinden kare alanlarını kopyala.
-2. Blok çerçevesini (`up`, `ax`) seç: `up` probun oturduğu derinin dışarı yönü, `ax` probun uzun ekseni (ekran sağı).
-3. Uzman pozunu cut düzlemi ve iğne ucundan hesapla; kesitte hedef sinir + işaret damarı görüntüde mi, derinlik literatürle uyumlu mu bak.
+1. `anat-gercek.js` girdisinden `pkg`, `hide`, `needle.tip`, `la`, `target` değerlerini al (oradaki `cut` görsel kesittir, USG düzlemi olmayabilir); `usg-gercek.js` girdisinden kare alanlarını kopyala; maske varsa kareyi temizle (`img2`).
+2. `up` (probun oturduğu deri) ve `pn` (literatürdeki USG düzleminin normali) yaz; eğim literatürde sabitse `tiltFix`.
+3. Çözücünün bulduğu uzman pozunda kesitte hedef + işaret yapılar görüntüde mi, derinlik ve komşuluk literatürle uyumlu mu bak (Node testi: `t12`). İki `anchors` yapısını seç.
 4. Prob yerini, yönünü, eğimini ve iğne yönünü en az iki kaynakla karşılaştır (`anat3d.js` BLK `s` kaynakları + NYSORA/PubMed); `refs`'e yaz.
 5. Karede damar lümenlerini (`art`) işaretle; LA evrelerini lümen dışında tut, yayılımı geniş göster.
 6. Node testleri (kesit, yakınlık, çizim) + önizlemeyi aynı linkte yenile; bu tabloyu güncelle.
