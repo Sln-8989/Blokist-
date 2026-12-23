@@ -12,6 +12,7 @@ Bütün prob kurallarının tek kaynağı bu dosyadır (3B animasyonlardaki prob
 - Kendi modelimiz (`app/anat/*.bin|json` paketleri); hasta pozisyonu ve ekstremite açıları korunur; lisans yalnız ana sitede.
 - Siteye çıkış, main'e push ve birleştirme yalnız Sln'in açık onayıyla. Şu an hiçbiri yapılmadı.
 - Token tasarrufu: az ekran görüntüsü, kısa rapor; 5 blokluk gruplar hâlinde ilerle.
+- Geniş anatomi alanı (Sln, 23 Ara 2026: "Daha geniş bir anatomi alanı göstermesi ve orada prob oynayabilmek gerekiyor"): her blok ana paketin yanına komşu paketleri (`ctx`) yükler; 3B'de ve deride görünür, prob bütün bu alanda gezer, kesit her yerde modelden çıkar. Kamera başta geniş açar (r 0,46 m), yakınlaştırma 0,12–1,4 m.
 
 ## Mimari
 - `app/sanal-prob.js` – motor; `open(key)` ile açılır, başlıktaki seçiciyle blok değişir. `app/sanal-prob-onizleme.html` – deneme sayfası.
@@ -26,7 +27,7 @@ Bütün prob kurallarının tek kaynağı bu dosyadır (3B animasyonlardaki prob
 - Yerel dal: `sanal-prob-femoral`; yamalar `/mnt/project-files/bloknavi/*.patch`.
 
 ## Blok verisi şeması (`BLOK[key]`)
-- `pkg` paket; `hide` kullanılmayan parçalar (deri, kesit ve 3B'den çıkar); `up`, `pn` çerçeve; `tiltFix` sabit eğim; `nerves` (paket sinir içermiyorsa, BP3D mm).
+- `pkg` paket; `ctx` komşu paketler (aynı kimlikli yapının yalnız ana paket kutusu dışındaki üçgenleri eklenir; `ALIAS` farklı adları eşler: asc=sa, msc=sm); `hide` kullanılmayan parçalar (deri, kesit ve 3B'den çıkar); `up`, `pn` çerçeve; `tiltFix` sabit eğim; `nerves` (paket sinir içermiyorsa, BP3D mm).
 - `uzman {x,y,yaw,tilt}` (blok çerçevesi, m ve derece); `tol {pos mm, yaw °, tilt °}`; `start` başlangıç pozu.
 - `tgt` hedef, `tip3` iğne ucu, `la3 {at, r}` 3B LA (BP3D mm, `anat-gercek.js`'ten); `nerve` hedef sinir; `anchors [[kimlik,[x,y]],…]` iki yapı ↔ karedeki yeri (hiza için).
 - Gerçek kare: `img` (`img2` maskesi temizlenmiş kopya), `size, box, lab, needle, tip, la {cx,cy,rx,ry,rot}`, `art [[cx,cy,r]]` (LA'nın giremeyeceği damar lümenleri; karedeki koyu lümenden otomatik ölçüldü).
@@ -58,6 +59,15 @@ Not: `ust` paketinde kol gövde yanında (addüksiyonda); 3B atlas animasyonunda
 - icb: modelde pektoral kaslar arterin önüne düşmüyor (BodyParts3D duruşu). `bands`: P. majör 3–12 mm, P. minör 14–19 mm şematik bant; yalnız o kaslar kesitteyken.
 - Yeni şema alanları: `rel {art, nv{id:[s,t,r]}, ves{id:[s,t]}}` (mm, uzman kesitinde arter merkezine göre), `bands`, `skinAll`, `tip2`, `la2`.
 - Kol açısı: paket kolu addüksiyonda; Sln kuralı (aksillerde ~83° abdüksiyon) modelde yok, kesit buna göre yeniden düzenlendi. Kolu döndürmek ayrı iş.
+
+### Komşu paketler (`ctx`, 23 Ara 2026)
+| Blok | ana | ctx | prob alanı (deri kutusu) |
+|---|---|---|---|
+| fnb | ing | pel, acb | 22 × 63 cm (kasıktan diz üstüne) |
+| isb | isb | omz | 19 × 39 cm |
+| ssna | omz | isb | 22 × 17 cm |
+| ccb, icb, axb | ust | isb, kol | 23–35 × 46–50 cm |
+Uzman pozu ve uzman kesiti değişmedi (t15 ile denetlendi). Önizlemede ek paketler `anat/pel|acb|kol-bin.js`.
 
 ## Blok durumu
 | Blok | Durum | Not |

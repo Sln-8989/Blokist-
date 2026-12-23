@@ -22,7 +22,7 @@ var GEN_EV = [
 ];
 var BLOK = {
   fnb: {
-    pkg: 'ing', name: ['Femoral sinir bloğu', 'Femoral nerve block'],
+    pkg: 'ing', ctx: ['pel', 'acb'], name: ['Femoral sinir bloğu', 'Femoral nerve block'],
     title: ['Sanal prob · Femoral sinir bloğu (sağ kasık)', 'Virtual probe · Femoral nerve block (right groin)'],
     up: [0, 0, 1], pn: [0, 1, 0],
     uzman: { x: 0.020, y: 0.003, yaw: 0, tilt: 8 }, /* inguinal ligamentin hemen distali; sinir iliopsoas üzerinde */
@@ -39,7 +39,7 @@ var BLOK = {
     src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A. Needle and LA drawing are illustrative.']
   },
   isb: {
-    pkg: 'isb', name: ['İnterskalen blok', 'Interscalene block'],
+    pkg: 'isb', ctx: ['omz'], name: ['İnterskalen blok', 'Interscalene block'],
     title: ['Sanal prob · İnterskalen blok (sağ, C6)', 'Virtual probe · Interscalene block (right, C6)'],
     up: [-0.857, 0, 0.514], pn: [0, 1, 0], tiltFix: 0, /* prob deriye dik, oblik aksiyel */ tgt: [-38, -84, 1388], tip3: [-40, -84, 1392], la3: { at: [-41, -84, 1390], r: [7, 13, 6] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:c6', anchors: [['n:c5', [453, 105]], ['n:c7', [470, 297]]],
@@ -54,7 +54,7 @@ var BLOK = {
     src: ['Gerçek kare: Pascarella G ve ark. J Clin Med 2021;10(4):781, Şekil 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Pascarella G et al. J Clin Med 2021;10(4):781, Figure 3. Needle and LA drawing are illustrative.']
   },
   ssna: {
-    pkg: 'omz', name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
+    pkg: 'omz', ctx: ['isb'], name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
     title: ['Sanal prob · Ön supraskapular sinir bloğu (sağ)', 'Virtual probe · Anterior suprascapular nerve block (right)'],
     up: [-0.371, 0.928, 0], pn: [0, 0, 1], tgt: [-76, -76, 1345], tip3: [-77.5, -67.5, 1346], la3: { at: [-75, -69, 1344.5], r: [10, 4, 7] },
     hide: ["hum","dsp","dac","tmi","tma","trl","trs","pch","axa","n:axn","n:pc"],
@@ -65,7 +65,7 @@ var BLOK = {
     src: ['Gerçek kare: Coşarcan SK ve ark. Cureus 2022;14(11):e31350, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Coşarcan SK et al. Cureus 2022;14(11):e31350, Figure 1. Needle and LA drawing are illustrative.']
   },
   ccb: {
-    pkg: 'ust', name: ['Kostoklaviküler blok', 'Costoclavicular block'],
+    pkg: 'ust', ctx: ['isb', 'kol'], name: ['Kostoklaviküler blok', 'Costoclavicular block'],
     title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
     /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
     up: [0, 0, 1], pn: [0, 0.906, 0.423], tiltFix: 20, /* ışın kraniale */ tgt: [-92, -92, 1328], tip3: [-93, -82.5, 1328.5], la3: { at: [-92, -82, 1325.5], r: [11, 7, 8] },
@@ -77,7 +77,7 @@ var BLOK = {
     src: ['Gerçek kare: Reeves MT ve ark. Clin Pract Cases Emerg Med 2023;7(4):221, Görüntü 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Reeves MT et al. Clin Pract Cases Emerg Med 2023;7(4):221, Image 3. Needle and LA drawing are illustrative.']
   },
   icb: {
-    pkg: 'ust', name: ['İnfraklaviküler blok', 'Infraclavicular block'],
+    pkg: 'ust', ctx: ['isb', 'kol'], name: ['İnfraklaviküler blok', 'Infraclavicular block'],
     title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
     up: [0, 0, 1], upFixed: 1, skinAll: 1, pn: [0.874, 0.485, 0], tiltFix: 0, tgt: [-117, -93, 1320], tip3: [-117, -89, 1322], la3: { at: [-117, -89, 1320], r: [14, 9, 9] },
     hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","trt","sa","sm","ssa","sca","scv","n:mcn","n:mn","n:un","n:rn"],
@@ -96,7 +96,7 @@ var BLOK = {
     src: ['Gerçek kare: Petrov PP ve ark. J Clin Med 2026;15(17):6892, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Petrov PP et al. J Clin Med 2026;15(17):6892, Figure 2. Needle and LA drawing are illustrative.']
   },
   axb: {
-    pkg: 'ust', name: ['Aksiller blok', 'Axillary block'],
+    pkg: 'ust', ctx: ['isb', 'kol'], name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
     hide: ["r1","r2","sa","sm","scl","pleura","trt","ssp","isp","ssa","sca","scv","pmj","pmk","pmin"],
@@ -117,6 +117,8 @@ var BLOK = {
 };
 
 /* USG'de doku türü ve kısa adlar */
+/* paketler arası aynı yapının farklı kimlikleri */
+var ALIAS = { asc: 'sa', msc: 'sm' };
 var VEN = { fv: 1, eiv: 1, gsv: 1, ijv: 1, scv: 1, axv: 1, bas: 1 };
 var NAMES = { fa: ['FA', 'FA'], eia: ['FA', 'FA'], fv: ['FV', 'FV'], eiv: ['FV', 'FV'], ili: ['İliakus', 'Iliacus'], pso: ['Psoas', 'Psoas'],
   srt: ['Sartorius', 'Sartorius'], rf: ['Rektus femoris', 'Rectus femoris'], pec: ['Pektineus', 'Pectineus'], tfl: ['TFL', 'TFL'],
@@ -173,12 +175,16 @@ export function open(key, host) {
   host.appendChild(root);
   S = { B: B, root: root, key: key || 'fnb', parts: [], meshes: [], pose: null, depth: B.depth || 40, ghost: false, labels: true, cut: true, real: true,
     dirty: true, snap: false, fmode: (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 'prob' : 'oto', sec: null, anim: null, alpha: 0, raf: 0, t0: performance.now() };
-  var J = 'anat/' + B.pkg;
-  return Promise.all([fetch(J + '.json').then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); }),
-    (window.BN_ANAT_B64 && window.BN_ANAT_B64[B.pkg] ? Promise.resolve(Uint8Array.from(atob(window.BN_ANAT_B64[B.pkg]), function (c) { return c.charCodeAt(0); }).buffer) /* önizleme: ikili dosya sunulamayan ortam */
-      : fetch(J + '.bin').then(function (r) { if (!r.ok) throw new Error('bin'); return r.arrayBuffer(); })),
+  /* ana paket + çevre paketleri (B.ctx): prob daha geniş bir bölgede gezer; çevre paketi yüklenemezse onsuz devam */
+  return Promise.all([loadPkg(B.pkg), Promise.all((B.ctx || []).map(function (k) { return loadPkg(k).catch(function () { return null; }); })),
     new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = B.img2 || B.img; })])
-    .then(function (a) { build(a[0], a[1], a[2]); });
+    .then(function (a) { S.ctx = a[1].filter(Boolean); build(a[0][0], a[0][1], a[2]); });
+}
+function loadPkg(name) {
+  var J = 'anat/' + name;
+  return Promise.all([fetch(J + '.json').then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); }),
+    (window.BN_ANAT_B64 && window.BN_ANAT_B64[name] ? Promise.resolve(Uint8Array.from(atob(window.BN_ANAT_B64[name]), function (c) { return c.charCodeAt(0); }).buffer) /* önizleme: ikili dosya sunulamayan ortam */
+      : fetch(J + '.bin').then(function (r) { if (!r.ok) throw new Error('bin'); return r.arrayBuffer(); }))]);
 }
 
 export function close() {
@@ -209,19 +215,41 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
 
 /* paketi blok çerçevesinde hazırla (gizli parçalar hiç kullanılmaz: deri, kesit ve 3B'de yok) */
 function prep(J, buf, B) {
-  var F = blockFrame(B, J), hide = B.hide || [], parts = [], extra = [];
-  J.parts.forEach(function (p) {
-    if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll)) return;
-    var q = new Int16Array(buf, p.vo, p.vc * 3), pos = new Float32Array(p.vc * 3), v = new THREE.Vector3();
-    for (var k = 0; k < p.vc; k++) {
-      v.set(J.lo[0] + ((q[k * 3] + 32767) / 65534) * J.span[0], J.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * J.span[1], J.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * J.span[2]);
-      pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z);
-    }
-    var idx = p.i32 ? new Uint32Array(buf, p.io, p.ic) : new Uint16Array(buf, p.io, p.ic);
-    (hide.indexOf(p.id) > -1 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: p.vc });
+  var F = blockFrame(B, J), hide = B.hide || [], parts = [], extra = [], seen = {};
+  /* çevre paketleri ana paketin yerel çerçevesine kaydırılır; aynı kimlikli yapı iki kez eklenmez */
+  [{ J: J, buf: buf, ctx: false }].concat((S && S.ctx || []).map(function (c) { return { J: c[0], buf: c[1], ctx: true }; })).forEach(function (P) {
+    var JJ = P.J, o = mm(JJ.c, J.c);
+    JJ.parts.forEach(function (p) {
+      var cid = ALIAS[p.id] || p.id, dup = !!seen[cid];
+      if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll) || (dup && !P.ctx)) return; seen[cid] = 1;
+      var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
+      for (var k = 0; k < p.vc; k++) {
+        v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
+        loc[k * 3] = v.x; loc[k * 3 + 1] = v.y; loc[k * 3 + 2] = v.z;
+      }
+      var idx = p.i32 ? new Uint32Array(P.buf, p.io, p.ic) : new Uint16Array(P.buf, p.io, p.ic), n = p.vc;
+      /* aynı yapı ana pakette de varsa çevre paketinden yalnız ana paketin kutusu dışında kalan üçgenler alınır (yapı uzar, üst üste binmez) */
+      if (dup) {
+        var inB = function (i) { for (var a = 0; a < 3; a++) { var x = loc[i * 3 + a]; if (x < J.lo[a] || x > J.lo[a] + J.span[a]) return false; } return true; };
+        var map = new Int32Array(n).fill(-1), ni = [], nl = [];
+        for (var t = 0; t < idx.length; t += 3) {
+          if (inB(idx[t]) && inB(idx[t + 1]) && inB(idx[t + 2])) continue;
+          for (var e = 0; e < 3; e++) { var vi = idx[t + e]; if (map[vi] < 0) { map[vi] = nl.length / 3; nl.push(loc[vi * 3], loc[vi * 3 + 1], loc[vi * 3 + 2]); } ni.push(map[vi]); }
+        }
+        if (!ni.length) return;
+        loc = new Float32Array(nl); n = nl.length / 3; idx = n > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+      }
+      var pos = new Float32Array(n * 3);
+      for (k = 0; k < n; k++) { v.set(loc[k * 3], loc[k * 3 + 1], loc[k * 3 + 2]); pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z); }
+      (hide.indexOf(p.id) > -1 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx });
+    });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
     : ((J.x && J.x.nerves) || []).map(function (n) { return [n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q); })]; });
+  (S && S.ctx || []).forEach(function (c) {
+    var o = mm(c[0].c, J.c), have = NV.map(function (n) { return n[0]; });
+    ((c[0].x && c[0].x.nerves) || []).forEach(function (n) { if (have.indexOf(n[0]) < 0) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); })]); });
+  });
   NV.forEach(function (n) {
     if (hide.indexOf('n:' + n[0]) > -1) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
@@ -358,7 +386,7 @@ function build(J, buf, img) {
   scene.updateMatrixWorld(true);
   var tgB = new THREE.Vector3(U.x, U.y, skinH(U.x, U.y) - 0.01), tW = tgB.clone().applyMatrix4(M.matrixWorld);
   var dW = new THREE.Vector3(0.35, -0.55, 1).applyMatrix4(M.matrixWorld).sub(new THREE.Vector3().applyMatrix4(M.matrixWorld)).normalize();
-  S.orb = { th: Math.atan2(dW.x, dW.z), ph: clamp(Math.acos(clamp(dW.y, -1, 1)), 0.15, 1.45), r: 0.30, tg: tgB };
+  S.orb = { th: Math.atan2(dW.x, dW.z), ph: clamp(Math.acos(clamp(dW.y, -1, 1)), 0.15, 1.45), r: 0.46, tg: tgB };
   S.tgW = tW;
 
   /* ultrason kanvası ve desenleri */
@@ -778,8 +806,8 @@ function bindUI() {
   function realLabel() { R.querySelector('.b-real').textContent = S.real ? w('Uzman pozunda gerçek kare: açık', 'Real frame at expert pose: on') : w('Uzman pozunda gerçek kare: kapalı', 'Real frame at expert pose: off'); }
   S.realLabel = realLabel; realLabel();
   tog('.b-real', 'real', function () { S.anim = null; realLabel(); changed(); });
-  R.querySelector('.z-in').onclick = function () { S.orb.r = clamp(S.orb.r * 0.85, 0.15, 0.8); };
-  R.querySelector('.z-out').onclick = function () { S.orb.r = clamp(S.orb.r / 0.85, 0.15, 0.8); };
+  R.querySelector('.z-in').onclick = function () { S.orb.r = clamp(S.orb.r * 0.85, 0.12, 1.4); };
+  R.querySelector('.z-out').onclick = function () { S.orb.r = clamp(S.orb.r / 0.85, 0.12, 1.4); };
   R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; S.snap = false; S.locked = false; S.real = true; R.querySelector('.b-real').setAttribute('aria-pressed', 'true'); S.realLabel(); changed(); };
   R.querySelector('.b-ndl').onclick = function () { if (S.m && S.m.ok) { S.anim = { t0: performance.now() }; prepNeedle3d(); } };
 
@@ -845,7 +873,7 @@ function bindUI() {
   R.querySelector('.s-blk').onchange = function (e) { var k = e.target.value, h = S.root.parentNode; close(); open(k, h); };
   R.querySelector('.b-snap').onclick = function () { S.snap = true; };
   ry.addEventListener('change', trySnap); rt.addEventListener('change', trySnap);
-  c3.addEventListener('wheel', function (e) { e.preventDefault(); S.orb.r = clamp(S.orb.r * (1 + Math.sign(e.deltaY) * 0.1), 0.15, 0.8); }, { passive: false });
+  c3.addEventListener('wheel', function (e) { e.preventDefault(); S.orb.r = clamp(S.orb.r * (1 + Math.sign(e.deltaY) * 0.1), 0.12, 1.4); }, { passive: false });
   S.onkey = function (e) {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
     var p = S.pose, st = 0.002, u = true;
