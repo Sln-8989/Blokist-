@@ -198,7 +198,7 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 | axb aksiller | Önizlemede (grup 1) | |
 | pecs1, pecs2, tap, mtapa | Önizlemede (grup 2) | gerçek karesi doğrulanmış |
 | scb, sap, rsb | Önizlemede (grup 3) | gerçek karesi ve kaynakları doğrulandı |
-| lfcn, ftb, ipack | Önizlemede (grup 4) | gerçek karesi ve kaynakları doğrulandı |
+| lfcn, ftb, ipack | Önizlemede (grup 4), Sln: "Sorun yok" (24 Ara) | gerçek karesi ve kaynakları doğrulandı |
 | diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
 
 ## Yeni blok ekleme adımları
