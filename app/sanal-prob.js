@@ -116,6 +116,73 @@ var BLOK = {
     refs: 'Gili 2019 Clin Anat 10.1002/ca.23225; NYSORA aksiller blok (kol uzun eksenine dik, in-plane)',
     src: ['Gerçek kare: Satapathy AR, Coventry DM. Anesthesiol Res Pract 2011;2011:173796, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Satapathy AR, Coventry DM. Anesthesiol Res Pract 2011;2011:173796, Figure 2. Needle and LA drawing are illustrative.']
   }
+  ,
+  pecs1: {
+    sag: 1, pkg: 'gog', ctx: ['ust'], name: ['PECS I', 'PECS I'], flat: 1,
+    title: ['Sanal prob · PECS I (sağ, parasagital, 3. kaburga)', 'Virtual probe · PECS I (right, parasagittal, 3rd rib)'],
+    /* prob klavikulanın lateral üçte birinin altında, parasagital; 3. kaburga düzeyinde PMj–PMn arası plan (Blanco 2011, 2012) */
+    up: [0, 0, 1], pn: [1, 0, 0], tgt: [-105.2, -152.8, 1252], tip3: [-105.2, -152.3, 1249], la3: { at: [-105.2, -152.8, 1252], r: [20, 18, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'pmi', anchors: [['pms', [150, 88]], ['pmi', [230, 222]]],
+    names: { pms: ['PMj', 'PMj'], pmc: ['PMj', 'PMj'], pma: ['PMj', 'PMj'], pmi: ['PMn', 'PMn'], sa: ['SA', 'SA'], r3: ['3. kosta', '3rd rib'], r4: ['4. kosta', '4th rib'], ic: ['İKK', 'ICM'], tap: ['TAA-p', 'TAA-p'], 'n:lpn': ['LPS', 'LPN'], 'n:mpn': ['MPS', 'MPN'] },
+    img: 'usg-pecs1.jpg', size: [671, 514], box: [0, 0, 671, 514], lab: [["m", 150, 88, "PMj", "PMj"], ["m", 230, 222, "PMn", "PMn"], ["b", 80, 330, "3. kosta", "3rd rib"], ["b", 600, 372, "4. kosta", "4th rib"], ["o", 386, 470, "Plevra", "Pleura"]],
+    needle: [[655, 60], [408, 190]], tip: [402, 193], la: { cx: 378, cy: 170, rx: 105, ry: 20, rot: 12 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden (4. kaburga tarafı) düzlem içi, pektoralis majörü geçer.', 'The needle advances in plane from caudal (4th rib side) through pectoralis major.']],
+      [3000, 5200, ['1. Test dozu: LA PMj ile PMn arasında görünür.', '1. Test dose: LA appears between PMj and PMn.']],
+      [5200, 7800, ['2. LA iki kas arasındaki planı ayırır.', '2. LA separates the plane between the two muscles.']],
+      [7800, 11000, ['3. LA pektoral sinirlerin bulunduğu planda yassı tabaka olarak yayılır; kasın içine girmez.', '3. LA spreads as a flat layer in the plane of the pectoral nerves; it does not enter the muscle.']]],
+    refs: 'Blanco 2011 Anaesthesia 10.1111/j.1365-2044.2011.06838.x; Blanco 2012 Rev Esp Anestesiol Reanim 10.1016/j.redar.2012.07.003',
+    src: ['Gerçek kare: Butiulca M ve ark. Medicina (Kaunas) 2025;61(8):1389, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Butiulca M et al. Medicina (Kaunas) 2025;61(8):1389, Figure 1. Needle and LA drawing are illustrative.']
+  },
+  pecs2: {
+    sag: 1, pkg: 'gog', ctx: ['ust'], name: ['PECS II', 'PECS II'], flat: 1,
+    title: ['Sanal prob · PECS II (sağ, ön aksiller hat, 4. kaburga)', 'Virtual probe · PECS II (right, anterior axillary line, 4th rib)'],
+    /* prob ön aksiller hatta 3.–4. kaburga, parasagital-oblik; derin plan PMn–SA, yüzeyel plan PMj–PMn (Blanco 2012) */
+    up: [-0.5, 0, 0.866], pn: [1, 0, 0], tgt: [-114, -131.4, 1232], tip3: [-114, -131, 1229], la3: { at: [-114, -131.4, 1232], r: [24, 22, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'pmi', anchors: [['pmi', [440, 238]], ['pms', [500, 150]]],
+    names: { pms: ['PMj', 'PMj'], pmc: ['PMj', 'PMj'], pma: ['PMj', 'PMj'], pmi: ['PMn', 'PMn'], sa: ['SA', 'SA'], r3: ['3. kosta', '3rd rib'], r4: ['4. kosta', '4th rib'], r5: ['5. kosta', '5th rib'], ic: ['İKK', 'ICM'], lat: ['LD', 'LD'], lta: ['LTA', 'LTA'], 'n:ltn': ['LTS', 'LTN'], 'n:lc4': ['LK4', 'LC4'] },
+    img: 'usg-pecs2.jpg', size: [628, 520], box: [0, 0, 628, 520], lab: [["m", 500, 150, "PMj", "PMj"], ["m", 440, 238, "PMn", "PMn"], ["m", 60, 355, "SA", "SA"], ["o", 92, 212, "1. plan", "Plane 1"], ["b", 500, 385, "Kosta", "Rib"], ["o", 190, 430, "Plevra", "Pleura"]],
+    needle: [[400, 0], [165, 298]], tip: [160, 304], la: { cx: 165, cy: 305, rx: 120, ry: 13, rot: -4 }, art: [],
+    /* ikinci enjeksiyon iğne çekilirken yüzeyel plana (PMj–PMn) */
+    tip2: [250, 190], la2: { cx: 215, cy: 205, rx: 120, ry: 12, rot: -8 },
+    ev: [[0, 3000, ['İğne düzlem içi iki pektoral kası geçip pektoralis minörün altına ilerler.', 'The needle advances in plane through both pectoral muscles to beneath pectoralis minor.']],
+      [3000, 5200, ['1. Derin plan: LA PMn ile serratus anterior arasında açılır.', '1. Deep plane: LA opens between PMn and serratus anterior.']],
+      [5200, 7800, ['2. İğne çekilir, ucu PMj ile PMn arasına gelir.', '2. The needle is withdrawn to between PMj and PMn.']],
+      [7800, 11000, ['3. Yüzeyel plana da LA verilir; iki tabaka laterale, aksillaya doğru yayılır.', '3. LA is also given into the superficial plane; both layers spread laterally towards the axilla.']]],
+    refs: 'Blanco 2012 Rev Esp Anestesiol Reanim 10.1016/j.redar.2012.07.003; Blanco 2011 Anaesthesia 10.1111/j.1365-2044.2011.06838.x',
+    src: ['Gerçek kare: Sara DL ve ark. Aesthetic Plast Surg 2026;50(13):5127–5134, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Sara DL et al. Aesthetic Plast Surg 2026;50(13):5127–5134, Figure 2. Needle and LA drawing are illustrative.']
+  },
+  tap: {
+    pkg: 'tap', ctx: ['kos'], name: ['Lateral TAP bloğu', 'Lateral TAP block'], flat: 1,
+    title: ['Sanal prob · Lateral TAP bloğu (sağ, midaksiller hat, transvers)', 'Virtual probe · Lateral TAP block (right, mid-axillary line, transverse)'],
+    /* prob midaksiller hatta kosta kenarı ile iliak krest arasında transvers; iğne medialden (önden) düzlem içi (Hebbard 2007; Tsai 2017) */
+    up: [-0.94, 0, 0.34], pn: [0, 1, 0], tgt: [-104.7, -111, 1000], tip3: [-104.7, -113, 1000], la3: { at: [-104.7, -111, 1000], r: [28, 20, 3] },
+    tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'ta', anchors: [['eo', [470, 158]], ['ta', [470, 390]]],
+    names: { eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], hip: ['İlium', 'Ilium'], 'n:t10': ['T10', 'T10'], 'n:t11': ['T11', 'T11'], 'n:t12': ['T12', 'T12'], 'n:ih': ['İH', 'IH'] },
+    img: 'usg-tap.jpg', size: [564, 534], box: [0, 0, 564, 534], lab: [["m", 470, 158, "DO", "EO"], ["m", 470, 258, "İO", "IO"], ["m", 470, 390, "TA", "TA"], ["o", 56, 510, "Medial", "Medial"], ["o", 506, 510, "Lateral", "Lateral"]],
+    needle: [[2, 150], [282, 314]], tip: [288, 320], la: { cx: 388, cy: 336, rx: 148, ry: 15 }, art: [],
+    ev: [[0, 3000, ['İğne medialden düzlem içi, dış ve iç obliği geçer.', 'The needle advances in plane from medial through external and internal oblique.']],
+      [3000, 5200, ['1. Test dozu: LA iç oblik ile transversus abdominis arasında görünür.', '1. Test dose: LA appears between internal oblique and transversus abdominis.']],
+      [5200, 7800, ['2. LA mercek biçiminde açılır, iki kası ayırır.', '2. LA opens as a lens and separates the two muscles.']],
+      [7800, 11000, ['3. LA TAP düzleminde yayılır; kas içine ve peritona geçmez.', '3. LA spreads in the TAP plane; it does not enter the muscle or the peritoneum.']]],
+    refs: 'Hebbard 2007 Anaesth Intensive Care PMID 18020088; Tsai 2017 Biomed Res Int 10.1155/2017/8284363',
+    src: ['Gerçek kare: Tsai HC ve ark. Biomed Res Int 2017;2017:8284363, Şekil 6b. İğne ve LA çizimi temsilîdir.', 'Real frame: Tsai HC et al. Biomed Res Int 2017;2017:8284363, Figure 6b. Needle and LA drawing are illustrative.']
+  },
+  mtapa: {
+    sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1,
+    title: ['Sanal prob · M-TAPA (sağ, kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin)'],
+    /* prob 10. kostal kıkırdak düzeyinde kosta kenarında sagital; iğne kaudalden kraniyale, kıkırdağın alt yüzü ile TA arasına (Tulgar 2019; Baytar 2025) */
+    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-107.4, -145.6, 1043], tip3: [-107.4, -145.6, 1040], la3: { at: [-107.4, -145.6, 1043], r: [22, 14, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'ta', anchors: [['c10', [225, 205]], ['ta', [520, 292]]],
+    names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
+    img: 'usg-mtapa.jpg', size: [673, 410], box: [0, 0, 673, 410], lab: [["b", 225, 205, "10. KK", "10th CC"], ["m", 610, 172, "DO", "EO"], ["m", 560, 224, "İO", "IO"], ["m", 520, 292, "TA", "TA"], ["o", 48, 388, "Kranial", "Cranial"], ["o", 622, 388, "Kaudal", "Caudal"]],
+    needle: [[620, 0], [314, 279]], tip: [311, 282], la: { cx: 318, cy: 284, rx: 78, ry: 10, rot: -4 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, karın kaslarını eğik geçer.', 'The needle advances in plane from caudal to cranial, crossing the abdominal muscles obliquely.']],
+      [3000, 5200, ['1. Uç 10. kostal kıkırdağın alt yüzünün derininde; LA kıkırdak ile TA arasında görünür.', '1. The tip lies deep to the lower surface of the 10th costal cartilage; LA appears between cartilage and TA.']],
+      [5200, 7800, ['2. LA TA\'yı kıkırdağın iç yüzünden ayırır.', '2. LA separates TA from the inner surface of the cartilage.']],
+      [7800, 11000, ['3. LA kosta kenarı boyunca yayılır; TA\'nın derinine (peritona) geçmez.', '3. LA spreads along the costal margin; it does not pass deep to TA (peritoneum).']]],
+    refs: 'Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Baytar 2025 Obes Surg 10.1007/s11695-025-07908-3',
+    src: ['Gerçek kare: Baytar Ç ve ark. Obes Surg 2025;35(7):2461–2470, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Baytar Ç et al. Obes Surg 2025;35(7):2461–2470, Figure 1. Needle and LA drawing are illustrative.']
+  }
 };
 
 /* USG'de doku türü ve kısa adlar */
@@ -202,6 +269,8 @@ export function close() {
    İğnenin girdiği taraf gerçek karedeki tarafla aynı olacak biçimde x' (ve y') işareti seçilir. */
 function blockFrame(B, J) {
   var z = new THREE.Vector3().fromArray(B.up).normalize(), n = new THREE.Vector3().fromArray(B.pn);
+  /* sag: USG düzlemi kranio-kaudal ekseni içerir ve deriye diktir (parasagital/kosta kenarında sagital); normal = kranial × up */
+  if (B.sag) n = sagN(B);
   var y = n.clone().addScaledVector(z, -n.dot(z)).normalize(), x = new THREE.Vector3().crossVectors(y, z);
   if (B.tip3 && B.needle) {
     var cs = J.c, tip = mm(B.tip3, cs), tg = mm(B.tgt || B.tip3, cs), ent = tip.clone().sub(tg);
@@ -212,6 +281,7 @@ function blockFrame(B, J) {
   }
   return { x: x, y: y, z: z };
 }
+function sagN(B) { var u = B.up; return new THREE.Vector3(u[2], 0, -u[0]).normalize(); }
 function mm(p, c) { return new THREE.Vector3((p[0] - c[0]) / 1000, (p[2] - c[2]) / 1000, -(p[1] - c[1]) / 1000); }
 function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)); }
 
@@ -327,7 +397,7 @@ function relocate(R) {
 
 /* uzman pozu: prob hedefin üstünde, düzlem normali bloğun USG düzlemi normaline (pn) eşit olacak döndürme/eğim */
 function solveExpert() {
-  var B = S.B, n = toB(new THREE.Vector3().fromArray(B.pn).normalize(), S.F), T = S.X.tgt;
+  var B = S.B, n = toB((B.sag ? sagN(B) : new THREE.Vector3().fromArray(B.pn)).normalize(), S.F), T = S.X.tgt;
   var p = { x: T.x, y: T.y, yaw: 0, tilt: 0 }, best = null;
   for (var it = 0; it < 4; it++) {
     best = null;
@@ -663,7 +733,7 @@ function drawUS(now) {
     g.save(); g.globalAlpha = 1 - alpha / 0.6; g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'center';
     var done = {};
     sec.forEach(function (o) {
-      var nm = NAMES[o.id]; if (!nm) return; var t = w(nm[0], nm[1]); if (done[t]) return; done[t] = 1;
+      var nm = (S.B.names && S.B.names[o.id]) || NAMES[o.id]; if (!nm) return; var t = w(nm[0], nm[1]); if (done[t]) return; done[t] = 1;
       var c = P(o.c); c = [c[0] * tr.s + tr.tx, c[1] * tr.s + tr.ty];
       if (c[0] < cx0 - half + 10 || c[0] > cx0 + half - 10 || c[1] < 14 || c[1] > Hh - 8) return;
       var col = o.kind === 'art' ? '#ff6b6b' : o.kind === 'ven' ? '#7fa8ff' : o.kind === 'nv' ? '#F2C94C' : '#e9e1cf';
@@ -748,7 +818,8 @@ function drawAnim(g, now) {
 function drawLA(g, la, ph, B, bx, by) {
   if (ph > 0) {
     /* LA geniş yayılır ama damar lümenlerine (B.art) girmez: lümenler kırpma ile dışarıda bırakılır */
-    var rx = la.rx * 1.3 * ph, ry = la.ry * 1.3 * Math.max(ph, 0.35);
+    /* fasya planı blokları (B.flat): LA plan boyunca uzar, kalınlığı çizilen ry'yi aşmaz */
+    var rx = la.rx * 1.3 * ph, ry = la.ry * (B.flat ? 1 : 1.3) * Math.max(ph, 0.35);
     g.save();
     g.beginPath(); g.rect(0, 0, g.canvas.width, g.canvas.height);
     (B.art || []).forEach(function (A) { g.moveTo(A[0] - bx + A[2] + 8, A[1] - by); g.arc(A[0] - bx, A[1] - by, A[2] + 8, 0, Math.PI * 2, true); });
