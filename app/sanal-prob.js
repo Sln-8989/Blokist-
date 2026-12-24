@@ -127,7 +127,9 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'pmi', anchors: [['pms', [150, 88]], ['pmi', [230, 222]]],
     names: { pms: ['PMj', 'PMj'], pmc: ['PMj', 'PMj'], pma: ['PMj', 'PMj'], pmi: ['PMn', 'PMn'], sa: ['SA', 'SA'], r3: ['3. kosta', '3rd rib'], r4: ['4. kosta', '4th rib'], ic: ['İKK', 'ICM'], tap: ['TAA-p', 'TAA-p'], 'n:lpn': ['LPS', 'LPN'], 'n:mpn': ['MPS', 'MPN'] },
     img: 'usg-pecs1.jpg', size: [671, 514], box: [0, 0, 671, 514], lab: [["m", 150, 88, "PMj", "PMj"], ["m", 230, 222, "PMn", "PMn"], ["b", 80, 330, "3. kosta", "3rd rib"], ["b", 600, 372, "4. kosta", "4th rib"], ["o", 386, 470, "Plevra", "Pleura"]],
-    needle: [[655, 60], [408, 190]], tip: [402, 193], la: { cx: 378, cy: 170, rx: 105, ry: 14, rot: 12 }, art: [],
+    needle: [[655, 60], [408, 190]], tip: [402, 193], la: { cx: 378, cy: 170, rx: 105, ry: 14, rot: 12 },
+    /* planın ikiye ayrıldığı yerdeki küçük koyu oval: torakoakromiyal arterin pektoral dalı olabilir (gerçek karenin açıklaması: "bu planda seyreder"); LA içine girmez */
+    art: [[509, 198, 14], [484, 197, 12], [530, 198, 12]],
     ev: [[0, 3000, ['İğne kaudalden (4. kaburga tarafı) düzlem içi, pektoralis majörü geçer.', 'The needle advances in plane from caudal (4th rib side) through pectoralis major.']],
       [3000, 5200, ['1. Test dozu: LA PMj ile PMn arasında görünür.', '1. Test dose: LA appears between PMj and PMn.']],
       [5200, 7800, ['2. LA iki kas arasındaki planı ayırır.', '2. LA separates the plane between the two muscles.']],
@@ -757,7 +759,8 @@ function drawUS(now) {
       S.B.lab.forEach(function (l) { var col = { n: '#F2C94C', v: '#ff6b6b', ve: '#7fa8ff', m: '#e9e1cf', b: '#EDE3C4', o: '#ffffff' }[l[0]] || '#ffffff'; lbl(g, w(l[3], l[4]), l[1] - bx, l[2] - by, col, l[0] === 'o'); });
     }
     g.restore();
-    if (S.anim) drawAnim(g, now);
+    /* iğne ve LA yalnız gerçek kare belirginken çizilir; geçişte modelden kesitin üstüne (yanlış yerdeki damarların üstüne) düşmez */
+    if (S.anim && alpha > 0.5) { g.save(); g.globalAlpha = smooth(0.5, 0.95, alpha); drawAnim(g, now); g.restore(); }
   }
   /* derinlik cetveli ve işaret noktası */
   g.fillStyle = '#9fb3ba'; g.font = '12px system-ui,sans-serif'; g.textAlign = 'right';
@@ -829,9 +832,8 @@ function drawLA(g, la, ph, B, bx, by) {
     /* LA plan boyunca uzar; kalınlığı çizilen ry'yi aşmaz (kas içine taşmaz) */
     var rx = la.rx * 1.3 * ph, ry = la.ry * Math.max(ph, 0.35);
     g.save();
-    g.beginPath(); g.rect(0, 0, g.canvas.width, g.canvas.height);
-    (B.art || []).forEach(function (A) { g.moveTo(A[0] - bx + A[2] + 8, A[1] - by); g.arc(A[0] - bx, A[1] - by, A[2] + 8, 0, Math.PI * 2, true); });
-    g.clip('evenodd');
+    /* her lümen ayrı kırpılır: üst üste binen iki damar dairesi evenodd'da birbirini sıfırlayıp LA'yı içeri sokuyordu */
+    (B.art || []).forEach(function (A) { g.beginPath(); g.rect(0, 0, g.canvas.width, g.canvas.height); g.moveTo(A[0] - bx + A[2] + 8, A[1] - by); g.arc(A[0] - bx, A[1] - by, A[2] + 8, 0, Math.PI * 2, true); g.clip('evenodd'); });
     /* LA yalnız bloğun fasya kompartmanında yayılır (ör. femoral: fasya iliaka altı, iliopsoas üstü); dışına taşmaz */
     if (B.laIn) { g.beginPath(); B.laIn.forEach(function (q, i) { i ? g.lineTo(q[0] - bx, q[1] - by) : g.moveTo(q[0] - bx, q[1] - by); }); g.closePath(); g.clip(); }
     g.translate(la.cx - bx, la.cy - by); if (la.rot) g.rotate(la.rot * Math.PI / 180);
@@ -1161,4 +1163,4 @@ var CSS =
   '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
-export var __test = { laBest: laBest, laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
+export var __test = { prepNeedle3d: prepNeedle3d, vesselPts: vesselPts, laBest: laBest, laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
