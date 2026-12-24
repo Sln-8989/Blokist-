@@ -1093,7 +1093,7 @@ var CSS =
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
   '.svp-b button[aria-pressed=true]{background:#0B6E7F;border-color:#0B6E7F}.svp-b button:disabled{opacity:.45;cursor:not-allowed}.svp-b .b-ndl:not(:disabled){background:#1f7a46;border-color:#27AE60}' +
   '.svp-s{margin:0;padding:4px 14px 10px;font-size:13px;color:#9AADB4}' +
-  '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}}';
+  '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
 export var __test = { bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };

@@ -9,7 +9,7 @@ Sanal prob ve 3B animasyonlardaki prob yerleşimi için prob, lokal anestezik (L
 - Yaklaşmak yeterli (Sln: "uzman pozuna yaklaşmak yeterli olmalı"): tolerans × 1,8 içinde gerçek USG karesi görünür, iğne ve LA kendiliğinden oynar; uzaklaşınca modelden kesite dönülür.
 - Otomatik oturma (Sln: "%50 üzeri yaklaşınca prob otomatik uzman pozunu almalı"): yakınlık %50'yi geçince prob uzman pozuna oturur, bırakmayı beklemez; %35'in altına uzaklaşınca kilit açılır. Yakınlık yüzdesi ekranda görünür.
 - Prob hareket edince anatomi bozulmaz (Sln, 24 Ara 2026: "Prob hareket ettiğinde arkadaki görüntü siyah renk alıyor"): 3B kesit bütün yarı vücudu silmez, yalnız probun çevresinde küçük bir pencere açar (uzun eksende ±2,6 cm, görüntü derinliği + 1 cm, düzlemin önünde 5 cm; `clipIntersection`).
-- Telefon: USG paneli 3B'nin hemen altında; parmak varsayılan olarak probu kaydırır ("Parmak: kamera" ile çevirme); yön tuşları anatomik adlı ve basılı tutunca sürer; "Uzman pozuna götür" var.
+- Telefon: başlık iki satıra kırılır, "Blok" seçici başlığın altında tam genişlikte görünür (Sln, 24 Ara 2026: "Sadece femoral blok görünüyor"). USG paneli 3B'nin hemen altında; parmak varsayılan olarak probu kaydırır ("Parmak: kamera" ile çevirme); yön tuşları anatomik adlı ve basılı tutunca sürer; "Uzman pozuna götür" var.
 
 ## 2. Lokal anestezik kuralları
 - LA damar lümenine girmez (Sln: "Lokal anestezik arter içine yayılmamalı"): gerçek karede `art` lümenleri kırpılır; 3B'de elipsoit hiçbir damar köşesini içine almayacak kadar küçültülür.
