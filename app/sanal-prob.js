@@ -305,21 +305,21 @@ var BLOK = {
   },
   acb: {
     pkg: 'acb', name: ['Adduktor kanal bloğu', 'Adductor canal block'],
-    title: ['Sanal prob · Adduktor kanal bloğu (sağ uyluk, femoral üçgen apeksinin distali, enine)', 'Virtual probe · Adductor canal block (right thigh, distal to the femoral triangle apex, transverse)'],
-    /* prob uyluğun distal yarısında, femoral üçgen apeksinin ~4 cm distalinde, adduktor hiatusa doğru (modelde diz ekleminin ~15 cm proksimali; Manickam 2009'da 12,7 ± 2,2 cm; daha distalde modelin vastus medialis yüzeyi arteri ve siniri içine alıyor), sartorius FA'yı tamamen örttüğü düzeyde enine; safen sinir FA'nın hemen anterolateralinde, sartoriusun altında; iğne anterolateralden (Manickam 2009; Jæger 2013) */
-    up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-50, -119, 530], tip3: [-51, -120, 530], la3: { at: [-50, -119, 530], r: [3.5, 18, 3] }, la3fix: { off: [0, -6, 2], fit: [0.7225, 0.2725, 1.0] },
-    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sn', anchors: [['srt', [170, 320]], ['fa', [178, 425]]],
+    title: ['Sanal prob · Adduktor kanal bloğu (sağ uyluk, proksimal adduktor kanal, enine)', 'Virtual probe · Adductor canal block (right thigh, proximal adductor canal, transverse)'],
+    /* prob proksimal adduktor kanalda (femoral üçgen apeksinin hemen distali, Sln: "Prob yerini de daha yukarı al"), sartorius FA'yı örttüğü düzeyde enine; LA vastoadduktor membranın altında, FA'nın lateralinde safen sinir çevresinde; iğne anterolateralden (Manickam 2009; Jæger 2013; Sonawane 2022 Hi-PAC) */
+    up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-50, -119, 550], tip3: [-51, -120, 550], la3: { at: [-50, -119, 550], r: [3.5, 18, 3] }, la3fix: { off: [2, -3, -4], fit: [1.0, 0.3771, 0.2316] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sn', anchors: [['srt', [310, 188]], ['fa', [340, 318]]],
     names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
-    img: 'usg-acb.jpg', size: [570, 684], box: [0, 0, 570, 684], lab: [["m", 170, 320, "Sartorius", "Sartorius"], ["v", 178, 425, "FA", "FA"], ["n", 52, 455, "SS", "SN"], ["m", 410, 486, "AL", "AL"], ["m", 60, 590, "VM", "VM"], ["o", 80, 30, "Anterolateral", "Anterolateral"], ["o", 480, 30, "Posteromedial", "Posteromedial"]],
-    needle: [[2, 300], [114, 448]], tip: [118, 452], la: { cx: 96, cy: 455, rx: 66, ry: 22, rot: 0 },
-    /* FA lümeni karede ölçüldü (~45 px) */
-    art: [[178, 425, 45]],
+    img: 'usg-acb2.jpg', size: [652, 632], box: [0, 0, 652, 632], lab: [["m", 310, 188, "Sartorius", "Sartorius"], ["v", 340, 318, "FA", "FA"], ["ve", 250, 392, "FV", "FV"], ["n", 262, 300, "SS", "SN"], ["m", 420, 412, "ALK", "ALM"], ["m", 70, 402, "VMK", "VMM"], ["o", 90, 22, "Anterolateral", "Anterolateral"], ["o", 560, 22, "Posteromedial", "Posteromedial"]],
+    needle: [[0, 190], [220, 294]], tip: [226, 298], la: { cx: 236, cy: 298, rx: 62, ry: 15, rot: 0 },
+    /* FA (~40 px) ve FV (~62 px) lümenleri karede ölçüldü */
+    art: [[340, 318, 40], [248, 385, 62]],
     ev: [[0, 3000, ['İğne anterolateralden düzlem içi, vastus medialis üzerinden sartoriusun altına ilerler.', 'The needle advances in plane from anterolateral, over vastus medialis to beneath sartorius.']],
       [3000, 5200, ['1. Test dozu: LA arterin lateralinde, sartoriusun altında görünür.', '1. Test dose: LA appears lateral to the artery, beneath sartorius.']],
       [5200, 7800, ['2. LA kanal boyunca safen siniri kaldırır.', '2. LA lifts the saphenous nerve along the canal.']],
       [7800, 11000, ['3. LA safen siniri sarar; arter ve ven lümenine ve kasa girmez.', '3. LA surrounds the saphenous nerve; it does not enter the artery, vein or muscle.']]],
     refs: 'Manickam 2009 Reg Anesth Pain Med 10.1097/aap.0b013e3181bfbf84; Jæger 2013 Reg Anesth Pain Med 10.1097/AAP.0000000000000015',
-    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 9A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 9A. Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5D (proksimal adduktor kanal; etiketsiz panel, etiketler eş panelden aktarıldı, 2 kat büyütüldü). İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5D (proximal adductor canal; unlabelled panel, labels transferred from its twin, enlarged 2x). Needle and LA drawing are illustrative.']
   },
   pop: {
     pkg: 'diz', name: ['Popliteal siyatik blok', 'Popliteal sciatic block'],
