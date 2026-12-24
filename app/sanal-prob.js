@@ -435,8 +435,8 @@ function build(J, buf, img) {
   var fl = new THREE.DirectionalLight(0xcfe6ff, 0.6); fl.position.set(0.8, 0.4, -0.5); scene.add(fl);
 
   setup(J, buf);
-  /* hasta sırtüstü (ön yüz yukarı, kranial uzağa); iç grup blok çerçevesini paketin gerçek duruşuna geri döndürür */
-  var sup = new THREE.Group(); sup.rotation.x = -Math.PI / 2; scene.add(sup);
+  /* anatomik pozisyon (Sln, 24 Ara 2026): ayakta, yüz öne, kranial yukarı; iç grup blok çerçevesini paketin gerçek duruşuna geri döndürür */
+  var sup = new THREE.Group(); scene.add(sup);
   var M = new THREE.Group(); M.matrixAutoUpdate = false; M.matrix.makeBasis(S.F.x, S.F.y, S.F.z); sup.add(M); S.M = M;
   /* 3B kesit yalnız probun çevresindeki küçük bir pencerede açılır (bütün yarı vücut silinmez; prob hareket edince anatomi kararmaz) */
   S.clip = new THREE.Plane(); S.clipBox = [new THREE.Plane(), new THREE.Plane(), new THREE.Plane(), new THREE.Plane()]; var clips = [S.clip].concat(S.clipBox);
@@ -465,8 +465,8 @@ function build(J, buf, img) {
   /* kamera: derinin dışından, uzman pozuna bakış */
   scene.updateMatrixWorld(true);
   var tgB = new THREE.Vector3(U.x, U.y, skinH(U.x, U.y) - 0.01), tW = tgB.clone().applyMatrix4(M.matrixWorld);
-  var dW = new THREE.Vector3(0.35, -0.55, 1).applyMatrix4(M.matrixWorld).sub(new THREE.Vector3().applyMatrix4(M.matrixWorld)).normalize();
-  S.orb = { th: Math.atan2(dW.x, dW.z), ph: clamp(Math.acos(clamp(dW.y, -1, 1)), 0.15, 1.45), r: 0.46, tg: tgB };
+  /* ilk bakış önden (anatomik pozisyon), hafif yukarıdan; hedef ekranın ortasında */
+  S.orb = { th: 0, ph: 1.35, r: 0.46, tg: tgB };
   S.tgW = tW;
 
   /* ultrason kanvası ve desenleri */
@@ -935,7 +935,7 @@ function bindUI() {
       if (drag.ox == null) { drag.ox = S.pose.x - h.x; drag.oy = S.pose.y - h.y; return; }
       S.pose.x = h.x + drag.ox; S.pose.y = h.y + drag.oy; limPose(S.pose); changed();
     }
-    else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 1.45); drag.x = e.clientX; drag.y = e.clientY; }
+    else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 2.95); drag.x = e.clientX; drag.y = e.clientY; }
   });
   S.cancelDrag = function () { drag = null; c3.style.cursor = 'default'; };
   function endDrag() { if (drag && drag.mode === 'p') trySnap(); drag = null; c3.style.cursor = 'default'; }
