@@ -115,6 +115,16 @@ Uzman pozu ve uzman kesiti değişmedi (t15 ile denetlendi). Önizlemede ek pake
 | pecs2, tap, mtapa | zaten ince bant | değişmedi; 3B'de ince tabaka |
 Sınır: modelde komşu kasların yüzeyleri birbirine değer; 3B'de LA bu yüzden ~1 mm ince bir tabaka olarak görünür.
 
+### 10 blokta LA denetimi (24 Ara 2026, Sln: "Tüm bloklarda lokal anesteziği kontrol et")
+- Gerçek kare: her karede koyu (anekoik) alanlar otomatik bulundu, LA'nın üstüne bindiği her alan tek tek incelendi.
+  - ccb: LA'nın altındaki koyu oval yazarların görüntüsündeki gerçek LA'dır (kare "LA görünür"); damar değil, doğru yerde.
+  - icb: LA arterin saat 6'sında, ven ve arter dairesinin dışında.
+  - pecs1: planın ikiye ayrıldığı yerdeki küçük koyu oval torakoakromiyal arterin pektoral dalı olabilir; dışarıda bırakıldı (`art` üç daire, 470–540 px).
+  - tap: LA'nın altındaki koyu bant İO–TA düzleminin kendisi; damar değil.
+- Damar daireleri tek tek kırpılır. Önceki hata: üst üste binen iki daire (ör. femoral FA ile FV) birbirini sıfırlıyor, aradaki kesişimde LA görünebiliyordu.
+- Modelden kesite geçişte LA çizilmez: iğne ve LA yalnız gerçek kare belirginken (geçiş %50'nin üstünde) görünür. Önceki hata: geçiş sırasında karedeki LA modelden kesitteki damarların üstüne düşebiliyordu.
+- 3B: 10 blokta LA, bütün evrelerde (en büyük boy dahil) damar yüzeyinden uzak; en yakın değerler femoral 1,17, PECS II 1,14 (1 = değme).
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
