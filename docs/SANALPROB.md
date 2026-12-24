@@ -129,7 +129,12 @@ Sınır: modelde komşu kasların yüzeyleri birbirine değer; 3B'de LA bu yüzd
 - Gerçek kare: ven dairesi küçüktü (80 px), lümen karede ölçüldü (~104 px); LA venin kraniyal-alt kenarına giriyordu. Daireler `art [[487,470,55],[310,508,104]]`; LA bölmesi `laIn` arterin arkası ve kordlar (x 448–628). LA artık venin ve arterin dışında.
 - 3B: kemik artık denetleniyor (yoğun örnekleme, önce kalınlık sonra düzlem içi daralma); LA skapulaya giriyordu. Kas için `laMusStrict: true` (icb): kalınlık 1 mm'ye inince düzlem içi eksen de daralır; LA pektoralis minöre giriyordu.
 - Derinlik kaydırması ±4 mm'ye çıktı; arama yalnız LA'nın ulaşabileceği küredeki noktalarla yapılır (telefonda hız).
-- Açık bulgu: 3B'de femoral, interskalen, aksiller, PECS II, TAP ve M-TAPA'da LA kasa yaklaşık 1 mm içinden değiyor. `laMusStrict` bu bloklarda LA'yı çok küçültüyor (femoral 1×28×1 mm); Sln'e soruldu.
+- 3B'de femoral, interskalen, aksiller, PECS II, TAP ve M-TAPA'da LA kasa ~1 mm giriyordu. Sln: "Evet, çıkar" (24 Ara 2026).
+  - Kas kuralı artık bütün bloklarda katı (`laMusStrict` varsayılan açık; `false` ile kapatılır): kalınlık 1 mm'ye inince düzlem içi eksen de daralır.
+  - Merkez araması genişledi: L ±2/5/10/15, E ±3/6, D ±1–4 mm; ince eksende ±3 mm'ye kadar kayma serbest (iğne ucu yine LA'nın yanında).
+  - Arama telefonda 2–13 sn sürdüğü için yerleşim önceden hesaplanıp bloğa yazıldı: `la3fix {off:[L,E,D mm], fit:[...]}`. Çalışırken arama yapılmaz; `la3fix` yoksa `laBest`. Model ya da blok değişirse `la3fix` yeniden hesaplanmalı (t23/t24 testleri).
+  - Sonuç (en büyük boy, mm): femoral 9,6×5,5×2,1; interskalen 1×20×7,9; SSNA 15×6×9; kostoklaviküler 17×6×1; infraklaviküler 16×12×1; aksiller 4×14×0,8; PECS I 31×28×4,6; PECS II 4×25×1; TAP 19×14×1; M-TAPA 21×13×1. Hepsi damar, kemik ve kas yüzeyinin dışında.
+  - Bedeli: femoral, aksiller ve PECS II'de 3B LA ince bir şerit; modelde kaslar arasındaki boşluk dar.
 
 ## Blok durumu
 | Blok | Durum | Not |

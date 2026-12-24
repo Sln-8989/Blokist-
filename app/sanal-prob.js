@@ -22,6 +22,8 @@ var GEN_EV = [
 ];
 var BLOK = {
   fnb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [2.0,-6.0,2.0], fit: [0.5220,0.1969,0.2725] },
     pkg: 'ing', ctx: ['pel', 'acb'], name: ['Femoral sinir bloğu', 'Femoral nerve block'],
     title: ['Sanal prob · Femoral sinir bloğu (sağ kasık)', 'Virtual probe · Femoral nerve block (right groin)'],
     up: [0, 0, 1], pn: [0, 1, 0],
@@ -41,6 +43,8 @@ var BLOK = {
     src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A. Needle and LA drawing are illustrative.']
   },
   isb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [2.0,0.0,-4.0], fit: [0.0928,1.0000,0.8500] },
     pkg: 'isb', ctx: ['omz'], laThin: 0, name: ['İnterskalen blok', 'Interscalene block'],
     title: ['Sanal prob · İnterskalen blok (sağ, C6)', 'Virtual probe · Interscalene block (right, C6)'],
     up: [-0.857, 0, 0.514], pn: [0, 1, 0], tiltFix: 0, /* prob deriye dik, oblik aksiyel */ tgt: [-38, -84, 1388], tip3: [-40, -84, 1392], la3: { at: [-41, -84, 1390], r: [7, 13, 6] },
@@ -56,6 +60,8 @@ var BLOK = {
     src: ['Gerçek kare: Pascarella G ve ark. J Clin Med 2021;10(4):781, Şekil 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Pascarella G et al. J Clin Med 2021;10(4):781, Figure 3. Needle and LA drawing are illustrative.']
   },
   ssna: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [-5.0,-3.0,4.0], fit: [1.0000,1.0000,0.8500] },
     pkg: 'omz', ctx: ['isb'], name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
     title: ['Sanal prob · Ön supraskapular sinir bloğu (sağ)', 'Virtual probe · Anterior suprascapular nerve block (right)'],
     up: [-0.371, 0.928, 0], pn: [0, 0, 1], tgt: [-76, -76, 1345], tip3: [-77.5, -67.5, 1346], la3: { at: [-75, -69, 1344.5], r: [10, 4, 7] },
@@ -67,6 +73,8 @@ var BLOK = {
     src: ['Gerçek kare: Coşarcan SK ve ark. Cureus 2022;14(11):e31350, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Coşarcan SK et al. Cureus 2022;14(11):e31350, Figure 1. Needle and LA drawing are illustrative.']
   },
   ccb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [-2.0,-6.0,4.0], fit: [1.0000,0.5220,0.0812] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['Kostoklaviküler blok', 'Costoclavicular block'],
     title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
     /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
@@ -79,6 +87,8 @@ var BLOK = {
     src: ['Gerçek kare: Reeves MT ve ark. Clin Pract Cases Emerg Med 2023;7(4):221, Görüntü 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Reeves MT et al. Clin Pract Cases Emerg Med 2023;7(4):221, Image 3. Needle and LA drawing are illustrative.']
   },
   icb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [-10.0,-6.0,4.0], fit: [0.7225,0.8500,0.0722] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['İnfraklaviküler blok', 'Infraclavicular block'],
     title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
     up: [0, 0, 1], upFixed: 1, skinAll: 1, pn: [0.874, 0.485, 0], tiltFix: 0, tgt: [-117, -93, 1320], tip3: [-117, -89, 1322], la3: { at: [-117, -89, 1320], r: [14, 9, 9] },
@@ -86,7 +96,7 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'n:pc', anchors: [['axa', [499, 476]], ['n:pc', [499, 585]]],
     /* kordlar arterin çevresinde (Sauter 2006; gerçek kare): LK kranial, MK kaudal-yüzeyel (arter-ven arası), PK arterin derininde */
     rel: { art: 'axa', nv: { lc: [7, -0.5, 2.2], mc: [-5.5, -2, 2], pc: [0, 7.5, 2.2] }, ves: { axv: [-12, 2] } },
-    la3rel: { art: 'axa', at: [1, 8.5] }, laMusStrict: true,
+    la3rel: { art: 'axa', at: [1, 8.5] },
     /* modelde pektoral kaslar arterin önüne düşmüyor (kol addüksiyonda, BodyParts3D duruşu): kesitte Sauter 2006 katmanı şematik */
     bands: [{ id: 'pmj', of: ['pmj', 'pmk'], t: [3, 12], lx: -12 }, { id: 'pmin', of: ['pmin'], t: [14, 19], lx: -12 }],
     img: 'usg-icb.jpg', size: [656, 675], box: [0, 0, 656, 675], lab: [["m", 190, 90, "P. majör", "P. major"], ["m", 190, 255, "P. minör", "P. minor"], ["v", 499, 476, "AA", "AA"], ["v", 313, 517, "AV", "AV"], ["n", 596, 471, "LK", "LC"], ["n", 423, 443, "MK", "MC"], ["n", 499, 585, "PK", "PC"], ["o", 50, 655, "Kaudal", "Caudal"], ["o", 604, 655, "Kranial", "Cranial"]],
@@ -103,6 +113,8 @@ var BLOK = {
     src: ['Gerçek kare: Petrov PP ve ark. J Clin Med 2026;15(17):6892, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Petrov PP et al. J Clin Med 2026;15(17):6892, Figure 2. Needle and LA drawing are illustrative.']
   },
   axb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [2.0,0.0,3.0], fit: [0.2316,0.5220,0.0456] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
@@ -124,6 +136,8 @@ var BLOK = {
   }
   ,
   pecs1: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [15.0,3.0,-3.0], fit: [1.0000,1.0000,1.0000] },
     sag: 1, pkg: 'gog', ctx: ['ust'], name: ['PECS I', 'PECS I'], flat: 1,
     title: ['Sanal prob · PECS I (sağ, parasagital, 3. kaburga)', 'Virtual probe · PECS I (right, parasagittal, 3rd rib)'],
     /* prob klavikulanın lateral üçte birinin altında, parasagital; 3. kaburga düzeyinde PMj–PMn arası plan (Blanco 2011, 2012) */
@@ -142,6 +156,8 @@ var BLOK = {
     src: ['Gerçek kare: Butiulca M ve ark. Medicina (Kaunas) 2025;61(8):1389, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Butiulca M et al. Medicina (Kaunas) 2025;61(8):1389, Figure 1. Needle and LA drawing are illustrative.']
   },
   pecs2: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [2.0,0.0,0.0], fit: [0.1028,0.7225,0.2165] },
     sag: 1, pkg: 'gog', ctx: ['ust'], name: ['PECS II', 'PECS II'], flat: 1,
     title: ['Sanal prob · PECS II (sağ, ön aksiller hat, 4. kaburga)', 'Virtual probe · PECS II (right, anterior axillary line, 4th rib)'],
     /* prob ön aksiller hatta 3.–4. kaburga, parasagital-oblik; derin plan PMn–SA, yüzeyel plan PMj–PMn (Blanco 2012) */
@@ -160,6 +176,8 @@ var BLOK = {
     src: ['Gerçek kare: Sara DL ve ark. Aesthetic Plast Surg 2026;50(13):5127–5134, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Sara DL et al. Aesthetic Plast Surg 2026;50(13):5127–5134, Figure 2. Needle and LA drawing are illustrative.']
   },
   tap: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [-5.0,6.0,-4.0], fit: [0.4437,0.4437,0.2165] },
     pkg: 'tap', ctx: ['kos'], name: ['Lateral TAP bloğu', 'Lateral TAP block'], flat: 1,
     title: ['Sanal prob · Lateral TAP bloğu (sağ, midaksiller hat, transvers)', 'Virtual probe · Lateral TAP block (right, mid-axillary line, transverse)'],
     /* prob midaksiller hatta kosta kenarı ile iliak krest arasında transvers; iğne medialden (önden) düzlem içi (Hebbard 2007; Tsai 2017) */
@@ -176,6 +194,8 @@ var BLOK = {
     src: ['Gerçek kare: Tsai HC ve ark. Biomed Res Int 2017;2017:8284363, Şekil 6b. İğne ve LA çizimi temsilîdir.', 'Real frame: Tsai HC et al. Biomed Res Int 2017;2017:8284363, Figure 6b. Needle and LA drawing are illustrative.']
   },
   mtapa: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [15.0,6.0,0.0], fit: [0.6141,0.6141,0.2165] },
     sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1,
     title: ['Sanal prob · M-TAPA (sağ, kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin)'],
     /* prob 10. kostal kıkırdak düzeyinde kosta kenarında sagital; iğne kaudalden kraniyale, kıkırdağın alt yüzü ile TA arasına (Tulgar 2019; Baytar 2025) */
@@ -856,7 +876,11 @@ function drawAnimRest(g, t, u, ph) {
     S.ndl.matrixAutoUpdate = true;
     S.la3.visible = ph > 0; var r = Math.max(0.05, ph) * 1.2;
     /* en büyük boyda bir kez sığdırılır; küçük evreler aynı merkezli olduğu için onun içinde kalır */
-    if (!la3.fit) laBest(la3);
+    if (!la3.fit) {
+      var F = S.B.la3fix;
+      /* telefonda arama yapılmaz: önceden hesaplanmış yerleşim kullanılır, yoksa laBest */
+      if (F) { la3.at = la3.at.clone().addScaledVector(la3.ax[0], F.off[0] / 1000).addScaledVector(la3.ax[1], F.off[1] / 1000).addScaledVector(la3.ax[2], F.off[2] / 1000); la3.fit = F.fit.slice(); } else laBest(la3);
+    }
     var R3 = la3.r.map(function (v, i) { return v * r * la3.fit[i]; });
     S.la3.position.copy(la3.at); S.la3.scale.set(R3[0], R3[1], R3[2]);
   }
@@ -882,7 +906,7 @@ function laFit(c, R, ax, pts) {
   for (it = 0; it < 60 && (k = test(V, V.length / 3)) > -1; it++) { if (R[k] * f[k] > MIN) f[k] *= 0.85; else { f[0] *= 0.85; f[1] *= 0.85; f[2] *= 0.85; } }
   /* kemik ve kas: önce fasya düzlemine dik kalınlık (B.laThin, varsayılan derinlik D) 1 mm'ye kadar incelir; kemikte (ve B.laMusStrict varsa kasta) yetmezse düzlem içi eksen de daralır */
   var th = S.B.laThin != null ? S.B.laThin : 2;
-  [[pts.b, true], [pts.m, !!S.B.laMusStrict]].forEach(function (m) {
+  [[pts.b, true], [pts.m, S.B.laMusStrict !== false]].forEach(function (m) {
     for (it = 0; it < 80 && (k = test(m[0], m[0].length / 3)) > -1; it++) {
       if (R[th] * f[th] > MIN) f[th] = Math.max(MIN / R[th], f[th] * 0.85);
       else if (m[1]) { var j = k === th ? (th + 1) % 3 : k; if (R[j] * f[j] > MIN) f[j] *= 0.85; else break; } else break;
@@ -899,14 +923,14 @@ function laBest(la3) {
     for (var i = 0; i < P.length; i += 3) if (Math.hypot(P[i] - la3.at.x, P[i + 1] - la3.at.y, P[i + 2] - la3.at.z) < rr) o.push(P[i], P[i + 1], P[i + 2]);
     return new Float32Array(o);
   }, pts = { v: near(vesselPts()), b: near(bonePts()), m: near(musPts()) };
-  [0, 5, -5, 10, -10, 15, -15].forEach(function (ds) {
-    [0, 2, -2, 4, -4].forEach(function (dt) {
-      var c = la3.at.clone().addScaledVector(la3.ax[0], ds / 1000).addScaledVector(la3.ax[2], dt / 1000), f = laFit(c, R, la3.ax, pts);
+  [0, 2, -2, 5, -5, 10, -10, 15, -15].forEach(function (ds) {
+    [0, 1, -1, 2, -2, 3, -3, 4, -4].forEach(function (dt) { [0, 3, -3, 6, -6].forEach(function (de) {
+      var c = la3.at.clone().addScaledVector(la3.ax[0], ds / 1000).addScaledVector(la3.ax[1], de / 1000).addScaledVector(la3.ax[2], dt / 1000), f = laFit(c, R, la3.ax, pts);
       /* iğne ucu LA'nın içinde kalmalı */
-      if (Math.abs(ds) / 1000 > 0.8 * R[0] * f[0]) return;
-      var vol = f[0] * f[1] * f[2] * (1 - Math.abs(ds) / 60);
+      if (Math.abs(ds) / 1000 > Math.max(0.8 * R[0] * f[0], 0.003)) return;
+      var vol = f[0] * f[1] * f[2] * (1 - Math.abs(ds) / 60) * (1 - Math.abs(de) / 40);
       if (!best || vol > best.vol + 1e-6) best = { vol: vol, f: f, c: c };
-    });
+    }); });
   });
   if (!best) best = { f: laFit(la3.at, R, la3.ax, pts), c: la3.at };
   la3.fit = best.f; la3.at = best.c;
