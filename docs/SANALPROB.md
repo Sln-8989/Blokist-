@@ -24,7 +24,7 @@ Sanal prob ve 3B animasyonlardaki prob yerleşimi için prob, lokal anestezik (L
 
 ## 3. Anatomi kuralları
 - Kendi modelimiz kullanılır (`app/anat/*.bin|json`, BodyParts3D tabanlı); lisans yalnız ana sitede.
-- Açılış görünümü anatomik pozisyondur (Sln, 24 Ara 2026: "Anatomi ilk açıldığında insan anatomik pozisyonunda açılsın", "Bunu md dosyasına ekle"): beden ayakta, yüz öne, kranial yukarı; kamera önden, hafif yukarıdan, prob hedefi ortada. Kullanıcı sonra serbestçe çevirir (aşağıdan bakış dahil).
+- Açılış görünümü anatomik pozisyondur (Sln, 24 Ara 2026: "Anatomi ilk açıldığında insan anatomik pozisyonunda açılsın", "Bunu md dosyasına ekle"): beden ayakta, yüz öne, kranial yukarı; kamera önden, hafif yukarıdan, prob hedefi ortada. Kullanıcı sonra serbestçe çevirir (aşağıdan bakış dahil). "Blok pozisyonu" düğmesi (Sln, 24 Ara 2026: "Düğme eklensin") modeli sırtüstü hasta pozisyonuna (ön yüz yukarı) çevirir; düğme "Anatomik pozisyon" olur ve geri döndürür. Kamera her iki pozisyonda da probun karşısına alınır. Aksillerde kolun ~83° abdüksiyonu bu düğmeye henüz dahil değil (ayrı iş).
 - Hasta pozisyonu ve ekstremite açıları korunur (aksillerde kol ~83° abdüksiyon; paket kolu addüksiyonda, kolu döndürmek ayrı iş).
 - Kesitteki dizilim literatüre ve gerçek kareye uyar. Paketteki yapı yerinde değilse: sinirler arter çevresinde yeniden çizilir (`rel`), damar bütün olarak kaydırılır, yerinde olmayan kas şematik bant olur (`bands`); bu her blokta bu dosyaya yazılır.
 - Kesitte yalnız o düzeyde bulunan yapılar etiketlenir; distal dallar kord düzeyinde gösterilmez, aynı kısaltma iki yapıya verilmez.

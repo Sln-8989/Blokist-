@@ -237,6 +237,7 @@ export function open(key, host) {
     '<button type="button" class="b-ghost" aria-pressed="false">' + w('Uzman pozunu göster', 'Show expert pose') + '</button>' +
     '<button type="button" class="b-lab" aria-pressed="true">' + w('Etiketler', 'Labels') + '</button>' +
     '<button type="button" class="b-cut" aria-pressed="true">' + w('3B kesit', '3D section') + '</button>' +
+    '<button type="button" class="b-pos" aria-pressed="false">' + w('Blok pozisyonu', 'Block position') + '</button>' +
     '<button type="button" class="b-real" aria-pressed="true"></button>' +
     '<button type="button" class="b-ndl" disabled>' + w('İğne ve LA', 'Needle and LA') + '</button>' +
     '<button type="button" class="b-rst">' + w('Sıfırla', 'Reset') + '</button>' +
@@ -436,7 +437,7 @@ function build(J, buf, img) {
 
   setup(J, buf);
   /* anatomik pozisyon (Sln, 24 Ara 2026): ayakta, yüz öne, kranial yukarı; iç grup blok çerçevesini paketin gerçek duruşuna geri döndürür */
-  var sup = new THREE.Group(); scene.add(sup);
+  var sup = new THREE.Group(); scene.add(sup); S.sup = sup; S.scene = scene;
   var M = new THREE.Group(); M.matrixAutoUpdate = false; M.matrix.makeBasis(S.F.x, S.F.y, S.F.z); sup.add(M); S.M = M;
   /* 3B kesit yalnız probun çevresindeki küçük bir pencerede açılır (bütün yarı vücut silinmez; prob hareket edince anatomi kararmaz) */
   S.clip = new THREE.Plane(); S.clipBox = [new THREE.Plane(), new THREE.Plane(), new THREE.Plane(), new THREE.Plane()]; var clips = [S.clip].concat(S.clipBox);
@@ -466,7 +467,7 @@ function build(J, buf, img) {
   scene.updateMatrixWorld(true);
   var tgB = new THREE.Vector3(U.x, U.y, skinH(U.x, U.y) - 0.01), tW = tgB.clone().applyMatrix4(M.matrixWorld);
   /* ilk bakış önden (anatomik pozisyon), hafif yukarıdan; hedef ekranın ortasında */
-  S.orb = { th: 0, ph: 1.35, r: 0.46, tg: tgB };
+  S.orb = { th: 0, ph: 1.35, r: 0.46, tg: tgB }; S.pos = 'anat';
   S.tgW = tW;
 
   /* ultrason kanvası ve desenleri */
@@ -900,6 +901,8 @@ function bindUI() {
   function tog(sel, prop, after) { var b = R.querySelector(sel); b.onclick = function () { S[prop] = !S[prop]; b.setAttribute('aria-pressed', S[prop]); if (after) after(); }; }
   tog('.b-ghost', 'ghost', function () { S.ghostP.visible = S.ghost; });
   tog('.b-lab', 'labels'); tog('.b-cut', 'cut', changed);
+  /* anatomik pozisyon (ayakta, önden) ↔ blok pozisyonu (sırtüstü, ön yüz yukarı); kamera her birinde probun karşısına alınır */
+  R.querySelector('.b-pos').onclick = function (e) { setPos(S.pos === 'anat' ? 'blok' : 'anat'); e.currentTarget.setAttribute('aria-pressed', S.pos === 'blok'); e.currentTarget.textContent = S.pos === 'blok' ? w('Anatomik pozisyon', 'Anatomical position') : w('Blok pozisyonu', 'Block position'); };
   /* gerçek kare anahtarı: durumu yazıyla gösterir (önceki "Gerçek kareye geç" etiketi dokununca kareyi kapatıyordu) */
   function realLabel() { R.querySelector('.b-real').textContent = S.real ? w('Uzman pozunda gerçek kare: açık', 'Real frame at expert pose: on') : w('Uzman pozunda gerçek kare: kapalı', 'Real frame at expert pose: off'); }
   S.realLabel = realLabel; realLabel();
@@ -985,6 +988,12 @@ function bindUI() {
   window.addEventListener('keydown', S.onkey);
 }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function setPos(m) {
+  S.pos = m; S.sup.rotation.x = m === 'blok' ? -Math.PI / 2 : 0; S.scene.updateMatrixWorld(true);
+  if (m === 'anat') { S.orb.th = 0; S.orb.ph = 1.35; return; }
+  var mw = S.M.matrixWorld, dW = new THREE.Vector3(0.35, -0.55, 1).applyMatrix4(mw).sub(new THREE.Vector3().applyMatrix4(mw)).normalize();
+  S.orb.th = Math.atan2(dW.x, dW.z); S.orb.ph = clamp(Math.acos(clamp(dW.y, -1, 1)), 0.15, 1.45); S.dirty = true;
+}
 function limPose(p) { var L = S.lim; p.x = clamp(p.x, L.x[0], L.x[1]); p.y = clamp(p.y, L.y[0], L.y[1]); p.yaw = clamp(p.yaw, -90, 90); p.tilt = clamp(p.tilt, -40, 40); }
 function changed() { S.dirty = true; S.syncSliders(); }
 /* yakalama: bırakıldığında uzman pozuna toleransın 1,8 katı kadar yakınsa prob yumuşakça yerine oturur */
