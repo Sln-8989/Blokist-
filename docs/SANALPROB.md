@@ -178,11 +178,12 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 | Blok | Paket | Prob | Kaynaklar (PubMed) | Gerçek kare | 3B LA (mm) |
 |---|---|---|---|---|---|
 | lfcn | ing (+pel) | SİAS'ın hemen altında enine; iğne lateralden düzlem içi | Hurdle 2007 (10.1016/j.apmr.2007.07.013); Hara 2011 (10.1177/0310057X1103900111) | Zhu 2012 BMC Musculoskelet Disord, Şekil 2 | 10.8×23.1×5.9 |
-| ftb | acb | uyluk ortası, üçgen apeksinin proksimali, enine; iğne anterolateralden | Wong 2017 (10.1097/AAP.0000000000000539); Song 2020 J Anesth (10.1007/s00540-020-02813-8) | Sonawane 2022 Cureus, Şekil 9A | 3.0×17.8×2.6 |
+| ftb | acb | uyluk ortası, üçgen apeksinin hemen proksimali (sartorius FA'yı örtmeye başlarken), enine; iğne anterolateralden | Wong 2017 (10.1097/AAP.0000000000000539); Song 2020 J Anesth (10.1007/s00540-020-02813-8) | Sonawane 2022 Cureus, Şekil 9A | 2.8×27.7×1.5 |
 | ipack | diz | diz arkası, kondillerin hemen üstünde enine; hedef popliteal arter ile femur arası | Tran 2019 (10.1136/rapm-2018-100355); Govender-Davies 2024 (10.5115/acb.23.274) | Isik 2026 J Clin Med, Şekil 2b | 12.5×8.8×1.0 |
 
 - LFKS sinir modelde kasların hemen üstünde; gerçekte deri altı yağın içindeki tünelde. Bu yüzden `skinAdd: 7` (mm) deriyi yükseltir; yeni alan yalnız bu blok için.
 - Femoral üçgen: FA lümeni karede ölçüldü (~52 px), LA arterin lateralinde safen sinir çevresinde kalır.
+- Femoral üçgen düzeltmesi (24 Ara): ilk hedefte (z 627) sartorius FA'yı örtmüyor, model kesitinde safen sinir deri altında arterin üstünde çıkıyordu. Hedef 60 mm distale (z 567), sartoriusun FA'yı örtmeye başladığı düzeye, FA'nın lateraline ve sartoriusun derinine alındı; safen sinir sartoriusun derin yüzünde, arterin anterolateralinde. 3B LA 2.8×27.7×1.5 mm (dar bölme).
 - iPACK: PA ve derindeki geniş PV lümenleri `art` ile dışlandı; iğne ucu arter ile femur arasına uzatıldı, LA arter ile kapsül arasında.
 - t24 16/16 OK; t13 hatasız; lint 0 hata.
 
