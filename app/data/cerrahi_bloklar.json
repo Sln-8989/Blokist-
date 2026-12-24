@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.9.0",
-  "tarih": "2026-12-20",
+  "surum": "1.9.1",
+  "tarih": "2026-12-24",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
+  "not": "1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
  },
  "data": {
   "PROC": {
@@ -588,7 +588,11 @@
      "mt_ma",
      "mt_li",
      "mt_eoib",
-     "rifpb_rct"
+     "rifpb_rct",
+     "eoi_lc_ctrl",
+     "eoi_lc_stap",
+     "eoi_lc_ostap",
+     "eoi_lc_ql"
     ],
     "items": [
      {
@@ -606,6 +610,14 @@
       "ev": "Güçlü · meta-analiz (6 çalışma: 4 RCT, 2 gözlemsel; 350 hasta) ve randomize çalışmalar",
       "er": 0,
       "w": "Kontrole (sham, plasebo veya blok yok) göre 24 saat opioid tüketimi, 12 ve 24. saat ağrı skoru, bulantı-kusma ve kurtarma analjezisi gereksinimi azaldı (meta-analiz). Randomize çalışmalarda lokal infiltrasyona üstün; EOI bloğuyla karşılaştırmada ilk 2 saatte daha düşük ağrı, 24. saatte benzer. Randomize çalışmaların ve meta-analizin yazarları arasında bloğu tanımlayan araştırmacı da var; kapsam derlemesi TAP bloğuna belirgin üstünlük göstermedi."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "External oblique intercostal (EOI) bloğu (bilateral; PROSPECT dışı)",
+      "ev": "Güçlü · randomize çalışmalar (kontrole göre tek, aktif karşılaştırmalı 4)",
+      "er": 0,
+      "w": "Kontrole (yalnız multimodal analjezi) göre 24 saat tramadol tüketimi ve ağrı skorları düşük, derlenme skoru (QoR-15) yüksek; ağrıdaki fark klinik olarak anlamlı en küçük farkı aşmadı (80 hasta). Subkostal TAP ile 24 saat opioid tüketimi ve ağrı benzer (2 randomize çalışma). M-TAPA ile karşılaştırmada ilk 2 saatte ağrı ve kurtarma analjezisi M-TAPA lehine; kuadratus lumborum bloğu ile karşılaştırmada QLB daha etkili (tek çalışma). PROSPECT önerisi değildir."
      },
      {
       "s": "opt",

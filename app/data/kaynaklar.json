@@ -2,8 +2,8 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
-  "surum": "1.7.0",
-  "tarih": "2026-12-20",
+  "surum": "1.7.1",
+  "tarih": "2026-12-24",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
@@ -555,6 +555,22 @@
    "vc_ii": {
     "t": "Yazigi ve ark. Günübirlik varikosel cerrahisinde iki taraflı ilioinguinal sinir bloğu (RCT). Ann Fr Anesth Reanim 2002;21:710–712, doi 10.1016/s0750-7658(02)00780-3",
     "u": "https://doi.org/10.1016/s0750-7658(02)00780-3"
+   },
+   "eoi_lc_ctrl": {
+    "t": "Randomize çalışma, Saudi Med J 2023 (Korkusuz ve ark.): bilateral EOI bloğu ve kontrol, laparoskopik kolesistektomi, 80 hasta",
+    "u": "https://doi.org/10.15537/smj.2023.44.10.20230350"
+   },
+   "eoi_lc_stap": {
+    "t": "Randomize çalışma, BMC Anesthesiol 2025 (Al, Ahıskalıoğlu ve ark.): EOI bloğu ve subkostal TAP, laparoskopik kolesistektomi, 80 hasta",
+    "u": "https://doi.org/10.1186/s12871-025-03548-3"
+   },
+   "eoi_lc_ostap": {
+    "t": "Randomize çalışma, J Coll Physicians Surg Pak 2025 (Ertaş ve ark.): EOI bloğu ve oblik subkostal TAP, laparoskopik kolesistektomi, 80 hasta",
+    "u": "https://doi.org/10.29271/jcpsp.2025.12.1504"
+   },
+   "eoi_lc_ql": {
+    "t": "Randomize çalışma, Medicina (Kaunas) 2025 (Kaçar ve ark.): kuadratus lumborum ve EOI bloğu, laparoskopik kolesistektomi, iki merkez",
+    "u": "https://doi.org/10.3390/medicina61101838"
    }
   },
   "ASRA5SRC": {

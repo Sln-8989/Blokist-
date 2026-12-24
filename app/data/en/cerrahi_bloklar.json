@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.9.0",
-  "tarih": "2026-12-20",
+  "surum": "1.9.1",
+  "tarih": "2026-12-24",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
+  "not": "1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
  },
  "data": {
   "PROC": {
@@ -588,7 +588,11 @@
      "mt_ma",
      "mt_li",
      "mt_eoib",
-     "rifpb_rct"
+     "rifpb_rct",
+     "eoi_lc_ctrl",
+     "eoi_lc_stap",
+     "eoi_lc_ostap",
+     "eoi_lc_ql"
     ],
     "items": [
      {
@@ -606,6 +610,14 @@
       "ev": "Strong · meta-analysis (6 studies: 4 RCTs, 2 observational; 350 patients) and randomized trials",
       "er": 0,
       "w": "Compared with control (sham, placebo or no block), 24-hour opioid use, pain scores at 12 and 24 hours, nausea-vomiting and the need for rescue analgesia were reduced (meta-analysis). Superior to local infiltration in randomized trials; compared with EOI block, lower pain in the first 2 hours and similar at 24 hours. The investigator who described the block is among the authors of the randomized trials and the meta-analysis; a scoping review showed no clear superiority over TAP block."
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "External oblique intercostal (EOI) block (bilateral; not PROSPECT)",
+      "ev": "Strong · randomized trials (one versus control, 4 with active comparators)",
+      "er": 0,
+      "w": "Compared with control (multimodal analgesia alone), lower 24-hour tramadol use and pain scores and a higher recovery score (QoR-15); the pain difference did not reach the minimal clinically important difference (80 patients). 24-hour opioid use and pain similar to subcostal TAP (2 randomized trials). Versus M-TAPA, pain and rescue analgesia in the first 2 hours favoured M-TAPA; versus quadratus lumborum block, QLB was more effective (single trial). Not a PROSPECT recommendation."
      },
      {
       "s": "opt",

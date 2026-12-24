@@ -2,8 +2,8 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Source citations and links",
-  "surum": "1.7.0",
-  "tarih": "2026-12-20",
+  "surum": "1.7.1",
+  "tarih": "2026-12-24",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
@@ -555,6 +555,22 @@
    "vc_ii": {
     "t": "Yazigi et al. Bilateral ilioinguinal nerve block for ambulatory varicocele surgery (RCT). Ann Fr Anesth Reanim 2002;21:710–712, doi 10.1016/s0750-7658(02)00780-3",
     "u": "https://doi.org/10.1016/s0750-7658(02)00780-3"
+   },
+   "eoi_lc_ctrl": {
+    "t": "Randomized trial, Saudi Med J 2023 (Korkusuz et al.): bilateral EOI block and control, laparoscopic cholecystectomy, 80 patients",
+    "u": "https://doi.org/10.15537/smj.2023.44.10.20230350"
+   },
+   "eoi_lc_stap": {
+    "t": "Randomized trial, BMC Anesthesiol 2025 (Al, Ahiskalioglu et al.): EOI block and subcostal TAP, laparoscopic cholecystectomy, 80 patients",
+    "u": "https://doi.org/10.1186/s12871-025-03548-3"
+   },
+   "eoi_lc_ostap": {
+    "t": "Randomized trial, J Coll Physicians Surg Pak 2025 (Ertas et al.): EOI block and oblique subcostal TAP, laparoscopic cholecystectomy, 80 patients",
+    "u": "https://doi.org/10.29271/jcpsp.2025.12.1504"
+   },
+   "eoi_lc_ql": {
+    "t": "Randomized trial, Medicina (Kaunas) 2025 (Kaçar et al.): quadratus lumborum and EOI block, laparoscopic cholecystectomy, two centres",
+    "u": "https://doi.org/10.3390/medicina61101838"
    }
   },
   "ASRA5SRC": {
