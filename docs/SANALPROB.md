@@ -187,6 +187,19 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 - iPACK: PA ve derindeki geniş PV lümenleri `art` ile dışlandı; iğne ucu arter ile femur arasına uzatıldı, LA arter ile kapsül arasında.
 - t24 16/16 OK; t13 hatasız; lint 0 hata.
 
+## Grup 5 – adduktor kanal, popliteal siyatik, fasya iliaka (24 Ara 2026, önizlemede)
+
+| Blok | Paket | Prob | Kaynaklar (PubMed) | Gerçek kare | 3B LA (mm) |
+|---|---|---|---|---|---|
+| acb | acb | uyluğun distal yarısı, femoral üçgen apeksinin distali (sartorius FA'yı tamamen örter), enine; iğne anterolateralden | Manickam 2009 (10.1097/aap.0b013e3181bfbf84); Jæger 2013 (10.1097/AAP.0000000000000015) | Sonawane 2022 Cureus, Şekil 9A | 3.9×7.6×4.6 |
+| pop | diz | yüzüstü, popliteal kırışığın 5–10 cm üstü, bifurkasyon düzeyi, enine; iğne lateralden BF içinden | Perlas 2013 (10.1097/AAP.0b013e31828db12f); Karmakar 2021 (10.1136/rapm-2020-101709) | Sonawane 2022 Cureus, Şekil 11A | 10.0×22.5×1.0 |
+| fib | ing (+pel, acb) | inguinal ligamentin hemen altında enine; iğne lateral üçte birden, fasya iliakanın altına, iliakus üzerine | Dolan 2008 (10.1016/j.rapm.2008.03.008); Vermeylen 2019 (10.1136/rapm-2018-100092) | Sonawane 2022 Cureus, Şekil 5A (femoral blokla aynı kesit) | 14.7×13.3×1.0 |
+
+- Adduktor kanal hedefi (z 530) femoral üçgen hedefinin (z 567) 37 mm distalinde; böylece iki blok ayrı düzeylerde kalır.
+- Popliteal: modelde siyatik sinir yolu biseps femorisin medial kenarına çok yakın geçiyor; 3B LA bu yüzden ince bir tabaka (kasa girmez). Kare LA'sı ortak paranöral kılıf çevresinde.
+- Fasya iliaka: kare ve kompartman sınırı (laIn) femoral sinir bloğundan; LA arterin lateralinde, fasyanın altında.
+- t24 19/19 OK; t13 hatasız; lint 0 hata.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
@@ -199,6 +212,7 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 | pecs1, pecs2, tap, mtapa | Önizlemede (grup 2) | gerçek karesi doğrulanmış |
 | scb, sap, rsb | Önizlemede (grup 3) | gerçek karesi ve kaynakları doğrulandı |
 | lfcn, ftb, ipack | Önizlemede (grup 4), Sln: "Sorun yok" (24 Ara) | gerçek karesi ve kaynakları doğrulandı |
+| acb, pop, fib | Önizlemede (grup 5) | gerçek karesi ve kaynakları doğrulandı |
 | diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
 
 ## Yeni blok ekleme adımları
