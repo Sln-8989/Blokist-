@@ -303,6 +303,59 @@ var BLOK = {
     refs: 'Tran 2019 Reg Anesth Pain Med 10.1136/rapm-2018-100355; Govender-Davies 2024 Anat Cell Biol 10.5115/acb.23.274',
     src: ['Gerçek kare: Isik R ve ark. J Clin Med 2026;15(16):6410, Şekil 2b. Görüntüde iğne ve LA görünür; çizim temsilîdir.', 'Real frame: Isik R et al. J Clin Med 2026;15(16):6410, Figure 2b. Needle and LA are visible in the image; the drawing is illustrative.']
   },
+  acb: {
+    pkg: 'acb', name: ['Adduktor kanal bloğu', 'Adductor canal block'],
+    title: ['Sanal prob · Adduktor kanal bloğu (sağ uyluk, femoral üçgen apeksinin distali, enine)', 'Virtual probe · Adductor canal block (right thigh, distal to the femoral triangle apex, transverse)'],
+    /* prob uyluğun distal yarısında, sartorius FA'yı tamamen örttüğü düzeyde enine; safen sinir FA'nın hemen anterolateralinde, sartoriusun altında; iğne anterolateralden (Manickam 2009; Jæger 2013) */
+    up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-50, -119, 530], tip3: [-51, -120, 530], la3: { at: [-50, -119, 530], r: [3.5, 18, 3] }, la3fix: { off: [0, -6, 2], fit: [0.7225, 0.2725, 1.0] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sn', anchors: [['srt', [170, 320]], ['fa', [178, 425]]],
+    names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
+    img: 'usg-acb.jpg', size: [570, 684], box: [0, 0, 570, 684], lab: [["m", 170, 320, "Sartorius", "Sartorius"], ["v", 178, 425, "FA", "FA"], ["n", 52, 455, "SS", "SN"], ["m", 410, 486, "AL", "AL"], ["m", 60, 590, "VM", "VM"], ["o", 80, 30, "Anterolateral", "Anterolateral"], ["o", 480, 30, "Posteromedial", "Posteromedial"]],
+    needle: [[2, 300], [114, 448]], tip: [118, 452], la: { cx: 96, cy: 455, rx: 66, ry: 22, rot: 0 },
+    /* FA lümeni karede ölçüldü (~45 px) */
+    art: [[178, 425, 45]],
+    ev: [[0, 3000, ['İğne anterolateralden düzlem içi, vastus medialis üzerinden sartoriusun altına ilerler.', 'The needle advances in plane from anterolateral, over vastus medialis to beneath sartorius.']],
+      [3000, 5200, ['1. Test dozu: LA arterin lateralinde, sartoriusun altında görünür.', '1. Test dose: LA appears lateral to the artery, beneath sartorius.']],
+      [5200, 7800, ['2. LA kanal boyunca safen siniri kaldırır.', '2. LA lifts the saphenous nerve along the canal.']],
+      [7800, 11000, ['3. LA safen siniri sarar; arter ve ven lümenine ve kasa girmez.', '3. LA surrounds the saphenous nerve; it does not enter the artery, vein or muscle.']]],
+    refs: 'Manickam 2009 Reg Anesth Pain Med 10.1097/aap.0b013e3181bfbf84; Jæger 2013 Reg Anesth Pain Med 10.1097/AAP.0000000000000015',
+    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 9A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 9A. Needle and LA drawing are illustrative.']
+  },
+  pop: {
+    pkg: 'diz', name: ['Popliteal siyatik blok', 'Popliteal sciatic block'],
+    title: ['Sanal prob · Popliteal siyatik blok (sağ, bifurkasyon düzeyi, enine)', 'Virtual probe · Popliteal sciatic block (right, bifurcation level, transverse)'],
+    /* prob popliteal kırışığın 5–10 cm üstünde enine; iğne lateralden biseps femoris içinden; uç ortak paranöral kılıfın içinde bifurkasyonda (Perlas 2013; Karmakar 2021) */
+    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-75, -55, 480], tip3: [-78.5, -55, 480], la3: { at: [-75, -55, 480], r: [8, 18, 6] }, la3fix: { off: [5, 6, -4], fit: [0.81, 0.81, 0.1082] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sci', anchors: [['bfl', [566, 90]], ['st', [110, 190]]],
+    names: { bfl: ['BF', 'BF'], bfs: ['BF', 'BF'], st: ['ST', 'ST'], smb: ['SM', 'SM'], fem: ['Femur', 'Femur'], pa: ['PA', 'PA'], pv: ['PV', 'PV'], gm: ['GM', 'GM'], gl: ['GL', 'GL'], 'n:sci': ['Siyatik', 'Sciatic'], 'n:tib': ['Tibial s.', 'Tibial n.'], 'n:cpn': ['OPS', 'CPN'] },
+    img: 'usg-pop.jpg', size: [708, 532], box: [0, 0, 708, 532], lab: [["n", 352, 140, "Siyatik", "Sciatic"], ["m", 566, 90, "BF", "BF"], ["m", 110, 190, "ST/SM", "ST/SM"], ["o", 60, 505, "Medial", "Medial"], ["o", 648, 505, "Lateral", "Lateral"]],
+    needle: [[706, 110], [418, 148]], tip: [414, 150], la: { cx: 356, cy: 145, rx: 70, ry: 48, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne lateralden düzlem içi, biseps femoris içinden ilerler.', 'The needle advances in plane from lateral, through biceps femoris.']],
+      [3000, 5200, ['1. Test dozu: LA ortak paranöral kılıfın içinde, sinirin lateral kenarında görünür.', '1. Test dose: LA appears inside the common paraneural sheath at the lateral edge of the nerve.']],
+      [5200, 7800, ['2. LA kılıf içinde tibial ve ortak peroneal siniri ayırır.', '2. LA separates the tibial and common peroneal nerves inside the sheath.']],
+      [7800, 11000, ['3. LA iki siniri birlikte sarar; kaslara ve damarlara girmez.', '3. LA surrounds both nerves; it does not enter the muscles or vessels.']]],
+    refs: 'Perlas 2013 Reg Anesth Pain Med 10.1097/AAP.0b013e31828db12f; Karmakar 2021 Reg Anesth Pain Med 10.1136/rapm-2020-101709',
+    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 11A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 11A. Needle and LA drawing are illustrative.']
+  },
+  fib: {
+    pkg: 'ing', ctx: ['pel', 'acb'], name: ['Fasya iliaka bloğu (infrainguinal)', 'Fascia iliaca block (infrainguinal)'],
+    title: ['Sanal prob · Fasya iliaka bloğu (sağ, inguinal ligamentin altında enine)', 'Virtual probe · Fascia iliaca block (right, transverse below the inguinal ligament)'],
+    /* prob inguinal ligamentin hemen altında enine; iğne lateral üçte birden, fasya iliakanın altına, iliakus üzerine; femoral sinire doğrudan gidilmez (Dolan 2008; Vermeylen 2019) */
+    up: [0, 0, 1], pn: [0, 1, 0], dedupe: [['eia', 'fa'], ['eiv', 'fv']], tgt: [-96, -117, 800], tip3: [-97, -117, 800], la3: { at: [-90, -117, 803], r: [20, 18, 2.5] }, la3fix: { off: [10, -6, -4], fit: [0.4783, 0.4783, 0.2597] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, fi: 1, nerve: 'n:fn', anchors: [['n:fn', [196, 150]], ['fa', [330, 190]]],
+    img: 'usg-fnb.jpg', size: [505, 490], box: [0, 0, 505, 490],
+    lab: [['n', 196, 150, 'FS', 'FN'], ['v', 330, 190, 'FA', 'FA'], ['ve', 455, 205, 'FV', 'FV'], ['m', 150, 365, 'İliopsoas', 'Iliopsoas'], ['o', 56, 466, 'Lateral', 'Lateral'], ['o', 450, 466, 'Medial', 'Medial']],
+    needle: [[0, 92], [116, 134]], tip: [120, 136], la: { cx: 150, cy: 140, rx: 100, ry: 14, rot: 14 },
+    /* femoral sinir bloğundaki fasya iliaka kompartmanı (gerçek karedeki parlak bandın altı) */
+    laIn: [[60, 98], [140, 126], [196, 134], [250, 168], [262, 190], [262, 250], [200, 210], [140, 162], [60, 114]],
+    art: [[332, 183, 56], [440, 205, 52]],
+    ev: [[0, 3000, ['İğne lateral üçte birden düzlem içi ilerler; fasya lata ve fasya iliaka geçilir.', 'The needle advances in plane from the lateral third, through fascia lata and fascia iliaca.']],
+      [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, iliakus üzerinde görünür.', '1. Test dose: LA appears under the fascia iliaca, on iliacus.']],
+      [5200, 7800, ['2. LA fasya iliaka ile iliakus arasında mediale doğru açılır.', '2. LA opens medially between fascia iliaca and iliacus.']],
+      [7800, 11000, ['3. LA femoral sinire ulaşır, arterin lateralinde kalır; kasa ve damara girmez.', '3. LA reaches the femoral nerve and stays lateral to the artery; it does not enter muscle or vessels.']]],
+    refs: 'Dolan 2008 Reg Anesth Pain Med 10.1016/j.rapm.2008.03.008; Vermeylen 2019 Reg Anesth Pain Med 10.1136/rapm-2018-100092',
+    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A (femoral sinir bloğuyla aynı kesit). İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A (same section as the femoral nerve block). Needle and LA drawing are illustrative.']
+  },
   mtapa: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [5.0,3.0,0.0], fit: [0.2824,0.2824,0.2165] },
