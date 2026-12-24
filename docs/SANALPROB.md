@@ -173,6 +173,19 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 - Sln, 24 Ara 2026: "Doğru görünüyor" (M-TAPA onaylandı; siteye çıkış onayı değil).
 - Kural (bütün bloklar için geçerli kalıp): blokta LA'nın dokunmaması gereken kemik/kıkırdak varsa karede `laIn` ile, 3B'de `laBoneLim` ve `laNoCranial` benzeri sınırla tutulur.
 
+## Grup 4 – LFKS, femoral üçgen, iPACK (24 Ara 2026, önizlemede)
+
+| Blok | Paket | Prob | Kaynaklar (PubMed) | Gerçek kare | 3B LA (mm) |
+|---|---|---|---|---|---|
+| lfcn | ing (+pel) | SİAS'ın hemen altında enine; iğne lateralden düzlem içi | Hurdle 2007 (10.1016/j.apmr.2007.07.013); Hara 2011 (10.1177/0310057X1103900111) | Zhu 2012 BMC Musculoskelet Disord, Şekil 2 | 10.8×23.1×5.9 |
+| ftb | acb | uyluk ortası, üçgen apeksinin proksimali, enine; iğne anterolateralden | Wong 2017 (10.1097/AAP.0000000000000539); Song 2020 J Anesth (10.1007/s00540-020-02813-8) | Sonawane 2022 Cureus, Şekil 9A | 3.0×17.8×2.6 |
+| ipack | diz | diz arkası, kondillerin hemen üstünde enine; hedef popliteal arter ile femur arası | Tran 2019 (10.1136/rapm-2018-100355); Govender-Davies 2024 (10.5115/acb.23.274) | Isik 2026 J Clin Med, Şekil 2b | 12.5×8.8×1.0 |
+
+- LFKS sinir modelde kasların hemen üstünde; gerçekte deri altı yağın içindeki tünelde. Bu yüzden `skinAdd: 7` (mm) deriyi yükseltir; yeni alan yalnız bu blok için.
+- Femoral üçgen: FA lümeni karede ölçüldü (~52 px), LA arterin lateralinde safen sinir çevresinde kalır.
+- iPACK: PA ve derindeki geniş PV lümenleri `art` ile dışlandı; iğne ucu arter ile femur arasına uzatıldı, LA arter ile kapsül arasında.
+- t24 16/16 OK; t13 hatasız; lint 0 hata.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
@@ -184,6 +197,7 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 | axb aksiller | Önizlemede (grup 1) | |
 | pecs1, pecs2, tap, mtapa | Önizlemede (grup 2) | gerçek karesi doğrulanmış |
 | scb, sap, rsb | Önizlemede (grup 3) | gerçek karesi ve kaynakları doğrulandı |
+| lfcn, ftb, ipack | Önizlemede (grup 4) | gerçek karesi ve kaynakları doğrulandı |
 | diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
 
 ## Yeni blok ekleme adımları
