@@ -12,7 +12,7 @@ var EN = window.BN_LANG === 'en';
 function w(tr, en) { return EN ? en : tr; }
 
 /* ---------- blok tanımı ----------
-   Ortak alanlar docs/PROB.md'deki şemadadır. Koordinatlar: paket yerel çerçevesi (m; +x hastanın solu, +y kranial, +z ön)
+   Ortak alanlar docs/SANALPROB.md'deki şemadadır. Koordinatlar: paket yerel çerçevesi (m; +x hastanın solu, +y kranial, +z ön)
    ya da BP3D mm (anat-gercek.js ile aynı; mm() ile çevrilir). up: probun oturduğu derinin dışa yönü; pn: USG düzleminin normali. */
 var GEN_EV = [
   [0, 3000, ['İğne düzlem içi hedefe ilerler.', 'The needle advances in plane to the target.']],
