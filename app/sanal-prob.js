@@ -30,7 +30,9 @@ var BLOK = {
     nerve: 'n:fn', anchors: [['n:fn', [196, 150]], ['fa', [330, 190]]],
     img: 'usg-fnb.jpg', size: [505, 490], box: [0, 0, 505, 490],
     lab: [['n', 196, 150, 'FS', 'FN'], ['v', 330, 190, 'FA', 'FA'], ['ve', 455, 205, 'FV', 'FV'], ['m', 150, 365, 'İliopsoas', 'Iliopsoas'], ['o', 56, 466, 'Lateral', 'Lateral'], ['o', 450, 466, 'Medial', 'Medial']],
-    needle: [[0, 110], [175, 175]], tip: [180, 178], la: { cx: 200, cy: 188, rx: 62, ry: 22 },
+    needle: [[0, 110], [175, 175]], tip: [180, 178], la: { cx: 190, cy: 172, rx: 62, ry: 20, rot: 33 },
+    /* kompartman: üstte fasya iliaka, altta iliopsoas yüzü, medialde arter; lateralde ince, sinirin çevresinde kalın (gerçek karedeki parlak bandın alt sınırından ölçüldü) */
+    laIn: [[60, 98], [140, 126], [196, 134], [250, 168], [262, 190], [262, 250], [200, 210], [140, 162], [60, 114]],
     art: [[332, 183, 56], [440, 205, 52]],
     ev: [[0, 3000, ['İğne lateralden düzlem içi ilerler, fasya iliakayı deler.', 'The needle advances in plane from lateral and pierces the fascia iliaca.']],
       [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, sinirin lateral kenarında görünür.', '1. Test dose: LA appears under the fascia iliaca at the lateral edge of the nerve.']],
@@ -751,6 +753,8 @@ function drawLA(g, la, ph, B, bx, by) {
     g.beginPath(); g.rect(0, 0, g.canvas.width, g.canvas.height);
     (B.art || []).forEach(function (A) { g.moveTo(A[0] - bx + A[2] + 8, A[1] - by); g.arc(A[0] - bx, A[1] - by, A[2] + 8, 0, Math.PI * 2, true); });
     g.clip('evenodd');
+    /* LA yalnız bloğun fasya kompartmanında yayılır (ör. femoral: fasya iliaka altı, iliopsoas üstü); dışına taşmaz */
+    if (B.laIn) { g.beginPath(); B.laIn.forEach(function (q, i) { i ? g.lineTo(q[0] - bx, q[1] - by) : g.moveTo(q[0] - bx, q[1] - by); }); g.closePath(); g.clip(); }
     g.translate(la.cx - bx, la.cy - by); if (la.rot) g.rotate(la.rot * Math.PI / 180);
     var rg = g.createRadialGradient(0, 0, 2, 0, 0, rx); rg.addColorStop(0, 'rgba(39,174,96,.55)'); rg.addColorStop(1, 'rgba(39,174,96,.12)');
     g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);

@@ -8,6 +8,7 @@ Bütün prob kurallarının tek kaynağı bu dosyadır (3B animasyonlardaki prob
 - Yaklaşmak yeterli: tolerans × 1,8 içinde gerçek USG karesi görünür, iğne + LA kendiliğinden oynar; uzaklaşınca modelden kesite dönülür.
 - Yakınlık %50'yi geçince prob kendiliğinden uzman pozuna oturur (bırakmayı beklemez); %35'in altına uzaklaşınca kilit açılır. Yakınlık yüzdesi ekranda görünür.
 - LA damar lümenine girmez (kesitte ve 3B'de); kesit/kare penceresinde yayılım geniş gösterilir; fasya düzlemi korunur.
+- LA bloğun fasya kompartmanından taşmaz (Sln, 24 Ara 2026: "Lokal anestezik femoral kılıfın dışına taşıyor", "Usg görüntüsünde"): gerçek karede `laIn` çokgeni LA'yı kırpar. Femoral: üstte fasya iliaka, altta iliopsoas yüzü, medialde arter; LA siniri sarar, lateralde ince bant olarak fasya altında ilerler (elips ≈33° eğik).
 - Telefon: USG paneli 3B'nin hemen altında; parmak varsayılan olarak probu kaydırır ("Parmak: kamera" ile çevirme); yön tuşları basılı tutunca sürer; "Uzman pozuna götür" var.
 - Kendi modelimiz (`app/anat/*.bin|json` paketleri); hasta pozisyonu ve ekstremite açıları korunur; lisans yalnız ana sitede.
 - Siteye çıkış, main'e push ve birleştirme yalnız Sln'in açık onayıyla. Şu an hiçbiri yapılmadı.
@@ -31,7 +32,7 @@ Bütün prob kurallarının tek kaynağı bu dosyadır (3B animasyonlardaki prob
 - `pkg` paket; `ctx` komşu paketler (aynı kimlikli yapının yalnız ana paket kutusu dışındaki üçgenleri eklenir; `ALIAS` farklı adları eşler: asc=sa, msc=sm); `hide` kullanılmayan parçalar (deri, kesit ve 3B'den çıkar); `up`, `pn` çerçeve; `tiltFix` sabit eğim; `nerves` (paket sinir içermiyorsa, BP3D mm).
 - `uzman {x,y,yaw,tilt}` (blok çerçevesi, m ve derece); `tol {pos mm, yaw °, tilt °}`; `start` başlangıç pozu.
 - `tgt` hedef, `tip3` iğne ucu, `la3 {at, r}` 3B LA (BP3D mm, `anat-gercek.js`'ten); `nerve` hedef sinir; `anchors [[kimlik,[x,y]],…]` iki yapı ↔ karedeki yeri (hiza için).
-- Gerçek kare: `img` (`img2` maskesi temizlenmiş kopya), `size, box, lab, needle, tip, la {cx,cy,rx,ry,rot}`, `art [[cx,cy,r]]` (LA'nın giremeyeceği damar lümenleri; karedeki koyu lümenden otomatik ölçüldü).
+- Gerçek kare: `img` (`img2` maskesi temizlenmiş kopya), `size, box, lab, needle, tip, la {cx,cy,rx,ry,rot}`, `art [[cx,cy,r]]` (LA'nın giremeyeceği damar lümenleri; karedeki koyu lümenden otomatik ölçüldü), `laIn [[x,y],…]` (LA'nın kalacağı fasya kompartmanı).
 - `ev` (iğne/LA evre yazıları; yoksa genel), `src` (görüntü kaynağı), `refs` (prob pozu kaynakları), `fi` (femoral'e özgü fasya iliaka ve siniri kasa oturtma).
 
 ## Femoral (fnb) – doğrulanmış
