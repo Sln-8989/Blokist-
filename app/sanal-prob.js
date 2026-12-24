@@ -253,22 +253,22 @@ var BLOK = {
   },
   mtapa: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [5.0,3.0,0.0], fit: [0.3487,0.3487,0.2165] },
-    sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1, laShiftMax: 5,
+    la3fix: { off: [5.0,3.0,0.0], fit: [0.2824,0.2824,0.2165] },
+    sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1, laShiftMax: 5, laBoneLim: 2.2, laNoCranial: 1,
     title: ['Sanal prob · M-TAPA (sağ, midklaviküler hatta kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin at the midclavicular line)'],
     /* prob midklaviküler hatta kosta kenarında sagital, kıkırdağın alt yüzünü görecek şekilde derine açılı; iğne kaudalden kraniyale düzlem içi; LA kıkırdağın alt yüzü ile TA arasına.
        Midklaviküler hat: NCT06078475 protokolü ("midklaviküler hattın kostokondral açıdaki kostal kıkırdakla kesiştiği yer") ve Sln (24 Ara 2026: "Prob çok lateral de kalıyor. Midklavikular hatta olmalı").
        Modelde (BodyParts3D) 10. kıkırdak yalnız midklaviküler hattın 26–46 mm lateralinde; midklaviküler hatta kosta kenarını 8. (ve 7.) kıkırdak yapar. Hedef bu kıkırdağın alt-iç yüzü ile TA arası (Bilge 2022; Ökmen 2025). */
-    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-82.6, -188.3, 1103.4], tip3: [-82.6, -188.3, 1103.4], la3: { at: [-82.6, -188.3, 1103.4], r: [22, 14, 3] },
+    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-82.5, -188.0, 1100.5], tip3: [-82.5, -188.0, 1100.5], la3: { at: [-82.5, -188.0, 1100.5], r: [22, 14, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'ta', anchors: [['c8', [225, 205]], ['ta', [520, 292]]],
     names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], c7: ['7. KK', '7th CC'], 'n:ic7': ['T7', 'T7'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
     img: 'usg-mtapa.jpg', size: [673, 410], box: [0, 0, 673, 410], lab: [["b", 225, 205, "10. KK", "10th CC"], ["m", 610, 172, "DO", "EO"], ["m", 560, 224, "İO", "IO"], ["m", 520, 292, "TA", "TA"], ["o", 48, 388, "Kranial", "Cranial"], ["o", 622, 388, "Kaudal", "Caudal"]],
-    needle: [[620, 0], [314, 279]], tip: [311, 282], la: { cx: 340, cy: 283, rx: 105, ry: 11, rot: -3 }, art: [],
-    /* LA bölmesi: kıkırdağın (koyu oval x 150–300, y 150–265) alt yüzünün derini ile TA arası; kıkırdağa ve soldaki kemik gölgesine girmez */
-    laIn: [[238, 272], [300, 266], [330, 262], [452, 256], [456, 297], [330, 303], [238, 300]],
+    /* 24 Ara 2026 (Sln: "10.KK a lokal anestezik hiç yayılmamalı iğneyi biraz geri al"): iğne ~30 px geri alındı; LA kıkırdağın kaudal kenarından (alt-kaudal köşe x ≈ 330) en az 15 px kaudalde başlar, kıkırdağın altına ve üstüne yayılmaz */
+    needle: [[620, 0], [336, 259]], tip: [339, 262], la: { cx: 412, cy: 281, rx: 72, ry: 11, rot: -3 }, art: [],
+    laIn: [[345, 262], [452, 254], [456, 297], [345, 302]],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, karın kaslarını eğik geçer.', 'The needle advances in plane from caudal to cranial, crossing the abdominal muscles obliquely.']],
-      [3000, 5200, ['1. Uç 10. kostal kıkırdağın alt yüzünün derininde; LA kıkırdak ile TA arasında görünür.', '1. The tip lies deep to the lower surface of the 10th costal cartilage; LA appears between cartilage and TA.']],
-      [5200, 7800, ['2. LA TA\'yı kıkırdağın iç yüzünden ayırır.', '2. LA separates TA from the inner surface of the cartilage.']],
+      [3000, 5200, ['1. Uç kıkırdağın kaudal kenarının hemen kaudalinde, TA üzerinde; LA burada görünür, kıkırdağa yayılmaz.', '1. The tip lies just caudal to the lower edge of the cartilage, on TA; LA appears here and does not spread onto the cartilage.']],
+      [5200, 7800, ['2. LA TA\'nın üzerinde açılır.', '2. LA opens over TA.']],
       [7800, 11000, ['3. LA kosta kenarı boyunca yayılır; TA\'nın derinine (peritona) geçmez.', '3. LA spreads along the costal margin; it does not pass deep to TA (peritoneum).']]],
     refs: 'Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Bilge 2022 BMC Anesthesiol 10.1186/s12871-022-01866-4; Ökmen 2025 Korean J Anesthesiol 10.4097/kja.24563; NCT06078475 (midklaviküler hat)',
     src: ['Gerçek kare: Baytar Ç ve ark. Obes Surg 2025;35(7):2461–2470, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Baytar Ç et al. Obes Surg 2025;35(7):2461–2470, Figure 1. Needle and LA drawing are illustrative.']
@@ -970,7 +970,8 @@ function laFit(c, R, ax, pts) {
   /* kemik ve kas: önce fasya düzlemine dik kalınlık (B.laThin, varsayılan derinlik D) 1 mm'ye kadar incelir; kemikte (ve B.laMusStrict varsa kasta) yetmezse düzlem içi eksen de daralır */
   var th = S.B.laThin != null ? S.B.laThin : 2;
   /* kemik ve plevrada güvenlik payı: LA yüzeye değmez, ~%10 uzak kalır (Sln: "Kemiğe yayılım olmamalı") */
-  [[pts.b, true, 1.2], [pts.m, S.B.laMusStrict !== false, 1]].forEach(function (m) {
+  /* B.laBoneLim: blok bazında daha geniş kemik payı (M-TAPA: LA kıkırdağa hiç yayılmaz) */
+  [[pts.b, true, S.B.laBoneLim || 1.2], [pts.m, S.B.laMusStrict !== false, 1]].forEach(function (m) {
     for (it = 0; it < 80 && (k = test(m[0], m[0].length / 3, m[2])) > -1; it++) {
       if (R[th] * f[th] > MIN) f[th] = Math.max(MIN / R[th], f[th] * 0.85);
       else if (m[1]) {
@@ -1000,6 +1001,8 @@ function laBest(la3) {
       if (Math.abs(ds) / 1000 > Math.max(0.8 * R[0] * f[0], 0.003)) return;
       /* B.laShiftMax: LA hedeften en çok bu kadar (mm) kayar (M-TAPA: kıkırdağın altında kalır, TAP planına kaçmaz) */
       if (S.B.laShiftMax != null && Math.max(Math.abs(ds), Math.abs(de)) > S.B.laShiftMax) return;
+      /* B.laNoCranial: LA merkezi kraniyale (kıkırdağa doğru, L eksi) kaymaz */
+      if (S.B.laNoCranial && ds < 0) return;
       var vol = f[0] * f[1] * f[2] * (1 - Math.abs(ds) / 60) * (1 - Math.abs(de) / 40);
       if (!best || vol > best.vol + 1e-6) best = { vol: vol, f: f, c: c };
     }); });

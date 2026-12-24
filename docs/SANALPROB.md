@@ -167,6 +167,12 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 - Yeni hedef `[-82.6,-188.3,1103.4]`: midklaviküler hatta, kesitte 8. kıkırdağın alt-iç yüzü (24 mm) ile TA (32 mm) arası, 28 mm derinlik; T7 interkostal sinir hemen kaudalde. Model kesitinde kıkırdak "8. KK" adıyla görünür; gerçek kare (Baytar 2025) 10. KK etiketini korur.
 - 3B LA 11,8×7,5×1 mm; damar, kemik ve kas dışında (kemik 1,17).
 
+### M-TAPA: LA kıkırdağa hiç yayılmaz (24 Ara 2026, Sln: "10.KK a lokal anestezik hiç yayılmamalı iğneyi biraz geri al")
+- Gerçek kare: iğne ~30 px geri alındı (uç `[339,262]`); `laIn` sol sınırı x 345, yani kıkırdağın alt-kaudal köşesinden (x ≈ 330) kaudalde. LA bütün evrelerde x 345–454, y 265–297; kıkırdağın altına ve üstüne geçmez.
+- 3B: hedef 3 mm kaudale alındı `[-82.5,-188.0,1100.5]`; `laBoneLim: 2.2` (kıkırdağa daha geniş pay), `laNoCranial: 1` (LA merkezi kıkırdağa doğru kaymaz). LA 9,6×6,1×1 mm, kıkırdağa uzaklık 1,58 (1 = değme).
+- Sln, 24 Ara 2026: "Doğru görünüyor" (M-TAPA onaylandı; siteye çıkış onayı değil).
+- Kural (bütün bloklar için geçerli kalıp): blokta LA'nın dokunmaması gereken kemik/kıkırdak varsa karede `laIn` ile, 3B'de `laBoneLim` ve `laNoCranial` benzeri sınırla tutulur.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
