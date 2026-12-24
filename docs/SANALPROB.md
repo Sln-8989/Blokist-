@@ -85,6 +85,16 @@ Not: `ust` paketinde kol gövde yanında (addüksiyonda); 3B atlas animasyonunda
 | ccb, icb, axb | ust | isb, kol | 23–35 × 46–50 cm |
 Uzman pozu ve uzman kesiti değişmedi (t15 ile denetlendi). Önizlemede ek paketler `anat/pel|acb|kol-bin.js`.
 
+## Grup 2 – göğüs ve karın duvarı (24 Ara 2026, önizlemede)
+| Blok | Prob (literatür) | Uzman kesiti / LA | Kaynak (en az 2) |
+|---|---|---|---|
+| pecs1 | klavikulanın lateral üçte biri altında parasagital, 3. kaburga; iğne kaudalden (4. kaburga tarafı) | PMj altında PMn; LA PMj–PMn arası yassı tabaka, lateral pektoral sinir bu planda | Blanco 2011 Anaesthesia 10.1111/j.1365-2044.2011.06838.x; Blanco 2012 Rev Esp Anestesiol Reanim 10.1016/j.redar.2012.07.003 |
+| pecs2 | ön aksiller hat, 3.–4. kaburga, parasagital-oblik | iki enjeksiyon: önce derin PMn–SA, çekilirken yüzeyel PMj–PMn; iki tabaka aksillaya doğru | Blanco 2012 10.1016/j.redar.2012.07.003; Blanco 2011 |
+| tap | midaksiller hat, kosta kenarı–iliak krest arası transvers; iğne medialden | DO, İO, TA üst üste; LA İO–TA arası mercek | Hebbard 2007 Anaesth Intensive Care PMID 18020088; Tsai 2017 Biomed Res Int 10.1155/2017/8284363 |
+| mtapa | 10. kostal kıkırdakta kosta kenarında sagital; iğne kaudalden kraniyale | LA kıkırdağın alt yüzü ile TA arasında, kosta kenarı boyunca; TA derinine geçmez | Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Baytar 2025 Obes Surg 10.1007/s11695-025-07908-3 |
+- Yeni şema alanları: `sag: 1` (USG düzlemi kranio-kaudal ekseni içerir ve deriye diktir; normal = kranial × up), `flat: 1` (fasya planı bloğu: LA plan boyunca uzar, kalınlığı çizilen ry'yi aşmaz), `names` (bloğa özel kısa adlar; ör. göğüste sa = serratus anterior).
+- Model notu: gog paketinde PMj kalın (~2,5 cm), gerçek karede ~1,3 cm; kesit oranları kareye birebir uymaz, uzman pozunda gerçek kare esastır. TAP ve M-TAPA'da İO ve TA BodyParts3D'de yok, paketteki şematik katmanlardır.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
@@ -94,7 +104,7 @@ Uzman pozu ve uzman kesiti değişmedi (t15 ile denetlendi). Önizlemede ek pake
 | ccb kostoklaviküler | Önizlemede (grup 1) | |
 | icb infraklaviküler | Önizlemede (grup 1) | |
 | axb aksiller | Önizlemede (grup 1) | |
-| pecs1, pecs2, tap, mtapa | Sırada (grup 2) | gerçek karesi doğrulanmış |
+| pecs1, pecs2, tap, mtapa | Önizlemede (grup 2) | gerçek karesi doğrulanmış |
 | diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
 
 ## Yeni blok ekleme adımları
