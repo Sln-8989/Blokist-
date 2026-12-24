@@ -12,7 +12,11 @@ Sanal prob ve 3B animasyonlardaki prob yerleşimi için prob, lokal anestezik (L
 - Telefon: başlık iki satıra kırılır, "Blok" seçici başlığın altında tam genişlikte görünür (Sln, 24 Ara 2026: "Sadece femoral blok görünüyor"). USG paneli 3B'nin hemen altında; parmak varsayılan olarak probu kaydırır ("Parmak: kamera" ile çevirme); yön tuşları anatomik adlı ve basılı tutunca sürer; "Uzman pozuna götür" var.
 
 ## 2. Lokal anestezik kuralları
-- LA damar lümenine girmez (Sln: "Lokal anestezik arter içine yayılmamalı"): gerçek karede `art` lümenleri kırpılır; 3B'de elipsoit hiçbir damar köşesini içine almayacak kadar küçültülür.
+- LA arter, ven ve kas içine yayılmaz (Sln: "Lokal anestezik arter içine yayılmamalı"; 24 Ara 2026: "Lokal anestezik arter ven ve kas içine yayılmayacak"). Bütün bloklarda:
+  - Gerçek karede `art` listesindeki arter ve ven lümenleri kırpılır (karede görünen her damar listeye girer).
+  - Gerçek karede LA plan boyunca uzar ama kalınlığı çizilen `ry`'yi hiç aşmaz (kas içine kabarmaz); kompartmanı ölçülmüş blokta `laIn` ayrıca kırpar.
+  - 3B'de LA elipsoidi damar köşesini içine almaz: çakışan eksende daraltılır, damar boyunca (düzlem normali) daraltılmaz. Kas için yalnız fasya düzlemine dik kalınlık 1 mm'ye kadar incelir (`laThin`, varsayılan deriye dik z'; interskalende x'). Hesap en büyük evrede bir kez yapılır.
+  - 3B LA merkezi arterin içinden başlamaz: `la3rel` uzman kesitinde arter merkezine göre konum verir (icb saat 6'da +8,5 mm; axb arterin derininde +8 mm).
 - LA bloğun fasya kompartmanından taşmaz (Sln, 24 Ara 2026: "Lokal anestezik femoral kılıfın dışına taşıyor", "Usg görüntüsünde"): gerçek karede `laIn` çokgeni LA'yı kırpar. Femoral: üstte fasya iliaka, altta iliopsoas yüzü, medialde arter; LA siniri sarar, lateralde ince bant olarak fasya altında ilerler (elips ≈33° eğik).
 - Yayılım kesit/kare penceresinde geniş ve evreli gösterilir (test dozu → açılma → hedefi sarma); fasya düzlemi korunur.
 - Birden çok enjeksiyon gerekiyorsa her biri ayrı gösterilir (`tip2`, `la2`; ör. aksiller: önce MK, sonra arterin derini saat 6'da M, U, R'yi sarar).
@@ -46,7 +50,7 @@ Sanal prob ve 3B animasyonlardaki prob yerleşimi için prob, lokal anestezik (L
 - `pkg` paket; `ctx` komşu paketler (aynı kimlikli yapının yalnız ana paket kutusu dışındaki üçgenleri eklenir; `ALIAS` farklı adları eşler: asc=sa, msc=sm); `hide` kullanılmayan parçalar (deri, kesit ve 3B'den çıkar); `up`, `pn` çerçeve; `tiltFix` sabit eğim; `nerves` (paket sinir içermiyorsa, BP3D mm).
 - `uzman {x,y,yaw,tilt}` (blok çerçevesi, m ve derece); `tol {pos mm, yaw °, tilt °}`; `start` başlangıç pozu.
 - `tgt` hedef, `tip3` iğne ucu, `la3 {at, r}` 3B LA (BP3D mm, `anat-gercek.js`'ten); `nerve` hedef sinir; `anchors [[kimlik,[x,y]],…]` iki yapı ↔ karedeki yeri (hiza için).
-- Gerçek kare: `img` (`img2` maskesi temizlenmiş kopya), `size, box, lab, needle, tip, la {cx,cy,rx,ry,rot}`, `art [[cx,cy,r]]` (LA'nın giremeyeceği damar lümenleri; karedeki koyu lümenden otomatik ölçüldü), `laIn [[x,y],…]` (LA'nın kalacağı fasya kompartmanı).
+- Gerçek kare: `img` (`img2` maskesi temizlenmiş kopya), `size, box, lab, needle, tip, la {cx,cy,rx,ry,rot}`, `art [[cx,cy,r]]` (LA'nın giremeyeceği damar lümenleri; karedeki koyu lümenden otomatik ölçüldü), `laIn [[x,y],…]` (LA'nın kalacağı fasya kompartmanı), `laThin` (3B'de fasya düzlemine dik eksen: 0 x', 2 z'), `la3rel {art, at:[s,t]}` (3B LA merkezi arter merkezine göre, mm).
 - `ev` (iğne/LA evre yazıları; yoksa genel), `src` (görüntü kaynağı), `refs` (prob pozu kaynakları), `fi` (femoral'e özgü fasya iliaka ve siniri kasa oturtma).
 
 ## Femoral (fnb) – doğrulanmış
@@ -94,6 +98,19 @@ Uzman pozu ve uzman kesiti değişmedi (t15 ile denetlendi). Önizlemede ek pake
 | mtapa | 10. kostal kıkırdakta kosta kenarında sagital; iğne kaudalden kraniyale | LA kıkırdağın alt yüzü ile TA arasında, kosta kenarı boyunca; TA derinine geçmez | Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Baytar 2025 Obes Surg 10.1007/s11695-025-07908-3 |
 - Yeni şema alanları: `sag: 1` (USG düzlemi kranio-kaudal ekseni içerir ve deriye diktir; normal = kranial × up), `flat: 1` (fasya planı bloğu: LA plan boyunca uzar, kalınlığı çizilen ry'yi aşmaz), `names` (bloğa özel kısa adlar; ör. göğüste sa = serratus anterior).
 - Model notu: gog paketinde PMj kalın (~2,5 cm), gerçek karede ~1,3 cm; kesit oranları kareye birebir uymaz, uzman pozunda gerçek kare esastır. TAP ve M-TAPA'da İO ve TA BodyParts3D'de yok, paketteki şematik katmanlardır.
+
+### LA düzeltmeleri (24 Ara 2026, Sln: "Lokal anestezik arter ven ve kas içine yayılmayacak. Düzeltmeleri md dosyasına ekle")
+| Blok | Önce | Şimdi |
+|---|---|---|
+| Hepsi | karede LA kalınlığı evrelerle 1,3 kat büyüyordu; 3B'de yalnız damar denetleniyordu | karede kalınlık `ry`'yi aşmaz; 3B'de damar ve kas birlikte denetlenir |
+| isb | 44 × 62 px blob skalen kaslara taşıyordu | 26 × 50 px, kökler çevresinde oluk içinde; 3B'de ASK–OSK arası ince tabaka |
+| ssna | 60 × 25 px | 60 × 14 px, plan içinde |
+| ccb | 78 × 46 px kas dokusuna taşıyordu | 66 × 30 px, kordların çevresinde |
+| icb | 3B LA merkezi arterin yanında başlıyordu | 3B merkezi arterin saat 6'sında, ince tabaka |
+| axb | 3B LA merkezi arterin içindeydi; ikinci LA 78 × 30 px | 3B merkezi arterin derininde; ikinci LA 70 × 18 px |
+| pecs1 | 105 × 20 px | 105 × 14 px, PMj–PMn arası |
+| pecs2, tap, mtapa | zaten ince bant | değişmedi; 3B'de ince tabaka |
+Sınır: modelde komşu kasların yüzeyleri birbirine değer; 3B'de LA bu yüzden ~1 mm ince bir tabaka olarak görünür.
 
 ## Blok durumu
 | Blok | Durum | Not |

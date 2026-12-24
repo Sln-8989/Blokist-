@@ -41,13 +41,13 @@ var BLOK = {
     src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 5A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 5A. Needle and LA drawing are illustrative.']
   },
   isb: {
-    pkg: 'isb', ctx: ['omz'], name: ['İnterskalen blok', 'Interscalene block'],
+    pkg: 'isb', ctx: ['omz'], laThin: 0, name: ['İnterskalen blok', 'Interscalene block'],
     title: ['Sanal prob · İnterskalen blok (sağ, C6)', 'Virtual probe · Interscalene block (right, C6)'],
     up: [-0.857, 0, 0.514], pn: [0, 1, 0], tiltFix: 0, /* prob deriye dik, oblik aksiyel */ tgt: [-38, -84, 1388], tip3: [-40, -84, 1392], la3: { at: [-41, -84, 1390], r: [7, 13, 6] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:c6', anchors: [['n:c5', [453, 105]], ['n:c7', [470, 297]]],
     nerves: [["c5",2,[[-24,-74,1410],[-30,-80,1404],[-35,-83,1398],[-43,-84,1388],[-52,-85,1376]]],["c6",2.2,[[-25,-74,1398],[-31,-80,1393],[-37,-84,1387],[-45,-85,1378],[-53,-85,1371]]],["c7",2.3,[[-27,-72,1386],[-33,-79,1381],[-39,-84,1376],[-48,-86,1366],[-58,-87,1357]]],["c8",2.3,[[-30,-70,1373],[-36,-78,1369],[-43,-84,1364],[-52,-86,1355],[-60,-88,1349]]],["t1",2,[[-33,-67,1356],[-40,-76,1352],[-47,-83,1350],[-55,-86,1347],[-61,-88,1346]]],["ut",3,[[-52,-85,1374],[-62,-87,1362],[-75,-89,1348],[-90,-92,1335],[-104,-94,1326]]],["mt",2.6,[[-58,-87,1357],[-68,-89,1348],[-80,-91,1338],[-95,-94,1328],[-108,-96,1320]]],["lt",2.8,[[-60,-88,1348],[-70,-90,1342],[-82,-92,1334],[-96,-95,1324],[-110,-98,1314]]],["phr",1.2,[[-33,-86,1425],[-33,-89,1410],[-31,-93,1395],[-31,-97,1378],[-30,-99,1360],[-26,-101,1340]]],["dsn",1,[[-35,-80,1403],[-42,-78,1400],[-50,-74,1394],[-58,-70,1384]]]],
     img: 'usg-isb.jpg', img2: 'usg-isb-temiz.jpg', /* yazarların gömülü etiketleri usg-gercek.js maskeleriyle temizlendi */ size: [770, 449], box: [6, 6, 758, 435], lab: [["m", 333, 107, "OSK", "MS"], ["m", 534, 107, "ASK", "AS"], ["m", 676, 77, "SKM", "SCM"], ["n", 453, 105, "C5", "C5"], ["n", 453, 204, "C6", "C6"], ["n", 441, 243, "C6", "C6"], ["n", 470, 297, "C7", "C7"], ["o", 54, 385, "Lateral", "Lateral"], ["o", 698, 385, "Medial", "Medial"]],
-    needle: [[22, 150], [470, 153]], tip: [478, 156], la: {"cx": 462, "cy": 172, "rx": 44, "ry": 62}, art: [],
+    needle: [[22, 150], [470, 153]], tip: [478, 156], la: {"cx": 462, "cy": 172, "rx": 26, "ry": 50}, art: [],
     ev: [[0, 3000, ['İğne lateralden düzlem içi, orta skalen içinden ilerler.', 'The needle advances in plane from lateral through middle scalene.']],
       [3000, 5200, ['1. Test dozu: LA C5–C6 köklerinin yanında görünür.', '1. Test dose: LA appears beside the C5–C6 roots.']],
       [5200, 7800, ['2. LA interskalen olukta açılır.', '2. LA opens in the interscalene groove.']],
@@ -62,7 +62,7 @@ var BLOK = {
     hide: ["hum","dsp","dac","tmi","tma","trl","trs","pch","axa","n:axn","n:pc"],
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:ssn', anchors: [['n:ssn', [325, 135]], ['sca', [24, 214]]],
     img: 'usg-ssna.jpg', size: [702, 420], box: [0, 0, 702, 420], lab: [["v", 24, 214, "SkA", "ScA"], ["n", 70, 160, "ÜGa", "UTa"], ["n", 212, 158, "ÜGp", "UTp"], ["n", 325, 135, "SSS", "SSN"], ["o", 44, 18, "Medial", "Medial"], ["o", 656, 18, "Lateral", "Lateral"]],
-    needle: [[640, 0], [356, 122]], tip: [352, 124], la: {"cx": 325, "cy": 136, "rx": 60, "ry": 25, "rot": 0}, art: [[42, 205, 50]],
+    needle: [[640, 0], [356, 122]], tip: [352, 124], la: {"cx": 325, "cy": 136, "rx": 60, "ry": 14, "rot": 0}, art: [[42, 205, 50]],
     refs: 'Auyong 2018 Anesthesiology 10.1097/ALN.0000000000002208; Tran 2017 RAPM 10.1097/AAP.0000000000000529',
     src: ['Gerçek kare: Coşarcan SK ve ark. Cureus 2022;14(11):e31350, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Coşarcan SK et al. Cureus 2022;14(11):e31350, Figure 1. Needle and LA drawing are illustrative.']
   },
@@ -74,7 +74,7 @@ var BLOK = {
     hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","trt","sa","sm","ssa","sub","sca","scv"],
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:lc', anchors: [['axa', [565, 437]], ['n:lc', [388, 415]]],
     img: 'usg-ccb.jpg', size: [662, 746], box: [0, 0, 662, 746], lab: [["m", 540, 78, "PMaj", "PMaj"], ["m", 371, 190, "Subklavius", "Subclavius"], ["v", 565, 437, "AA", "AA"], ["n", 388, 415, "LK", "LC"], ["n", 205, 520, "PK", "PC"], ["n", 425, 502, "MK", "MC"], ["m", 109, 665, "SA", "SA"], ["o", 590, 690, "Plevra", "Pleura"], ["o", 48, 20, "Lateral", "Lateral"], ["o", 612, 20, "Medial", "Medial"]],
-    needle: [[0, 262], [280, 432]], tip: [284, 435], la: {"cx": 312, "cy": 450, "rx": 78, "ry": 46, "rot": 14}, art: [[572, 435, 62]],
+    needle: [[0, 262], [280, 432]], tip: [284, 435], la: {"cx": 312, "cy": 450, "rx": 66, "ry": 30, "rot": 14}, art: [[572, 435, 62]],
     refs: 'Li 2017 RAPM 10.1097/AAP.0000000000000566; Sala-Blanch 2016 RAPM 10.1097/AAP.0000000000000393',
     src: ['Gerçek kare: Reeves MT ve ark. Clin Pract Cases Emerg Med 2023;7(4):221, Görüntü 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Reeves MT et al. Clin Pract Cases Emerg Med 2023;7(4):221, Image 3. Needle and LA drawing are illustrative.']
   },
@@ -86,6 +86,7 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'n:pc', anchors: [['axa', [499, 476]], ['n:pc', [499, 585]]],
     /* kordlar arterin çevresinde (Sauter 2006; gerçek kare): LK kranial, MK kaudal-yüzeyel (arter-ven arası), PK arterin derininde */
     rel: { art: 'axa', nv: { lc: [7, -0.5, 2.2], mc: [-5.5, -2, 2], pc: [0, 7.5, 2.2] }, ves: { axv: [-12, 2] } },
+    la3rel: { art: 'axa', at: [1, 8.5] },
     /* modelde pektoral kaslar arterin önüne düşmüyor (kol addüksiyonda, BodyParts3D duruşu): kesitte Sauter 2006 katmanı şematik */
     bands: [{ id: 'pmj', of: ['pmj', 'pmk'], t: [3, 12], lx: -12 }, { id: 'pmin', of: ['pmin'], t: [14, 19], lx: -12 }],
     img: 'usg-icb.jpg', size: [656, 675], box: [0, 0, 656, 675], lab: [["m", 190, 90, "P. majör", "P. major"], ["m", 190, 255, "P. minör", "P. minor"], ["v", 499, 476, "AA", "AA"], ["v", 313, 517, "AV", "AV"], ["n", 596, 471, "LK", "LC"], ["n", 423, 443, "MK", "MC"], ["n", 499, 585, "PK", "PC"], ["o", 50, 655, "Kaudal", "Caudal"], ["o", 604, 655, "Kranial", "Cranial"]],
@@ -105,10 +106,11 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:mn', anchors: [['bra', [343, 185]], ['n:mn', [328, 100]]],
     /* arter çevresinde (Retzl 2001, Gili 2019; gerçek kare): M lateral-yüzeyel, U medial-yüzeyel, R posteromedial, MK lateralde korakobrakialiste; ven medial-yüzeyel */
     rel: { art: 'bra', nv: { mn: [-1, -4.5, 1.8], un: [7, -3, 1.6], rn: [4.5, 1, 1.6], mcn: [-8, 6.5, 1.5] }, ves: { bas: [11, -4] } },
+    la3rel: { art: 'bra', at: [-1, 8] },
     img: 'usg-axb.jpg', size: [684, 540], box: [0, 0, 684, 540], lab: [["v", 343, 185, "AA", "AA"], ["n", 328, 100, "M", "M"], ["n", 474, 128, "U", "U"], ["n", 424, 200, "R", "R"], ["n", 196, 304, "MK", "MC"], ["m", 190, 78, "Biseps", "Biceps"], ["m", 82, 340, "KB", "CB"], ["o", 600, 168, "Konjoint tendon", "Conjoint tendon"], ["b", 150, 505, "Humerus", "Humerus"], ["o", 632, 522, "Medial", "Medial"], ["o", 42, 450, "Lateral", "Lateral"]],
     needle: [[0, 92], [182, 236]], tip: [186, 239], la: {"cx": 165, "cy": 262, "rx": 90, "ry": 20, "rot": 8}, art: [[342, 201, 32]],
     /* ikinci enjeksiyon arterin derinine (saat 6): LA M, U, R'yi sarar (perivasküler; Bernucci 2012, NYSORA) */
-    tip2: [345, 246], la2: { cx: 372, cy: 226, rx: 78, ry: 30, rot: -8 },
+    tip2: [345, 246], la2: { cx: 372, cy: 226, rx: 70, ry: 18, rot: -8 },
     ev: [[0, 3000, ['İğne lateralden düzlem içi ilerler; önce korakobrakialisteki MK hedeflenir.', 'The needle advances in plane from lateral; first target is the MC nerve in coracobrachialis.']],
       [3000, 5200, ['1. MK sinirinin çevresine LA verilir.', '1. LA is injected around the musculocutaneous nerve.']],
       [5200, 7800, ['2. İğne arterin derinine (saat 6) yönlendirilir.', '2. The needle is redirected deep to the artery (6 o\'clock).']],
@@ -125,7 +127,7 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'pmi', anchors: [['pms', [150, 88]], ['pmi', [230, 222]]],
     names: { pms: ['PMj', 'PMj'], pmc: ['PMj', 'PMj'], pma: ['PMj', 'PMj'], pmi: ['PMn', 'PMn'], sa: ['SA', 'SA'], r3: ['3. kosta', '3rd rib'], r4: ['4. kosta', '4th rib'], ic: ['İKK', 'ICM'], tap: ['TAA-p', 'TAA-p'], 'n:lpn': ['LPS', 'LPN'], 'n:mpn': ['MPS', 'MPN'] },
     img: 'usg-pecs1.jpg', size: [671, 514], box: [0, 0, 671, 514], lab: [["m", 150, 88, "PMj", "PMj"], ["m", 230, 222, "PMn", "PMn"], ["b", 80, 330, "3. kosta", "3rd rib"], ["b", 600, 372, "4. kosta", "4th rib"], ["o", 386, 470, "Plevra", "Pleura"]],
-    needle: [[655, 60], [408, 190]], tip: [402, 193], la: { cx: 378, cy: 170, rx: 105, ry: 20, rot: 12 }, art: [],
+    needle: [[655, 60], [408, 190]], tip: [402, 193], la: { cx: 378, cy: 170, rx: 105, ry: 14, rot: 12 }, art: [],
     ev: [[0, 3000, ['İğne kaudalden (4. kaburga tarafı) düzlem içi, pektoralis majörü geçer.', 'The needle advances in plane from caudal (4th rib side) through pectoralis major.']],
       [3000, 5200, ['1. Test dozu: LA PMj ile PMn arasında görünür.', '1. Test dose: LA appears between PMj and PMn.']],
       [5200, 7800, ['2. LA iki kas arasındaki planı ayırır.', '2. LA separates the plane between the two muscles.']],
@@ -347,6 +349,11 @@ function setup(J, buf) {
   }
   if (!B.uzman) B.uzman = solveExpert();
   if (B.rel) relocate(B.rel);
+  /* 3B LA merkezi uzman kesitinde arter merkezine göre (mm): arterin içinden başlamaz */
+  if (B.la3rel && S.X.la) {
+    var f = frame(B.uzman), a = section(f).find(function (o) { return o.id === B.la3rel.art; });
+    if (a) S.X.la.at = f.C.clone().addScaledVector(f.L, a.c[0] + B.la3rel.at[0] / 1000).addScaledVector(f.D, a.c[1] + B.la3rel.at[1] / 1000);
+  }
 }
 
 /* modeldeki kas bu bölgede yerinde değilse (ör. infraklaviküler pektoral kaslar) kesitte literatürdeki katman şeması çizilir.
@@ -818,8 +825,8 @@ function drawAnim(g, now) {
 function drawLA(g, la, ph, B, bx, by) {
   if (ph > 0) {
     /* LA geniş yayılır ama damar lümenlerine (B.art) girmez: lümenler kırpma ile dışarıda bırakılır */
-    /* fasya planı blokları (B.flat): LA plan boyunca uzar, kalınlığı çizilen ry'yi aşmaz */
-    var rx = la.rx * 1.3 * ph, ry = la.ry * (B.flat ? 1 : 1.3) * Math.max(ph, 0.35);
+    /* LA plan boyunca uzar; kalınlığı çizilen ry'yi aşmaz (kas içine taşmaz) */
+    var rx = la.rx * 1.3 * ph, ry = la.ry * Math.max(ph, 0.35);
     g.save();
     g.beginPath(); g.rect(0, 0, g.canvas.width, g.canvas.height);
     (B.art || []).forEach(function (A) { g.moveTo(A[0] - bx + A[2] + 8, A[1] - by); g.arc(A[0] - bx, A[1] - by, A[2] + 8, 0, Math.PI * 2, true); });
@@ -841,22 +848,37 @@ function drawAnimRest(g, t, u, ph) {
     S.ndl.visible = true; S.ndl.position.copy(la3.entry); S.ndl.lookAt(S.M.localToWorld(la3.tip.clone())); S.ndl.scale.set(1, 1, la3.len * Math.max(0.001, u));
     S.ndl.matrixAutoUpdate = true;
     S.la3.visible = ph > 0; var r = Math.max(0.05, ph) * 1.2;
-    var R3 = la3.r.map(function (v) { return v * r; }), sc = vesselFit(la3.at, R3);
-    S.la3.position.copy(la3.at); S.la3.scale.set(R3[0] * sc, R3[1] * sc, R3[2] * sc);
+    /* en büyük boyda bir kez sığdırılır; küçük evreler aynı merkezli olduğu için onun içinde kalır */
+    if (!la3.fit) la3.fit = laFit(la3.at, la3.r.map(function (v) { return v * 1.54; }));
+    var R3 = la3.r.map(function (v, i) { return v * r * la3.fit[i]; });
+    S.la3.position.copy(la3.at); S.la3.scale.set(R3[0], R3[1], R3[2]);
   }
 }
 /* 3B LA elipsoidi hiçbir damar köşesini içine almayacak kadar küçültülür (damar lümenine girmez) */
-function vesselFit(c, R) {
-  var sc = 1;
-  for (var it = 0; it < 12; it++) {
-    var hit = false;
+/* 3B LA elipsoidi damar (arter, ven) ve kas köşelerini içine almaz (Sln: "Lokal anestezik arter ven ve kas içine yayılmayacak").
+   Damar için çakışan eksende daraltılır; kas için fasya düzlemine dik kalınlık 1 mm'ye kadar incelir. */
+function laFit(c, R) {
+  var f = [1, 1, 1], MIN = 0.001;
+  /* çakışan ilk köşe hangi eksende en baskınsa o eksen döner (-1: çakışma yok) */
+  function hit(kinds) {
+    var ax = -1;
     S.parts.forEach(function (p) {
-      if (hit || (p.kind !== 'art' && p.kind !== 'ven')) return;
-      for (var i = 0; i < p.n; i++) { var dx = (p.pos[i * 3] - c.x) / (R[0] * sc), dy = (p.pos[i * 3 + 1] - c.y) / (R[1] * sc), dz = (p.pos[i * 3 + 2] - c.z) / (R[2] * sc); if (dx * dx + dy * dy + dz * dz < 1) { hit = true; return; } }
+      if (ax > -1 || kinds.indexOf(p.kind) < 0) return;
+      for (var i = 0; i < p.n; i++) {
+        var d0 = (p.pos[i * 3] - c.x) / (R[0] * f[0]), d1 = (p.pos[i * 3 + 1] - c.y) / (R[1] * f[1]), d2 = (p.pos[i * 3 + 2] - c.z) / (R[2] * f[2]);
+        /* y' (düzlem normali) kesitsel görüntülerde damar/sinir boyunca uzanır: o eksende daraltılmaz */
+        if (d0 * d0 + d1 * d1 + d2 * d2 < 1) { ax = d0 * d0 >= d2 * d2 ? 0 : 2; return; }
+      }
     });
-    if (!hit) break; sc *= 0.85;
+    return ax;
   }
-  return sc;
+  /* damar: çakışmanın olduğu eksende daraltılır (LA damarın yanında yayılır, içine girmez) */
+  for (var it = 0, ax; it < 40 && (ax = hit(['art', 'ven'])) > -1; it++) { if (R[ax] * f[ax] > MIN) f[ax] *= 0.85; else { f[0] *= 0.85; f[1] *= 0.85; f[2] *= 0.85; } }
+  /* kas: yalnız fasya düzlemine dik kalınlık (B.laThin, varsayılan deriye dik z') incelir */
+  /* modelde komşu kasların yüzeyleri birbirine değer; LA aralarındaki düzlemde ≥1 mm ince bir tabaka olarak kalır */
+  var th = S.B.laThin != null ? S.B.laThin : 2;
+  for (it = 0; it < 40 && R[th] * f[th] > 0.001 && hit(['dm', 'sm']) > -1; it++) f[th] = Math.max(0.001 / R[th], f[th] * 0.85);
+  return f;
 }
 function wrapText(g, s, x, y, mw) {
   var words = s.split(' '), line = '', lines = [];
@@ -1096,4 +1118,4 @@ var CSS =
   '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
-export var __test = { bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
+export var __test = { laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
