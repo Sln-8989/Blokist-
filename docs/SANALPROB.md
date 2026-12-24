@@ -1,0 +1,106 @@
+# BlokNavi – sanal prob kuralları (SANALPROB.md)
+
+Sanal prob ve 3B animasyonlardaki prob yerleşimi için prob, lokal anestezik (LA) ve anatomi kurallarının tek kaynağı bu dosyadır (Sln, 24 Ara 2026: "Sanalprob md dosyası oluşturalım ve prob ve lokal anestezik ve anatomi kurallarını burada toplayalım."). Başka dosyada bu kurallar yazılmaz, yalnız buraya işaret bırakılır. Yeni oturum buradan başlar.
+
+## 1. Prob kuralları
+- Prob gerçek blokta olduğu gibi konur (3B animasyonlarda da): tarama yüzü deriye tam oturur (lineer düz, konveks kavisli, `cvx: 1`), sap deriye 90°; uzun eksen kesit düzlemini (transvers/sagital/oblik) gösterir.
+- İğne yönü bloğun tanımlayıcı kaynağına göredir (ör. PENG lateralden mediale); QL ve PENG'de hasta ve prob pozisyonu açıkça anlaşılır.
+- Prob yeri ve açısı her blokta en az iki literatür kaynağıyla doğrulanır; kaynak bu dosyaya yazılır.
+- Yaklaşmak yeterli (Sln: "uzman pozuna yaklaşmak yeterli olmalı"): tolerans × 1,8 içinde gerçek USG karesi görünür, iğne ve LA kendiliğinden oynar; uzaklaşınca modelden kesite dönülür.
+- Otomatik oturma (Sln: "%50 üzeri yaklaşınca prob otomatik uzman pozunu almalı"): yakınlık %50'yi geçince prob uzman pozuna oturur, bırakmayı beklemez; %35'in altına uzaklaşınca kilit açılır. Yakınlık yüzdesi ekranda görünür.
+- Prob hareket edince anatomi bozulmaz (Sln, 24 Ara 2026: "Prob hareket ettiğinde arkadaki görüntü siyah renk alıyor"): 3B kesit bütün yarı vücudu silmez, yalnız probun çevresinde küçük bir pencere açar (uzun eksende ±2,6 cm, görüntü derinliği + 1 cm, düzlemin önünde 5 cm; `clipIntersection`).
+- Telefon: USG paneli 3B'nin hemen altında; parmak varsayılan olarak probu kaydırır ("Parmak: kamera" ile çevirme); yön tuşları anatomik adlı ve basılı tutunca sürer; "Uzman pozuna götür" var.
+
+## 2. Lokal anestezik kuralları
+- LA damar lümenine girmez (Sln: "Lokal anestezik arter içine yayılmamalı"): gerçek karede `art` lümenleri kırpılır; 3B'de elipsoit hiçbir damar köşesini içine almayacak kadar küçültülür.
+- LA bloğun fasya kompartmanından taşmaz (Sln, 24 Ara 2026: "Lokal anestezik femoral kılıfın dışına taşıyor", "Usg görüntüsünde"): gerçek karede `laIn` çokgeni LA'yı kırpar. Femoral: üstte fasya iliaka, altta iliopsoas yüzü, medialde arter; LA siniri sarar, lateralde ince bant olarak fasya altında ilerler (elips ≈33° eğik).
+- Yayılım kesit/kare penceresinde geniş ve evreli gösterilir (test dozu → açılma → hedefi sarma); fasya düzlemi korunur.
+- Birden çok enjeksiyon gerekiyorsa her biri ayrı gösterilir (`tip2`, `la2`; ör. aksiller: önce MK, sonra arterin derini saat 6'da M, U, R'yi sarar).
+- LA yayılımı her blokta literatürle karşılaştırılır; kaynak bu dosyaya yazılır.
+
+## 3. Anatomi kuralları
+- Kendi modelimiz kullanılır (`app/anat/*.bin|json`, BodyParts3D tabanlı); lisans yalnız ana sitede.
+- Hasta pozisyonu ve ekstremite açıları korunur (aksillerde kol ~83° abdüksiyon; paket kolu addüksiyonda, kolu döndürmek ayrı iş).
+- Kesitteki dizilim literatüre ve gerçek kareye uyar. Paketteki yapı yerinde değilse: sinirler arter çevresinde yeniden çizilir (`rel`), damar bütün olarak kaydırılır, yerinde olmayan kas şematik bant olur (`bands`); bu her blokta bu dosyaya yazılır.
+- Kesitte yalnız o düzeyde bulunan yapılar etiketlenir; distal dallar kord düzeyinde gösterilmez, aynı kısaltma iki yapıya verilmez.
+- Gerçek kare bloğa ve etiketlerine uymalı; uymazsa raporlanır.
+- Geniş anatomi alanı (Sln, 23 Ara 2026: "Daha geniş bir anatomi alanı göstermesi ve orada prob oynayabilmek gerekiyor"; 24 Ara: "Alan güzel genişlemiş"): her blok ana paketin yanına komşu paketleri (`ctx`) yükler; prob bütün alanda gezer, kesit her yerde modelden çıkar. Kamera başta geniş açar (r 0,46 m), yakınlaştırma 0,12–1,4 m.
+
+## 4. Çalışma kuralları
+- Siteye çıkış, main'e push ve birleştirme yalnız Sln'in açık onayıyla. Şu an hiçbiri yapılmadı.
+- Token tasarrufu: az ekran görüntüsü, kısa rapor; 5 blokluk gruplar hâlinde ilerle.
+
+## Mimari
+- `app/sanal-prob.js` – motor; `open(key)` ile açılır, başlıktaki seçiciyle blok değişir. `app/sanal-prob-onizleme.html` – deneme sayfası.
+- Model: `anat/<pkg>.json|bin` (BP3D tabanlı sadeleştirilmiş). Deri yüzeyi paket yapılarının dış zarfından (blok çerçevesinde +z) türetilir, ≈1 cm ciltaltı.
+- Blok çerçevesi: z' = `up` (deri dışı), y' = `pn` (USG düzlemi normali, z''ye dik bileşeni), x' = y'×z'; iğnenin girdiği taraf gerçek karedekiyle aynı olacak biçimde x'/y' işareti seçilir. Deri normali hedefin üstünde `up`tan >12° saparsa çerçeve gerçek deri normaline göre bir kez yenilenir. Motor bu çerçevede deri, prob, kesit ve yakınlık hesaplar; 3B'de paket gerçek duruşunda gösterilir.
+- Uzman pozu `uzman` yazılmamışsa çözülür: prob hedefin (`tgt`) üstünde, düzlem normali `pn` olacak döndürme/eğim (eğim literatürle sabitse `tiltFix`).
+- LA: karede `art` lümenleri kırpılır; 3B'de elipsoit hiçbir damar köşesini içine almayacak kadar küçültülür.
+- Yön tuşları anatomik (önce kranial–kaudal, medial–lateral; deri üstünde görünmüyorsa ön–arka).
+- Kesit: üçgen–düzlem kesişimi → kapalı halkalar → ultrason görünümü (kas çizgili, damar anekoik + arka güçlenme, kemik parlak + gölge, sinir bal peteği).
+- Uzman pozunda gerçek kare (`usg-*.jpg`, `usg-gercek.js` verisinden kopyalanan etiket/iğne/LA alanları); sinir–damar işaretleriyle ölçek/kaydırma hizası, yumuşak geçiş.
+- Önizleme (özel Claude sayfası): https://claude.ai/artifact/AzDWS5UvykdGCXh1hUg5ws — kaynak `/mnt/project-files/bloknavi/sanal-prob-onizleme/` (three.js jsdelivr 0.170.0; `.bin` sunulamadığı için base64 `anat/<pkg>-bin.js`).
+- Yerel dal: `sanal-prob-femoral`; yamalar `/mnt/project-files/bloknavi/*.patch`.
+
+## Blok verisi şeması (`BLOK[key]`)
+- `pkg` paket; `ctx` komşu paketler (aynı kimlikli yapının yalnız ana paket kutusu dışındaki üçgenleri eklenir; `ALIAS` farklı adları eşler: asc=sa, msc=sm); `hide` kullanılmayan parçalar (deri, kesit ve 3B'den çıkar); `up`, `pn` çerçeve; `tiltFix` sabit eğim; `nerves` (paket sinir içermiyorsa, BP3D mm).
+- `uzman {x,y,yaw,tilt}` (blok çerçevesi, m ve derece); `tol {pos mm, yaw °, tilt °}`; `start` başlangıç pozu.
+- `tgt` hedef, `tip3` iğne ucu, `la3 {at, r}` 3B LA (BP3D mm, `anat-gercek.js`'ten); `nerve` hedef sinir; `anchors [[kimlik,[x,y]],…]` iki yapı ↔ karedeki yeri (hiza için).
+- Gerçek kare: `img` (`img2` maskesi temizlenmiş kopya), `size, box, lab, needle, tip, la {cx,cy,rx,ry,rot}`, `art [[cx,cy,r]]` (LA'nın giremeyeceği damar lümenleri; karedeki koyu lümenden otomatik ölçüldü), `laIn [[x,y],…]` (LA'nın kalacağı fasya kompartmanı).
+- `ev` (iğne/LA evre yazıları; yoksa genel), `src` (görüntü kaynağı), `refs` (prob pozu kaynakları), `fi` (femoral'e özgü fasya iliaka ve siniri kasa oturtma).
+
+## Femoral (fnb) – doğrulanmış
+- Uzman: inguinal kıvrım, ligamentin hemen distali, transvers/kıvrıma paralel, sap dik ya da hafif kranial (+8°); karede lateralden mediale sinir, arter, ven. `uzman {x .020, y .003, yaw 0, tilt 8}`, `tol {12, 20, 15}`.
+- Model notu: paketteki şematik sinir −25 mm düzeyinde pektineus üstüne düşüyor; uzman düzeyi +3 mm (sinir psoas üzerinde). Sinir iliopsoasa ≤7 mm uzaksa kas yüzüne oturtulur.
+- LA: karede arter lümeni `{332,183,56}` dışı; 3B'de arter lateral duvarından 2 mm uzak.
+- Kaynaklar: NYSORA femoral sinir bloğu sayfası; Ogami 2017 Clin Anat 30:413, 10.1002/ca.22852; Marhofer 1997 Anesth Analg 85:854, 10.1097/00000539-199710000-00026; kare Sonawane 2022 Cureus e21953 (CC BY 3.0).
+
+## Grup 1 – üst ekstremite (21 Ara 2026, önizlemede)
+Uzman pozları çözücüyle hesaplandı (blok çerçevesinde). Kaynaklar `anat3d.js` BLK `s` listesindeki PubMed'de doğrulanmış çalışmalardır.
+| Blok | Uzman pozu (prob, düzlem) | Kesitte uzmanda | Kaynak |
+|---|---|---|---|
+| isb | C6, lateral boyun, transvers (oblik aksiyel), deriye dik (`tiltFix 0`); iğne lateralden | C5–C6 kökleri ön ve orta skalen arasında, 1,8–2,3 cm; frenik ön skalen üstünde | Renes 2009 10.1097/AAP.0b013e3181b49256; Kim 2019 10.1097/ALN.0000000000002841 |
+| ssna | supraklaviküler fossa, koronal, ışın kaudale (+10°); iğne lateralden | SSS omohyoid altında, ~2,2 cm | Auyong 2018 10.1097/ALN.0000000000002208; Tran 2017 10.1097/AAP.0000000000000529 |
+| ccb | klavikula altı, klavikulaya paralel, ışın kraniale (`tiltFix 20`); iğne lateralden | aksiller arter ~2,3 cm, kordlar lateralinde, ven medialde | Li 2017 10.1097/AAP.0000000000000566; Sala-Blanch 2016 10.1097/AAP.0000000000000393 |
+| icb | korakoidin medial–kaudali, parasagital (düzlem artere dik, ışın dik); iğne kranialden | aksiller arter ~2,7 cm; üstte P. majör ve P. minör (şematik bant), LK kranialde, MK arter–ven arasında, PK derinde (saat 6), AV kaudalde | Dingemans 2007 10.1213/01.ane.0000226101.63736.20; Tran 2017; Sauter 2006 |
+| axb | aksilla, kol uzun eksenine dik; sol = lateral (biseps), sağ = medial (triseps); iğne lateralden | brakiyal arter ~2,2 cm; M lateral-yüzeyel, U medial-yüzeyel, R posteromedial, MK lateralde korakobrakialiste, BV medial-yüzeyel; LA önce MK, sonra arterin derini (saat 6) | Gili 2019 10.1002/ca.23225; Retzl 2001; Bernucci 2012; NYSORA |
+Not: `ust` paketinde kol gövde yanında (addüksiyonda); 3B atlas animasyonundaki 90° abdüksiyon burada yok. Kostoklaviküler ve infraklavikülerde modelin derisi kraniale ~45° bakıyor; yön tuşları bu deriye göre etiketlenir.
+
+### Grup 1 düzeltmesi (21 Ara 2026, Sln: "Aksiler ve infraklaviküler usg görüntülerinde hata var")
+- axb: kesit ayna görüntüsüydü (triseps lateralde). İğne ucu (tip3) ön tarafa alındı; sol = biseps.
+- axb: paket sinirleri şematik ve sırası yanlış. `rel` ile M/U/R/MK arterin çevresine gerçek kare ve literatür konumunda yeniden çizildi; bazilik ven medial-yüzeyele kaydırıldı.
+- axb: LA yalnız MK çevresindeydi. İkinci enjeksiyon eklendi (`tip2`, `la2`): arterin derini, M/U/R'yi sarar; lümene girmez.
+- icb: uzman pozu klavikulanın üstüne düşüyordu (deri normali 44° kraniale). `upFixed` + `skinAll` (gizli omuz parçaları deriye katılır), hedef kord düzeyine alındı, düzlem artere dik, ışın dik (`tiltFix 0`).
+- icb: kesitte distal dallar (mn, mcn) ve çift "MK" vardı: dallar gizlendi; kordlar `rel` ile (LK kranial, MK arter–ven arası, PK saat 6), ven kaudale kaydırıldı.
+- icb: modelde pektoral kaslar arterin önüne düşmüyor (BodyParts3D duruşu). `bands`: P. majör 3–12 mm, P. minör 14–19 mm şematik bant; yalnız o kaslar kesitteyken.
+- Yeni şema alanları: `rel {art, nv{id:[s,t,r]}, ves{id:[s,t]}}` (mm, uzman kesitinde arter merkezine göre), `bands`, `skinAll`, `tip2`, `la2`.
+- Kol açısı: paket kolu addüksiyonda; Sln kuralı (aksillerde ~83° abdüksiyon) modelde yok, kesit buna göre yeniden düzenlendi. Kolu döndürmek ayrı iş.
+
+### Komşu paketler (`ctx`, 23 Ara 2026)
+| Blok | ana | ctx | prob alanı (deri kutusu) |
+|---|---|---|---|
+| fnb | ing | pel, acb | 22 × 63 cm (kasıktan diz üstüne) |
+| isb | isb | omz | 19 × 39 cm |
+| ssna | omz | isb | 22 × 17 cm |
+| ccb, icb, axb | ust | isb, kol | 23–35 × 46–50 cm |
+Uzman pozu ve uzman kesiti değişmedi (t15 ile denetlendi). Önizlemede ek paketler `anat/pel|acb|kol-bin.js`.
+
+## Blok durumu
+| Blok | Durum | Not |
+|---|---|---|
+| fnb femoral | Önizlemede | Sln düzeltmeleri işlendi; siteye çıkış onay bekliyor |
+| isb interskalen | Önizlemede (grup 1) | kare maskeleri temizlendi (`usg-isb-temiz.jpg`) |
+| ssna ön supraskapular | Önizlemede (grup 1) | |
+| ccb kostoklaviküler | Önizlemede (grup 1) | |
+| icb infraklaviküler | Önizlemede (grup 1) | |
+| axb aksiller | Önizlemede (grup 1) | |
+| pecs1, pecs2, tap, mtapa | Sırada (grup 2) | gerçek karesi doğrulanmış |
+| diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
+
+## Yeni blok ekleme adımları
+1. `anat-gercek.js` girdisinden `pkg`, `hide`, `needle.tip`, `la`, `target` değerlerini al (oradaki `cut` görsel kesittir, USG düzlemi olmayabilir); `usg-gercek.js` girdisinden kare alanlarını kopyala; maske varsa kareyi temizle (`img2`).
+2. `up` (probun oturduğu deri) ve `pn` (literatürdeki USG düzleminin normali) yaz; eğim literatürde sabitse `tiltFix`.
+3. Çözücünün bulduğu uzman pozunda kesitte hedef + işaret yapılar görüntüde mi, derinlik ve komşuluk literatürle uyumlu mu bak (Node testi: `t12`). İki `anchors` yapısını seç.
+4. Prob yerini, yönünü, eğimini ve iğne yönünü en az iki kaynakla karşılaştır (`anat3d.js` BLK `s` kaynakları + NYSORA/PubMed); `refs`'e yaz.
+5. Karede damar lümenlerini (`art`) işaretle; LA evrelerini lümen dışında tut, yayılımı geniş göster.
+6. Node testleri (kesit, yakınlık, çizim) + önizlemeyi aynı linkte yenile; bu tabloyu güncelle.

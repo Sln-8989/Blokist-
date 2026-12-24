@@ -12,7 +12,7 @@ Kod: `app/anat3d.js` (three.js r170, `app/vendor/`, MIT). Pencere ilk açıldı�
 6. Görsel referans Anatomy Learning 3D atlas uygulamasıdır. Bu ticari bir uygulama olduğu için modelleri kopyalanmaz; konum ve şekil karşılaştırması için kullanılır.
 7. Her blokta etki alanı (dermatom) ve miyotom / motor etki gösterilir; kaynakta dermatomal olmayan alan (TAP) düz renkle, dermatomal olanlar bantla boyanır.
 8. İğne yönü her blokta kendi tanımlayıcı kaynağına göredir (ör. PENG lateralden mediale).
-9. (Prob kurallarının tek kaynağı `docs/PROB.md`.) Prob gerçek blokta olduğu gibi konur: tarama yüzü (lineerde düz, konvekste kavisli) deriye tam oturur, sap deri yüzeyine 90°; uzun eksen kesit düzlemini (transvers/sagital/oblik) gösterir. Konveks prob için `cvx: 1`.
+9. (Prob kurallarının tek kaynağı `docs/SANALPROB.md`.) Prob gerçek blokta olduğu gibi konur: tarama yüzü (lineerde düz, konvekste kavisli) deriye tam oturur, sap deri yüzeyine 90°; uzun eksen kesit düzlemini (transvers/sagital/oblik) gösterir. Konveks prob için `cvx: 1`.
 10. Animasyonda OpenMontage çekim dili, arayüzde UI/UX Pro Max kuralları uygulanır.
 
 ## Kapsam ve durum
@@ -515,4 +515,4 @@ Kullanıcı isteği: 3B görselleri klasik tıp atlası görünümüne taşımak
 - v100 (2026-12-13): Blok penceresinde "Atlas katmanları" ile sonradan yüklenen derin katmanlar da konturlanır (`inkAdd` in atlas-style.js); prob yakın görünümü (PIP) atlas açıkken kâğıt zeminle çizilir, çerçeve kahverengi. LA yayılımları konturlanmaz.
 
 ## 2026-12-21 · Sanal prob
-Bütün prob kuralları, sanal prob motoru, blok verileri ve durum tablosu tek kaynakta: `docs/PROB.md`.
+Bütün prob kuralları, sanal prob motoru, blok verileri ve durum tablosu tek kaynakta: `docs/SANALPROB.md`.
