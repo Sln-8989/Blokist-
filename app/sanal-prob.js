@@ -86,11 +86,15 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'n:pc', anchors: [['axa', [499, 476]], ['n:pc', [499, 585]]],
     /* kordlar arterin çevresinde (Sauter 2006; gerçek kare): LK kranial, MK kaudal-yüzeyel (arter-ven arası), PK arterin derininde */
     rel: { art: 'axa', nv: { lc: [7, -0.5, 2.2], mc: [-5.5, -2, 2], pc: [0, 7.5, 2.2] }, ves: { axv: [-12, 2] } },
-    la3rel: { art: 'axa', at: [1, 8.5] },
+    la3rel: { art: 'axa', at: [1, 8.5] }, laMusStrict: true,
     /* modelde pektoral kaslar arterin önüne düşmüyor (kol addüksiyonda, BodyParts3D duruşu): kesitte Sauter 2006 katmanı şematik */
     bands: [{ id: 'pmj', of: ['pmj', 'pmk'], t: [3, 12], lx: -12 }, { id: 'pmin', of: ['pmin'], t: [14, 19], lx: -12 }],
     img: 'usg-icb.jpg', size: [656, 675], box: [0, 0, 656, 675], lab: [["m", 190, 90, "P. majör", "P. major"], ["m", 190, 255, "P. minör", "P. minor"], ["v", 499, 476, "AA", "AA"], ["v", 313, 517, "AV", "AV"], ["n", 596, 471, "LK", "LC"], ["n", 423, 443, "MK", "MC"], ["n", 499, 585, "PK", "PC"], ["o", 50, 655, "Kaudal", "Caudal"], ["o", 604, 655, "Kranial", "Cranial"]],
-    needle: [[648, 330], [529, 531]], tip: [526, 536], la: {"cx": 495, "cy": 546, "rx": 95, "ry": 24, "rot": 0}, art: [[485, 477, 62], [307, 519, 80]],
+    needle: [[648, 330], [529, 531]], tip: [526, 536], la: {"cx": 510, "cy": 548, "rx": 80, "ry": 26, "rot": 0},
+    /* lümenler karede ölçüldü (24 Ara 2026): ven ~104 px, arter ~55 px yarıçap; eski ven dairesi (80) küçüktü, LA venin kraniyal kenarına giriyordu */
+    art: [[487, 470, 55], [310, 508, 104]],
+    /* LA bölmesi: arterin arkası ve kordlar; solda venin alt-kraniyal çıkıntısına (x<445), sağda kare kenarına taşmaz */
+    laIn: [[448, 522], [480, 530], [530, 530], [575, 505], [620, 500], [628, 560], [600, 596], [520, 600], [470, 592], [448, 570]],
     ev: [[0, 3000, ['İğne kranialden düzlem içi, pektoral kaslardan geçer.', 'The needle advances in plane from cranial through the pectoral muscles.']],
       [3000, 5200, ['1. Test dozu: LA aksiller arterin arkasında (saat 6) görünür.', '1. Test dose: LA appears behind the axillary artery (6 o\'clock).']],
       [5200, 7800, ['2. LA arterin arkasında U biçiminde açılır.', '2. LA opens in a U shape behind the artery.']],
@@ -860,7 +864,7 @@ function drawAnimRest(g, t, u, ph) {
 /* 3B LA elipsoidi hiçbir damar köşesini içine almayacak kadar küçültülür (damar lümenine girmez) */
 /* 3B LA elipsoidi damar (arter, ven) ve kas köşelerini içine almaz (Sln: "Lokal anestezik arter ven ve kas içine yayılmayacak").
    Damar için çakışan eksende daraltılır; kas için fasya düzlemine dik kalınlık 1 mm'ye kadar incelir. */
-function laFit(c, R, ax) {
+function laFit(c, R, ax, pts) {
   /* eksenler 3B LA ağının kendi eksenleri: 0 = probun uzun ekseni (L), 1 = düzlem normali (E), 2 = derinlik (D) */
   var f = [1, 1, 1], MIN = 0.001, A = ax || [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
   function test(pts, n) {
@@ -873,37 +877,48 @@ function laFit(c, R, ax) {
     return -1;
   }
   /* damar yüzeyi ≤0,8 mm aralıkla örneklenir: ince LA tabakası köşeler arasından damarı kesemez */
-  var V = vesselPts();
-  for (var it = 0, k; it < 60 && (k = test(V, V.length / 3)) > -1; it++) { if (R[k] * f[k] > MIN) f[k] *= 0.85; else { f[0] *= 0.85; f[1] *= 0.85; f[2] *= 0.85; } }
-  /* kas: yalnız fasya düzlemine dik kalınlık (B.laThin, varsayılan derinlik D) 1 mm'ye kadar incelir */
+  pts = pts || { v: vesselPts(), b: bonePts(), m: musPts() };
+  var V = pts.v, it, k;
+  for (it = 0; it < 60 && (k = test(V, V.length / 3)) > -1; it++) { if (R[k] * f[k] > MIN) f[k] *= 0.85; else { f[0] *= 0.85; f[1] *= 0.85; f[2] *= 0.85; } }
+  /* kemik ve kas: önce fasya düzlemine dik kalınlık (B.laThin, varsayılan derinlik D) 1 mm'ye kadar incelir; kemikte (ve B.laMusStrict varsa kasta) yetmezse düzlem içi eksen de daralır */
   var th = S.B.laThin != null ? S.B.laThin : 2;
-  for (it = 0; it < 40 && R[th] * f[th] > 0.001; it++) {
-    var hitM = false;
-    for (var q = 0; q < S.parts.length && !hitM; q++) { var P = S.parts[q]; if (P.kind === 'dm' || P.kind === 'sm') hitM = test(P.pos, P.n) > -1; }
-    if (!hitM) break; f[th] = Math.max(0.001 / R[th], f[th] * 0.85);
-  }
+  [[pts.b, true], [pts.m, !!S.B.laMusStrict]].forEach(function (m) {
+    for (it = 0; it < 80 && (k = test(m[0], m[0].length / 3)) > -1; it++) {
+      if (R[th] * f[th] > MIN) f[th] = Math.max(MIN / R[th], f[th] * 0.85);
+      else if (m[1]) { var j = k === th ? (th + 1) % 3 : k; if (R[j] * f[j] > MIN) f[j] *= 0.85; else break; } else break;
+    }
+  });
   return f;
 }
 /* LA merkezi düzlem içinde ±15 mm kaydırılarak damar ve kas dışında kalan en geniş yayılım seçilir (ör. PECS II'de lateral torasik arterin yanı) */
 function laBest(la3) {
   var R = la3.r.map(function (v) { return v * 1.54; }), best = null;
+  /* hız: yalnız LA'nın ulaşabileceği küredeki yüzey noktaları denenir (telefonda takılmasın) */
+  var rr = Math.max(R[0], R[1], R[2]) + 0.02, near = function (P) {
+    var o = [];
+    for (var i = 0; i < P.length; i += 3) if (Math.hypot(P[i] - la3.at.x, P[i + 1] - la3.at.y, P[i + 2] - la3.at.z) < rr) o.push(P[i], P[i + 1], P[i + 2]);
+    return new Float32Array(o);
+  }, pts = { v: near(vesselPts()), b: near(bonePts()), m: near(musPts()) };
   [0, 5, -5, 10, -10, 15, -15].forEach(function (ds) {
-    [0, 2, -2].forEach(function (dt) {
-      var c = la3.at.clone().addScaledVector(la3.ax[0], ds / 1000).addScaledVector(la3.ax[2], dt / 1000), f = laFit(c, R, la3.ax);
+    [0, 2, -2, 4, -4].forEach(function (dt) {
+      var c = la3.at.clone().addScaledVector(la3.ax[0], ds / 1000).addScaledVector(la3.ax[2], dt / 1000), f = laFit(c, R, la3.ax, pts);
       /* iğne ucu LA'nın içinde kalmalı */
       if (Math.abs(ds) / 1000 > 0.8 * R[0] * f[0]) return;
       var vol = f[0] * f[1] * f[2] * (1 - Math.abs(ds) / 60);
       if (!best || vol > best.vol + 1e-6) best = { vol: vol, f: f, c: c };
     });
   });
-  if (!best) best = { f: laFit(la3.at, R, la3.ax), c: la3.at };
+  if (!best) best = { f: laFit(la3.at, R, la3.ax, pts), c: la3.at };
   la3.fit = best.f; la3.at = best.c;
 }
-function vesselPts() {
-  if (S.vesPts) return S.vesPts;
+function vesselPts() { return S.vesPts || (S.vesPts = surfPts(function (k) { return k === 'art' || k === 'ven'; })); }
+/* kemik ve kas yüzeyi de aynı sıklıkla örneklenir (24 Ara 2026: infraklavikülerde LA köşeler arasından skapulaya ve pektoralis minöre giriyordu) */
+function bonePts() { return S.bonPts || (S.bonPts = surfPts(function (k) { return k === 'bone'; })); }
+function musPts() { return S.musPts || (S.musPts = surfPts(function (k) { return k === 'dm' || k === 'sm'; })); }
+function surfPts(want) {
   var out = [];
   S.parts.forEach(function (p) {
-    if (p.kind !== 'art' && p.kind !== 'ven') return;
+    if (!want(p.kind)) return;
     var P = p.pos, I = p.idx;
     for (var t = 0; t < I.length; t += 3) {
       var a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
@@ -915,7 +930,7 @@ function vesselPts() {
       }
     }
   });
-  S.vesPts = new Float32Array(out); return S.vesPts;
+  return new Float32Array(out);
 }
 function wrapText(g, s, x, y, mw) {
   var words = s.split(' '), line = '', lines = [];
@@ -1163,4 +1178,4 @@ var CSS =
   '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
-export var __test = { prepNeedle3d: prepNeedle3d, vesselPts: vesselPts, laBest: laBest, laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
+export var __test = { prepNeedle3d: prepNeedle3d, vesselPts: vesselPts, bonePts: bonePts, musPts: musPts, laBest: laBest, laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };

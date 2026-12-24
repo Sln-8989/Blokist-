@@ -125,6 +125,12 @@ Sınır: modelde komşu kasların yüzeyleri birbirine değer; 3B'de LA bu yüzd
 - Modelden kesite geçişte LA çizilmez: iğne ve LA yalnız gerçek kare belirginken (geçiş %50'nin üstünde) görünür. Önceki hata: geçiş sırasında karedeki LA modelden kesitteki damarların üstüne düşebiliyordu.
 - 3B: 10 blokta LA, bütün evrelerde (en büyük boy dahil) damar yüzeyinden uzak; en yakın değerler femoral 1,17, PECS II 1,14 (1 = değme).
 
+### İnfraklaviküler LA düzeltmesi (24 Ara 2026, Sln: "Infraklavikular blok kontrol et")
+- Gerçek kare: ven dairesi küçüktü (80 px), lümen karede ölçüldü (~104 px); LA venin kraniyal-alt kenarına giriyordu. Daireler `art [[487,470,55],[310,508,104]]`; LA bölmesi `laIn` arterin arkası ve kordlar (x 448–628). LA artık venin ve arterin dışında.
+- 3B: kemik artık denetleniyor (yoğun örnekleme, önce kalınlık sonra düzlem içi daralma); LA skapulaya giriyordu. Kas için `laMusStrict: true` (icb): kalınlık 1 mm'ye inince düzlem içi eksen de daralır; LA pektoralis minöre giriyordu.
+- Derinlik kaydırması ±4 mm'ye çıktı; arama yalnız LA'nın ulaşabileceği küredeki noktalarla yapılır (telefonda hız).
+- Açık bulgu: 3B'de femoral, interskalen, aksiller, PECS II, TAP ve M-TAPA'da LA kasa yaklaşık 1 mm içinden değiyor. `laMusStrict` bu bloklarda LA'yı çok küçültüyor (femoral 1×28×1 mm); Sln'e soruldu.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
