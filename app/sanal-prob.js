@@ -251,6 +251,58 @@ var BLOK = {
     refs: 'Willschke 2006 Br J Anaesth 10.1093/bja/ael143; Dolan 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e31819a3f67',
     src: ['Gerçek kare: Ono S ve ark. Cureus 2026;18(10):e118811, Şekil 1A. Görüntü enjeksiyon sırasında alınmıştır; iğne ve LA çizimi temsilîdir.', 'Real frame: Ono S et al. Cureus 2026;18(10):e118811, Figure 1A. The image was taken during injection; needle and LA drawing are illustrative.']
   },
+  lfcn: {
+    pkg: 'ing', ctx: ['pel'], skinAdd: 7, name: ['Lateral femoral kutanöz sinir bloğu', 'Lateral femoral cutaneous nerve block'],
+    title: ['Sanal prob · LFKS bloğu (sağ, SİAS altında enine)', 'Virtual probe · LFCN block (right, transverse below the ASIS)'],
+    /* prob SİAS'ın hemen altında ve 1–2 cm medialinde enine; sinir TFL ile sartorius arasındaki yağlı tünelde; iğne lateralden mediale düzlem içi (Hurdle 2007; Hara 2011) */
+    up: [-0.3, 0, 0.95], pn: [0, 1, 0], tgt: [-127, -141.5, 847], tip3: [-130.5, -142.5, 848.5], la3: { at: [-127, -141.5, 847], r: [7, 15, 3.8] }, la3fix: { off: [0, 0, 0], fit: [1, 1, 1] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'n:lfcn', anchors: [['srt', [565, 195]], ['tfl', [110, 275]]],
+    names: { tfl: ['TFL', 'TFL'], srt: ['Sartorius', 'Sartorius'], rf: ['RF', 'RF'], ili: ['İliopsoas', 'Iliopsoas'], hip: ['İlium', 'Ilium'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], 'n:lfcn': ['LFKS', 'LFCN'], 'n:fn': ['FS', 'FN'] },
+    img: 'usg-lfcn.jpg', size: [634, 506], box: [0, 0, 634, 506], lab: [["m", 110, 275, "TFL", "TFL"], ["m", 565, 195, "Sartorius", "Sartorius"], ["m", 430, 350, "RF", "RF"], ["n", 458, 152, "LFKS", "LFCN"], ["o", 48, 18, "Lateral", "Lateral"], ["o", 586, 18, "Medial", "Medial"]],
+    needle: [[0, 72], [362, 146]], tip: [368, 148], la: { cx: 400, cy: 154, rx: 70, ry: 16, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne lateralden düzlem içi, fasya lataya doğru ilerler.', 'The needle advances in plane from lateral towards the fascia lata.']],
+      [3000, 5200, ['1. Test dozu: LA TFL ile sartorius arasındaki yağlı tünelde görünür.', '1. Test dose: LA appears in the fatty tunnel between TFL and sartorius.']],
+      [5200, 7800, ['2. LA fasya latanın iki katı arasında açılır.', '2. LA opens between the two layers of the fascia lata.']],
+      [7800, 11000, ['3. LA LFKS\'yi sarar; kasların içine girmez.', '3. LA surrounds the LFCN; it does not enter the muscles.']]],
+    refs: 'Hurdle 2007 Arch Phys Med Rehabil 10.1016/j.apmr.2007.07.013; Hara 2011 Anaesth Intensive Care 10.1177/0310057X1103900111',
+    src: ['Gerçek kare: Zhu J ve ark. BMC Musculoskelet Disord 2012;13:227, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Zhu J et al. BMC Musculoskelet Disord 2012;13:227, Figure 2. Needle and LA drawing are illustrative.']
+  },
+  ftb: {
+    pkg: 'acb', name: ['Femoral üçgen bloğu', 'Femoral triangle block'],
+    title: ['Sanal prob · Femoral üçgen bloğu (sağ uyluk, enine)', 'Virtual probe · Femoral triangle block (right thigh, transverse)'],
+    /* prob uyluk ortasında, femoral üçgen apeksinin proksimalinde enine; sartorius altında FA ve lateralinde safen sinir; iğne anterolateralden düzlem içi (Wong 2017; Song 2020) */
+    up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-53, -129, 627], tip3: [-54.5, -129, 627], la3: { at: [-53, -129, 627], r: [8.5, 26, 4.5] }, la3fix: { off: [0, 6, -1], fit: [0.2316, 0.4437, 0.3771] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:sn', anchors: [['srt', [190, 305]], ['fa', [171, 445]]],
+    names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], rf: ['RF', 'RF'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
+    img: 'usg-ftb.jpg', size: [558, 666], box: [0, 0, 558, 666], lab: [["m", 190, 305, "Sartorius", "Sartorius"], ["v", 171, 445, "FA", "FA"], ["n", 42, 442, "SS", "SN"], ["m", 400, 430, "AL", "AL"], ["m", 48, 600, "VM", "VM"], ["o", 80, 22, "Anterolateral", "Anterolateral"], ["o", 472, 22, "Posteromedial", "Posteromedial"]],
+    needle: [[0, 296], [34, 412]], tip: [36, 418], la: { cx: 66, cy: 432, rx: 62, ry: 24, rot: 0 }, 
+    /* FA lümeni karede ölçüldü (~52 px); LA arterin lateralinde, safen sinir çevresinde */
+    art: [[178, 448, 52]],
+    ev: [[0, 3000, ['İğne anterolateralden düzlem içi sartoriusun altına ilerler.', 'The needle advances in plane from anterolateral to beneath sartorius.']],
+      [3000, 5200, ['1. Test dozu: LA arterin lateralinde, safen sinirin çevresinde görünür.', '1. Test dose: LA appears lateral to the artery, around the saphenous nerve.']],
+      [5200, 7800, ['2. LA sartorius ile vastus medialis arasında açılır.', '2. LA opens between sartorius and vastus medialis.']],
+      [7800, 11000, ['3. LA safen siniri sarar; arter ve ven lümenine ve kasa girmez.', '3. LA surrounds the saphenous nerve; it does not enter the artery, vein or muscle.']]],
+    refs: 'Wong 2017 Reg Anesth Pain Med 10.1097/AAP.0000000000000539; Song 2020 J Anesth 10.1007/s00540-020-02813-8',
+    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 9A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 9A. Needle and LA drawing are illustrative.']
+  },
+  ipack: {
+    pkg: 'diz', name: ['iPACK bloğu', 'iPACK block'],
+    title: ['Sanal prob · iPACK bloğu (sağ diz arkası, enine)', 'Virtual probe · iPACK block (back of the right knee, transverse)'],
+    /* prob diz arkasında, femur kondillerinin hemen üstünde enine (distal teknik); hedef popliteal arter ile femur arka yüzü arası (Tran 2019; Govender-Davies 2024) */
+    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-72, -76, 435], tip3: [-75, -76, 435], la3: { at: [-72, -76, 435], r: [17, 12, 3.6] }, la3fix: { off: [-10, 6, 4], fit: [0.4783, 0.4783, 0.1804] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'pa', anchors: [['pa', [335, 466]], ['fem', [80, 690]]],
+    names: { pa: ['PA', 'PA'], pv: ['PV', 'PV'], fem: ['Femur', 'Femur'], smb: ['SM', 'SM'], st: ['ST', 'ST'], gm: ['GM', 'GM'], gl: ['GL', 'GL'], bfl: ['BF', 'BF'], bfs: ['BF', 'BF'], smg: ['SMGA', 'SMGA'], 'n:tib': ['Tibial s.', 'Tibial n.'], 'n:cpn': ['OPS', 'CPN'] },
+    img: 'usg-ipack.jpg', size: [641, 756], box: [0, 0, 641, 756], lab: [["v", 335, 466, "PA", "PA"], ["v", 434, 606, "PV", "PV"], ["b", 80, 690, "Femur", "Femur"], ["o", 50, 26, "Lateral", "Lateral"], ["o", 592, 26, "Medial", "Medial"]],
+    needle: [[0, 238], [258, 470]], tip: [262, 474], la: { cx: 250, cy: 530, rx: 85, ry: 22, rot: 35 }, 
+    /* PA (~45 px) ve derindeki geniş PV (yazarların etiketi) lümenleri; LA ikisine de girmez */
+    art: [[325, 468, 45], [420, 606, 48], [500, 612, 48]],
+    ev: [[0, 3000, ['İğne düzlem içi, popliteal arterin derinine ilerler.', 'The needle advances in plane deep to the popliteal artery.']],
+      [3000, 5200, ['1. Test dozu: LA arter ile femur arasında görünür.', '1. Test dose: LA appears between the artery and the femur.']],
+      [5200, 7800, ['2. LA arka kapsül boyunca açılır.', '2. LA opens along the posterior capsule.']],
+      [7800, 11000, ['3. LA arter ile kapsül arasını doldurur; arter ve ven lümenine girmez.', '3. LA fills the space between artery and capsule; it does not enter the artery or vein lumen.']]],
+    refs: 'Tran 2019 Reg Anesth Pain Med 10.1136/rapm-2018-100355; Govender-Davies 2024 Anat Cell Biol 10.5115/acb.23.274',
+    src: ['Gerçek kare: Isik R ve ark. J Clin Med 2026;15(16):6410, Şekil 2b. Görüntüde iğne ve LA görünür; çizim temsilîdir.', 'Real frame: Isik R et al. J Clin Med 2026;15(16):6410, Figure 2b. Needle and LA are visible in the image; the drawing is illustrative.']
+  },
   mtapa: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [5.0,3.0,0.0], fit: [0.2824,0.2824,0.2165] },
@@ -612,6 +664,8 @@ function buildSkin(M, clips) {
   H = blur(H, nx, ny, 2);
   for (k = 0; k < H.length; k++) H[k] = Math.max(H[k], E[k] + 0.005);
   H = blur(H, nx, ny, 1);
+  /* B.skinAdd (mm): modelde olmayan deri altı yağ dokusu için deri yüzeyi yükseltilir (LFKS: sinir kasların üstündeki yağlı tünelde) */
+  if (S.B && S.B.skinAdd) for (k = 0; k < H.length; k++) H[k] += S.B.skinAdd / 1000;
   S.sk = { x0: x0, y0: y0, st: st, nx: nx, ny: ny, H: H };
   if (!M) return;
   var g = new THREE.PlaneGeometry((nx - 1) * st, (ny - 1) * st, nx - 1, ny - 1), P = g.attributes.position;
