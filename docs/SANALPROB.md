@@ -19,7 +19,7 @@ Sanal prob ve 3B animasyonlardaki prob yerleşimi için prob, lokal anestezik (L
   - LA merkezi düzlem içinde ±15 mm kaydırılarak damar ve kas dışında kalan en geniş yayılım seçilir; iğne ucu LA'nın içinde kalır. Kas için yalnız fasya düzlemine dik kalınlık 1 mm'ye kadar incelir (`laThin`, varsayılan D; interskalende L). Hesap animasyon başında bir kez yapılır.
   - PECS II: modelde lateral torasik arter derin planın (PMn–SA) tam içinden geçer (anatomik olarak da serratus üzerinde seyreder). LA arterin yanına, 15 mm kaydırılarak yayılır; lümene girmez. Önceki hata: denetim yanlış eksenlerde ve yalnız köşelerde yapıldığı için ince LA tabakası arteri kesiyordu.
   - 3B LA merkezi arterin içinden başlamaz: `la3rel` uzman kesitinde arter merkezine göre konum verir (icb saat 6'da +8,5 mm; axb arterin derininde +8 mm).
-  - **3B'de LA kasa ve kemiğe girmez, bütün bloklarda (kural; Sln, 24 Ara 2026: "Evet, çıkar", "Bu kuralı md dosyasına ekle").** Kas ve kemik yüzeyi damar gibi ≤0,8 mm aralıkla örneklenir. Önce fasya düzlemine dik kalınlık 1 mm'ye kadar incelir; yetmezse düzlem içi eksen de daralır (`laMusStrict` varsayılan açık, kapatılmaz). Bedeli ince şerit olsa bile LA kasa girmez.
+  - **3B'de LA kasa ve kemiğe (kıkırdak dahil) girmez, kemik ve plevradan pay bırakır, bütün bloklarda (kural; Sln, 24 Ara 2026: "Evet, çıkar", "Bu kuralı md dosyasına ekle").** Kas ve kemik yüzeyi damar gibi ≤0,8 mm aralıkla örneklenir. Önce fasya düzlemine dik kalınlık 1 mm'ye kadar incelir; yetmezse düzlem içi eksen de daralır (`laMusStrict` varsayılan açık, kapatılmaz). Bedeli ince şerit olsa bile LA kasa girmez.
   - Yeni blok eklenince ya da model değişince 3B yerleşim (`la3fix`) yeniden hesaplanır ve t23/t24 testinde damar, kemik ve kas değerlerinin üçü de ≥1 (değmiyor) olmalıdır.
 - LA bloğun fasya kompartmanından taşmaz (Sln, 24 Ara 2026: "Lokal anestezik femoral kılıfın dışına taşıyor", "Usg görüntüsünde"): gerçek karede `laIn` çokgeni LA'yı kırpar. Femoral: üstte fasya iliaka, altta iliopsoas yüzü, medialde arter; LA siniri sarar, lateralde ince bant olarak fasya altında ilerler (elips ≈33° eğik).
 - Yayılım kesit/kare penceresinde geniş ve evreli gösterilir (test dozu → açılma → hedefi sarma); fasya düzlemi korunur.
@@ -152,6 +152,14 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 - rsb: LA karedeki gerçek koyu cebe oturtuldu (x 50–480); medialde rektusun arkasındaki küçük koyu oval epigastrik damar olabilir, dışarıda bırakıldı `art [554,262,14]`. Modelde epigastrik arter kasın arkasında, LA 3B'de ona değmez.
 - 3B LA (mm, en büyük boy): scb 18,5×6,8×4,4; sap 11,3×9,6×1; rsb 19,9×7,6×0,9. Üçü de damar, kemik ve kas dışında.
 - Motor değişikliği (bütün bloklar): kemik ve kas daralmasında düzlem içi iki eksen birlikte küçülür (en-boy oranı korunur); plevra (`pl`) kemik gibi engeldir. `la3fix` 13 blok için yeniden hesaplandı; hepsi t24'te ≥1.
+
+### M-TAPA düzeltmesi (24 Ara 2026, Sln: "Mtapa prob yeri ve kemiğe yayılımı düzelt. Kemiğe yayılım olmamalı.")
+- Prob yeri: Tanaka 2022 (BMC Anesthesiol 10.1186/s12871-022-01652-2, tam metin) ve Tulgar 2019: 10. kostal kıkırdak, 9.–10. kıkırdak arasındaki çentikle bulunur; lineer prob kıkırdağın üzerinde sagital, kıkırdağın alt yüzünü görecek şekilde derine açılı; iğne kaudalden düzlem içi; LA 10. kıkırdak ile TA arasına, kıkırdağın alt yüzüne.
+- Eski hedef kıkırdağın ~10 mm kaudalinde İO–TA arasındaydı (TAP planı) ve 3B LA 15 mm daha kaudale kayıyordu. Yeni hedef `[-108.2,-146.4,1047.9]`: kesitte 10. kıkırdak (19–26 mm) ile TA (30 mm) arası, 9. kıkırdak kraniyalde görünür.
+- `laShiftMax: 5`: 3B LA merkezi hedeften en çok 5 mm kayar (kıkırdak altındaki tünelden TAP planına kaçmaz).
+- Kemik ve plevrada güvenlik payı (bütün bloklar): LA yüzeye değmez, ~%10 uzak kalır (t24'te kemik ≥1,10). 13 blokta `la3fix` yeniden hesaplandı.
+- Gerçek kare: `laIn` LA'yı kıkırdağın (koyu oval x 150–300, y 150–265) altı ile TA arasında tutar; kıkırdağa ve soldaki kemik gölgesine girmez.
+- Kaynaklar artık Tulgar 2019 + Tanaka 2022 (gerçek kare Baytar 2025, değişmedi).
 
 ## Blok durumu
 | Blok | Durum | Not |

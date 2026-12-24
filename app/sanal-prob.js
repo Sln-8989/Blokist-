@@ -74,7 +74,7 @@ var BLOK = {
   },
   ccb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [-10.0,-6.0,4.0], fit: [0.8100,0.8100,0.0812] },
+    la3fix: { off: [-5.0,-6.0,4.0], fit: [0.5314,0.5314,0.0812] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['Kostoklaviküler blok', 'Costoclavicular block'],
     title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
     /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
@@ -88,7 +88,7 @@ var BLOK = {
   },
   scb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [-10.0,0.0,-4.0], fit: [1.0000,0.4437,0.4437] },
+    la3fix: { off: [-10.0,0.0,-4.0], fit: [1.0000,0.4437,0.3771] },
     pkg: 'ust', ctx: ['isb'], name: ['Supraklaviküler blok', 'Supraclavicular block'],
     title: ['Sanal prob · Supraklaviküler blok (sağ, koronal oblik)', 'Virtual probe · Supraclavicular block (right, coronal oblique)'],
     up: [0, 0.6, 0.8], pn: [0, -0.8, 0.6], tgt: [-58, -94, 1348], tip3: [-60, -96.5, 1342.6], la3: { at: [-61, -92.5, 1349], r: [12, 10, 6.5] },
@@ -253,20 +253,23 @@ var BLOK = {
   },
   mtapa: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [15.0,6.0,0.0], fit: [0.5905,0.5905,0.2165] },
-    sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1,
+    la3fix: { off: [0.0,3.0,0.0], fit: [0.3487,0.3487,0.2165] },
+    sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1, laShiftMax: 5,
     title: ['Sanal prob · M-TAPA (sağ, kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin)'],
-    /* prob 10. kostal kıkırdak düzeyinde kosta kenarında sagital; iğne kaudalden kraniyale, kıkırdağın alt yüzü ile TA arasına (Tulgar 2019; Baytar 2025) */
-    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-107.4, -145.6, 1043], tip3: [-107.4, -145.6, 1040], la3: { at: [-107.4, -145.6, 1043], r: [22, 14, 3] },
+    /* prob 9.–10. kıkırdak arasındaki çentikle bulunan 10. kostal kıkırdağın üzerinde sagital, derine açılı; iğne kaudalden kraniyale düzlem içi; LA kıkırdağın alt yüzü ile TA arasına (Tulgar 2019; Tanaka 2022).
+       24 Ara 2026 (Sln: "Mtapa prob yeri ve kemiğe yayılımı düzelt"): hedef 10 mm kaudaldeki TAP planından kıkırdağın alt-iç yüzüne alındı */
+    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-108.2, -146.4, 1047.9], tip3: [-108.2, -146.4, 1047.9], la3: { at: [-108.2, -146.4, 1047.9], r: [22, 14, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'ta', anchors: [['c10', [225, 205]], ['ta', [520, 292]]],
     names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
     img: 'usg-mtapa.jpg', size: [673, 410], box: [0, 0, 673, 410], lab: [["b", 225, 205, "10. KK", "10th CC"], ["m", 610, 172, "DO", "EO"], ["m", 560, 224, "İO", "IO"], ["m", 520, 292, "TA", "TA"], ["o", 48, 388, "Kranial", "Cranial"], ["o", 622, 388, "Kaudal", "Caudal"]],
-    needle: [[620, 0], [314, 279]], tip: [311, 282], la: { cx: 318, cy: 284, rx: 78, ry: 10, rot: -4 }, art: [],
+    needle: [[620, 0], [314, 279]], tip: [311, 282], la: { cx: 340, cy: 283, rx: 105, ry: 11, rot: -3 }, art: [],
+    /* LA bölmesi: kıkırdağın (koyu oval x 150–300, y 150–265) alt yüzünün derini ile TA arası; kıkırdağa ve soldaki kemik gölgesine girmez */
+    laIn: [[238, 272], [300, 266], [330, 262], [452, 256], [456, 297], [330, 303], [238, 300]],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, karın kaslarını eğik geçer.', 'The needle advances in plane from caudal to cranial, crossing the abdominal muscles obliquely.']],
       [3000, 5200, ['1. Uç 10. kostal kıkırdağın alt yüzünün derininde; LA kıkırdak ile TA arasında görünür.', '1. The tip lies deep to the lower surface of the 10th costal cartilage; LA appears between cartilage and TA.']],
       [5200, 7800, ['2. LA TA\'yı kıkırdağın iç yüzünden ayırır.', '2. LA separates TA from the inner surface of the cartilage.']],
       [7800, 11000, ['3. LA kosta kenarı boyunca yayılır; TA\'nın derinine (peritona) geçmez.', '3. LA spreads along the costal margin; it does not pass deep to TA (peritoneum).']]],
-    refs: 'Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Baytar 2025 Obes Surg 10.1007/s11695-025-07908-3',
+    refs: 'Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Tanaka 2022 BMC Anesthesiol 10.1186/s12871-022-01652-2',
     src: ['Gerçek kare: Baytar Ç ve ark. Obes Surg 2025;35(7):2461–2470, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Baytar Ç et al. Obes Surg 2025;35(7):2461–2470, Figure 1. Needle and LA drawing are illustrative.']
   }
 };
@@ -949,12 +952,13 @@ function drawAnimRest(g, t, u, ph) {
 function laFit(c, R, ax, pts) {
   /* eksenler 3B LA ağının kendi eksenleri: 0 = probun uzun ekseni (L), 1 = düzlem normali (E), 2 = derinlik (D) */
   var f = [1, 1, 1], MIN = 0.001, A = ax || [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
-  function test(pts, n) {
+  function test(pts, n, lim) {
+    lim = lim || 1;
     for (var i = 0; i < n; i++) {
       var x = pts[i * 3] - c.x, y = pts[i * 3 + 1] - c.y, z = pts[i * 3 + 2] - c.z;
       var d0 = (x * A[0].x + y * A[0].y + z * A[0].z) / (R[0] * f[0]), d1 = (x * A[1].x + y * A[1].y + z * A[1].z) / (R[1] * f[1]), d2 = (x * A[2].x + y * A[2].y + z * A[2].z) / (R[2] * f[2]);
       /* çakışma hangi eksende en baskınsa LA o eksende daraltılır */
-      if (d0 * d0 + d1 * d1 + d2 * d2 < 1) { var q0 = d0 * d0, q1 = d1 * d1, q2 = d2 * d2; return q0 >= q1 && q0 >= q2 ? 0 : q1 >= q2 ? 1 : 2; }
+      if (d0 * d0 + d1 * d1 + d2 * d2 < lim) { var q0 = d0 * d0, q1 = d1 * d1, q2 = d2 * d2; return q0 >= q1 && q0 >= q2 ? 0 : q1 >= q2 ? 1 : 2; }
     }
     return -1;
   }
@@ -964,8 +968,9 @@ function laFit(c, R, ax, pts) {
   for (it = 0; it < 60 && (k = test(V, V.length / 3)) > -1; it++) { if (R[k] * f[k] > MIN) f[k] *= 0.85; else { f[0] *= 0.85; f[1] *= 0.85; f[2] *= 0.85; } }
   /* kemik ve kas: önce fasya düzlemine dik kalınlık (B.laThin, varsayılan derinlik D) 1 mm'ye kadar incelir; kemikte (ve B.laMusStrict varsa kasta) yetmezse düzlem içi eksen de daralır */
   var th = S.B.laThin != null ? S.B.laThin : 2;
-  [[pts.b, true], [pts.m, S.B.laMusStrict !== false]].forEach(function (m) {
-    for (it = 0; it < 80 && (k = test(m[0], m[0].length / 3)) > -1; it++) {
+  /* kemik ve plevrada güvenlik payı: LA yüzeye değmez, ~%10 uzak kalır (Sln: "Kemiğe yayılım olmamalı") */
+  [[pts.b, true, 1.2], [pts.m, S.B.laMusStrict !== false, 1]].forEach(function (m) {
+    for (it = 0; it < 80 && (k = test(m[0], m[0].length / 3, m[2])) > -1; it++) {
       if (R[th] * f[th] > MIN) f[th] = Math.max(MIN / R[th], f[th] * 0.85);
       else if (m[1]) {
         /* önce çakışmanın baskın olduğu eksen; o da en incedeyse kalan düzlem içi eksen daralır */
@@ -992,6 +997,8 @@ function laBest(la3) {
       var c = la3.at.clone().addScaledVector(la3.ax[0], ds / 1000).addScaledVector(la3.ax[1], de / 1000).addScaledVector(la3.ax[2], dt / 1000), f = laFit(c, R, la3.ax, pts);
       /* iğne ucu LA'nın içinde kalmalı */
       if (Math.abs(ds) / 1000 > Math.max(0.8 * R[0] * f[0], 0.003)) return;
+      /* B.laShiftMax: LA hedeften en çok bu kadar (mm) kayar (M-TAPA: kıkırdağın altında kalır, TAP planına kaçmaz) */
+      if (S.B.laShiftMax != null && Math.max(Math.abs(ds), Math.abs(de)) > S.B.laShiftMax) return;
       var vol = f[0] * f[1] * f[2] * (1 - Math.abs(ds) / 60) * (1 - Math.abs(de) / 40);
       if (!best || vol > best.vol + 1e-6) best = { vol: vol, f: f, c: c };
     }); });
