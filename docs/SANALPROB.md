@@ -138,6 +138,21 @@ Sınır: modelde komşu kasların yüzeyleri birbirine değer; 3B'de LA bu yüzd
   - Sonuç (en büyük boy, mm): femoral 9,6×5,5×2,1; interskalen 1×20×7,9; SSNA 15×6×9; kostoklaviküler 17×6×1; infraklaviküler 16×12×1; aksiller 4×14×0,8; PECS I 31×28×4,6; PECS II 4×25×1; TAP 19×14×1; M-TAPA 21×13×1. Hepsi damar, kemik ve kas yüzeyinin dışında.
   - Bedeli: femoral, aksiller ve PECS II'de 3B LA ince bir şerit; modelde kaslar arasındaki boşluk dar.
 
+## Grup 3 – supraklaviküler, serratus anterior, rektus kılıf (24 Ara 2026, önizlemede)
+Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
+
+| Blok | Prob ve iğne | Kaynak | Gerçek kare |
+|---|---|---|---|
+| scb supraklaviküler | Supraklaviküler fossada koronal oblik, klavikulaya paralel; iğne lateralden mediale düzlem içi; önce gövdeler arası, sonra köşe cebi (arter–1. kaburga) | Tran 2011 RAPM 10.1097/AAP.0b013e3182289f59; Kang 2018 RAPM 10.1097/AAP.0000000000000795 | Luo 2022 Trials, Şekil 3 |
+| sap serratus anterior | Orta aksiller hatta 5. kaburga üzerinde sagital; yüzeyel plan LD–SA | Blanco 2013 Anaesthesia 10.1111/anae.12344; Mayes 2016 Anaesthesia 10.1111/anae.13549 | Serra 2024 Eur J Trauma Emerg Surg, Şekil 4 |
+| rsb rektus kılıf | Göbek üstünde rektusun lateral kenarına transvers; LA rektus ile arka kılıf arasına | Willschke 2006 Br J Anaesth 10.1093/bja/ael143; Dolan 2009 RAPM 10.1097/AAP.0b013e31819a3f67 | Ono 2026 Cureus, Şekil 1A (enjeksiyon sırasında, koyu cep gerçek LA) |
+
+- scb: subklavyen arter lümeni karede ölçüldü `art [448,192,62]`; ikinci enjeksiyon köşe cebine (`tip2`, `la2`). Modelde arter bu düzeyde daha çok laterale uzanır, bu yüzden model kesitinde arter yuvarlak değil eğik görünür; prob yönü literatüre göre seçildi (lateral solda, medial sağda, kare ile aynı).
+- sap: `ctx` yok. Modelde kol gövdenin yanında olduğu için kol paketi (`ust`) yüklenince prob orta aksiller hatta kolun üstüne oturuyordu.
+- rsb: LA karedeki gerçek koyu cebe oturtuldu (x 50–480); medialde rektusun arkasındaki küçük koyu oval epigastrik damar olabilir, dışarıda bırakıldı `art [554,262,14]`. Modelde epigastrik arter kasın arkasında, LA 3B'de ona değmez.
+- 3B LA (mm, en büyük boy): scb 18,5×6,8×4,4; sap 11,3×9,6×1; rsb 19,9×7,6×0,9. Üçü de damar, kemik ve kas dışında.
+- Motor değişikliği (bütün bloklar): kemik ve kas daralmasında düzlem içi iki eksen birlikte küçülür (en-boy oranı korunur); plevra (`pl`) kemik gibi engeldir. `la3fix` 13 blok için yeniden hesaplandı; hepsi t24'te ≥1.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
@@ -148,6 +163,7 @@ Sınır: modelde komşu kasların yüzeyleri birbirine değer; 3B'de LA bu yüzd
 | icb infraklaviküler | Önizlemede (grup 1) | |
 | axb aksiller | Önizlemede (grup 1) | |
 | pecs1, pecs2, tap, mtapa | Önizlemede (grup 2) | gerçek karesi doğrulanmış |
+| scb, sap, rsb | Önizlemede (grup 3) | gerçek karesi ve kaynakları doğrulandı |
 | diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
 
 ## Yeni blok ekleme adımları
