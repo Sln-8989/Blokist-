@@ -270,8 +270,8 @@ var BLOK = {
   ftb: {
     pkg: 'acb', name: ['Femoral üçgen bloğu', 'Femoral triangle block'],
     title: ['Sanal prob · Femoral üçgen bloğu (sağ uyluk, enine)', 'Virtual probe · Femoral triangle block (right thigh, transverse)'],
-    /* prob uyluk ortasında, femoral üçgen apeksinin proksimalinde enine; sartorius altında FA ve lateralinde safen sinir; iğne anterolateralden düzlem içi (Wong 2017; Song 2020) */
-    up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-53, -129, 627], tip3: [-54.5, -129, 627], la3: { at: [-53, -129, 627], r: [8.5, 26, 4.5] }, la3fix: { off: [0, 6, -1], fit: [0.2316, 0.4437, 0.3771] },
+    /* prob uyluk ortasında, femoral üçgen apeksinin hemen proksimalinde (sartorius FA'yı örtmeye başlarken) enine; hedef FA'nın lateralinde, sartoriusun derini; sartorius altında FA ve lateralinde safen sinir; iğne anterolateralden düzlem içi (Wong 2017; Song 2020) */
+    up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-49.7, -119.4, 567], tip3: [-50.5, -120, 567], la3: { at: [-49.7, -119.4, 567], r: [3.5, 18, 3] }, la3fix: { off: [-2, 6, 0], fit: [0.5220, 1.0000, 0.3206] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:sn', anchors: [['srt', [190, 305]], ['fa', [171, 445]]],
     names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], rf: ['RF', 'RF'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
     img: 'usg-ftb.jpg', size: [558, 666], box: [0, 0, 558, 666], lab: [["m", 190, 305, "Sartorius", "Sartorius"], ["v", 171, 445, "FA", "FA"], ["n", 42, 442, "SS", "SN"], ["m", 400, 430, "AL", "AL"], ["m", 48, 600, "VM", "VM"], ["o", 80, 22, "Anterolateral", "Anterolateral"], ["o", 472, 22, "Posteromedial", "Posteromedial"]],
