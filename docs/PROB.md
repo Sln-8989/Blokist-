@@ -13,6 +13,7 @@ Bütün prob kurallarının tek kaynağı bu dosyadır (3B animasyonlardaki prob
 - Siteye çıkış, main'e push ve birleştirme yalnız Sln'in açık onayıyla. Şu an hiçbiri yapılmadı.
 - Token tasarrufu: az ekran görüntüsü, kısa rapor; 5 blokluk gruplar hâlinde ilerle.
 - Geniş anatomi alanı (Sln, 23 Ara 2026: "Daha geniş bir anatomi alanı göstermesi ve orada prob oynayabilmek gerekiyor"): her blok ana paketin yanına komşu paketleri (`ctx`) yükler; 3B'de ve deride görünür, prob bütün bu alanda gezer, kesit her yerde modelden çıkar. Kamera başta geniş açar (r 0,46 m), yakınlaştırma 0,12–1,4 m.
+- Prob hareket edince anatomi bozulmaz (Sln, 24 Ara 2026: "Prob hareket ettiğinde arkadaki görüntü siyah renk alıyor"): 3B kesit bütün yarı vücudu silmez; yalnız probun çevresinde küçük bir pencere açar (uzun eksende ±2,6 cm, görüntü derinliği + 1 cm, düzlemin önünde 5 cm; `clipIntersection`).
 
 ## Mimari
 - `app/sanal-prob.js` – motor; `open(key)` ile açılır, başlıktaki seçiciyle blok değişir. `app/sanal-prob-onizleme.html` – deneme sayfası.

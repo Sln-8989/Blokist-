@@ -359,13 +359,14 @@ function build(J, buf, img) {
   /* hasta sırtüstü (ön yüz yukarı, kranial uzağa); iç grup blok çerçevesini paketin gerçek duruşuna geri döndürür */
   var sup = new THREE.Group(); sup.rotation.x = -Math.PI / 2; scene.add(sup);
   var M = new THREE.Group(); M.matrixAutoUpdate = false; M.matrix.makeBasis(S.F.x, S.F.y, S.F.z); sup.add(M); S.M = M;
-  S.clip = new THREE.Plane(); var clips = [S.clip];
+  /* 3B kesit yalnız probun çevresindeki küçük bir pencerede açılır (bütün yarı vücut silinmez; prob hareket edince anatomi kararmaz) */
+  S.clip = new THREE.Plane(); S.clipBox = [new THREE.Plane(), new THREE.Plane(), new THREE.Plane(), new THREE.Plane()]; var clips = [S.clip].concat(S.clipBox);
   var COL = { bone: 0xE9DFC6, dm: 0xA83E38, sm: 0xBF5A4E, art: 0xC8262E, ven: 0x3A5FA6, nv: 0xF2C94C };
   S.parts.forEach(function (p) {
     var g = p.geo;
     if (!g) { g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setIndex(new THREE.BufferAttribute(p.idx, 1)); g.computeVertexNormals(); }
-    var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips })
-      : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
+    var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips, clipIntersection: true })
+      : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
     M.add(new THREE.Mesh(g, mat));
   });
 
@@ -451,7 +452,7 @@ function buildSkin(M, clips) {
     P.setXYZ(i, x, y, skinH(x, y));
   }
   g.computeVertexNormals();
-  S.skin = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xE8B89A, roughness: 0.8, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips }));
+  S.skin = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xE8B89A, roughness: 0.8, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true }));
   S.skin.renderOrder = 3; M.add(S.skin);
 }
 function blur(A, nx, ny, r) {
@@ -933,7 +934,16 @@ function loop() {
     if (S.B.bands) bands(S.sec);
     S.m = match(S.pose);
     /* 3B kesit: prob düzleminin kranial yarısı kaldırılır */
-    if (S.cut) { var nW = S.f.E.clone().negate().transformDirection(S.M.matrixWorld), cW = S.f.C.clone().applyMatrix4(S.M.matrixWorld); S.clip.setFromNormalAndCoplanarPoint(nW, cW); }
+    if (S.cut) {
+      var mw = S.M.matrixWorld, cW = S.f.C.clone().applyMatrix4(mw), dir = function (v) { return v.clone().transformDirection(mw); };
+      var eW = dir(S.f.E), lW = dir(S.f.L), dW = dir(S.f.D);
+      S.clip.setFromNormalAndCoplanarPoint(eW.clone().negate(), cW);
+      /* pencere: uzun eksende ±2,6 cm, derinlikte görüntü derinliği + 1 cm, düzlemin önünde 5 cm */
+      S.clipBox[0].setFromNormalAndCoplanarPoint(lW.clone().negate(), cW.clone().addScaledVector(lW, -0.026));
+      S.clipBox[1].setFromNormalAndCoplanarPoint(lW, cW.clone().addScaledVector(lW, 0.026));
+      S.clipBox[2].setFromNormalAndCoplanarPoint(dW, cW.clone().addScaledVector(dW, S.depth / 1000 + 0.01));
+      S.clipBox[3].setFromNormalAndCoplanarPoint(eW, cW.clone().addScaledVector(eW, 0.05));
+    }
     else S.clip.set(new THREE.Vector3(0, 1, 0), 10);
     var R = S.root, m = S.m;
     R.querySelector('.svp-qb i').style.width = Math.round(m.prox * 100) + '%';
