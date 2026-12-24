@@ -850,7 +850,7 @@ function drawAnimRest(g, t, u, ph) {
     S.ndl.matrixAutoUpdate = true;
     S.la3.visible = ph > 0; var r = Math.max(0.05, ph) * 1.2;
     /* en büyük boyda bir kez sığdırılır; küçük evreler aynı merkezli olduğu için onun içinde kalır */
-    if (!la3.fit) la3.fit = laFit(la3.at, la3.r.map(function (v) { return v * 1.54; }));
+    if (!la3.fit) laBest(la3);
     var R3 = la3.r.map(function (v, i) { return v * r * la3.fit[i]; });
     S.la3.position.copy(la3.at); S.la3.scale.set(R3[0], R3[1], R3[2]);
   }
@@ -858,28 +858,62 @@ function drawAnimRest(g, t, u, ph) {
 /* 3B LA elipsoidi hiçbir damar köşesini içine almayacak kadar küçültülür (damar lümenine girmez) */
 /* 3B LA elipsoidi damar (arter, ven) ve kas köşelerini içine almaz (Sln: "Lokal anestezik arter ven ve kas içine yayılmayacak").
    Damar için çakışan eksende daraltılır; kas için fasya düzlemine dik kalınlık 1 mm'ye kadar incelir. */
-function laFit(c, R) {
-  var f = [1, 1, 1], MIN = 0.001;
-  /* çakışan ilk köşe hangi eksende en baskınsa o eksen döner (-1: çakışma yok) */
-  function hit(kinds) {
-    var ax = -1;
-    S.parts.forEach(function (p) {
-      if (ax > -1 || kinds.indexOf(p.kind) < 0) return;
-      for (var i = 0; i < p.n; i++) {
-        var d0 = (p.pos[i * 3] - c.x) / (R[0] * f[0]), d1 = (p.pos[i * 3 + 1] - c.y) / (R[1] * f[1]), d2 = (p.pos[i * 3 + 2] - c.z) / (R[2] * f[2]);
-        /* y' (düzlem normali) kesitsel görüntülerde damar/sinir boyunca uzanır: o eksende daraltılmaz */
-        if (d0 * d0 + d1 * d1 + d2 * d2 < 1) { ax = d0 * d0 >= d2 * d2 ? 0 : 2; return; }
-      }
-    });
-    return ax;
+function laFit(c, R, ax) {
+  /* eksenler 3B LA ağının kendi eksenleri: 0 = probun uzun ekseni (L), 1 = düzlem normali (E), 2 = derinlik (D) */
+  var f = [1, 1, 1], MIN = 0.001, A = ax || [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+  function test(pts, n) {
+    for (var i = 0; i < n; i++) {
+      var x = pts[i * 3] - c.x, y = pts[i * 3 + 1] - c.y, z = pts[i * 3 + 2] - c.z;
+      var d0 = (x * A[0].x + y * A[0].y + z * A[0].z) / (R[0] * f[0]), d1 = (x * A[1].x + y * A[1].y + z * A[1].z) / (R[1] * f[1]), d2 = (x * A[2].x + y * A[2].y + z * A[2].z) / (R[2] * f[2]);
+      /* çakışma hangi eksende en baskınsa LA o eksende daraltılır */
+      if (d0 * d0 + d1 * d1 + d2 * d2 < 1) { var q0 = d0 * d0, q1 = d1 * d1, q2 = d2 * d2; return q0 >= q1 && q0 >= q2 ? 0 : q1 >= q2 ? 1 : 2; }
+    }
+    return -1;
   }
-  /* damar: çakışmanın olduğu eksende daraltılır (LA damarın yanında yayılır, içine girmez) */
-  for (var it = 0, ax; it < 40 && (ax = hit(['art', 'ven'])) > -1; it++) { if (R[ax] * f[ax] > MIN) f[ax] *= 0.85; else { f[0] *= 0.85; f[1] *= 0.85; f[2] *= 0.85; } }
-  /* kas: yalnız fasya düzlemine dik kalınlık (B.laThin, varsayılan deriye dik z') incelir */
-  /* modelde komşu kasların yüzeyleri birbirine değer; LA aralarındaki düzlemde ≥1 mm ince bir tabaka olarak kalır */
+  /* damar yüzeyi ≤0,8 mm aralıkla örneklenir: ince LA tabakası köşeler arasından damarı kesemez */
+  var V = vesselPts();
+  for (var it = 0, k; it < 60 && (k = test(V, V.length / 3)) > -1; it++) { if (R[k] * f[k] > MIN) f[k] *= 0.85; else { f[0] *= 0.85; f[1] *= 0.85; f[2] *= 0.85; } }
+  /* kas: yalnız fasya düzlemine dik kalınlık (B.laThin, varsayılan derinlik D) 1 mm'ye kadar incelir */
   var th = S.B.laThin != null ? S.B.laThin : 2;
-  for (it = 0; it < 40 && R[th] * f[th] > 0.001 && hit(['dm', 'sm']) > -1; it++) f[th] = Math.max(0.001 / R[th], f[th] * 0.85);
+  for (it = 0; it < 40 && R[th] * f[th] > 0.001; it++) {
+    var hitM = false;
+    for (var q = 0; q < S.parts.length && !hitM; q++) { var P = S.parts[q]; if (P.kind === 'dm' || P.kind === 'sm') hitM = test(P.pos, P.n) > -1; }
+    if (!hitM) break; f[th] = Math.max(0.001 / R[th], f[th] * 0.85);
+  }
   return f;
+}
+/* LA merkezi düzlem içinde ±15 mm kaydırılarak damar ve kas dışında kalan en geniş yayılım seçilir (ör. PECS II'de lateral torasik arterin yanı) */
+function laBest(la3) {
+  var R = la3.r.map(function (v) { return v * 1.54; }), best = null;
+  [0, 5, -5, 10, -10, 15, -15].forEach(function (ds) {
+    [0, 2, -2].forEach(function (dt) {
+      var c = la3.at.clone().addScaledVector(la3.ax[0], ds / 1000).addScaledVector(la3.ax[2], dt / 1000), f = laFit(c, R, la3.ax);
+      /* iğne ucu LA'nın içinde kalmalı */
+      if (Math.abs(ds) / 1000 > 0.8 * R[0] * f[0]) return;
+      var vol = f[0] * f[1] * f[2] * (1 - Math.abs(ds) / 60);
+      if (!best || vol > best.vol + 1e-6) best = { vol: vol, f: f, c: c };
+    });
+  });
+  if (!best) best = { f: laFit(la3.at, R, la3.ax), c: la3.at };
+  la3.fit = best.f; la3.at = best.c;
+}
+function vesselPts() {
+  if (S.vesPts) return S.vesPts;
+  var out = [];
+  S.parts.forEach(function (p) {
+    if (p.kind !== 'art' && p.kind !== 'ven') return;
+    var P = p.pos, I = p.idx;
+    for (var t = 0; t < I.length; t += 3) {
+      var a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+      var e = Math.max(Math.hypot(P[a] - P[b], P[a + 1] - P[b + 1], P[a + 2] - P[b + 2]), Math.hypot(P[b] - P[c], P[b + 1] - P[c + 1], P[b + 2] - P[c + 2]), Math.hypot(P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]));
+      var n = Math.min(12, Math.max(1, Math.ceil(e / 0.0008)));
+      for (var i = 0; i <= n; i++) for (var j = 0; j <= n - i; j++) {
+        var u = i / n, v = j / n, w = 1 - u - v;
+        out.push(P[a] * w + P[b] * u + P[c] * v, P[a + 1] * w + P[b + 1] * u + P[c + 1] * v, P[a + 2] * w + P[b + 2] * u + P[c + 2] * v);
+      }
+    }
+  });
+  S.vesPts = new Float32Array(out); return S.vesPts;
 }
 function wrapText(g, s, x, y, mw) {
   var words = s.split(' '), line = '', lines = [];
@@ -1011,7 +1045,7 @@ function prepNeedle3d() {
     at = tip.clone().addScaledVector(f.L, -0.004 * side); R = [0.012, 0.018, 0.005];
   }
   var entry = f.C.clone().addScaledVector(f.L, 0.026 * side).addScaledVector(f.D, 0.002);
-  S.la3d = { tip: tip, entry: entry, len: tip.distanceTo(entry), at: at, r: R };
+  S.la3d = { tip: tip, entry: entry, len: tip.distanceTo(entry), at: at, r: R, ax: [f.L.clone(), f.E.clone(), f.D.clone()] };
   S.la3.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.L, f.E, f.D.clone().negate()));
 }
 
@@ -1127,4 +1161,4 @@ var CSS =
   '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
-export var __test = { laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
+export var __test = { laBest: laBest, laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
