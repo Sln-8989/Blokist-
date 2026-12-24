@@ -44,7 +44,7 @@ var BLOK = {
   },
   isb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [2.0,0.0,-4.0], fit: [0.0928,1.0000,0.8500] },
+    la3fix: { off: [2.0,0.0,-4.0], fit: [0.0928,0.9000,0.9000] },
     pkg: 'isb', ctx: ['omz'], laThin: 0, name: ['İnterskalen blok', 'Interscalene block'],
     title: ['Sanal prob · İnterskalen blok (sağ, C6)', 'Virtual probe · Interscalene block (right, C6)'],
     up: [-0.857, 0, 0.514], pn: [0, 1, 0], tiltFix: 0, /* prob deriye dik, oblik aksiyel */ tgt: [-38, -84, 1388], tip3: [-40, -84, 1392], la3: { at: [-41, -84, 1390], r: [7, 13, 6] },
@@ -74,7 +74,7 @@ var BLOK = {
   },
   ccb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [-2.0,-6.0,4.0], fit: [1.0000,0.5220,0.0812] },
+    la3fix: { off: [-10.0,-6.0,4.0], fit: [0.8100,0.8100,0.0812] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['Kostoklaviküler blok', 'Costoclavicular block'],
     title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
     /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
@@ -86,9 +86,29 @@ var BLOK = {
     refs: 'Li 2017 RAPM 10.1097/AAP.0000000000000566; Sala-Blanch 2016 RAPM 10.1097/AAP.0000000000000393',
     src: ['Gerçek kare: Reeves MT ve ark. Clin Pract Cases Emerg Med 2023;7(4):221, Görüntü 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Reeves MT et al. Clin Pract Cases Emerg Med 2023;7(4):221, Image 3. Needle and LA drawing are illustrative.']
   },
+  scb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [-10.0,0.0,-4.0], fit: [1.0000,0.4437,0.4437] },
+    pkg: 'ust', ctx: ['isb'], name: ['Supraklaviküler blok', 'Supraclavicular block'],
+    title: ['Sanal prob · Supraklaviküler blok (sağ, koronal oblik)', 'Virtual probe · Supraclavicular block (right, coronal oblique)'],
+    up: [0, 0.6, 0.8], pn: [0, -0.8, 0.6], tgt: [-58, -94, 1348], tip3: [-60, -96.5, 1342.6], la3: { at: [-61, -92.5, 1349], r: [12, 10, 6.5] },
+    hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","sub","trt","pmj","pmk","pmin","axv","ssa"],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:mt', anchors: [['sca', [435, 188]], ['n:mt', [285, 140]]],
+    names: { sca: ['SA', 'SA'], scv: ['SV', 'SV'], r1: ['1. kaburga', '1st rib'], clav: ['Klavikula', 'Clavicle'], sa: ['ASK', 'ASM'], sm: ['OSK', 'MSM'], pleura: ['Plevra', 'Pleura'], 'n:ut': ['ÜG', 'UT'], 'n:mt': ['OG', 'MT'], 'n:lt': ['AG', 'LT'] },
+    img: 'usg-scb.jpg', size: [702, 385], box: [0, 0, 702, 385], lab: [["n", 275, 84, "ÜG", "UT"], ["n", 285, 140, "OG", "MT"], ["n", 300, 198, "AG", "LT"], ["v", 435, 188, "SA", "SA"], ["b", 130, 215, "1. kaburga", "1st rib"], ["o", 600, 262, "Plevra", "Pleura"], ["m", 610, 150, "ASK", "ASM"], ["o", 352, 236, "Köşe cebi", "Corner pocket"], ["o", 50, 365, "Lateral", "Lateral"], ["o", 645, 365, "Medial", "Medial"]],
+    needle: [[0, 95], [286, 169]], tip: [291, 170], la: { cx: 285, cy: 170, rx: 85, ry: 13, rot: 5 },
+    /* subklavyen arter lümeni karede ölçüldü (~62 px); ikinci enjeksiyon köşe cebine, arter ile 1. kaburga arası (Tran 2011; Kang 2018) */
+    art: [[448, 192, 62]], tip2: [352, 232], la2: { cx: 345, cy: 238, rx: 42, ry: 11, rot: -18 },
+    ev: [[0, 3000, ['İğne lateralden düzlem içi, gövdeler arasına ilerler.', 'The needle advances in plane from lateral between the trunks.']],
+      [3000, 5200, ['1. Test dozu: LA gövdelerin arasında görünür.', '1. Test dose: LA appears between the trunks.']],
+      [5200, 7800, ['2. İğne köşe cebine (arter ile 1. kaburga arası) yönlendirilir.', '2. The needle is redirected to the corner pocket (between the artery and the first rib).']],
+      [7800, 11000, ['3. LA gövdeleri sarar; arter lümenine ve plevraya girmez.', '3. LA surrounds the trunks; it does not enter the artery lumen or the pleura.']]],
+    refs: 'Tran 2011 Reg Anesth Pain Med 10.1097/AAP.0b013e3182289f59; Kang 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000795',
+    src: ['Gerçek kare: Luo Q ve ark. Trials 2022;23:295, Şekil 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Luo Q et al. Trials 2022;23:295, Figure 3. Needle and LA drawing are illustrative.']
+  },
   icb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [-10.0,-6.0,4.0], fit: [0.7225,0.8500,0.0722] },
+    la3fix: { off: [-10.0,-6.0,4.0], fit: [0.7290,0.7290,0.0722] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['İnfraklaviküler blok', 'Infraclavicular block'],
     title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
     up: [0, 0, 1], upFixed: 1, skinAll: 1, pn: [0.874, 0.485, 0], tiltFix: 0, tgt: [-117, -93, 1320], tip3: [-117, -89, 1322], la3: { at: [-117, -89, 1320], r: [14, 9, 9] },
@@ -114,7 +134,7 @@ var BLOK = {
   },
   axb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [2.0,0.0,3.0], fit: [0.2316,0.5220,0.0456] },
+    la3fix: { off: [2.0,0.0,4.0], fit: [0.2542,0.1561,0.0590] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
@@ -157,7 +177,7 @@ var BLOK = {
   },
   pecs2: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [2.0,0.0,0.0], fit: [0.1028,0.7225,0.2165] },
+    la3fix: { off: [0.0,-6.0,1.0], fit: [0.1098,0.6561,0.2165] },
     sag: 1, pkg: 'gog', ctx: ['ust'], name: ['PECS II', 'PECS II'], flat: 1,
     title: ['Sanal prob · PECS II (sağ, ön aksiller hat, 4. kaburga)', 'Virtual probe · PECS II (right, anterior axillary line, 4th rib)'],
     /* prob ön aksiller hatta 3.–4. kaburga, parasagital-oblik; derin plan PMn–SA, yüzeyel plan PMj–PMn (Blanco 2012) */
@@ -177,7 +197,7 @@ var BLOK = {
   },
   tap: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [-5.0,6.0,-4.0], fit: [0.4437,0.4437,0.2165] },
+    la3fix: { off: [-2.0,6.0,-4.0], fit: [0.4305,0.4305,0.2165] },
     pkg: 'tap', ctx: ['kos'], name: ['Lateral TAP bloğu', 'Lateral TAP block'], flat: 1,
     title: ['Sanal prob · Lateral TAP bloğu (sağ, midaksiller hat, transvers)', 'Virtual probe · Lateral TAP block (right, mid-axillary line, transverse)'],
     /* prob midaksiller hatta kosta kenarı ile iliak krest arasında transvers; iğne medialden (önden) düzlem içi (Hebbard 2007; Tsai 2017) */
@@ -193,9 +213,47 @@ var BLOK = {
     refs: 'Hebbard 2007 Anaesth Intensive Care PMID 18020088; Tsai 2017 Biomed Res Int 10.1155/2017/8284363',
     src: ['Gerçek kare: Tsai HC ve ark. Biomed Res Int 2017;2017:8284363, Şekil 6b. İğne ve LA çizimi temsilîdir.', 'Real frame: Tsai HC et al. Biomed Res Int 2017;2017:8284363, Figure 6b. Needle and LA drawing are illustrative.']
   },
+  sap: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [2.0,6.0,4.0], fit: [0.2824,0.2824,0.2165] },
+    sag: 1, pkg: 'gog', name: ['Serratus anterior plan bloğu', 'Serratus anterior plane block'], flat: 1,
+    title: ['Sanal prob · Serratus anterior plan (sağ, orta aksiller hat, 5. kaburga)', 'Virtual probe · Serratus anterior plane (right, mid-axillary line, 5th rib)'],
+    /* prob orta aksiller hatta 5. kaburga üzerinde sagital (kraniyokaudal); yüzeyel plan LD–SA, derin plan SA–kaburga (Blanco 2013; Mayes 2016) */
+    up: [-1, 0, 0], pn: [0, 0, 1], tgt: [-143.9, -97.9, 1206], tip3: [-143.9, -97.9, 1206], la3: { at: [-143.9, -97.9, 1206], r: [26, 22, 3] },
+    tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'sa', anchors: [['sa', [455, 185]], ['lat', [625, 168]]],
+    names: { sa: ['SA', 'SA'], lat: ['LD', 'LD'], r4: ['4. kosta', '4th rib'], r5: ['5. kosta', '5th rib'], r6: ['6. kosta', '6th rib'], ic: ['İK', 'ICM'], tda: ['TDA', 'TDA'], 'n:ltn': ['LTS', 'LTN'], 'n:lc5': ['LK5', 'LC5'], 'n:ic5': ['İKS5', 'ICN5'] },
+    img: 'usg-sap.jpg', size: [674, 468], box: [0, 0, 674, 468], lab: [["m", 625, 168, "LD", "LD"], ["m", 455, 185, "SA", "SA"], ["b", 346, 300, "Kosta", "Rib"], ["m", 150, 280, "İK", "ICM"], ["o", 120, 385, "Plevra", "Pleura"]],
+    needle: [[340, 0], [598, 213]], tip: [605, 219], la: { cx: 585, cy: 208, rx: 95, ry: 12, rot: 19 }, art: [],
+    ev: [[0, 3000, ['İğne düzlem içi latissimus dorsiyi geçer.', 'The needle advances in plane through latissimus dorsi.']],
+      [3000, 5200, ['1. Test dozu: LA latissimus dorsi ile serratus anterior arasında görünür.', '1. Test dose: LA appears between latissimus dorsi and serratus anterior.']],
+      [5200, 7800, ['2. LA iki kas arasındaki planı ayırır.', '2. LA separates the plane between the two muscles.']],
+      [7800, 11000, ['3. LA yassı tabaka olarak kraniyal ve kaudale yayılır; kasın içine girmez.', '3. LA spreads cranially and caudally as a flat layer; it does not enter the muscle.']]],
+    refs: 'Blanco 2013 Anaesthesia 10.1111/anae.12344; Mayes 2016 Anaesthesia 10.1111/anae.13549',
+    src: ['Gerçek kare: Serra S ve ark. Eur J Trauma Emerg Surg 2024;50(6):3177–3188, Şekil 4. İğne ve LA çizimi temsilîdir.', 'Real frame: Serra S et al. Eur J Trauma Emerg Surg 2024;50(6):3177–3188, Figure 4. Needle and LA drawing are illustrative.']
+  },
+  rsb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
+    la3fix: { off: [2.0,-3.0,-4.0], fit: [0.4305,0.2247,0.1969] },
+    pkg: 'kar', name: ['Rektus kılıf bloğu', 'Rectus sheath block'], flat: 1,
+    title: ['Sanal prob · Rektus kılıf bloğu (sağ, göbek üstü, transvers)', 'Virtual probe · Rectus sheath block (right, above the umbilicus, transverse)'],
+    /* prob göbek üstünde rektusun lateral kenarına transvers; LA rektus ile arka kılıf arasına (Willschke 2006; Dolan 2009) */
+    up: [0, 0, 1], pn: [0, 1, 0], tgt: [-38.7, -186.8, 992], tip3: [-38.7, -186.8, 992], la3: { at: [-38.7, -186.8, 992], r: [30, 22, 3] },
+    tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'prs', anchors: [['ra', [190, 125]], ['prs', [335, 322]]],
+    names: { ra: ['RA', 'RA'], prs: ['Arka kılıf', 'Post. sheath'], alba: ['Linea alba', 'Linea alba'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], iea: ['EA', 'EA'], 'n:t9': ['T9', 'T9'], 'n:t10': ['T10', 'T10'] },
+    img: 'usg-rsb.jpg', size: [650, 388], box: [0, 0, 650, 388], lab: [["m", 190, 125, "RA", "RA"], ["o", 335, 322, "Arka kılıf", "Post. sheath"], ["o", 45, 366, "Lateral", "Lateral"], ["o", 605, 366, "Medial", "Medial"]],
+    needle: [[600, 80], [232, 208]], tip: [226, 211], la: { cx: 268, cy: 250, rx: 212, ry: 46, rot: 6 },
+    /* LA karedeki gerçek koyu cebe oturtuldu (x 50–480); medialde rektusun arkasındaki küçük koyu oval epigastrik damar olabilir, LA içine girmez */
+    art: [[554, 262, 14]],
+    ev: [[0, 3000, ['İğne medialden düzlem içi rektus abdominisi geçer.', 'The needle advances in plane from medial through rectus abdominis.']],
+      [3000, 5200, ['1. Test dozu: LA rektus ile arka kılıf arasında görünür.', '1. Test dose: LA appears between rectus abdominis and the posterior sheath.']],
+      [5200, 7800, ['2. LA kası arka kılıftan ayırır.', '2. LA separates the muscle from the posterior sheath.']],
+      [7800, 11000, ['3. LA kılıf içinde mekik biçiminde yayılır; kasın içine ve periton altına girmez.', '3. LA spreads in a spindle shape within the sheath; it does not enter the muscle or go beneath the peritoneum.']]],
+    refs: 'Willschke 2006 Br J Anaesth 10.1093/bja/ael143; Dolan 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e31819a3f67',
+    src: ['Gerçek kare: Ono S ve ark. Cureus 2026;18(10):e118811, Şekil 1A. Görüntü enjeksiyon sırasında alınmıştır; iğne ve LA çizimi temsilîdir.', 'Real frame: Ono S et al. Cureus 2026;18(10):e118811, Figure 1A. The image was taken during injection; needle and LA drawing are illustrative.']
+  },
   mtapa: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [15.0,6.0,0.0], fit: [0.6141,0.6141,0.2165] },
+    la3fix: { off: [15.0,6.0,0.0], fit: [0.5905,0.5905,0.2165] },
     sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1,
     title: ['Sanal prob · M-TAPA (sağ, kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin)'],
     /* prob 10. kostal kıkırdak düzeyinde kosta kenarında sagital; iğne kaudalden kraniyale, kıkırdağın alt yüzü ile TA arasına (Tulgar 2019; Baytar 2025) */
@@ -909,7 +967,13 @@ function laFit(c, R, ax, pts) {
   [[pts.b, true], [pts.m, S.B.laMusStrict !== false]].forEach(function (m) {
     for (it = 0; it < 80 && (k = test(m[0], m[0].length / 3)) > -1; it++) {
       if (R[th] * f[th] > MIN) f[th] = Math.max(MIN / R[th], f[th] * 0.85);
-      else if (m[1]) { var j = k === th ? (th + 1) % 3 : k; if (R[j] * f[j] > MIN) f[j] *= 0.85; else break; } else break;
+      else if (m[1]) {
+        /* önce çakışmanın baskın olduğu eksen; o da en incedeyse kalan düzlem içi eksen daralır */
+        /* düzlem içi iki eksen birlikte (en-boy oranı korunarak) daralır; biri en inceye inince öteki tek başına */
+        var j = k === th ? (th + 1) % 3 : k, j2 = 3 - th - j, a = R[j] * f[j] > MIN, b = R[j2] * f[j2] > MIN;
+        if (!a && !b) break;
+        if (a) f[j] *= 0.9; if (b) f[j2] *= 0.9;
+      } else break;
     }
   });
   return f;
@@ -937,7 +1001,8 @@ function laBest(la3) {
 }
 function vesselPts() { return S.vesPts || (S.vesPts = surfPts(function (k) { return k === 'art' || k === 'ven'; })); }
 /* kemik ve kas yüzeyi de aynı sıklıkla örneklenir (24 Ara 2026: infraklavikülerde LA köşeler arasından skapulaya ve pektoralis minöre giriyordu) */
-function bonePts() { return S.bonPts || (S.bonPts = surfPts(function (k) { return k === 'bone'; })); }
+/* plevra da kemik gibi engeldir: LA plevraya girmez */
+function bonePts() { return S.bonPts || (S.bonPts = surfPts(function (k) { return k === 'bone' || k === 'pl'; })); }
 function musPts() { return S.musPts || (S.musPts = surfPts(function (k) { return k === 'dm' || k === 'sm'; })); }
 function surfPts(want) {
   var out = [];
