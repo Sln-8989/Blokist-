@@ -161,6 +161,12 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 - Gerçek kare: `laIn` LA'yı kıkırdağın (koyu oval x 150–300, y 150–265) altı ile TA arasında tutar; kıkırdağa ve soldaki kemik gölgesine girmez.
 - Kaynaklar artık Tulgar 2019 + Tanaka 2022 (gerçek kare Baytar 2025, değişmedi).
 
+### M-TAPA midklaviküler hat (24 Ara 2026, Sln: "Prob çok lateral de kalıyor. Midklavikular hatta olmalı literatürden kontrol et")
+- Literatür: NCT06078475 protokolü probu "midklaviküler hattın kostokondral açıdaki kostal kıkırdakla kesiştiği yere" sagital koyar. Bilge 2022 (BMC Anesthesiol 10.1186/s12871-022-01866-4) ve Ökmen 2025 (Korean J Anesthesiol 10.4097/kja.24563) kostokondral açıda, 10. kostal kıkırdak düzeyinde sagital, derine açılı prob ve kıkırdağın alt yüzü ile TA arasına enjeksiyon tarif eder; hat adı vermezler. Hat adını açıkça veren hakemli makale bulunamadı.
+- Model sınırı: BodyParts3D'de 10. kıkırdak midklaviküler hattın (klavikula ortası, x ≈ −77,5) 26–46 mm lateralinde biter; midklaviküler hatta kosta kenarını 8. (ve 7.) kıkırdak yapar.
+- Yeni hedef `[-82.6,-188.3,1103.4]`: midklaviküler hatta, kesitte 8. kıkırdağın alt-iç yüzü (24 mm) ile TA (32 mm) arası, 28 mm derinlik; T7 interkostal sinir hemen kaudalde. Model kesitinde kıkırdak "8. KK" adıyla görünür; gerçek kare (Baytar 2025) 10. KK etiketini korur.
+- 3B LA 11,8×7,5×1 mm; damar, kemik ve kas dışında (kemik 1,17).
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|

@@ -253,14 +253,15 @@ var BLOK = {
   },
   mtapa: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [0.0,3.0,0.0], fit: [0.3487,0.3487,0.2165] },
+    la3fix: { off: [5.0,3.0,0.0], fit: [0.3487,0.3487,0.2165] },
     sag: 1, pkg: 'kos', ctx: ['tap'], name: ['M-TAPA', 'M-TAPA'], flat: 1, laShiftMax: 5,
-    title: ['Sanal prob · M-TAPA (sağ, kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin)'],
-    /* prob 9.–10. kıkırdak arasındaki çentikle bulunan 10. kostal kıkırdağın üzerinde sagital, derine açılı; iğne kaudalden kraniyale düzlem içi; LA kıkırdağın alt yüzü ile TA arasına (Tulgar 2019; Tanaka 2022).
-       24 Ara 2026 (Sln: "Mtapa prob yeri ve kemiğe yayılımı düzelt"): hedef 10 mm kaudaldeki TAP planından kıkırdağın alt-iç yüzüne alındı */
-    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-108.2, -146.4, 1047.9], tip3: [-108.2, -146.4, 1047.9], la3: { at: [-108.2, -146.4, 1047.9], r: [22, 14, 3] },
-    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'ta', anchors: [['c10', [225, 205]], ['ta', [520, 292]]],
-    names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
+    title: ['Sanal prob · M-TAPA (sağ, midklaviküler hatta kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin at the midclavicular line)'],
+    /* prob midklaviküler hatta kosta kenarında sagital, kıkırdağın alt yüzünü görecek şekilde derine açılı; iğne kaudalden kraniyale düzlem içi; LA kıkırdağın alt yüzü ile TA arasına.
+       Midklaviküler hat: NCT06078475 protokolü ("midklaviküler hattın kostokondral açıdaki kostal kıkırdakla kesiştiği yer") ve Sln (24 Ara 2026: "Prob çok lateral de kalıyor. Midklavikular hatta olmalı").
+       Modelde (BodyParts3D) 10. kıkırdak yalnız midklaviküler hattın 26–46 mm lateralinde; midklaviküler hatta kosta kenarını 8. (ve 7.) kıkırdak yapar. Hedef bu kıkırdağın alt-iç yüzü ile TA arası (Bilge 2022; Ökmen 2025). */
+    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-82.6, -188.3, 1103.4], tip3: [-82.6, -188.3, 1103.4], la3: { at: [-82.6, -188.3, 1103.4], r: [22, 14, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'ta', anchors: [['c8', [225, 205]], ['ta', [520, 292]]],
+    names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], c7: ['7. KK', '7th CC'], 'n:ic7': ['T7', 'T7'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
     img: 'usg-mtapa.jpg', size: [673, 410], box: [0, 0, 673, 410], lab: [["b", 225, 205, "10. KK", "10th CC"], ["m", 610, 172, "DO", "EO"], ["m", 560, 224, "İO", "IO"], ["m", 520, 292, "TA", "TA"], ["o", 48, 388, "Kranial", "Cranial"], ["o", 622, 388, "Kaudal", "Caudal"]],
     needle: [[620, 0], [314, 279]], tip: [311, 282], la: { cx: 340, cy: 283, rx: 105, ry: 11, rot: -3 }, art: [],
     /* LA bölmesi: kıkırdağın (koyu oval x 150–300, y 150–265) alt yüzünün derini ile TA arası; kıkırdağa ve soldaki kemik gölgesine girmez */
@@ -269,7 +270,7 @@ var BLOK = {
       [3000, 5200, ['1. Uç 10. kostal kıkırdağın alt yüzünün derininde; LA kıkırdak ile TA arasında görünür.', '1. The tip lies deep to the lower surface of the 10th costal cartilage; LA appears between cartilage and TA.']],
       [5200, 7800, ['2. LA TA\'yı kıkırdağın iç yüzünden ayırır.', '2. LA separates TA from the inner surface of the cartilage.']],
       [7800, 11000, ['3. LA kosta kenarı boyunca yayılır; TA\'nın derinine (peritona) geçmez.', '3. LA spreads along the costal margin; it does not pass deep to TA (peritoneum).']]],
-    refs: 'Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Tanaka 2022 BMC Anesthesiol 10.1186/s12871-022-01652-2',
+    refs: 'Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Bilge 2022 BMC Anesthesiol 10.1186/s12871-022-01866-4; Ökmen 2025 Korean J Anesthesiol 10.4097/kja.24563; NCT06078475 (midklaviküler hat)',
     src: ['Gerçek kare: Baytar Ç ve ark. Obes Surg 2025;35(7):2461–2470, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Baytar Ç et al. Obes Surg 2025;35(7):2461–2470, Figure 1. Needle and LA drawing are illustrative.']
   }
 };
