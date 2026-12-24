@@ -306,7 +306,7 @@ var BLOK = {
   acb: {
     pkg: 'acb', name: ['Adduktor kanal bloğu', 'Adductor canal block'],
     title: ['Sanal prob · Adduktor kanal bloğu (sağ uyluk, femoral üçgen apeksinin distali, enine)', 'Virtual probe · Adductor canal block (right thigh, distal to the femoral triangle apex, transverse)'],
-    /* prob uyluğun distal yarısında, sartorius FA'yı tamamen örttüğü düzeyde enine; safen sinir FA'nın hemen anterolateralinde, sartoriusun altında; iğne anterolateralden (Manickam 2009; Jæger 2013) */
+    /* prob uyluğun distal yarısında, femoral üçgen apeksinin ~4 cm distalinde, adduktor hiatusa doğru (modelde diz ekleminin ~15 cm proksimali; Manickam 2009'da 12,7 ± 2,2 cm; daha distalde modelin vastus medialis yüzeyi arteri ve siniri içine alıyor), sartorius FA'yı tamamen örttüğü düzeyde enine; safen sinir FA'nın hemen anterolateralinde, sartoriusun altında; iğne anterolateralden (Manickam 2009; Jæger 2013) */
     up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-50, -119, 530], tip3: [-51, -120, 530], la3: { at: [-50, -119, 530], r: [3.5, 18, 3] }, la3fix: { off: [0, -6, 2], fit: [0.7225, 0.2725, 1.0] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sn', anchors: [['srt', [170, 320]], ['fa', [178, 425]]],
     names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
@@ -325,17 +325,21 @@ var BLOK = {
     pkg: 'diz', name: ['Popliteal siyatik blok', 'Popliteal sciatic block'],
     title: ['Sanal prob · Popliteal siyatik blok (sağ, bifurkasyon düzeyi, enine)', 'Virtual probe · Popliteal sciatic block (right, bifurcation level, transverse)'],
     /* prob popliteal kırışığın 5–10 cm üstünde enine; iğne lateralden biseps femoris içinden; uç ortak paranöral kılıfın içinde bifurkasyonda (Perlas 2013; Karmakar 2021) */
-    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-75, -55, 480], tip3: [-78.5, -55, 480], la3: { at: [-75, -55, 480], r: [8, 18, 6] }, la3fix: { off: [5, 6, -4], fit: [0.81, 0.81, 0.1082] },
-    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sci', anchors: [['bfl', [566, 90]], ['st', [110, 190]]],
+    /* modelde siyatik sinir yolu biseps femoris içinden geçiyordu; bu blokta BF ile SM arasındaki yağ aralığına (4,8 mm medial, 3,2 mm derin) kaydırıldı, dallar dize doğru eski yoluna döner */
+    nerves: [['sci', 2.6, [[-66.2, -51.2, 610.0], [-67.2, -53.2, 560.0], [-69.2, -56.2, 520.0], [-70.2, -58.2, 480.0]]], ['tib', 2.0, [[-70.2, -58.2, 480.0], [-73.2, -57.6, 450], [-77.1, -52.9, 415.0], [-78.1, -47.3, 385.0], [-77.0, -42.6, 350.0], [-76.0, -44.0, 310.0]]], ['cpn', 1.6, [[-70.2, -58.2, 480.0], [-80.2, -55.6, 455.0], [-92.1, -51.9, 425.0], [-101.1, -50.3, 395.0], [-110.0, -53.6, 368.0], [-116.0, -61.0, 345.0]]]],
+    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-70.2, -58.2, 480], tip3: [-73, -58.2, 480], la3: { at: [-70.2, -58.2, 480], r: [6, 16, 5] }, la3fix: { off: [-2, 3, 4], fit: [0.4783, 0.4783, 0.1299] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sci', anchors: [['n:cpn', [300, 432]], ['n:tib', [560, 448]]],
     names: { bfl: ['BF', 'BF'], bfs: ['BF', 'BF'], st: ['ST', 'ST'], smb: ['SM', 'SM'], fem: ['Femur', 'Femur'], pa: ['PA', 'PA'], pv: ['PV', 'PV'], gm: ['GM', 'GM'], gl: ['GL', 'GL'], 'n:sci': ['Siyatik', 'Sciatic'], 'n:tib': ['Tibial s.', 'Tibial n.'], 'n:cpn': ['OPS', 'CPN'] },
-    img: 'usg-pop.jpg', size: [708, 532], box: [0, 0, 708, 532], lab: [["n", 352, 140, "Siyatik", "Sciatic"], ["m", 566, 90, "BF", "BF"], ["m", 110, 190, "ST/SM", "ST/SM"], ["o", 60, 505, "Medial", "Medial"], ["o", 648, 505, "Lateral", "Lateral"]],
-    needle: [[706, 110], [418, 148]], tip: [414, 150], la: { cx: 356, cy: 145, rx: 70, ry: 48, rot: 0 }, art: [],
+    img: 'usg-pop2.jpg', size: [892, 756], box: [0, 0, 892, 756], lab: [["n", 300, 432, "OPS", "CPN"], ["n", 560, 448, "TS", "TN"], ["v", 665, 590, "PA", "PA"], ["o", 60, 30, "Lateral", "Lateral"], ["o", 830, 30, "Medial", "Medial"]],
+    needle: [[0, 330], [250, 420]], tip: [256, 424], la: { cx: 415, cy: 428, rx: 172, ry: 100, rot: 0 },
+    /* PA lümeni (~68 px) ve nerve medialindeki koyu alan (olası PV, ~40 px) dışlanır */
+    art: [[665, 590, 68], [690, 372, 40]],
     ev: [[0, 3000, ['İğne lateralden düzlem içi, biseps femoris içinden ilerler.', 'The needle advances in plane from lateral, through biceps femoris.']],
       [3000, 5200, ['1. Test dozu: LA ortak paranöral kılıfın içinde, sinirin lateral kenarında görünür.', '1. Test dose: LA appears inside the common paraneural sheath at the lateral edge of the nerve.']],
       [5200, 7800, ['2. LA kılıf içinde tibial ve ortak peroneal siniri ayırır.', '2. LA separates the tibial and common peroneal nerves inside the sheath.']],
       [7800, 11000, ['3. LA iki siniri birlikte sarar; kaslara ve damarlara girmez.', '3. LA surrounds both nerves; it does not enter the muscles or vessels.']]],
     refs: 'Perlas 2013 Reg Anesth Pain Med 10.1097/AAP.0b013e31828db12f; Karmakar 2021 Reg Anesth Pain Med 10.1136/rapm-2020-101709',
-    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 11A. İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 11A. Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Pascarella G ve ark. J Clin Med 2025;14(17):6301, Şekil 2 (CC BY 4.0); USG paneli kırpıldı, yazar etiketleri silindi. İğne ve LA çizimi temsilîdir.', 'Real frame: Pascarella G et al. J Clin Med 2025;14(17):6301, Figure 2 (CC BY 4.0); ultrasound panel cropped and author labels removed. Needle and LA drawing are illustrative.']
   },
   fib: {
     pkg: 'ing', ctx: ['pel', 'acb'], name: ['Fasya iliaka bloğu (infrainguinal)', 'Fascia iliaca block (infrainguinal)'],
