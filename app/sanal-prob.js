@@ -760,14 +760,15 @@ var BLOK = {
     up: [1, 0, 0], pn: [0, 1, 0], tgt: [-61, -52, 36], tip3: [-61, -50, 36], la3: { at: [-61, -52, 36], r: [8, 10, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:tn', anchors: [['tib', [150, 130]], ['pta', [494, 112]]],
     names: { tib: ['Tibia', 'Tibia'], fib: ['Fibula', 'Fibula'], pta: ['A', 'A'], ptv: ['V', 'V'], tp: ['TP', 'TP'], fdl: ['FDL', 'FDL'], fhl: ['FHL', 'FHL'], ach: ['Aşil', 'Achilles'], gsv: ['BSV', 'GSV'], 'n:tn': ['TS', 'TN'], 'n:sn': ['SS', 'SN'] },
-    img: 'usg-ankle.jpg', size: [678,440], box: [0,0,678,440], lab: [["b", 150, 130, "Tibia", "Tibia"], ["v", 494, 112, "A", "A"], ["v", 456, 122, "V", "V"], ["v", 534, 128, "V", "V"], ["n", 418, 168, "TS", "TN"], ["o", 48, 420, "Anterior", "Anterior"], ["o", 624, 420, "Posterior", "Posterior"]],
-    needle: [[674,96],[458,181]], tip: [453,182], la: { cx: 450, cy: 180, rx: 58, ry: 22, rot: -8 }, /* posterior tibial arter ve iki ven dışlanır */ art: [[494,112,14],[456,122,11],[534,128,11]],
+    img: 'usg-ankle-sp.jpg', size: [678,440], box: [0,0,678,440], lab: [["b", 150, 130, "Tibia", "Tibia"], ["v", 494, 112, "A", "A"], ["v", 456, 122, "V", "V"], ["v", 534, 128, "V", "V"], ["n", 418, 168, "TS", "TN"], ["o", 48, 420, "Anterior", "Anterior"], ["o", 624, 420, "Posterior", "Posterior"]],
+    /* Sln 25 Ara 2026: "usgde iğne damarlar içinden geçiyor": iğne damarların derininden geçer (BlokNavi ipucu: damarların altında kal); uç sinirin arka-derin kenarında */
+    needle: [[678,200],[457,185]], tip: [452,184], la: { cx: 450, cy: 180, rx: 58, ry: 22, rot: -8 }, /* posterior tibial arter ve iki ven dışlanır */ art: [[494,112,14],[456,122,11],[534,128,11],[522,142,20]],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, arterin arkasından.', 'The needle advances posterior to anterior in plane, behind the artery.']],
       [3000, 5200, ['1. Test dozu: LA sinirin arka kenarında görünür.', '1. Test dose: LA appears at the posterior edge of the nerve.']],
       [5200, 7800, ['2. LA siniri damarlardan ayırır.', '2. LA separates the nerve from the vessels.']],
       [7800, 11000, ['3. LA siniri sarar; arter ve ven lümenine girmez.', '3. LA surrounds the nerve; it stays out of the artery and vein lumens.']]],
     refs: 'Redborg 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e3181a343a2; Benimeli-Fenollar 2025 Clin Pract 10.3390/clinpract15120227',
-    src: ['Gerçek kare: Iborra Á ve ark. Front Neurol 2023;14:1135379, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Iborra Á et al. Front Neurol 2023;14:1135379, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Iborra Á ve ark. Front Neurol 2023;14:1135379, Şekil 1 (CC BY 4.0); görüntüdeki iğne damarların yanından geçtiği için silindi. İğne ve LA çizimi temsilîdir.', 'Real frame: Iborra Á et al. Front Neurol 2023;14:1135379, Figure 1 (CC BY 4.0); the needle in the image was removed because it ran next to the vessels. Needle and LA drawing are illustrative.']
   }
 };
 
@@ -1061,7 +1062,7 @@ function build(J, buf, img) {
   scene.updateMatrixWorld(true);
   var tgB = new THREE.Vector3(U.x, U.y, skinH(U.x, U.y) - 0.01), tW = tgB.clone().applyMatrix4(M.matrixWorld);
   /* ilk bakış önden (anatomik pozisyon), hafif yukarıdan; hedef ekranın ortasında */
-  S.orb = { th: 0, ph: 1.35, r: 0.46, tg: tgB }; S.pos = 'anat';
+  S.orb = { th: anatTh(), ph: 1.35, r: 0.46, tg: tgB }; S.pos = 'anat';
   S.tgW = tW;
 
   /* ultrason kanvası ve desenleri */
@@ -1661,11 +1662,19 @@ function bindUI() {
   };
   window.addEventListener('keydown', S.onkey);
 }
+/* anatomik görünüşte kamera önden bakar; deri yüzeyi yana (medial/lateral) bakan bloklarda (ayak bileği, diz medial, lomber pleksus)
+   önden bakışta deri kenardan görülür ve parmakla prob kaydırılamaz. Bu bloklarda kamera, hasta yine dik (anatomik pozisyon) dururken
+   o yana döner (Sln 25 Ara 2026: "Ayak bileği probu hareket etmiyor"). Arka yüzdeki bloklar önden açılır; "Ekranı döndür" arkayı gösterir. */
+function anatTh() {
+  if (!S || !S.M) return 0;
+  var mw = S.M.matrixWorld, d = new THREE.Vector3(0, 0, 1).applyMatrix4(mw).sub(new THREE.Vector3().applyMatrix4(mw)).normalize();
+  return Math.abs(d.x) > 0.7 ? Math.atan2(d.x, d.z) : 0;
+}
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function setPos(m) {
   S.pos = m; S.sup.rotation.x = m === 'blok' ? -Math.PI / 2 : 0; S.scene.updateMatrixWorld(true);
   S.flipTo = null; var fb = S.root && S.root.querySelector('.b-flip'); if (fb) { fb.setAttribute('aria-pressed', 'false'); fb.textContent = '⟲ ' + w('Ekranı döndür: arkadan göster', 'Turn view: show from behind'); }
-  if (m === 'anat') { S.orb.th = 0; S.orb.ph = 1.35; return; }
+  if (m === 'anat') { S.orb.th = anatTh(); S.orb.ph = 1.35; return; }
   var mw = S.M.matrixWorld, dW = new THREE.Vector3(0.35, -0.55, 1).applyMatrix4(mw).sub(new THREE.Vector3().applyMatrix4(mw)).normalize();
   S.orb.th = Math.atan2(dW.x, dW.z); S.orb.ph = clamp(Math.acos(clamp(dW.y, -1, 1)), 0.15, 1.45); S.dirty = true;
 }
