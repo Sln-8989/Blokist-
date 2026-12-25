@@ -324,3 +324,19 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - **RIFPB:** Sln: "RFIPB hilal şeklinde yayılacak". LA 7. kıkırdağın kubbesini saran hilal: rektusun derin yüzü ile kıkırdağın ön yüzü arasında, uçlara doğru incelir (laIn hilal poligonu).
 - **ITP:** Sln: "ITP yayılımı yay şeklinde daha kavisli olacak", "ITP açılımını kaynaklardan kontrol et". Kaynaklar: Costache 2017 (10.1111/anae.14004), Cho 2022 mikro-BT (10.1016/j.jclinane.2022.110646), Pangthipampai 2025 MRI (10.1016/j.jclinane.2024.111718). LA SKTL'nin arkasındaki (retro-SKTL) boşlukta toplanır; parasagital görüntüde iki TÇ arasında SKTL'yi öne iten, ortada en derin, TÇ uçlarına doğru incelen bir yay çizer. Oradan kostotransvers foramen ve kostotransvers boşluk yoluyla paravertebral, interkostal ve epidural alana geçer. Çizimde LA plevraya ve TÇ kemiğine girmez. İğne ucu yayın orta-kraniyal kısmında.
 - **ITP iğne:** Sln: "ITP de iğneyi çek geri kılıfın içinde duracak şekilde", sonra iki kez "Biraz daha geri al". İğne ucu üç kez geri çekildi; uç yayın kraniyal ucunun üstünde, ESK ile yay arasında, LA ucun altında küçük bir birikimle yaya bağlanır; uç retro-SKTL yayının içinde durur, SKTL'ye ve plevraya ilerlemez. Yay ortada biraz kalınlaştırıldı ki uç LA'nın içinde kalsın.
+
+## Grup 9: alt ekstremite blokları (25 Ara 2026)
+Sln grup 8'i onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 9 = subgluteal siyatik, lomber pleksus (Shamrock), safen, superomedial genikülar, ayak bileği (tibial sinir). Kareler BlokNavi usg-gercek.js'teki doğrulanmış CC BY karelerdir.
+
+| Blok | Paket | Prob | İğne yönü | Hedef | Kaynaklar |
+|---|---|---|---|---|---|
+| sci | glt | BT–İT arası enine, yüzüstü | lateralden mediale | siyatiğin lateral kenarı, subgluteal boşluk | Karmakar 2007 (10.1093/bja/ael364); Danisan 2022 (10.1016/j.jvir.2021.10.018) |
+| lpb | kar | iliak krest üstü, konveks, yan yatış | arkadan öne (ES, QL içinden) | psoasın arka kısmı, TÇ önü | Strid 2017 (10.1093/bja/aew464); Sauter 2015 (10.1097/EJA.0000000000000265) |
+| saphen | acb | uyluk ortası medial, enine | lateralden (VM üzerinden) | sartorius altı, FA lateralinde safen sinir | Krombach 2007 (10.1016/j.rapm.2007.04.006); Manickam 2009 (10.1097/aap.0b013e3181bfbf84) |
+| gnb | diz | diz medialinde femura paralel (sag) | proksimalden distale | femur gövde–kondil geçişinde kemik yüzeyi, GA yanı | Kim 2019 Pain Physician (PMID 30921977); Kolakkanni 2023 (10.1186/s12891-023-06761-8) |
+| ankle | aya | medial malleol üstü, enine | arkadan öne | tibial sinir, posterior tibial arterin arkası | Redborg 2009 (10.1097/AAP.0b013e3181a343a2); Benimeli-Fenollar 2025 (10.3390/clinpract15120227) |
+
+- **Genikülar:** Karedeki gerçek iğne kemiğe varmadan bitiyordu; çizimde iğne aynı doğrultuda kemik yüzeyine, GA'nın hemen proksimaline uzatıldı. LA kemik yüzeyinde VM altında ince bant (laIn), kemiğe ve GA lümenine girmez.
+- **Ayak bileği:** LA tibial siniri sarar; posterior tibial arter ve iki ven art dairesiyle dışlanır.
+- **Safen:** FA lümeni (koyu atımlı alan) art dairesiyle dışlanır. Uyluk ortası düzeyi (z 600), adduktor kanal bloğundan (z 550) biraz proksimal.
+- **3B:** Beş bloğun 3B LA'sı damar/kemik/kas dışında (t23 OK), iğne giriş yönleri doğru (nd.mjs). Lomber pleksusta model pleksus siniri içermez; hedef psoasın arka kısmıdır.
