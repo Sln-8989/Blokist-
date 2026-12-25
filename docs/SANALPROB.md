@@ -279,3 +279,15 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - 3B iğnenin giriş yönü vücut koordinatlarında denetlendi (nd.mjs): QL3 arkadan, ilioinguinal medialden, suprainguinal FİB kaudalden, PENG lateralden girer.
 - QL3 karesinde LA, QL'nin alt (ön) kenarındaki QL–psoas planına alındı (`laIn`); QL kasının içine taşmaz.
 - Denetimler: t24 29/29, t13 hatasız, lint 0 hata.
+
+### Grup 7 düzeltmeleri (25 Ara 2026)
+- Sln: "QL1 hilal şeklinde / QL3 TA ve QL altına yayılan koltuk değneği şeklinde / TFPB iğneyi geri çek kılıf içinde iğne kalsın / SFIPB başka bir usg karesi bul".
+- **QL1:** LA, QL'nin anterolateral kenarını saran hilal (laIn hilal çokgeni).
+- **QL3:** LA, QL ile psoas arasından başlayıp TA ve QL'nin altına uzanan koltuk değneği biçimi.
+- **TFPB:** iğne geri çekildi; uç TA'nın derin fasyasının (kılıfın) içinde kalır, LA onun derininde.
+- **SFİB:** yeni kare Lim JY, Chan CH. Cureus 2024;16(7):e65732, Şekil 1 (CC BY 4.0, 81 yaş). Papyon işareti (sartorius kaudalde, iç oblik kraniyalde), DSİA, iliakus ve ilium net; kaudal solda, model kesitiyle aynı yön. İğne kaudalden, uç fasya iliakanın altında; LA fasya iliaka ile iliakus arasında kraniyale ince şerit, DSİA'ya girmez. Desai 2023 karesi kaldırıldı.
+
+## Uygulama ipuçları (25 Ara 2026)
+- Sln: "Uygulama İpuçları da tüm bu Sanalprob md dosyasındaki prob animasyonu altında yer alsın".
+- Kural: her sanal prob bloğunda, USG animasyon panelinin altında katlanabilir "Uygulama ipuçları" listesi gösterilir. Liste BlokNavi'deki gerçek USG kartının İpuçları ile aynı kaynaktır (`usg-gercek.js` → `window.BNUSG.tips(key)`), ayrı kopya tutulmaz. Altında her blok için ortak güvenlik notu (TIPS_ALL) yer alır.
+- Yeni blok eklenirken `usg-gercek.js` TIPS içinde o bloğun ipuçları da olmalı; yoksa bölüm görünmez.
