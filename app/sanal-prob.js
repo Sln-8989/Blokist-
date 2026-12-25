@@ -761,8 +761,8 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:tn', anchors: [['tib', [150, 130]], ['pta', [494, 112]]],
     names: { tib: ['Tibia', 'Tibia'], fib: ['Fibula', 'Fibula'], pta: ['A', 'A'], ptv: ['V', 'V'], tp: ['TP', 'TP'], fdl: ['FDL', 'FDL'], fhl: ['FHL', 'FHL'], ach: ['Aşil', 'Achilles'], gsv: ['BSV', 'GSV'], 'n:tn': ['TS', 'TN'], 'n:sn': ['SS', 'SN'] },
     img: 'usg-ankle-sp.jpg', size: [678,440], box: [0,0,678,440], lab: [["b", 150, 130, "Tibia", "Tibia"], ["v", 494, 112, "A", "A"], ["v", 456, 122, "V", "V"], ["v", 534, 128, "V", "V"], ["n", 418, 168, "TS", "TN"], ["o", 48, 420, "Anterior", "Anterior"], ["o", 624, 420, "Posterior", "Posterior"]],
-    /* Sln 25 Ara 2026: "usgde iğne damarlar içinden geçiyor": iğne damarların derininden geçer (BlokNavi ipucu: damarların altında kal); uç sinirin arka-derin kenarında */
-    needle: [[678,200],[457,185]], tip: [452,184], la: { cx: 450, cy: 180, rx: 58, ry: 22, rot: -8 }, /* posterior tibial arter ve iki ven dışlanır */ art: [[494,112,14],[456,122,11],[534,128,11],[522,142,20]],
+    /* Sln 25 Ara 2026: "usgde iğne damarlar içinden geçiyor": iğne damarların derininden geçer (BlokNavi ipucu: damarların altında kal); uç sinirin arka-derin kenarında; Sln 21:21 "İğneyi biraz geri çek sinire giriyor": uç sinirin dışında, arka kenarına ~1 cm mesafede, LA sinire doğru yayılır */
+    needle: [[678,200],[481,187]], tip: [476,186], la: { cx: 450, cy: 180, rx: 58, ry: 22, rot: -8 }, /* posterior tibial arter ve iki ven dışlanır */ art: [[494,112,14],[456,122,11],[534,128,11],[522,142,20]],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, arterin arkasından.', 'The needle advances posterior to anterior in plane, behind the artery.']],
       [3000, 5200, ['1. Test dozu: LA sinirin arka kenarında görünür.', '1. Test dose: LA appears at the posterior edge of the nerve.']],
       [5200, 7800, ['2. LA siniri damarlardan ayırır.', '2. LA separates the nerve from the vessels.']],
