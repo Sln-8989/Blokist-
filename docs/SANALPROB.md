@@ -291,3 +291,10 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - Sln: "Uygulama İpuçları da tüm bu Sanalprob md dosyasındaki prob animasyonu altında yer alsın".
 - Kural: her sanal prob bloğunda, USG animasyon panelinin altında katlanabilir "Uygulama ipuçları" listesi gösterilir. Liste BlokNavi'deki gerçek USG kartının İpuçları ile aynı kaynaktır (`usg-gercek.js` → `window.BNUSG.tips(key)`), ayrı kopya tutulmaz. Altında her blok için ortak güvenlik notu (TIPS_ALL) yer alır.
 - Yeni blok eklenirken `usg-gercek.js` TIPS içinde o bloğun ipuçları da olmalı; yoksa bölüm görünmez.
+
+### Sln düzeltmeleri, ikinci tur (25 Ara 2026)
+- Sln: "QL3 blokta probu konveks prob göster ve iğne TA ile QL kas arasına gelsin. SFIPB ta iğne fascia iliacaya doğru gelsin. İpuçları md dosyasında da sekme şeklinde olsun. Basılınca açılsın."
+- **Konveks prob (3B):** `cvx: 1` olan blokta 3B prob da konveks çizilir: kavisli 5 cm yüz, yelpaze ışın. Bugün PENG, QL1, QL2 ve QL3'te geçerli. Lineer bloklarda düz prob kalır.
+- **QL3:** iğne ucu TA ile QL kasının birleştiği yerde (kare ve 3B); LA buradan koltuk değneği biçiminde TA ve QL'nin altına yayılır. 3B LA yeniden yerleştirildi (laBest, damar/kemik/kas dışı).
+- **SFİB:** iğne kaudalden sığ açıyla doğrudan fasya iliakaya yönelir; uç fasyanın hemen altında.
+- **İpuçları sekmesi:** "Uygulama ipuçları" animasyonun altında kapalı bir sekmedir; basınca açılır, yeniden basınca kapanır (ok işareti döner). Bütün bloklarda böyledir.
