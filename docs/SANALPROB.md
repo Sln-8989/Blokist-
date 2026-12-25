@@ -204,6 +204,22 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 - Fasya iliaka: kare ve kompartman sınırı (laIn) femoral sinir bloğundan; LA arterin lateralinde, fasyanın altında.
 - t24 19/19 OK; t13 hatasız; lint 0 hata.
 
+## Grup 6 – ESP, paravertebral, EOI, PENG, QL2 (25 Ara 2026, önizlemede)
+Sln: "Diğer bloklara geçelim", "Sanalprob md dosyası kurallarına göre oluştur"; aksiller kol açısı: "En son kol açısına bakacağız". Kaynaklar PubMed'de doğrulandı.
+
+| Blok | Prob / iğne | LA | Kaynaklar |
+|---|---|---|---|
+| esp | yüzüstü; lineer, orta hattın ~3 cm lateralinde parasagital, T5 TÇ ucu; iğne kranialden kaudale | ESK ile TÇ arası, kraniokaudal; kasa ve plevraya girmez | Forero 2016 10.1097/AAP.0000000000000451; Ivanusic 2018 10.1097/AAP.0000000000000789 |
+| pvb | T5–T6 transvers, TÇ ucu ve plevra birlikte; iğne lateralden mediale | TÇ lateralinde boşluğun tepesi, plevrayı iter; plevraya girmez | Karmakar 2001 10.1097/00000542-200109000-00033; Krediet 2015 10.1097/ALN.0000000000000747 |
+| eoi | sırtüstü; 6. kaburga üzerinde, ön aksiller–midklaviküler hat arası parasagital oblik; iğne düzlem içi (karede kaudalden) | DO derininde, kaburga/İKK üstünde | Elsharkawy 2021 Pain Med 10.1093/pm/pnab296; Turunç 2024 Obes Surg 10.1007/s11695-024-07454-4 |
+| peng | sırtüstü; konveks, AİİS hizasında pubik ramusa paralel (pn 0,7/0,7); iğne lateralden mediale | psoas tendonu ile İPE periostu arası; FA'ya girmez | Girón-Arango 2018 10.1097/AAP.0000000000000847; Short 2018 10.1097/AAP.0000000000000701 |
+| ql2 | lateral dekübitus; konveks, posterior aksiller hatta transvers; iğne düzlem içi | QL arka yüzü, torakolomber fasya; kasa girmez | Blanco 2015 10.1097/EJA.0000000000000299; Elsharkawy 2019 10.1097/ALN.0000000000002524 |
+
+- Kareler: esp yeni kare usg-esp2.jpg (De Haan 2019 Cureus Şekil 1, T4 parasagital, CC BY; etiketler silindi; eski pediatrik lomber kare bırakıldı). pvb Reeves 2025, eoi Petiz 2023, peng Desai 2023, ql2 Kukreja 2019 (usg-gercek.js'deki temizlenmiş kareler).
+- Motor: `cvx: 1` olan blokta (peng, ql2) kesit yelpaze biçiminde kırpılır (konveks prob).
+- 3B LA: 24/24 blokta damar, kemik ve kas değerleri ≥1 (t24).
+- PENG'de model hedefi psoas altında, kalça kemiği yüzeyinde (prob ekseninde kemik 30,8 mm, hedef 29,5 mm).
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
@@ -216,7 +232,8 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 | pecs1, pecs2, tap, mtapa | Önizlemede (grup 2) | gerçek karesi doğrulanmış |
 | scb, sap, rsb | Önizlemede (grup 3) | gerçek karesi ve kaynakları doğrulandı |
 | lfcn, ftb, ipack | Önizlemede (grup 4), Sln: "Sorun yok" (24 Ara) | gerçek karesi ve kaynakları doğrulandı |
-| acb, pop, fib | Önizlemede (grup 5) | gerçek karesi ve kaynakları doğrulandı |
+| acb, pop, fib | Önizlemede (grup 5); acb Sln "Doğru görünüyor" (25 Ara) | gerçek karesi ve kaynakları doğrulandı |
+| esp, pvb, eoi, peng, ql2 | Önizlemede (grup 6) | gerçek karesi ve kaynakları doğrulandı |
 | diğerleri | Bekliyor | önce gerçek kare doğrulanmalı |
 
 ## Yeni blok ekleme adımları

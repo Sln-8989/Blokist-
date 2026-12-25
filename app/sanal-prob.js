@@ -381,6 +381,96 @@ var BLOK = {
       [7800, 11000, ['3. LA kosta kenarı boyunca yayılır; TA\'nın derinine (peritona) geçmez.', '3. LA spreads along the costal margin; it does not pass deep to TA (peritoneum).']]],
     refs: 'Tulgar 2019 J Clin Anesth 10.1016/j.jclinane.2019.01.003; Bilge 2022 BMC Anesthesiol 10.1186/s12871-022-01866-4; Ökmen 2025 Korean J Anesthesiol 10.4097/kja.24563; NCT06078475 (midklaviküler hat)',
     src: ['Gerçek kare: Baytar Ç ve ark. Obes Surg 2025;35(7):2461–2470, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Baytar Ç et al. Obes Surg 2025;35(7):2461–2470, Figure 1. Needle and LA drawing are illustrative.']
+  },
+  esp: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [5.0,6.0,4.0], fit: [0.4305,0.4305,0.2165] },
+    sag: 1, pkg: 'esp', ctx: ['pvb'], name: ['Erektör spina plan bloğu', 'Erector spinae plane block'],
+    title: ['Sanal prob · ESP bloğu (sağ, T5, parasagital)', 'Virtual probe · ESP block (right, T5, parasagittal)'],
+    /* hasta yüzüstü; lineer prob orta hattın ~3 cm lateralinde parasagital, T5 transvers çıkıntı (TÇ) ucu; iğne kranialden kaudale düzlem içi, trapez–RMj–ESK'yi geçip TÇ'nin arka yüzüne; LA ESK ile TÇ arasında kraniokaudal (Forero 2016; Ivanusic 2018) */
+    up: [0, 0, -1], pn: [1, 0, 0], tgt: [-35.5, -16, 1279], tip3: [-35.5, -16, 1281], la3: { at: [-35.5, -16, 1279], r: [20, 8, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 55, nerve: 'lng', anchors: [['t5', [545, 470]], ['trp', [402, 206]]],
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6', 'T6'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r5: ['5. kaburga', '5th rib'], r6: ['6. kaburga', '6th rib'], pleura: ['Plevra', 'Pleura'], 'n:dFJ3169': ['Dorsal dal', 'Dorsal ramus'], 'n:vFJ3169': ['İnterkostal sinir', 'Intercostal nerve'] },
+    img: 'usg-esp2.jpg', size: [907, 777], box: [0, 0, 907, 777], lab: [["m", 402, 206, "Trapez", "Trapezius"], ["m", 483, 305, "RMj", "RMj"], ["m", 600, 362, "ESK", "ESM"], ["b", 545, 520, "TÇ", "TP"], ["o", 748, 632, "Plevra", "Pleura"], ["o", 60, 752, "Kranial", "Cranial"], ["o", 840, 752, "Kaudal", "Caudal"]],
+    needle: [[0, 150], [524, 426]], tip: [530, 430], la: { cx: 575, cy: 424, rx: 110, ry: 11, rot: -7 }, art: [],
+    ev: [[0, 3000, ['İğne kranialden kaudale düzlem içi; trapez, RMj ve ESK\'yi geçer.', 'The needle advances in plane from cranial to caudal through trapezius, RMj and ESM.']],
+      [3000, 5200, ['1. Uç TÇ\'nin arka yüzünde, ESK\'nin derininde; LA burada görünür.', '1. The tip rests on the back of the TP, deep to ESM; LA appears here.']],
+      [5200, 7800, ['2. LA ESK\'yi TÇ\'den kaldırır.', '2. LA lifts ESM off the TP.']],
+      [7800, 11000, ['3. LA kraniokaudal yayılır; kasa ve plevraya girmez.', '3. LA spreads craniocaudally; it does not enter the muscle or the pleura.']]],
+    refs: 'Forero 2016 Reg Anesth Pain Med 10.1097/AAP.0000000000000451; Ivanusic 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000789',
+    src: ['Gerçek kare: De Haan JB ve ark. Cureus 2019;11(11):e6237, Şekil 1 (T4 parasagital; yazarların etiketleri kaldırıldı). İğne ve LA çizimi temsilîdir.', 'Real frame: De Haan JB et al. Cureus 2019;11(11):e6237, Figure 1 (T4 parasagittal; authors\' labels removed). Needle and LA drawing are illustrative.']
+  },
+  pvb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [0.0,-6.0,-4.0], fit: [0.4783,0.4783,0.1623] },
+    pkg: 'pvb', ctx: ['esp'], name: ['Torasik paravertebral blok', 'Thoracic paravertebral block'],
+    title: ['Sanal prob · Torasik paravertebral blok (sağ, T5–T6, transvers)', 'Virtual probe · Thoracic paravertebral block (right, T5–T6, transverse)'],
+    /* hasta yüzüstü/oturur; lineer prob T5–T6 aralığında transvers (interkostal aralığa paralel), TÇ ucu ve plevra birlikte; iğne lateralden mediale düzlem içi, superior kostotransvers bağın altından boşluğun tepesine; LA plevrayı aşağı iter (Karmakar 2001; Krediet 2015) */
+    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-39, -31, 1276], tip3: [-41, -30.5, 1276], la3: { at: [-39, -31, 1276], r: [10, 8, 4] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'pleura', anchors: [['t5', [165, 345]], ['pleura', [440, 330]]],
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r5: ['5. kaburga', '5th rib'], r6: ['6. kaburga', '6th rib'], pleura: ['Plevra', 'Pleura'], 'n:vFJ3169': ['Spinal sinir (ventral)', 'Spinal nerve (ventral)'], 'n:dFJ3169': ['Dorsal dal', 'Dorsal ramus'] },
+    img: 'usg-pvb.jpg', size: [706, 482], box: [0, 0, 706, 482], lab: [["m", 320, 152, "Trapez", "Trapezius"], ["m", 350, 208, "RMj", "RMj"], ["m", 60, 262, "ESK", "ESM"], ["b", 165, 345, "TÇ", "TP"], ["o", 440, 312, "Plevra", "Pleura"], ["o", 45, 460, "Medial", "Medial"], ["o", 600, 460, "Lateral", "Lateral"]],
+    needle: [[640, 78], [318, 340]], tip: [310, 346], la: { cx: 282, cy: 358, rx: 58, ry: 17, rot: -14 }, art: [],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi; trapez, RMj ve ESK\'yi geçer.', 'The needle advances in plane from lateral to medial through trapezius, RMj and ESM.']],
+      [3000, 5200, ['1. Uç TÇ\'nin lateralinde, superior kostotransvers bağın altında, boşluğun tepesinde; LA burada görünür.', '1. The tip lies lateral to the TP, under the superior costotransverse ligament, at the apex of the space; LA appears here.']],
+      [5200, 7800, ['2. LA plevrayı aşağı iter.', '2. LA pushes the pleura down.']],
+      [7800, 11000, ['3. LA paravertebral boşlukta medial ve kraniokaudal yayılır; plevraya ve kasa girmez.', '3. LA spreads medially and craniocaudally in the paravertebral space; it does not enter the pleura or the muscle.']]],
+    refs: 'Karmakar 2001 Anesthesiology 10.1097/00000542-200109000-00033; Krediet 2015 Anesthesiology 10.1097/ALN.0000000000000747',
+    src: ['Gerçek kare: Reeves MT. Clin Pract Cases Emerg Med 2025;9(3):334–339, görüntü panel A (etiketsiz panel). İğne ve LA çizimi temsilîdir.', 'Real frame: Reeves MT. Clin Pract Cases Emerg Med 2025;9(3):334–339, image panel A (unlabelled panel). Needle and LA drawing are illustrative.']
+  },
+  eoi: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [-2.0,0.0,-2.0], fit: [0.8100,0.8100,0.2165] },
+    sag: 1, pkg: 'kos', ctx: ['tap'], hide: ['rau'], name: ['Dış oblik interkostal (EOI) blok', 'External oblique intercostal (EOI) block'], flat: 1,
+    title: ['Sanal prob · EOI bloğu (sağ, 6. kaburga, parasagital oblik)', 'Virtual probe · EOI block (right, 6th rib, parasagittal oblique)'],
+    /* hasta sırtüstü; lineer prob ön aksiller hat ile midklaviküler hat arasında 6. kaburga üzerinde parasagital oblik; iğne düzlem içi (bu karede kaudalden); uç dış oblik ile kaburga/interkostal kas arası; LA dış obliğin derininde (Elsharkawy 2021; Turunç 2024) */
+    up: [-0.9, 0, 0.44], pn: [1, 0, 0], tgt: [-114.2, -171.3, 1150], tip3: [-114.5, -171.5, 1147.5], la3: { at: [-114.2, -171.3, 1150], r: [18, 12, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'eo', anchors: [['r6', [130, 250]], ['eo', [120, 112]]],
+    names: { r5: ['5. kaburga', '5th rib'], r6: ['6. kaburga', '6th rib'], r7: ['7. kaburga', '7th rib'], r8: ['8. kaburga', '8th rib'], eo: ['DO', 'EO'], ei: ['İKK', 'ICM'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], c6: ['6. KK', '6th CC'], c7: ['7. KK', '7th CC'], 'n:ic6': ['T6', 'T6'], 'n:ic7': ['T7', 'T7'], 'n:lc6': ['T6 lat. kutanöz', 'T6 lat. cutaneous'], 'n:lc7': ['T7 lat. kutanöz', 'T7 lat. cutaneous'] },
+    img: 'usg-eoi.jpg', size: [660, 360], box: [0, 0, 660, 360], lab: [["m", 120, 112, "DO", "EO"], ["b", 130, 250, "Kaburga", "Rib"], ["m", 34, 290, "İKK", "ICM"], ["o", 48, 340, "Kranial", "Cranial"], ["o", 612, 340, "Kaudal", "Caudal"]],
+    needle: [[655, 74], [205, 191]], tip: [198, 193], la: { cx: 215, cy: 160, rx: 62, ry: 20, rot: 4 }, art: [],
+    ev: [[0, 3000, ['İğne düzlem içi, kaudalden kraniale; dış obliği eğik geçer.', 'The needle advances in plane from caudal to cranial, crossing external oblique obliquely.']],
+      [3000, 5200, ['1. Uç 6. kaburganın üzerinde, dış obliğin derininde; LA burada görünür.', '1. The tip rests on the 6th rib, deep to external oblique; LA appears here.']],
+      [5200, 7800, ['2. LA dış obliği kaburgadan kaldırır.', '2. LA lifts external oblique off the rib.']],
+      [7800, 11000, ['3. LA dış oblik altında kraniokaudal yayılır; kasa, kemiğe ve plevraya girmez.', '3. LA spreads craniocaudally under external oblique; it does not enter the muscle, bone or pleura.']]],
+    refs: 'Elsharkawy 2021 Pain Med 10.1093/pm/pnab296; Turunç 2024 Obes Surg 10.1007/s11695-024-07454-4',
+    src: ['Gerçek kare: Petiz C ve ark. Cureus 2023;15(5):e39139, Şekil 1. Görüntüdeki iğne gerçektir; LA çizimi temsilîdir.', 'Real frame: Petiz C et al. Cureus 2023;15(5):e39139, Figure 1. The needle in the image is real; the LA drawing is illustrative.']
+  },
+  peng: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [-5.0,3.0,3.0], fit: [0.6561,0.4029,0.2165] },
+    pkg: 'ing', ctx: ['pel'], cvx: 1, name: ['PENG bloğu', 'PENG block'], dedupe: [['eia', 'fa'], ['eiv', 'fv']],
+    title: ['Sanal prob · PENG bloğu (sağ kalça, AİİS hizası, pubik ramusa paralel)', 'Virtual probe · PENG block (right hip, at the AIIS, parallel to the pubic ramus)'],
+    /* hasta sırtüstü; konveks prob AİİS üzerinde transvers, sonra pubik ramusa paralel ~45° döndürülür (lateral uç kranial); AİİS, iliopubik eminens (İPE), psoas tendonu ve femoral arter aynı görüntüde; iğne lateralden mediale düzlem içi, uç psoas tendonu ile İPE periostu arasında (Girón-Arango 2018; Short 2018) */
+    up: [0, 0, 1], pn: [0.7, 0.7, 0], tgt: [-70, -112, 817], tip3: [-72, -112.5, 817], la3: { at: [-68, -110, 820], r: [15, 12, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'pso', anchors: [['pso', [395, 205]], ['fa', [565, 150]]],
+    names: { hip: ['Kalça kemiği', 'Hip bone'], fem: ['Femur başı', 'Femoral head'], pso: ['Psoas tendonu', 'Psoas tendon'], ili: ['İliakus', 'Iliacus'], pec: ['Pektineus', 'Pectineus'], srt: ['Sartorius', 'Sartorius'], rf: ['RF', 'RF'], tfl: ['TFL', 'TFL'], fa: ['FA', 'FA'], fv: ['FV', 'FV'] },
+    img: 'usg-peng.jpg', size: [700, 470], box: [0, 0, 700, 470], lab: [["m", 395, 205, "Psoas tendonu", "Psoas tendon"], ["o", 400, 330, "İPE", "IPE"], ["o", 120, 250, "AİİS", "AIIS"], ["v", 565, 150, "FA", "FA"], ["o", 70, 445, "Lateral", "Lateral"], ["o", 630, 445, "Medial", "Medial"]],
+    needle: [[130, 30], [340, 272]], tip: [345, 278], la: { cx: 400, cy: 282, rx: 70, ry: 12, rot: 0 }, art: [[565, 150, 28]],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, iliakusu geçer.', 'The needle advances in plane from lateral to medial through iliacus.']],
+      [3000, 5200, ['1. Uç psoas tendonunun altında, İPE periostu üzerinde; LA burada görünür.', '1. The tip lies beneath the psoas tendon, on the periosteum of the IPE; LA appears here.']],
+      [5200, 7800, ['2. LA tendonu kemikten kaldırır.', '2. LA lifts the tendon off the bone.']],
+      [7800, 11000, ['3. LA tendon ile periost arasında yayılır; femoral artere, kasa ve kemiğe girmez.', '3. LA spreads between tendon and periosteum; it does not enter the femoral artery, muscle or bone.']]],
+    refs: 'Girón-Arango 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000847; Short 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000701',
+    src: ['Gerçek kare: Desai DJ ve ark. Cureus 2023;15(3):e36374, Şekil 1 (yazarların çizgileri ve yazıları silindi). İğne ve LA çizimi temsilîdir.', 'Real frame: Desai DJ et al. Cureus 2023;15(3):e36374, Figure 1 (authors\' lines and text removed). Needle and LA drawing are illustrative.']
+  },
+  ql2: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [-10.0,-3.0,-1.0], fit: [0.7290,0.7290,0.2165] },
+    pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL2, posterior)', 'Quadratus lumborum block (QL2, posterior)'],
+    title: ['Sanal prob · QL2 (sağ flank, posterior aksiller hat, transvers)', 'Virtual probe · QL2 (right flank, posterior axillary line, transverse)'],
+    /* hasta lateral dekübitus, blok tarafı üstte; konveks prob iliak krista ile 12. kaburga arasında posterior aksiller hatta transvers; QL, latissimus dorsi, ESK ve karın yan duvarı kasları; iğne düzlem içi, uç QL'nin arka yüzünde, torakolomber fasyanın orta katmanı ile QL arasında (Blanco 2015; Elsharkawy 2019) */
+    up: [-0.87, 0, -0.5], pn: [0, 1, 0], tgt: [-72.4, -47.3, 990], tip3: [-73.5, -46.5, 990], la3: { at: [-72.4, -47.3, 990], r: [14, 14, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 80, nerve: 'ql', anchors: [['ql', [280, 190]], ['eo', [445, 126]]],
+    names: { ql: ['QL', 'QL'], lat: ['Latissimus', 'Latissimus'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], l3: ['L3', 'L3'], l2: ['L2', 'L2'], r12: ['12. kaburga', '12th rib'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
+    img: 'usg-ql2.jpg', size: [664, 338], box: [0, 0, 664, 338], lab: [["m", 445, 126, "DO", "EO"], ["m", 485, 156, "İO", "IO"], ["m", 530, 184, "TA", "TA"], ["m", 280, 190, "QL", "QL"], ["m", 120, 196, "ESK", "ESM"], ["o", 60, 318, "Posterior", "Posterior"], ["o", 605, 318, "Anterior", "Anterior"]],
+    needle: [[166, 44], [231, 134]], tip: [236, 140], la: { cx: 262, cy: 147, rx: 66, ry: 8, rot: 3 }, art: [],
+    ev: [[0, 3000, ['İğne düzlem içi, latissimus dorsinin altından QL\'nin arka yüzüne ilerler.', 'The needle advances in plane beneath latissimus dorsi to the posterior surface of QL.']],
+      [3000, 5200, ['1. Uç QL\'nin arka yüzünde, kasın içine girmeden; LA burada görünür.', '1. The tip rests on the posterior surface of QL without entering the muscle; LA appears here.']],
+      [5200, 7800, ['2. LA QL\'nin arka yüzü boyunca açılır.', '2. LA opens along the posterior surface of QL.']],
+      [7800, 11000, ['3. LA torakolomber fasyada yayılır; QL\'ye ve diğer kaslara girmez.', '3. LA spreads within the thoracolumbar fascia; it does not enter QL or other muscles.']]],
+    refs: 'Blanco 2015 Eur J Anaesthesiol 10.1097/EJA.0000000000000299; Elsharkawy 2019 Anesthesiology 10.1097/ALN.0000000000002524',
+    src: ['Gerçek kare: Kukreja P ve ark. Einstein (Sao Paulo) 2019;17(4):eAO4905, Şekil 1 (yazarların oku ve yazıları silindi). İğne ve LA çizimi temsilîdir.', 'Real frame: Kukreja P et al. Einstein (Sao Paulo) 2019;17(4):eAO4905, Figure 1 (authors\' arrow and text removed). Needle and LA drawing are illustrative.']
   }
 };
 
@@ -870,7 +960,7 @@ function hints(m) {
 
 /* ---------- çizim: ultrason ---------- */
 function drawUS(now) {
-  var g = S.cx, W = S.cu.width, Hh = S.cu.height, k = Hh / S.depth, half = 19 * k, cx0 = W / 2, bx = S.B.box[0], by = S.B.box[1];
+  var g = S.cx, W = S.cu.width, Hh = S.cu.height, k = Hh / S.depth, half = (S.B.cvx ? 26 : 19) * k, cx0 = W / 2, bx = S.B.box[0], by = S.B.box[1];
   var m = S.m, sec = S.sec, alpha = S.real ? S.alpha : 0;
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, Hh);
 
@@ -885,7 +975,11 @@ function drawUS(now) {
     var a = smooth(0, 1, alpha); tr = { s: 1 + (sc - 1) * a, tx: (ix - mx * sc) * a, ty: (iy - my * sc) * a };
   }
   g.save();
-  g.beginPath(); g.rect(cx0 - half, 0, 2 * half, Hh); g.clip();
+  g.beginPath();
+  /* konveks prob (B.cvx): kesit yelpaze biçiminde görünür (SANALPROB.md: "konveks kavisli, cvx: 1") */
+  if (S.B.cvx) { var R0 = 40 * k, A0 = Math.atan2(half, R0); g.arc(cx0, -R0, R0 + Hh * 1.2, Math.PI / 2 + A0, Math.PI / 2 - A0, true); g.arc(cx0, -R0, R0, Math.PI / 2 - A0, Math.PI / 2 + A0, false); g.closePath(); }
+  else g.rect(cx0 - half, 0, 2 * half, Hh);
+  g.clip();
   g.setTransform(tr.s, 0, 0, tr.s, tr.tx, tr.ty);
   function P(q) { return [cx0 + q[0] * 1000 * k, q[1] * 1000 * k]; }
   function path(o, scale) {
