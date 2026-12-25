@@ -264,3 +264,18 @@ Sln: "Diğer bloklara geçelim", "Sanalprob md dosyası kurallarına göre oluş
 - Yeni kare usg-acb3.jpg (615×695): Sonawane 2022 Cureus Şekil 9C (CC BY), etiketsiz panel. Etiketler eş panelden aktarıldı: Sartorius, FA, SS, ALK, AMK, VMK. FV etiketi ve ven dairesi kaldırıldı.
 - FA yaklaşık 124×88 px elips; art iki daireyle [[165,505,44],[220,505,44]]. LA FA'nın lateralinde, sartorius altında safen sinir çevresinde (cx100 cy462 rx45 ry14). İğne sol üstten sartorius içinden iner, ucu LA içinde FA lateralinde (Sln "İğne nerede" sonrası iğne uzatıldı, önceki kısa iğne parlak fasyada seçilmiyordu). chk: LA'ya değen koyu leke yok.
 - Prob yeri değişmedi (z 550). 3B model kesitinde FV anatomik olarak durur; kural yalnız gerçek USG karesi içindir.
+
+## Grup 7 (25 Ara 2026, Sln: "Devam edelim")
+Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) alındı; her blok için 2 kaynak PubMed'de doğrulandı.
+
+| Blok | Paket | Prob | Hedef (3B) | Kare | Kaynaklar |
+|---|---|---|---|---|---|
+| QL1 | kar | orta aksiller hat, transvers | TA aponevrozunun derini, QL'nin anterolateral kenarı | Zanbak Mutlu 2025 Şekil 1A (çocuk) | Blanco 2015; Elsharkawy 2019 |
+| QL3 | kar | posterior aksiller hat, L4, yonca işareti | QL ile psoas arasındaki plan | Coppens 2020 Şekil 1 | Dam 2017; Hansen 2019 |
+| Transversalis fasya plan | kar | iliak krista üstü, transvers | TA'nın arka ucu, TA ile transversalis fasya arası | Bilgin 2023 Şekil 1A | Chin 2012; Chin 2017 |
+| İlioinguinal / iliohipogastrik | kar | SİAS medialinde, göbeğe eğik | İO ile TA arası, SİAS'ın ~16 mm medialinde | Chinna-Meyyappan 2026 Şekil 1A | Willschke 2005; Eichenberger 2006 |
+| Suprainguinal fasya iliaka | ing (+kar) | SİAS medialinde sagital oblik | fasya iliakanın altı, iliakus yüzeyi | Desai 2023 Şekil 2 | Hebbard 2011; Desmet 2017 |
+
+- 3B iğnenin giriş yönü vücut koordinatlarında denetlendi (nd.mjs): QL3 arkadan, ilioinguinal medialden, suprainguinal FİB kaudalden, PENG lateralden girer.
+- QL3 karesinde LA, QL'nin alt (ön) kenarındaki QL–psoas planına alındı (`laIn`); QL kasının içine taşmaz.
+- Denetimler: t24 29/29, t13 hatasız, lint 0 hata.

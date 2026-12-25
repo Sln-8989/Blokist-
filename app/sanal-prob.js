@@ -481,6 +481,99 @@ var BLOK = {
       [7800, 11000, ['3. LA QL\'yi ince bir hatla çevreler; kasın içine kabarmaz, diğer kaslara girmez.', '3. LA outlines QL as a thin line; it does not bulge into the muscle or enter other muscles.']]],
     refs: 'Blanco 2015 Eur J Anaesthesiol 10.1097/EJA.0000000000000299; Elsharkawy 2019 Anesthesiology 10.1097/ALN.0000000000002524',
     src: ['Gerçek kare: Kukreja P ve ark. Einstein (Sao Paulo) 2019;17(4):eAO4905, Şekil 1 (yazarların oku ve yazıları silindi). İğne ve LA çizimi temsilîdir.', 'Real frame: Kukreja P et al. Einstein (Sao Paulo) 2019;17(4):eAO4905, Figure 1 (authors\' arrow and text removed). Needle and LA drawing are illustrative.']
+  },
+  /* --- Grup 7 (25 Ara 2026, Sln: "Devam edelim") --- */
+  ql1: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [-2.0,-6.0,-3.0], fit: [0.3138,0.3138,0.2597] },
+    pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL1, lateral)', 'Quadratus lumborum block (QL1, lateral)'],
+    title: ['Sanal prob · QL1 (sağ flank, orta aksiller hat, transvers)', 'Virtual probe · QL1 (right flank, mid-axillary line, transverse)'],
+    /* prob orta aksiller hatta iliak krista ile kaburga kenarı arasında transvers; iğne önden arkaya düzlem içi, uç TA aponevrozunun derininde, QL'nin anterolateral kenarında (Blanco 2015; Elsharkawy 2019) */
+    up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-80.5, -55.5, 985], tip3: [-81.5, -57, 985], la3: { at: [-80.5, -55.5, 985], r: [20, 12, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 60, nerve: 'ql', anchors: [['ql', [612, 226]], ['eo', [300, 82]]],
+    names: { ql: ['QL', 'QL'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], lat: ['Latissimus', 'Latissimus'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
+    img: 'usg-ql1.jpg', size: [650, 444], box: [0, 0, 650, 444], lab: [["m", 300, 82, "DO", "EO"], ["m", 70, 134, "İO", "IO"], ["m", 70, 176, "TA", "TA"], ["m", 612, 226, "QL", "QL"], ["o", 45, 420, "Anterior", "Anterior"], ["o", 600, 420, "Posterior", "Posterior"]],
+    needle: [[0, 70], [546, 186]], tip: [552, 189], la: { cx: 560, cy: 206, rx: 68, ry: 14, rot: 12 }, art: [],
+    ev: [[0, 3000, ['İğne önden arkaya düzlem içi, karın yan duvarı kaslarının altından ilerler.', 'The needle advances anterior to posterior in plane, under the lateral abdominal wall muscles.']],
+      [3000, 5200, ['1. Test dozu: LA TA aponevrozunun derininde, QL\'nin lateral kenarında görünür.', '1. Test dose: LA appears deep to the TA aponeurosis at the lateral edge of QL.']],
+      [5200, 7800, ['2. LA QL\'nin anterolateral yüzünü ayırır.', '2. LA separates the anterolateral surface of QL.']],
+      [7800, 11000, ['3. LA transversalis fasya boyunca yayılır; kasa ve böbreğe girmez.', '3. LA spreads along the transversalis fascia; it does not enter muscle or kidney.']]],
+    refs: 'Blanco 2015 Eur J Anaesthesiol 10.1097/EJA.0000000000000299; Elsharkawy 2019 Anesthesiology 10.1097/ALN.0000000000002524',
+    src: ['Gerçek kare: Zanbak Mutlu ÖP ve ark. Braz J Anesthesiol 2025;75(6):844661, Şekil 1A (çocuk hasta, gerçek iğne görünür). İğne ve LA çizimi temsilîdir.', 'Real frame: Zanbak Mutlu ÖP et al. Braz J Anesthesiol 2025;75(6):844661, Figure 1A (child, real needle visible). Needle and LA drawing are illustrative.']
+  },
+  ql3: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [-5.0,-3.0,1.0], fit: [0.2824,0.2824,0.2597] },
+    pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL3, transmüsküler)', 'Quadratus lumborum block (QL3, transmuscular)'],
+    title: ['Sanal prob · QL3 (sağ, L4 düzeyi, yonca işareti)', 'Virtual probe · QL3 (right, L4 level, shamrock sign)'],
+    /* hasta lateral dekübitus; konveks prob iliak krista üstünde posterior aksiller hatta transvers, yonca işareti (TÇ, QL, psoas, ESK); iğne arkadan öne QL'yi geçer, uç QL ile psoas arasındaki fasya planında (Dam 2017; Hansen 2019) */
+    up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-49, -67.5, 965], tip3: [-50.5, -66.5, 965], la3: { at: [-49, -67.5, 965], r: [20, 14, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 100, nerve: 'ql', anchors: [['ql', [372, 258]], ['pso', [285, 412]]],
+    names: { ql: ['QL', 'QL'], pso: ['PM', 'PM'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], lat: ['LD', 'LD'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], l4: ['L4', 'L4'], l3: ['L3', 'L3'] },
+    img: 'usg-ql3.jpg', size: [660, 552], box: [0, 0, 660, 552], lab: [["m", 262, 122, "DO", "EO"], ["m", 170, 132, "İO", "IO"], ["m", 205, 170, "TA", "TA"], ["m", 428, 182, "LD", "LD"], ["m", 372, 258, "QL", "QL"], ["m", 285, 412, "PM", "PM"], ["m", 598, 337, "ESK", "ESM"], ["b", 470, 420, "TÇ", "TP"], ["b", 330, 524, "VK", "VB"]],
+    /* uç QL'nin alt (ön) kenarında, QL ile psoas arasındaki planda; LA kas içine taşmaz (laIn) */
+    needle: [[619, 75], [394, 346]], tip: [390, 351], la: { cx: 372, cy: 352, rx: 58, ry: 9, rot: 13 }, art: [],
+    laIn: [[300, 332], [452, 362], [452, 384], [300, 354]],
+    ev: [[0, 3000, ['İğne arkadan öne düzlem içi, QL\'nin içinden geçer.', 'The needle advances posterior to anterior in plane, through QL.']],
+      [3000, 5200, ['1. Test dozu: LA QL ile psoas majör arasında görünür.', '1. Test dose: LA appears between QL and psoas major.']],
+      [5200, 7800, ['2. LA iki kas arasındaki fasya planını açar.', '2. LA opens the fascial plane between the two muscles.']],
+      [7800, 11000, ['3. LA kraniyale yayılır; kasa, böbreğe ve kemiğe girmez.', '3. LA spreads cranially; it does not enter muscle, kidney or bone.']]],
+    refs: 'Dam 2017 Anesth Analg 10.1213/ANE.0000000000001922; Hansen 2019 Reg Anesth Pain Med 10.1136/rapm-2019-100540',
+    src: ['Gerçek kare: Coppens S ve ark. Trials 2020;21:581, Şekil 1. İğne ve LA çizimi temsilîdir.', 'Real frame: Coppens S et al. Trials 2020;21:581, Figure 1. Needle and LA drawing are illustrative.']
+  },
+  tfpb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [-10.0,6.0,4.0], fit: [0.5314,0.5314,0.3247] },
+    pkg: 'kar', name: ['Transversalis fasya plan bloğu', 'Transversalis fascia plane block'],
+    title: ['Sanal prob · Transversalis fasya plan bloğu (sağ, iliak krista üstü, transvers)', 'Virtual probe · Transversalis fascia plane block (right, above the iliac crest, transverse)'],
+    /* prob iliak kristanın hemen üstünde orta aksiller hatta transvers; iğne önden arkaya, uç TA'nın arka ucunda, TA ile transversalis fasya arasında (Chin 2012; Chin 2017) */
+    up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-82.5, -64.5, 965], tip3: [-83.5, -66.5, 965], la3: { at: [-82.5, -64.5, 965], r: [20, 12, 2] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ta', anchors: [['ta', [250, 280]], ['eo', [110, 145]]],
+    names: { eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ql: ['QL', 'QL'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'] },
+    img: 'usg-tfpb.jpg', size: [654, 498], box: [0, 0, 654, 498], lab: [["m", 110, 145, "DO", "EO"], ["m", 110, 232, "İO", "IO"], ["m", 250, 280, "TA", "TA"], ["o", 48, 476, "Anterior", "Anterior"], ["o", 600, 476, "Posterior", "Posterior"]],
+    needle: [[0, 0], [534, 255]], tip: [540, 258], la: { cx: 528, cy: 259, rx: 72, ry: 11, rot: -18 }, art: [],
+    ev: [[0, 3000, ['İğne önden arkaya düzlem içi, TA\'nın arka ucuna ilerler.', 'The needle advances anterior to posterior in plane, towards the posterior end of TA.']],
+      [3000, 5200, ['1. Test dozu: LA TA\'nın derininde, transversalis fasyanın üstünde görünür.', '1. Test dose: LA appears deep to TA, above the transversalis fascia.']],
+      [5200, 7800, ['2. LA TA ile transversalis fasyayı ayırır.', '2. LA separates TA from the transversalis fascia.']],
+      [7800, 11000, ['3. LA ince tabaka olarak yayılır; kasa ve peritona girmez.', '3. LA spreads as a thin layer; it does not enter muscle or the peritoneum.']]],
+    refs: 'Chin 2012 Can J Anaesth 10.1007/s12630-011-9610-7; Chin 2017 Reg Anesth Pain Med 10.1097/AAP.0000000000000545',
+    src: ['Gerçek kare: Bilgin S ve ark. BMC Anesthesiol 2023;23:246, Şekil 1A. İğne ve LA çizimi temsilîdir.', 'Real frame: Bilgin S et al. BMC Anesthesiol 2023;23:246, Figure 1A. Needle and LA drawing are illustrative.']
+  },
+  ii: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [-5.0,-3.0,2.0], fit: [0.4783,0.4783,0.3247] },
+    pkg: 'kar', name: ['İlioinguinal / iliohipogastrik blok', 'Ilioinguinal / iliohypogastric block'],
+    title: ['Sanal prob · İlioinguinal / iliohipogastrik blok (sağ, SİAS medialinde, göbeğe eğik)', 'Virtual probe · Ilioinguinal / iliohypogastric block (right, medial to the ASIS, towards the umbilicus)'],
+    /* prob SİAS'ın hemen medialinde göbeğe doğru eğik; sinirler İO ile TA arasında, kemiğe ~6 mm; iğne medialden laterale düzlem içi (Willschke 2005; Eichenberger 2006) */
+    up: [-0.6, 0, 0.8], pn: [0, 1, 0], tgt: [-114, -142, 905], tip3: [-112.5, -143, 905], la3: { at: [-114, -142, 905], r: [16, 12, 2] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'io', anchors: [['io', [238, 124]], ['ta', [180, 208]]],
+    names: { eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], hip: ['İlium', 'Ilium'], 'n:ih': ['İHS', 'IHN'], 'n:ii': ['İİS', 'IIN'] },
+    img: 'usg-ii.jpg', size: [680, 321], box: [0, 0, 680, 321], lab: [["m", 300, 78, "DO", "EO"], ["m", 238, 124, "İO", "IO"], ["m", 180, 208, "TA", "TA"], ["n", 84, 140, "İİS", "IIN"], ["n", 142, 140, "İHS", "IHN"], ["o", 74, 300, "Lateral (SİAS)", "Lateral (ASIS)"], ["o", 630, 300, "Medial", "Medial"]],
+    needle: [[610, 72], [101, 174]], tip: [95, 176], la: { cx: 118, cy: 166, rx: 78, ry: 14, rot: -9 }, art: [],
+    ev: [[0, 3000, ['İğne medialden laterale düzlem içi, dış ve iç obliği geçer.', 'The needle advances medial to lateral in plane, through external and internal oblique.']],
+      [3000, 5200, ['1. Test dozu: LA iç oblik ile TA arasında, sinirlerin yanında görünür.', '1. Test dose: LA appears between internal oblique and TA, beside the nerves.']],
+      [5200, 7800, ['2. LA iki siniri sarar.', '2. LA surrounds both nerves.']],
+      [7800, 11000, ['3. LA İO–TA planında kalır; kasa ve peritona girmez.', '3. LA stays in the IO–TA plane; it does not enter muscle or the peritoneum.']]],
+    refs: 'Willschke 2005 Br J Anaesth 10.1093/bja/aei157; Eichenberger 2006 Br J Anaesth 10.1093/bja/ael103',
+    src: ['Gerçek kare: Chinna-Meyyappan A ve ark. Anaesth Rep 2026;14:e70124, Şekil 1A. İğne ve LA çizimi temsilîdir.', 'Real frame: Chinna-Meyyappan A et al. Anaesth Rep 2026;14:e70124, Figure 1A. Needle and LA drawing are illustrative.']
+  },
+  sifib: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
+    la3fix: { off: [5.0,-6.0,-4.0], fit: [0.4305,0.4305,0.2597] },
+    sag: 1, pkg: 'ing', ctx: ['kar'], name: ['Suprainguinal fasya iliaka bloğu', 'Suprainguinal fascia iliaca block'],
+    title: ['Sanal prob · Suprainguinal fasya iliaka bloğu (sağ, SİAS medialinde, sagital oblik)', 'Virtual probe · Suprainguinal fascia iliaca block (right, medial to the ASIS, sagittal oblique)'],
+    /* prob SİAS'ın medialinde sagital oblik, inguinal ligamentin üstünde; papyon (sartorius ve iç oblik); iğne kaudalden kraniyale, uç fasya iliakanın altında iliakus üzerinde (Hebbard 2011; Desmet 2017) */
+    up: [0, 0, 1], pn: [1, 0, 0], tgt: [-111.2, -126.9, 882.6], tip3: [-111, -127.2, 880], la3: { at: [-111.2, -127.2, 884.5], r: [24, 16, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ili', anchors: [['srt', [120, 120]], ['ili', [360, 330]]],
+    names: { srt: ['Sartorius', 'Sartorius'], ili: ['İliakus', 'Iliacus'], io: ['İO', 'IO'], hip: ['İlium', 'Ilium'], pso: ['Psoas', 'Psoas'], tfl: ['TFL', 'TFL'] },
+    img: 'usg-sifib.jpg', size: [750, 646], box: [0, 0, 750, 646], lab: [["m", 120, 120, "Sartorius", "Sartorius"], ["m", 630, 110, "İO", "IO"], ["o", 330, 230, "Fasya iliaka", "Fascia iliaca"], ["m", 360, 330, "İliakus", "Iliacus"], ["b", 470, 560, "İlium", "Ilium"], ["o", 60, 625, "Kaudal", "Caudal"], ["o", 680, 625, "Kraniyal", "Cranial"]],
+    needle: [[20, 8], [322, 190]], tip: [328, 196], la: { cx: 420, cy: 212, rx: 150, ry: 20, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, sartorius ve fasya iliakayı geçer.', 'The needle advances caudal to cranial in plane, through sartorius and the fascia iliaca.']],
+      [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, iliakus üzerinde görünür.', '1. Test dose: LA appears under the fascia iliaca, on iliacus.']],
+      [5200, 7800, ['2. LA fasya iliakayı iliakustan ayırarak kraniyale açılır.', '2. LA opens cranially, separating the fascia iliaca from iliacus.']],
+      [7800, 11000, ['3. LA iliyak fossada yayılır; kasa ve damara girmez.', '3. LA spreads in the iliac fossa; it does not enter muscle or vessels.']]],
+    refs: 'Hebbard 2011 Anaesthesia 10.1111/j.1365-2044.2011.06628.x; Desmet 2017 Reg Anesth Pain Med 10.1097/AAP.0000000000000543',
+    src: ['Gerçek kare: Desai DJ ve ark. Cureus 2023;15(3):e36374, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Desai DJ et al. Cureus 2023;15(3):e36374, Figure 2. Needle and LA drawing are illustrative.']
   }
 };
 
