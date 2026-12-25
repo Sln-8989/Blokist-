@@ -582,6 +582,96 @@ var BLOK = {
       [7800, 11000, ['3. LA iliyak fossada yayılır; kasa ve damara girmez.', '3. LA spreads in the iliac fossa; it does not enter muscle or vessels.']]],
     refs: 'Hebbard 2011 Anaesthesia 10.1111/j.1365-2044.2011.06628.x; Desmet 2017 Reg Anesth Pain Med 10.1097/AAP.0000000000000543',
     src: ['Gerçek kare: Lim JY, Chan CH. Cureus 2024;16(7):e65732, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Lim JY, Chan CH. Cureus 2024;16(7):e65732, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  tlip: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [-2.0,0.0,0.0], fit: [0.4305,0.4305,0.2165] },
+    pkg: 'kar', ctx: ['esp'], name: ['Torakolomber interfasyal plan (TLIP) bloğu', 'Thoracolumbar interfascial plane (TLIP) block'],
+    title: ['Sanal prob · TLIP bloğu (sağ, L3, transvers)', 'Virtual probe · TLIP block (right, L3, transverse)'],
+    /* hasta yüzüstü; lineer prob L3 düzeyinde orta hattın 2–3 cm lateralinde transvers; iğne lateralden mediale düzlem içi, uç multifidus (MF) ile longissimus (LG) arasındaki fasyada; LA iki kas arasında fasya boyunca (Hand 2015; Ahiskalioglu 2017). Modelde medial kas kitlesi (lng) MF'ye, lateral kitle (ilc) LG'ye karşılık gelir. */
+    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-25, -40, 985], tip3: [-26.5, -39.5, 985], la3: { at: [-25, -40, 985], r: [14, 8, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 65, nerve: 'lng', anchors: [['lng', [130, 232]], ['ilc', [430, 215]]],
+    names: { l2: ['L2', 'L2'], l3: ['L3', 'L3'], l4: ['L4', 'L4'], lng: ['MF', 'MF'], ilc: ['LG', 'LG'], ql: ['QL', 'QL'], pso: ['Psoas', 'Psoas'], lat: ['LD', 'LD'] },
+    img: 'usg-tlip.jpg', size: [699,383], box: [0,0,699,383], lab: [["m", 130, 232, "MF", "MF"], ["m", 430, 215, "LG", "LG"], ["o", 48, 362, "Medial", "Medial"], ["o", 648, 362, "Lateral", "Lateral"]],
+    needle: [[665,76],[252,179]], tip: [245,181], la: { cx: 205, cy: 203, rx: 88, ry: 11, rot: 42 }, art: [],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, longissimusun içinden.', 'The needle advances lateral to medial in plane, through longissimus.']],
+      [3000, 5200, ['1. Test dozu: LA MF ile LG arasındaki fasyada görünür.', '1. Test dose: LA appears in the fascia between MF and LG.']],
+      [5200, 7800, ['2. LA iki kası fasya boyunca ayırır.', '2. LA separates the two muscles along the fascia.']],
+      [7800, 11000, ['3. LA kraniokaudal yayılır; kasa ve derine girmez.', '3. LA spreads craniocaudally; it stays out of muscle and the deep tissues.']]],
+    refs: 'Hand 2015 Can J Anaesth 10.1007/s12630-015-0431-y; Ahiskalioglu 2017 J Clin Anesth 10.1016/j.jclinane.2017.04.015',
+    src: ['Gerçek kare: Tanimoto S ve ark. Cureus 2026;18(1):e102532, Şekil 3 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Tanimoto S et al. Cureus 2026;18(1):e102532, Figure 3 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  itp: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [-2.0,3.0,0.0], fit: [0.4305,0.4305,0.2165] },
+    sag: 1, pkg: 'pvb', ctx: ['esp', 'ust', 'gog'], name: ['İntertransvers çıkıntı (ITP) bloğu', 'Intertransverse process (ITP) block'],
+    title: ['Sanal prob · ITP bloğu (sağ, T5–T6, parasagital)', 'Virtual probe · ITP block (right, T5–T6, parasagittal)'],
+    /* hasta oturur/yüzüstü; prob orta hattın ~2,5 cm lateralinde parasagital, T5 ve T6 transvers çıkıntıları (TÇ) ve arada plevra; iğne kraniyalden kaudale düzlem içi, uç TÇ arka sınırı ile plevranın orta noktasında, superior kostotransvers ligamanın (SKTL) arkasında; LA ligamanın arkasında birikir (Costache 2017; Nielsen 2024) */
+    up: [0, 0, -1], pn: [1, 0, 0], tgt: [-35, -26, 1268], tip3: [-35, -26, 1270], la3: { at: [-35, -26.5, 1266], r: [12, 8, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 60, nerve: 'pleura', anchors: [['t5', [130, 262]], ['t6', [628, 215]]],
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    img: 'usg-itp.jpg', size: [673,520], box: [0,0,673,520], lab: [["m", 470, 125, "ESK", "ESM"], ["b", 130, 262, "TÇ", "TP"], ["b", 628, 215, "TÇ", "TP"], ["o", 490, 332, "SKTL", "SCTL"], ["o", 360, 412, "Plevra", "Pleura"], ["o", 50, 498, "Kranial", "Cranial"], ["o", 620, 498, "Kaudal", "Caudal"]],
+    needle: [[82,20],[368,275]], tip: [373,280], la: { cx: 415, cy: 290, rx: 70, ry: 20, rot: 14 }, art: [],
+    ev: [[0, 3000, ['İğne kraniyalden kaudale düzlem içi, ESK’nin içinden.', 'The needle advances cranial to caudal in plane, through ESM.']],
+      [3000, 5200, ['1. Uç SKTL’nin arkasında durur, ligamanı geçmez.', '1. The tip stops behind the SCTL without crossing it.']],
+      [5200, 7800, ['2. LA ligamanın arkasında birikir.', '2. LA collects behind the ligament.']],
+      [7800, 11000, ['3. LA plevraya girmez; paravertebral alana değişken yayılır.', '3. LA stays out of the pleura and spreads variably to the paravertebral space.']]],
+    refs: 'Costache 2017 Anaesthesia 10.1111/anae.14004; Nielsen 2024 Reg Anesth Pain Med 10.1136/rapm-2023-104972',
+    src: ['Gerçek kare: Sorrentino T ve ark. Cureus 2026;18(8):e114236, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Sorrentino T et al. Cureus 2026;18(8):e114236, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  spsip: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [-5.0,-3.0,-4.0], fit: [0.3874,0.3874,0.2597] },
+    sag: 1, pkg: 'pvb', ctx: ['esp', 'ust', 'gog'], name: ['Serratus posterior superior interkostal plan (SPSIP) bloğu', 'Serratus posterior superior intercostal plane (SPSIP) block'],
+    title: ['Sanal prob · SPSIP bloğu (sağ, skapulanın üst medial kenarı, parasagital)', 'Virtual probe · SPSIP block (right, upper medial border of the scapula, parasagittal)'],
+    /* hasta oturur, omuz önde; prob skapulanın üst medial kenarında sagital; iğne kaudalden kraniyale düzlem içi, uç kaburganın arka yüzünde SPS'nin derininde; LA SPS ile kaburga arasında (Tulgar 2023; Ciftci 2023). Modelde 3. kaburga yok; SPS 2–5. kaburgalara yapıştığı için 3B hedef 4. kaburgadadır, gerçek kare 3. kaburgadır. */
+    up: [0, 0, -1], pn: [1, 0, 0], tgt: [-58, -21.5, 1303], tip3: [-58, -21.5, 1301], la3: { at: [-58, -21, 1303], r: [16, 9, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 65, nerve: 'r4', anchors: [['rhm', [130, 217]], ['r4', [290, 318]]],
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    img: 'usg-spsip.jpg', size: [664,437], box: [0,0,664,437], lab: [["m", 130, 168, "Trapez", "Trapezius"], ["m", 130, 217, "Romboid majör", "Rhomboid major"], ["m", 545, 257, "SPS", "SPS"], ["b", 290, 318, "3. kaburga", "3rd rib"], ["o", 120, 378, "Plevra", "Pleura"], ["o", 50, 418, "Kranial", "Cranial"], ["o", 612, 418, "Kaudal", "Caudal"]],
+    needle: [[623,0],[322,270]], tip: [318,273], la: { cx: 290, cy: 266, rx: 90, ry: 8, rot: 2 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, trapez ve romboidden.', 'The needle advances caudal to cranial in plane, through trapezius and rhomboid.']],
+      [3000, 5200, ['1. Uç kaburgaya dokunur, SPS’nin derinindedir.', '1. The tip touches the rib, deep to SPS.']],
+      [5200, 7800, ['2. LA SPS’yi kaburgadan kaldırır.', '2. LA lifts SPS off the rib.']],
+      [7800, 11000, ['3. LA ince tabaka halinde yayılır; plevraya girmez.', '3. LA spreads as a thin layer; it stays out of the pleura.']]],
+    refs: 'Tulgar 2023 Cureus 10.7759/cureus.34582; Ciftci 2023 Minerva Anestesiol 10.23736/S0375-9393.23.17432-3',
+    src: ['Gerçek kare: Altun G ve ark. J Clin Med 2026;15(14):5629, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Altun G et al. J Clin Med 2026;15(14):5629, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  icnb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [2.0,-6.0,-4.0], fit: [0.5314,0.5314,0.3247] },
+    sag: 1, pkg: 'pvb', ctx: ['esp', 'ust', 'gog'], name: ['İnterkostal sinir bloğu', 'Intercostal nerve block'],
+    title: ['Sanal prob · İnterkostal sinir bloğu (sağ, kaburga açısı, parasagital)', 'Virtual probe · Intercostal nerve block (right, rib angle, parasagittal)'],
+    /* hasta yan/yüzüstü; prob kaburga açısında, orta hattın 5–7 cm lateralinde kaburgalara dik; iğne kaudalden kraniyale düzlem içi, uç üstteki kaburganın alt kenarının hemen altında, iç ve en iç interkostal kaslar arasında; LA plevrayı derine iter (Zinboonyahgoon 2019; Lee 2019) */
+    up: [0, 0, -1], pn: [1, 0, 0], tgt: [-60, -21.5, 1266], tip3: [-60, -21.5, 1264], la3: { at: [-60, -22, 1265], r: [10, 6, 2] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 55, nerve: 'pleura', anchors: [['r5', [60, 340]], ['pleura', [420, 466]]],
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    img: 'usg-icnb.jpg', size: [702,558], box: [0,0,702,558], lab: [["b", 60, 340, "Kaburga", "Rib"], ["m", 400, 285, "İnterkostal", "Intercostal"], ["m", 120, 120, "Sırt kasları", "Back muscles"], ["o", 420, 466, "Plevra", "Pleura"], ["o", 50, 538, "Kranial", "Cranial"], ["o", 650, 538, "Kaudal", "Caudal"]],
+    needle: [[600,137],[183,324]], tip: [179,326], la: { cx: 250, cy: 350, rx: 90, ry: 18, rot: 3 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, kaburganın alt kenarına.', 'The needle advances caudal to cranial in plane, to the lower border of the rib.']],
+      [3000, 5200, ['1. Uç kaburganın alt kenarının hemen altında.', '1. The tip lies just below the lower border of the rib.']],
+      [5200, 7800, ['2. LA plevrayı derine iter.', '2. LA pushes the pleura deeper.']],
+      [7800, 11000, ['3. LA sinir boyunca yayılır; plevraya ve damara girmez.', '3. LA spreads along the nerve; it stays out of the pleura and vessels.']]],
+    refs: 'Zinboonyahgoon 2019 BMC Anesthesiol 10.1186/s12871-019-0762-2; Lee 2019 J Ultrasound Med 10.1002/jum.14758',
+    src: ['Gerçek kare: Xie N ve ark. Front Med 2026;13:1825123, Şekil 2 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Xie N et al. Front Med 2026;13:1825123, Figure 2 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  rifpb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [2.0,3.0,0.0], fit: [0.3138,0.3138,0.2597] },
+    sag: 1, pkg: 'kos', ctx: ['tap'], hide: ['rau'], flat: 1, laBoneLim: 2.2, name: ['Rektointerkostal fasyal plan (RIFP) bloğu', 'Recto-intercostal fascial plane (RIFP) block'],
+    title: ['Sanal prob · RIFP bloğu (sağ, ksifoidin 3–4 cm lateralinde, sagital)', 'Virtual probe · RIFP block (right, 3–4 cm lateral to the xiphoid, sagittal)'],
+    /* hasta sırtüstü; prob ksifoidin 3–4 cm lateralinde sagital, 7. kostal kıkırdak (KK) ve üzerinde rektus; iğne kaudalden kraniyale düzlem içi, uç rektusun derin yüzü ile 7. kıkırdağın ön yüzü arasında; LA bu planda ince tabaka (Tulgar 2023; Danisan 2026) */
+    up: [0, 0, 1], pn: [1, 0, 0], tgt: [-40, -205, 1136], tip3: [-40, -205, 1134], la3: { at: [-40, -206, 1138], r: [16, 9, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'ra', anchors: [['ra', [130, 215]], ['c7', [510, 280]]],
+    names: { c5: ['5. KK', '5th CC'], c6: ['6. KK', '6th CC'], c7: ['7. KK', '7th CC'], c8: ['8. KK', '8th CC'], ra: ['Rektus', 'Rectus'], xip: ['Ksifoid', 'Xiphoid'], stn: ['Sternum', 'Sternum'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'] },
+    img: 'usg-rifpb.jpg', size: [655,573], box: [0,0,655,573], lab: [["m", 130, 215, "Rektus", "Rectus"], ["b", 510, 280, "7. KK", "7th CC"], ["o", 50, 553, "Kaudal", "Caudal"], ["o", 605, 553, "Kranial", "Cranial"]],
+    needle: [[151,30],[424,186]], tip: [429,189], la: { cx: 475, cy: 178, rx: 95, ry: 10, rot: 2 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, rektusun içinden.', 'The needle advances caudal to cranial in plane, through rectus.']],
+      [3000, 5200, ['1. Uç rektus ile 7. kıkırdak arasında.', '1. The tip lies between rectus and the 7th cartilage.']],
+      [5200, 7800, ['2. LA rektusu kıkırdaktan kaldırır.', '2. LA lifts rectus off the cartilage.']],
+      [7800, 11000, ['3. LA ince tabaka halinde yayılır; kıkırdağa ve kasa girmez.', '3. LA spreads as a thin layer; it stays out of cartilage and muscle.']]],
+    refs: 'Tulgar 2023 J Clin Anesth 10.1016/j.jclinane.2023.111163; Danisan 2026 Surg Endosc 10.1007/s00464-026-12787-5',
+    src: ['Gerçek kare: Danisan HG ve ark. Surg Endosc 2026;40(7):5760–5768, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Danisan HG et al. Surg Endosc 2026;40(7):5760–5768, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
   }
 };
 
