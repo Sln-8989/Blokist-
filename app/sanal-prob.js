@@ -611,7 +611,9 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 60, nerve: 'pleura', anchors: [['t5', [130, 262]], ['t6', [628, 215]]],
     names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
     img: 'usg-itp.jpg', size: [673,520], box: [0,0,673,520], lab: [["m", 470, 125, "ESK", "ESM"], ["b", 130, 262, "TÇ", "TP"], ["b", 628, 215, "TÇ", "TP"], ["o", 490, 332, "SKTL", "SCTL"], ["o", 360, 412, "Plevra", "Pleura"], ["o", 50, 498, "Kranial", "Cranial"], ["o", 620, 498, "Kaudal", "Caudal"]],
-    needle: [[82,20],[368,275]], tip: [373,280], la: { cx: 415, cy: 290, rx: 70, ry: 20, rot: 14 }, art: [],
+    /* Sln 25 Ara 2026: "ITP yayılımı yay şeklinde daha kavisli olacak", "kaynaklardan kontrol et": Costache 2017, Cho 2022, Pangthipampai 2025 MRI; LA SKTL'nin arkasında (retro-SKTL), iki TÇ arasında SKTL'yi öne iten, ortada derin yay; TÇ uçlarına doğru incelir */
+    needle: [[82,20],[380,286]], tip: [385,291], la: { cx: 410, cy: 285, rx: 185, ry: 45, rot: 0 }, art: [],
+    laIn: [[235,228],[260,246],[285,261],[310,272],[335,281],[360,287],[385,291],[410,292],[435,291],[460,287],[485,281],[510,272],[535,261],[560,246],[585,228],[585,228],[585,232],[585,232],[560,255],[535,274],[510,290],[485,302],[460,311],[435,316],[410,318],[385,316],[360,311],[335,302],[310,290],[285,274],[260,255],[235,232]],
     ev: [[0, 3000, ['İğne kraniyalden kaudale düzlem içi, ESK’nin içinden.', 'The needle advances cranial to caudal in plane, through ESM.']],
       [3000, 5200, ['1. Uç SKTL’nin arkasında durur, ligamanı geçmez.', '1. The tip stops behind the SCTL without crossing it.']],
       [5200, 7800, ['2. LA ligamanın arkasında birikir.', '2. LA collects behind the ligament.']],
@@ -665,7 +667,9 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'ra', anchors: [['ra', [130, 215]], ['c7', [510, 280]]],
     names: { c5: ['5. KK', '5th CC'], c6: ['6. KK', '6th CC'], c7: ['7. KK', '7th CC'], c8: ['8. KK', '8th CC'], ra: ['Rektus', 'Rectus'], xip: ['Ksifoid', 'Xiphoid'], stn: ['Sternum', 'Sternum'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'] },
     img: 'usg-rifpb.jpg', size: [655,573], box: [0,0,655,573], lab: [["m", 130, 215, "Rektus", "Rectus"], ["b", 510, 280, "7. KK", "7th CC"], ["o", 50, 553, "Kaudal", "Caudal"], ["o", 605, 553, "Kranial", "Cranial"]],
-    needle: [[151,30],[424,186]], tip: [429,189], la: { cx: 475, cy: 178, rx: 95, ry: 10, rot: 2 }, art: [],
+    /* Sln 25 Ara 2026: "RFIPB hilal şeklinde yayılacak": LA 7. kıkırdağın kubbesini saran hilal; rektusun derin yüzü ile kıkırdağın ön yüzü arasında, uçlara doğru incelir */
+    needle: [[151,30],[424,186]], tip: [429,189], la: { cx: 515, cy: 180, rx: 112, ry: 22, rot: 10 }, art: [],
+    laIn: [[415,190],[430,182],[445,175],[460,170],[475,167],[490,165],[505,164],[520,165],[535,166],[550,169],[565,174],[580,183],[595,194],[610,207],[625,221],[625,221],[610,211],[595,201],[580,193],[565,186],[550,184],[535,182],[520,181],[505,180],[490,179],[475,179],[460,180],[445,182],[430,186],[415,190]],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, rektusun içinden.', 'The needle advances caudal to cranial in plane, through rectus.']],
       [3000, 5200, ['1. Uç rektus ile 7. kıkırdak arasında.', '1. The tip lies between rectus and the 7th cartilage.']],
       [5200, 7800, ['2. LA rektusu kıkırdaktan kaldırır.', '2. LA lifts rectus off the cartilage.']],
