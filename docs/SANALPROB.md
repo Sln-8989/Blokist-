@@ -222,6 +222,13 @@ Sln: "Diğer bloklara geçelim", "Sanalprob md dosyası kurallarına göre oluş
 - 3B LA: 24/24 blokta damar, kemik ve kas değerleri ≥1 (t24).
 - PENG'de model hedefi psoas altında, kalça kemiği yüzeyinde (prob ekseninde kemik 30,8 mm, hedef 29,5 mm).
 
+### Grup 6 düzeltmeleri (25 Ara 2026, Sln: "1.Esp de daha geniş anatomi görülmeli 2. Kalan blokların EOİ prob çok lateralde, peng usg karesi hatalı farklı bir usg görüntüsü lazım. QLB blok lokal anestezik yayılımı fasial plan boyunca olacak QL kas çevresine yayılım ince hat şeklinde olmalı.")
+- ESP (ve paravertebral): komşu paket olarak `ust` ve `gog` eklendi; 3B'de skapula, latissimus, serratus ve göğüs duvarı da görünür.
+- EOI: hedef x −114'ten −100'e alındı (midklaviküler hattın, x ≈ −77,5, ~22 mm lateralinde; ön aksiller hat ile midklaviküler hat arası, Elsharkawy 2021). Kesitte DO 10–15 mm, 6. kaburga 23 mm, hedef 21 mm (DO ile kaburga arası).
+- PENG: yeni gerçek kare usg-peng2.jpg (Muawad 2026 Cureus Şekil 1; pediatrik olgu, lineer prob; PT, İPE, AİİS etiketleri silindi). Kare damar içermez (art boş); LA psoas tendonu ile İPE periostu arasında, `laIn` bu aralığı kırpar. Model konveks yelpaze olarak kalır (Girón-Arango 2018 konveks prob).
+- QL2: LA fasya planı boyunca ince hat: karede ry 3 (çizimde ~4 px), `laIn` QL arka yüzündeki fasya bandı; 3B'de la3 r [24,6,1,5], kalınlık 1 mm (t23: kas 1,01).
+- Bütün denetimler: t24 24/24, t13 hatasız, lint 0 hata.
+
 ## Blok durumu
 | Blok | Durum | Not |
 |---|---|---|
