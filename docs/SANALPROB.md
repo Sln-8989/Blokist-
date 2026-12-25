@@ -319,3 +319,7 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - Model notları: modelde 3. kaburga yok; SPS 2–5. kaburgalara yapıştığı için SPSIP 3B hedefi 4. kaburgadadır (gerçek kare 3. kaburga). Modelde multifidus ayrı parça değil; kar paketinde medial kas kitlesi (`lng`) MF, lateral kitle (`ilc`) LG olarak adlandırıldı.
 - Plevra pvb paketinde kas sınıfındadır; LA ondan da en az 1 mm uzak tutulur (3B LA 5/5 temiz).
 - 3B iğne giriş tarafı karedekiyle aynı: TLIP lateralden, ITP kraniyalden, SPSIP/interkostal/RIFPB kaudalden.
+
+### Grup 8 düzeltmeleri (25 Ara 2026)
+- **RIFPB:** Sln: "RFIPB hilal şeklinde yayılacak". LA 7. kıkırdağın kubbesini saran hilal: rektusun derin yüzü ile kıkırdağın ön yüzü arasında, uçlara doğru incelir (laIn hilal poligonu).
+- **ITP:** Sln: "ITP yayılımı yay şeklinde daha kavisli olacak", "ITP açılımını kaynaklardan kontrol et". Kaynaklar: Costache 2017 (10.1111/anae.14004), Cho 2022 mikro-BT (10.1016/j.jclinane.2022.110646), Pangthipampai 2025 MRI (10.1016/j.jclinane.2024.111718). LA SKTL'nin arkasındaki (retro-SKTL) boşlukta toplanır; parasagital görüntüde iki TÇ arasında SKTL'yi öne iten, ortada en derin, TÇ uçlarına doğru incelen bir yay çizer. Oradan kostotransvers foramen ve kostotransvers boşluk yoluyla paravertebral, interkostal ve epidural alana geçer. Çizimde LA plevraya ve TÇ kemiğine girmez. İğne ucu yayın orta-kraniyal kısmında.
