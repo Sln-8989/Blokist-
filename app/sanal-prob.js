@@ -220,16 +220,18 @@ var BLOK = {
     title: ['Sanal prob · Serratus anterior plan (sağ, orta aksiller hat, 5. kaburga)', 'Virtual probe · Serratus anterior plane (right, mid-axillary line, 5th rib)'],
     /* prob orta aksiller hatta 5. kaburga üzerinde sagital (kraniyokaudal); yüzeyel plan LD–SA, derin plan SA–kaburga (Blanco 2013; Mayes 2016) */
     up: [-1, 0, 0], pn: [0, 0, 1], tgt: [-143.9, -97.9, 1206], tip3: [-143.9, -97.9, 1206], la3: { at: [-143.9, -97.9, 1206], r: [26, 22, 3] },
-    tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'sa', anchors: [['sa', [455, 185]], ['lat', [625, 168]]],
+    tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'sa', anchors: [['sa', [428, 205]], ['lat', [842, 140]]],
     names: { sa: ['SA', 'SA'], lat: ['LD', 'LD'], r4: ['4. kosta', '4th rib'], r5: ['5. kosta', '5th rib'], r6: ['6. kosta', '6th rib'], ic: ['İK', 'ICM'], tda: ['TDA', 'TDA'], 'n:ltn': ['LTS', 'LTN'], 'n:lc5': ['LK5', 'LC5'], 'n:ic5': ['İKS5', 'ICN5'] },
-    img: 'usg-sap.jpg', size: [674, 468], box: [0, 0, 674, 468], lab: [["m", 625, 168, "LD", "LD"], ["m", 455, 185, "SA", "SA"], ["b", 346, 300, "Kosta", "Rib"], ["m", 150, 280, "İK", "ICM"], ["o", 120, 385, "Plevra", "Pleura"]],
-    needle: [[340, 0], [598, 213]], tip: [605, 219], la: { cx: 585, cy: 208, rx: 95, ry: 12, rot: 19 }, art: [],
+    /* Sln 25 Ara 2026: "Serratus anterior plan bloğu için de başka usg karesi ara": yeni kare Pais 2025 Şekil 1, lineer prob sagital; solda kraniyal, yüzeyde LD, altında SA, derinde 4. ve 5. kaburga; gerçek kateter LD–SA arasında */
+    img: 'usg-sap2.jpg', size: [907, 477], box: [0, 0, 907, 477], lab: [["m", 842, 140, "LD", "LD"], ["m", 428, 205, "SA", "SA"], ["b", 185, 330, "4. kosta", "4th rib"], ["b", 586, 368, "5. kosta", "5th rib"], ["o", 45, 465, "Kraniyal", "Cranial"], ["o", 862, 465, "Kaudal", "Caudal"]],
+    needle: [[0, 96], [425, 146]], tip: [430, 147], la: { cx: 540, cy: 158, rx: 115, ry: 8, rot: 4 }, art: [[558, 130, 12]],
+    laIn: [[300, 136], [906, 150], [906, 178], [300, 163]],
     ev: [[0, 3000, ['İğne düzlem içi latissimus dorsiyi geçer.', 'The needle advances in plane through latissimus dorsi.']],
       [3000, 5200, ['1. Test dozu: LA latissimus dorsi ile serratus anterior arasında görünür.', '1. Test dose: LA appears between latissimus dorsi and serratus anterior.']],
       [5200, 7800, ['2. LA iki kas arasındaki planı ayırır.', '2. LA separates the plane between the two muscles.']],
       [7800, 11000, ['3. LA yassı tabaka olarak kraniyal ve kaudale yayılır; kasın içine girmez.', '3. LA spreads cranially and caudally as a flat layer; it does not enter the muscle.']]],
     refs: 'Blanco 2013 Anaesthesia 10.1111/anae.12344; Mayes 2016 Anaesthesia 10.1111/anae.13549',
-    src: ['Gerçek kare: Serra S ve ark. Eur J Trauma Emerg Surg 2024;50(6):3177–3188, Şekil 4. İğne ve LA çizimi temsilîdir.', 'Real frame: Serra S et al. Eur J Trauma Emerg Surg 2024;50(6):3177–3188, Figure 4. Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Pais JV ve ark. Cureus 2025;17(1):e77332, Şekil 1 (lineer prob, sagital; yazarların etiketleri silindi). İğne ve LA çizimi temsilîdir.', 'Real frame: Pais JV et al. Cureus 2025;17(1):e77332, Figure 1 (linear probe, sagittal; authors\' labels removed). Needle and LA drawing are illustrative.']
   },
   rsb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
@@ -443,31 +445,32 @@ var BLOK = {
     title: ['Sanal prob · PENG bloğu (sağ kalça, AİİS hizası, pubik ramusa paralel)', 'Virtual probe · PENG block (right hip, at the AIIS, parallel to the pubic ramus)'],
     /* hasta sırtüstü; konveks prob AİİS üzerinde transvers, sonra pubik ramusa paralel ~45° döndürülür (lateral uç kranial); AİİS, iliopubik eminens (İPE), psoas tendonu ve femoral arter aynı görüntüde; iğne lateralden mediale düzlem içi, uç psoas tendonu ile İPE periostu arasında (Girón-Arango 2018; Short 2018) */
     up: [0, 0, 1], pn: [0.7, 0.7, 0], tgt: [-70, -112, 817], tip3: [-72, -112.5, 817], la3: { at: [-68, -110, 820], r: [15, 12, 3] },
-    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'pso', anchors: [['pso', [310, 285]], ['hip', [300, 560]]],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'pso', anchors: [['pso', [390, 285]], ['hip', [150, 385]]],
     names: { hip: ['Kalça kemiği', 'Hip bone'], fem: ['Femur başı', 'Femoral head'], pso: ['Psoas tendonu', 'Psoas tendon'], ili: ['İliakus', 'Iliacus'], pec: ['Pektineus', 'Pectineus'], srt: ['Sartorius', 'Sartorius'], rf: ['RF', 'RF'], tfl: ['TFL', 'TFL'], fa: ['FA', 'FA'], fv: ['FV', 'FV'] },
-    /* Sln 25 Ara 2026: "peng usg karesi hatalı farklı bir usg görüntüsü lazım": yeni kare Muawad 2026 Şekil 1; medial solda İPE, lateralde AİİS, aralarında psoas tendonu (PT), üstte iliakus */
-    img: 'usg-peng2.jpg', size: [854, 789], box: [0, 0, 854, 789], lab: [["m", 310, 268, "Psoas tendonu", "Psoas tendon"], ["b", 130, 372, "İPE", "IPE"], ["b", 690, 200, "AİİS", "AIIS"], ["m", 520, 215, "İliakus", "Iliacus"], ["o", 60, 770, "Medial", "Medial"], ["o", 790, 770, "Lateral", "Lateral"]],
-    needle: [[854, 40], [306, 354]], tip: [300, 358], la: { cx: 300, cy: 356, rx: 55, ry: 9, rot: -10 }, art: [],
-    laIn: [[170, 350], [430, 318], [440, 350], [180, 390]],
+    /* Sln 25 Ara 2026: "peng usg karesi hatalı farklı bir usg görüntüsü lazım" ve "Yetişkin karesi ara": Tang 2023 Şekil 1, yaşlı kalça kırığı olgusu, konveks prob; medial solda İPE, lateralde AİİS, aralarında psoas tendonu, üstte FA; gerçek iğne lateralden mediale */
+    img: 'usg-peng3.jpg', size: [1050, 510], box: [0, 0, 1050, 510], lab: [["m", 390, 268, "Psoas tendonu", "Psoas tendon"], ["b", 125, 405, "İPE", "IPE"], ["b", 735, 300, "AİİS", "AIIS"], ["v", 215, 165, "FA", "FA"], ["m", 470, 125, "İliopsoas", "Iliopsoas"], ["o", 45, 495, "Medial", "Medial"], ["o", 985, 495, "Lateral", "Lateral"]],
+    needle: [[1000, 55], [335, 345]], tip: [330, 347], la: { cx: 262, cy: 322, rx: 62, ry: 20, rot: 10 }, art: [[215, 172, 30]],
+    laIn: [[180, 282], [385, 296], [385, 362], [180, 356]],
     ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, iliakusu geçer.', 'The needle advances in plane from lateral to medial through iliacus.']],
       [3000, 5200, ['1. Uç psoas tendonunun altında, İPE periostu üzerinde; LA burada görünür.', '1. The tip lies beneath the psoas tendon, on the periosteum of the IPE; LA appears here.']],
       [5200, 7800, ['2. LA tendonu kemikten kaldırır.', '2. LA lifts the tendon off the bone.']],
       [7800, 11000, ['3. LA tendon ile periost arasında yayılır; femoral artere, kasa ve kemiğe girmez.', '3. LA spreads between tendon and periosteum; it does not enter the femoral artery, muscle or bone.']]],
     refs: 'Girón-Arango 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000847; Short 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000701',
-    src: ['Gerçek kare: Muawad R ve ark. Cureus 2026;18(2):e103768, Şekil 1 (pediatrik olgu, lineer prob; yazarların etiketleri silindi). İğne ve LA çizimi temsilîdir.', 'Real frame: Muawad R et al. Cureus 2026;18(2):e103768, Figure 1 (paediatric case, linear probe; authors\' labels removed). Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Tang Y ve ark. BMC Anesthesiol 2023;23:383, Şekil 1 (yaşlı kalça kırığı olgusu, konveks prob; yazarların etiketleri ve okları silindi). İğne ve LA çizimi temsilîdir.', 'Real frame: Tang Y et al. BMC Anesthesiol 2023;23:383, Figure 1 (elderly hip fracture patient, curvilinear probe; authors\' labels and arrows removed). Needle and LA drawing are illustrative.']
   },
   ql2: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
-    la3fix: { off: [-5.0,-6.0,-2.0], fit: [0.4783,0.4783,0.4329] },
+    la3fix: { off: [5.0,6.0,-2.0], fit: [0.4783,0.4783,0.4329] },
     laThin: 2, pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL2, posterior)', 'Quadratus lumborum block (QL2, posterior)'],
     title: ['Sanal prob · QL2 (sağ flank, posterior aksiller hat, transvers)', 'Virtual probe · QL2 (right flank, posterior axillary line, transverse)'],
     /* hasta lateral dekübitus, blok tarafı üstte; konveks prob iliak krista ile 12. kaburga arasında posterior aksiller hatta transvers; QL, latissimus dorsi, ESK ve karın yan duvarı kasları; iğne düzlem içi, uç QL'nin arka yüzünde, torakolomber fasyanın orta katmanı ile QL arasında (Blanco 2015; Elsharkawy 2019) */
-    up: [-0.87, 0, -0.5], pn: [0, 1, 0], tgt: [-72.4, -47.3, 990], tip3: [-73.5, -46.5, 990], la3: { at: [-72.4, -47.3, 990], r: [24, 6, 1.5] },
+    up: [-0.87, 0, -0.5], pn: [0, 1, 0], tgt: [-72.4, -47.3, 990], tip3: [-75.4, -45.6, 990], la3: { at: [-72.4, -47.3, 990], r: [24, 6, 1.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 80, nerve: 'ql', anchors: [['ql', [280, 190]], ['eo', [445, 126]]],
     names: { ql: ['QL', 'QL'], lat: ['Latissimus', 'Latissimus'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], l3: ['L3', 'L3'], l2: ['L2', 'L2'], r12: ['12. kaburga', '12th rib'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
     img: 'usg-ql2.jpg', size: [664, 338], box: [0, 0, 664, 338], lab: [["m", 445, 126, "DO", "EO"], ["m", 485, 156, "İO", "IO"], ["m", 530, 184, "TA", "TA"], ["m", 280, 190, "QL", "QL"], ["m", 120, 196, "ESK", "ESM"], ["o", 60, 318, "Posterior", "Posterior"], ["o", 605, 318, "Anterior", "Anterior"]],
     /* Sln 25 Ara 2026: "QLB blok lokal anestezik yayılımı fasial plan boyunca olacak QL kas çevresine yayılım ince hat şeklinde olmalı": LA QL'nin arka yüzündeki fasya çizgisi boyunca ince hat (kalınlık ~4 px), laIn fasya bandını kırpar */
-    needle: [[166, 44], [238, 152]], tip: [242, 156], la: { cx: 275, cy: 158, rx: 55, ry: 3, rot: 3 }, art: [],
+    /* Sln 25 Ara 2026: "QLB blokta iğne kas içine kadar giriyor iğneyi biraz geri çek kasa girmeyecek şekilde": uç QL'nin arka fasyasının üstünde durur */
+    needle: [[166, 44], [228, 136]], tip: [231, 141], la: { cx: 275, cy: 158, rx: 55, ry: 3, rot: 3 }, art: [],
     laIn: [[198, 150], [350, 153], [350, 167], [198, 164]],
     ev: [[0, 3000, ['İğne düzlem içi, latissimus dorsinin altından QL\'nin arka yüzüne ilerler.', 'The needle advances in plane beneath latissimus dorsi to the posterior surface of QL.']],
       [3000, 5200, ['1. Uç QL\'nin arka yüzünde, kasın içine girmeden; LA burada görünür.', '1. The tip rests on the posterior surface of QL without entering the muscle; LA appears here.']],
