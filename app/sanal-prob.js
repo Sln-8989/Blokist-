@@ -311,7 +311,7 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sn', anchors: [['srt', [252, 334]], ['fa', [192, 505]]],
     names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
     img: 'usg-acb3.jpg', size: [615, 695], box: [0, 0, 615, 695], lab: [["m", 252, 334, "Sartorius", "Sartorius"], ["v", 192, 505, "FA", "FA"], ["n", 56, 454, "SS", "SN"], ["m", 317, 526, "ALK", "ALM"], ["m", 502, 588, "AMK", "AMM"], ["m", 44, 560, "VMK", "VMM"], ["o", 80, 22, "Anterolateral", "Anterolateral"], ["o", 535, 22, "Posteromedial", "Posteromedial"]],
-    needle: [[0, 392], [92, 452]], tip: [96, 455], la: { cx: 100, cy: 462, rx: 45, ry: 14, rot: 0 },
+    needle: [[0, 318], [110, 454]], tip: [114, 458], la: { cx: 100, cy: 462, rx: 45, ry: 14, rot: 0 },
     /* FA lümeni karede ölçüldü (yaklaşık 124x88 px elips, iki daireyle); bu karede ven görünmüyor (Sln: "Ven değil sadece arterin ve sinirlerin göründüğü usg bul") */
     art: [[165, 505, 44], [220, 505, 44]],
     ev: [[0, 3000, ['İğne anterolateralden düzlem içi, vastus medialis üzerinden sartoriusun altına ilerler.', 'The needle advances in plane from anterolateral, over vastus medialis to beneath sartorius.']],
