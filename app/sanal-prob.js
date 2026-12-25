@@ -505,17 +505,18 @@ var BLOK = {
   },
   ql3: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
-    la3fix: { off: [-5.0,-3.0,1.0], fit: [0.2824,0.2824,0.2597] },
+    la3fix: { off: [-10.0,6.0,4.0], fit: [0.5314,0.5314,0.2597] },
     pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL3, transmüsküler)', 'Quadratus lumborum block (QL3, transmuscular)'],
     title: ['Sanal prob · QL3 (sağ, L4 düzeyi, yonca işareti)', 'Virtual probe · QL3 (right, L4 level, shamrock sign)'],
     /* hasta lateral dekübitus; konveks prob iliak krista üstünde posterior aksiller hatta transvers, yonca işareti (TÇ, QL, psoas, ESK); iğne arkadan öne QL'yi geçer, uç QL ile psoas arasındaki fasya planında (Dam 2017; Hansen 2019) */
-    up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-49, -67.5, 965], tip3: [-50.5, -66.5, 965], la3: { at: [-49, -67.5, 965], r: [20, 14, 2.5] },
+    up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-79.5, -60.5, 965], tip3: [-79, -61, 965], la3: { at: [-80, -63, 965], r: [20, 14, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 100, nerve: 'ql', anchors: [['ql', [372, 258]], ['pso', [285, 412]]],
     names: { ql: ['QL', 'QL'], pso: ['PM', 'PM'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], lat: ['LD', 'LD'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], l4: ['L4', 'L4'], l3: ['L3', 'L3'] },
     img: 'usg-ql3.jpg', size: [660, 552], box: [0, 0, 660, 552], lab: [["m", 262, 122, "DO", "EO"], ["m", 170, 132, "İO", "IO"], ["m", 205, 170, "TA", "TA"], ["m", 428, 182, "LD", "LD"], ["m", 372, 258, "QL", "QL"], ["m", 285, 412, "PM", "PM"], ["m", 598, 337, "ESK", "ESM"], ["b", 470, 420, "TÇ", "TP"], ["b", 330, 524, "VK", "VB"]],
     /* uç QL'nin alt (ön) kenarında, QL ile psoas arasındaki planda; LA kas içine taşmaz (laIn) */
     /* Sln 25 Ara 2026: "QL3 TA ve QL altına yayılan koltuk değneği şeklinde": LA QL'nin ön kenarı boyunca (sap) uzanır, QL'nin lateral kenarından TA'nın altına kollanır (koltuk); kaslara girmez */
-    needle: [[619, 75], [394, 346]], tip: [390, 351], la: { cx: 324, cy: 303, rx: 100, ry: 70, rot: 0 }, art: [],
+    /* Sln 25 Ara 2026: "QL3 blokta probu konveks prob göster ve iğne TA ile QL kas arasına gelsin" */
+    needle: [[619, 75], [314, 237]], tip: [319, 240], la: { cx: 324, cy: 303, rx: 100, ry: 70, rot: 0 }, art: [],
     laIn: [[452, 362], [452, 384], [300, 356], [282, 342], [274, 252], [200, 240], [196, 222], [322, 232], [300, 252], [300, 334]],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, QL\'nin içinden geçer.', 'The needle advances posterior to anterior in plane, through QL.']],
       [3000, 5200, ['1. Test dozu: LA QL ile psoas majör arasında görünür.', '1. Test dose: LA appears between QL and psoas major.']],
@@ -572,7 +573,8 @@ var BLOK = {
     names: { srt: ['Sartorius', 'Sartorius'], ili: ['İliakus', 'Iliacus'], io: ['İO', 'IO'], hip: ['İlium', 'Ilium'], pso: ['Psoas', 'Psoas'], tfl: ['TFL', 'TFL'] },
     img: 'usg-sifib.jpg', size: [760, 484], box: [0, 0, 760, 484], lab: [["m", 142, 118, "Sartorius", "Sartorius"], ["m", 607, 190, "İO", "IO"], ["v", 342, 150, "DSİA", "DCIA"], ["o", 545, 240, "Fasya iliaka", "Fascia iliaca"], ["m", 331, 322, "İliakus", "Iliacus"], ["b", 300, 452, "İlium", "Ilium"], ["o", 50, 470, "Kaudal", "Caudal"], ["o", 700, 470, "Kraniyal", "Cranial"]],
     /* Sln 25 Ara 2026: "SFIPB başka bir usg karesi bul" → Lim 2024 Cureus Şekil 1 (yetişkin, papyon işareti net); kaudal solda, model kesitiyle aynı yön */
-    needle: [[0, 60], [324, 222]], tip: [330, 226], la: { cx: 430, cy: 258, rx: 150, ry: 15, rot: 17 }, art: [[342, 167, 11]],
+    /* Sln 25 Ara 2026: "SFIPB ta iğne fascia iliacaya doğru gelsin": iğne sığ açıyla fasya iliakaya yönelir, ucu fasyanın hemen altında */
+    needle: [[0, 70], [324, 219]], tip: [330, 222], la: { cx: 430, cy: 256, rx: 150, ry: 15, rot: 17 }, art: [[342, 167, 11]],
     laIn: [[250,194],[320,218],[390,241],[460,265],[530,280],[600,288],[670,297],[740,305],[740,336],[670,328],[600,319],[530,311],[460,296],[390,272],[320,248],[250,225]],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, sartorius ve fasya iliakayı geçer.', 'The needle advances caudal to cranial in plane, through sartorius and the fascia iliaca.']],
       [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, iliakus üzerinde görünür.', '1. Test dose: LA appears under the fascia iliaca, on iliacus.']],
@@ -605,7 +607,7 @@ function tipsHtml(key) {
   var T = typeof window !== 'undefined' && window.BNUSG && window.BNUSG.tips ? window.BNUSG.tips(key) : null;
   if (!T) return '';
   var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  return '<details class="svp-tips" open><summary>💡 ' + w('Uygulama ipuçları', 'Practical tips') + '</summary><ol>' +
+  return '<details class="svp-tips"><summary>💡 ' + w('Uygulama ipuçları', 'Practical tips') + '</summary><ol>' +
     T.list.map(function (t) { return '<li>' + e(w(t[0], t[1])) + '</li>'; }).join('') + '</ol><p>' + e(w(T.all[0], T.all[1])) + '</p></details>';
 }
 export function open(key, host) {
@@ -860,8 +862,8 @@ function build(J, buf, img) {
   var so = S.B.startOff || { dx: -0.03, dy: 0.03, yaw: 30, tilt: 15 }, U = S.B.uzman;
   S.B.start = S.B.start || { x: U.x + so.dx, y: U.y + so.dy, yaw: clamp(U.yaw + so.yaw, -90, 90), tilt: clamp(U.tilt + so.tilt, -40, 40) };
   S.pose = Object.assign({}, S.B.start);
-  S.probe = makeProbe(false); M.add(S.probe);
-  S.ghostP = makeProbe(true); S.ghostP.visible = false; M.add(S.ghostP);
+  S.probe = makeProbe(false, S.B.cvx); M.add(S.probe);
+  S.ghostP = makeProbe(true, S.B.cvx); S.ghostP.visible = false; M.add(S.ghostP);
   setProbeObj(S.ghostP, S.B.uzman);
   /* iğne ve LA (3B) */
   S.ndl = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, 1, 8).translate(0, 0.5, 0).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xdde3e8, metalness: 0.9, roughness: 0.25 }));
@@ -970,16 +972,34 @@ function frame(p) {
   return { C: C, L: L, D: D, E: E, N: N };
 }
 
-function makeProbe(ghost) {
-  var g = new THREE.Group();
+/* konveks blokta (B.cvx) 3B prob da konveks: kavisli geniş yüz ve yelpaze ışın (Sln 25 Ara 2026: "QL3 blokta probu konveks prob göster") */
+function makeProbe(ghost, cvx) {
+  var g = new THREE.Group(), face, neck;
   var mat = ghost ? new THREE.MeshBasicMaterial({ color: 0x7CE3F0, wireframe: true, transparent: true, opacity: 0.7 }) : new THREE.MeshStandardMaterial({ color: 0xE6ECEF, roughness: 0.35 });
-  var face = new THREE.Mesh(new THREE.BoxGeometry(0.040, 0.012, 0.011), mat); face.position.y = 0.006; g.add(face);
-  var neck = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.016, 0.016), mat); neck.position.y = 0.020; g.add(neck);
-  var hand = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.07, 16), mat); hand.position.y = 0.062; g.add(hand);
+  var R = 0.04, w = 0.05, y0 = R - Math.sqrt(R * R - w * w / 4), a0 = Math.asin(w / 2 / R);
+  if (cvx) {
+    var sh = new THREE.Shape(); sh.moveTo(-w / 2, y0);
+    for (var i = 1; i <= 16; i++) { var t = -a0 + 2 * a0 * i / 16; sh.lineTo(R * Math.sin(t), R - R * Math.cos(t)); }
+    sh.lineTo(w / 2, 0.020); sh.lineTo(-w / 2, 0.020); sh.closePath();
+    face = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.013, bevelEnabled: false, curveSegments: 16 }).translate(0, 0, -0.0065), mat); g.add(face);
+    neck = new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.014, 0.016), mat); neck.position.y = 0.027; g.add(neck);
+  } else {
+    face = new THREE.Mesh(new THREE.BoxGeometry(0.040, 0.012, 0.011), mat); face.position.y = 0.006; g.add(face);
+    neck = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.016, 0.016), mat); neck.position.y = 0.020; g.add(neck);
+  }
+  var hand = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.07, 16), mat); hand.position.y = cvx ? 0.068 : 0.062; g.add(hand);
   if (!ghost) {
     /* işaret çentiği: ekranın soluna (lateral) denk gelen uç */
-    var mk = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.006, 0.013), new THREE.MeshStandardMaterial({ color: 0x2F80ED })); mk.position.set(-0.0185, 0.012, 0); g.add(mk);
-    var beam = new THREE.Mesh(new THREE.PlaneGeometry(0.038, 0.06).translate(0, -0.03, 0), new THREE.MeshBasicMaterial({ color: 0x5ad1e6, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false }));
+    var mk = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.006, 0.013), new THREE.MeshStandardMaterial({ color: 0x2F80ED })); mk.position.set(cvx ? -0.0235 : -0.0185, cvx ? 0.016 : 0.012, 0); g.add(mk);
+    var bg;
+    if (cvx) {
+      var fs = new THREE.Shape(), A = a0 * 1.15, R1 = R + 0.06;
+      fs.moveTo(R * Math.sin(-A), R - R * Math.cos(-A));
+      for (var j = 1; j <= 16; j++) { var u = -A + 2 * A * j / 16; fs.lineTo(R * Math.sin(u), R - R * Math.cos(u)); }
+      for (var k2 = 16; k2 >= 0; k2--) { var v = -A + 2 * A * k2 / 16; fs.lineTo(R1 * Math.sin(v), R - R1 * Math.cos(v)); }
+      fs.closePath(); bg = new THREE.ShapeGeometry(fs);
+    } else bg = new THREE.PlaneGeometry(0.038, 0.06).translate(0, -0.03, 0);
+    var beam = new THREE.Mesh(bg, new THREE.MeshBasicMaterial({ color: 0x5ad1e6, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false }));
     beam.renderOrder = 4; g.add(beam); g.userData.beam = beam;
     g.traverse(function (o) { o.userData.probe = 1; });
   }
@@ -1591,7 +1611,7 @@ var CSS =
   '.svp-qb i{display:block;height:100%;width:0;background:#c98b2b;transition:width .2s}.svp-qb.ok i{background:#27AE60}.svp-qt{font-weight:600;min-width:13em;text-align:right}' +
   '.svp-hint{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.45}.svp-hint li{color:#F2C94C}.svp-hint li.ok{color:#7fd39a}' +
   '.svp-k{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 14px}.svp-k label{display:flex;align-items:center;gap:8px;min-height:44px}.svp-k input{width:150px}.svp-k output{min-width:3.2em;color:#9AADB4}' +
-  '.svp-tips{margin:8px 0 0;padding:8px 10px;border:1px solid #2c444c;border-radius:10px;background:#101c21;color:#D7E3E6;font-size:13px;line-height:1.45}.svp-tips summary{cursor:pointer;font-weight:700;color:#F2C94C;min-height:32px;display:flex;align-items:center}.svp-tips ol{margin:6px 0 6px 18px;padding:0}.svp-tips li{margin:0 0 5px}.svp-tips p{margin:6px 0 0;color:#9fb3b8;font-size:12px}' +
+  '.svp-tips{margin:8px 0 0;padding:8px 10px;border:1px solid #2c444c;border-radius:10px;background:#101c21;color:#D7E3E6;font-size:13px;line-height:1.45}.svp-tips summary{cursor:pointer;font-weight:700;color:#F2C94C;min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}.svp-tips summary::-webkit-details-marker{display:none}.svp-tips summary::after{content:"▸";margin-left:auto;transition:transform .15s}.svp-tips[open] summary::after{transform:rotate(90deg)}.svp-tips ol{margin:6px 0 6px 18px;padding:0}.svp-tips li{margin:0 0 5px}.svp-tips p{margin:6px 0 0;color:#9fb3b8;font-size:12px}' +
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
