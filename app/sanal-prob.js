@@ -676,6 +676,98 @@ var BLOK = {
       [7800, 11000, ['3. LA ince tabaka halinde yayılır; kıkırdağa ve kasa girmez.', '3. LA spreads as a thin layer; it stays out of cartilage and muscle.']]],
     refs: 'Tulgar 2023 J Clin Anesth 10.1016/j.jclinane.2023.111163; Danisan 2026 Surg Endosc 10.1007/s00464-026-12787-5',
     src: ['Gerçek kare: Danisan HG ve ark. Surg Endosc 2026;40(7):5760–5768, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Danisan HG et al. Surg Endosc 2026;40(7):5760–5768, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  sci: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [5.0,3.0,2.0], fit: [0.4783,0.4783,0.1623] },
+    pkg: 'glt', name: ['Subgluteal siyatik sinir bloğu', 'Subgluteal sciatic nerve block'],
+    title: ['Sanal prob · Subgluteal siyatik blok (sağ, BT ile İT arası, enine)', 'Virtual probe · Subgluteal sciatic block (right, between GT and IT, transverse)'],
+    /* hasta yan/yüzüstü; prob büyük trokanter (BT) ile iskial tüberosite (İT) arasında, gluteal kıvrım düzeyinde enine; iğne lateralden mediale düzlem içi, gluteus maksimusun içinden; uç sinirin lateral kenarında, subgluteal boşlukta; LA sinirin çevresini sarar (Karmakar 2007; Danisan 2022) */
+    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-92, -42, 760], tip3: [-95, -42, 760], la3: { at: [-92, -42, 760], r: [12, 12, 4] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 80, nerve: 'n:sci', anchors: [['gmx', [320, 150]], ['fem', [139, 372]]],
+    names: { gmx: ['GMaks', 'GMax'], gmd: ['GMed', 'GMed'], fem: ['BT', 'GT'], hip: ['İT', 'IT'], qf: ['KF', 'QF'], am: ['AM', 'AM'], bfl: ['BF', 'BF'], st: ['ST', 'ST'], smb: ['SM', 'SM'], 'n:sci': ['Siyatik', 'Sciatic'] },
+    img: 'usg-sci.jpg', size: [700,669], box: [0,0,700,669], lab: [["m", 320, 150, "GMaks", "GMax"], ["b", 139, 372, "BT", "GT"], ["b", 575, 385, "İT", "IT"], ["n", 456, 303, "Siyatik", "Sciatic"], ["o", 48, 20, "Lateral", "Lateral"], ["o", 652, 20, "Medial", "Medial"]],
+    needle: [[85,118],[396,284]], tip: [402,287], la: { cx: 428, cy: 287, rx: 78, ry: 32, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, gluteus maksimusun içinden.', 'The needle advances lateral to medial in plane, through gluteus maximus.']],
+      [3000, 5200, ['1. Test dozu: LA sinirin lateral kenarında, subgluteal boşlukta görünür.', '1. Test dose: LA appears at the lateral edge of the nerve, in the subgluteal space.']],
+      [5200, 7800, ['2. LA sinirin üstüne ve altına yayılır.', '2. LA spreads over and under the nerve.']],
+      [7800, 11000, ['3. LA siniri sarar; kasa ve sinir içine girmez.', '3. LA surrounds the nerve; it stays out of muscle and the nerve itself.']]],
+    refs: 'Karmakar 2007 Br J Anaesth 10.1093/bja/ael364; Danisan 2022 J Vasc Interv Radiol 10.1016/j.jvir.2021.10.018',
+    src: ['Gerçek kare: Fahim HM ve ark. Anesth Pain Med 2023;13(6):e142479, Şekil 2 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Fahim HM et al. Anesth Pain Med 2023;13(6):e142479, Figure 2 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  lpb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [-5.0,6.0,4.0], fit: [0.6561,0.6561,0.1623] },
+    pkg: 'kar', cvx: 1, ctx: ['esp'], name: ['Lomber pleksus bloğu (Shamrock)', 'Lumbar plexus block (Shamrock)'],
+    title: ['Sanal prob · Lomber pleksus bloğu, Shamrock (sağ, L3–L4, enine)', 'Virtual probe · Lumbar plexus block, Shamrock (right, L3–L4, transverse)'],
+    /* hasta yan yatar, blok tarafı üstte; konveks prob iliak krestin üstünde orta aksiller hatta enine, sonra arkaya kaydırılır; üç yaprak: psoas (önde), QL (TÇ ucunda), ES (arkada); iğne arkadan öne düzlem içi, ES ve QL'nin içinden; uç psoasın posteromedial kısmında, TÇ'nin önünde, pleksusun lateralinde; LA psoas içi kompartmanda (Strid 2017; Sauter 2015) */
+    up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-46, -70, 972], tip3: [-46, -68, 972], la3: { at: [-46, -70, 972], r: [10, 12, 4] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 120, nerve: 'pso', anchors: [['pso', [255, 232]], ['ql', [414, 188]]],
+    names: { l2: ['L2', 'L2'], l3: ['L3', 'L3'], l4: ['L4', 'L4'], pso: ['Psoas', 'Psoas'], ql: ['QL', 'QL'], lng: ['ES', 'ES'], ilc: ['ES', 'ES'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], lat: ['LD', 'LD'] },
+    img: 'usg-lpb.jpg', size: [704,455], box: [0,0,704,455], lab: [["m", 284, 72, "EO", "EO"], ["m", 345, 104, "İO", "IO"], ["m", 222, 118, "TA", "TA"], ["m", 414, 188, "QL", "QL"], ["m", 255, 232, "Psoas", "Psoas"], ["m", 540, 270, "ES", "ES"], ["b", 418, 312, "TÇ", "TP"], ["b", 276, 378, "L3 cismi", "L3 body"], ["o", 52, 18, "Ön", "Anterior"], ["o", 650, 18, "Arka", "Posterior"]],
+    needle: [[566,127],[350,279]], tip: [345,283], la: { cx: 322, cy: 280, rx: 60, ry: 22, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne arkadan öne düzlem içi, ES ve QL’nin içinden.', 'The needle advances posterior to anterior in plane, through ES and QL.']],
+      [3000, 5200, ['1. Uç psoasın arka kısmında, TÇ’nin önünde durur.', '1. The tip stops in the posterior psoas, in front of the TP.']],
+      [5200, 7800, ['2. LA psoas içi kompartmanda pleksusun çevresine yayılır.', '2. LA spreads around the plexus in the intrapsoas compartment.']],
+      [7800, 11000, ['3. LA psoas içinde kalır; kemiğe, böbreğe ve damara girmez.', '3. LA stays inside psoas; it stays out of bone, kidney and vessels.']]],
+    refs: 'Strid 2017 Br J Anaesth 10.1093/bja/aew464; Sauter 2015 Eur J Anaesthesiol 10.1097/EJA.0000000000000265',
+    src: ['Gerçek kare: Wang X ve ark. Trials 2023;24:596, Şekil 3 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Wang X et al. Trials 2023;24:596, Figure 3 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  saphen: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [2.0,-6.0,-4.0], fit: [1.0000,0.7225,0.6141] },
+    pkg: 'acb', name: ['Safen sinir bloğu', 'Saphenous nerve block'],
+    title: ['Sanal prob · Safen sinir bloğu (sağ uyluk ortası, medial, enine)', 'Virtual probe · Saphenous nerve block (right mid-thigh, medial, transverse)'],
+    /* hasta sırtüstü, uyluk dışa dönük; prob uyluk ortasında medialde enine; sartorius altında femoral arter (FA), safen sinir (SS) arterin anterolateralinde; iğne lateralden düzlem içi, vastus medialis üzerinden sartoriusun altına; LA sinirin çevresinde, arterin lateralinde (Krombach 2007; Manickam 2009) */
+    up: [0.6, 0, 0.8], pn: [0, 1, 0], tgt: [-41, -125, 600], tip3: [-43, -125, 600], la3: { at: [-41, -125, 600], r: [4, 14, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sn', anchors: [['srt', [470, 325]], ['fa', [405, 450]]],
+    names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
+    img: 'usg-saphen.jpg', size: [675,504], box: [0,0,675,504], lab: [["m", 470, 325, "Sartorius", "Sartorius"], ["m", 110, 425, "VM", "VM"], ["v", 405, 450, "FA", "FA"], ["n", 318, 432, "SS", "SN"], ["o", 48, 24, "Lateral", "Lateral"], ["o", 628, 24, "Medial", "Medial"]],
+    needle: [[0,153],[304,383]], tip: [308,386], la: { cx: 325, cy: 400, rx: 62, ry: 15, rot: 8 }, /* FA lümeni (koyu, atımlı alan) dışlanır */ art: [[405,462,42]],
+    ev: [[0, 3000, ['İğne lateralden düzlem içi, vastus medialis üzerinden sartoriusun altına.', 'The needle advances in plane from lateral, over vastus medialis to beneath sartorius.']],
+      [3000, 5200, ['1. Test dozu: LA sartoriusun altında, sinirin yanında görünür.', '1. Test dose: LA appears beneath sartorius, next to the nerve.']],
+      [5200, 7800, ['2. LA safen siniri kaldırır.', '2. LA lifts the saphenous nerve.']],
+      [7800, 11000, ['3. LA siniri sarar; arter ve ven lümenine ve kasa girmez.', '3. LA surrounds the nerve; it stays out of the artery, vein and muscle.']]],
+    refs: 'Krombach 2007 Reg Anesth Pain Med 10.1016/j.rapm.2007.04.006; Manickam 2009 Reg Anesth Pain Med 10.1097/aap.0b013e3181bfbf84',
+    src: ['Gerçek kare: Siddiqui N ve ark. Cureus 2025;17(6):e86492, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Siddiqui N et al. Cureus 2025;17(6):e86492, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  gnb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [0.0,0.0,-4.0], fit: [0.1422,0.2725,0.8500] },
+    sag: 1, pkg: 'diz', name: ['Genikülar sinir bloğu (superomedial)', 'Genicular nerve block (superomedial)'],
+    title: ['Sanal prob · Superomedial genikülar sinir bloğu (sağ diz, medial, uzunlamasına)', 'Virtual probe · Superomedial genicular nerve block (right knee, medial, longitudinal)'],
+    /* hasta sırtüstü, diz altında yastık; prob dizin medialinde femura paralel, femur gövdesinin medial kondile geçtiği yerde; superomedial genikülar arter (GA) kemik yüzeyinde; iğne proksimalden distale düzlem içi, uç kemik yüzeyinde arterin yanında; LA kemik yüzeyi boyunca vastus medialisin altında (Kim 2019; Kolakkanni 2023) */
+    up: [1, 0, 0], pn: [0, 0, 1], tgt: [-36, -84, 412], tip3: [-36, -84, 414], la3: { at: [-36, -84, 410], r: [4, 14, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:smn', anchors: [['fem', [105, 560]], ['vm', [250, 215]]],
+    names: { fem: ['Femur', 'Femur'], tib: ['Tibia', 'Tibia'], vm: ['VM', 'VM'], am: ['AM', 'AM'], srt: ['Sartorius', 'Sartorius'], gr: ['Grasilis', 'Gracilis'], smg: ['GA', 'GA'], dga: ['İGA', 'DGA'], 'n:smn': ['SMGS', 'SMGN'], 'n:sn': ['SS', 'SN'] },
+    img: 'usg-gnb.jpg', size: [642,817], box: [0,0,642,817], lab: [["v", 285, 538, "GA", "GA"], ["b", 105, 560, "Medial kondil", "Medial condyle"], ["b", 480, 790, "Femur", "Femur"], ["m", 250, 215, "VM", "VM"], ["o", 52, 70, "Distal", "Distal"], ["o", 580, 70, "Proksimal", "Proximal"]],
+    /* iğne kemik yüzeyine, GA'nın 45 px proksimaline kadar uzatıldı (Kolakkanni 2023: uç kemik yüzeyinde, sinire ~2 mm); LA kemik yüzeyinde VM altında ince bant, kemiğe ve arter lümenine girmez */
+    needle: [[640,249],[335,529]], tip: [330,533], la: { cx: 318, cy: 530, rx: 125, ry: 30, rot: 27 }, art: [[285,538,9]],
+    laIn: [[205,480],[220,484],[235,487],[250,491],[265,496],[280,501],[295,507],[310,514],[325,522],[340,530],[355,539],[370,549],[385,560],[400,571],[415,583],[430,595],[430,598],[415,590],[400,582],[385,574],[370,567],[355,560],[340,552],[325,544],[310,537],[295,529],[280,521],[265,514],[250,506],[235,498],[220,491],[205,484]],
+    ev: [[0, 3000, ['İğne proksimalden distale düzlem içi, vastus medialisin altından kemiğe.', 'The needle advances proximal to distal in plane, beneath vastus medialis to the bone.']],
+      [3000, 5200, ['1. Uç kemik yüzeyinde, arterin yanında durur.', '1. The tip stops on the bone surface, next to the artery.']],
+      [5200, 7800, ['2. LA kemik yüzeyi boyunca açılır.', '2. LA opens along the bone surface.']],
+      [7800, 11000, ['3. LA arterle birlikte siniri sarar; arter lümenine, kemiğe ve kasa girmez.', '3. LA surrounds the nerve with the artery; it stays out of the artery lumen, bone and muscle.']]],
+    refs: 'Kim 2019 Pain Physician PMID 30921977; Kolakkanni 2023 BMC Musculoskelet Disord 10.1186/s12891-023-06761-8',
+    src: ['Gerçek kare: Ramanujam V ve ark. Cureus 2023;15(9):e44550, Şekil 1A (CC BY 3.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Ramanujam V et al. Cureus 2023;15(9):e44550, Figure 1A (CC BY 3.0). Needle and LA drawing are illustrative.']
+  },
+  ankle: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
+    la3fix: { off: [0.0,-6.0,-3.0], fit: [0.3206,1.0000,0.6141] },
+    pkg: 'aya', name: ['Ayak bileği bloğu, tibial sinir', 'Ankle block, tibial nerve'],
+    title: ['Sanal prob · Ayak bileği bloğu, tibial sinir (sağ, medial malleol üstü, enine)', 'Virtual probe · Ankle block, tibial nerve (right, above the medial malleolus, transverse)'],
+    /* hasta sırtüstü, bacak dışa dönük; prob medial malleolün hemen üstünde enine; posterior tibial arter (A) iki veniyle (V), tibial sinir (TS) arterin posteriorunda ve derininde; iğne arkadan öne düzlem içi; LA siniri sarar, damarlara girmez (Redborg 2009; Benimeli-Fenollar 2025) */
+    up: [1, 0, 0], pn: [0, 1, 0], tgt: [-61, -52, 36], tip3: [-61, -50, 36], la3: { at: [-61, -52, 36], r: [8, 10, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:tn', anchors: [['tib', [150, 130]], ['pta', [494, 112]]],
+    names: { tib: ['Tibia', 'Tibia'], fib: ['Fibula', 'Fibula'], pta: ['A', 'A'], ptv: ['V', 'V'], tp: ['TP', 'TP'], fdl: ['FDL', 'FDL'], fhl: ['FHL', 'FHL'], ach: ['Aşil', 'Achilles'], gsv: ['BSV', 'GSV'], 'n:tn': ['TS', 'TN'], 'n:sn': ['SS', 'SN'] },
+    img: 'usg-ankle.jpg', size: [678,440], box: [0,0,678,440], lab: [["b", 150, 130, "Tibia", "Tibia"], ["v", 494, 112, "A", "A"], ["v", 456, 122, "V", "V"], ["v", 534, 128, "V", "V"], ["n", 418, 168, "TS", "TN"], ["o", 48, 420, "Anterior", "Anterior"], ["o", 624, 420, "Posterior", "Posterior"]],
+    needle: [[674,96],[458,181]], tip: [453,182], la: { cx: 450, cy: 180, rx: 58, ry: 22, rot: -8 }, /* posterior tibial arter ve iki ven dışlanır */ art: [[494,112,14],[456,122,11],[534,128,11]],
+    ev: [[0, 3000, ['İğne arkadan öne düzlem içi, arterin arkasından.', 'The needle advances posterior to anterior in plane, behind the artery.']],
+      [3000, 5200, ['1. Test dozu: LA sinirin arka kenarında görünür.', '1. Test dose: LA appears at the posterior edge of the nerve.']],
+      [5200, 7800, ['2. LA siniri damarlardan ayırır.', '2. LA separates the nerve from the vessels.']],
+      [7800, 11000, ['3. LA siniri sarar; arter ve ven lümenine girmez.', '3. LA surrounds the nerve; it stays out of the artery and vein lumens.']]],
+    refs: 'Redborg 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e3181a343a2; Benimeli-Fenollar 2025 Clin Pract 10.3390/clinpract15120227',
+    src: ['Gerçek kare: Iborra Á ve ark. Front Neurol 2023;14:1135379, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Iborra Á et al. Front Neurol 2023;14:1135379, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
   }
 };
 
