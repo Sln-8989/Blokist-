@@ -1251,8 +1251,8 @@ function bindUI() {
   var ry = R.querySelector('.r-yaw'), rt = R.querySelector('.r-tilt'), rd = R.querySelector('.r-dep');
   function syncSliders() { ry.value = S.pose.yaw; rt.value = S.pose.tilt; rd.value = S.depth; R.querySelector('.o-yaw').textContent = Math.round(S.pose.yaw) + '°'; R.querySelector('.o-tilt').textContent = Math.round(S.pose.tilt) + '°'; R.querySelector('.o-dep').textContent = (S.depth / 10) + ' cm'; }
   S.syncSliders = syncSliders; syncSliders();
-  ry.oninput = function () { S.pose.yaw = +ry.value; changed(); };
-  rt.oninput = function () { S.pose.tilt = +rt.value; changed(); };
+  ry.oninput = function () { S.hold = true; S.locked = false; S.snap = false; S.pose.yaw = +ry.value; changed(); };
+  rt.oninput = function () { S.hold = true; S.locked = false; S.snap = false; S.pose.tilt = +rt.value; changed(); };
   rd.oninput = function () { S.depth = +rd.value; syncSliders(); };
   function tog(sel, prop, after) { var b = R.querySelector(sel); b.onclick = function () { S[prop] = !S[prop]; b.setAttribute('aria-pressed', S[prop]); if (after) after(); }; }
   tog('.b-ghost', 'ghost', function () { S.ghostP.visible = S.ghost; });
@@ -1265,7 +1265,7 @@ function bindUI() {
   tog('.b-real', 'real', function () { S.anim = null; realLabel(); changed(); });
   R.querySelector('.z-in').onclick = function () { S.orb.r = clamp(S.orb.r * 0.85, 0.12, 1.4); };
   R.querySelector('.z-out').onclick = function () { S.orb.r = clamp(S.orb.r / 0.85, 0.12, 1.4); };
-  R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; S.snap = false; S.locked = false; S.real = true; R.querySelector('.b-real').setAttribute('aria-pressed', 'true'); S.realLabel(); changed(); };
+  R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; S.snap = false; S.locked = false; S.hold = false; S.real = true; R.querySelector('.b-real').setAttribute('aria-pressed', 'true'); S.realLabel(); changed(); };
   R.querySelector('.b-ndl').onclick = function () { if (S.m && S.m.ok) { S.anim = { t0: performance.now() }; prepNeedle3d(); } };
 
   /* sürükleme: probta → kaydır; boşlukta → kamerayı çevir */
@@ -1292,7 +1292,7 @@ function bindUI() {
     if (drag.mode === 'p') {
       ndc(e); var h = skinHit(); if (!h) return;
       if (drag.ox == null) { drag.ox = S.pose.x - h.x; drag.oy = S.pose.y - h.y; return; }
-      S.pose.x = h.x + drag.ox; S.pose.y = h.y + drag.oy; limPose(S.pose); changed();
+      S.pose.x = h.x + drag.ox; S.pose.y = h.y + drag.oy; S.hold = false; limPose(S.pose); changed();
     }
     else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 2.95); drag.x = e.clientX; drag.y = e.clientY; }
   });
@@ -1317,26 +1317,26 @@ function bindUI() {
   plab('t+', w(cap(tw) + ' eğ', 'Tilt ' + tw)); plab('t-', w(cap(tw2) + ' eğ', 'Tilt ' + tw2));
   function step(a) {
     var p = S.pose;
-    if (PA[a]) { p.x += PA[a][0][0] * 0.002 * PA[a][1]; p.y += PA[a][0][1] * 0.002 * PA[a][1]; }
-    else if (a === 'r+') p.yaw += 3; else if (a === 'r-') p.yaw -= 3; else if (a === 't+') p.tilt += 2; else if (a === 't-') p.tilt -= 2;
+    /* döndürme ve eğme elle yapılır: prob uzman pozuna geri çekilmez (S.hold; Sln 25 Ara 2026: "Döndür butonu çalışmıyor") */
+    if (PA[a]) { p.x += PA[a][0][0] * 0.002 * PA[a][1]; p.y += PA[a][0][1] * 0.002 * PA[a][1]; S.hold = false; }
+    else { S.hold = true; S.locked = false; if (a === 'r+') p.yaw += 5; else if (a === 'r-') p.yaw -= 5; else if (a === 't+') p.tilt += 2; else if (a === 't-') p.tilt -= 2; }
     limPose(p); changed();
   }
   [].forEach.call(R.querySelectorAll('.svp-pad button'), function (b) {
     var a = b.getAttribute('data-a');
     b.addEventListener('pointerdown', function (e) { e.preventDefault(); S.snap = false; step(a); clearInterval(rep); var t0 = setTimeout(function () { rep = setInterval(function () { step(a); }, 70); }, 300); b._t = t0; });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(b._t); if (rep) { clearInterval(rep); rep = null; } if (ev === 'pointerup') trySnap(); }); });
-    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(a); trySnap(); } });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(b._t); if (rep) { clearInterval(rep); rep = null; } if (ev === 'pointerup' && PA[a]) trySnap(); }); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(a); if (PA[a]) trySnap(); } });
   });
   R.querySelector('.s-blk').onchange = function (e) { var k = e.target.value, h = S.root.parentNode; close(); open(k, h); };
-  R.querySelector('.b-snap').onclick = function () { S.snap = true; };
-  ry.addEventListener('change', trySnap); rt.addEventListener('change', trySnap);
+  R.querySelector('.b-snap').onclick = function () { S.hold = false; S.snap = true; };
   c3.addEventListener('wheel', function (e) { e.preventDefault(); S.orb.r = clamp(S.orb.r * (1 + Math.sign(e.deltaY) * 0.1), 0.12, 1.4); }, { passive: false });
   S.onkey = function (e) {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
     var p = S.pose, st = 0.002, u = true;
     switch (e.key) {
       case 'ArrowLeft': p.x -= st; break; case 'ArrowRight': p.x += st; break; case 'ArrowUp': p.y += st; break; case 'ArrowDown': p.y -= st; break;
-      case 'q': case 'Q': p.yaw -= 3; break; case 'e': case 'E': p.yaw += 3; break; case 'w': case 'W': p.tilt += 2; break; case 's': case 'S': p.tilt -= 2; break;
+      case 'q': case 'Q': p.yaw -= 3; S.hold = true; S.locked = false; break; case 'e': case 'E': p.yaw += 3; S.hold = true; S.locked = false; break; case 'w': case 'W': p.tilt += 2; S.hold = true; S.locked = false; break; case 's': case 'S': p.tilt -= 2; S.hold = true; S.locked = false; break;
       default: u = false;
     }
     if (u) { e.preventDefault(); S.snap = false; limPose(p); changed(); }
@@ -1420,7 +1420,8 @@ function loop() {
     S.wasOk = m.ok;
     /* yakınlık %50'yi geçince prob kendiliğinden uzman pozuna oturur; oturduktan sonra %35'in altına uzaklaşana dek yeniden çekilmez */
     if (S.locked && m.prox < 0.35) S.locked = false;
-    if (!S.snap && !S.locked && m.prox > 0.5) { S.snap = true; if (S.cancelDrag) S.cancelDrag(); }
+    if (S.hold && m.prox < 0.35) S.hold = false;
+    if (!S.snap && !S.locked && !S.hold && m.prox > 0.5) { S.snap = true; if (S.cancelDrag) S.cancelDrag(); }
     if (!S.anim) { S.ndl.visible = false; S.la3.visible = false; }
   }
   /* yumuşak geçiş */
