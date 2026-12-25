@@ -516,7 +516,7 @@ var BLOK = {
     /* uç QL'nin alt (ön) kenarında, QL ile psoas arasındaki planda; LA kas içine taşmaz (laIn) */
     /* Sln 25 Ara 2026: "QL3 TA ve QL altına yayılan koltuk değneği şeklinde": LA QL'nin ön kenarı boyunca (sap) uzanır, QL'nin lateral kenarından TA'nın altına kollanır (koltuk); kaslara girmez */
     /* Sln 25 Ara 2026: "QL3 blokta probu konveks prob göster ve iğne TA ile QL kas arasına gelsin" */
-    needle: [[619, 75], [314, 237]], tip: [319, 240], la: { cx: 324, cy: 303, rx: 100, ry: 70, rot: 0 }, art: [],
+    needle: [[619, 75], [292, 255]], tip: [297, 252], la: { cx: 324, cy: 303, rx: 100, ry: 70, rot: 0 }, art: [],
     laIn: [[452, 362], [452, 384], [300, 356], [282, 342], [274, 252], [200, 240], [196, 222], [322, 232], [300, 252], [300, 334]],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, QL\'nin içinden geçer.', 'The needle advances posterior to anterior in plane, through QL.']],
       [3000, 5200, ['1. Test dozu: LA QL ile psoas majör arasında görünür.', '1. Test dose: LA appears between QL and psoas major.']],
@@ -571,11 +571,11 @@ var BLOK = {
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-111.2, -126.9, 882.6], tip3: [-111, -127.2, 880], la3: { at: [-111.2, -127.2, 884.5], r: [24, 16, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ili', anchors: [['srt', [142, 118]], ['ili', [331, 322]]],
     names: { srt: ['Sartorius', 'Sartorius'], ili: ['İliakus', 'Iliacus'], io: ['İO', 'IO'], hip: ['İlium', 'Ilium'], pso: ['Psoas', 'Psoas'], tfl: ['TFL', 'TFL'] },
-    img: 'usg-sifib.jpg', size: [760, 484], box: [0, 0, 760, 484], lab: [["m", 142, 118, "Sartorius", "Sartorius"], ["m", 607, 190, "İO", "IO"], ["v", 342, 150, "DSİA", "DCIA"], ["o", 545, 240, "Fasya iliaka", "Fascia iliaca"], ["m", 331, 322, "İliakus", "Iliacus"], ["b", 300, 452, "İlium", "Ilium"], ["o", 50, 470, "Kaudal", "Caudal"], ["o", 700, 470, "Kraniyal", "Cranial"]],
+    img: 'usg-sifib.jpg', size: [760, 484], box: [0, 0, 760, 484], lab: [["m", 142, 118, "Sartorius", "Sartorius"], ["m", 607, 190, "İO", "IO"], ["v", 342, 150, "DSİA", "DCIA"], ["o", 625, 238, "Fasya iliaka", "Fascia iliaca"], ["m", 331, 322, "İliakus", "Iliacus"], ["b", 300, 452, "İlium", "Ilium"], ["o", 50, 470, "Kaudal", "Caudal"], ["o", 700, 470, "Kraniyal", "Cranial"]],
     /* Sln 25 Ara 2026: "SFIPB başka bir usg karesi bul" → Lim 2024 Cureus Şekil 1 (yetişkin, papyon işareti net); kaudal solda, model kesitiyle aynı yön */
-    /* Sln 25 Ara 2026: "SFIPB ta iğne fascia iliacaya doğru gelsin": iğne sığ açıyla fasya iliakaya yönelir, ucu fasyanın hemen altında */
-    needle: [[0, 70], [324, 219]], tip: [330, 222], la: { cx: 430, cy: 256, rx: 150, ry: 15, rot: 17 }, art: [[342, 167, 11]],
-    laIn: [[250,194],[320,218],[390,241],[460,265],[530,280],[600,288],[670,297],[740,305],[740,336],[670,328],[600,319],[530,311],[460,296],[390,272],[320,248],[250,225]],
+    /* Sln 25 Ara 2026: "SFIPB da çizdiğim doğrulta gelecek" (ekran görüntüsüne çizdiği şerit): iğne sığ açıyla fasya iliaka boyunca, DSİA'nın altından geçer; uç fasyanın hemen altında, LA buradan kraniyale */
+    needle: [[0, 132], [422, 216]], tip: [428, 218], la: { cx: 585, cy: 272, rx: 165, ry: 14, rot: 16 }, art: [[342, 167, 11]],
+    laIn: [[425,220],[500,240],[600,268],[690,293],[690,319],[600,294],[500,266],[425,246]],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, sartorius ve fasya iliakayı geçer.', 'The needle advances caudal to cranial in plane, through sartorius and the fascia iliaca.']],
       [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, iliakus üzerinde görünür.', '1. Test dose: LA appears under the fascia iliaca, on iliacus.']],
       [5200, 7800, ['2. LA fasya iliakayı iliakustan ayırarak kraniyale açılır.', '2. LA opens cranially, separating the fascia iliaca from iliacus.']],
