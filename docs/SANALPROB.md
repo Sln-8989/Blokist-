@@ -298,3 +298,9 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - **QL3:** iğne ucu TA ile QL kasının birleştiği yerde (kare ve 3B); LA buradan koltuk değneği biçiminde TA ve QL'nin altına yayılır. 3B LA yeniden yerleştirildi (laBest, damar/kemik/kas dışı).
 - **SFİB:** iğne kaudalden sığ açıyla doğrudan fasya iliakaya yönelir; uç fasyanın hemen altında.
 - **İpuçları sekmesi:** "Uygulama ipuçları" animasyonun altında kapalı bir sekmedir; basınca açılır, yeniden basınca kapanır (ok işareti döner). Bütün bloklarda böyledir.
+
+### Sln düzeltmeleri, üçüncü tur (25 Ara 2026)
+- Sln: "QL3te iğne biraz ileri gidecek kas içinde kalmış. SFIPB da çizdiğim doğrulta gelecek" (SFİB için ekran görüntüsüne doğrultuyu çizdi).
+- **QL3:** karede iğne aynı doğrultuda biraz ilerletildi; uç kasın dışında, TA ile QL arasındaki boşlukta, LA'nın başlangıcında.
+- **SFİB:** iğne Sln'in çizdiği doğrultuda: kaudalden sığ açıyla, sartoriusun altından ve DSİA'nın altından fasya iliaka boyunca ilerler; uç fasyanın hemen altında. LA uçtan başlayıp fasya iliakanın altında kraniyale uzanır, karedeki koyu yapıya girmez.
+- Genel kural: kullanıcı ekran görüntüsüne doğrultu çizdiyse iğne o çizginin açısı ve bitiş noktasıyla çizilir.
