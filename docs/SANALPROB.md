@@ -227,6 +227,9 @@ Sln: "Diğer bloklara geçelim", "Sanalprob md dosyası kurallarına göre oluş
 - EOI: hedef x −114'ten −100'e alındı (midklaviküler hattın, x ≈ −77,5, ~22 mm lateralinde; ön aksiller hat ile midklaviküler hat arası, Elsharkawy 2021). Kesitte DO 10–15 mm, 6. kaburga 23 mm, hedef 21 mm (DO ile kaburga arası).
 - PENG: yeni gerçek kare usg-peng2.jpg (Muawad 2026 Cureus Şekil 1; pediatrik olgu, lineer prob; PT, İPE, AİİS etiketleri silindi). Kare damar içermez (art boş); LA psoas tendonu ile İPE periostu arasında, `laIn` bu aralığı kırpar. Model konveks yelpaze olarak kalır (Girón-Arango 2018 konveks prob).
 - QL2: LA fasya planı boyunca ince hat: karede ry 3 (çizimde ~4 px), `laIn` QL arka yüzündeki fasya bandı; 3B'de la3 r [24,6,1,5], kalınlık 1 mm (t23: kas 1,01).
+- PENG (ikinci düzeltme, Sln: "Yetişkin karesi ara"): kare usg-peng3.jpg oldu (Tang 2023 BMC Anesthesiol Şekil 1; yaşlı kalça kırığı olgusu, konveks prob; etiketler ve oklar silindi). Muawad 2026 pediatrik karesi kaldırıldı. Gerçek iğne lateralden mediale görünür; çizilen iğne onun üstünden gider, LA psoas tendonu ile İPE arasındaki gerçek LA cebine oturur; FA art olarak işaretli.
+- Serratus anterior plan (Sln: "Serratus anterior plan bloğu için de başka usg karesi ara"): kare usg-sap2.jpg oldu (Pais 2025 Cureus Şekil 1; lineer prob, sagital, solda kraniyal; LD, SA, 4. ve 5. kaburga). Çizilen iğne gerçek kateterin üstünden gider; LA LD–SA planında ince tabaka (`laIn`); karedeki yuvarlak karanlık alan damar olabileceği için art ile dışarıda bırakıldı.
+- QL2 iğnesi (Sln: "QLB blokta iğne kas içine kadar giriyor iğneyi biraz geri çek kasa girmeyecek şekilde"): uç QL'nin arka fasyasının üstünde durur; karede ~15 px, 3B'de ~2 mm geri çekildi.
 - Bütün denetimler: t24 24/24, t13 hatasız, lint 0 hata.
 
 ## Blok durumu
