@@ -226,3 +226,9 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 4. Prob yerini, yönünü, eğimini ve iğne yönünü en az iki kaynakla karşılaştır (`anat3d.js` BLK `s` kaynakları + NYSORA/PubMed); `refs`'e yaz.
 5. Karede damar lümenlerini (`art`) işaretle; LA evrelerini lümen dışında tut, yayılımı geniş göster.
 6. Node testleri (kesit, yakınlık, çizim) + önizlemeyi aynı linkte yenile; bu tabloyu güncelle.
+
+### Adduktor kanal: ven görünmeyen kare (25 Ara 2026)
+- Sln: "Ven değil sadece arterin ve sinirlerin göründüğü usg bul" (blok: adduktor kanal).
+- Yeni kare usg-acb3.jpg (615×695): Sonawane 2022 Cureus Şekil 9C (CC BY), etiketsiz panel. Etiketler eş panelden aktarıldı: Sartorius, FA, SS, ALK, AMK, VMK. FV etiketi ve ven dairesi kaldırıldı.
+- FA yaklaşık 124×88 px elips; art iki daireyle [[165,505,44],[220,505,44]]. LA FA'nın lateralinde, sartorius altında safen sinir çevresinde (cx100 cy462 rx45 ry14). chk: LA'ya değen koyu leke yok.
+- Prob yeri değişmedi (z 550). 3B model kesitinde FV anatomik olarak durur; kural yalnız gerçek USG karesi içindir.
