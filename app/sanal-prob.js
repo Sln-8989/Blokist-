@@ -518,6 +518,8 @@ export function open(key, host) {
     '<button type="button" data-a="r-">⟲ ' + w('Döndür', 'Rotate') + '</button><button type="button" data-a="r+">⟳ ' + w('Döndür', 'Rotate') + '</button>' +
     '<button type="button" data-a="t+"></button><button type="button" data-a="t-"></button>' +
     '</div>' +
+    /* ekranı (3B görünümü) önden arkaya döndürür; prob yerinde kalır (Sln 25 Ara 2026: "Döndürlerden biri düz anatomiyi arka anatomiye döndürsün", "Ekranı döndürsün yani") */
+    '<div class="svp-flip"><button type="button" class="b-flip" aria-pressed="false">⟲ ' + w('Ekranı döndür: arkadan göster', 'Turn view: show from behind') + '</button></div>' +
     '<div class="svp-b">' +
     '<button type="button" class="b-fing"></button>' +
     '<button type="button" class="b-snap">' + w('Uzman pozuna götür', 'Go to expert pose') + '</button>' +
@@ -1263,6 +1265,7 @@ function bindUI() {
   function realLabel() { R.querySelector('.b-real').textContent = S.real ? w('Uzman pozunda gerçek kare: açık', 'Real frame at expert pose: on') : w('Uzman pozunda gerçek kare: kapalı', 'Real frame at expert pose: off'); }
   S.realLabel = realLabel; realLabel();
   tog('.b-real', 'real', function () { S.anim = null; realLabel(); changed(); });
+  R.querySelector('.b-flip').onclick = function (e) { var b = e.currentTarget, back = b.getAttribute('aria-pressed') !== 'true'; S.flipTo = S.orb.th + Math.PI; b.setAttribute('aria-pressed', back); b.textContent = '⟲ ' + (back ? w('Ekranı döndür: önden göster', 'Turn view: show from the front') : w('Ekranı döndür: arkadan göster', 'Turn view: show from behind')); };
   R.querySelector('.z-in').onclick = function () { S.orb.r = clamp(S.orb.r * 0.85, 0.12, 1.4); };
   R.querySelector('.z-out').onclick = function () { S.orb.r = clamp(S.orb.r / 0.85, 0.12, 1.4); };
   R.querySelector('.b-rst').onclick = function () { S.pose = Object.assign({}, S.B.start); S.anim = null; S.snap = false; S.locked = false; S.hold = false; S.real = true; R.querySelector('.b-real').setAttribute('aria-pressed', 'true'); S.realLabel(); changed(); };
@@ -1346,6 +1349,7 @@ function bindUI() {
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function setPos(m) {
   S.pos = m; S.sup.rotation.x = m === 'blok' ? -Math.PI / 2 : 0; S.scene.updateMatrixWorld(true);
+  S.flipTo = null; var fb = S.root && S.root.querySelector('.b-flip'); if (fb) { fb.setAttribute('aria-pressed', 'false'); fb.textContent = '⟲ ' + w('Ekranı döndür: arkadan göster', 'Turn view: show from behind'); }
   if (m === 'anat') { S.orb.th = 0; S.orb.ph = 1.35; return; }
   var mw = S.M.matrixWorld, dW = new THREE.Vector3(0.35, -0.55, 1).applyMatrix4(mw).sub(new THREE.Vector3().applyMatrix4(mw)).normalize();
   S.orb.th = Math.atan2(dW.x, dW.z); S.orb.ph = clamp(Math.acos(clamp(dW.y, -1, 1)), 0.15, 1.45); S.dirty = true;
@@ -1428,6 +1432,7 @@ function loop() {
   var target = S.real ? S.m.alpha : 0; S.alpha += (target - S.alpha) * 0.12; if (Math.abs(target - S.alpha) < 0.002) S.alpha = target;
   S.root.querySelector('.svp-mode').textContent = S.alpha > 0.5 ? w('Gerçek USG (uzman pozu)', 'Real ultrasound (expert pose)') : w('Modelden canlı kesit · %', 'Live section from model · ') + S.pc + (EN ? '%' : '');
   /* kamera */
+  if (S.flipTo != null) { var dth = S.flipTo - S.orb.th; if (Math.abs(dth) < 0.01) { S.orb.th = S.flipTo; S.flipTo = null; } else S.orb.th += dth * 0.15; }
   var o = S.orb; S.tgW.copy(o.tg).applyMatrix4(S.M.matrixWorld);
   S.cam.position.set(S.tgW.x + o.r * Math.sin(o.ph) * Math.sin(o.th), S.tgW.y + o.r * Math.cos(o.ph), S.tgW.z + o.r * Math.sin(o.ph) * Math.cos(o.th));
   S.cam.lookAt(S.tgW);
@@ -1477,6 +1482,7 @@ var CSS =
   '.svp-qb i{display:block;height:100%;width:0;background:#c98b2b;transition:width .2s}.svp-qb.ok i{background:#27AE60}.svp-qt{font-weight:600;min-width:13em;text-align:right}' +
   '.svp-hint{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.45}.svp-hint li{color:#F2C94C}.svp-hint li.ok{color:#7fd39a}' +
   '.svp-k{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 14px}.svp-k label{display:flex;align-items:center;gap:8px;min-height:44px}.svp-k input{width:150px}.svp-k output{min-width:3.2em;color:#9AADB4}' +
+  '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
   '.svp-b button[aria-pressed=true]{background:#0B6E7F;border-color:#0B6E7F}.svp-b button:disabled{opacity:.45;cursor:not-allowed}.svp-b .b-ndl:not(:disabled){background:#1f7a46;border-color:#27AE60}' +
