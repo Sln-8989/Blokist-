@@ -230,6 +230,9 @@ Sln: "Diğer bloklara geçelim", "Sanalprob md dosyası kurallarına göre oluş
 - PENG (ikinci düzeltme, Sln: "Yetişkin karesi ara"): kare usg-peng3.jpg oldu (Tang 2023 BMC Anesthesiol Şekil 1; yaşlı kalça kırığı olgusu, konveks prob; etiketler ve oklar silindi). Muawad 2026 pediatrik karesi kaldırıldı. Gerçek iğne lateralden mediale görünür; çizilen iğne onun üstünden gider, LA psoas tendonu ile İPE arasındaki gerçek LA cebine oturur; FA art olarak işaretli.
 - Serratus anterior plan (Sln: "Serratus anterior plan bloğu için de başka usg karesi ara"): kare usg-sap2.jpg oldu (Pais 2025 Cureus Şekil 1; lineer prob, sagital, solda kraniyal; LD, SA, 4. ve 5. kaburga). Çizilen iğne gerçek kateterin üstünden gider; LA LD–SA planında ince tabaka (`laIn`); karedeki yuvarlak karanlık alan damar olabileceği için art ile dışarıda bırakıldı.
 - QL2 iğnesi (Sln: "QLB blokta iğne kas içine kadar giriyor iğneyi biraz geri çek kasa girmeyecek şekilde"): uç QL'nin arka fasyasının üstünde durur; karede ~15 px, 3B'de ~2 mm geri çekildi.
+- PENG iğne yönü (Sln: "Peng blokta iğne tendonla kemik arasına ilerleyecek. Yanlış yöne ilerliyor. Kontrol et."): Tang karesi model kesitiyle aynı yöne yatay çevrildi (lateral solda, AİİS; medial sağda, İPE). İğne lateralden girer, ucu psoas tendonunun altında, tendon ile İPE periostu arasındadır; 3B iğne de lateralden gelir. Kural: karede lateral tarafı model kesitinin lateral tarafıyla aynı olmalı, yoksa 3B iğne ters yönden girer.
+- QL2 LA şekli (Sln: "QL blokta lokal anestezik yayılması hilal şeklinde olacak."): karede LA, QL'nin arka-yan kenarını saran hilaldir (`laIn` hilal çokgeni); kasın içine girmez. 3B'de 1 mm'lik ince tabaka olarak kalır.
+- Kare yazıları (Sln: "Usg karelerinin sol üst köşesindeki kendine not düştüğün cümleleri sil."): adım metinleri (`ev`) veri olarak durur ama hiçbir karenin üstüne yazılmaz.
 - Bütün denetimler: t24 24/24, t13 hatasız, lint 0 hata.
 
 ## Blok durumu
