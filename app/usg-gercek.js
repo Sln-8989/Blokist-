@@ -1301,5 +1301,6 @@
   });
 
   /* tarih: USG, İpuçları ve Motor etki içeriğinin son güncellemesi; değişince artır */
-  window.BNUSG = { tarih: '2026-12-20', html: html, has: function (k) { return !!R[k]; } };
+  /* tips: sanal probun animasyon altındaki "Uygulama ipuçları" bölümü de aynı listeyi kullanır (Sln 25 Ara 2026) */
+  window.BNUSG = { tarih: '2026-12-20', html: html, has: function (k) { return !!R[k]; }, tips: function (k) { return TIPS[k] ? { list: TIPS[k], all: TIPS_ALL } : null; } };
 })();

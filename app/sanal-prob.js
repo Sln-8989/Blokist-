@@ -493,7 +493,9 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 60, nerve: 'ql', anchors: [['ql', [612, 226]], ['eo', [300, 82]]],
     names: { ql: ['QL', 'QL'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], lat: ['Latissimus', 'Latissimus'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
     img: 'usg-ql1.jpg', size: [650, 444], box: [0, 0, 650, 444], lab: [["m", 300, 82, "DO", "EO"], ["m", 70, 134, "İO", "IO"], ["m", 70, 176, "TA", "TA"], ["m", 612, 226, "QL", "QL"], ["o", 45, 420, "Anterior", "Anterior"], ["o", 600, 420, "Posterior", "Posterior"]],
-    needle: [[0, 70], [546, 186]], tip: [552, 189], la: { cx: 560, cy: 206, rx: 68, ry: 14, rot: 12 }, art: [],
+    /* Sln 25 Ara 2026: "QL1 hilal şeklinde": LA QL'nin anterolateral kenarını saran hilal (laIn), kasın içine girmez */
+    needle: [[0, 70], [546, 186]], tip: [552, 189], la: { cx: 572, cy: 240, rx: 38, ry: 66, rot: 0 }, art: [],
+    laIn: [[618, 148], [591, 162], [569, 185], [555, 216], [550, 250], [555, 284], [569, 315], [591, 338], [618, 352], [622, 343], [599, 330], [580, 308], [568, 281], [564, 250], [568, 219], [580, 192], [599, 170], [622, 157]],
     ev: [[0, 3000, ['İğne önden arkaya düzlem içi, karın yan duvarı kaslarının altından ilerler.', 'The needle advances anterior to posterior in plane, under the lateral abdominal wall muscles.']],
       [3000, 5200, ['1. Test dozu: LA TA aponevrozunun derininde, QL\'nin lateral kenarında görünür.', '1. Test dose: LA appears deep to the TA aponeurosis at the lateral edge of QL.']],
       [5200, 7800, ['2. LA QL\'nin anterolateral yüzünü ayırır.', '2. LA separates the anterolateral surface of QL.']],
@@ -512,8 +514,9 @@ var BLOK = {
     names: { ql: ['QL', 'QL'], pso: ['PM', 'PM'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], lat: ['LD', 'LD'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], l4: ['L4', 'L4'], l3: ['L3', 'L3'] },
     img: 'usg-ql3.jpg', size: [660, 552], box: [0, 0, 660, 552], lab: [["m", 262, 122, "DO", "EO"], ["m", 170, 132, "İO", "IO"], ["m", 205, 170, "TA", "TA"], ["m", 428, 182, "LD", "LD"], ["m", 372, 258, "QL", "QL"], ["m", 285, 412, "PM", "PM"], ["m", 598, 337, "ESK", "ESM"], ["b", 470, 420, "TÇ", "TP"], ["b", 330, 524, "VK", "VB"]],
     /* uç QL'nin alt (ön) kenarında, QL ile psoas arasındaki planda; LA kas içine taşmaz (laIn) */
-    needle: [[619, 75], [394, 346]], tip: [390, 351], la: { cx: 372, cy: 352, rx: 58, ry: 9, rot: 13 }, art: [],
-    laIn: [[300, 332], [452, 362], [452, 384], [300, 354]],
+    /* Sln 25 Ara 2026: "QL3 TA ve QL altına yayılan koltuk değneği şeklinde": LA QL'nin ön kenarı boyunca (sap) uzanır, QL'nin lateral kenarından TA'nın altına kollanır (koltuk); kaslara girmez */
+    needle: [[619, 75], [394, 346]], tip: [390, 351], la: { cx: 324, cy: 303, rx: 100, ry: 70, rot: 0 }, art: [],
+    laIn: [[452, 362], [452, 384], [300, 356], [282, 342], [274, 252], [200, 240], [196, 222], [322, 232], [300, 252], [300, 334]],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, QL\'nin içinden geçer.', 'The needle advances posterior to anterior in plane, through QL.']],
       [3000, 5200, ['1. Test dozu: LA QL ile psoas majör arasında görünür.', '1. Test dose: LA appears between QL and psoas major.']],
       [5200, 7800, ['2. LA iki kas arasındaki fasya planını açar.', '2. LA opens the fascial plane between the two muscles.']],
@@ -527,11 +530,12 @@ var BLOK = {
     pkg: 'kar', name: ['Transversalis fasya plan bloğu', 'Transversalis fascia plane block'],
     title: ['Sanal prob · Transversalis fasya plan bloğu (sağ, iliak krista üstü, transvers)', 'Virtual probe · Transversalis fascia plane block (right, above the iliac crest, transverse)'],
     /* prob iliak kristanın hemen üstünde orta aksiller hatta transvers; iğne önden arkaya, uç TA'nın arka ucunda, TA ile transversalis fasya arasında (Chin 2012; Chin 2017) */
-    up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-82.5, -64.5, 965], tip3: [-83.5, -66.5, 965], la3: { at: [-82.5, -64.5, 965], r: [20, 12, 2] },
+    up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-82.5, -64.5, 965], tip3: [-85, -66.5, 965], la3: { at: [-82.5, -64.5, 965], r: [20, 12, 2] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ta', anchors: [['ta', [250, 280]], ['eo', [110, 145]]],
     names: { eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ql: ['QL', 'QL'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'] },
     img: 'usg-tfpb.jpg', size: [654, 498], box: [0, 0, 654, 498], lab: [["m", 110, 145, "DO", "EO"], ["m", 110, 232, "İO", "IO"], ["m", 250, 280, "TA", "TA"], ["o", 48, 476, "Anterior", "Anterior"], ["o", 600, 476, "Posterior", "Posterior"]],
-    needle: [[0, 0], [534, 255]], tip: [540, 258], la: { cx: 528, cy: 259, rx: 72, ry: 11, rot: -18 }, art: [],
+    /* Sln 25 Ara 2026: "TFPB iğneyi geri çek kılıf içinde iğne kalsın": uç TA'nın arka ucundaki fasya kılıfında durur, geçmez */
+    needle: [[0, 0], [472, 225]], tip: [478, 228], la: { cx: 468, cy: 250, rx: 50, ry: 9, rot: -20 }, art: [],
     ev: [[0, 3000, ['İğne önden arkaya düzlem içi, TA\'nın arka ucuna ilerler.', 'The needle advances anterior to posterior in plane, towards the posterior end of TA.']],
       [3000, 5200, ['1. Test dozu: LA TA\'nın derininde, transversalis fasyanın üstünde görünür.', '1. Test dose: LA appears deep to TA, above the transversalis fascia.']],
       [5200, 7800, ['2. LA TA ile transversalis fasyayı ayırır.', '2. LA separates TA from the transversalis fascia.']],
@@ -564,16 +568,18 @@ var BLOK = {
     title: ['Sanal prob · Suprainguinal fasya iliaka bloğu (sağ, SİAS medialinde, sagital oblik)', 'Virtual probe · Suprainguinal fascia iliaca block (right, medial to the ASIS, sagittal oblique)'],
     /* prob SİAS'ın medialinde sagital oblik, inguinal ligamentin üstünde; papyon (sartorius ve iç oblik); iğne kaudalden kraniyale, uç fasya iliakanın altında iliakus üzerinde (Hebbard 2011; Desmet 2017) */
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-111.2, -126.9, 882.6], tip3: [-111, -127.2, 880], la3: { at: [-111.2, -127.2, 884.5], r: [24, 16, 2.5] },
-    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ili', anchors: [['srt', [120, 120]], ['ili', [360, 330]]],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ili', anchors: [['srt', [142, 118]], ['ili', [331, 322]]],
     names: { srt: ['Sartorius', 'Sartorius'], ili: ['İliakus', 'Iliacus'], io: ['İO', 'IO'], hip: ['İlium', 'Ilium'], pso: ['Psoas', 'Psoas'], tfl: ['TFL', 'TFL'] },
-    img: 'usg-sifib.jpg', size: [750, 646], box: [0, 0, 750, 646], lab: [["m", 120, 120, "Sartorius", "Sartorius"], ["m", 630, 110, "İO", "IO"], ["o", 330, 230, "Fasya iliaka", "Fascia iliaca"], ["m", 360, 330, "İliakus", "Iliacus"], ["b", 470, 560, "İlium", "Ilium"], ["o", 60, 625, "Kaudal", "Caudal"], ["o", 680, 625, "Kraniyal", "Cranial"]],
-    needle: [[20, 8], [322, 190]], tip: [328, 196], la: { cx: 420, cy: 212, rx: 150, ry: 20, rot: 0 }, art: [],
+    img: 'usg-sifib.jpg', size: [760, 484], box: [0, 0, 760, 484], lab: [["m", 142, 118, "Sartorius", "Sartorius"], ["m", 607, 190, "İO", "IO"], ["v", 342, 150, "DSİA", "DCIA"], ["o", 545, 240, "Fasya iliaka", "Fascia iliaca"], ["m", 331, 322, "İliakus", "Iliacus"], ["b", 300, 452, "İlium", "Ilium"], ["o", 50, 470, "Kaudal", "Caudal"], ["o", 700, 470, "Kraniyal", "Cranial"]],
+    /* Sln 25 Ara 2026: "SFIPB başka bir usg karesi bul" → Lim 2024 Cureus Şekil 1 (yetişkin, papyon işareti net); kaudal solda, model kesitiyle aynı yön */
+    needle: [[0, 60], [324, 222]], tip: [330, 226], la: { cx: 430, cy: 258, rx: 150, ry: 15, rot: 17 }, art: [[342, 167, 11]],
+    laIn: [[250,194],[320,218],[390,241],[460,265],[530,280],[600,288],[670,297],[740,305],[740,336],[670,328],[600,319],[530,311],[460,296],[390,272],[320,248],[250,225]],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, sartorius ve fasya iliakayı geçer.', 'The needle advances caudal to cranial in plane, through sartorius and the fascia iliaca.']],
       [3000, 5200, ['1. Test dozu: LA fasya iliakanın altında, iliakus üzerinde görünür.', '1. Test dose: LA appears under the fascia iliaca, on iliacus.']],
       [5200, 7800, ['2. LA fasya iliakayı iliakustan ayırarak kraniyale açılır.', '2. LA opens cranially, separating the fascia iliaca from iliacus.']],
       [7800, 11000, ['3. LA iliyak fossada yayılır; kasa ve damara girmez.', '3. LA spreads in the iliac fossa; it does not enter muscle or vessels.']]],
     refs: 'Hebbard 2011 Anaesthesia 10.1111/j.1365-2044.2011.06628.x; Desmet 2017 Reg Anesth Pain Med 10.1097/AAP.0000000000000543',
-    src: ['Gerçek kare: Desai DJ ve ark. Cureus 2023;15(3):e36374, Şekil 2. İğne ve LA çizimi temsilîdir.', 'Real frame: Desai DJ et al. Cureus 2023;15(3):e36374, Figure 2. Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Lim JY, Chan CH. Cureus 2024;16(7):e65732, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Lim JY, Chan CH. Cureus 2024;16(7):e65732, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
   }
 };
 
@@ -594,6 +600,14 @@ var NAMES = { fa: ['FA', 'FA'], eia: ['FA', 'FA'], fv: ['FV', 'FV'], eiv: ['FV',
 var S = null;
 
 /* ---------- açılış ---------- */
+/* Uygulama ipuçları prob animasyonunun altında; liste BlokNavi'nin gerçek USG katmanındaki İpuçları ile aynıdır (Sln 25 Ara 2026: "Uygulama İpuçları da tüm bu Sanalprob md dosyasındaki prob animasyonu altında yer alsın") */
+function tipsHtml(key) {
+  var T = typeof window !== 'undefined' && window.BNUSG && window.BNUSG.tips ? window.BNUSG.tips(key) : null;
+  if (!T) return '';
+  var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  return '<details class="svp-tips" open><summary>💡 ' + w('Uygulama ipuçları', 'Practical tips') + '</summary><ol>' +
+    T.list.map(function (t) { return '<li>' + e(w(t[0], t[1])) + '</li>'; }).join('') + '</ol><p>' + e(w(T.all[0], T.all[1])) + '</p></details>';
+}
 export function open(key, host) {
   var B = BLOK[key || 'fnb']; if (!B) return Promise.reject(new Error('blok yok'));
   if (S) close();
@@ -608,7 +622,7 @@ export function open(key, host) {
     '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı sürükleyerek çevir · tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space to orbit · wheel to zoom') + '</div></div>' +
     '<div class="svp-us"><div class="svp-uw"><canvas class="svp-cu" width="' + B.box[2] + '" height="' + B.box[3] + '"></canvas><div class="svp-mode"></div></div>' +
     '<div class="svp-q"><div class="svp-qb"><i></i></div><span class="svp-qt"></span></div>' +
-    '<ul class="svp-hint" aria-live="polite"></ul></div>' +
+    '<ul class="svp-hint" aria-live="polite"></ul>' + tipsHtml(key || 'fnb') + '</div>' +
     '</div>' +
     '<div class="svp-k">' +
     '<label>' + w('Döndür', 'Rotate') + ' <input type="range" class="r-yaw" min="-90" max="90" step="1"><output class="o-yaw"></output></label>' +
@@ -1577,6 +1591,7 @@ var CSS =
   '.svp-qb i{display:block;height:100%;width:0;background:#c98b2b;transition:width .2s}.svp-qb.ok i{background:#27AE60}.svp-qt{font-weight:600;min-width:13em;text-align:right}' +
   '.svp-hint{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.45}.svp-hint li{color:#F2C94C}.svp-hint li.ok{color:#7fd39a}' +
   '.svp-k{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 14px}.svp-k label{display:flex;align-items:center;gap:8px;min-height:44px}.svp-k input{width:150px}.svp-k output{min-width:3.2em;color:#9AADB4}' +
+  '.svp-tips{margin:8px 0 0;padding:8px 10px;border:1px solid #2c444c;border-radius:10px;background:#101c21;color:#D7E3E6;font-size:13px;line-height:1.45}.svp-tips summary{cursor:pointer;font-weight:700;color:#F2C94C;min-height:32px;display:flex;align-items:center}.svp-tips ol{margin:6px 0 6px 18px;padding:0}.svp-tips li{margin:0 0 5px}.svp-tips p{margin:6px 0 0;color:#9fb3b8;font-size:12px}' +
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
