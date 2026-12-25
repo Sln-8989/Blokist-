@@ -304,3 +304,18 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - **QL3:** karede iğne aynı doğrultuda biraz ilerletildi; uç kasın dışında, TA ile QL arasındaki boşlukta, LA'nın başlangıcında.
 - **SFİB:** iğne Sln'in çizdiği doğrultuda: kaudalden sığ açıyla, sartoriusun altından ve DSİA'nın altından fasya iliaka boyunca ilerler; uç fasyanın hemen altında. LA uçtan başlayıp fasya iliakanın altında kraniyale uzanır, karedeki koyu yapıya girmez.
 - Genel kural: kullanıcı ekran görüntüsüne doğrultu çizdiyse iğne o çizginin açısı ve bitiş noktasıyla çizilir.
+
+## Grup 8: gövde blokları (25 Ara 2026)
+- Sln grup 8 için "Gövde" seçti. Kareler BlokNavi'nin doğrulanmış gerçek USG katmanından (usg-gercek.js), hepsi CC BY 4.0; iğne izi ve LA çizimi oradaki eğitim katmanıyla aynı.
+
+| Blok | Paket | Prob / iğne | 3B hedef | Kaynaklar |
+|---|---|---|---|---|
+| TLIP | kar | L3 transvers, lateralden mediale | MF (modelde medial kas kitlesi `lng`) ile LG (`ilc`) arası fasya | Hand 2015 10.1007/s12630-015-0431-y; Ahiskalioglu 2017 10.1016/j.jclinane.2017.04.015 |
+| ITP | pvb | T5–T6 parasagital, kraniyalden kaudale | TÇ arka sınırı ile plevranın orta noktası, SKTL'nin arkası | Costache 2017 10.1111/anae.14004; Nielsen 2024 10.1136/rapm-2023-104972 |
+| SPSIP | pvb | skapula üst medial kenarı sagital, kaudalden kraniyale | kaburganın arka yüzü, SPS'nin derini | Tulgar 2023 10.7759/cureus.34582; Ciftci 2023 10.23736/S0375-9393.23.17432-3 |
+| İnterkostal | pvb | kaburga açısı (orta hattın ~6 cm lateralinde) sagital, kaudalden kraniyale | üstteki kaburganın alt kenarının hemen altı, plevranın 2 mm arkası | Zinboonyahgoon 2019 10.1186/s12871-019-0762-2; Lee 2019 10.1002/jum.14758 |
+| RIFPB | kos | ksifoidin 4 cm lateralinde sagital, kaudalden kraniyale | rektusun derin yüzü ile 7. kostal kıkırdağın ön yüzü arası | Tulgar 2023 10.1016/j.jclinane.2023.111163; Danisan 2026 10.1007/s00464-026-12787-5 |
+
+- Model notları: modelde 3. kaburga yok; SPS 2–5. kaburgalara yapıştığı için SPSIP 3B hedefi 4. kaburgadadır (gerçek kare 3. kaburga). Modelde multifidus ayrı parça değil; kar paketinde medial kas kitlesi (`lng`) MF, lateral kitle (`ilc`) LG olarak adlandırıldı.
+- Plevra pvb paketinde kas sınıfındadır; LA ondan da en az 1 mm uzak tutulur (3B LA 5/5 temiz).
+- 3B iğne giriş tarafı karedekiyle aynı: TLIP lateralden, ITP kraniyalden, SPSIP/interkostal/RIFPB kaudalden.
