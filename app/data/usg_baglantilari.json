@@ -6,7 +6,7 @@
   "tarih": "2026-12-03",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
-  "kontrol_tarihi": "2026-12-03",
+  "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
   "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0: diz altı (popliteal, safen) ve IPACK USG görselleri eklendi. 1.2.0: RIB için iki açık erişim makale bağlantısı eklendi."
  },

@@ -6,7 +6,7 @@
   "tarih": "2026-12-20",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
-  "kontrol_tarihi": "2026-11-28",
+  "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
   "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0: safety section added, consisting of local anesthetic dose limits, LAST treatment, injection pressure and compartment syndrome notes. Developer physician approval (2026-11-28): bupivacaine 2.5 mg/kg, ropivacaine 3 mg/kg, lidocaine 5–7 mg/kg added as maximum doses. Doses and safety information moved to separate tabs."
  },

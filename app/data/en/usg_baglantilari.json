@@ -6,7 +6,7 @@
   "tarih": "2026-12-03",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
-  "kontrol_tarihi": "2026-12-03",
+  "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
   "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0: below-knee (popliteal, saphenous) and IPACK ultrasound images added. 1.2.0: two open-access article links added for RIB."
  },

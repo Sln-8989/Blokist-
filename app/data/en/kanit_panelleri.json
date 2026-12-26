@@ -6,7 +6,7 @@
   "tarih": "2026-12-20",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
-  "kontrol_tarihi": "2026-12-03",
+  "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
   "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.0.1: M-TAPA dermatome wording corrected according to the scoping review. 1.0.2: SPSIP randomized trials added. 1.1.0 (3 December 2026): rhomboid intercostal block panel added. 1.2.0 (20 December 2026): 3 studies added to the TFPB panel, design of 2 studies corrected."
  },

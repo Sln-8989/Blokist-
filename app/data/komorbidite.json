@@ -6,7 +6,7 @@
   "tarih": "2026-12-20",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
-  "kontrol_tarihi": "2026-11-28",
+  "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
   "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0: lokal anestezik doz sınırları, LAST tedavisi, enjeksiyon basıncı ve kompartman sendromu notlarından oluşan güvenlik bölümü eklendi. Geliştirici hekim onayı (2026-11-28): bupivakain 2,5 mg/kg, ropivakain 3 mg/kg, lidokain 5–7 mg/kg en yüksek doz olarak eklendi. Dozlar ve güvenlik bilgileri ayrı sekmelere taşındı."
  },
