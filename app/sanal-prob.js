@@ -47,6 +47,7 @@ var BLOK = {
   isb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [2.0,0.0,-4.0], fit: [0.0928,0.9000,0.9000] },
+    show3: 1, /* kol kemik ve kasları 3B'de görünür (kesite girmez) */
     pkg: 'isb', ctx: ['omz', 'boy', 'ust'], camR: 0.62, laThin: 0, name: ['İnterskalen blok', 'Interscalene block'],
     title: ['Sanal prob · İnterskalen blok (sağ, C6)', 'Virtual probe · Interscalene block (right, C6)'],
     up: [-0.857, 0, 0.514], pn: [0, 1, 0], tiltFix: 0, /* prob deriye dik, oblik aksiyel */ tgt: [-38, -84, 1388], tip3: [-40, -84, 1392], la3: { at: [-41, -84, 1390], r: [7, 13, 6] },
@@ -77,6 +78,9 @@ var BLOK = {
   ccb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [-5.0,-6.0,4.0], fit: [0.5314,0.5314,0.0812] },
+    show3: 1, /* kol kemik ve kasları 3B'de görünür (kesite girmez) */
+    /* blok pozisyonunda kol 83° abdüksiyonda (sitedeki 3B anlatım: "Hasta sırtüstü, kol 90° abdüksiyonda"); hedef kolun dışında kaldığı için kesit, uzman pozu ve LA yerinde kalır; kolla dönemeyen sinir ve damar uçları (cut) aksillada biter */
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], cut: 1, tw: 0, la3fix: { off: [-5.0,-6.0,4.0], fit: [0.5314,0.5314,0.0812] } },
     pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['Kostoklaviküler blok', 'Costoclavicular block'],
     title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
     /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
@@ -91,6 +95,7 @@ var BLOK = {
   scb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [-10.0,0.0,-4.0], fit: [1.0000,0.4437,0.3771] },
+    show3: 1, /* kol kemik ve kasları 3B'de görünür (kesite girmez) */
     pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'boy'], camR: 0.62, name: ['Supraklaviküler blok', 'Supraclavicular block'],
     title: ['Sanal prob · Supraklaviküler blok (sağ, koronal oblik)', 'Virtual probe · Supraclavicular block (right, coronal oblique)'],
     up: [0, 0.6, 0.8], pn: [0, -0.8, 0.6], tgt: [-58, -94, 1348], tip3: [-60, -96.5, 1342.6], la3: { at: [-61, -92.5, 1349], r: [12, 10, 6.5] },
@@ -111,6 +116,9 @@ var BLOK = {
   icb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [-5.0,-6.0,3.0], fit: [0.4437,0.7225,0.4437] },
+    show3: 1, /* kol kemik ve kasları 3B'de görünür (kesite girmez) */
+    /* blok pozisyonunda kol 83° abdüksiyonda (sitedeki 3B anlatım: "Hasta sırtüstü, kol 90° abdüksiyonda"); hedef kolun dışında kaldığı için kesit, uzman pozu ve LA yerinde kalır; kolla dönemeyen sinir ve damar uçları (cut) aksillada biter */
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], cut: 1, tw: 0, la3fix: { off: [-5.0,-6.0,3.0], fit: [0.4437,0.7225,0.4437] } },
     pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['İnfraklaviküler blok', 'Infraclavicular block'],
     title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
     up: [0, 0, 1], upFixed: 1, skinAll: 1, pn: [0.874, 0.485, 0], tiltFix: 0, tgt: [-117, -93, 1320], tip3: [-117, -89, 1322], la3: { at: [-117, -89, 1320], r: [14, 9, 9] },
@@ -1010,7 +1018,7 @@ export function open(key, host, o) {
     '<div class="svp-h"><b>' + w(B.title[0], B.title[1]) + '</b><span class="svp-tag">' + w('Deneme', 'Prototype') + '</span>' +
     '<label class="svp-sel">' + w('Blok', 'Block') + ' <select class="s-blk">' + Object.keys(BLOK).map(function (k) { return '<option value="' + k + '"' + (k === (key || 'fnb') ? ' selected' : '') + '>' + w(BLOK[k].name[0], BLOK[k].name[1]) + '</option>'; }).join('') + '</select></label></div>' +
     '<div class="svp-m">' +
-    '<div class="svp-3d"><canvas class="svp-c3"></canvas><div class="svp-load">' + w('Model yükleniyor…', 'Loading model…') + '</div>' +
+    '<div class="svp-3d"><canvas class="svp-c3"></canvas><div class="svp-3l" aria-hidden="true"></div><div class="svp-load">' + w('Model yükleniyor…', 'Loading model…') + '</div>' +
     '<div class="svp-z"><button type="button" class="z-in" aria-label="' + w('Yakınlaştır', 'Zoom in') + '">+</button><button type="button" class="z-out" aria-label="' + w('Uzaklaştır', 'Zoom out') + '">−</button></div>' +
     '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı ya da iki parmakla sürükleyerek çevir · kıstırarak ya da tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space or use two fingers to orbit · pinch or wheel to zoom') + '</div></div>' +
     '<div class="svp-ds" hidden><div class="ds-h"><b>' + w('Diseksiyon', 'Dissection') + '</b><button type="button" class="ds-all">' + w('Sıfırla', 'Reset') + '</button><button type="button" class="ds-x" aria-label="' + w('Kapat', 'Close') + '">×</button></div>' +
@@ -1098,6 +1106,9 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
 
 /* kol abdüksiyonu (Sln 24 Ara 2026: "Kol biraz daha açık pozisyonda olmalı aksillerde özellikle"): B.abd varsa kol omuz ekleminden (humerus başı) ön-arka eksen etrafında döndürülür.
    Sert parçalar (humerus, kol kasları, brakiyal damarlar) tam döner; omuz kuşağı ve göğüs duvarı sabit kalır; ara yapılar (aksiller damarlar, pektoralis majör, latissimus, sinirler) yana doğru yumuşak geçişle döner. */
+/* B.show3: gizli listedeki kemik ve kaslar 3B'de görünür ama kesite, LA engel hesabına ve deriye girmez; onaylı USG kareleri değişmez
+   (Sln 26 Ara 2026: "Kol açısı korunmamış": interskalen, supraklaviküler, infraklaviküler ve kostoklavikülerde kol hiç çizilmiyordu) */
+var SHOW3 = { bone: 1, dm: 1, sm: 1 };
 var ABD_RIGID = { hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
 var ABD_FIX = { scap: 1, clav: 1, r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, asc: 1, msc: 1, scl: 1, trt: 1, ssp: 1, isp: 1, pmin: 1, ssa: 1, sca: 1, scv: 1, omo: 1, sc: 1 };
 function abdW(B, id, rawX) {
@@ -1116,8 +1127,10 @@ function abdClone(key) {
   var B0 = BLOK[key]; if (B0.abdB) return B0.abdB;
   var B = JSON.parse(ABD_PRISTINE[key]); B.abdOn = 1; B.la3fix = B.abd.la3fix;
   var a = B.abd.deg * Math.PI / 180, c = B.abd.piv;
-  var rp = function (q) { var v = abdRot(new THREE.Vector3(q[0], q[2], -q[1]), new THREE.Vector3(c[0], c[2], -c[1]), a); return [Math.round(v.x * 10) / 10, Math.round(-v.z * 10) / 10, Math.round(v.y * 10) / 10]; };
-  var rd = function (d) { var v = abdRot(new THREE.Vector3(d[0], d[1], d[2]), new THREE.Vector3(0, 0, 0), a); return [v.x, v.y, v.z]; };
+  /* hedef kolun dışında kalan bloklarda (infraklaviküler, kostoklaviküler; abd.tw: 0) hedef, prob yönü ve LA dönmez */
+  var wt = B.abd.tw != null ? B.abd.tw : 1;
+  var rp = function (q) { var v = abdRot(new THREE.Vector3(q[0], q[2], -q[1]), new THREE.Vector3(c[0], c[2], -c[1]), a * wt); return [Math.round(v.x * 10) / 10, Math.round(-v.z * 10) / 10, Math.round(v.y * 10) / 10]; };
+  var rd = function (d) { var v = abdRot(new THREE.Vector3(d[0], d[1], d[2]), new THREE.Vector3(0, 0, 0), a * wt); return [v.x, v.y, v.z]; };
   if (B.tgt) B.tgt = rp(B.tgt); if (B.tip3) B.tip3 = rp(B.tip3); if (B.la3) B.la3 = { at: rp(B.la3.at), r: B.la3.r };
   if (B.up) B.up = rd(B.up); if (B.pn) B.pn = rd(B.pn);
   B0.abdB = B; return B;
@@ -1138,7 +1151,8 @@ function prep(J, buf, B) {
     JJ.parts.forEach(function (p) {
       var cid = ALIAS[p.id] || p.id, dup = !P.ek && !!seen[cid];
       if (p.n && !S.nm[p.id]) S.nm[p.id] = p.n;
-      if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll) || (dup && !P.ctx)) return; if (!P.ek) seen[cid] = 1;
+      var sh3 = B.show3 && hide.indexOf(p.id) > -1 && SHOW3[p.g];
+      if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll && !sh3) || (dup && !P.ctx)) return; if (!P.ek) seen[cid] = 1;
       var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
       for (var k = 0; k < p.vc; k++) {
         v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
@@ -1159,7 +1173,7 @@ function prep(J, buf, B) {
       }
       var pos = new Float32Array(n * 3);
       for (k = 0; k < n; k++) { v.set(loc[k * 3], loc[k * 3 + 1], loc[k * 3 + 2]); pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z); }
-      (hide.indexOf(p.id) > -1 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek });
+      (hide.indexOf(p.id) > -1 && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 ? 1 : 0 });
     });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
@@ -1176,14 +1190,15 @@ function prep(J, buf, B) {
     (x.ves || []).forEach(function (n) { VT.push([n[0], n[2], n[4].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), n[1]]); if (!S.nm['d:' + n[0]]) S.nm['d:' + n[0]] = n[3]; });
   });
   ((J.x && J.x.nerves) || []).concat.apply([], (S && S.ctx || []).map(function (c) { return (c[0].x && c[0].x.nerves) || []; })).forEach(function (n) { if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
-  if (ABD) VT.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'd:' + n[0], q.x * 1000 + J.c[0]); return aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }); });
+  if (ABD) VT.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'd:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }).filter(Boolean); });
   VT.forEach(function (n) {
+    if (n[2].length < 2) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
     parts.push({ id: 'd:' + n[0], kind: n[3] === 'v' ? 'ven' : n[3] === 'b' ? 'fas' : 'art', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true });
   });
-  if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }); });
+  if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }).filter(Boolean); });
   NV.forEach(function (n) {
-    if (hide.indexOf('n:' + n[0]) > -1) return;
+    if (hide.indexOf('n:' + n[0]) > -1 || n[2].length < 2) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
     parts.push({ id: 'n:' + n[0], kind: 'nv', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: !!n[3] });
   });
@@ -1192,8 +1207,8 @@ function prep(J, buf, B) {
   if (B.tip3) X.tip = toB(mm(B.tip3, J.c), F);
   if (B.la3) X.la = { at: toB(mm(B.la3.at, J.c), F), r: B.la3.r.map(function (v) { return v / 1000; }) };
   /* deri yalnız özgün modelden türetilir (ek yapılar deriyi ve uzman pozlarını değiştirmez) */
-  var base = parts.concat(extra).filter(function (p) { return !p.ek; });
-  return { F: F, parts: parts, X: X, skin: extra.length || EK.length ? base : null };
+  var base = parts.concat(extra).filter(function (p) { return !p.ek && !(p.ns && !B.skinAll); });
+  return { F: F, parts: parts, X: X, skin: extra.length || EK.length || parts.some(function (p) { return p.ns; }) ? base : null };
 }
 
 /* paket + deri + uzman pozu. Deri normali hedefin üstünde "up"tan >12° saparsa çerçeve gerçek deri normaline göre bir kez yenilenir */
@@ -1481,7 +1496,7 @@ function setProbeObj(o, p) {
 function section(f) {
   var out = [];
   S.parts.forEach(function (p) {
-    if (p.kind === 'fas') return; /* fasya ve bağ katmanları yalnız 3B diseksiyondadır (kesitteki fasya çizgileri ayrıca çizilir) */
+    if (p.kind === 'fas' || p.ns) return; /* kesite girmeyen 3B parçaları (B.show3) ve fasya ve bağ katmanları yalnız 3B diseksiyondadır (kesitteki fasya çizgileri ayrıca çizilir) */
     var pos = p.pos, idx = p.idx, n = p.n, d = p.d || (p.d = new Float32Array(n)), mn = 1, mx = -1, C = f.C, E = f.E;
     for (var i = 0; i < n; i++) { var v = (pos[i * 3] - C.x) * E.x + (pos[i * 3 + 1] - C.y) * E.y + (pos[i * 3 + 2] - C.z) * E.z; if (v === 0) v = 1e-9; d[i] = v; if (v < mn) mn = v; if (v > mx) mx = v; }
     if (mn > 0 || mx < 0) return;
@@ -1827,7 +1842,7 @@ function musPts() { return S.musPts || (S.musPts = surfPts(function (k) { return
 function surfPts(want) {
   var out = [];
   S.parts.forEach(function (p) {
-    if (!want(p.kind)) return;
+    if (!want(p.kind) || p.ns) return;
     var P = p.pos, I = p.idx;
     for (var t = 0; t < I.length; t += 3) {
       var a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
@@ -1850,8 +1865,70 @@ var DS_CAT = [['skin', ['Deri', 'Skin'], '#E8B89A'], ['sm', ['Yüzeyel kas', 'Su
 /* katman kaydırıcısı: dıştan içe soyar */
 var DS_PEEL = [[['Hepsi', 'All'], []], [['Deri kaldırıldı', 'Skin removed'], ['skin']], [['Derin fasya ve yüzeyel kaslar kaldırıldı', 'Deep fascia and superficial muscles removed'], ['skin', 'sm']],
   [['Derin kaslar kaldırıldı', 'Deep muscles removed'], ['skin', 'sm', 'bag', 'dm', 'org']], [['Yalnız kemik', 'Bone only'], ['skin', 'sm', 'bag', 'dm', 'org', 'nv', 'art', 'ven']]];
-var DS_F = [['org', ['Köken', 'Origin']], ['ins', ['Yapışma', 'Insertion']], ['inn', ['Sinir', 'Nerve supply']], ['act', ['İşlev', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']]];
+var DS_F = [['tan', ['Tanım', 'Description']], ['lay', ['Katmanlar (deriden derine)', 'Layers (skin to deep)']], ['org', ['Köken', 'Origin']], ['ins', ['Yapışma', 'Insertion']], ['inn', ['Sinir', 'Nerve supply']], ['act', ['İşlev', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']]];
+/* derin fasyanın bölgedeki adı (Sln, 26 Ara 2026: "Femoral ve alt ekstremitede fasya adları yazmıyor. Örneğin fascia lata") */
+/* her bloğun hedef fasyal düzlemi ve deriden hedefe fasya katmanları (Sln 26 Ara 2026: "Tüm fasialara bak adları belirle ve yaz").
+   Düzlem diseksiyonda şematik ince bir yaprak olarak LA merkezinden, uzman pozunun prob ekseninde çizilir; ad 3B'de etiketlenir. [ad TR, ad EN, katmanlar TR, katmanlar EN] */
+var BFAS = {
+  fnb: ['Fasya iliaka', 'Fascia iliaca', 'Fasya lata → fasya iliaka → iliopsoas fasyası; LA fasya iliaka ile iliopsoas arasında.', 'Fascia lata → fascia iliaca → iliopsoas fascia; LA lies between the fascia iliaca and iliopsoas.'],
+  fib: ['Fasya iliaka (infrainguinal)', 'Fascia iliaca (infrainguinal)', 'Fasya lata → fasya iliaka → iliakus fasyası.', 'Fascia lata → fascia iliaca → iliacus fascia.'],
+  sifib: ['Fasya iliaka (suprainguinal, iliyak fossa)', 'Fascia iliaca (suprainguinal, iliac fossa)', 'Fasya lata → sartorius kılıfı → fasya iliaka → iliakus.', 'Fascia lata → sartorius sheath → fascia iliaca → iliacus.'],
+  lfcn: ['Fasya lata yaprakları arası (LFKS tüneli)', 'Between the layers of the fascia lata (LFCN tunnel)', 'Fasya lata yüzeyel yaprağı → LFKS fasyal tüneli → fasya lata derin yaprağı → fasya iliaka.', 'Superficial layer of the fascia lata → fascial tunnel of the LFCN → deep layer of the fascia lata → fascia iliaca.'],
+  peng: ['İliopsoas tendonu ile pubik ramus periostu arası', 'Between the iliopsoas tendon and the pubic ramus periosteum', 'Fasya lata → fasya iliaka → iliopsoas tendonu → iliopubik eminens periostu.', 'Fascia lata → fascia iliaca → iliopsoas tendon → periosteum of the iliopubic eminence.'],
+  ftb: ['Sartorius kılıfı (femoral üçgen tepesi)', 'Sartorius sheath (apex of the femoral triangle)', 'Fasya lata → sartorius kılıfı → vastoadduktör membran üst ucu → femoral damar kılıfı.', 'Fascia lata → sartorius sheath → upper end of the vastoadductor membrane → femoral vessel sheath.'],
+  acb: ['Vastoadduktör membran (adduktor kanal tavanı)', 'Vastoadductor membrane (roof of the adductor canal)', 'Fasya lata → sartorius kılıfı → vastoadduktör membran → adduktor kanal.', 'Fascia lata → sartorius sheath → vastoadductor membrane → adductor canal.'],
+  saphen: ['Vastoadduktör membran (sartorius altı)', 'Vastoadductor membrane (beneath sartorius)', 'Fasya lata → sartorius kılıfı → vastoadduktör membran → safen sinir.', 'Fascia lata → sartorius sheath → vastoadductor membrane → saphenous nerve.'],
+  pasc: ['Parasartoryal kompartman (sartorius–vastus medialis arası)', 'Parasartorial compartment (between sartorius and vastus medialis)', 'Fasya lata → sartorius kılıfının yüzeyel yaprağı → parasartoryal kompartman → vastoadduktör membran.', 'Fascia lata → superficial layer of the sartorius sheath → parasartorial compartment → vastoadductor membrane.'],
+  gnb: ['Vastus medialis ile femur periostu arası', 'Between vastus medialis and the femoral periosteum', 'Fasya lata → vastus medialis fasyası → femur periostu (superomedial genikülar sinir ve arter).', 'Fascia lata → vastus medialis fascia → femoral periosteum (superomedial genicular nerve and artery).'],
+  ipack: ['Popliteal arter ile arka diz kapsülü arası', 'Between the popliteal artery and the posterior knee capsule', 'Popliteal fasya → popliteal yağ dokusu → oblik popliteal ligaman ve arka kapsül.', 'Popliteal fascia → popliteal fat → oblique popliteal ligament and posterior capsule.'],
+  pop: ['Ortak paranöral kılıf (Vloka kılıfı)', 'Common paraneural sheath (Vloka sheath)', 'Popliteal fasya (fasya lata) → biseps femoris–semimembranosus arası → ortak paranöral kılıf → epinöryum.', 'Popliteal fascia (fascia lata) → between biceps femoris and semimembranosus → common paraneural sheath → epineurium.'],
+  sci: ['Subgluteal boşluk (derin gluteal fasya altı)', 'Subgluteal space (beneath the deep gluteal fascia)', 'Gluteal fasya → gluteus maksimus → derin gluteal fasya → subgluteal boşluk, siyatik sinir kılıfı.', 'Gluteal fascia → gluteus maximus → deep gluteal fascia → subgluteal space, sciatic nerve sheath.'],
+  ankle: ['Fleksör retinakulum altı (tarsal tünel)', 'Beneath the flexor retinaculum (tarsal tunnel)', 'Krural fasya → fleksör retinakulum → tibial nörovasküler demet kılıfı.', 'Crural fascia → flexor retinaculum → sheath of the tibial neurovascular bundle.'],
+  isb: ['Prevertebral fasya (interskalen oluk)', 'Prevertebral fascia (interscalene groove)', 'Derin servikal fasyanın yüzeyel yaprağı → prevertebral fasya (skalenleri örter) → C5–C6 kök kılıfı (paranöral).', 'Investing layer of the deep cervical fascia → prevertebral fascia (covers the scalenes) → C5–C6 root sheath (paraneural).'],
+  ssna: ['Prevertebral fasya (omohyoid derini)', 'Prevertebral fascia (deep to omohyoid)', 'Yüzeyel servikal fasya → orta servikal fasya (omohyoidi sarar) → prevertebral fasya → supraskapular sinir.', 'Superficial cervical fascia → middle cervical fascia (invests omohyoid) → prevertebral fascia → suprascapular nerve.'],
+  scb: ['Pleksus kılıfı (prevertebral fasya uzantısı)', 'Plexus sheath (extension of the prevertebral fascia)', 'Derin servikal fasyanın yüzeyel yaprağı → prevertebral fasya → gövdelerin kılıfı; derinde suprapleural membran (Sibson fasyası).', 'Investing layer of the deep cervical fascia → prevertebral fascia → sheath of the trunks; deeper, the suprapleural membrane (Sibson fascia).'],
+  ccb: ['Klavipektoral fasya altı (kostoklaviküler aralık)', 'Beneath the clavipectoral fascia (costoclavicular space)', 'Pektoral fasya → klavipektoral fasya (subklaviusu sarar) → aksiller kılıf.', 'Pectoral fascia → clavipectoral fascia (invests subclavius) → axillary sheath.'],
+  icb: ['Aksiller kılıf (kordlar çevresi)', 'Axillary sheath (around the cords)', 'Pektoral fasya → klavipektoral fasya (pektoralis minörü sarar) → aksiller kılıf.', 'Pectoral fascia → clavipectoral fascia (invests pectoralis minor) → axillary sheath.'],
+  axb: ['Aksiller kılıf (nörovasküler demet)', 'Axillary sheath (neurovascular bundle)', 'Aksiller fasya → brakiyal fasya → septalı aksiller kılıf.', 'Axillary fascia → brachial fascia → septated axillary sheath.'],
+  cpb: ['Klavipektoral fasya (pektoralis majör–klavikula arası)', 'Clavipectoral fascia (between pectoralis major and the clavicle)', 'Pektoral fasya → pektoralis majör → klavipektoral fasya → klavikula periostu.', 'Pectoral fascia → pectoralis major → clavipectoral fascia → clavicular periosteum.'],
+  ssn: ['Supraspinöz fasya altı (fossa tabanı)', 'Beneath the supraspinous fascia (floor of the fossa)', 'Trapez fasyası → supraspinöz fasya → supraspinatus → fossa tabanı, süperior transvers skapular ligaman.', 'Trapezius fascia → supraspinous fascia → supraspinatus → floor of the fossa, superior transverse scapular ligament.'],
+  axn: ['Subdeltoid fasya (kuadrangüler aralık)', 'Subdeltoid fascia (quadrangular space)', 'Deltoid fasyası → deltoid → subdeltoid fasya → kuadrangüler aralık.', 'Deltoid fascia → deltoid → subdeltoid fascia → quadrangular space.'],
+  uas: ['Lateral intermüsküler septum (spiral oluk)', 'Lateral intermuscular septum (spiral groove)', 'Brakiyal fasya → triseps → lateral intermüsküler septum → radial sinir.', 'Brachial fascia → triceps → lateral intermuscular septum → radial nerve.'],
+  fam: ['Brakioradialis altı fasyal plan', 'Fascial plane beneath brachioradialis', 'Antebrakiyal fasya → brakioradialis → radial arter ve yüzeyel radial sinir çevresindeki plan.', 'Antebrachial fascia → brachioradialis → plane around the radial artery and superficial radial nerve.'],
+  sgb: ['Prevertebral fasya (longus kolli üstü)', 'Prevertebral fascia (over longus colli)', 'Derin servikal fasyanın yüzeyel yaprağı → karotis kılıfı → prevertebral fasya → longus kolli.', 'Investing layer of the deep cervical fascia → carotid sheath → prevertebral fascia → longus colli.'],
+  pecs1: ['İnterpektoral plan (pektoralis majör–minör arası)', 'Interpectoral plane (between pectoralis major and minor)', 'Pektoral fasya → pektoralis majör → interpektoral plan → klavipektoral fasya.', 'Pectoral fascia → pectoralis major → interpectoral plane → clavipectoral fascia.'],
+  pecs2: ['Pektoralis minör–serratus anterior arası plan', 'Plane between pectoralis minor and serratus anterior', 'Pektoral fasya → interpektoral plan → klavipektoral fasya → serratus anterior fasyası.', 'Pectoral fascia → interpectoral plane → clavipectoral fascia → serratus anterior fascia.'],
+  sap: ['Serratus anterior yüzeyel planı (latissimus–serratus arası)', 'Superficial serratus plane (between latissimus and serratus)', 'Derin fasya → latissimus dorsi fasyası → serratus anterior fasyası.', 'Deep fascia → latissimus dorsi fascia → serratus anterior fascia.'],
+  eoi: ['Dış oblik ile dış interkostal arası', 'Between external oblique and external intercostal', 'Derin fasya → dış oblik fasyası → dış interkostal kas fasyası.', 'Deep fascia → external oblique fascia → external intercostal fascia.'],
+  mtapa: ['Transversus abdominis ile kosta kıkırdağı arası (perikondral)', 'Between transversus abdominis and the costal cartilage (perichondral)', 'Dış oblik ve rektus kılıfı → kosta kıkırdağı iç yüzü → TA üst yüzü → transversalis fasya.', 'External oblique and rectus sheath → inner surface of the costal cartilage → upper surface of TA → transversalis fascia.'],
+  rifpb: ['Rektointerkostal plan (rektus–kosta kıkırdağı arası)', 'Recto-intercostal plane (between rectus and the costal cartilage)', 'Ön rektus kılıfı → rektus abdominis → 6.–7. kosta kıkırdağı ve interkostal kaslar.', 'Anterior rectus sheath → rectus abdominis → 6th–7th costal cartilage and intercostal muscles.'],
+  tap: ['Transversus abdominis düzlemi (İO–TA arası)', 'Transversus abdominis plane (between IO and TA)', 'Skarpa fasyası → dış oblik fasyası → İO–TA arası fasyal düzlem → transversalis fasya.', 'Scarpa fascia → external oblique fascia → fascial plane between IO and TA → transversalis fascia.'],
+  ii: ['İç oblik–transversus abdominis arası', 'Between internal oblique and transversus abdominis', 'Dış oblik aponörozu → iç oblik → İO–TA arası plan → transversalis fasya.', 'External oblique aponeurosis → internal oblique → plane between IO and TA → transversalis fascia.'],
+  rsb: ['Arka rektus kılıfı', 'Posterior rectus sheath', 'Ön rektus kılıfı → rektus abdominis → arka rektus kılıfı → transversalis fasya.', 'Anterior rectus sheath → rectus abdominis → posterior rectus sheath → transversalis fascia.'],
+  tfpb: ['Transversalis fasya', 'Transversalis fascia', 'Karın kasları → transversus abdominis → transversalis fasya → preperitoneal yağ.', 'Abdominal muscles → transversus abdominis → transversalis fascia → preperitoneal fat.'],
+  ql1: ['Transversalis fasya (QL lateral kenarı)', 'Transversalis fascia (lateral border of QL)', 'Karın kasları → TA aponörozu → transversalis fasya.', 'Abdominal muscles → TA aponeurosis → transversalis fascia.'],
+  ql2: ['Torakolomber fasyanın orta yaprağı (QL arka yüzü)', 'Middle layer of the thoracolumbar fascia (posterior surface of QL)', 'Latissimus dorsi → torakolomber fasyanın arka yaprağı → lomber interfasyal üçgen → orta yaprak, QL.', 'Latissimus dorsi → posterior layer of the thoracolumbar fascia → lumbar interfascial triangle → middle layer, QL.'],
+  ql3: ['Torakolomber fasyanın ön yaprağı (QL–psoas arası)', 'Anterior layer of the thoracolumbar fascia (between QL and psoas)', 'Arka ve orta yaprak → QL → ön yaprak (QL ile psoas arası).', 'Posterior and middle layers → QL → anterior layer (between QL and psoas).'],
+  lpb: ['Psoas fasyası (psoas kası içi)', 'Psoas fascia (within psoas)', 'Torakolomber fasya → ESK → QL → torakolomber fasyanın ön yaprağı → psoas fasyası.', 'Thoracolumbar fascia → erector spinae → QL → anterior layer of the thoracolumbar fascia → psoas fascia.'],
+  tlip: ['Multifidus–longissimus arası plan', 'Plane between multifidus and longissimus', 'Torakolomber fasyanın arka yaprağı → longissimus → multifidus ile arasındaki fasyal plan.', 'Posterior layer of the thoracolumbar fascia → longissimus → fascial plane between it and multifidus.'],
+  esp: ['Erektör spina derin fasyası (ESK–transvers çıkıntı arası)', 'Deep erector spinae fascia (between ES and the transverse process)', 'Trapez fasyası → romboid → torakolomber fasyanın arka yaprağı → ESK derin fasyası → transvers çıkıntı.', 'Trapezius fascia → rhomboid → posterior layer of the thoracolumbar fascia → deep erector spinae fascia → transverse process.'],
+  pvb: ['Endotorasik fasya (paravertebral boşluk)', 'Endothoracic fascia (paravertebral space)', 'Torakolomber fasya → ESK → süperior kostotransvers ligaman → endotorasik fasya → parietal plevra.', 'Thoracolumbar fascia → erector spinae → superior costotransverse ligament → endothoracic fascia → parietal pleura.'],
+  itp: ['İntertransvers plan (süperior kostotransvers ligaman arkası)', 'Intertransverse plane (behind the superior costotransverse ligament)', 'Torakolomber fasya → ESK → intertransvers doku ve süperior kostotransvers ligaman → endotorasik fasya.', 'Thoracolumbar fascia → erector spinae → intertransverse tissue and superior costotransverse ligament → endothoracic fascia.'],
+  spsip: ['Serratus posterior superior altı plan', 'Plane beneath serratus posterior superior', 'Trapez fasyası → romboid → serratus posterior superior → kaburga ve dış interkostal kas.', 'Trapezius fascia → rhomboid → serratus posterior superior → rib and external intercostal.'],
+  rib: ['Romboid majör–interkostal kas arası', 'Between rhomboid major and the intercostal muscles', 'Trapez fasyası → romboid majör → interkostal kas fasyası.', 'Trapezius fascia → rhomboid major → intercostal fascia.'],
+  icnb: ['İç ve en iç interkostal arası (interkostal oluk)', 'Between internal and innermost intercostals (costal groove)', 'Dış interkostal → iç interkostal → en iç interkostal ve endotorasik fasya.', 'External intercostal → internal intercostal → innermost intercostal and endothoracic fascia.'],
+  epidural: ['Ligamentum flavum altı (epidural aralık)', 'Beneath the ligamentum flavum (epidural space)', 'Torakolomber fasya → supraspinöz ve interspinöz ligaman → ligamentum flavum → epidural aralık → dura.', 'Thoracolumbar fascia → supraspinous and interspinous ligaments → ligamentum flavum → epidural space → dura.'],
+  spinal: ['Dura ve araknoid (subaraknoid aralık)', 'Dura and arachnoid (subarachnoid space)', 'Ligamentum flavum → epidural aralık → dura mater → araknoid → BOS.', 'Ligamentum flavum → epidural space → dura mater → arachnoid → CSF.'],
+  shp: ['Presakral retroperitoneal doku (L5–S1 önü)', 'Presacral retroperitoneal tissue (anterior to L5–S1)', 'Torakolomber fasya ve ESK → transvers çıkıntı → retroperitoneal presakral fasya.', 'Thoracolumbar fascia and erector spinae → transverse process → retroperitoneal presacral fascia.']
+};
+var FASN = { ing: ['Fasya lata', 'Fascia lata'], acb: ['Fasya lata', 'Fascia lata'], glt: ['Fasya lata ve gluteal fasya', 'Fascia lata and gluteal fascia'], diz: ['Fasya lata ve krural fasya', 'Fascia lata and crural fascia'],
+  pop: ['Fasya lata (popliteal fasya)', 'Fascia lata (popliteal fascia)'], aya: ['Krural fasya', 'Crural fascia'], kol: ['Brakiyal fasya', 'Brachial fascia'], onk: ['Antebrakiyal fasya', 'Antebrachial fascia'],
+  ust: ['Derin fasya (pektoral ve aksiller fasya)', 'Deep fascia (pectoral and axillary fascia)'], omz: ['Deltoid ve aksiller fasya', 'Deltoid and axillary fascia'], isb: ['Derin servikal fasya (yüzeyel yaprak)', 'Deep cervical fascia (investing layer)'],
+  boy: ['Derin servikal fasya (yüzeyel yaprak)', 'Deep cervical fascia (investing layer)'], gog: ['Pektoral fasya', 'Pectoral fascia'], kos: ['Pektoral ve karın fasyası', 'Pectoral and abdominal fascia'], tap: ['Karın duvarı derin fasyası', 'Deep fascia of the abdominal wall'],
+  kar: ['Karın duvarı ve torakolomber fasya', 'Abdominal wall and thoracolumbar fascia'], esp: ['Torakolomber fasya', 'Thoracolumbar fascia'], pvb: ['Torakolomber fasya', 'Thoracolumbar fascia'], pel: ['Torakolomber fasya', 'Thoracolumbar fascia'], lom: ['Torakolomber fasya', 'Thoracolumbar fascia'] };
 function dsInit() {
+  /* paketlerden gelen yarı İngilizce adlar Türkçeleştirilir */
+  Object.keys(S.nm).forEach(function (id) { var n = S.nm[id]; if (n && /^Posterior rektus kılıfı/.test(n[0])) S.nm[id] = [n[0].replace('Posterior rektus kılıfı', 'Arka rektus kılıfı'), n[1]]; });
   var D = S.ds = { on: false, cat: {}, hid: {}, sel: null, iso: false, ids: [] };
   DS_CAT.forEach(function (c) { D.cat[c[0]] = true; });
   var seen = {};
@@ -1860,8 +1937,8 @@ function dsInit() {
     p.cat = S.cat[p.id] || (p.kind === 'pl' ? 'org' : p.kind === 'fas' ? 'bag' : p.kind);
     if (!seen[p.id]) { seen[p.id] = 1; D.ids.push({ id: p.id, cat: p.cat, n: S.nm[p.id] || NAMES[p.id] || [p.id, p.id] }); }
   });
-  if (S.fascia) { D.ids.push({ id: 'fas:derin', cat: 'bag', n: ['Derin fasya', 'Deep fascia'] }); S.nm['fas:derin'] = ['Derin fasya', 'Deep fascia'];
-    if (!S.info['fas:derin']) S.info['fas:derin'] = { org: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya).', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm).'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen direnç kaybı çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the loss of resistance on crossing a fascia guides many blocks.'] }; }
+  if (S.fascia) { var fn = FASN[S.B.pkg] || ['Derin fasya', 'Deep fascia']; D.ids.push({ id: 'fas:derin', cat: 'bag', n: fn }); S.nm['fas:derin'] = fn;
+    if (!S.info['fas:derin']) S.info['fas:derin'] = { tan: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya).', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm).'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen direnç kaybı çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the loss of resistance on crossing a fascia guides many blocks.'] }; }
   D.ids.sort(function (a, b) { return w(a.n[0], a.n[1]).localeCompare(w(b.n[0], b.n[1]), EN ? 'en' : 'tr'); });
 }
 function dsApply() {
@@ -1906,10 +1983,54 @@ function dsRender() {
   }).join('');
   var open = box._open || {}; box.querySelectorAll('.ds-list details').forEach(function (d, j) { if (open[j]) d.open = true; d.ontoggle = function () { open[j] = d.open; box._open = open; }; });
 }
+/* diseksiyonda 3B etiketleri: fasya ve bağların adları her zaman, seçili yapının adı da yazılır ("Etiketler" açıkken) */
+function dsLabels() {
+  var D = S.ds, box = S.root.querySelector('.svp-3l'); if (!box) return;
+  if (!D || !D.on || !S.labels) { if (box.innerHTML) box.innerHTML = ''; return; }
+  var c3 = S.root.querySelector('.svp-c3'), W = c3.clientWidth, H = c3.clientHeight, out = [], v = new THREE.Vector3();
+  function anchor(o) {
+    if (!o.userData.anc) {
+      var P = o.geometry.attributes.position, tg = S.orb.tg, best = null, bd = 1e9, cx = 0, cy = 0, cz = 0;
+      for (var i = 0; i < P.count; i++) { cx += P.getX(i); cy += P.getY(i); cz += P.getZ(i); }
+      var c = new THREE.Vector3(cx / P.count, cy / P.count, cz / P.count), ref = o === S.fascia ? tg : c;
+      for (i = 0; i < P.count; i++) { var d = (P.getX(i) - ref.x) * (P.getX(i) - ref.x) + (P.getY(i) - ref.y) * (P.getY(i) - ref.y) + (o === S.fascia ? 0 : (P.getZ(i) - ref.z) * (P.getZ(i) - ref.z)); if (d < bd) { bd = d; best = i; } }
+      o.userData.anc = new THREE.Vector3(P.getX(best), P.getY(best), P.getZ(best));
+    }
+    return o.userData.anc;
+  }
+  var seen = {};
+  S.parts.filter(function (p) { return p.mesh && p.mesh.visible && (p.cat === 'bag' || p.id === D.sel); }).concat(S.fascia && S.fascia.visible ? [{ id: 'fas:derin', mesh: S.fascia }] : []).forEach(function (p) {
+    if (seen[p.id]) return; seen[p.id] = 1;
+    /* uzak bölgedeki bağ ve fasyalar (ör. lomber bloklarda linea alba) etiketlenmez; seçili yapı her zaman yazılır */
+    if (p.id !== D.sel && p.mesh !== S.fascia && anchor(p.mesh).distanceTo(S.orb.tg) > 0.14) return;
+    v.copy(anchor(p.mesh)).applyMatrix4(p.mesh.matrixWorld).project(S.cam);
+    if (v.z > 1 || v.z < -1) return;
+    var x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) return;
+    out.push('<span class="' + (p.id === D.sel ? 'sel' : '') + '" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">' + dsName(p.id).replace(/[&<>]/g, '') + '</span>');
+  });
+  box.innerHTML = out.join('');
+}
+/* hedef fasyal düzlem (şematik): uzman pozunda LA merkezinden, probun uzun ekseni (L) ve kalınlık ekseni (E) boyunca ince yaprak */
+function dsPlane() {
+  var B = S.B, F = BFAS[S.key]; if (S.dsPl || !F || !S.M) return; S.dsPl = 1;
+  /* aynı fasya gerçek ağ olarak zaten varsa (ör. femoralde fasya iliaka) şematik yaprak çizilmez; katmanlar o yapının kartına yazılır */
+  var base = F[0].split(' (')[0].toLocaleLowerCase('tr'), baseE = F[1].split(' (')[0].toLowerCase(), same = S.ds.ids.find(function (o) { return o.cat === 'bag' && o.id !== 'fas:derin' && (String(o.n[0]).toLocaleLowerCase('tr').indexOf(base) === 0 || String(o.n[1]).toLowerCase().indexOf(baseE) === 0); });
+  if (same) { var I = S.info[same.id] = S.info[same.id] || {}; I.lay = [F[2], F[3]]; return; }
+  var sf = S.f, ss = S.sec, sl = S.la3d;
+  try { S.f = frame(B.uzman); S.sec = section(S.f); prepNeedle3d(); } catch (e) { S.la3d = null; }
+  var L = S.la3d; S.f = sf; S.sec = ss; S.la3d = sl; if (!L) return;
+  var at = L.at.clone(), X = B.la3fix; if (X) at.addScaledVector(L.ax[0], X.off[0] / 1000).addScaledVector(L.ax[1], X.off[1] / 1000).addScaledVector(L.ax[2], X.off[2] / 1000);
+  var g = new THREE.PlaneGeometry(0.06, 0.05, 4, 4), mat = new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.5, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide });
+  var me = new THREE.Mesh(g, mat); me.matrixAutoUpdate = false; me.matrix.makeBasis(L.ax[0], L.ax[1], L.ax[2]); me.matrix.setPosition(at); S.M.add(me);
+  var p = { id: 'fas:hedef', kind: 'fas', cat: 'bag', mesh: me, e0: 0, o0: 0.45, pos: new Float32Array(0), idx: new Uint32Array(0) }; me.userData.part = p; S.parts.push(p);
+  var n = [F[0], F[1]]; S.nm['fas:hedef'] = n; S.cat['fas:hedef'] = 'bag';
+  S.info['fas:hedef'] = { tan: ['Bloğun hedef fasyal düzlemi; LA bu düzlemde yayılır. Çizim şematiktir.', 'The target fascial plane of the block; LA spreads in this plane. The drawing is schematic.'], lay: [F[2], F[3]] };
+  S.ds.ids.push({ id: 'fas:hedef', cat: 'bag', n: n });
+}
 function dsSelect(id) { var D = S.ds; D.sel = id; if (!id) D.iso = false; dsApply(); }
 function dsBind() {
   var R = S.root, box = R.querySelector('.svp-ds'), D = S.ds, btn = R.querySelector('.b-dis'), peel = box.querySelector('.ds-peel input'), po = box.querySelector('.ds-peel output');
-  function show(on) { D.on = on; box.hidden = !on; btn.setAttribute('aria-pressed', on); dsApply(); }
+  function show(on) { if (on) dsPlane(); D.on = on; box.hidden = !on; btn.setAttribute('aria-pressed', on); dsApply(); }
   btn.onclick = function () { show(!D.on); };
   box.querySelector('.ds-x').onclick = function () { show(false); };
   function setPeel(k) { D.peel = k; var off = DS_PEEL[k][1]; DS_CAT.forEach(function (c) { D.cat[c[0]] = off.indexOf(c[0]) < 0; }); po.textContent = w(DS_PEEL[k][0][0], DS_PEEL[k][0][1]); dsApply(); }
@@ -2164,6 +2285,7 @@ function loop() {
   S.cam.up.set(-Math.cos(o.ph) * Math.sin(o.th), Math.sin(o.ph), -Math.cos(o.ph) * Math.cos(o.th));
   S.cam.lookAt(S.tgW);
   S.renderer.render(S.scene, S.cam);
+  dsLabels();
   drawUS(now);
 }
 
@@ -2213,6 +2335,7 @@ var CSS =
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp.ds-on .svp-us,.svp.ds-on .svp-k,.svp.ds-on .svp-pad,.svp.ds-on .svp-flip,.svp.ds-on .svp-help,.svp.ds-on .svp-b>button:not(.b-dis):not(.b-lab):not(.b-pos){display:none}.svp.ds-on .svp-ds{flex:0 0 320px}' +
+  '.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l span{position:absolute;transform:translate(-50%,-120%);background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
   '.svp-ds{flex:0 0 280px;min-width:0;max-height:100%;overflow-y:auto;background:#101d22;border:1px solid #23383f;border-radius:10px;padding:8px 10px;font-size:14px}.svp-ds[hidden]{display:none}' +
   '.ds-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ds-h b{flex:1}.ds-h button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;cursor:pointer}.ds-x{font-size:20px;width:40px;padding:0!important}' +
   '.ds-peel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}.ds-peel input{flex:1;min-width:120px;accent-color:#0B6E7F}.ds-peel output{width:100%;color:#9AADB4;font-size:13px}' +
