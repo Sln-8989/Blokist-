@@ -15,12 +15,13 @@ Sitedeki 3B atlas ile sanal probdaki gerçekçi 3B anatominin birleştirilmesi v
    - Fasya ve bağlar diseksiyonda "Bağ ve fasya" katmanındadır. Katman kaydırıcısında derin fasya yüzeyel kaslarla birlikte, derin fasyalar (fasya iliaka gibi) derin kaslarla birlikte kalkar.
    - Fasyalar canlı USG kesitine girmez (kesitteki fasya çizgileri mevcut kurallarla çizilir) ve LA denetiminde engel sayılmaz (LA fasya düzleminde yayılır).
 4. **Diseksiyon açıldığında USG ve prob kapanır** (Sln, 26 Ara 2026: "Diseksiyon açıldığında usg ve prob kapansın"). USG paneli, prob ve uzman pozu gölgesi, iğne, 3B LA, prob tuşları ve kaydırıcılar gizlenir; 3B kesit penceresi kalkar ve anatomi bütün görünür; parmakla sürükleme kamerayı çevirir. Diseksiyon kapanınca hepsi eski hâline döner.
-5. **Deri ve uzman pozları değişmez.** Deri yüzeyi yalnız özgün modelden türetilir; ek yapılar deriyi, prob yüksekliğini ve onaylı uzman pozlarını etkilemez.
-6. **USG kesiti.** Ek kas, kemik, sinir ve damarlar canlı kesite girer (daha gerçekçi kesit); diseksiyonda gizlenen yapı yalnız 3B görünümden kalkar. Kesitte yalnız ek yapılara yeni etiket eklenir, onaylı kesitlerin etiketleri değişmez. Uzman pozundaki gerçek kare değişmez.
-7. **LA kuralları ek yapılar için de geçerlidir** (SANALPROB.md §2): 3B LA ek kaslara, damarlara ve kemiklere girmez. Her grupta 3B LA yerleşimi ek yapılarla yeniden denetlenir; ek yapı yeni çakışma getirmemelidir.
-8. **Hasta pozisyonu ve ekstremite açıları korunur.** Kolu açılan bloklarda (aksiller) ek yapılar kolla birlikte döner.
-9. **Atlas bilgi kartı korunur.** Atlasın köken, yapışma, sinir, işlev ve blokla ilişkisi metinleri (`atlas-limb.js`, `atlas3d.js` INFO) ek pakete kopyalanır; gerçekçi modelde yapıya dokununca gösterilir. Atlasta metni olmayan fasya ve bağların metni araçta (`EXTRA_INFO`) standart anatomiden yazılır.
-10. **Çalışma sırası ve yayın.** Yöntem önce bir blokta önizlemede gösterilir, sonra 5'erli gruplarla ilerlenir; her grup Sln'e sorulur. Siteye çıkış (main'e push, yayın) yalnız Sln'in açık onayıyla. Telefonda (iPhone) çalışmalıdır.
+5. **Anatomi parmakla 360° döner** (Sln, 26 Ara 2026: "Anatomiyi parmakla döndürebilelim", "360 derece"). Her yöne sınırsız döner; üstten ve alttan geçerek takla atar (kutup açısı sınırı yok, kameranın yukarı yönü dönüşle birlikte değişir). Telefonda: diseksiyonda tek parmak döndürür; normal görünümde tek parmak probu kaydırır, iki parmakla sürükleme döndürür (ya da "Parmak: kamera" seçilince tek parmak); iki parmakla kıstırma yakınlaştırır. İkinci parmak değince başlamış prob kaydırması geri alınır. Masaüstünde fare ve tekerlek.
+6. **Deri ve uzman pozları değişmez.** Deri yüzeyi yalnız özgün modelden türetilir; ek yapılar deriyi, prob yüksekliğini ve onaylı uzman pozlarını etkilemez.
+7. **USG kesiti.** Ek kas, kemik, sinir ve damarlar canlı kesite girer (daha gerçekçi kesit); diseksiyonda gizlenen yapı yalnız 3B görünümden kalkar. Kesitte yalnız ek yapılara yeni etiket eklenir, onaylı kesitlerin etiketleri değişmez. Uzman pozundaki gerçek kare değişmez.
+8. **LA kuralları ek yapılar için de geçerlidir** (SANALPROB.md §2): 3B LA ek kaslara, damarlara ve kemiklere girmez. Her grupta 3B LA yerleşimi ek yapılarla yeniden denetlenir; ek yapı yeni çakışma getirmemelidir.
+9. **Hasta pozisyonu ve ekstremite açıları korunur.** Kolu açılan bloklarda (aksiller) ek yapılar kolla birlikte döner.
+10. **Atlas bilgi kartı korunur.** Atlasın köken, yapışma, sinir, işlev ve blokla ilişkisi metinleri (`atlas-limb.js`, `atlas3d.js` INFO) ek pakete kopyalanır; gerçekçi modelde yapıya dokununca gösterilir. Atlasta metni olmayan fasya ve bağların metni araçta (`EXTRA_INFO`) standart anatomiden yazılır.
+11. **Çalışma sırası ve yayın.** Yöntem önce bir blokta önizlemede gösterilir, sonra 5'erli gruplarla ilerlenir; her grup Sln'e sorulur. Siteye çıkış (main'e push, yayın) yalnız Sln'in açık onayıyla. Telefonda (iPhone) çalışmalıdır.
 
 ## Diseksiyon (arayüz)
 - Alttaki "Diseksiyon" düğmesi paneli açar (masaüstünde 3B'nin yanında, telefonda 3B'nin hemen altında, tam genişlikte).
@@ -43,4 +44,4 @@ Sitedeki 3B atlas ile sanal probdaki gerçekçi 3B anatominin birleştirilmesi v
 ## Blok durumu
 | Paket | Bloklar | Atlastan eklenenler | Durum |
 |---|---|---|---|
-| ing | fnb, lfcn, fib, peng, sifib | adduktör brevis, adduktör longus ve vastus lateralis üst uçları, obturator eksternus, gluteus minimus, gluteus medius; obturator sinir ön/arka dal; fasya iliaka, inguinal ligaman; derin fasya (motor) | femoral önizlemede; Sln düzeltmeleri (USG/prob kapanır, fasyalar) uygulandı |
+| ing | fnb, lfcn, fib, peng, sifib | adduktör brevis, adduktör longus ve vastus lateralis üst uçları, obturator eksternus, gluteus minimus, gluteus medius; obturator sinir ön/arka dal; fasya iliaka, inguinal ligaman; derin fasya (motor) | femoral önizlemede; Sln düzeltmeleri (USG/prob kapanır, fasyalar, 360° parmakla döndürme) uygulandı |

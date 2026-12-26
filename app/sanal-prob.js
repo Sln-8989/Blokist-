@@ -1012,7 +1012,7 @@ export function open(key, host, o) {
     '<div class="svp-m">' +
     '<div class="svp-3d"><canvas class="svp-c3"></canvas><div class="svp-load">' + w('Model yükleniyor…', 'Loading model…') + '</div>' +
     '<div class="svp-z"><button type="button" class="z-in" aria-label="' + w('Yakınlaştır', 'Zoom in') + '">+</button><button type="button" class="z-out" aria-label="' + w('Uzaklaştır', 'Zoom out') + '">−</button></div>' +
-    '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı sürükleyerek çevir · tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space to orbit · wheel to zoom') + '</div></div>' +
+    '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı ya da iki parmakla sürükleyerek çevir · kıstırarak ya da tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space or use two fingers to orbit · pinch or wheel to zoom') + '</div></div>' +
     '<div class="svp-ds" hidden><div class="ds-h"><b>' + w('Diseksiyon', 'Dissection') + '</b><button type="button" class="ds-all">' + w('Sıfırla', 'Reset') + '</button><button type="button" class="ds-x" aria-label="' + w('Kapat', 'Close') + '">×</button></div>' +
     '<label class="ds-peel">' + w('Katman', 'Layer') + ' <input type="range" min="0" max="4" step="1" value="0"><output></output></label>' +
     '<div class="ds-cats"></div><div class="ds-card" hidden></div><div class="ds-list"></div>' +
@@ -1967,7 +1967,18 @@ function bindUI() {
   function fingLabel() { var b = R.querySelector('.b-fing'); b.textContent = S.fmode === 'kamera' ? w('Parmak: kamera', 'Finger: camera') : w('Parmak: prob', 'Finger: probe'); b.setAttribute('aria-pressed', S.fmode !== 'kamera'); }
   fingLabel();
   R.querySelector('.b-fing').onclick = function () { S.fmode = S.fmode === 'kamera' ? 'prob' : 'kamera'; fingLabel(); };
+  /* iki parmak (Sln, 26 Ara 2026: "Ekranı parmakla döndürebilelim"): iki parmakla sürükleme ekranı döndürür, kıstırma yakınlaştırır; tek parmak prob kipinde probu kaydırır, diseksiyonda ekranı döndürür */
+  var PT = {}, two = null;
+  function ptsArr() { return Object.keys(PT).map(function (k) { return PT[k]; }); }
+  function twoState() { var a = ptsArr(); return { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1 }; }
   c3.addEventListener('pointerdown', function (e) {
+    PT[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(PT).length >= 2) {
+      /* ikinci parmak: başlamış prob kaydırması geri alınır, iki parmak hareketine geçilir */
+      if (drag && drag.mode === 'p' && drag.pose) { S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); }
+      try { c3.setPointerCapture(e.pointerId); } catch (_) {}
+      drag = null; two = twoState(); return;
+    }
     ndc(e); try { c3.setPointerCapture(e.pointerId); } catch (_) {}
     S.snap = false;
     var sh = skinHit(), onP = ray.intersectObject(S.probe, true).length > 0;
@@ -1979,16 +1990,25 @@ function bindUI() {
     c3.style.cursor = drag.mode === 'p' ? 'grabbing' : 'move';
   });
   c3.addEventListener('pointermove', function (e) {
+    if (PT[e.pointerId]) { PT[e.pointerId].x = e.clientX; PT[e.pointerId].y = e.clientY; }
+    if (two && Object.keys(PT).length >= 2) {
+      var t = twoState();
+      S.orb.th -= (t.x - two.x) * 0.008; S.orb.ph -= (t.y - two.y) * 0.008;
+      S.orb.r = clamp(S.orb.r * two.d / t.d, 0.12, 1.4); two = t; return;
+    }
+    if (two) return;
     if (!drag) { ndc(e); c3.style.cursor = ray.intersectObject(S.probe, true).length ? 'grab' : 'default'; return; }
     if (drag.mode === 'p') {
       ndc(e); var h = skinHit(); if (!h) return;
       if (drag.ox == null) { drag.ox = S.pose.x - h.x; drag.oy = S.pose.y - h.y; return; }
       S.pose.x = h.x + drag.ox; S.pose.y = h.y + drag.oy; S.hold = false; limPose(S.pose); changed();
     }
-    else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 2.95); drag.x = e.clientX; drag.y = e.clientY; }
+    else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph -= (e.clientY - drag.y) * 0.008; drag.x = e.clientX; drag.y = e.clientY; }
   });
   S.cancelDrag = function () { drag = null; c3.style.cursor = 'default'; };
   function endDrag(e) {
+    if (e && e.pointerId != null) delete PT[e.pointerId];
+    if (two) { if (Object.keys(PT).length < 2) { two = null; drag = null; } return; }
     /* kısa dokunuş: diseksiyon açıksa yapı seçilir, prob yerinde kalır */
     if (drag && e && e.type === 'pointerup' && performance.now() - drag.t0 < 350 && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 7) {
       ndc(e); if (dsPick(ray)) { S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); drag = null; c3.style.cursor = 'default'; return; }
@@ -2138,6 +2158,9 @@ function loop() {
   if (S.flipTo != null) { var dth = S.flipTo - S.orb.th; if (Math.abs(dth) < 0.01) { S.orb.th = S.flipTo; S.flipTo = null; } else S.orb.th += dth * 0.15; }
   var o = S.orb; S.tgW.copy(o.tg).applyMatrix4(S.M.matrixWorld);
   S.cam.position.set(S.tgW.x + o.r * Math.sin(o.ph) * Math.sin(o.th), S.tgW.y + o.r * Math.cos(o.ph), S.tgW.z + o.r * Math.sin(o.ph) * Math.cos(o.th));
+  /* 360° döndürme (Sln, 26 Ara 2026: "Anatomiyi parmakla döndürebilelim", "360 derece"): kutup açısı sınırsız; kameranın yukarı yönü kürenin
+     yükselme yönünden alınır, böylece model üstten ve alttan geçerek kesintisiz takla atar */
+  S.cam.up.set(-Math.cos(o.ph) * Math.sin(o.th), Math.sin(o.ph), -Math.cos(o.ph) * Math.cos(o.th));
   S.cam.lookAt(S.tgW);
   S.renderer.render(S.scene, S.cam);
   drawUS(now);
