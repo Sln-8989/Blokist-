@@ -862,6 +862,24 @@ var BLOK = {
       [7800, 11000, ['3. LA siniri sarar; artere ve kasa girmez.', '3. LA surrounds the nerve; it stays out of the artery and muscle.']]],
     refs: 'McCartney 2007 Reg Anesth Pain Med 10.1016/j.rapm.2007.02.011; Liebmann 2006 Ann Emerg Med 10.1016/j.annemergmed.2006.04.014',
     src: ['Gerçek kare: Gawel RJ ve ark. POCUS J 2025;10(2), Şekil 2A (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Gawel RJ et al. POCUS J 2025;10(2), Figure 2A (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  rib: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [-2.0,-3.0,-1.0], fit: [0.2542,0.2542,0.3247] },
+    sag: 1, pkg: 'pvb', ctx: ['esp', 'ust', 'gog'], name: ['Romboid interkostal blok', 'Rhomboid intercostal block'],
+    title: ['Sanal prob · Romboid interkostal blok (sağ, skapulanın medial kenarı, oblik sagital)', 'Virtual probe · Rhomboid intercostal block (right, medial border of the scapula, oblique sagittal)'],
+    /* hasta oturur ya da yan yatar, kol önde; prob skapulanın medial kenarının hemen medialinde, T5–T6 düzeyinde oblik sagital; trapez, romboid majör, interkostal kaslar, kaburga ve plevra; iğne kraniyalden kaudale düzlem içi; uç romboid majör ile interkostal kaslar arasında, kaburga üzerinde; LA bu planda kaburgalar boyunca yayılır, kasa ve plevraya girmez (Elsharkawy 2016; Elsharkawy 2018) */
+    up: [0, 0, -1], pn: [1, 0, 0], tgt: [-60, -3.5, 1240], tip3: [-60, -3.5, 1242], la3: { at: [-60, -3.5, 1240], r: [12, 14, 2] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'r6', anchors: [['rhm', [400, 176]], ['r6', [600, 245]]],
+    names: { t4: ['T4', 'T4'], t5: ['T5', 'T5'], t6: ['T6', 'T6'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['Romboid majör', 'Rhomboid major'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    img: 'usg-rib.jpg', size: [672,370], box: [0,0,672,370], lab: [["m", 430, 98, "Trapez", "Trapezius"], ["m", 400, 176, "Romboid majör", "Rhomboid major"], ["m", 215, 290, "İnterkostal", "Intercostal"], ["b", 600, 245, "Kaburga", "Rib"], ["o", 420, 330, "Plevra", "Pleura"], ["o", 50, 352, "Kranial", "Cranial"], ["o", 620, 352, "Kaudal", "Caudal"]],
+    needle: [[0,60],[146,216]], tip: [150,220], la: { cx: 200, cy: 227, rx: 115, ry: 14, rot: -3 }, art: [],
+    ev: [[0, 3000, ['İğne kraniyalden kaudale düzlem içi, trapez ve romboidden.', 'The needle advances cranial to caudal in plane, through trapezius and rhomboid.']],
+      [3000, 5200, ['1. Uç romboidin altında, interkostal kasların üstündedir.', '1. The tip lies beneath rhomboid, on top of the intercostals.']],
+      [5200, 7800, ['2. LA romboidi interkostal kaslardan ayırır.', '2. LA separates rhomboid from the intercostal muscles.']],
+      [7800, 11000, ['3. LA plan boyunca kaburgalar üzerinde yayılır; kasa ve plevraya girmez.', '3. LA spreads along the plane over the ribs; it stays out of muscle and pleura.']]],
+    refs: 'Elsharkawy 2016 Anaesthesia 10.1111/anae.13498; Elsharkawy 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000824',
+    src: ['Gerçek kare: Toda C ve ark. Ochsner J 2021;21(2):214–216, Şekil 2 (CC BY 4.0). Karedeki koyu cep gerçek LA birikimidir; iğne çizimi temsilîdir.', 'Real frame: Toda C et al. Ochsner J 2021;21(2):214–216, Figure 2 (CC BY 4.0). The dark pocket is the real LA deposit; the needle drawing is illustrative.']
   }
 };
 

@@ -366,3 +366,11 @@ Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = supras
 - Klavipektoral (cpb): çizili iğne ~1 cm (≈116 px) geri; uç [279,164], LA {340,172,72,11,8}. Karedeki gerçek iğnenin yeni uçtan ötesi silindi: `usg-cpb-sp.jpg` (asıl `usg-cpb.jpg` değişmedi).
 - Stellat (sgb): yeni kare Dadali S ve ark. Medicina 2026;62(9):1784, Şekil 2A (CC BY 4.0; PMC13609291). Yazılar ve kesik ok silindi, alttaki yön yazıları kırpıldı, görüntü yatay çevrildi ki lateral solda, iğne soldan gelsin: `usg-sgb2.jpg` (720×485). İğne lateralden mediale düzlem içi, karotisin derininden; uç longus collinin önünde, prevertebral fasyanın altında [185,250]; LA {222,262,62,13,6}; art: karotis [240,180,46], İJV [118,175,22].
 - Kural: çizili iğne geri çekilince karedeki gerçek iğnenin uçtan ötesi bir kopyada silinir; asıl dosya korunur.
+
+### Romboid interkostal blok (rib, 26 Ara 2026)
+- Sln "İlerleyelim" (grup 10 düzeltmeleri onaylandıktan sonra).
+- Paket pvb (ctx esp, ust, gog), sag. Prob skapulanın medial kenarının hemen medialinde, T5–T6 düzeyinde oblik sagital; up [0,0,-1], pn [1,0,0].
+- tgt [-60,-3.5,1240] (6. kaburganın arka yüzü ile romboid majör arası), tip3 [-60,-3.5,1242] (iğne kraniyalden kaudale). la3fix off [-2,-3,-1], fit [.2542,.2542,.3247]; LA kemik, kas ve plevra dışında. Modelde interkostal kas yok; LA romboid ile kaburga arasındaki ince planda kalır.
+- Kare: Toda C ve ark. Ochsner J 2021, Şekil 2 (CC BY 4.0), mevcut usg-rib.jpg; koyu cep gerçek LA. İğne [[0,60],[146,216]], uç [150,220], LA {200,227,115,14,-3}.
+- Kaynaklar: Elsharkawy 2016 Anaesthesia 10.1111/anae.13498; Elsharkawy 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000824.
+- Önizleme: usg-rib.jpg eklendi; pvb paketi zaten vardı.
