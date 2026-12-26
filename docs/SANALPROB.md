@@ -30,8 +30,8 @@ Sanal prob ve 3B animasyonlardaki prob yerleşimi için prob, lokal anestezik (L
 
 ## 3. Anatomi kuralları
 - Kendi modelimiz kullanılır (`app/anat/*.bin|json`, BodyParts3D tabanlı); lisans yalnız ana sitede.
-- Açılış görünümü anatomik pozisyondur (Sln, 24 Ara 2026: "Anatomi ilk açıldığında insan anatomik pozisyonunda açılsın", "Bunu md dosyasına ekle"): beden ayakta, yüz öne, kranial yukarı; kamera önden, hafif yukarıdan, prob hedefi ortada. Kullanıcı sonra serbestçe çevirir (aşağıdan bakış dahil). "Blok pozisyonu" düğmesi (Sln, 24 Ara 2026: "Düğme eklensin") modeli sırtüstü hasta pozisyonuna (ön yüz yukarı) çevirir; düğme "Anatomik pozisyon" olur ve geri döndürür. Kamera her iki pozisyonda da probun karşısına alınır. Aksillerde kolun ~83° abdüksiyonu bu düğmeye henüz dahil değil (ayrı iş; Sln, 24 Ara 2026: "Cumadan sonra" — haftalık hak Cuma 08:00 TR'de yenilenince: kol, humerus ve çevresi omuzdan döndürülür, sinir/damarlar birlikte döner, axb uzman pozu yeniden çözülür).
-- Hasta pozisyonu ve ekstremite açıları korunur (aksillerde kol ~83° abdüksiyon; paket kolu addüksiyonda, kolu döndürmek ayrı iş). Sln, 24 Ara 2026: "Kol biraz daha açık pozisyonda olmalı aksillerde özellikle"; zamanlama: "Cumadan sonra" (25 Ara 08:00 TR sonrası).
+- Açılış görünümü anatomik pozisyondur (Sln, 24 Ara 2026: "Anatomi ilk açıldığında insan anatomik pozisyonunda açılsın", "Bunu md dosyasına ekle"): beden ayakta, yüz öne, kranial yukarı; kamera önden, hafif yukarıdan, prob hedefi ortada. Kullanıcı sonra serbestçe çevirir (aşağıdan bakış dahil). "Blok pozisyonu" düğmesi (Sln, 24 Ara 2026: "Düğme eklensin") modeli sırtüstü hasta pozisyonuna (ön yüz yukarı) çevirir; düğme "Anatomik pozisyon" olur ve geri döndürür. Kamera her iki pozisyonda da probun karşısına alınır. Aksiller blokta kol her iki pozisyonda da ~83° abdüksiyondadır (26 Ara 2026'dan beri; aşağıda "Kol abdüksiyonu").
+- Hasta pozisyonu ve ekstremite açıları korunur (aksillerde kol ~83° abdüksiyon; motor kolu omuzdan döndürür, bkz. "Kol abdüksiyonu"). Sln, 24 Ara 2026: "Kol biraz daha açık pozisyonda olmalı aksillerde özellikle"; zamanlama: "Cumadan sonra" (25 Ara 08:00 TR sonrası).
 - Kesitteki dizilim literatüre ve gerçek kareye uyar. Paketteki yapı yerinde değilse: sinirler arter çevresinde yeniden çizilir (`rel`), damar bütün olarak kaydırılır, yerinde olmayan kas şematik bant olur (`bands`); bu her blokta bu dosyaya yazılır.
 - Kesitte yalnız o düzeyde bulunan yapılar etiketlenir; distal dallar kord düzeyinde gösterilmez, aynı kısaltma iki yapıya verilmez.
 - Gerçek kare bloğa ve etiketlerine uymalı; uymazsa raporlanır.
@@ -390,3 +390,14 @@ Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = supras
 - Önizleme: lom paketi (lom.json, lom-bin.js, script etiketi) ve 5 kare eklendi; usg-ipuclari.js 50 blok.
 - PASC düzeltmesi (Sln, 26 Ara: "Pasc ta iğneyi 2 cm geri çek"): karede iğne ~2 cm (≈272 px) geri, uç [424,340], LA {380,362,120,28,12} sartoriusun derin yüzü boyunca. 3B'de iğne yolu kısa (hedef derinliği ~18 mm) olduğundan uç ~5 mm geri: tgt [-56.3,-134.2,645], la3fix [0,6,3]/[.522,1,.2316].
 - PASC ikinci düzeltme (Sln, 26 Ara: "Fazla geride 1 cm ilerlet"): karede iğne ~1 cm (≈136 px) ileri, uç [307,409], LA {300,425,130,30,10} sartoriusun derininde. 3B uç [-54.9,-132.1,645], la3fix [2,3,2]/[.522,1,.3206].
+
+
+### Kol abdüksiyonu (26 Ara 2026)
+- Sln: "Kol biraz daha açık pozisyonda olmalı aksillerde özellikle", "En son kol açısına bakacağız"; grup 11 onaylandıktan sonra yapıldı.
+- Blok alanı `abd: { piv, deg, w }` (axb: piv [-164,-79,1317] humerus başı merkezi, deg 83, w [-135,-165]). Motor kolu ön-arka eksen etrafında döndürür (prep içinde, köşe başına):
+  - Sert parçalar tam döner: hum, cbm, bks, bkl, trl, trm, trs, brl, brr, bra, bas, dba, dsp, dac.
+  - Sabit kalır: skapula, klavikula, kaburgalar, plevra, skalenler, subklavius, trapez, supra/infraspinatus, pektoralis minör, subklavyen damarlar, omohyoid.
+  - Ara yapılar (aksiller arter/ven, pektoralis majör, teres majör, subskapularis, sinirler) ham x'e göre yumuşak geçişle döner (x > -135 mm: 0, x < -165 mm: tam).
+  - Blok alanları (tgt, tip3, la3.at, up, pn) `abdBlock` ile bir kez aynı açıyla döndürülür; veri dosyada addüksiyon koordinatında kalır.
+- axb la3fix yeniden: off [2,0,4], fit [.2288,.1653,.059]. Gerçek USG karesi değişmedi.
+- Kontrol: önden nokta bulutu görünümünde kol yatay (abdview.py); t24 50/50, t13 hata 0, önizleme snap %100.
