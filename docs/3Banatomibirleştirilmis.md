@@ -44,4 +44,8 @@ Sitedeki 3B atlas ile sanal probdaki gerçekçi 3B anatominin birleştirilmesi v
 ## Blok durumu
 | Paket | Bloklar | Atlastan eklenenler | Durum |
 |---|---|---|---|
-| ing | fnb, lfcn, fib, peng, sifib | adduktör brevis, adduktör longus ve vastus lateralis üst uçları, obturator eksternus, gluteus minimus, gluteus medius; obturator sinir ön/arka dal; fasya iliaka, inguinal ligaman; derin fasya (motor) | femoral önizlemede; Sln düzeltmeleri (USG/prob kapanır, fasyalar, 360° parmakla döndürme) uygulandı |
+| ing | fnb (pilot), lfcn, fib, peng, sifib | adduktör brevis, adduktör longus ve vastus lateralis üst uçları, obturator eksternus, gluteus minimus, gluteus medius; obturator sinir ön/arka dal; fasya iliaka, inguinal ligaman; derin fasya (motor) | femoral önizlemede; Sln düzeltmeleri (USG/prob kapanır, fasyalar, 360° parmakla döndürme) uygulandı |
+| acb | acb, ftb, saphen, pasc | adduktör brevis; obturator sinir ön/arka dal (uylukta); vastoadduktör membran (kanal tavanı); derin fasya (motor) | grup 1: acb önizlemede (ftb, saphen, pasc aynı paketi kullanır) |
+| kar | sifib çevresi (rsb, ql1–3, tfpb, ii, tlip, lpb sonraki gruplarda) | yalnız bilgi kartları ve katmanlar (atlas3d INFO) | grup 1: yalnız bilgi |
+
+Kayıt notu: uyluk (acb) femur cismi tek başına ICP'de eksen boyunca kayıyor; kasık dönüşümüyle başlanıp femur + ortak kaslarla (sartorius, vastuslar, RF, AL, AM, grasilis) kaydedildi, kalan hata 3,6 mm (kas şekilleri iki sürümde farklı). Bölge merkezinde komşu dönüşümden >20 mm uzaklaşan sonuç reddedilir.

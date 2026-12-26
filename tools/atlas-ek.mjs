@@ -38,6 +38,7 @@ const INFO = {};
 const EXTRA_INFO = {
   'HIP.fil': { n: ['Fasya iliaka', 'Fascia iliaca'], org: ['İliak kristanın iç dudağı, iliopsoasın ön yüzünü örter', 'Inner lip of the iliac crest; covers the anterior surface of iliopsoas'], ins: ['Medialde iliopektineal ark ve psoas fasyası, aşağıda inguinal ligamanın arkasından uyluğa devam eder', 'Medially the iliopectineal arch and psoas fascia; continues into the thigh behind the inguinal ligament'], blk: ['Femoral sinir ve LFKS bu fasyanın altındadır; femoral ve fasya iliaka bloklarında LA fasya iliaka ile iliopsoas arasına verilir.', 'The femoral nerve and LFCN lie beneath this fascia; in femoral and fascia iliaca blocks LA is placed between the fascia iliaca and iliopsoas.'] },
   'HIP.ilg': { n: ['İnguinal ligaman', 'Inguinal ligament'], org: ['SİAS', 'ASIS'], ins: ['Pubik tüberkül', 'Pubic tubercle'], blk: ['Femoral ve fasya iliaka bloklarında prob bu ligamanın hemen altında, ona paralel konur.', 'In femoral and fascia iliaca blocks the probe is placed just below and parallel to this ligament.'] },
+  'LEG.vam': { n: ['Vastoadduktör membran', 'Vastoadductor membrane'], org: ['Vastus medialis ile adduktör longus/magnus arasında gerilen fasya; adduktör kanalın ön-medial tavanı', 'Fascia spanning vastus medialis and adductor longus/magnus; the anteromedial roof of the adductor canal'], blk: ['Adduktör kanal bloğunda LA sartoriusun derininde bu membranın altına, femoral arterin yanına verilir; safen sinir ve vastus medialise giden sinir buradadır.', 'In the adductor canal block LA is placed deep to sartorius beneath this membrane beside the femoral artery, where the saphenous nerve and the nerve to vastus medialis run.'] },
   'GEN.fas': { n: ['Derin fasya', 'Deep fascia'], org: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya)', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm)'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen "pop" çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the "pop" felt on crossing a fascia guides many blocks.'] }
 };
 function info(ref) { const [r, k] = ref.split('.'); const o = (INFO[r] && INFO[r][k]) || EXTRA_INFO[ref]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
@@ -93,7 +94,7 @@ function svdRot(C) {
 }
 const det = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
 function umeyama(P, Q) { const n = P.length, mp = [0, 0, 0], mq = [0, 0, 0]; for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { mp[a] += P[i][a] / n; mq[a] += Q[i][a] / n; } const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; let vp = 0; for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { vp += (P[i][a] - mp[a]) ** 2 / n; for (let b = 0; b < 3; b++) C[a][b] += (Q[i][a] - mq[a]) * (P[i][b] - mp[b]) / n; } const { U, S, V } = svdRot(C), D = [1, 1, det(U) * det(V) < 0 ? -1 : 1]; const R = [0, 1, 2].map(i => [0, 1, 2].map(j => U[i][0] * D[0] * V[j][0] + U[i][1] * D[1] * V[j][1] + U[i][2] * D[2] * V[j][2])); const s = (S[0] * D[0] + S[1] * D[1] + S[2] * D[2]) / vp; return { s, R, t: [0, 1, 2].map(a => mq[a] - s * (R[a][0] * mp[0] + R[a][1] * mp[1] + R[a][2] * mp[2])) }; }
-function icp(pairs) { let T = { s: 1, R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] }, err = 0; const G = pairs.map(p => grid(p.dst)); for (let it = 0; it < 40; it++) { const P = [], Q = [], D = []; pairs.forEach((p, pi) => { const st = Math.max(3, Math.floor(p.src.length / 3 / 1500) * 3); for (let i = 0; i < p.src.length; i += st) { const x = ap(T, p.src[i], p.src[i + 1], p.src[i + 2]), [j, d] = nn(G[pi], ...x, 6); if (j < 0) continue; P.push([p.src[i], p.src[i + 1], p.src[i + 2]]); Q.push([p.dst[j], p.dst[j + 1], p.dst[j + 2]]); D.push(d); } }); const o = D.map((d, i) => [d, i]).sort((a, b) => a[0] - b[0]).slice(0, Math.floor(D.length * 0.8)).map(x => x[1]); err = o.reduce((s, i) => s + D[i], 0) / o.length; T = umeyama(o.map(i => P[i]), o.map(i => Q[i])); } return { T, err }; }
+function icp(pairs, T0, iters = 40) { let T = T0 || { s: 1, R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] }, err = 0; const G = pairs.map(p => grid(p.dst)); for (let it = 0; it < iters; it++) { const P = [], Q = [], D = []; pairs.forEach((p, pi) => { const st = Math.max(3, Math.floor(p.src.length / 3 / 1500) * 3); for (let i = 0; i < p.src.length; i += st) { const x = ap(T, p.src[i], p.src[i + 1], p.src[i + 2]), [j, d] = nn(G[pi], ...x, 6); if (j < 0) continue; P.push([p.src[i], p.src[i + 1], p.src[i + 2]]); Q.push([p.dst[j], p.dst[j + 1], p.dst[j + 2]]); D.push(d); } }); const o = D.map((d, i) => [d, i]).sort((a, b) => a[0] - b[0]).slice(0, Math.floor(D.length * 0.8)).map(x => x[1]); err = o.reduce((s, i) => s + D[i], 0) / o.length; T = umeyama(o.map(i => P[i]), o.map(i => Q[i])); } return { T, err }; }
 
 /* ---------- ana paketi oku (BP3D mm) ---------- */
 function readPkg(name) {
@@ -134,8 +135,22 @@ function frontY(ms, x, z, r = 6) { let y = 1e9; for (const m of ms) for (let k =
    info: ana paket parçası → atlas bilgi anahtarı
    paths(M): şematik sinir/damar yolları; M ana paket + eklenen ağlar (BP3D mm) */
 const REG = {
-  acb: { reg: [], add: [], info: { fem: 'LEG.fem', srt: 'LEG.sar', vm: 'LEG.vm', vi: 'LEG.vi', vl: 'LEG.vl', rf: 'LEG.rf', al: 'LEG.al', am: 'LEG.am', gr: 'LEG.gr', fa: 'LEG.fa', fv: 'LEG.fv', gsv: 'LEG.gsv', 'n:sn': 'LEG.saph', 'n:nvm': 'LEG.nvm', 'n:ifc': 'LEG.ifcn' } },
+  acb: {
+    reg: [['fem', 'FMA24474'], ['srt', 'FMA22354'], ['vm', 'FMA38932'], ['vl', 'FMA38930'], ['rf', 'FMA38928'], ['al', 'FMA22456'], ['am', 'FMA22459'], ['gr', 'FMA43883']], init: 'ing',
+    add: [['abv', 'FMA22452', 'dm', 800, ['Adduktör brevis', 'Adductor brevis'], 'LEG.abv']],
+    paths(M) {
+      /* obturator sinir uylukta: ön dal AL ile AB arasında, arka dal AB'nin arkasında AM önünde (atlas-limb oba/obp) */
+      const ant = [778, 760, 742, 724, 706, 690, 672].map(z => between(M.al, M.abv, z, [-62, -100]));
+      const post = [778, 760, 742, 724, 706, 690].map(z => between(M.abv, M.am, z, [-60, -70]));
+      return {
+        nerves: [['oba', 1.6, ['Obturator sinir (ön dal)', 'Obturator nerve (anterior division)'], 'LEG.oba', ant], ['obp', 1.5, ['Obturator sinir (arka dal)', 'Obturator nerve (posterior division)'], 'LEG.obp', post]],
+        /* vastoadduktör membran: adduktör kanalın tavanı, sartoriusun derin yüzünde (Tubbs 2007; Andersen 2015) */
+        fas: [['vam', ['Vastoadduktör membran (kanal tavanı)', 'Vastoadductor membrane (canal roof)'], 'LEG.vam', sheet([M.srt], [0.35, 1, 0], -1.2, 0.35, (x, y, z) => z > 470 && z < 700)]]
+      };
+    },
+    info: { fem: 'LEG.fem', srt: 'LEG.sar', vm: 'LEG.vm', vi: 'LEG.vi', vl: 'LEG.vl', rf: 'LEG.rf', al: 'LEG.al', am: 'LEG.am', gr: 'LEG.gr', fa: 'LEG.fa', fv: 'LEG.fv', gsv: 'LEG.gsv', 'n:sn': 'LEG.saph', 'n:nvm': 'LEG.nvm', 'n:ifc': 'LEG.ifcn' } },
   pel: { reg: [], add: [], info: {} },
+  kar: { reg: [], add: [], info: { eo: 'GOV.eo', io: 'GOV.io', ta: 'GOV.ta', ra: 'GOV.ra', ql: 'GOV.ql', lat: 'GOV.ld', lng: 'GOV.esm', ilc: 'GOV.esm', pso: 'HIP.ip', ili: 'HIP.ip' } },
   ing: {
     reg: [['hip', 'FMA16586'], ['fem', 'FMA24474']],
     add: [
@@ -171,16 +186,22 @@ const REG = {
    paketlerin kutuları) − (o yapıyı ekinde taşıyan ve alfabede önce gelen paketlerin kutuları). Motor ek parçaları ayıklamadan ekler. */
 const ALIAS = { asc: 'sa', msc: 'sm' }, BASE = {};
 for (const f of fs.readdirSync(ANAT)) if (/^[a-z]+\.json$/.test(f)) { const n = f.slice(0, -5), J = JSON.parse(fs.readFileSync(path.join(ANAT, f))), [cx, cy, cz] = J.c; BASE[n] = { ids: new Set(J.parts.map(q => ALIAS[q.id] || q.id).concat(((J.x && J.x.nerves) || []).map(q => 'n:' + q[0]))), box: { x: [cx + J.lo[0] * 1000, cx + (J.lo[0] + J.span[0]) * 1000], y: [cy - (J.lo[2] + J.span[2]) * 1000, cy - J.lo[2] * 1000], z: [cz + J.lo[1] * 1000, cz + (J.lo[1] + J.span[1]) * 1000] } }; }
+const TCACHE = {};
 const inside = (b, x, y, z) => x >= b.x[0] && x <= b.x[1] && y >= b.y[0] && y <= b.y[1] && z >= b.z[0] && z <= b.z[1];
 function blockers(name, id) { const r = []; for (const q in BASE) if (q !== name && BASE[q].ids.has(id)) r.push(BASE[q].box); for (const q in REG) if (q < name && REG[q].add.some(a => a[0] === id)) r.push(BASE[q].box); return r; }
-for (const name of PKGS) {
+const ORDER = PKGS.filter(n => !(REG[n] && REG[n].init)).concat(PKGS.filter(n => REG[n] && REG[n].init));
+for (const name of ORDER) {
   const R = REG[name]; if (!R) throw new Error('bölge yok: ' + name);
   const { J, P, box } = readPkg(name), PAD = 6;
   const inBox = (x, y, z) => x >= box.x[0] - PAD && x <= box.x[1] + PAD && y >= box.y[0] - PAD && y <= box.y[1] + PAD && z >= box.z[0] - PAD && z <= box.z[1] + PAD;
   const inBox0 = (x, y, z) => x >= box.x[0] && x <= box.x[1] && y >= box.y[0] && y <= box.y[1] && z >= box.z[0] && z <= box.z[1];
   /* kayıt: ana paket kemikleri ↔ 4.0 kemikleri (kutu içindeki kısım) */
   const pairs = !R.add.length ? [] : R.reg.map(([pid, f]) => { const m = crop(readStl(f), inBox); return { src: Float32Array.from(m.v), dst: P[pid].v }; });
-  const { T, err } = pairs.length ? icp(pairs) : { T: null, err: 0 };
+  /* uzun kemik (femur cismi) tek başına kayabilir: R.init komşu bölgenin dönüşümüyle başlar, ölçek ve yön ondan gelir, yalnız ince ayar yapılır */
+  let { T, err } = pairs.length ? (R.init ? icp(pairs, TCACHE[R.init], 30) : icp(pairs)) : { T: null, err: 0 };
+  if (R.init && T) console.log('  ICP adayı', err.toFixed(2), T.t.map(v => v.toFixed(1)).join(','), T.s.toFixed(3));
+  if (R.init && T && (() => { const a = ap(T, ...J.c), b = ap(TCACHE[R.init], ...J.c); return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); })() > 20) { T = TCACHE[R.init]; err = icp(pairs, T, 1).err; console.log('  ince ayar kaydı, komşu dönüşüm kullanıldı'); }
+  if (T) TCACHE[name] = T;
   if (T) console.log(name, 'ICP kalan hata', err.toFixed(2), 'mm, öteleme', T.t.map(x => x.toFixed(1)).join(','), 'ölçek', T.s.toFixed(3));
   const M = {}; for (const id in P) M[id] = { v: P[id].v, i: P[id].i };
   const meshes = [], inf = {};

@@ -1058,7 +1058,7 @@ export function open(key, host, o) {
     .then(function (a) { S.ctx = a[1].filter(Boolean); S.ek = a[3]; build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
 }
 /* atlas birleştirme paketleri (tools/atlas-ek.mjs): atlasta olup gerçekçi modelde olmayan yapılar + bilgi kartları */
-var EKP = { ing: 1, acb: 1, pel: 1 };
+var EKP = { ing: 1, acb: 1, pel: 1, kar: 1 };
 function loadEk(name) { return EKP[name] ? loadPkg(name + '-ek').catch(function () { return null; }) : Promise.resolve(null); }
 function loadPkg(name) {
   var J = 'anat/' + name;
@@ -1171,7 +1171,8 @@ function prep(J, buf, B) {
   var VT = [];
   EK.forEach(function (P) {
     var o = mm(P.J.c, J.c), have = NV.map(function (n) { return n[0]; }), x = P.J.x || {};
-    (x.nerves || []).forEach(function (n) { if (have.indexOf(n[0]) < 0) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), 1]); if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
+    /* ek paketlerin aynı adlı sinirleri komşu bölgelerdeki parçalarıdır; hepsi eklenir (aynı kimlikle birlikte açılıp kapanır) */
+    (x.nerves || []).forEach(function (n) { if (have.indexOf(n[0]) < 0 || NV.some(function (q) { return q[0] === n[0] && q[3]; })) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), 1]); if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
     (x.ves || []).forEach(function (n) { VT.push([n[0], n[2], n[4].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), n[1]]); if (!S.nm['d:' + n[0]]) S.nm['d:' + n[0]] = n[3]; });
   });
   ((J.x && J.x.nerves) || []).concat.apply([], (S && S.ctx || []).map(function (c) { return (c[0].x && c[0].x.nerves) || []; })).forEach(function (n) { if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
