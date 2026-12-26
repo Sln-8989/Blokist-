@@ -1013,6 +1013,10 @@ export function open(key, host, o) {
     '<div class="svp-3d"><canvas class="svp-c3"></canvas><div class="svp-load">' + w('Model yükleniyor…', 'Loading model…') + '</div>' +
     '<div class="svp-z"><button type="button" class="z-in" aria-label="' + w('Yakınlaştır', 'Zoom in') + '">+</button><button type="button" class="z-out" aria-label="' + w('Uzaklaştır', 'Zoom out') + '">−</button></div>' +
     '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı sürükleyerek çevir · tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space to orbit · wheel to zoom') + '</div></div>' +
+    '<div class="svp-ds" hidden><div class="ds-h"><b>' + w('Diseksiyon', 'Dissection') + '</b><button type="button" class="ds-all">' + w('Sıfırla', 'Reset') + '</button><button type="button" class="ds-x" aria-label="' + w('Kapat', 'Close') + '">×</button></div>' +
+    '<label class="ds-peel">' + w('Katman', 'Layer') + ' <input type="range" min="0" max="4" step="1" value="0"><output></output></label>' +
+    '<div class="ds-cats"></div><div class="ds-card" hidden></div><div class="ds-list"></div>' +
+    '<p class="ds-n">' + w('Yapıya dokun ya da listeden seç. Diseksiyon yalnız 3B görünümü değiştirir; USG kesiti bütün yapılardan çıkar.', 'Tap a structure or pick it from the list. Dissection changes only the 3D view; the ultrasound section uses all structures.') + '</p></div>' +
     '<div class="svp-us"><div class="svp-uw"><canvas class="svp-cu" width="' + B.box[2] + '" height="' + B.box[3] + '"></canvas><div class="svp-mode"></div></div>' +
     '<div class="svp-q"><div class="svp-qb"><i></i></div><span class="svp-qt"></span></div>' +
     '<ul class="svp-hint" aria-live="polite"></ul>' + tipsHtml(key || 'fnb') + '</div>' +
@@ -1036,6 +1040,7 @@ export function open(key, host, o) {
     '<button type="button" class="b-ghost" aria-pressed="false">' + w('Uzman pozunu göster', 'Show expert pose') + '</button>' +
     '<button type="button" class="b-lab" aria-pressed="true">' + w('Etiketler', 'Labels') + '</button>' +
     '<button type="button" class="b-cut" aria-pressed="true">' + w('3B kesit', '3D section') + '</button>' +
+    '<button type="button" class="b-dis" aria-pressed="false">' + w('Diseksiyon', 'Dissection') + '</button>' +
     '<button type="button" class="b-pos" aria-pressed="false">' + w('Blok pozisyonu', 'Block position') + '</button>' +
     '<button type="button" class="b-real" aria-pressed="true"></button>' +
     '<button type="button" class="b-ndl" disabled>' + w('İğne ve LA', 'Needle and LA') + '</button>' +
@@ -1048,9 +1053,13 @@ export function open(key, host, o) {
     dirty: true, snap: false, fmode: (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 'prob' : 'oto', sec: null, anim: null, alpha: 0, raf: 0, t0: performance.now() };
   /* ana paket + çevre paketleri (B.ctx): prob daha geniş bir bölgede gezer; çevre paketi yüklenemezse onsuz devam */
   return Promise.all([loadPkg(B.pkg), Promise.all((B.ctx || []).map(function (k) { return loadPkg(k).catch(function () { return null; }); })),
-    new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = B.img2 || B.img; })])
-    .then(function (a) { S.ctx = a[1].filter(Boolean); build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
+    new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = B.img2 || B.img; }),
+    Promise.all([B.pkg].concat(B.ctx || []).map(loadEk))])
+    .then(function (a) { S.ctx = a[1].filter(Boolean); S.ek = a[3]; build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
 }
+/* atlas birleştirme paketleri (tools/atlas-ek.mjs): atlasta olup gerçekçi modelde olmayan yapılar + bilgi kartları */
+var EKP = { ing: 1, acb: 1, pel: 1 };
+function loadEk(name) { return EKP[name] ? loadPkg(name + '-ek').catch(function () { return null; }) : Promise.resolve(null); }
 function loadPkg(name) {
   var J = 'anat/' + name;
   return Promise.all([fetch(J + '.json').then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); }),
@@ -1119,11 +1128,17 @@ function prep(J, buf, B) {
   var F = blockFrame(B, J), hide = B.hide || [], parts = [], extra = [], seen = {};
   var ABD = B.abdOn ? { pv: mm(B.abd.piv, J.c), a: B.abd.deg * Math.PI / 180 } : null;
   /* çevre paketleri ana paketin yerel çerçevesine kaydırılır; aynı kimlikli yapı iki kez eklenmez */
-  [{ J: J, buf: buf, ctx: false }].concat((S && S.ctx || []).map(function (c) { return { J: c[0], buf: c[1], ctx: true }; })).forEach(function (P) {
+  /* ek parçalar (atlas birleştirme) ayıklanmadan eklenir: araç onları başka paketlerde olan kısımlardan zaten kırptı */
+  var EK = (S && S.ek || []).filter(Boolean).map(function (e, j) { return { J: e[0], buf: e[1], ctx: j > 0, ek: true }; });
+  S.nm = {}; S.info = {}; S.cat = {};
+  [{ J: J, buf: buf, ctx: false }].concat((S && S.ctx || []).map(function (c) { return { J: c[0], buf: c[1], ctx: true }; }), EK).forEach(function (P) {
     var JJ = P.J, o = mm(JJ.c, J.c);
+    if (P.ek && JJ.x && JJ.x.info) Object.keys(JJ.x.info).forEach(function (k) { if (!S.info[k]) S.info[k] = JJ.x.info[k]; });
+    if (P.ek && JJ.x && JJ.x.cat) Object.keys(JJ.x.cat).forEach(function (k) { if (!S.cat[k]) S.cat[k] = JJ.x.cat[k]; });
     JJ.parts.forEach(function (p) {
-      var cid = ALIAS[p.id] || p.id, dup = !!seen[cid];
-      if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll) || (dup && !P.ctx)) return; seen[cid] = 1;
+      var cid = ALIAS[p.id] || p.id, dup = !P.ek && !!seen[cid];
+      if (p.n && !S.nm[p.id]) S.nm[p.id] = p.n;
+      if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll) || (dup && !P.ctx)) return; if (!P.ek) seen[cid] = 1;
       var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
       for (var k = 0; k < p.vc; k++) {
         v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
@@ -1144,7 +1159,7 @@ function prep(J, buf, B) {
       }
       var pos = new Float32Array(n * 3);
       for (k = 0; k < n; k++) { v.set(loc[k * 3], loc[k * 3 + 1], loc[k * 3 + 2]); pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z); }
-      (hide.indexOf(p.id) > -1 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx });
+      (hide.indexOf(p.id) > -1 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek });
     });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
@@ -1153,17 +1168,31 @@ function prep(J, buf, B) {
     var o = mm(c[0].c, J.c), have = NV.map(function (n) { return n[0]; });
     ((c[0].x && c[0].x.nerves) || []).forEach(function (n) { if (have.indexOf(n[0]) < 0) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); })]); });
   });
+  var VT = [];
+  EK.forEach(function (P) {
+    var o = mm(P.J.c, J.c), have = NV.map(function (n) { return n[0]; }), x = P.J.x || {};
+    (x.nerves || []).forEach(function (n) { if (have.indexOf(n[0]) < 0) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), 1]); if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
+    (x.ves || []).forEach(function (n) { VT.push([n[0], n[2], n[4].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), n[1]]); if (!S.nm['d:' + n[0]]) S.nm['d:' + n[0]] = n[3]; });
+  });
+  ((J.x && J.x.nerves) || []).concat.apply([], (S && S.ctx || []).map(function (c) { return (c[0].x && c[0].x.nerves) || []; })).forEach(function (n) { if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
+  if (ABD) VT.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'd:' + n[0], q.x * 1000 + J.c[0]); return aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }); });
+  VT.forEach(function (n) {
+    var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
+    parts.push({ id: 'd:' + n[0], kind: n[3] === 'v' ? 'ven' : 'art', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true });
+  });
   if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }); });
   NV.forEach(function (n) {
     if (hide.indexOf('n:' + n[0]) > -1) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
-    parts.push({ id: 'n:' + n[0], kind: 'nv', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg });
+    parts.push({ id: 'n:' + n[0], kind: 'nv', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: !!n[3] });
   });
   var X = {};
   if (B.tgt) X.tgt = toB(mm(B.tgt, J.c), F);
   if (B.tip3) X.tip = toB(mm(B.tip3, J.c), F);
   if (B.la3) X.la = { at: toB(mm(B.la3.at, J.c), F), r: B.la3.r.map(function (v) { return v / 1000; }) };
-  return { F: F, parts: parts, X: X, skin: extra.length ? parts.concat(extra) : null };
+  /* deri yalnız özgün modelden türetilir (ek yapılar deriyi ve uzman pozlarını değiştirmez) */
+  var base = parts.concat(extra).filter(function (p) { return !p.ek; });
+  return { F: F, parts: parts, X: X, skin: extra.length || EK.length ? base : null };
 }
 
 /* paket + deri + uzman pozu. Deri normali hedefin üstünde "up"tan >12° saparsa çerçeve gerçek deri normaline göre bir kez yenilenir */
@@ -1276,10 +1305,13 @@ function build(J, buf, img) {
     if (!g) { g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setIndex(new THREE.BufferAttribute(p.idx, 1)); g.computeVertexNormals(); }
     var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips, clipIntersection: true })
       : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
-    M.add(new THREE.Mesh(g, mat));
+    var me = new THREE.Mesh(g, mat); me.userData.part = p; p.mesh = me; p.e0 = mat.emissive.getHex(); p.o0 = mat.opacity; M.add(me);
   });
 
   buildSkin(M, clips);
+  /* kesit etiketleri: yalnız atlastan eklenen yapılara yeni ad (onaylı kesitlerin etiketleri değişmez) */
+  S.nmEk = {}; S.parts.forEach(function (p) { if (p.ek && S.nm[p.id] && !NAMES[p.id]) S.nmEk[p.id] = S.nm[p.id]; });
+  dsInit(M);
   var so = S.B.startOff || { dx: -0.03, dy: 0.03, yaw: 30, tilt: 15 }, U = S.B.uzman;
   S.B.start = S.B.start || { x: U.x + so.dx, y: U.y + so.dy, yaw: clamp(U.yaw + so.yaw, -90, 90), tilt: clamp(U.tilt + so.tilt, -40, 40) };
   S.pose = Object.assign({}, S.B.start);
@@ -1594,7 +1626,7 @@ function drawUS(now) {
     g.save(); g.globalAlpha = 1 - alpha / 0.6; g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'center';
     var done = {};
     sec.forEach(function (o) {
-      var nm = (S.B.names && S.B.names[o.id]) || NAMES[o.id]; if (!nm) return; var t = w(nm[0], nm[1]); if (done[t]) return; done[t] = 1;
+      var nm = (S.B.names && S.B.names[o.id]) || NAMES[o.id] || (S.nmEk && S.nmEk[o.id]); if (!nm) return; var t = w(nm[0], nm[1]); if (done[t]) return; done[t] = 1;
       var c = P(o.c); c = [c[0] * tr.s + tr.tx, c[1] * tr.s + tr.ty];
       if (c[0] < cx0 - half + 10 || c[0] > cx0 + half - 10 || c[1] < 14 || c[1] > Hh - 8) return;
       var col = o.kind === 'art' ? '#ff6b6b' : o.kind === 'ven' ? '#7fa8ff' : o.kind === 'nv' ? '#F2C94C' : '#e9e1cf';
@@ -1798,6 +1830,88 @@ function surfPts(want) {
 }
 
 /* ---------- arayüz ---------- */
+/* ---------- diseksiyon (3Batlasbirlestirilmis.md): katman katman ve yapı yapı gösterme/gizleme, bilgi kartı ---------- */
+var DS_CAT = [['skin', ['Deri', 'Skin'], '#E8B89A'], ['sm', ['Yüzeyel kas', 'Superficial muscle'], '#BF5A4E'], ['dm', ['Derin kas', 'Deep muscle'], '#A83E38'],
+  ['bag', ['Bağ ve fasya', 'Ligament and fascia'], '#cfc6a8'], ['org', ['Organ ve zar', 'Organ and membrane'], '#d99a9a'], ['nv', ['Sinir', 'Nerve'], '#F2C94C'],
+  ['art', ['Arter', 'Artery'], '#C8262E'], ['ven', ['Ven', 'Vein'], '#3A5FA6'], ['bone', ['Kemik', 'Bone'], '#E9DFC6']];
+/* katman kaydırıcısı: dıştan içe soyar */
+var DS_PEEL = [[['Hepsi', 'All'], []], [['Deri kaldırıldı', 'Skin removed'], ['skin']], [['Yüzeyel kaslar kaldırıldı', 'Superficial muscles removed'], ['skin', 'sm', 'bag']],
+  [['Derin kaslar kaldırıldı', 'Deep muscles removed'], ['skin', 'sm', 'bag', 'dm', 'org']], [['Yalnız kemik', 'Bone only'], ['skin', 'sm', 'bag', 'dm', 'org', 'nv', 'art', 'ven']]];
+var DS_F = [['org', ['Köken', 'Origin']], ['ins', ['Yapışma', 'Insertion']], ['inn', ['Sinir', 'Nerve supply']], ['act', ['İşlev', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']]];
+function dsInit() {
+  var D = S.ds = { on: false, cat: {}, hid: {}, sel: null, iso: false, ids: [] };
+  DS_CAT.forEach(function (c) { D.cat[c[0]] = true; });
+  var seen = {};
+  S.parts.forEach(function (p) {
+    if (!p.mesh) return;
+    p.cat = S.cat[p.id] || (p.kind === 'pl' ? 'org' : p.kind);
+    if (!seen[p.id]) { seen[p.id] = 1; D.ids.push({ id: p.id, cat: p.cat, n: S.nm[p.id] || NAMES[p.id] || [p.id, p.id] }); }
+  });
+  D.ids.sort(function (a, b) { return w(a.n[0], a.n[1]).localeCompare(w(b.n[0], b.n[1]), EN ? 'en' : 'tr'); });
+}
+function dsApply() {
+  var D = S.ds; if (!D) return;
+  S.parts.forEach(function (p) {
+    if (!p.mesh) return; var m = p.mesh.material, sel = D.sel === p.id;
+    p.mesh.visible = D.iso ? sel : (D.cat[p.cat] !== false && !D.hid[p.id]);
+    m.emissive.setHex(sel ? 0x6a4a10 : p.e0); m.opacity = sel ? 1 : p.o0; m.transparent = !sel && p.o0 < 1; m.needsUpdate = true;
+  });
+  if (S.skin) S.skin.visible = !D.iso && D.cat.skin !== false;
+  dsRender();
+}
+function dsName(id) { var n = S.nm[id] || NAMES[id]; return n ? w(n[0], n[1]) : id; }
+function dsRender() {
+  var D = S.ds, R = S.root, box = R.querySelector('.svp-ds'); if (!box || !D) return;
+  var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var cnt = {}; D.ids.forEach(function (o) { cnt[o.cat] = (cnt[o.cat] || 0) + 1; }); cnt.skin = 1;
+  box.querySelector('.ds-cats').innerHTML = DS_CAT.filter(function (c) { return cnt[c[0]]; }).map(function (c) {
+    return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (D.cat[c[0]] !== false) + '"><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + (c[0] === 'skin' ? '' : ' <small>' + cnt[c[0]] + '</small>') + '</button>';
+  }).join('');
+  var card = box.querySelector('.ds-card');
+  if (D.sel) {
+    var I = S.info[D.sel] || {}, c = DS_CAT.filter(function (x) { return x[0] === (D.ids.find(function (o) { return o.id === D.sel; }) || {}).cat; })[0];
+    card.hidden = false;
+    card.innerHTML = '<b>' + e(dsName(D.sel)) + '</b>' + (c ? '<span class="ds-k"><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + '</span>' : '') +
+      DS_F.filter(function (f) { return I[f[0]]; }).map(function (f) { return '<p><em>' + w(f[1][0], f[1][1]) + ':</em> ' + e(w(I[f[0]][0], I[f[0]][1])) + '</p>'; }).join('') +
+      (DS_F.some(function (f) { return I[f[0]]; }) ? '' : '<p class="ds-m">' + w('Bu yapı için atlas bilgisi yok.', 'No atlas notes for this structure.') + '</p>') +
+      '<div class="ds-a"><button type="button" class="ds-iso" aria-pressed="' + D.iso + '">' + (D.iso ? w('Hepsini göster', 'Show all') : w('Yalnız bunu göster', 'Show only this')) + '</button>' +
+      '<button type="button" class="ds-hide">' + (D.hid[D.sel] ? w('Göster', 'Show') : w('Gizle', 'Hide')) + '</button><button type="button" class="ds-un">' + w('Seçimi kaldır', 'Deselect') + '</button></div>';
+  } else card.hidden = true;
+  box.querySelector('.ds-list').innerHTML = DS_CAT.filter(function (c) { return c[0] !== 'skin' && cnt[c[0]]; }).map(function (c) {
+    return '<details><summary><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + ' (' + cnt[c[0]] + ')</summary><ul>' +
+      D.ids.filter(function (o) { return o.cat === c[0]; }).map(function (o) {
+        return '<li><label><input type="checkbox" data-id="' + e(o.id) + '"' + (D.hid[o.id] ? '' : ' checked') + (D.cat[c[0]] === false ? ' disabled' : '') + '></label><button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(w(o.n[0], o.n[1])) + '</button></li>';
+      }).join('') + '</ul></details>';
+  }).join('');
+  var open = box._open || {}; box.querySelectorAll('.ds-list details').forEach(function (d, j) { if (open[j]) d.open = true; d.ontoggle = function () { open[j] = d.open; box._open = open; }; });
+}
+function dsSelect(id) { var D = S.ds; D.sel = id; if (!id) D.iso = false; dsApply(); }
+function dsBind() {
+  var R = S.root, box = R.querySelector('.svp-ds'), D = S.ds, btn = R.querySelector('.b-dis'), peel = box.querySelector('.ds-peel input'), po = box.querySelector('.ds-peel output');
+  function show(on) { D.on = on; box.hidden = !on; btn.setAttribute('aria-pressed', on); if (on) dsRender(); }
+  btn.onclick = function () { show(!D.on); };
+  box.querySelector('.ds-x').onclick = function () { show(false); };
+  function setPeel(k) { var off = DS_PEEL[k][1]; DS_CAT.forEach(function (c) { D.cat[c[0]] = off.indexOf(c[0]) < 0; }); po.textContent = w(DS_PEEL[k][0][0], DS_PEEL[k][0][1]); dsApply(); }
+  peel.oninput = function () { setPeel(+peel.value); };
+  po.textContent = w(DS_PEEL[0][0][0], DS_PEEL[0][0][1]);
+  box.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button,input'); if (!t) return;
+    if (t.dataset.c) { D.cat[t.dataset.c] = !(D.cat[t.dataset.c] !== false); dsApply(); }
+    else if (t.dataset.s) dsSelect(D.sel === t.dataset.s ? null : t.dataset.s);
+    else if (t.dataset.id) { D.hid[t.dataset.id] = !t.checked; dsApply(); }
+    else if (t.classList.contains('ds-iso')) { D.iso = !D.iso; dsApply(); }
+    else if (t.classList.contains('ds-hide')) { D.hid[D.sel] = !D.hid[D.sel]; dsApply(); }
+    else if (t.classList.contains('ds-un')) dsSelect(null);
+  });
+  box.querySelector('.ds-all').onclick = function () { D.hid = {}; D.iso = false; peel.value = 0; setPeel(0); };
+}
+/* 3B'de kısa dokunuş (sürüklemeden): panel açıkken görünen yapıyı seçer */
+function dsPick(ray) {
+  if (!S.ds || !S.ds.on) return false;
+  var ms = S.parts.filter(function (p) { return p.mesh && p.mesh.visible; }).map(function (p) { return p.mesh; });
+  var h = ray.intersectObjects(ms, false)[0]; if (!h) return false;
+  dsSelect(h.object.userData.part.id); return true;
+}
 function bindUI() {
   var R = S.root, c3 = R.querySelector('.svp-c3');
   var ry = R.querySelector('.r-yaw'), rt = R.querySelector('.r-tilt'), rd = R.querySelector('.r-dep');
@@ -1809,6 +1923,7 @@ function bindUI() {
   function tog(sel, prop, after) { var b = R.querySelector(sel); b.onclick = function () { S[prop] = !S[prop]; b.setAttribute('aria-pressed', S[prop]); if (after) after(); }; }
   tog('.b-ghost', 'ghost', function () { S.ghostP.visible = S.ghost; });
   tog('.b-lab', 'labels'); tog('.b-cut', 'cut', changed);
+  dsBind();
   /* anatomik pozisyon (ayakta, önden) ↔ blok pozisyonu (sırtüstü, ön yüz yukarı); kamera her birinde probun karşısına alınır */
   /* kolu açılan bloklarda (B.abd) pozisyon değişince model yeniden yüklenir: anatomik pozisyonda kol yanda, blok pozisyonunda açık */
   R.querySelector('.b-pos').onclick = function () { var m = S.pos === 'anat' ? 'blok' : 'anat'; if (S.B.abd) { var k = S.key, h = S.root.parentNode; close(); open(k, h, { pos: m }); return; } setPos(m); posBtn(); };
@@ -1839,6 +1954,7 @@ function bindUI() {
     var probe = S.fmode === 'prob' || (S.fmode === 'oto' && onP);
     if (S.fmode === 'kamera') probe = false;
     drag = probe ? { mode: 'p', ox: sh ? S.pose.x - sh.x : null, oy: sh ? S.pose.y - sh.y : null } : { mode: 'o', x: e.clientX, y: e.clientY };
+    drag.t0 = performance.now(); drag.sx = e.clientX; drag.sy = e.clientY; drag.pose = { x: S.pose.x, y: S.pose.y };
     c3.style.cursor = drag.mode === 'p' ? 'grabbing' : 'move';
   });
   c3.addEventListener('pointermove', function (e) {
@@ -1851,7 +1967,13 @@ function bindUI() {
     else { S.orb.th -= (e.clientX - drag.x) * 0.008; S.orb.ph = clamp(S.orb.ph - (e.clientY - drag.y) * 0.008, 0.15, 2.95); drag.x = e.clientX; drag.y = e.clientY; }
   });
   S.cancelDrag = function () { drag = null; c3.style.cursor = 'default'; };
-  function endDrag() { if (drag && drag.mode === 'p') trySnap(); drag = null; c3.style.cursor = 'default'; }
+  function endDrag(e) {
+    /* kısa dokunuş: diseksiyon açıksa yapı seçilir, prob yerinde kalır */
+    if (drag && e && e.type === 'pointerup' && performance.now() - drag.t0 < 350 && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 7) {
+      ndc(e); if (dsPick(ray)) { S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); drag = null; c3.style.cursor = 'default'; return; }
+    }
+    if (drag && drag.mode === 'p') trySnap(); drag = null; c3.style.cursor = 'default';
+  }
   c3.addEventListener('pointerup', endDrag); c3.addEventListener('pointercancel', endDrag);
   /* yön tuşları: basılı tutunca tekrar eder */
   var rep = null;
@@ -2045,10 +2167,20 @@ var CSS =
   '.svp-tips{margin:8px 0 0;padding:8px 10px;border:1px solid #2c444c;border-radius:10px;background:#101c21;color:#D7E3E6;font-size:13px;line-height:1.45}.svp-tips summary{cursor:pointer;font-weight:700;color:#F2C94C;min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}.svp-tips summary::-webkit-details-marker{display:none}.svp-tips summary::after{content:"▸";margin-left:auto;transition:transform .15s}.svp-tips[open] summary::after{transform:rotate(90deg)}.svp-tips ol{margin:6px 0 6px 18px;padding:0}.svp-tips li{margin:0 0 5px}.svp-tips p{margin:6px 0 0;color:#9fb3b8;font-size:12px}' +
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
+  '.svp-ds{flex:0 0 280px;min-width:0;max-height:100%;overflow-y:auto;background:#101d22;border:1px solid #23383f;border-radius:10px;padding:8px 10px;font-size:14px}.svp-ds[hidden]{display:none}' +
+  '.ds-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ds-h b{flex:1}.ds-h button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;cursor:pointer}.ds-x{font-size:20px;width:40px;padding:0!important}' +
+  '.ds-peel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}.ds-peel input{flex:1;min-width:120px;accent-color:#0B6E7F}.ds-peel output{width:100%;color:#9AADB4;font-size:13px}' +
+  '.ds-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ds-cats button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#9AADB4;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}' +
+  '.ds-cats button[aria-pressed=true]{color:#E5EEF0;border-color:#0B6E7F;background:#123a42}.ds-cats small{color:#9AADB4}.svp-ds i{display:inline-block;width:10px;height:10px;border-radius:5px;flex:none}' +
+  '.ds-card{background:#15242b;border:1px solid #0B6E7F;border-radius:8px;padding:8px 10px;margin-bottom:8px}.ds-card b{display:block;font-size:15px}.ds-k{display:inline-flex;align-items:center;gap:5px;color:#9AADB4;font-size:13px}' +
+  '.ds-card p{margin:5px 0;line-height:1.4}.ds-card em{color:#9AADB4;font-style:normal}.ds-m{color:#9AADB4}.ds-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ds-a button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid #2c444c;background:#1b2e36;color:#E5EEF0;font:inherit;font-size:13px;cursor:pointer}.ds-a button[aria-pressed=true]{background:#0B6E7F}' +
+  '.ds-list details{border-top:1px solid #23383f}.ds-list summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500}.ds-list ul{list-style:none;margin:0 0 6px;padding:0}' +
+  '.ds-list li{display:flex;align-items:center;gap:4px}.ds-list label{display:grid;place-items:center;width:40px;height:40px}.ds-list input{width:20px;height:20px;accent-color:#0B6E7F}' +
+  '.ds-list li button{flex:1;text-align:left;min-height:40px;border:0;background:none;color:#E5EEF0;font:inherit;cursor:pointer;padding:0 4px;border-radius:6px}.ds-list li button[aria-current=true]{background:#123a42;color:#fff}.ds-n{color:#9AADB4;font-size:13px;margin:8px 0 2px}' +
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
   '.svp-b button[aria-pressed=true]{background:#0B6E7F;border-color:#0B6E7F}.svp-b button:disabled{opacity:.45;cursor:not-allowed}.svp-b .b-ndl:not(:disabled){background:#1f7a46;border-color:#27AE60}' +
   '.svp-s{margin:0;padding:4px 14px 10px;font-size:13px;color:#9AADB4}' +
-  '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}}';
+  '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}.svp-ds{flex:none;width:100%;max-height:60vh;box-sizing:border-box}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
 export var __test = { prepNeedle3d: prepNeedle3d, vesselPts: vesselPts, bonePts: bonePts, musPts: musPts, laBest: laBest, laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };

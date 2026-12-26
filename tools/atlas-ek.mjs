@@ -1,0 +1,193 @@
+/* BlokNavi – 3B atlas ↔ gerçekçi anatomi birleştirme paketi ("ek" paket).
+   Kullanım: node tools/atlas-ek.mjs <bp3d4-stl-klasörü> <paket> [<paket> ...]
+   Her paket için app/anat/<paket>-ek.json|bin yazar. Ana paket (app/anat/<paket>.json|bin) hiç değişmez (Sln, 13 Ara 2026:
+   "bütün yapılarımızdaki sıfırdan sürümü aynen bu yeni yapıda korunmasını istiyorum"): ek paket yalnız atlasta olup gerçekçi
+   modelde olmayan yapıları ekler.
+   - Kas ve kemik: BodyParts3D 4.0 STL (DBCLS, CC BY-SA 2.1 JP; FMA kimlikli). 3.0 tabanlı ana paketle birkaç mm farklı
+     duruşta olduğu için her bölgede ortak kemiklerle benzerlik ICP'si yapılır ve aynı dönüşüm eklenen yapılara uygulanır.
+     Ana paketin kutusu (+pay) içinde kalan üçgenler alınır, kesik ağızları kapatılır, köşe kümelemesiyle sadeleştirilir.
+   - BodyParts3D'de olmayan sinir ve damarlar: şematik yol (BP3D mm), komşu kas yüzeylerinden hesaplanır (between()).
+   - Bilgi kartı: atlas-limb.js ve atlas3d.js INFO metinleri (köken, yapışma, sinir, işlev, blokla ilişkisi) atlas anahtarıyla
+     eşlenip pakete yazılır (hem ana paket yapıları hem eklenenler için). Koordinat ve biçim bp3d-paket.mjs ile aynı. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ANAT = path.join(ROOT, 'app/anat');
+const [, , STL, ...PKGS] = process.argv;
+
+/* ---------- atlas bilgi metinleri ---------- */
+function braceObj(src, at) { let d = 0, i = src.indexOf('{', at); const s = i; for (; i < src.length; i++) { if (src[i] === '{') d++; else if (src[i] === '}' && --d === 0) break; } return src.slice(s, i + 1); }
+const N = (a, b) => [a, b];
+function norm(o) { const r = {}; for (const k in o) { const v = o[k]; r[k] = {}; for (const f in v) { const x = v[f]; r[k][f] = Array.isArray(x) ? x : (x && x.tr ? [x.tr, x.en] : x); } } return r; }
+const INFO = {};
+{
+  const s = fs.readFileSync(path.join(ROOT, 'app/atlas-limb.js'), 'utf8');
+  for (const [reg, v] of [['LEG', 'var LEG'], ['ARM', 'var ARM'], ['HIP', 'var HIP'], ['PLX', 'var PLX']]) {
+    const a = s.indexOf(v), b = s.indexOf('  INFO: {', a);
+    INFO[reg] = norm(new Function('N', 'return ' + braceObj(s, b))(N));
+    /* yapı adları (M, B, NV) */
+    const blk = s.slice(a, s.indexOf('\nvar ', a + 10));
+    for (const m of blk.matchAll(/\{ k: '(\w+)', (?:g|c): '(\w+)', n: N\('((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\)/g)) {
+      INFO[reg][m[1]] = INFO[reg][m[1]] || {}; INFO[reg][m[1]].n = [m[3], m[4]];
+    }
+  }
+  const t = fs.readFileSync(path.join(ROOT, 'app/atlas3d.js'), 'utf8');
+  INFO.GOV = norm(new Function('return ' + braceObj(t, t.indexOf('var INFO = {')))());
+}
+function info(ref) { const [r, k] = ref.split('.'); const o = INFO[r] && INFO[r][k]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
+
+/* ---------- ağ yardımcıları ---------- */
+function readStl(id) {
+  const b = fs.readFileSync(path.join(STL, id + '.stl')), n = b.readUInt32LE(80), map = new Map(), v = [], i = [];
+  for (let t = 0; t < n; t++) for (let j = 0; j < 3; j++) {
+    const o = 84 + t * 50 + 12 + j * 12, p = [b.readFloatLE(o), b.readFloatLE(o + 4), b.readFloatLE(o + 8)], k = p.map(x => x.toFixed(3)).join();
+    let q = map.get(k); if (q === undefined) { q = v.length / 3; map.set(k, q); v.push(...p); } i.push(q);
+  }
+  return { v, i };
+}
+function xf(m, T) { const v = m.v.slice(); for (let k = 0; k < v.length; k += 3) { const p = ap(T, v[k], v[k + 1], v[k + 2]); v[k] = p[0]; v[k + 1] = p[1]; v[k + 2] = p[2]; } return { v, i: m.i }; }
+function compact(m) { const map = new Map(), v = [], i = []; for (const q of m.i) { let r = map.get(q); if (r === undefined) { r = v.length / 3; map.set(q, r); v.push(m.v[q * 3], m.v[q * 3 + 1], m.v[q * 3 + 2]); } i.push(r); } return { v, i }; }
+function crop(m, keep) { const i = []; for (let t = 0; t < m.i.length; t += 3) { const a = m.i[t], b = m.i[t + 1], c = m.i[t + 2]; const cx = (m.v[a * 3] + m.v[b * 3] + m.v[c * 3]) / 3, cy = (m.v[a * 3 + 1] + m.v[b * 3 + 1] + m.v[c * 3 + 1]) / 3, cz = (m.v[a * 3 + 2] + m.v[b * 3 + 2] + m.v[c * 3 + 2]) / 3; if (keep(cx, cy, cz)) i.push(a, b, c); } return compact({ v: m.v, i }); }
+/* sınır halkalarını merkezden yelpazeyle kapat (kesitte kapalı halka çıksın) */
+function cap(m) {
+  const E = new Map(); const key = (a, b) => a + ',' + b;
+  for (let t = 0; t < m.i.length; t += 3) for (let e = 0; e < 3; e++) { const a = m.i[t + e], b = m.i[t + (e + 1) % 3]; E.set(key(a, b), b); }
+  const nxt = new Map(); for (const [k, b] of E) { const a = +k.split(',')[0]; if (!E.has(key(b, a))) nxt.set(a, b); }
+  const v = m.v.slice(), i = m.i.slice(), used = new Set(); let loops = 0;
+  for (const s of nxt.keys()) {
+    if (used.has(s)) continue; const L = []; let c = s;
+    while (c !== undefined && !used.has(c)) { used.add(c); L.push(c); c = nxt.get(c); }
+    if (L.length < 3 || c !== s) continue;
+    const cx = [0, 0, 0]; for (const q of L) for (let a = 0; a < 3; a++) cx[a] += v[q * 3 + a] / L.length;
+    const ci = v.length / 3; v.push(...cx);
+    for (let j = 0; j < L.length; j++) i.push(L[(j + 1) % L.length], L[j], ci);
+    loops++;
+  }
+  return { v, i, loops };
+}
+/* köşe kümelemesi: hücre büyüklüğü hedef üçgen sayısına göre ikili aramayla seçilir */
+function cluster(m, cell) {
+  const map = new Map(), sum = [], cnt = [], rep = new Int32Array(m.v.length / 3);
+  for (let q = 0; q < m.v.length / 3; q++) { const k = Math.floor(m.v[q * 3] / cell) + ',' + Math.floor(m.v[q * 3 + 1] / cell) + ',' + Math.floor(m.v[q * 3 + 2] / cell); let r = map.get(k); if (r === undefined) { r = cnt.length; map.set(k, r); sum.push(0, 0, 0); cnt.push(0); } rep[q] = r; cnt[r]++; for (let a = 0; a < 3; a++) sum[r * 3 + a] += m.v[q * 3 + a]; }
+  const v = sum.map((s, j) => s / cnt[Math.floor(j / 3)]), i = [], seen = new Set();
+  for (let t = 0; t < m.i.length; t += 3) { const a = rep[m.i[t]], b = rep[m.i[t + 1]], c = rep[m.i[t + 2]]; if (a === b || b === c || a === c) continue; const k = [a, b, c].sort((x, y) => x - y).join(); if (seen.has(k)) continue; seen.add(k); i.push(a, b, c); }
+  return compact({ v, i });
+}
+function simplify(m, tgt) { if (m.i.length / 3 <= tgt) return m; let lo = 0.2, hi = 12, best = m; for (let it = 0; it < 14; it++) { const c = (lo + hi) / 2, r = cluster(m, c); if (r.i.length / 3 > tgt) lo = c; else { hi = c; best = r; } } return best; }
+
+/* ---------- benzerlik ICP (BP3D 4.0 → ana paket) ---------- */
+function ap(T, x, y, z) { const { s, R, t } = T; return [s * (R[0][0] * x + R[0][1] * y + R[0][2] * z) + t[0], s * (R[1][0] * x + R[1][1] * y + R[1][2] * z) + t[1], s * (R[2][0] * x + R[2][1] * y + R[2][2] * z) + t[2]]; }
+function grid(p, cell = 6) { const g = new Map(); for (let i = 0; i < p.length; i += 3) { const k = Math.floor(p[i] / cell) + ',' + Math.floor(p[i + 1] / cell) + ',' + Math.floor(p[i + 2] / cell); let a = g.get(k); if (!a) g.set(k, a = []); a.push(i); } return { g, cell, p }; }
+function nn(G, x, y, z, R = 5) { const { g, cell, p } = G, cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell); let best = -1, bd = 1e18; for (let r = 0; r <= R; r++) { for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) for (let k = -r; k <= r; k++) { if (Math.max(Math.abs(i), Math.abs(j), Math.abs(k)) !== r) continue; const a = g.get((cx + i) + ',' + (cy + j) + ',' + (cz + k)); if (a) for (const q of a) { const d = (p[q] - x) ** 2 + (p[q + 1] - y) ** 2 + (p[q + 2] - z) ** 2; if (d < bd) { bd = d; best = q; } } } if (best >= 0 && Math.sqrt(bd) < r * cell) break; } return [best, Math.sqrt(bd)]; }
+function svdRot(C) {
+  const A = [0, 1, 2].map(i => [0, 1, 2].map(j => C[0][i] * C[0][j] + C[1][i] * C[1][j] + C[2][i] * C[2][j])); let V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let it = 0; it < 60; it++) for (const [p, q] of [[0, 1], [0, 2], [1, 2]]) { if (Math.abs(A[p][q]) < 1e-14) continue; const th = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(th), s = Math.sin(th); for (let k = 0; k < 3; k++) { const x = A[k][p], y = A[k][q]; A[k][p] = c * x - s * y; A[k][q] = s * x + c * y; } for (let k = 0; k < 3; k++) { const x = A[p][k], y = A[q][k]; A[p][k] = c * x - s * y; A[q][k] = s * x + c * y; } for (let k = 0; k < 3; k++) { const x = V[k][p], y = V[k][q]; V[k][p] = c * x - s * y; V[k][q] = s * x + c * y; } }
+  const S = [0, 1, 2].map(i => Math.sqrt(Math.max(A[i][i], 0))), U = [0, 1, 2].map(i => [0, 1, 2].map(j => S[j] > 1e-9 ? (C[i][0] * V[0][j] + C[i][1] * V[1][j] + C[i][2] * V[2][j]) / S[j] : 0));
+  return { U, S, V };
+}
+const det = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+function umeyama(P, Q) { const n = P.length, mp = [0, 0, 0], mq = [0, 0, 0]; for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { mp[a] += P[i][a] / n; mq[a] += Q[i][a] / n; } const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; let vp = 0; for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { vp += (P[i][a] - mp[a]) ** 2 / n; for (let b = 0; b < 3; b++) C[a][b] += (Q[i][a] - mq[a]) * (P[i][b] - mp[b]) / n; } const { U, S, V } = svdRot(C), D = [1, 1, det(U) * det(V) < 0 ? -1 : 1]; const R = [0, 1, 2].map(i => [0, 1, 2].map(j => U[i][0] * D[0] * V[j][0] + U[i][1] * D[1] * V[j][1] + U[i][2] * D[2] * V[j][2])); const s = (S[0] * D[0] + S[1] * D[1] + S[2] * D[2]) / vp; return { s, R, t: [0, 1, 2].map(a => mq[a] - s * (R[a][0] * mp[0] + R[a][1] * mp[1] + R[a][2] * mp[2])) }; }
+function icp(pairs) { let T = { s: 1, R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] }, err = 0; const G = pairs.map(p => grid(p.dst)); for (let it = 0; it < 40; it++) { const P = [], Q = [], D = []; pairs.forEach((p, pi) => { const st = Math.max(3, Math.floor(p.src.length / 3 / 1500) * 3); for (let i = 0; i < p.src.length; i += st) { const x = ap(T, p.src[i], p.src[i + 1], p.src[i + 2]), [j, d] = nn(G[pi], ...x, 6); if (j < 0) continue; P.push([p.src[i], p.src[i + 1], p.src[i + 2]]); Q.push([p.dst[j], p.dst[j + 1], p.dst[j + 2]]); D.push(d); } }); const o = D.map((d, i) => [d, i]).sort((a, b) => a[0] - b[0]).slice(0, Math.floor(D.length * 0.8)).map(x => x[1]); err = o.reduce((s, i) => s + D[i], 0) / o.length; T = umeyama(o.map(i => P[i]), o.map(i => Q[i])); } return { T, err }; }
+
+/* ---------- ana paketi oku (BP3D mm) ---------- */
+function readPkg(name) {
+  const J = JSON.parse(fs.readFileSync(path.join(ANAT, name + '.json'))), buf = fs.readFileSync(path.join(ANAT, name + '.bin')), ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), P = {};
+  for (const p of J.parts) { const q = new Int16Array(ab, p.vo, p.vc * 3), v = new Float32Array(p.vc * 3); for (let k = 0; k < p.vc; k++) { const X = J.lo[0] + ((q[k * 3] + 32767) / 65534) * J.span[0], Y = J.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * J.span[1], Z = J.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * J.span[2]; v[k * 3] = J.c[0] + X * 1000; v[k * 3 + 1] = J.c[1] - Z * 1000; v[k * 3 + 2] = J.c[2] + Y * 1000; } P[p.id] = { ...p, v, i: Array.from(p.i32 ? new Uint32Array(ab, p.io, p.ic) : new Uint16Array(ab, p.io, p.ic)) }; }
+  const [cx, cy, cz] = J.c; const box = { x: [cx + J.lo[0] * 1000, cx + (J.lo[0] + J.span[0]) * 1000], y: [cy - (J.lo[2] + J.span[2]) * 1000, cy - J.lo[2] * 1000], z: [cz + J.lo[1] * 1000, cz + (J.lo[1] + J.span[1]) * 1000] };
+  return { J, P, box };
+}
+
+/* ---------- şematik yol yardımcıları (BP3D mm) ---------- */
+/* iki ağ arasındaki aralığın ortası: z düzeyinde, ipucu noktaya en yakın A ve B yüzey noktalarının orta noktası */
+function surfAt(m, z, tol = 5) { const r = []; for (let k = 0; k < m.v.length; k += 3) if (Math.abs(m.v[k + 2] - z) < tol) r.push([m.v[k], m.v[k + 1], m.v[k + 2]]); return r; }
+function nearest(pts, h) { let b = null, bd = 1e18; for (const p of pts) { const d = (p[0] - h[0]) ** 2 + (p[1] - h[1]) ** 2; if (d < bd) { bd = d; b = p; } } return b; }
+function between(A, B, z, hint) { const a = nearest(surfAt(A, z), hint), b = nearest(surfAt(B, z), hint); if (!a || !b) throw new Error('between: yüzey yok z=' + z); const a2 = nearest(surfAt(A, z), b), b2 = nearest(surfAt(B, z), a2); return [(a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, z]; }
+
+/* ---------- bölge tanımları ---------- */
+/* add: [kimlik, FMA, grup, hedef üçgen, [tr, en], atlas bilgi anahtarı]
+   reg: ICP için [ana paket parça kimliği, FMA] (ortak kemikler)
+   info: ana paket parçası → atlas bilgi anahtarı
+   paths(M): şematik sinir/damar yolları; M ana paket + eklenen ağlar (BP3D mm) */
+const REG = {
+  acb: { reg: [], add: [], info: { fem: 'LEG.fem', srt: 'LEG.sar', vm: 'LEG.vm', vi: 'LEG.vi', vl: 'LEG.vl', rf: 'LEG.rf', al: 'LEG.al', am: 'LEG.am', gr: 'LEG.gr', fa: 'LEG.fa', fv: 'LEG.fv', gsv: 'LEG.gsv', 'n:sn': 'LEG.saph', 'n:nvm': 'LEG.nvm', 'n:ifc': 'LEG.ifcn' } },
+  pel: { reg: [], add: [], info: {} },
+  ing: {
+    reg: [['hip', 'FMA16586'], ['fem', 'FMA24474']],
+    add: [
+      ['abv', 'FMA22452', 'dm', 900, ['Adduktör brevis', 'Adductor brevis'], 'LEG.abv'],
+      ['al', 'FMA22456', 'sm', 900, ['Adduktör longus', 'Adductor longus'], 'LEG.al'],
+      ['oe', 'FMA22326', 'dm', 700, ['Obturator eksternus', 'Obturator externus'], null],
+      ['gmin', 'FMA22332', 'dm', 800, ['Gluteus minimus', 'Gluteus minimus'], 'HIP.gmin'],
+      ['gmed', 'FMA22330', 'sm', 900, ['Gluteus medius', 'Gluteus medius'], 'HIP.gmed'],
+      ['vl', 'FMA38930', 'dm', 900, ['Vastus lateralis', 'Vastus lateralis'], 'LEG.vl']
+    ],
+    info: { hip: 'HIP.ili', fem: 'LEG.fem', ili: 'HIP.ip', pso: 'HIP.ip', pec: 'LEG.pe', srt: 'LEG.sar', rf: 'LEG.rf', tfl: 'LEG.tfl', fa: 'LEG.fa', fv: 'LEG.fv', eia: null, eiv: null,
+      'n:fn': 'LEG.fn', 'n:sap': 'LEG.saph', 'n:lfcn': 'LEG.lfcn', 'n:aon': 'HIP.aon', 'n:afn': 'HIP.fart' },
+    paths(M) {
+      /* obturator sinir: obturator kanaldan çıkar (foramenin üst-lateral köşesi), ön dal AL/pektineus ile AB arasında, arka dal AB ile AM arasında (Gray's; atlas-limb oba/obp) */
+      const al = M.al, abv = M.abv, pec = M.pec;
+      const top = [-58, -84, 792];
+      const ant = [top].concat([[782, pec], [768, pec], [752, pec], [736, al], [718, al], [702, al]].map(([z, A]) => between(A, abv, z, [-62, -105])));
+      const post = [top, [-60, -80, 784]].concat([772, 756, 740, 722, 704].map(z => { const b = nearest(surfAt(abv, z), [-62, -70]); return [b[0], b[1] + 3, z]; }));
+      return {
+        nerves: [['oba', 1.8, ['Obturator sinir (ön dal)', 'Obturator nerve (anterior division)'], 'LEG.oba', ant], ['obp', 1.6, ['Obturator sinir (arka dal)', 'Obturator nerve (posterior division)'], 'LEG.obp', post]],
+        ves: []
+      };
+    }
+  }
+};
+
+/* ---------- paketleme ----------
+   Aynı yapı iki kez çizilmez: bir paketteki ek parça = 4.0 ağı ∩ paket kutusu − (o yapıyı ana paketinde taşıyan bütün
+   paketlerin kutuları) − (o yapıyı ekinde taşıyan ve alfabede önce gelen paketlerin kutuları). Motor ek parçaları ayıklamadan ekler. */
+const ALIAS = { asc: 'sa', msc: 'sm' }, BASE = {};
+for (const f of fs.readdirSync(ANAT)) if (/^[a-z]+\.json$/.test(f)) { const n = f.slice(0, -5), J = JSON.parse(fs.readFileSync(path.join(ANAT, f))), [cx, cy, cz] = J.c; BASE[n] = { ids: new Set(J.parts.map(q => ALIAS[q.id] || q.id).concat(((J.x && J.x.nerves) || []).map(q => 'n:' + q[0]))), box: { x: [cx + J.lo[0] * 1000, cx + (J.lo[0] + J.span[0]) * 1000], y: [cy - (J.lo[2] + J.span[2]) * 1000, cy - J.lo[2] * 1000], z: [cz + J.lo[1] * 1000, cz + (J.lo[1] + J.span[1]) * 1000] } }; }
+const inside = (b, x, y, z) => x >= b.x[0] && x <= b.x[1] && y >= b.y[0] && y <= b.y[1] && z >= b.z[0] && z <= b.z[1];
+function blockers(name, id) { const r = []; for (const q in BASE) if (q !== name && BASE[q].ids.has(id)) r.push(BASE[q].box); for (const q in REG) if (q < name && REG[q].add.some(a => a[0] === id)) r.push(BASE[q].box); return r; }
+for (const name of PKGS) {
+  const R = REG[name]; if (!R) throw new Error('bölge yok: ' + name);
+  const { J, P, box } = readPkg(name), PAD = 6;
+  const inBox = (x, y, z) => x >= box.x[0] - PAD && x <= box.x[1] + PAD && y >= box.y[0] - PAD && y <= box.y[1] + PAD && z >= box.z[0] - PAD && z <= box.z[1] + PAD;
+  const inBox0 = (x, y, z) => x >= box.x[0] && x <= box.x[1] && y >= box.y[0] && y <= box.y[1] && z >= box.z[0] && z <= box.z[1];
+  /* kayıt: ana paket kemikleri ↔ 4.0 kemikleri (kutu içindeki kısım) */
+  const pairs = !R.add.length ? [] : R.reg.map(([pid, f]) => { const m = crop(readStl(f), inBox); return { src: Float32Array.from(m.v), dst: P[pid].v }; });
+  const { T, err } = pairs.length ? icp(pairs) : { T: null, err: 0 };
+  if (T) console.log(name, 'ICP kalan hata', err.toFixed(2), 'mm, öteleme', T.t.map(x => x.toFixed(1)).join(','), 'ölçek', T.s.toFixed(3));
+  const M = {}; for (const id in P) M[id] = { v: P[id].v, i: P[id].i };
+  const meshes = [], inf = {};
+  for (const [id, f, g, tgt, n, ak] of R.add) {
+    if (P[id]) throw new Error('ana pakette zaten var: ' + id);
+    const bl = blockers(name, id);
+    const full = crop(xf(readStl(f), T), inBox); M[id] = full; /* şematik yollar için bütün ağ */
+    let m = crop(full, (x, y, z) => inBox0(x, y, z) && !bl.some(b => inside(b, x, y, z)));
+    if (!m.i.length) { console.log('  ', id, 'başka paketlerde var, atlandı'); continue; }
+    m = simplify(m, tgt); const c = cap(m); m = { v: c.v, i: c.i };
+    meshes.push({ id, g, n, m }); inf[id] = ak ? info(ak) : { n };
+    console.log('  ', id.padEnd(5), f, 'üçgen', m.i.length / 3, 'kapatılan halka', c.loops);
+  }
+  for (const id in R.info) if (R.info[id]) inf[id] = info(R.info[id]);
+  if (process.env.BB) for (const id in M) { const v = M[id].v, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < v.length; k++) { lo[k % 3] = Math.min(lo[k % 3], v[k]); hi[k % 3] = Math.max(hi[k % 3], v[k]); } console.log("BB", id, lo.map(Math.round).join(","), "→", hi.map(Math.round).join(",")); }
+  const X = R.paths ? R.paths(M) : { nerves: [], ves: [] };
+  /* yolu yumuşat (uçlar sabit, iki geçiş üç noktalı ortalama) */
+  const smooth = P => { let a = P.map(p => p.slice()); for (let it = 0; it < 2; it++) a = a.map((p, j) => j === 0 || j === a.length - 1 ? p : p.map((v, q) => (a[j - 1][q] + 2 * v + a[j + 1][q]) / 4)); return a; };
+  X.nerves.forEach(nv => { nv[4] = smooth(nv[4]); }); X.ves.forEach(nv => { nv[5] = smooth(nv[5]); });
+  for (const nv of X.nerves.concat(X.ves)) inf['n:' + nv[0]] = nv[3] ? info(nv[3]) : { n: nv[2] };
+  /* yaz: ana paketle aynı merkez ve eksenler (paket metre, Y yukarı, +Z ön) */
+  const [cx, cy, cz] = J.c, Tm = p => [(p[0] - cx) / 1000, (p[2] - cz) / 1000, -(p[1] - cy) / 1000];
+  let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; const loc = meshes.map(o => { const a = []; for (let k = 0; k < o.m.v.length; k += 3) { const t = Tm([o.m.v[k], o.m.v[k + 1], o.m.v[k + 2]]); for (let q = 0; q < 3; q++) { lo[q] = Math.min(lo[q], t[q]); hi[q] = Math.max(hi[q], t[q]); } a.push(...t); } return a; });
+  if (!meshes.length) { lo = J.lo; hi = J.lo.map((v, q) => v + J.span[q]); }
+  const span = hi.map((h, q) => h - lo[q]), parts = [], chunks = []; let off = 0;
+  const pad = b => { const r = (4 - (b.byteLength % 4)) % 4, bb = Buffer.from(b.buffer, b.byteOffset, b.byteLength); return r ? Buffer.concat([bb, Buffer.alloc(r)]) : bb; };
+  meshes.forEach((o, j) => { const v = loc[j], n = v.length / 3, q = new Int16Array(n * 3); for (let k = 0; k < v.length; k++) q[k] = Math.round(((v[k] - lo[k % 3]) / span[k % 3]) * 65534 - 32767); const big = n > 65535, pb = pad(q), xb = pad(big ? new Uint32Array(o.m.i) : new Uint16Array(o.m.i)); parts.push({ id: o.id, g: o.g, n: o.n, vo: off, vc: n, io: off + pb.length, ic: o.m.i.length, i32: big ? 1 : 0, ek: 1 }); chunks.push(pb, xb); off += pb.length + xb.length; });
+  /* diseksiyon katmanı (tools/atlas-katman.json: belirsiz adlar Jev ile, arter/ven adı kodla) */
+  const KAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/atlas-katman.json'))).yapilar, cat = {};
+  const L = { muscle: null, bone_cartilage_or_disc: 'bone', ligament_fascia_or_sheath: 'bag', organ_or_membrane: 'org', artery: 'art', vein: 'ven', nerve: 'nv' };
+  for (const q of J.parts.concat(meshes.map(o => ({ id: o.id, g: o.g, n: o.n })))) { if (q.g === 'blk') continue; const k = KAT[q.n[1]], c = k ? L[k.jev || k.code] : null; cat[q.id] = c || (q.g === 'ves' ? (/\bvein\b|vena/i.test(q.n[1]) ? 'ven' : 'art') : q.g); }
+  const r4 = p => p.map(v => +v.toFixed(4));
+  const x = { cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
+  fs.writeFileSync(path.join(ANAT, name + '-ek.bin'), chunks.length ? Buffer.concat(chunks) : Buffer.alloc(0));
+  fs.writeFileSync(path.join(ANAT, name + '-ek.json'), JSON.stringify({ v: 1, c: J.c, lo, span, parts, x, reg: { err: +err.toFixed(2) },
+    lic: 'BodyParts3D © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 JP; BlokNavi tarafından sadeleştirildi. Bilgi metinleri BlokNavi 3B atlası.' }));
+  console.log('  ek paket', name, (off / 1024).toFixed(0) + ' KB');
+}
