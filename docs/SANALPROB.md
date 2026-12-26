@@ -359,3 +359,10 @@ Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = supras
 - **Stellat:** İJV ve karotis lümenleri art daireleriyle dışlanır; iğne karotisin arkasından geçer.
 - **Radial:** Radial arter lümeni dışlanır.
 - **3B:** Beş bloğun 3B LA'sı damar/kemik/kas dışında (t23 OK), iğne giriş yönleri doğru (nd.mjs). Önizleme yükleme testi (pv) beş blokta hatasız.
+
+### Grup 10 düzeltmeleri (26 Ara 2026, Sln)
+- Sln: "Supraskapular ve klaviprktoral blokta iğneyi 1 cm geri çek. C6 stellat blok için başka usg karesi seç".
+- Supraskapular (ssn): çizili iğne ~1 cm (≈72 px) geri; uç [328,313], LA {485,332,140,24,8}.
+- Klavipektoral (cpb): çizili iğne ~1 cm (≈116 px) geri; uç [279,164], LA {340,172,72,11,8}. Karedeki gerçek iğnenin yeni uçtan ötesi silindi: `usg-cpb-sp.jpg` (asıl `usg-cpb.jpg` değişmedi).
+- Stellat (sgb): yeni kare Dadali S ve ark. Medicina 2026;62(9):1784, Şekil 2A (CC BY 4.0; PMC13609291). Yazılar ve kesik ok silindi, alttaki yön yazıları kırpıldı, görüntü yatay çevrildi ki lateral solda, iğne soldan gelsin: `usg-sgb2.jpg` (720×485). İğne lateralden mediale düzlem içi, karotisin derininden; uç longus collinin önünde, prevertebral fasyanın altında [185,250]; LA {222,262,62,13,6}; art: karotis [240,180,46], İJV [118,175,22].
+- Kural: çizili iğne geri çekilince karedeki gerçek iğnenin uçtan ötesi bir kopyada silinir; asıl dosya korunur.

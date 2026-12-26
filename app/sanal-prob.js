@@ -780,7 +780,8 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'n:ssn', anchors: [['trt', [390, 92]], ['scap', [120, 385]]],
     names: { trt: ['Trapez', 'Trapezius'], ssp: ['Supraspinatus', 'Supraspinatus'], isp: ['İnfraspinatus', 'Infraspinatus'], scap: ['Skapula', 'Scapula'], clav: ['Klavikula', 'Clavicle'], hum: ['Humerus', 'Humerus'], ssa: ['SSA', 'SSA'], 'n:ssn': ['SSS', 'SSN'] },
     img: 'usg-ssn.jpg', size: [665,504], box: [0,0,665,504], lab: [["m", 390, 92, "Trapez", "Trapezius"], ["m", 250, 255, "Supraspinatus", "Supraspinatus"], ["b", 120, 385, "Skapula", "Scapula"], ["n", 395, 402, "SSS", "SSN"], ["o", 45, 484, "Medial", "Medial"], ["o", 615, 484, "Lateral", "Lateral"]],
-    needle: [[0,120],[384,347]], tip: [390,350], la: { cx: 535, cy: 325, rx: 115, ry: 26, rot: 0 }, art: [],
+    /* Sln 26 Ara 2026: "iğneyi 1 cm geri çek": derinlik 70 mm / 504 px, 1 cm ≈ 72 px iğne doğrultusunda geri */
+    needle: [[0,120],[322,310]], tip: [328,313], la: { cx: 485, cy: 332, rx: 140, ry: 24, rot: 8 }, art: [],
     ev: [[0, 3000, ['İğne düzlem içi, trapez ve supraspinatusun içinden fossa tabanına.', 'The needle advances in plane, through trapezius and supraspinatus to the floor of the fossa.']],
       [3000, 5200, ['1. Uç kemik tabanda, sinirin yanında durur.', '1. The tip stops on the bony floor, next to the nerve.']],
       [5200, 7800, ['2. LA supraspinatusu kemikten kaldırır.', '2. LA lifts supraspinatus off the bone.']],
@@ -797,14 +798,15 @@ var BLOK = {
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-75, -129, 1333], tip3: [-75, -129, 1331], la3: { at: [-75, -129, 1334], r: [10, 12, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'clav', anchors: [['pmj', [215, 92]], ['clav', [615, 150]]],
     names: { clav: ['Klavikula', 'Clavicle'], pmj: ['PMaj', 'PMaj'], pmin: ['PMin', 'PMin'], scl: ['Subklavius', 'Subclavius'], r1: ['1. kaburga', '1st rib'], r2: ['2. kaburga', '2nd rib'], pleura: ['Plevra', 'Pleura'], scv: ['SKV', 'SCV'], sca: ['SKA', 'SCA'] },
-    img: 'usg-cpb.jpg', size: [704,407], box: [0,0,704,407], lab: [["m", 215, 92, "PMaj", "PMaj"], ["m", 165, 215, "Subklavius", "Subclavius"], ["b", 615, 150, "Klavikula", "Clavicle"], ["m", 175, 335, "İK", "IC"], ["o", 46, 18, "Kaudal", "Caudal"], ["o", 654, 18, "Kraniyal", "Cranial"]],
-    needle: [[0,103],[386,187]], tip: [392,189], la: { cx: 488, cy: 122, rx: 98, ry: 15, rot: -43 }, art: [],
+    img: 'usg-cpb-sp.jpg', size: [704,407], box: [0,0,704,407], lab: [["m", 215, 92, "PMaj", "PMaj"], ["m", 165, 215, "Subklavius", "Subclavius"], ["b", 615, 150, "Klavikula", "Clavicle"], ["m", 175, 335, "İK", "IC"], ["o", 46, 18, "Kaudal", "Caudal"], ["o", 654, 18, "Kraniyal", "Cranial"]],
+    /* Sln 26 Ara 2026: "iğneyi 1 cm geri çek": derinlik 35 mm / 407 px, 1 cm ≈ 116 px iğne doğrultusunda geri */
+    needle: [[0,103],[273,163]], tip: [279,164], la: { cx: 340, cy: 172, rx: 72, ry: 11, rot: 8 }, art: [],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, pektoralis majörün içinden.', 'The needle advances caudal to cranial in plane, through pectoralis major.']],
       [3000, 5200, ['1. Uç klavikulanın ön yüzüne değer.', '1. The tip touches the front of the clavicle.']],
       [5200, 7800, ['2. LA kası kemikten kaldırır.', '2. LA lifts the muscle off the bone.']],
       [7800, 11000, ['3. LA klavikula boyunca yayılır; kemiğe, kasa ve plevraya girmez.', '3. LA spreads along the clavicle; it stays out of bone, muscle and pleura.']]],
     refs: 'Labandeyra 2024 Reg Anesth Pain Med 10.1136/rapm-2023-104785; Metinyurt 2021 J Clin Anesth 10.1016/j.jclinane.2021.110197',
-    src: ['Gerçek kare: Kukreja P ve ark. Cureus 2020;12(7):e9072, Şekil 3 (CC BY 3.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Kukreja P et al. Cureus 2020;12(7):e9072, Figure 3 (CC BY 3.0). Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Kukreja P ve ark. Cureus 2020;12(7):e9072, Şekil 3 (CC BY 3.0); görüntüdeki iğnenin ucu, çizilen iğne 1 cm geri çekildiği için silindi. İğne ve LA çizimi temsilîdir.', 'Real frame: Kukreja P et al. Cureus 2020;12(7):e9072, Figure 3 (CC BY 3.0); the tip of the needle in the image was removed because the drawn needle was pulled back 1 cm. Needle and LA drawing are illustrative.']
   },
   axn: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
@@ -832,16 +834,16 @@ var BLOK = {
     title: ['Sanal prob · Stellat ganglion bloğu (sağ, C6, enine)', 'Virtual probe · Stellate ganglion block (right, C6, transverse)'],
     /* hasta sırtüstü, baş hafif karşıya dönük; prob C6 düzeyinde boynun önünde enine; SKM, iç juguler ven (İJV), karotis (KA), C6 ön tüberkülü ve longus colli (LCo); iğne lateralden mediale düzlem içi, karotisin arkasından; uç longus collinin ön yüzünde, prevertebral fasyanın altında; LA longus colli üzerinde, kasa ve damara girmez (Gofeld 2009; Narouze 2014) */
     up: [-0.6, 0, 0.8], pn: [0, 1, 0], tgt: [-18, -95, 1393], tip3: [-20, -95, 1393], la3: { at: [-18, -95, 1393], r: [8, 12, 2.5] },
-    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:sym', anchors: [['scm', [416, 136]], ['lcv', [476, 478]]],
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:sym', anchors: [['scm', [122, 82]], ['lcv', [228, 290]]],
     names: { c5: ['C5', 'C5'], c6: ['C6', 'C6'], c7: ['C7', 'C7'], scm: ['SKM', 'SCM'], ijv: ['İJV', 'IJV'], cca: ['KA', 'CA'], ccu: ['KA', 'CA'], lcv: ['LCo', 'LCo'], lci: ['LCo', 'LCo'], lca: ['LCa', 'LCa'], asc: ['AS', 'AS'], msc: ['OS', 'MS'], va: ['VA', 'VA'], ita: ['İTA', 'ITA'], tra: ['Trakea', 'Trachea'], 'n:sym': ['SG hedefi', 'SG target'], 'n:sg': ['SG', 'SG'] },
-    img: 'usg-sgb.jpg', size: [746,594], box: [0,0,746,594], lab: [["m", 416, 136, "SKM", "SCM"], ["v", 437, 240, "İJV", "IJV"], ["v", 528, 304, "KA", "CA"], ["m", 127, 201, "AS", "AS"], ["m", 683, 311, "Tiroid", "Thyroid"], ["b", 239, 405, "ÖT", "AT"], ["m", 476, 478, "LCo", "LCo"], ["n", 487, 418, "SG hedefi", "SG target"], ["m", 716, 407, "Öz", "Es"], ["b", 590, 566, "C6 cismi", "C6 body"], ["o", 52, 20, "Lateral", "Lateral"], ["o", 692, 20, "Medial", "Medial"]],
-    needle: [[0,226],[464,412]], tip: [470,414], la: { cx: 478, cy: 415, rx: 92, ry: 18, rot: 4 }, /* İJV ve karotis lümenleri dışlanır */ art: [[437,240,34],[528,304,32]],
+    img: 'usg-sgb2.jpg', size: [720,485], box: [0,0,720,485], lab: [["m", 122, 82, "SKM", "SCM"], ["v", 118, 150, "İJV", "IJV"], ["v", 240, 180, "KA", "CA"], ["m", 432, 182, "Tiroid", "Thyroid"], ["b", 62, 285, "ÖT", "AT"], ["m", 228, 290, "LCo", "LCo"], ["n", 205, 250, "SG hedefi", "SG target"], ["o", 52, 20, "Lateral", "Lateral"], ["o", 668, 20, "Medial", "Medial"]],
+    needle: [[0,161],[180,248]], tip: [185,250], la: { cx: 222, cy: 262, rx: 62, ry: 13, rot: 6 }, /* İJV ve karotis lümenleri dışlanır */ art: [[240,180,46],[118,175,22]],
     ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, karotisin arkasından.', 'The needle advances lateral to medial in plane, behind the carotid.']],
       [3000, 5200, ['1. Uç longus collinin ön yüzünde, fasyanın altında.', '1. The tip lies on the front of longus colli, beneath the fascia.']],
       [5200, 7800, ['2. LA longus colli üzerinde yayılır.', '2. LA spreads over longus colli.']],
       [7800, 11000, ['3. LA kasa, damarlara ve tiroide girmez; kaudale yayılır.', '3. LA stays out of muscle, vessels and thyroid; it spreads caudally.']]],
-    refs: 'Gofeld 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e3181b494de; Narouze 2014 Curr Pain Headache Rep 10.1007/s11916-014-0424-5',
-    src: ['Gerçek kare: Pearson L ve ark. Cureus 2023;15(9):e45161, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Pearson L et al. Cureus 2023;15(9):e45161, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+    refs: 'Dadali 2026 Medicina 10.3390/medicina62091784; Gofeld 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e3181b494de; Narouze 2014 Curr Pain Headache Rep 10.1007/s11916-014-0424-5',
+    src: ['Gerçek kare: Dadali S ve ark. Medicina (Kaunas) 2026;62(9):1784, Şekil 2A (CC BY 4.0). Yazılar ve ok silindi, görüntü yatay çevrildi (lateral solda). İğne ve LA çizimi temsilîdir.', 'Real frame: Dadali S et al. Medicina (Kaunas) 2026;62(9):1784, Figure 2A (CC BY 4.0). Labels and arrow removed, image mirrored (lateral on the left). Needle and LA drawing are illustrative.']
   },
   fam: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
