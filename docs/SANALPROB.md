@@ -343,3 +343,19 @@ Sln grup 8'i onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 9 = subglut
 - **Önizleme paketi kuralı:** Yeni bir blok önizlemede olmayan bir model paketini (pkg veya ctx) kullanıyorsa, önizleme klasörüne `anat/<pkg>.json` ve `anat/<pkg>-bin.js` (bin dosyasının base64 hali) eklenir ve index.html'e script etiketi konur. Grup 9'da glt (kalça) ve aya (ayak bileği) eksikti; subgluteal siyatik ve ayak bileği bloğu "Model yüklenemedi" verdi (Sln: "Önizlemede yüklenmiyor"). Yayından önce bütün blokların paketleri ve kareleri önizleme klasöründe denetlenir.
 - **Ayak bileği düzeltmesi (Sln 25 Ara 2026: "Ayak bileği probu hareket etmiyor, usgde iğne damarlar içinden geçiyor onu düzelt"; sonra "İğneyi biraz geri çek sinire giriyor": uç sinirin dışında, arka kenarında durur):** Karedeki gerçek iğne damarların hemen yanından geçiyordu; kopyada (usg-ankle-sp.jpg) silindi, BlokNavi'nin kendi karesi (usg-ankle.jpg) değişmedi. Çizilen iğne arkadan, damarların derininden sinirin arka-derin kenarına gelir; damar lümenleri art daireleriyle dışlanır.
 - **Yana bakan derideki bloklarda başlangıç görünüşü:** Anatomik görünüşte kamera önden bakıyordu; deri yüzeyi yana (medial/lateral) bakan bloklarda deri kenardan görüldüğü için parmakla prob kaydırılamıyordu. Bu bloklarda kamera, hasta dik (anatomik pozisyon) dururken o yana döner (anatTh). Etkilenen bloklar: ayak bileği, genikülar, lomber pleksus, lateral TAP, QL2. Arka yüzdeki bloklar önden açılır; arka için "Ekranı döndür".
+
+## Grup 10: omuz, boyun ve önkol blokları (26 Ara 2026)
+Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = suprascapular (posterior), klavipektoral fasyal plan, aksiller sinir, stellat ganglion (C6), önkol ortası radial sinir. Kareler BlokNavi usg-gercek.js'teki doğrulanmış CC BY karelerdir. Önizlemeye boy (boyun) ve onk (önkol) paketleri eklendi.
+
+| Blok | Paket | Prob | İğne yönü | Hedef | Kaynaklar |
+|---|---|---|---|---|---|
+| ssn | ust (+omz) | supraspinöz fossa, spinaya paralel | medialden laterale | fossa tabanı, supraspinatus altı, sinir yanı | Chan 2011 (10.1097/AAP.0b013e3182204ec0); Saravanan 2022 (10.4103/sja.sja_782_21) |
+| cpb | ust | klavikula ortasında, kemiğe dik (sag) | kaudalden kraniyale | klavikulanın ön yüzü, PMaj ile kemik arası | Labandeyra 2024 (10.1136/rapm-2023-104785); Metinyurt 2021 (10.1016/j.jclinane.2021.110197) |
+| axn | omz (+ust) | omuz arkası, humerusa paralel (sag) | kraniyalden kaudale | dörtgen boşluk, sinirin kraniyal kenarı | Chong 2026 (10.1136/rapm-2026-107774); Saravanan 2022 |
+| sgb | boy (+isb) | C6, boyun önü, enine | lateralden mediale, karotisin arkasından | longus colli ön yüzü, prevertebral fasya altı | Gofeld 2009 (10.1097/AAP.0b013e3181b494de); Narouze 2014 (10.1007/s11916-014-0424-5) |
+| fam | onk (+kol) | önkol ortası radial taraf, enine | lateralden | yüzeyel radial sinir, brakioradialis altı | McCartney 2007 (10.1016/j.rapm.2007.02.011); Liebmann 2006 (10.1016/j.annemergmed.2006.04.014) |
+
+- **Aksiller sinir:** Karedeki iğne sinirin altından humerusa kadar iniyordu; çizimde uç sinirin kraniyal kenarında durur (BlokNavi ipucu: sinirin hemen kraniyalinde dur, arterin altına ilerleme). LA PSHA lümenine girmez.
+- **Stellat:** İJV ve karotis lümenleri art daireleriyle dışlanır; iğne karotisin arkasından geçer.
+- **Radial:** Radial arter lümeni dışlanır.
+- **3B:** Beş bloğun 3B LA'sı damar/kemik/kas dışında (t23 OK), iğne giriş yönleri doğru (nd.mjs). Önizleme yükleme testi (pv) beş blokta hatasız.

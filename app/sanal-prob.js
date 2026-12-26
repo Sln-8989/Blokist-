@@ -769,6 +769,97 @@ var BLOK = {
       [7800, 11000, ['3. LA siniri sarar; arter ve ven lümenine girmez.', '3. LA surrounds the nerve; it stays out of the artery and vein lumens.']]],
     refs: 'Redborg 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e3181a343a2; Benimeli-Fenollar 2025 Clin Pract 10.3390/clinpract15120227',
     src: ['Gerçek kare: Iborra Á ve ark. Front Neurol 2023;14:1135379, Şekil 1 (CC BY 4.0); görüntüdeki iğne damarların yanından geçtiği için silindi. İğne ve LA çizimi temsilîdir.', 'Real frame: Iborra Á et al. Front Neurol 2023;14:1135379, Figure 1 (CC BY 4.0); the needle in the image was removed because it ran next to the vessels. Needle and LA drawing are illustrative.']
+  },
+  ssn: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [-2.0,6.0,-1.0], fit: [0.6561,0.6561,0.2165] },
+    pkg: 'ust', ctx: ['omz'], name: ['Suprascapular sinir bloğu (posterior)', 'Suprascapular nerve block (posterior)'],
+    title: ['Sanal prob · Suprascapular sinir bloğu (sağ, supraspinöz fossa, posterior)', 'Virtual probe · Suprascapular nerve block (right, supraspinous fossa, posterior)'],
+    /* hasta oturur; prob skapula spinasının üstünde, spinaya paralel, supraspinöz fossada; trapez ve supraspinatusun altında fossa tabanı, suprascapular sinir (SSS) tabanda; iğne düzlem içi, uç supraspinatusun altında kemik tabanda sinirin yanında; LA kas ile kemik arasında fossa tabanı boyunca (Chan 2011; Saravanan 2022) */
+    up: [0, 0.5, -0.87], pn: [0, 0.87, 0.5], tgt: [-105, -57, 1323], tip3: [-103, -57, 1323], la3: { at: [-105, -57, 1323], r: [12, 8, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'n:ssn', anchors: [['trt', [390, 92]], ['scap', [120, 385]]],
+    names: { trt: ['Trapez', 'Trapezius'], ssp: ['Supraspinatus', 'Supraspinatus'], isp: ['İnfraspinatus', 'Infraspinatus'], scap: ['Skapula', 'Scapula'], clav: ['Klavikula', 'Clavicle'], hum: ['Humerus', 'Humerus'], ssa: ['SSA', 'SSA'], 'n:ssn': ['SSS', 'SSN'] },
+    img: 'usg-ssn.jpg', size: [665,504], box: [0,0,665,504], lab: [["m", 390, 92, "Trapez", "Trapezius"], ["m", 250, 255, "Supraspinatus", "Supraspinatus"], ["b", 120, 385, "Skapula", "Scapula"], ["n", 395, 402, "SSS", "SSN"], ["o", 45, 484, "Medial", "Medial"], ["o", 615, 484, "Lateral", "Lateral"]],
+    needle: [[0,120],[384,347]], tip: [390,350], la: { cx: 535, cy: 325, rx: 115, ry: 26, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne düzlem içi, trapez ve supraspinatusun içinden fossa tabanına.', 'The needle advances in plane, through trapezius and supraspinatus to the floor of the fossa.']],
+      [3000, 5200, ['1. Uç kemik tabanda, sinirin yanında durur.', '1. The tip stops on the bony floor, next to the nerve.']],
+      [5200, 7800, ['2. LA supraspinatusu kemikten kaldırır.', '2. LA lifts supraspinatus off the bone.']],
+      [7800, 11000, ['3. LA fossa tabanı boyunca siniri sarar; kasa ve kemiğe girmez.', '3. LA surrounds the nerve along the floor of the fossa; it stays out of muscle and bone.']]],
+    refs: 'Chan 2011 Reg Anesth Pain Med 10.1097/AAP.0b013e3182204ec0; Saravanan 2022 Saudi J Anaesth 10.4103/sja.sja_782_21',
+    src: ['Gerçek kare: Toubasi A ve ark. Cureus 2023;15(11):e49670, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Toubasi A et al. Cureus 2023;15(11):e49670, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  cpb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [0.0,0.0,-3.0], fit: [1.0000,1.0000,1.0000] },
+    sag: 1, pkg: 'ust', name: ['Klavipektoral fasyal plan bloğu', 'Clavipectoral fascial plane block'],
+    title: ['Sanal prob · Klavipektoral fasyal plan bloğu (sağ, klavikula ortası, sagital)', 'Virtual probe · Clavipectoral fascial plane block (right, mid-clavicle, sagittal)'],
+    /* hasta sırtüstü; prob klavikula ortasında, klavikulaya dik (sagital); klavikula ve akustik gölgesi, kaudalde pektoralis majör ve subklavius; iğne kaudalden kraniyale düzlem içi, uç klavikulanın ön yüzünde, pektoralis majör ile kemik arasında; LA klavikulanın ön-üst periostu ve yüzeyel kas planı boyunca (Labandeyra 2024; Metinyurt 2021) */
+    up: [0, 0, 1], pn: [1, 0, 0], tgt: [-75, -129, 1333], tip3: [-75, -129, 1331], la3: { at: [-75, -129, 1334], r: [10, 12, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'clav', anchors: [['pmj', [215, 92]], ['clav', [615, 150]]],
+    names: { clav: ['Klavikula', 'Clavicle'], pmj: ['PMaj', 'PMaj'], pmin: ['PMin', 'PMin'], scl: ['Subklavius', 'Subclavius'], r1: ['1. kaburga', '1st rib'], r2: ['2. kaburga', '2nd rib'], pleura: ['Plevra', 'Pleura'], scv: ['SKV', 'SCV'], sca: ['SKA', 'SCA'] },
+    img: 'usg-cpb.jpg', size: [704,407], box: [0,0,704,407], lab: [["m", 215, 92, "PMaj", "PMaj"], ["m", 165, 215, "Subklavius", "Subclavius"], ["b", 615, 150, "Klavikula", "Clavicle"], ["m", 175, 335, "İK", "IC"], ["o", 46, 18, "Kaudal", "Caudal"], ["o", 654, 18, "Kraniyal", "Cranial"]],
+    needle: [[0,103],[386,187]], tip: [392,189], la: { cx: 488, cy: 122, rx: 98, ry: 15, rot: -43 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, pektoralis majörün içinden.', 'The needle advances caudal to cranial in plane, through pectoralis major.']],
+      [3000, 5200, ['1. Uç klavikulanın ön yüzüne değer.', '1. The tip touches the front of the clavicle.']],
+      [5200, 7800, ['2. LA kası kemikten kaldırır.', '2. LA lifts the muscle off the bone.']],
+      [7800, 11000, ['3. LA klavikula boyunca yayılır; kemiğe, kasa ve plevraya girmez.', '3. LA spreads along the clavicle; it stays out of bone, muscle and pleura.']]],
+    refs: 'Labandeyra 2024 Reg Anesth Pain Med 10.1136/rapm-2023-104785; Metinyurt 2021 J Clin Anesth 10.1016/j.jclinane.2021.110197',
+    src: ['Gerçek kare: Kukreja P ve ark. Cureus 2020;12(7):e9072, Şekil 3 (CC BY 3.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Kukreja P et al. Cureus 2020;12(7):e9072, Figure 3 (CC BY 3.0). Needle and LA drawing are illustrative.']
+  },
+  axn: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [5.0,3.0,-2.0], fit: [0.5314,0.5314,0.2165] },
+    sag: 1, pkg: 'omz', ctx: ['ust'], name: ['Aksiller sinir bloğu', 'Axillary nerve block'],
+    title: ['Sanal prob · Aksiller sinir bloğu (sağ omuz arkası, dörtgen boşluk, uzunlamasına)', 'Virtual probe · Axillary nerve block (back of the right shoulder, quadrangular space, longitudinal)'],
+    /* hasta oturur ya da yan yatar; prob omuz arkasında humerusa paralel, deltoidin altında dörtgen boşlukta; aksiller sinir (AS) posterior sirkumfleks humeral arterin (PSHA) yanında, teres minörün üstünde, humerus boynuna yakın; iğne kraniyalden kaudale düzlem içi, uç sinirin yanında, arterden uzak; LA dörtgen boşluk boyunca (Chong 2026; Saravanan 2022) */
+    up: [0, 0, -1], pn: [1, 0, 0], tgt: [-162, -64, 1290.5], tip3: [-162, -64, 1292.5], la3: { at: [-162, -64, 1290.5], r: [10, 8, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 75, nerve: 'n:axn', anchors: [['dsp', [200, 130]], ['tmi', [330, 392]]],
+    names: { dsp: ['Deltoid', 'Deltoid'], dac: ['Deltoid', 'Deltoid'], tmi: ['TMin', 'TMin'], tma: ['TMaj', 'TMaj'], trl: ['Triseps', 'Triceps'], hum: ['Humerus', 'Humerus'], scap: ['Skapula', 'Scapula'], pch: ['PSHA', 'PCHA'], 'n:axn': ['AS', 'AN'] },
+    img: 'usg-axn.jpg', size: [674,504], box: [0,0,674,504], lab: [["m", 200, 130, "Deltoid", "Deltoid"], ["n", 418, 298, "AS", "AN"], ["v", 490, 315, "PSHA", "PCHA"], ["m", 330, 392, "TMin", "TMin"], ["b", 400, 482, "Humerus", "Humerus"], ["o", 46, 18, "Kraniyal", "Cranial"], ["o", 628, 18, "Kaudal", "Caudal"]],
+    /* karedeki iğne sinirin altından humerusa kadar iniyordu; çizimde uç sinirin kraniyal kenarında, arterden uzak durur; PSHA lümeni dışlanır */
+    needle: [[36,172],[380,297]], tip: [385,299], la: { cx: 395, cy: 299, rx: 75, ry: 26, rot: 9 }, art: [[490,315,18]],
+    ev: [[0, 3000, ['İğne kraniyalden kaudale düzlem içi, deltoidin içinden.', 'The needle advances cranial to caudal in plane, through deltoid.']],
+      [3000, 5200, ['1. Uç deltoidin altında, sinirin yanında durur.', '1. The tip stops beneath deltoid, next to the nerve.']],
+      [5200, 7800, ['2. LA dörtgen boşlukta siniri sarar.', '2. LA surrounds the nerve in the quadrangular space.']],
+      [7800, 11000, ['3. LA arter lümenine, kasa ve kemiğe girmez.', '3. LA stays out of the artery lumen, muscle and bone.']]],
+    refs: 'Chong 2026 Reg Anesth Pain Med 10.1136/rapm-2026-107774; Saravanan 2022 Saudi J Anaesth 10.4103/sja.sja_782_21',
+    src: ['Gerçek kare: Toubasi A ve ark. Cureus 2023;15(11):e49670, Şekil 2 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Toubasi A et al. Cureus 2023;15(11):e49670, Figure 2 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  sgb: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [-5.0,0.0,-1.0], fit: [0.7290,0.7290,0.2597] },
+    pkg: 'boy', ctx: ['isb'], name: ['Stellat ganglion bloğu (C6)', 'Stellate ganglion block (C6)'],
+    title: ['Sanal prob · Stellat ganglion bloğu (sağ, C6, enine)', 'Virtual probe · Stellate ganglion block (right, C6, transverse)'],
+    /* hasta sırtüstü, baş hafif karşıya dönük; prob C6 düzeyinde boynun önünde enine; SKM, iç juguler ven (İJV), karotis (KA), C6 ön tüberkülü ve longus colli (LCo); iğne lateralden mediale düzlem içi, karotisin arkasından; uç longus collinin ön yüzünde, prevertebral fasyanın altında; LA longus colli üzerinde, kasa ve damara girmez (Gofeld 2009; Narouze 2014) */
+    up: [-0.6, 0, 0.8], pn: [0, 1, 0], tgt: [-18, -95, 1393], tip3: [-20, -95, 1393], la3: { at: [-18, -95, 1393], r: [8, 12, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:sym', anchors: [['scm', [416, 136]], ['lcv', [476, 478]]],
+    names: { c5: ['C5', 'C5'], c6: ['C6', 'C6'], c7: ['C7', 'C7'], scm: ['SKM', 'SCM'], ijv: ['İJV', 'IJV'], cca: ['KA', 'CA'], ccu: ['KA', 'CA'], lcv: ['LCo', 'LCo'], lci: ['LCo', 'LCo'], lca: ['LCa', 'LCa'], asc: ['AS', 'AS'], msc: ['OS', 'MS'], va: ['VA', 'VA'], ita: ['İTA', 'ITA'], tra: ['Trakea', 'Trachea'], 'n:sym': ['SG hedefi', 'SG target'], 'n:sg': ['SG', 'SG'] },
+    img: 'usg-sgb.jpg', size: [746,594], box: [0,0,746,594], lab: [["m", 416, 136, "SKM", "SCM"], ["v", 437, 240, "İJV", "IJV"], ["v", 528, 304, "KA", "CA"], ["m", 127, 201, "AS", "AS"], ["m", 683, 311, "Tiroid", "Thyroid"], ["b", 239, 405, "ÖT", "AT"], ["m", 476, 478, "LCo", "LCo"], ["n", 487, 418, "SG hedefi", "SG target"], ["m", 716, 407, "Öz", "Es"], ["b", 590, 566, "C6 cismi", "C6 body"], ["o", 52, 20, "Lateral", "Lateral"], ["o", 692, 20, "Medial", "Medial"]],
+    needle: [[0,226],[464,412]], tip: [470,414], la: { cx: 478, cy: 415, rx: 92, ry: 18, rot: 4 }, /* İJV ve karotis lümenleri dışlanır */ art: [[437,240,34],[528,304,32]],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, karotisin arkasından.', 'The needle advances lateral to medial in plane, behind the carotid.']],
+      [3000, 5200, ['1. Uç longus collinin ön yüzünde, fasyanın altında.', '1. The tip lies on the front of longus colli, beneath the fascia.']],
+      [5200, 7800, ['2. LA longus colli üzerinde yayılır.', '2. LA spreads over longus colli.']],
+      [7800, 11000, ['3. LA kasa, damarlara ve tiroide girmez; kaudale yayılır.', '3. LA stays out of muscle, vessels and thyroid; it spreads caudally.']]],
+    refs: 'Gofeld 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e3181b494de; Narouze 2014 Curr Pain Headache Rep 10.1007/s11916-014-0424-5',
+    src: ['Gerçek kare: Pearson L ve ark. Cureus 2023;15(9):e45161, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Pearson L et al. Cureus 2023;15(9):e45161, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  fam: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [-2.0,-6.0,-4.0], fit: [0.3138,0.3138,0.2597] },
+    pkg: 'onk', ctx: ['kol'], name: ['Önkol ortası, radial sinir bloğu', 'Mid-forearm radial nerve block'],
+    title: ['Sanal prob · Radial sinir bloğu (sağ önkol ortası, enine)', 'Virtual probe · Radial nerve block (right mid-forearm, transverse)'],
+    /* hasta sırtüstü, kol yanda, avuç yukarıda; prob önkol ortasında radial tarafta enine; yüzeyel radial sinir brakioradialisin altında, radial arterin (RA) lateralinde; iğne lateralden düzlem içi; LA siniri sarar, artere girmez (McCartney 2007; Liebmann 2006) */
+    up: [-0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-265, -94, 900], tip3: [-267, -94, 900], la3: { at: [-265, -94, 900], r: [6, 10, 2.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:srn', anchors: [['rad', [290, 600]], ['ra', [667, 238]]],
+    names: { rad: ['Radius', 'Radius'], uln: ['Ulna', 'Ulna'], brr: ['BR', 'BR'], ecl: ['EKRL', 'ECRL'], ecb: ['EKRB', 'ECRB'], fcr: ['FKR', 'FCR'], fds: ['FDS', 'FDS'], fpl: ['FPL', 'FPL'], ra: ['RA', 'RA'], ua: ['UA', 'UA'], 'n:srn': ['Radial sinir', 'Radial nerve'], 'n:mn': ['Median s.', 'Median n.'] },
+    img: 'usg-fam.jpg', size: [733,703], box: [0,0,733,703], lab: [["n", 429, 338, "Radial sinir", "Radial nerve"], ["v", 667, 238, "RA", "RA"], ["b", 290, 600, "Radius", "Radius"], ["o", 52, 22, "Lateral", "Lateral"], ["o", 680, 22, "Medial", "Medial"]],
+    needle: [[0,217],[353,325]], tip: [359,327], la: { cx: 440, cy: 335, rx: 105, ry: 58, rot: 0 }, /* radial arter lümeni dışlanır */ art: [[667,238,18]],
+    ev: [[0, 3000, ['İğne lateralden düzlem içi, brakioradialisin altına.', 'The needle advances in plane from lateral, beneath brachioradialis.']],
+      [3000, 5200, ['1. Uç sinirin lateral kenarında durur.', '1. The tip stops at the lateral edge of the nerve.']],
+      [5200, 7800, ['2. LA siniri kaldırır.', '2. LA lifts the nerve.']],
+      [7800, 11000, ['3. LA siniri sarar; artere ve kasa girmez.', '3. LA surrounds the nerve; it stays out of the artery and muscle.']]],
+    refs: 'McCartney 2007 Reg Anesth Pain Med 10.1016/j.rapm.2007.02.011; Liebmann 2006 Ann Emerg Med 10.1016/j.annemergmed.2006.04.014',
+    src: ['Gerçek kare: Gawel RJ ve ark. POCUS J 2025;10(2), Şekil 2A (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Gawel RJ et al. POCUS J 2025;10(2), Figure 2A (CC BY 4.0). Needle and LA drawing are illustrative.']
   }
 };
 
