@@ -47,7 +47,7 @@ var BLOK = {
   isb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [2.0,0.0,-4.0], fit: [0.0928,0.9000,0.9000] },
-    pkg: 'isb', ctx: ['omz'], laThin: 0, name: ['İnterskalen blok', 'Interscalene block'],
+    pkg: 'isb', ctx: ['omz', 'boy', 'ust'], camR: 0.62, laThin: 0, name: ['İnterskalen blok', 'Interscalene block'],
     title: ['Sanal prob · İnterskalen blok (sağ, C6)', 'Virtual probe · Interscalene block (right, C6)'],
     up: [-0.857, 0, 0.514], pn: [0, 1, 0], tiltFix: 0, /* prob deriye dik, oblik aksiyel */ tgt: [-38, -84, 1388], tip3: [-40, -84, 1392], la3: { at: [-41, -84, 1390], r: [7, 13, 6] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:c6', anchors: [['n:c5', [453, 105]], ['n:c7', [470, 297]]],
@@ -63,8 +63,8 @@ var BLOK = {
   },
   ssna: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [-5.0,-3.0,4.0], fit: [1.0000,1.0000,0.8500] },
-    pkg: 'omz', ctx: ['isb'], name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
+    la3fix: { off: [0.0,3.0,1.0], fit: [1.0000,1.0000,0.3206] },
+    pkg: 'omz', ctx: ['isb', 'boy', 'ust'], camR: 0.62, name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
     title: ['Sanal prob · Ön supraskapular sinir bloğu (sağ)', 'Virtual probe · Anterior suprascapular nerve block (right)'],
     up: [-0.371, 0.928, 0], pn: [0, 0, 1], tgt: [-76, -76, 1345], tip3: [-77.5, -67.5, 1346], la3: { at: [-75, -69, 1344.5], r: [10, 4, 7] },
     hide: ["hum","dsp","dac","tmi","tma","trl","trs","pch","axa","n:axn","n:pc"],
@@ -77,7 +77,7 @@ var BLOK = {
   ccb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [-5.0,-6.0,4.0], fit: [0.5314,0.5314,0.0812] },
-    pkg: 'ust', ctx: ['isb', 'kol'], name: ['Kostoklaviküler blok', 'Costoclavicular block'],
+    pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['Kostoklaviküler blok', 'Costoclavicular block'],
     title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
     /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
     up: [0, 0, 1], pn: [0, 0.906, 0.423], tiltFix: 20, /* ışın kraniale */ tgt: [-92, -92, 1328], tip3: [-93, -82.5, 1328.5], la3: { at: [-92, -82, 1325.5], r: [11, 7, 8] },
@@ -91,7 +91,7 @@ var BLOK = {
   scb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [-10.0,0.0,-4.0], fit: [1.0000,0.4437,0.3771] },
-    pkg: 'ust', ctx: ['isb'], name: ['Supraklaviküler blok', 'Supraclavicular block'],
+    pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'boy'], camR: 0.62, name: ['Supraklaviküler blok', 'Supraclavicular block'],
     title: ['Sanal prob · Supraklaviküler blok (sağ, koronal oblik)', 'Virtual probe · Supraclavicular block (right, coronal oblique)'],
     up: [0, 0.6, 0.8], pn: [0, -0.8, 0.6], tgt: [-58, -94, 1348], tip3: [-60, -96.5, 1342.6], la3: { at: [-61, -92.5, 1349], r: [12, 10, 6.5] },
     hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","sub","trt","pmj","pmk","pmin","axv","ssa"],
@@ -110,8 +110,8 @@ var BLOK = {
   },
   icb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [-10.0,-6.0,4.0], fit: [0.7290,0.7290,0.0722] },
-    pkg: 'ust', ctx: ['isb', 'kol'], name: ['İnfraklaviküler blok', 'Infraclavicular block'],
+    la3fix: { off: [-5.0,-6.0,3.0], fit: [0.4437,0.7225,0.4437] },
+    pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['İnfraklaviküler blok', 'Infraclavicular block'],
     title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
     up: [0, 0, 1], upFixed: 1, skinAll: 1, pn: [0.874, 0.485, 0], tiltFix: 0, tgt: [-117, -93, 1320], tip3: [-117, -89, 1322], la3: { at: [-117, -89, 1320], r: [14, 9, 9] },
     hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","trt","sa","sm","ssa","sca","scv","n:mcn","n:mn","n:un","n:rn"],
@@ -139,7 +139,7 @@ var BLOK = {
     la3fix: { off: [2.0,0.0,4.0], fit: [0.2542,0.1561,0.0590] },
     /* blok pozisyonunda kol omuzdan ~83° abdüksiyonda (Sln 24 Ara 2026); açılış anatomik pozisyondadır, kol yanda (Sln 26 Ara 2026: "Anatomi düz anatomik pozisyonda başlayacaktı"). Blok pozisyonu düğmesi kolu açılmış modeli yükler; hedef, uç, LA ve prob yönleri kolla birlikte döner (abdClone) */
     abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], la3fix: { off: [2.0,0.0,4.0], fit: [0.2288,0.1653,0.0590] } },
-    pkg: 'ust', ctx: ['isb', 'kol'], name: ['Aksiller blok', 'Axillary block'],
+    pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
     hide: ["r1","r2","sa","sm","scl","pleura","trt","ssp","isp","ssa","sca","scv","pmj","pmk","pmin"],
@@ -775,7 +775,7 @@ var BLOK = {
   ssn: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [-2.0,6.0,-1.0], fit: [0.6561,0.6561,0.2165] },
-    pkg: 'ust', ctx: ['omz'], name: ['Suprascapular sinir bloğu (posterior)', 'Suprascapular nerve block (posterior)'],
+    pkg: 'ust', ctx: ['omz', 'isb', 'kol'], camR: 0.62, name: ['Suprascapular sinir bloğu (posterior)', 'Suprascapular nerve block (posterior)'],
     title: ['Sanal prob · Suprascapular sinir bloğu (sağ, supraspinöz fossa, posterior)', 'Virtual probe · Suprascapular nerve block (right, supraspinous fossa, posterior)'],
     /* hasta oturur; prob skapula spinasının üstünde, spinaya paralel, supraspinöz fossada; trapez ve supraspinatusun altında fossa tabanı, suprascapular sinir (SSS) tabanda; iğne düzlem içi, uç supraspinatusun altında kemik tabanda sinirin yanında; LA kas ile kemik arasında fossa tabanı boyunca (Chan 2011; Saravanan 2022) */
     up: [0, 0.5, -0.87], pn: [0, 0.87, 0.5], tgt: [-105, -57, 1323], tip3: [-103, -57, 1323], la3: { at: [-105, -57, 1323], r: [12, 8, 3] },
@@ -794,7 +794,7 @@ var BLOK = {
   cpb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [0.0,0.0,-3.0], fit: [1.0000,1.0000,1.0000] },
-    sag: 1, pkg: 'ust', name: ['Klavipektoral fasyal plan bloğu', 'Clavipectoral fascial plane block'],
+    sag: 1, pkg: 'ust', ctx: ['isb', 'omz', 'gog'], camR: 0.62, name: ['Klavipektoral fasyal plan bloğu', 'Clavipectoral fascial plane block'],
     title: ['Sanal prob · Klavipektoral fasyal plan bloğu (sağ, klavikula ortası, sagital)', 'Virtual probe · Clavipectoral fascial plane block (right, mid-clavicle, sagittal)'],
     /* hasta sırtüstü; prob klavikula ortasında, klavikulaya dik (sagital); klavikula ve akustik gölgesi, kaudalde pektoralis majör ve subklavius; iğne kaudalden kraniyale düzlem içi, uç klavikulanın ön yüzünde, pektoralis majör ile kemik arasında; LA klavikulanın ön-üst periostu ve yüzeyel kas planı boyunca (Labandeyra 2024; Metinyurt 2021) */
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-75, -129, 1333], tip3: [-75, -129, 1331], la3: { at: [-75, -129, 1334], r: [10, 12, 2.5] },
@@ -813,7 +813,7 @@ var BLOK = {
   axn: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [5.0,3.0,-2.0], fit: [0.5314,0.5314,0.2165] },
-    sag: 1, pkg: 'omz', ctx: ['ust'], name: ['Aksiller sinir bloğu', 'Axillary nerve block'],
+    sag: 1, pkg: 'omz', ctx: ['ust', 'isb', 'kol'], camR: 0.62, name: ['Aksiller sinir bloğu', 'Axillary nerve block'],
     title: ['Sanal prob · Aksiller sinir bloğu (sağ omuz arkası, dörtgen boşluk, uzunlamasına)', 'Virtual probe · Axillary nerve block (back of the right shoulder, quadrangular space, longitudinal)'],
     /* hasta oturur ya da yan yatar; prob omuz arkasında humerusa paralel, deltoidin altında dörtgen boşlukta; aksiller sinir (AS) posterior sirkumfleks humeral arterin (PSHA) yanında, teres minörün üstünde, humerus boynuna yakın; iğne kraniyalden kaudale düzlem içi, uç sinirin yanında, arterden uzak; LA dörtgen boşluk boyunca (Chong 2026; Saravanan 2022) */
     up: [0, 0, -1], pn: [1, 0, 0], tgt: [-162, -64, 1290.5], tip3: [-162, -64, 1292.5], la3: { at: [-162, -64, 1290.5], r: [10, 8, 3] },
@@ -850,7 +850,7 @@ var BLOK = {
   fam: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [-2.0,-6.0,-4.0], fit: [0.3138,0.3138,0.2597] },
-    pkg: 'onk', ctx: ['kol'], name: ['Önkol ortası, radial sinir bloğu', 'Mid-forearm radial nerve block'],
+    pkg: 'onk', ctx: ['kol', 'ust'], camR: 0.62, name: ['Önkol ortası, radial sinir bloğu', 'Mid-forearm radial nerve block'],
     title: ['Sanal prob · Radial sinir bloğu (sağ önkol ortası, enine)', 'Virtual probe · Radial nerve block (right mid-forearm, transverse)'],
     /* hasta sırtüstü, kol yanda, avuç yukarıda; prob önkol ortasında radial tarafta enine; yüzeyel radial sinir brakioradialisin altında, radial arterin (RA) lateralinde; iğne lateralden düzlem içi; LA siniri sarar, artere girmez (McCartney 2007; Liebmann 2006) */
     up: [-0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-265, -94, 900], tip3: [-267, -94, 900], la3: { at: [-265, -94, 900], r: [6, 10, 2.5] },
@@ -886,7 +886,7 @@ var BLOK = {
   uas: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [-2.0,6.0,-4.0], fit: [0.7290,0.7290,0.2165] },
-    pkg: 'kol', ctx: ['ust'], name: ['Kol ortası, radial sinir bloğu', 'Mid-humeral radial nerve block'],
+    pkg: 'kol', ctx: ['ust', 'onk', 'omz'], camR: 0.62, name: ['Kol ortası, radial sinir bloğu', 'Mid-humeral radial nerve block'],
     title: ['Sanal prob · Radial sinir bloğu (sağ kol ortası, posterolateral, enine)', 'Virtual probe · Radial nerve block (right mid-humerus, posterolateral, transverse)'],
     /* hasta sırtüstü ya da yan yatar, kol göğüs üstünde; prob kol ortasında posterolateral, humerusa dik (enine); triseps altında spiral olukta radial sinir, humerusun hemen üstünde, profunda brakii damarlarına yakın; iğne lateralden mediale düzlem içi; uç sinirin yanında, LA siniri sarar, kasa ve damara girmez (Foxall 2007; Balaban 2019) */
     up: [-0.5, 0, -0.87], pn: [0, 1, 0], tgt: [-213.5, -49.6, 1096], tip3: [-215.5, -49.6, 1096], la3: { at: [-211, -50, 1096], r: [7, 12, 3] },
@@ -1296,7 +1296,7 @@ function build(J, buf, img) {
   scene.updateMatrixWorld(true);
   var tgB = new THREE.Vector3(U.x, U.y, skinH(U.x, U.y) - 0.01), tW = tgB.clone().applyMatrix4(M.matrixWorld);
   /* ilk bakış önden (anatomik pozisyon), hafif yukarıdan; hedef ekranın ortasında */
-  S.orb = { th: anatTh(), ph: 1.35, r: 0.46, tg: tgB }; S.pos = 'anat';
+  S.orb = { th: anatTh(), ph: 1.35, r: S.B.camR || 0.46, tg: tgB }; S.pos = 'anat';
   S.tgW = tW;
 
   /* ultrason kanvası ve desenleri */
