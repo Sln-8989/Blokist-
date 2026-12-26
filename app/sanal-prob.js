@@ -880,6 +880,96 @@ var BLOK = {
       [7800, 11000, ['3. LA plan boyunca kaburgalar üzerinde yayılır; kasa ve plevraya girmez.', '3. LA spreads along the plane over the ribs; it stays out of muscle and pleura.']]],
     refs: 'Elsharkawy 2016 Anaesthesia 10.1111/anae.13498; Elsharkawy 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000824',
     src: ['Gerçek kare: Toda C ve ark. Ochsner J 2021;21(2):214–216, Şekil 2 (CC BY 4.0). Karedeki koyu cep gerçek LA birikimidir; iğne çizimi temsilîdir.', 'Real frame: Toda C et al. Ochsner J 2021;21(2):214–216, Figure 2 (CC BY 4.0). The dark pocket is the real LA deposit; the needle drawing is illustrative.']
+  },
+  uas: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [-2.0,6.0,-4.0], fit: [0.7290,0.7290,0.2165] },
+    pkg: 'kol', ctx: ['ust'], name: ['Kol ortası, radial sinir bloğu', 'Mid-humeral radial nerve block'],
+    title: ['Sanal prob · Radial sinir bloğu (sağ kol ortası, posterolateral, enine)', 'Virtual probe · Radial nerve block (right mid-humerus, posterolateral, transverse)'],
+    /* hasta sırtüstü ya da yan yatar, kol göğüs üstünde; prob kol ortasında posterolateral, humerusa dik (enine); triseps altında spiral olukta radial sinir, humerusun hemen üstünde, profunda brakii damarlarına yakın; iğne lateralden mediale düzlem içi; uç sinirin yanında, LA siniri sarar, kasa ve damara girmez (Foxall 2007; Balaban 2019) */
+    up: [-0.5, 0, -0.87], pn: [0, 1, 0], tgt: [-213.5, -49.6, 1096], tip3: [-215.5, -49.6, 1096], la3: { at: [-211, -50, 1096], r: [7, 12, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'n:rn', anchors: [['hum', [361, 470]], ['n:rn', [355, 350]]],
+    names: { hum: ['Humerus', 'Humerus'], trm: ['Triseps', 'Triceps'], trs: ['Triseps', 'Triceps'], trl: ['Triseps', 'Triceps'], brl: ['Brakialis', 'Brachialis'], brr: ['BR', 'BR'], bkl: ['Biseps', 'Biceps'], bks: ['Biseps', 'Biceps'], bra: ['BA', 'BA'], dba: ['PBA', 'PBA'], 'n:rn': ['Radial sinir', 'Radial nerve'], 'n:mn': ['Median s.', 'Median n.'], 'n:un': ['Ulnar s.', 'Ulnar n.'], 'n:mc': ['MK', 'MC'] },
+    img: 'usg-uas.jpg', size: [693,647], box: [0,0,693,647], lab: [["m", 319, 200, "Triseps", "Triceps"], ["n", 355, 350, "Radial sinir", "Radial nerve"], ["b", 361, 470, "Humerus", "Humerus"], ["o", 52, 22, "Medial", "Medial"], ["o", 346, 22, "Posterior", "Posterior"], ["o", 640, 22, "Lateral", "Lateral"], ["o", 346, 626, "Anterior", "Anterior"]],
+    needle: [[693,290],[446,329]], tip: [440,330], la: { cx: 405, cy: 331, rx: 62, ry: 20, rot: -4 }, art: [],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, trisepsin içinden.', 'The needle advances lateral to medial in plane, through triceps.']],
+      [3000, 5200, ['1. Uç sinirin yanında, humerusun üstünde durur.', '1. The tip stops next to the nerve, above the humerus.']],
+      [5200, 7800, ['2. LA siniri sarar.', '2. LA surrounds the nerve.']],
+      [7800, 11000, ['3. LA kasa ve damara girmez.', '3. LA stays out of muscle and vessels.']]],
+    refs: 'Foxall 2007 Reg Anesth Pain Med 10.1016/j.rapm.2007.02.006; Balaban 2019 Cureus 10.7759/cureus.3949',
+    src: ['Gerçek kare: Balaban O ve ark. Cureus 2019;11(1):e3949, Şekil 3 (CC BY 3.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Balaban O et al. Cureus 2019;11(1):e3949, Figure 3 (CC BY 3.0). Needle and LA drawing are illustrative.']
+  },
+  epidural: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [0.0,3.0,-1.0], fit: [0.2288,0.2288,0.4329] },
+    sag: 1, pkg: 'lom', cvx: 1, name: ['Lomber epidural', 'Lumbar epidural'],
+    title: ['Sanal prob · Lomber epidural (paramedian sagital oblik)', 'Virtual probe · Lumbar epidural (paramedian sagittal oblique)'],
+    /* hasta oturur ya da yan yatar, sırt kambur; prob orta hattın 1–2 cm lateralinde paramedian sagital, ışın mediale eğik; laminalar testere dişi, aralarında ligamentum flavum ve arka dura (posterior kompleks), derinde ön kompleks; iğne kaudalden kraniyale düzlem içi; uç ligamentum flavumu geçip epidural aralıkta; LA dura ile flavum arasında, kemiğe ve duraya girmez (Karmakar 2009; Grau 2001). 3B hedef L3–L4, gerçek kare L5–S1 aralığıdır. */
+    up: [-0.2, 0, -0.98], pn: [0.98, 0, -0.2], tgt: [-1.5, -61, 972], tip3: [-2, -60.5, 970], la3: { at: [-1.5, -61, 972], r: [5, 14, 1.5] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'lf', anchors: [['l5', [290, 302]], ['lf', [372, 312]]],
+    names: { l2: ['L2', 'L2'], l3: ['L3', 'L3'], l4: ['L4', 'L4'], l5: ['L5', 'L5'], sac: ['Sakrum', 'Sacrum'], dura: ['Dura', 'Dura'], lf: ['LF', 'LF'] },
+    img: 'usg-epidural.jpg', size: [704,488], box: [0,0,704,488], lab: [["b", 290, 302, "L5 laminası", "L5 lamina"], ["m", 372, 312, "LF", "LF"], ["m", 326, 347, "Arka dura", "Posterior dura"], ["m", 350, 410, "Ön kompleks", "Anterior complex"], ["b", 544, 268, "Sakrum", "Sacrum"], ["o", 52, 22, "Kraniyal", "Cephalad"], ["o", 652, 22, "Kaudal", "Caudal"]],
+    needle: [[508,18],[359,324]], tip: [356,330], la: { cx: 354, cy: 331, rx: 58, ry: 7, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, laminalar arasından.', 'The needle advances caudal to cranial in plane, between the laminae.']],
+      [3000, 5200, ['1. Uç ligamentum flavumu geçer, epidural aralıktadır.', '1. The tip passes ligamentum flavum into the epidural space.']],
+      [5200, 7800, ['2. LA arka durayı öne iter.', '2. LA pushes the posterior dura forward.']],
+      [7800, 11000, ['3. LA epidural aralıkta kalır; duraya ve kemiğe girmez.', '3. LA stays in the epidural space; it stays out of dura and bone.']]],
+    refs: 'Karmakar 2009 Br J Anaesth 10.1093/bja/aep079; Grau 2001 Reg Anesth Pain Med 10.1053/rapm.2001.19633',
+    src: ['Gerçek kare: Zhang J ve ark. Orphanet J Rare Dis 2021;16:274, Şekil 2A (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Zhang J et al. Orphanet J Rare Dis 2021;16:274, Figure 2A (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  spinal: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [0.0,0.0,0.0], fit: [0.2824,0.2824,0.2165] },
+    sag: 1, pkg: 'lom', cvx: 1, name: ['Spinal girişim', 'Spinal puncture'],
+    title: ['Sanal prob · Spinal girişim (paramedian sagital oblik)', 'Virtual probe · Spinal puncture (paramedian sagittal oblique)'],
+    /* hasta oturur ya da yan yatar, sırt kambur; prob orta hattın 1–2 cm lateralinde paramedian sagital, ışın mediale eğik; laminalar arasında posterior ve anterior kompleks; iğne kaudalden kraniyale düzlem içi; uç durayı geçip intratekal aralıkta; ilaç BOS içinde, kemiğe girmez (Chin 2011; Perlas 2016). */
+    up: [-0.2, 0, -0.98], pn: [0.98, 0, -0.2], tgt: [-1, -67.3, 973], tip3: [-1.5, -66.8, 971], la3: { at: [-1, -67.3, 973], r: [4, 12, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 75, nerve: 'dura', anchors: [['dura', [122, 405]], ['lf', [200, 395]]],
+    names: { l2: ['L2', 'L2'], l3: ['L3', 'L3'], l4: ['L4', 'L4'], l5: ['L5', 'L5'], sac: ['Sakrum', 'Sacrum'], dura: ['Dura', 'Dura'], lf: ['LF', 'LF'] },
+    img: 'usg-spinal.jpg', size: [703,570], box: [0,0,703,570], lab: [["m", 122, 405, "İntratekal aralık", "Intrathecal space"], ["o", 52, 22, "Kraniyal", "Cephalad"], ["o", 650, 22, "Kaudal", "Caudal"]],
+    needle: [[536,78],[194,420]], tip: [188,426], la: { cx: 168, cy: 428, rx: 44, ry: 13, rot: 0 }, art: [],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, laminalar arasından.', 'The needle advances caudal to cranial in plane, between the laminae.']],
+      [3000, 5200, ['1. Uç ligamentum flavumu ve durayı geçer.', '1. The tip passes ligamentum flavum and dura.']],
+      [5200, 7800, ['2. BOS gelir; ilaç intratekal aralığa verilir.', '2. CSF flows back; the drug is given into the intrathecal space.']],
+      [7800, 11000, ['3. İlaç BOS içinde kalır; kemiğe girmez.', '3. The drug stays in the CSF; it stays out of bone.']]],
+    refs: 'Chin 2011 Anesthesiology 10.1097/ALN.0b013e31821a8ad4; Perlas 2016 Reg Anesth Pain Med 10.1097/AAP.0000000000000184',
+    src: ['Gerçek kare: Zhang J ve ark. Orphanet J Rare Dis 2021;16:274, Şekil 2C (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Zhang J et al. Orphanet J Rare Dis 2021;16:274, Figure 2C (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  pasc: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [0.0,6.0,-1.0], fit: [0.4437,0.8500,0.4437] },
+    pkg: 'acb', name: ['Parasartoryal kompartman (PASC) bloğu', 'Para-sartorial compartments (PASC) block'],
+    title: ['Sanal prob · PASC bloğu (sağ uyluk, femoral üçgen ucu, enine)', 'Virtual probe · PASC block (right thigh, apex of the femoral triangle, transverse)'],
+    /* hasta sırtüstü, uyluk hafif dış rotasyonda; prob uyluğun ön-medialinde, femoral üçgenin ucunda enine; sartorius, altında femoral arter (FA), adduktor longus ve vastus medialis; iğne lateralden mediale düzlem içi; uç sartoriusun derininde, FA'nın lateralinde; LA sartoriusun altında ve üstünde yayılır, artere ve kasa girmez (Pascarella 2022; Atalay 2023) */
+    up: [0.3, 0, 0.95], pn: [0, 1, 0], tgt: [-53.5, -130, 645], tip3: [-55.5, -130, 645], la3: { at: [-58, -131, 645], r: [12, 14, 3] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:nvm', anchors: [['srt', [566, 330]], ['fa', [112, 464]]],
+    names: { fem: ['Femur', 'Femur'], srt: ['Sartorius', 'Sartorius'], vm: ['VM', 'VM'], vi: ['VI', 'VI'], vl: ['VL', 'VL'], rf: ['RF', 'RF'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], gsv: ['VSM', 'GSV'], 'n:sn': ['Safen s.', 'Saphenous n.'], 'n:nvm': ['VM siniri', 'Nerve to VM'], 'n:ifc': ['İFKS', 'IFCN'] },
+    img: 'usg-pasc.jpg', size: [718,612], box: [0,0,718,612], lab: [["m", 566, 330, "Sartorius", "Sartorius"], ["v", 112, 464, "FA", "FA"], ["m", 34, 552, "AL", "AL"], ["m", 582, 552, "VM", "VM"], ["n", 678, 233, "İFKS", "IFCN"], ["o", 48, 22, "Medial", "Medial"], ["o", 668, 22, "Lateral", "Lateral"]],
+    needle: [[712,168],[196,474]], tip: [190,479], la: { cx: 280, cy: 500, rx: 120, ry: 50, rot: 8 }, art: [[112,464,34]],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, sartoriusun altına.', 'The needle advances lateral to medial in plane, beneath sartorius.']],
+      [3000, 5200, ['1. Uç sartoriusun derininde, arterin lateralinde.', '1. The tip lies deep to sartorius, lateral to the artery.']],
+      [5200, 7800, ['2. LA sartoriusun altında ve üstünde yayılır.', '2. LA spreads beneath and above sartorius.']],
+      [7800, 11000, ['3. LA artere ve kasa girmez.', '3. LA stays out of the artery and muscle.']]],
+    refs: 'Pascarella 2022 Anaesth Rep 10.1002/anr3.12165; Atalay 2023 Minerva Anestesiol 10.23736/S0375-9393.22.16943-9',
+    src: ['Gerçek kare: Pascarella G ve ark. Anaesth Rep 2022;10:e12165, Şekil 1c (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Pascarella G et al. Anaesth Rep 2022;10:e12165, Figure 1c (CC BY 4.0). Needle and LA drawing are illustrative.']
+  },
+  shp: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
+    la3fix: { off: [2.0,0.0,-4.0], fit: [1.0000,1.0000,1.0000] },
+    pkg: 'pel', cvx: 1, name: ['Süperior hipogastrik pleksus bloğu', 'Superior hypogastric plexus block'],
+    title: ['Sanal prob · Süperior hipogastrik pleksus (anterior perkütan, enine)', 'Virtual probe · Superior hypogastric plexus (anterior percutaneous, transverse)'],
+    /* hasta sırtüstü; konveks prob göbeğin altında orta hatta enine; aort çatallanmasının altında iki iliak arter (İA), derinde L5 cismi ve promontoryum; iğne yandan düzlem içi, damarların arasından; uç L5 cisminin önünde, pleksus üzerinde; LA damarlara ve kemiğe girmez (Mishra 2008; Plancarte 1990). Gerçek kare perkütan yaklaşımdır. */
+    up: [0, 0, 1], pn: [0, 1, 0], tgt: [0, -98.5, 904], tip3: [-2, -98.5, 904], la3: { at: [0, -98.5, 904], r: [12, 10, 4] },
+    tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 130, nerve: 'n:shp', anchors: [['l5', [350, 594]], ['ria', [287, 452]]],
+    names: { l4: ['L4', 'L4'], l5: ['L5', 'L5'], sac: ['Sakrum', 'Sacrum'], dsk4: ['Disk', 'Disc'], dsk5: ['Disk', 'Disc'], aor: ['Aort', 'Aorta'], ria: ['İA', 'IA'], lia: ['İA', 'IA'], rea: ['DİA', 'EIA'], lea: ['DİA', 'EIA'], ivc: ['VKİ', 'IVC'], rcv: ['İV', 'IV'], lcv2: ['İV', 'IV'], rur: ['Üreter', 'Ureter'], lur: ['Üreter', 'Ureter'], 'n:shp': ['SHP', 'SHP'] },
+    img: 'usg-shp.jpg', size: [715,625], box: [0,0,715,625], lab: [["v", 287, 452, "İA", "IA"], ["v", 606, 516, "İA", "IA"], ["b", 350, 594, "L5", "L5"], ["m", 500, 120, "Karın duvarı", "Abdominal wall"], ["o", 357, 40, "Ön", "Anterior"]],
+    needle: [[712,190],[452,515]], tip: [447,521], la: { cx: 440, cy: 526, rx: 104, ry: 25, rot: 5 }, art: [[287,452,34],[606,516,34]],
+    ev: [[0, 3000, ['İğne yandan düzlem içi, iliak damarların arasından.', 'The needle advances in plane from the side, between the iliac vessels.']],
+      [3000, 5200, ['1. Uç L5 cisminin önünde durur.', '1. The tip stops in front of the L5 body.']],
+      [5200, 7800, ['2. LA pleksus üzerinde yayılır.', '2. LA spreads over the plexus.']],
+      [7800, 11000, ['3. LA damarlara ve kemiğe girmez.', '3. LA stays out of the vessels and bone.']]],
+    refs: 'Mishra 2008 Anaesth Intensive Care 10.1177/0310057X0803600518; Plancarte 1990 Anesthesiology 10.1097/00000542-199008000-00008',
+    src: ['Gerçek kare: Kalava A ve ark. Cureus 2023;15(4):e37709, Şekil 2 (CC BY 3.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Kalava A et al. Cureus 2023;15(4):e37709, Figure 2 (CC BY 3.0). Needle and LA drawing are illustrative.']
   }
 };
 

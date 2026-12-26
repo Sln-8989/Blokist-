@@ -374,3 +374,17 @@ Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = supras
 - Kare: Toda C ve ark. Ochsner J 2021, Şekil 2 (CC BY 4.0), mevcut usg-rib.jpg; koyu cep gerçek LA. İğne [[0,60],[146,216]], uç [150,220], LA {200,227,115,14,-3}.
 - Kaynaklar: Elsharkawy 2016 Anaesthesia 10.1111/anae.13498; Elsharkawy 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000824.
 - Önizleme: usg-rib.jpg eklendi; pvb paketi zaten vardı.
+
+### Grup 11 (26 Ara 2026): eksik 5 blok
+- Sln: "Kalan 5 blok nerede", "50 blok var". BlokNavi'deki 50 bloğun 5'i sanal probda yoktu: uas, epidural, spinal, pasc, shp. Kol açısından önce eklendi; kol açısı yine en sonda.
+
+| Blok | Paket | Prob ve iğne | Hedef / LA | Kaynaklar |
+|---|---|---|---|---|
+| uas (kol ortası radial) | kol (ctx ust) | posterolateral enine; iğne lateralden | tgt [-213.5,-49.6,1096], la3fix [-2,6,-4]/[.729,.729,.2165] | Foxall 2007 10.1016/j.rapm.2007.02.006; Balaban 2019 10.7759/cureus.3949 |
+| epidural | lom, sag, cvx | paramedian sagital oblik; iğne kaudalden | tgt [-1.5,-61,972] (flavum–dura arası), la3fix [0,3,-1]/[.2288,.2288,.4329] | Karmakar 2009 10.1093/bja/aep079; Grau 2001 10.1053/rapm.2001.19633 |
+| spinal | lom, sag, cvx | aynı; iğne kaudalden | tgt [-1,-67.3,973] (intratekal), la3fix [0,0,0]/[.2824,.2824,.2165] | Chin 2011 10.1097/ALN.0b013e31821a8ad4; Perlas 2016 10.1097/AAP.0000000000000184 |
+| pasc | acb | uyluk ön-medial enine; iğne lateralden | tgt [-53.5,-130,645] (sartorius derini), la3fix [0,6,-1]/[.4437,.85,.4437]; karede LA {280,500,120,50,8}, art FA [112,464,34] | Pascarella 2022 10.1002/anr3.12165; Atalay 2023 10.23736/S0375-9393.22.16943-9 |
+| shp | pel, cvx | orta hat enine; iğne yandan | tgt [0,-98.5,904] (L5 önü), la3fix [2,0,-4]/[1,1,1]; art İA [287,452,34], [606,516,34] | Mishra 2008 10.1177/0310057X0803600518; Plancarte 1990 10.1097/00000542-199008000-00008 |
+
+- Notlar: epidural 3B hedef L3–L4, gerçek kare L5–S1. Spinal ve epidural 3B LA'sı küçük görünür (modelde epidural ve intratekal aralık dar; dura kas gibi dışlanıyor). Pel paketinde karın ön duvarı yok; 3B görünüm intraoperatif yaklaşıma benzer, gerçek kare perkütan.
+- Önizleme: lom paketi (lom.json, lom-bin.js, script etiketi) ve 5 kare eklendi; usg-ipuclari.js 50 blok.
