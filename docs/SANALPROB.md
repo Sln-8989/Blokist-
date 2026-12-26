@@ -403,3 +403,21 @@ Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = supras
 - axb la3fix: anatomik pozisyonda off [2,0,4], fit [.2542,.1561,.059]; blok pozisyonunda `abd.la3fix` off [2,0,4], fit [.2288,.1653,.059]. Gerçek USG karesi değişmedi.
 - Denetim (26 Ara 2026): bütün bloklar `S.pos = 'anat'` ile açılır; bu kuralı bozan yalnız aksiller bloktu (kol açık başlıyordu), düzeltildi.
 - Kontrol: önden nokta bulutu görünümünde kol yatay (abdview.py); t24 50/50, t13 hata 0, önizleme snap %100.
+
+### Üst ekstremitede geniş anatomi (26 Ara 2026)
+- Sln: "İnterskalen ve üst ekstremite bloklarında anatomiyi daha geniş tut".
+- Komşu paketler genişletildi ve ilk kamera uzaklığı 0,46 m yerine 0,62 m (`camR`):
+
+| Blok | ana | ctx (yeni) |
+|---|---|---|
+| isb | isb | omz, boy, ust |
+| ssna | omz | isb, boy, ust |
+| ccb, icb, axb | ust | isb, kol, omz, gog |
+| scb | ust | isb, kol, omz, boy |
+| ssn | ust | omz, isb, kol |
+| cpb | ust | isb, omz, gog |
+| axn | omz | ust, isb, kol |
+| fam | onk | kol, ust |
+| uas | kol | ust, onk, omz |
+
+- Uzman pozları değişmedi (11 blokta önce/sonra aynı). Yeni komşu yapılar yüzünden iki blokta 3B LA yeniden hesaplandı: ssna la3fix [0,3,1]/[1,1,.3206], icb [-5,-6,3]/[.4437,.7225,.4437]. t24 50/50, önizleme 11 blokta snap %100.
