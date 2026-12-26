@@ -23,7 +23,7 @@ var GEN_EV = [
   [7800, 11000, ['3. LA hedefi geniş çevreler; damar lümenine girmez.', '3. LA surrounds the target widely; it does not enter a vessel lumen.']]
 ];
 /* sürüm etiketi: telefonda eski dosyanın önbellekten gelip gelmediği başlıktan görülür */
-var SVP_SURUM = '26.12 omuz';
+var SVP_SURUM = '27.12 tam kas';
 var BLOK = {
   fnb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
@@ -1115,7 +1115,9 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
 /* B.show3: gizli listedeki kemik ve kaslar 3B'de görünür ama kesite, LA engel hesabına ve deriye girmez; onaylı USG kareleri değişmez
    (Sln 26 Ara 2026: "Kol açısı korunmamış": interskalen, supraklaviküler, infraklaviküler ve kostoklavikülerde kol hiç çizilmiyordu) */
 var SHOW3 = { bone: 1, dm: 1, sm: 1 };
-var ABD_RIGID = { hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
+/* tam omuz ve kol kasları yalnız üst ekstremite bloklarında (Sln 26 Ara 2026: "Kaslar tam değil"): ust-ek'teki bütün kaslar 3B'de çizilir, aynı kasın paketlerdeki kırpılmış parçaları 3B'de gizlenir ama kesitte ve LA hesabında kalır */
+var TAM_BLK = { isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1 };
+var ABD_RIGID = { dcl: 1, tlh: 1, hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
 var ABD_FIX = { scap: 1, clav: 1, r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, asc: 1, msc: 1, scl: 1, trt: 1, ssp: 1, isp: 1, pmin: 1, ssa: 1, sca: 1, scv: 1, omo: 1, sc: 1 };
 function abdW(B, id, rawX) {
   if (ABD_RIGID[id]) return 1; if (ABD_FIX[id]) return 0;
@@ -1130,10 +1132,12 @@ var ABD_TH = { r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1
 var ABD_GIR = { clav: 'c', scap: 's', ssp: 's', isp: 's', sub: 's', tmi: 's', ssa: 's', 'n:ssn': 's' };
 function abdSm(a, b, x) { var t = (a - x) / (a - b); t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
 /* bir noktanın dönüşü: önce glenohumeral (humerus başı), sonra AC çevresinde skapula, sonra SC çevresinde klavikula ve kuşak; v ve P aynı yerel çerçevede */
-function abdXf(B, id, v, P, rawX) {
-  var A = B.abd, aw = abdW(B, id, rawX), cw, sw;
+/* rawZ (yalnız kaslar): gövdenin aşağısındaki yumuşak dokular (latissimusun ve serratusun bel kısmı, pektoralisin alt kenarı) yerinde kalır; kolun kendisi (göğüs duvarının lateralinde) bu sınırdan etkilenmez */
+function abdXf(B, id, v, P, rawX, rawZ) {
+  var A = B.abd, aw = abdW(B, id, rawX), cw, sw, soft = !ABD_RIGID[id] && !ABD_FIX[id] && !ABD_GIR[id] && !ABD_TH[id];
   if (ABD_TH[id]) { cw = 0; sw = 0; } else if (ABD_GIR[id] === 'c') { cw = 1; sw = 0; } else if (ABD_GIR[id] === 's') { cw = 1; sw = 1; }
   else { cw = abdSm(A.gc[0], A.gc[1], rawX); sw = abdSm(A.gs[0], A.gs[1], rawX); }
+  if (soft && rawZ != null) { var hz = Math.max(abdSm(1170, 1260, rawZ), abdSm(-160, -190, rawX)); aw *= hz; cw *= hz; sw *= hz; }
   cw = Math.max(cw, aw); sw = Math.max(sw, aw);
   if (aw > 0) abdRot(v, P.hh, P.gh * aw);
   if (sw > 0) abdRot(v, P.ac, P.as * sw);
@@ -1175,6 +1179,8 @@ function prep(J, buf, B) {
   /* ek parçalar (atlas birleştirme) ayıklanmadan eklenir: araç onları başka paketlerde olan kısımlardan zaten kırptı */
   var EK = (S && S.ek || []).filter(Boolean).map(function (e, j) { return { J: e[0], buf: e[1], ctx: j > 0, ek: true }; });
   S.nm = {}; S.info = {}; S.cat = {};
+  var TAM = {}, tamOn = TAM_BLK[B.key || (S && S.key)];
+  if (tamOn) EK.forEach(function (P) { ((P.J.x && P.J.x.tam) || []).forEach(function (id) { TAM[id] = 1; }); });
   [{ J: J, buf: buf, ctx: false }].concat((S && S.ctx || []).map(function (c) { return { J: c[0], buf: c[1], ctx: true }; }), EK).forEach(function (P) {
     var JJ = P.J, o = mm(JJ.c, J.c);
     if (P.ek && JJ.x && JJ.x.info) Object.keys(JJ.x.info).forEach(function (k) { if (!S.info[k]) S.info[k] = JJ.x.info[k]; });
@@ -1182,6 +1188,7 @@ function prep(J, buf, B) {
     /* gog paketinde 'sa' serratus anteriordur, öteki paketlerde anterior skalen: göğüs dışı bloklarda serratus ayrı kimlik alır, skalenle karışıp kırpılmaz */
     JJ.parts.forEach(function (p) { if (p.n && /Serratus anterior/.test(p.n[1]) && !P.ek && (p.id === 'sa' || p.id === 'sra')) p.id = B.pkg === 'gog' ? 'sa' : 'sra'; }); /* paketler önbellekte: her açılışta yeniden belirlenir */
     var NS3 = !!(P.ek && JJ.x && JJ.x.ns3);
+    if (P.ek && JJ.x && JJ.x.tam && !tamOn) return; /* üst ekstremite dışı bloklar tam kas ekini almaz */
     JJ.parts.forEach(function (p) {
       var cid = ALIAS[p.id] || p.id, dup = !P.ek && !!seen[cid];
       if (p.n && !S.nm[p.id]) S.nm[p.id] = p.n;
@@ -1190,7 +1197,7 @@ function prep(J, buf, B) {
       var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
       for (var k = 0; k < p.vc; k++) {
         v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
-        if (ABD) abdXf(B, p.id, v, ABD, v.x * 1000 + J.c[0]);
+        if (ABD) abdXf(B, p.id, v, ABD, v.x * 1000 + J.c[0], P.ek && (p.g === 'dm' || p.g === 'sm') ? v.y * 1000 + J.c[2] : null); /* yükseklik sınırı yalnız tam kas ekinde: deri ve kesit önceki gibi */
         loc[k * 3] = v.x; loc[k * 3 + 1] = v.y; loc[k * 3 + 2] = v.z;
       }
       var idx = p.i32 ? new Uint32Array(P.buf, p.io, p.ic) : new Uint16Array(P.buf, p.io, p.ic), n = p.vc;
@@ -1207,7 +1214,7 @@ function prep(J, buf, B) {
       }
       var pos = new Float32Array(n * 3);
       for (k = 0; k < n; k++) { v.set(loc[k * 3], loc[k * 3 + 1], loc[k * 3 + 2]); pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z); }
-      (hideHas(p.id) && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 || NS3 || p.id === 'sra' ? 1 : 0 }); /* serratus önceden skalenle karışıp kırpılıyordu: şimdi 3B'de bütün, kesite girmez */
+      (hideHas(p.id) && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 || NS3 || p.id === 'sra' ? 1 : 0, h3: !P.ek && TAM[p.id] ? 1 : 0 }); /* serratus önceden skalenle karışıp kırpılıyordu: şimdi 3B'de bütün, kesite girmez */
     });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
@@ -1356,7 +1363,7 @@ function build(J, buf, img) {
     var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips, clipIntersection: true })
       : p.kind === 'fas' ? new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.5, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true })
       : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
-    var me = new THREE.Mesh(g, mat); me.userData.part = p; p.mesh = me; p.e0 = mat.emissive.getHex(); p.o0 = mat.opacity; M.add(me);
+    var me = new THREE.Mesh(g, mat); me.visible = !p.h3; me.userData.part = p; p.mesh = me; p.e0 = mat.emissive.getHex(); p.o0 = mat.opacity; M.add(me);
   });
 
   buildSkin(M, clips);
@@ -1995,7 +2002,7 @@ function dsApply() {
   var D = S.ds; if (!D) return;
   S.parts.forEach(function (p) {
     if (!p.mesh) return; var m = p.mesh.material, sel = D.sel === p.id;
-    p.mesh.visible = D.iso ? sel : (D.cat[p.cat] !== false && !D.hid[p.id]);
+    p.mesh.visible = !p.h3 && (D.iso ? sel : (D.cat[p.cat] !== false && !D.hid[p.id]));
     m.emissive.setHex(sel ? 0x6a4a10 : p.e0); m.opacity = sel ? 1 : p.o0; m.transparent = !sel && p.o0 < 1; m.needsUpdate = true;
   });
   if (S.skin) S.skin.visible = !D.iso && D.cat.skin !== false;

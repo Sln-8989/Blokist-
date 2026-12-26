@@ -85,7 +85,7 @@ function cluster(m, cell) {
   for (let t = 0; t < m.i.length; t += 3) { const a = rep[m.i[t]], b = rep[m.i[t + 1]], c = rep[m.i[t + 2]]; if (a === b || b === c || a === c) continue; const k = [a, b, c].sort((x, y) => x - y).join(); if (seen.has(k)) continue; seen.add(k); i.push(a, b, c); }
   return compact({ v, i });
 }
-function simplify(m, tgt) { if (m.i.length / 3 <= tgt) return m; let lo = 0.2, hi = 12, best = m; for (let it = 0; it < 14; it++) { const c = (lo + hi) / 2, r = cluster(m, c); if (r.i.length / 3 > tgt) lo = c; else { hi = c; best = r; } } return best; }
+function simplify(m, tgt) { if (m.i.length / 3 <= tgt) return m; let lo = 0.2, hi = 40, best = m; for (let it = 0; it < 14; it++) { const c = (lo + hi) / 2, r = cluster(m, c); if (r.i.length / 3 > tgt) lo = c; else { hi = c; best = r; } } return best; }
 
 /* ---------- benzerlik ICP (BP3D 4.0 → ana paket) ---------- */
 function ap(T, x, y, z) { const { s, R, t } = T; return [s * (R[0][0] * x + R[0][1] * y + R[0][2] * z) + t[0], s * (R[1][0] * x + R[1][1] * y + R[1][2] * z) + t[1], s * (R[2][0] * x + R[2][1] * y + R[2][2] * z) + t[2]]; }
@@ -165,11 +165,22 @@ const SHD = [
 ];
 /* üst ekstremite bloklarında birlikte yüklenen paketler: omuz ekleri yalnız bunlardaki aynı yapıya göre kırpılır (esp/pvb'deki rhomboid burada yüklenmez) */
 const UPK = ['ust', 'omz', 'isb', 'kol', 'gog', 'boy', 'onk'];
+/* tam omuz ve kol kasları (Sln 26 Ara 2026: "Kaslar tam değil"): paket kutularında yarım kalan kaslar yerine BP3D 4.0'ın bütün kası; 3B'de bunlar çizilir, paketlerin kırpılmış parçaları yalnız kesitte kalır (x.tam). */
+const TAM = SHD.map(a => a.slice(0, 6)).concat([
+  ['bks', 'FMA37684', 'sm', 700, ['Biseps brakii (kısa baş)', 'Biceps brachii (short head)'], 'ARM.bic'],
+  ['bkl', 'FMA37686', 'sm', 700, ['Biseps brakii (uzun baş)', 'Biceps brachii (long head)'], 'ARM.bic'],
+  ['trl', 'FMA37699', 'sm', 800, ['Triseps brakii (uzun baş)', 'Triceps brachii (long head)'], 'ARM.tri'],
+  ['trm', 'FMA37695', 'dm', 700, ['Triseps brakii (medial baş)', 'Triceps brachii (medial head)'], 'ARM.tri'],
+  ['tlh', 'FMA37697', 'sm', 800, ['Triseps brakii (lateral baş)', 'Triceps brachii (lateral head)'], 'ARM.tri'],
+  ['brl', 'FMA37668', 'dm', 700, ['Brakialis', 'Brachialis'], 'ARM.brl']
+]);
+/* aynı kasın paketlerde başka kimlikle duran kırpılmış parçaları da 3B'de gizlenir (omz 'trs' medial, kol 'trs' lateral triseps başıdır; göğüs paketinde pektoraller ve serratus) */
+const TAM_HIDE = ['trs', 'pmi', 'pmc', 'pms', 'pma', 'sra', 'sa_serr'];
 const SHDREG = [['scap', 'FMA13395'], ['hum', 'FMA23130'], ['r1', 'FMA7857']];
 const REG = {
-  ust: { reg: SHDREG, add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {} },
-  omz: { reg: SHDREG, add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {}, init: 'ust' },
-  isb: { reg: [['scap', 'FMA13395'], ['r1', 'FMA7857'], ['clav', 'FMA13322']], add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {}, init: 'ust' },
+  ust: { reg: SHDREG, add: TAM, tam: 1, ns3: 1, info: {} },
+  omz: { reg: SHDREG, add: [], info: {}, init: 'ust' },
+  isb: { reg: [['scap', 'FMA13395'], ['r1', 'FMA7857'], ['clav', 'FMA13322']], add: [], info: {}, init: 'ust' },
   kol: { reg: [['hum', 'FMA23130']], add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {}, init: 'ust', useInit: 1 },
   acb: {
     reg: [['fem', 'FMA24474'], ['srt', 'FMA22354'], ['vm', 'FMA38932'], ['vl', 'FMA38930'], ['rf', 'FMA38928'], ['al', 'FMA22456'], ['am', 'FMA22459'], ['gr', 'FMA43883']], init: 'ing',
@@ -243,10 +254,10 @@ for (const name of ORDER) {
   const M = {}; for (const id in P) M[id] = { v: P[id].v, i: P[id].i };
   const meshes = [], inf = {};
   for (const [id, f, g, tgt, n, ak] of R.add) {
-    if (P[id]) { if (R.skipBase) continue; throw new Error('ana pakette zaten var: ' + id); }
+    if (P[id] && !R.tam) { if (R.skipBase) continue; throw new Error('ana pakette zaten var: ' + id); }
     const bl = blockers(name, id);
-    const full = crop(xf(readStl(f), T), inBox); M[id] = full; /* şematik yollar için bütün ağ */
-    let m = crop(full, (x, y, z) => inBox0(x, y, z) && !bl.some(b => inside(b, x, y, z)));
+    const full = R.tam ? xf(readStl(f), T) : crop(xf(readStl(f), T), inBox); M[id] = full; /* şematik yollar için bütün ağ */
+    let m = R.tam ? full : crop(full, (x, y, z) => inBox0(x, y, z) && !bl.some(b => inside(b, x, y, z)));
     if (!m.i.length) { console.log('  ', id, 'başka paketlerde var, atlandı'); continue; }
     m = simplify(m, tgt); const c = cap(m); m = { v: c.v, i: c.i };
     meshes.push({ id, g, n, m }); inf[id] = ak ? info(ak) : { n };
@@ -273,7 +284,7 @@ for (const name of ORDER) {
   const L = { muscle: null, bone_cartilage_or_disc: 'bone', ligament_fascia_or_sheath: 'bag', organ_or_membrane: 'org', artery: 'art', vein: 'ven', nerve: 'nv' };
   for (const q of J.parts.concat(meshes.map(o => ({ id: o.id, g: o.g, n: o.n })))) { if (q.g === 'blk') continue; const k = KAT[q.n[1]], c = k ? L[k.jev || k.code] : null; cat[q.id] = c || (q.g === 'fas' ? 'bag' : q.g === 'ves' ? (/\bvein\b|vena/i.test(q.n[1]) ? 'ven' : 'art') : q.g); }
   const r4 = p => p.map(v => +v.toFixed(4));
-  const x = { ns3: R.ns3 ? 1 : undefined, cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
+  const x = { ns3: R.ns3 ? 1 : undefined, tam: R.tam ? meshes.map(o => o.id).concat(TAM_HIDE) : undefined, cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
   fs.writeFileSync(path.join(ANAT, name + '-ek.bin'), chunks.length ? Buffer.concat(chunks) : Buffer.alloc(0));
   fs.writeFileSync(path.join(ANAT, name + '-ek.json'), JSON.stringify({ v: 1, c: J.c, lo, span, parts, x, reg: { err: +err.toFixed(2) },
     lic: 'BodyParts3D © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 JP; BlokNavi tarafından sadeleştirildi. Bilgi metinleri BlokNavi 3B atlası.' }));
