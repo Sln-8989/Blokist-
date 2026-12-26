@@ -1652,13 +1652,18 @@ function drawUS(now) {
   /* etiketler (model kesiti) */
   if (S.labels && alpha < 0.6) {
     g.save(); g.globalAlpha = 1 - alpha / 0.6; g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'center';
-    var done = {};
+    var done = {}, bxs = [];
     sec.forEach(function (o) {
       var nm = (S.B.names && S.B.names[o.id]) || NAMES[o.id] || (S.nmEk && S.nmEk[o.id]); if (!nm) return; var t = w(nm[0], nm[1]); if (done[t]) return; done[t] = 1;
       var c = P(o.c); c = [c[0] * tr.s + tr.tx, c[1] * tr.s + tr.ty];
       if (c[0] < cx0 - half + 10 || c[0] > cx0 + half - 10 || c[1] < 14 || c[1] > Hh - 8) return;
       var col = o.kind === 'art' ? '#ff6b6b' : o.kind === 'ven' ? '#7fa8ff' : o.kind === 'nv' ? '#F2C94C' : '#e9e1cf';
-      lbl(g, t, c[0], c[1] - (o.kind === 'nv' ? 14 : 0), col);
+      /* çakışma önleme (Sln 26 Ara 2026: "Yazılar çakışıyor"): kutu doluysa etiket 24 px aşağı/yukarı kayar, yer yoksa yazılmaz */
+      var wd = g.measureText(t).width + 14, y0 = c[1] - (o.kind === 'nv' ? 14 : 0), pos = null;
+      for (var k = 0; k < 9 && !pos; k++) { var yy = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24; if (yy < 12 || yy > Hh - 12) continue;
+        if (!bxs.some(function (q) { return Math.abs(q[0] - c[0]) < (q[2] + wd) / 2 + 3 && Math.abs(q[1] - yy) < 25; })) pos = yy; }
+      if (pos == null) return; bxs.push([c[0], pos, wd]);
+      lbl(g, t, c[0], pos, col);
     });
     g.restore();
   }
@@ -2006,9 +2011,29 @@ function dsLabels() {
     v.copy(anchor(p.mesh)).applyMatrix4(p.mesh.matrixWorld).project(S.cam);
     if (v.z > 1 || v.z < -1) return;
     var x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) return;
-    out.push('<span class="' + (p.id === D.sel ? 'sel' : '') + '" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">' + dsName(p.id).replace(/[&<>]/g, '') + '</span>');
+    out.push({ x: x, y: y, t: dsName(p.id).split(' (')[0].replace(/[&<>]/g, ''), sel: p.id === D.sel, pr: p.id === D.sel ? 0 : p.id === 'fas:hedef' ? 1 : 2 });
   });
-  box.innerHTML = out.join('');
+  box.innerHTML = dsLay(out, W, H);
+}
+/* etiketler üst üste binmez (Sln 26 Ara 2026: "Yazılar çakışıyor"): her etiket önce yapının hemen üstüne, çakışırsa sırayla aşağı ve yukarı kaydırılır; kayan etiket ince bir çizgiyle yapısındaki noktaya bağlanır.
+   3B'de adın parantezsiz kısa biçimi yazılır, tam ad listede ve bilgi kartındadır */
+function dsLay(L, W, H) {
+  var placed = [], lines = '', html = '', LH = 22, G = 4;
+  L.sort(function (a, b) { return a.pr - b.pr || a.y - b.y; });
+  L.forEach(function (o) {
+    var w0 = Math.min(W - 8, o.t.length * 7 + 20), x0 = Math.max(4, Math.min(W - w0 - 4, o.x - w0 / 2)), y0 = o.y - LH - 8, best = null;
+    for (var k = 0; k < 13 && !best; k++) {
+      var dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (LH + G), y1 = Math.max(2, Math.min(H - LH - 2, y0 + dy));
+      if (!placed.some(function (b) { return x0 < b[0] + b[2] + G && x0 + w0 + G > b[0] && y1 < b[1] + LH + G && y1 + LH + G > b[1]; })) best = [x0, y1, w0];
+    }
+    if (!best) return; /* yer yoksa yazılmaz (ad listede ve kartta durur) */
+    placed.push(best);
+    var cx = best[0] + best[2] / 2, cy = best[1] + LH;
+    if (Math.abs(cx - o.x) > 6 || Math.abs(cy + 8 - o.y) > 6) lines += '<line x1="' + o.x.toFixed(0) + '" y1="' + o.y.toFixed(0) + '" x2="' + cx.toFixed(0) + '" y2="' + (best[1] < o.y ? cy : best[1]).toFixed(0) + '"/>';
+    lines += '<circle cx="' + o.x.toFixed(0) + '" cy="' + o.y.toFixed(0) + '" r="2.5"/>';
+    html += '<span class="' + (o.sel ? 'sel' : '') + '" style="left:' + best[0].toFixed(0) + 'px;top:' + best[1].toFixed(0) + 'px;max-width:' + best[2].toFixed(0) + 'px">' + o.t + '</span>';
+  });
+  return '<svg width="' + W + '" height="' + H + '">' + lines + '</svg>' + html;
 }
 /* hedef fasyal düzlem (şematik): uzman pozunda LA merkezinden, probun uzun ekseni (L) ve kalınlık ekseni (E) boyunca ince yaprak */
 function dsPlane() {
@@ -2335,7 +2360,7 @@ var CSS =
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp.ds-on .svp-us,.svp.ds-on .svp-k,.svp.ds-on .svp-pad,.svp.ds-on .svp-flip,.svp.ds-on .svp-help,.svp.ds-on .svp-b>button:not(.b-dis):not(.b-lab):not(.b-pos){display:none}.svp.ds-on .svp-ds{flex:0 0 320px}' +
-  '.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l span{position:absolute;transform:translate(-50%,-120%);background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
+  '.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l svg{position:absolute;left:0;top:0}.svp-3l line{stroke:#cfc6a8;stroke-width:1}.svp-3l circle{fill:#F2C94C}.svp-3l span{position:absolute;box-sizing:border-box;height:22px;line-height:16px;overflow:hidden;text-overflow:ellipsis;background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
   '.svp-ds{flex:0 0 280px;min-width:0;max-height:100%;overflow-y:auto;background:#101d22;border:1px solid #23383f;border-radius:10px;padding:8px 10px;font-size:14px}.svp-ds[hidden]{display:none}' +
   '.ds-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ds-h b{flex:1}.ds-h button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;cursor:pointer}.ds-x{font-size:20px;width:40px;padding:0!important}' +
   '.ds-peel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}.ds-peel input{flex:1;min-width:120px;accent-color:#0B6E7F}.ds-peel output{width:100%;color:#9AADB4;font-size:13px}' +
