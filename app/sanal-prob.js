@@ -65,6 +65,7 @@ var BLOK = {
   ssna: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [0.0,3.0,1.0], fit: [1.0000,1.0000,0.3206] },
+    show3: 1, /* gizli kemik ve kaslar (omuz kasları, kaburgalar) 3B'de görünür, kesite girmez */
     pkg: 'omz', ctx: ['isb', 'boy', 'ust'], camR: 0.62, name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
     title: ['Sanal prob · Ön supraskapular sinir bloğu (sağ)', 'Virtual probe · Anterior suprascapular nerve block (right)'],
     up: [-0.371, 0.928, 0], pn: [0, 0, 1], tgt: [-76, -76, 1345], tip3: [-77.5, -67.5, 1346], la3: { at: [-75, -69, 1344.5], r: [10, 4, 7] },
@@ -79,8 +80,8 @@ var BLOK = {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [-5.0,-6.0,4.0], fit: [0.5314,0.5314,0.0812] },
     show3: 1, /* kol kemik ve kasları 3B'de görünür (kesite girmez) */
-    /* blok pozisyonunda kol 83° abdüksiyonda (sitedeki 3B anlatım: "Hasta sırtüstü, kol 90° abdüksiyonda"); hedef kolun dışında kaldığı için kesit, uzman pozu ve LA yerinde kalır; kolla dönemeyen sinir ve damar uçları (cut) aksillada biter */
-    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], cut: 1, tw: 0, la3fix: { off: [-5.0,-6.0,4.0], fit: [0.5314,0.5314,0.0812] } },
+    /* blok pozisyonunda kol 83° abdüksiyonda (sitedeki 3B anlatım: "Hasta sırtüstü, kol 90° abdüksiyonda"); omuz kuşağı da yükselir (omuz ritmi); hedef, prob ve LA hedefteki dokuyla birlikte döner; kolla dönemeyen sinir ve damar uçları (cut) aksillada biter */
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], cut: 1, gir: [12, 25], gc: [-30, -100], gs: [-100, -150], la3fix: { off: [-5.0,-6.0,4.0], fit: [0.5314,0.5314,0.0812] } },
     pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['Kostoklaviküler blok', 'Costoclavicular block'],
     title: ['Sanal prob · Kostoklaviküler blok (sağ)', 'Virtual probe · Costoclavicular block (right)'],
     /* prob klavikulaya paralel, ışın kraniale (~25°) yönelir: düzlem klavikula doğrultusunu içerir */
@@ -117,8 +118,8 @@ var BLOK = {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [-5.0,-6.0,3.0], fit: [0.4437,0.7225,0.4437] },
     show3: 1, /* kol kemik ve kasları 3B'de görünür (kesite girmez) */
-    /* blok pozisyonunda kol 83° abdüksiyonda (sitedeki 3B anlatım: "Hasta sırtüstü, kol 90° abdüksiyonda"); hedef kolun dışında kaldığı için kesit, uzman pozu ve LA yerinde kalır; kolla dönemeyen sinir ve damar uçları (cut) aksillada biter */
-    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], cut: 1, tw: 0, la3fix: { off: [-5.0,-6.0,3.0], fit: [0.4437,0.7225,0.4437] } },
+    /* blok pozisyonunda kol 83° abdüksiyonda (sitedeki 3B anlatım: "Hasta sırtüstü, kol 90° abdüksiyonda"); omuz kuşağı da yükselir (omuz ritmi); hedef, prob ve LA hedefteki dokuyla birlikte döner; kolla dönemeyen sinir ve damar uçları (cut) aksillada biter */
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], cut: 1, gir: [12, 25], gc: [-30, -100], gs: [-100, -150], la3fix: { off: [-5.0,-6.0,3.0], fit: [0.4437,0.7225,0.4437] } },
     pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['İnfraklaviküler blok', 'Infraclavicular block'],
     title: ['Sanal prob · İnfraklaviküler blok (sağ, parasagital)', 'Virtual probe · Infraclavicular block (right, parasagittal)'],
     up: [0, 0, 1], upFixed: 1, skinAll: 1, pn: [0.874, 0.485, 0], tiltFix: 0, tgt: [-117, -93, 1320], tip3: [-117, -89, 1322], la3: { at: [-117, -89, 1320], r: [14, 9, 9] },
@@ -146,7 +147,8 @@ var BLOK = {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [2.0,0.0,4.0], fit: [0.2542,0.1561,0.0590] },
     /* blok pozisyonunda kol omuzdan ~83° abdüksiyonda (Sln 24 Ara 2026); açılış anatomik pozisyondadır, kol yanda (Sln 26 Ara 2026: "Anatomi düz anatomik pozisyonda başlayacaktı"). Blok pozisyonu düğmesi kolu açılmış modeli yükler; hedef, uç, LA ve prob yönleri kolla birlikte döner (abdClone) */
-    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], la3fix: { off: [2.0,0.0,4.0], fit: [0.2288,0.1653,0.0590] } },
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], gir: [12, 25], gc: [-30, -100], gs: [-100, -150], la3fix: { off: [5.0,3.0,2.0], fit: [0.3771,0.8500,0.4437] } }, /* omuz ritmiyle yeniden hesaplandı (laBest, 26 Ara 2026) */
+    show3: 1, /* gizli kemik ve kaslar (omuz kasları, kaburgalar) 3B'de görünür, kesite girmez */
     pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
@@ -894,7 +896,7 @@ var BLOK = {
   uas: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [-2.0,6.0,-4.0], fit: [0.7290,0.7290,0.2165] },
-    pkg: 'kol', ctx: ['ust', 'onk', 'omz'], camR: 0.62, name: ['Kol ortası, radial sinir bloğu', 'Mid-humeral radial nerve block'],
+    pkg: 'kol', ctx: ['ust', 'onk', 'omz', 'isb'] /* isb: omuzun üst kasları (trapez üst lifleri, levator, romboid minör) */, camR: 0.62, name: ['Kol ortası, radial sinir bloğu', 'Mid-humeral radial nerve block'],
     title: ['Sanal prob · Radial sinir bloğu (sağ kol ortası, posterolateral, enine)', 'Virtual probe · Radial nerve block (right mid-humerus, posterolateral, transverse)'],
     /* hasta sırtüstü ya da yan yatar, kol göğüs üstünde; prob kol ortasında posterolateral, humerusa dik (enine); triseps altında spiral olukta radial sinir, humerusun hemen üstünde, profunda brakii damarlarına yakın; iğne lateralden mediale düzlem içi; uç sinirin yanında, LA siniri sarar, kasa ve damara girmez (Foxall 2007; Balaban 2019) */
     up: [-0.5, 0, -0.87], pn: [0, 1, 0], tgt: [-213.5, -49.6, 1096], tip3: [-215.5, -49.6, 1096], la3: { at: [-211, -50, 1096], r: [7, 12, 3] },
@@ -1066,7 +1068,7 @@ export function open(key, host, o) {
     .then(function (a) { S.ctx = a[1].filter(Boolean); S.ek = a[3]; build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
 }
 /* atlas birleştirme paketleri (tools/atlas-ek.mjs): atlasta olup gerçekçi modelde olmayan yapılar + bilgi kartları */
-var EKP = { ing: 1, acb: 1, pel: 1, kar: 1 };
+var EKP = { ing: 1, acb: 1, pel: 1, kar: 1, ust: 1, omz: 1, isb: 1 };
 function loadEk(name) { return EKP[name] ? loadPkg(name + '-ek').catch(function () { return null; }) : Promise.resolve(null); }
 function loadPkg(name) {
   var J = 'anat/' + name;
@@ -1098,6 +1100,8 @@ function blockFrame(B, J) {
     /* iğne ucu hedefin iğne tarafındadır; yoksa iğne yönünü kare tarafına göre kullan */
     if ((fromLeft && side > 0) || (!fromLeft && side < 0)) { x.negate(); y.negate(); }
   }
+  /* kol açılmış kopyada prob ekseninin yönü anatomik pozisyondaki eksenin dönmüş hâline göre seçilir (deri normali dikleşince iğne-tarafı testi kararsızlaşıyordu) */
+  if (B.abdOn && B.abd.xref && x.dot(new THREE.Vector3().fromArray(B.abd.xref)) < 0) { x.negate(); y.negate(); }
   return { x: x, y: y, z: z };
 }
 function sagN(B) { var u = B.up; return new THREE.Vector3(u[2], 0, -u[0]).normalize(); }
@@ -1115,6 +1119,27 @@ function abdW(B, id, rawX) {
   if (ABD_RIGID[id]) return 1; if (ABD_FIX[id]) return 0;
   var t = (B.abd.w[0] - rawX) / (B.abd.w[0] - B.abd.w[1]); t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t);
 }
+/* omuz ritmi (Sln 26 Ara 2026: klavikula "Kol açılınca yanlış"): kol abdüksiyonunun bir kısmı omuz kuşağından gelir (skapulohumeral ritim ~2:1).
+   83° abdüksiyonda: klavikula sternoklaviküler eklemden ~12° yükselir, skapula toplam ~25° yukarı döner (klavikulayla birlikte, üstüne akromiyoklaviküler eklemde ~13°),
+   glenohumeral eklem kalan ~58°'yi verir. Göğüs kafesi (kaburgalar, plevra, omurga, skalenler, serratus) sabit; skapulaya yapışan kaslar skapulayla, aradaki yumuşak dokular yumuşak geçişle döner.
+   Eklem noktaları ham BP3D mm: SC (klavikula iç ucu), AC (klavikula dış ucu), humerus başı = abd.piv. */
+var ABD_SC = [-14, -125, 1318], ABD_AC = [-143, -72, 1350];
+var ABD_TH = { r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, sp: 1, asc: 1, msc: 1, sra: 1, ic: 1, sca: 1, scv: 1, sc: 1, scm: 1, c3: 1, c4: 1, c5: 1, c6: 1, c7: 1, t1: 1 };
+var ABD_GIR = { clav: 'c', scap: 's', ssp: 's', isp: 's', sub: 's', tmi: 's', ssa: 's', 'n:ssn': 's' };
+function abdSm(a, b, x) { var t = (a - x) / (a - b); t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+/* bir noktanın dönüşü: önce glenohumeral (humerus başı), sonra AC çevresinde skapula, sonra SC çevresinde klavikula ve kuşak; v ve P aynı yerel çerçevede */
+function abdXf(B, id, v, P, rawX) {
+  var A = B.abd, aw = abdW(B, id, rawX), cw, sw;
+  if (ABD_TH[id]) { cw = 0; sw = 0; } else if (ABD_GIR[id] === 'c') { cw = 1; sw = 0; } else if (ABD_GIR[id] === 's') { cw = 1; sw = 1; }
+  else { cw = abdSm(A.gc[0], A.gc[1], rawX); sw = abdSm(A.gs[0], A.gs[1], rawX); }
+  cw = Math.max(cw, aw); sw = Math.max(sw, aw);
+  if (aw > 0) abdRot(v, P.hh, P.gh * aw);
+  if (sw > 0) abdRot(v, P.ac, P.as * sw);
+  if (cw > 0) abdRot(v, P.sc, P.cs * cw);
+  return v;
+}
+/* açılar: abd.gir = [klavikula yükselmesi, skapulanın toplam yukarı dönüşü] derece; glenohumeral = deg − skapula */
+function abdP(B, f) { var A = B.abd, g = A.gir || [0, 0], r = Math.PI / 180; return { hh: f(A.piv), ac: f(ABD_AC), sc: f(ABD_SC), gh: (A.deg - g[1]) * r, as: (g[1] - g[0]) * r, cs: g[0] * r }; }
 /* yerel (paket) koordinatta döndür: x sol, y kraniyal; sağ kolda açı kolu laterale ve yukarı kaldırır */
 function abdRot(v, pv, a) {
   var dx = v.x - pv.x, dy = v.y - pv.y, c = Math.cos(a), s = Math.sin(a);
@@ -1126,20 +1151,24 @@ Object.keys(BLOK).forEach(function (k) { if (BLOK[k].abd) ABD_PRISTINE[k] = JSON
 function abdClone(key) {
   var B0 = BLOK[key]; if (B0.abdB) return B0.abdB;
   var B = JSON.parse(ABD_PRISTINE[key]); B.abdOn = 1; B.la3fix = B.abd.la3fix;
-  var a = B.abd.deg * Math.PI / 180, c = B.abd.piv;
-  /* hedef kolun dışında kalan bloklarda (infraklaviküler, kostoklaviküler; abd.tw: 0) hedef, prob yönü ve LA dönmez */
-  var wt = B.abd.tw != null ? B.abd.tw : 1;
-  var rp = function (q) { var v = abdRot(new THREE.Vector3(q[0], q[2], -q[1]), new THREE.Vector3(c[0], c[2], -c[1]), a * wt); return [Math.round(v.x * 10) / 10, Math.round(-v.z * 10) / 10, Math.round(v.y * 10) / 10]; };
-  var rd = function (d) { var v = abdRot(new THREE.Vector3(d[0], d[1], d[2]), new THREE.Vector3(0, 0, 0), a * wt); return [v.x, v.y, v.z]; };
+  /* hedef, uç, LA ve prob yönleri hedefteki dokuyla aynı dönüşü alır (kolda: kolla; infraklavikülerde: kuşakla); hedefin anatomiye göre yeri değişmez */
+  var V = function (q) { return new THREE.Vector3(q[0], q[2], -q[1]); }, PP = abdP(B, V), tx = B.tgt ? B.tgt[0] : B.abd.piv[0], hid = B.abd.tid || null;
+  var rp = function (q) { var v = abdXf(B, hid, V(q), PP, tx); return [Math.round(v.x * 10) / 10, Math.round(-v.z * 10) / 10, Math.round(v.y * 10) / 10]; };
+  var q0 = (B.tgt || B.abd.piv).slice(), z0 = abdXf(B, hid, V(q0), PP, tx);
+  /* yön: hedefin 10 mm ötesindeki noktanın dönüşünden (yerel çerçeve: x yan, y kraniyal, z ön) */
+  var rd = function (d) { var e = abdXf(B, hid, V([q0[0] + d[0] * 10, q0[1] - d[2] * 10, q0[2] + d[1] * 10]), PP, tx).sub(z0).multiplyScalar(0.1); return [e.x, e.y, e.z]; };
   if (B.tgt) B.tgt = rp(B.tgt); if (B.tip3) B.tip3 = rp(B.tip3); if (B.la3) B.la3 = { at: rp(B.la3.at), r: B.la3.r };
+  var F0 = blockFrame(JSON.parse(ABD_PRISTINE[key]), { c: [0, 0, 0] }); B.abd.xref = rd(F0.x.toArray());
   if (B.up) B.up = rd(B.up); if (B.pn) B.pn = rd(B.pn);
   B0.abdB = B; return B;
 }
 
 /* paketi blok çerçevesinde hazırla (gizli parçalar hiç kullanılmaz: deri, kesit ve 3B'de yok) */
 function prep(J, buf, B) {
+  /* serratus (gog 'sa' → 'sra') önceden 'sa' gizlenen bloklarda gizli kalır (kesit değişmez) */
+  function hideHas(id) { return hide.indexOf(id) > -1 || (id === 'sra' && hide.indexOf('sa') > -1); }
   var F = blockFrame(B, J), hide = B.hide || [], parts = [], extra = [], seen = {};
-  var ABD = B.abdOn ? { pv: mm(B.abd.piv, J.c), a: B.abd.deg * Math.PI / 180 } : null;
+  var ABD = B.abdOn ? abdP(B, function (q) { return mm(q, J.c); }) : null;
   /* çevre paketleri ana paketin yerel çerçevesine kaydırılır; aynı kimlikli yapı iki kez eklenmez */
   /* ek parçalar (atlas birleştirme) ayıklanmadan eklenir: araç onları başka paketlerde olan kısımlardan zaten kırptı */
   var EK = (S && S.ek || []).filter(Boolean).map(function (e, j) { return { J: e[0], buf: e[1], ctx: j > 0, ek: true }; });
@@ -1148,15 +1177,18 @@ function prep(J, buf, B) {
     var JJ = P.J, o = mm(JJ.c, J.c);
     if (P.ek && JJ.x && JJ.x.info) Object.keys(JJ.x.info).forEach(function (k) { if (!S.info[k]) S.info[k] = JJ.x.info[k]; });
     if (P.ek && JJ.x && JJ.x.cat) Object.keys(JJ.x.cat).forEach(function (k) { if (!S.cat[k]) S.cat[k] = JJ.x.cat[k]; });
+    /* gog paketinde 'sa' serratus anteriordur, öteki paketlerde anterior skalen: göğüs dışı bloklarda serratus ayrı kimlik alır, skalenle karışıp kırpılmaz */
+    JJ.parts.forEach(function (p) { if (p.n && /Serratus anterior/.test(p.n[1]) && !P.ek && (p.id === 'sa' || p.id === 'sra')) p.id = B.pkg === 'gog' ? 'sa' : 'sra'; }); /* paketler önbellekte: her açılışta yeniden belirlenir */
+    var NS3 = !!(P.ek && JJ.x && JJ.x.ns3);
     JJ.parts.forEach(function (p) {
       var cid = ALIAS[p.id] || p.id, dup = !P.ek && !!seen[cid];
       if (p.n && !S.nm[p.id]) S.nm[p.id] = p.n;
-      var sh3 = B.show3 && hide.indexOf(p.id) > -1 && SHOW3[p.g];
-      if (p.g === 'blk' || (hide.indexOf(p.id) > -1 && !B.skinAll && !sh3) || (dup && !P.ctx)) return; if (!P.ek) seen[cid] = 1;
+      var sh3 = B.show3 && hideHas(p.id) && SHOW3[p.g];
+      if (p.g === 'blk' || (hideHas(p.id) && !B.skinAll && !sh3) || (dup && !P.ctx)) return; if (!P.ek) seen[cid] = 1;
       var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
       for (var k = 0; k < p.vc; k++) {
         v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
-        if (ABD) { var aw = abdW(B, p.id, v.x * 1000 + J.c[0]); if (aw > 0) abdRot(v, ABD.pv, ABD.a * aw); }
+        if (ABD) abdXf(B, p.id, v, ABD, v.x * 1000 + J.c[0]);
         loc[k * 3] = v.x; loc[k * 3 + 1] = v.y; loc[k * 3 + 2] = v.z;
       }
       var idx = p.i32 ? new Uint32Array(P.buf, p.io, p.ic) : new Uint16Array(P.buf, p.io, p.ic), n = p.vc;
@@ -1173,7 +1205,7 @@ function prep(J, buf, B) {
       }
       var pos = new Float32Array(n * 3);
       for (k = 0; k < n; k++) { v.set(loc[k * 3], loc[k * 3 + 1], loc[k * 3 + 2]); pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z); }
-      (hide.indexOf(p.id) > -1 && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 ? 1 : 0 });
+      (hideHas(p.id) && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 || NS3 || p.id === 'sra' ? 1 : 0 }); /* serratus önceden skalenle karışıp kırpılıyordu: şimdi 3B'de bütün, kesite girmez */
     });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
@@ -1190,13 +1222,13 @@ function prep(J, buf, B) {
     (x.ves || []).forEach(function (n) { VT.push([n[0], n[2], n[4].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), n[1]]); if (!S.nm['d:' + n[0]]) S.nm['d:' + n[0]] = n[3]; });
   });
   ((J.x && J.x.nerves) || []).concat.apply([], (S && S.ctx || []).map(function (c) { return (c[0].x && c[0].x.nerves) || []; })).forEach(function (n) { if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
-  if (ABD) VT.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'd:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }).filter(Boolean); });
+  if (ABD) VT.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'd:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : abdXf(B, 'd:' + n[0], q, ABD, q.x * 1000 + J.c[0]); }).filter(Boolean); });
   VT.forEach(function (n) {
     if (n[2].length < 2) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
     parts.push({ id: 'd:' + n[0], kind: n[3] === 'v' ? 'ven' : n[3] === 'b' ? 'fas' : 'art', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true });
   });
-  if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }).filter(Boolean); });
+  if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : abdXf(B, 'n:' + n[0], q, ABD, q.x * 1000 + J.c[0]); }).filter(Boolean); });
   NV.forEach(function (n) {
     if (hide.indexOf('n:' + n[0]) > -1 || n[2].length < 2) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);

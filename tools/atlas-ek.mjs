@@ -39,6 +39,11 @@ const EXTRA_INFO = {
   'HIP.fil': { n: ['Fasya iliaka', 'Fascia iliaca'], org: ['İliak kristanın iç dudağı, iliopsoasın ön yüzünü örter', 'Inner lip of the iliac crest; covers the anterior surface of iliopsoas'], ins: ['Medialde iliopektineal ark ve psoas fasyası, aşağıda inguinal ligamanın arkasından uyluğa devam eder', 'Medially the iliopectineal arch and psoas fascia; continues into the thigh behind the inguinal ligament'], blk: ['Femoral sinir ve LFKS bu fasyanın altındadır; femoral ve fasya iliaka bloklarında LA fasya iliaka ile iliopsoas arasına verilir.', 'The femoral nerve and LFCN lie beneath this fascia; in femoral and fascia iliaca blocks LA is placed between the fascia iliaca and iliopsoas.'] },
   'HIP.ilg': { n: ['İnguinal ligaman', 'Inguinal ligament'], org: ['SİAS', 'ASIS'], ins: ['Pubik tüberkül', 'Pubic tubercle'], blk: ['Femoral ve fasya iliaka bloklarında prob bu ligamanın hemen altında, ona paralel konur.', 'In femoral and fascia iliaca blocks the probe is placed just below and parallel to this ligament.'] },
   'LEG.vam': { n: ['Vastoadduktör membran', 'Vastoadductor membrane'], org: ['Vastus medialis ile adduktör longus/magnus arasında gerilen fasya; adduktör kanalın ön-medial tavanı', 'Fascia spanning vastus medialis and adductor longus/magnus; the anteromedial roof of the adductor canal'], blk: ['Adduktör kanal bloğunda LA sartoriusun derininde bu membranın altına, femoral arterin yanına verilir; safen sinir ve vastus medialise giden sinir buradadır.', 'In the adductor canal block LA is placed deep to sartorius beneath this membrane beside the femoral artery, where the saphenous nerve and the nerve to vastus medialis run.'] },
+  'SHD.lev': { n: ['Levator skapula', 'Levator scapulae'], org: ['C1–C4 transvers çıkıntıları', 'Transverse processes of C1–C4'], ins: ['Skapulanın medial kenarı (üst açı ile spina arası)', 'Medial border of the scapula (superior angle to spine)'], inn: ['Dorsal skapular sinir (C5) ve C3–C4', 'Dorsal scapular nerve (C5) and C3–C4'], act: ['Skapulayı yükseltir, aşağı döndürür', 'Elevates and downwardly rotates the scapula'] },
+  'SHD.ssp': { n: ['Supraspinatus', 'Supraspinatus'], org: ['Supraspinöz fossa', 'Supraspinous fossa'], ins: ['Humerus büyük tüberkülünün üst yüzü', 'Superior facet of the greater tubercle'], inn: ['Supraskapular sinir (C5–C6)', 'Suprascapular nerve (C5–C6)'], act: ['Abdüksiyonu başlatır; humerus başını glenoide bastırır', 'Initiates abduction; compresses the humeral head into the glenoid'], blk: ['Posterior supraskapular blokta iğne bu kasın içinden fossa tabanına ilerler.', 'In the posterior suprascapular block the needle passes through this muscle to the floor of the fossa.'] },
+  'SHD.isp': { n: ['İnfraspinatus', 'Infraspinatus'], org: ['İnfraspinöz fossa', 'Infraspinous fossa'], ins: ['Büyük tüberkülün orta yüzü', 'Middle facet of the greater tubercle'], inn: ['Supraskapular sinir (C5–C6)', 'Suprascapular nerve (C5–C6)'], act: ['Kolun dış rotasyonu', 'External rotation of the arm'] },
+  'SHD.tma': { n: ['Teres majör', 'Teres major'], org: ['Skapula alt açısının arka yüzü', 'Posterior surface of the inferior angle of the scapula'], ins: ['Humerus intertüberküler oluğun medial dudağı', 'Medial lip of the intertubercular groove'], inn: ['Alt subskapular sinir (C5–C7)', 'Lower subscapular nerve (C5–C7)'], act: ['Addüksiyon, iç rotasyon, ekstansiyon', 'Adduction, internal rotation, extension'] },
+  'SHD.tmi': { n: ['Teres minör', 'Teres minor'], org: ['Skapula lateral kenarının üst 2/3\'ü', 'Upper two thirds of the lateral border of the scapula'], ins: ['Büyük tüberkülün alt yüzü', 'Inferior facet of the greater tubercle'], inn: ['Aksiller sinir (C5–C6)', 'Axillary nerve (C5–C6)'], act: ['Dış rotasyon', 'External rotation'], blk: ['Aksiller sinir kuadrangüler aralıkta bu kasın altından geçer.', 'The axillary nerve passes below this muscle through the quadrangular space.'] },
   'GEN.fas': { n: ['Derin fasya', 'Deep fascia'], org: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya)', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm)'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen "pop" çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the "pop" felt on crossing a fascia guides many blocks.'] }
 };
 function info(ref) { const [r, k] = ref.split('.'); const o = (INFO[r] && INFO[r][k]) || EXTRA_INFO[ref]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
@@ -134,7 +139,38 @@ function frontY(ms, x, z, r = 6) { let y = 1e9; for (const m of ms) for (let k =
    reg: ICP için [ana paket parça kimliği, FMA] (ortak kemikler)
    info: ana paket parçası → atlas bilgi anahtarı
    paths(M): şematik sinir/damar yolları; M ana paket + eklenen ağlar (BP3D mm) */
+/* omuz kasları (Sln 26 Ara 2026: "Ve omuz kasları eksik kalıyor. Üst bloklarda tüm omuz kasları yerinde olsun"): BP3D 4.0 sağ omuz kasları; kimlikler paketlerdeki karşılıklarıyla aynı, böylece var olan parça kutusunda yeniden çizilmez.
+   7. alan: o yapı başka kimlikle duran paketler (gog: serratus 'sa', pektoraller pmi/pmc/pms). Bu ekler 3B'de görünür, kesite ve LA hesabına girmez (ns3). */
+const SHD = [
+  ['dcl', 'FMA34680', 'sm', 900, ['Deltoid (klaviküler parça)', 'Deltoid (clavicular part)'], 'ARM.del'],
+  ['dac', 'FMA34682', 'sm', 900, ['Deltoid (akromiyal parça)', 'Deltoid (acromial part)'], 'ARM.del'],
+  ['dsp', 'FMA34684', 'sm', 900, ['Deltoid (spinal parça)', 'Deltoid (spinal part)'], 'ARM.del'],
+  ['trd', 'FMA33586', 'sm', 900, ['Trapez (üst lifler)', 'Trapezius (descending part)'], 'GOV.trap'],
+  ['trt', 'FMA33584', 'sm', 900, ['Trapez (orta lifler)', 'Trapezius (transverse part)'], 'GOV.trap'],
+  ['trp', 'FMA33581', 'sm', 900, ['Trapez (alt lifler)', 'Trapezius (ascending part)'], 'GOV.trap'],
+  ['rhm', 'FMA13381', 'dm', 800, ['Rhomboid majör', 'Rhomboid major'], 'GOV.rhom'],
+  ['rhn', 'FMA13383', 'dm', 600, ['Rhomboid minör', 'Rhomboid minor'], 'GOV.rhom'],
+  ['lev', 'FMA32540', 'dm', 700, ['Levator skapula', 'Levator scapulae'], 'SHD.lev'],
+  ['lat', 'FMA13358', 'sm', 1100, ['Latissimus dorsi', 'Latissimus dorsi'], 'GOV.ld'],
+  ['sra', 'FMA13398', 'dm', 1100, ['Serratus anterior', 'Serratus anterior'], 'GOV.sa', ['gog']],
+  ['sub', 'FMA13414', 'dm', 900, ['Subskapularis', 'Subscapularis'], 'PLX.sub'],
+  ['ssp', 'FMA32544', 'dm', 800, ['Supraspinatus', 'Supraspinatus'], 'SHD.ssp'],
+  ['isp', 'FMA32547', 'dm', 900, ['İnfraspinatus', 'Infraspinatus'], 'SHD.isp'],
+  ['tma', 'FMA32551', 'dm', 700, ['Teres majör', 'Teres major'], 'SHD.tma'],
+  ['tmi', 'FMA32553', 'dm', 600, ['Teres minör', 'Teres minor'], 'SHD.tmi'],
+  ['pmin', 'FMA13375', 'dm', 700, ['Pektoralis minör', 'Pectoralis minor'], 'PLX.pmi', ['gog']],
+  ['pmk', 'FMA34690', 'sm', 800, ['Pektoralis majör (klavikuler parça)', 'Pectoralis major (clavicular part)'], 'PLX.pma', ['gog']],
+  ['pmj', 'FMA79979', 'sm', 1000, ['Pektoralis majör', 'Pectoralis major'], 'PLX.pma', ['gog']],
+  ['cbm', 'FMA37665', 'dm', 600, ['Korakobrakiyal kas', 'Coracobrachialis'], 'ARM.cb']
+];
+/* üst ekstremite bloklarında birlikte yüklenen paketler: omuz ekleri yalnız bunlardaki aynı yapıya göre kırpılır (esp/pvb'deki rhomboid burada yüklenmez) */
+const UPK = ['ust', 'omz', 'isb', 'kol', 'gog', 'boy', 'onk'];
+const SHDREG = [['scap', 'FMA13395'], ['hum', 'FMA23130'], ['r1', 'FMA7857']];
 const REG = {
+  ust: { reg: SHDREG, add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {} },
+  omz: { reg: SHDREG, add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {}, init: 'ust' },
+  isb: { reg: [['scap', 'FMA13395'], ['r1', 'FMA7857'], ['clav', 'FMA13322']], add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {}, init: 'ust' },
+  kol: { reg: [['hum', 'FMA23130']], add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {}, init: 'ust', useInit: 1 },
   acb: {
     reg: [['fem', 'FMA24474'], ['srt', 'FMA22354'], ['vm', 'FMA38932'], ['vl', 'FMA38930'], ['rf', 'FMA38928'], ['al', 'FMA22456'], ['am', 'FMA22459'], ['gr', 'FMA43883']], init: 'ing',
     add: [['abv', 'FMA22452', 'dm', 800, ['Adduktör brevis', 'Adductor brevis'], 'LEG.abv']],
@@ -188,7 +224,7 @@ const ALIAS = { asc: 'sa', msc: 'sm' }, BASE = {};
 for (const f of fs.readdirSync(ANAT)) if (/^[a-z]+\.json$/.test(f)) { const n = f.slice(0, -5), J = JSON.parse(fs.readFileSync(path.join(ANAT, f))), [cx, cy, cz] = J.c; BASE[n] = { ids: new Set(J.parts.map(q => ALIAS[q.id] || q.id).concat(((J.x && J.x.nerves) || []).map(q => 'n:' + q[0]))), box: { x: [cx + J.lo[0] * 1000, cx + (J.lo[0] + J.span[0]) * 1000], y: [cy - (J.lo[2] + J.span[2]) * 1000, cy - J.lo[2] * 1000], z: [cz + J.lo[1] * 1000, cz + (J.lo[1] + J.span[1]) * 1000] } }; }
 const TCACHE = {};
 const inside = (b, x, y, z) => x >= b.x[0] && x <= b.x[1] && y >= b.y[0] && y <= b.y[1] && z >= b.z[0] && z <= b.z[1];
-function blockers(name, id) { const r = []; for (const q in BASE) if (q !== name && BASE[q].ids.has(id)) r.push(BASE[q].box); for (const q in REG) if (q < name && REG[q].add.some(a => a[0] === id)) r.push(BASE[q].box); return r; }
+function blockers(name, id) { const r = [], only = REG[name].blockOnly; for (const q in BASE) if (q !== name && BASE[q].ids.has(id) && (!only || only.includes(q))) r.push(BASE[q].box); for (const q in REG) if (q < name && REG[q].add.some(a => a[0] === id)) r.push(BASE[q].box); const a = (REG[name].add.find(x => x[0] === id) || [])[6]; (a || []).forEach(q => { if (BASE[q] && q !== name) r.push(BASE[q].box); }); return r; }
 const ORDER = PKGS.filter(n => !(REG[n] && REG[n].init)).concat(PKGS.filter(n => REG[n] && REG[n].init));
 for (const name of ORDER) {
   const R = REG[name]; if (!R) throw new Error('bölge yok: ' + name);
@@ -201,12 +237,13 @@ for (const name of ORDER) {
   let { T, err } = pairs.length ? (R.init ? icp(pairs, TCACHE[R.init], 30) : icp(pairs)) : { T: null, err: 0 };
   if (R.init && T) console.log('  ICP adayı', err.toFixed(2), T.t.map(v => v.toFixed(1)).join(','), T.s.toFixed(3));
   if (R.init && T && (() => { const a = ap(T, ...J.c), b = ap(TCACHE[R.init], ...J.c); return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); })() > 20) { T = TCACHE[R.init]; err = icp(pairs, T, 1).err; console.log('  ince ayar kaydı, komşu dönüşüm kullanıldı'); }
+  if (R.useInit) { T = TCACHE[R.init]; err = icp(pairs, T, 1).err; console.log('  komşu dönüşüm doğrudan kullanıldı'); }
   if (T) TCACHE[name] = T;
   if (T) console.log(name, 'ICP kalan hata', err.toFixed(2), 'mm, öteleme', T.t.map(x => x.toFixed(1)).join(','), 'ölçek', T.s.toFixed(3));
   const M = {}; for (const id in P) M[id] = { v: P[id].v, i: P[id].i };
   const meshes = [], inf = {};
   for (const [id, f, g, tgt, n, ak] of R.add) {
-    if (P[id]) throw new Error('ana pakette zaten var: ' + id);
+    if (P[id]) { if (R.skipBase) continue; throw new Error('ana pakette zaten var: ' + id); }
     const bl = blockers(name, id);
     const full = crop(xf(readStl(f), T), inBox); M[id] = full; /* şematik yollar için bütün ağ */
     let m = crop(full, (x, y, z) => inBox0(x, y, z) && !bl.some(b => inside(b, x, y, z)));
@@ -236,7 +273,7 @@ for (const name of ORDER) {
   const L = { muscle: null, bone_cartilage_or_disc: 'bone', ligament_fascia_or_sheath: 'bag', organ_or_membrane: 'org', artery: 'art', vein: 'ven', nerve: 'nv' };
   for (const q of J.parts.concat(meshes.map(o => ({ id: o.id, g: o.g, n: o.n })))) { if (q.g === 'blk') continue; const k = KAT[q.n[1]], c = k ? L[k.jev || k.code] : null; cat[q.id] = c || (q.g === 'fas' ? 'bag' : q.g === 'ves' ? (/\bvein\b|vena/i.test(q.n[1]) ? 'ven' : 'art') : q.g); }
   const r4 = p => p.map(v => +v.toFixed(4));
-  const x = { cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
+  const x = { ns3: R.ns3 ? 1 : undefined, cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
   fs.writeFileSync(path.join(ANAT, name + '-ek.bin'), chunks.length ? Buffer.concat(chunks) : Buffer.alloc(0));
   fs.writeFileSync(path.join(ANAT, name + '-ek.json'), JSON.stringify({ v: 1, c: J.c, lo, span, parts, x, reg: { err: +err.toFixed(2) },
     lic: 'BodyParts3D © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 JP; BlokNavi tarafından sadeleştirildi. Bilgi metinleri BlokNavi 3B atlası.' }));
