@@ -715,7 +715,7 @@ function APP(D){
     return String(txt||'').replace(/(^|\s\/\s)(?:Güçlü|Orta|Zayıf|Yüksek|Strong|Moderate|Weak|High)\s*·\s*/gi,'$1');
   }
   function evOf(it){
-    var en=bnEN(),empty=en?'Not separately reported':'Ayrı olarak belirtilmemiş';
+    var en=bnEN();
     var fields={design:[],quality:[],recommendation:[]};
     var ev=evDesign(it.ev);
     ev.split(/\s+·\s+/).filter(Boolean).forEach(function(t){
@@ -732,14 +732,14 @@ function APP(D){
       var m=/(?:derece|grade) ([A-D])\b/i.exec(it.n+' '+it.w);
       if(m)fields.recommendation.push(en?'PROSPECT grade '+m[1]:'PROSPECT derece '+m[1]);
     }
-    return {design:fields.design.join(' · ')||empty,quality:fields.quality.join(' · ')||empty,recommendation:fields.recommendation.join(' · ')||empty};
+    return {design:fields.design.join(' · '),quality:fields.quality.join(' · '),recommendation:fields.recommendation.join(' · ')};
   }
+  /* Yalnızca bilgisi olan satırlar gösterilir; üçü de boşsa kutu hiç çizilmez. */
   function evidenceHtml(ev){
     var en=bnEN();
-    return '<div class="ev">'+
-      '<div><b>'+(en?'Study design:':'Çalışma türü:')+'</b> '+esc(ev.design)+'</div>'+
-      '<div><b>'+(en?'Evidence certainty / quality:':'Kanıt kesinliği / kalitesi:')+'</b> '+esc(ev.quality)+'</div>'+
-      '<div><b>'+(en?'Guideline recommendation / grade:':'Kılavuz önerisi / derecesi:')+'</b> '+esc(ev.recommendation)+'</div></div>';
+    var rows=[[en?'Study design:':'Çalışma türü:',ev.design],[en?'Evidence certainty / quality:':'Kanıt kesinliği / kalitesi:',ev.quality],[en?'Guideline recommendation / grade:':'Kılavuz önerisi / derecesi:',ev.recommendation]]
+      .filter(function(r){return r[1]}).map(function(r){return '<div><b>'+r[0]+'</b> '+esc(r[1])+'</div>'}).join('');
+    return rows?'<div class="ev">'+rows+'</div>':'';
   }
   /* Blok kartında kaynaklar: önerinin dayandığı kılavuz + bu bloğa ait literatür (kanıt panellerinden). */
   function linkOf(t,u){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t)}
