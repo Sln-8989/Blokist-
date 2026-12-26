@@ -136,9 +136,9 @@ var BLOK = {
   },
   axb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [2.0,0.0,4.0], fit: [0.2288,0.1653,0.0590] },
-    /* kol omuzdan ~83° abdüksiyonda (Sln 24 Ara 2026); hedef, uç, LA ve prob yönleri kolla birlikte döndürülür (abdBlock) */
-    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165] },
+    la3fix: { off: [2.0,0.0,4.0], fit: [0.2542,0.1561,0.0590] },
+    /* blok pozisyonunda kol omuzdan ~83° abdüksiyonda (Sln 24 Ara 2026); açılış anatomik pozisyondadır, kol yanda (Sln 26 Ara 2026: "Anatomi düz anatomik pozisyonda başlayacaktı"). Blok pozisyonu düğmesi kolu açılmış modeli yükler; hedef, uç, LA ve prob yönleri kolla birlikte döner (abdClone) */
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], la3fix: { off: [2.0,0.0,4.0], fit: [0.2288,0.1653,0.0590] } },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
@@ -1000,8 +1000,9 @@ function tipsHtml(key) {
   return '<details class="svp-tips"><summary>💡 ' + w('Uygulama ipuçları', 'Practical tips') + '</summary><ol>' +
     T.list.map(function (t) { return '<li>' + e(w(t[0], t[1])) + '</li>'; }).join('') + '</ol><p>' + e(w(T.all[0], T.all[1])) + '</p></details>';
 }
-export function open(key, host) {
+export function open(key, host, o) {
   var B = BLOK[key || 'fnb']; if (!B) return Promise.reject(new Error('blok yok'));
+  var toBlok = !!(o && o.pos === 'blok'); if (toBlok && B.abd) B = abdClone(key || 'fnb');
   if (S) close();
   host = host || document.body;
   var root = document.createElement('div'); root.className = 'svp'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', w(B.title[0], B.title[1]));
@@ -1048,7 +1049,7 @@ export function open(key, host) {
   /* ana paket + çevre paketleri (B.ctx): prob daha geniş bir bölgede gezer; çevre paketi yüklenemezse onsuz devam */
   return Promise.all([loadPkg(B.pkg), Promise.all((B.ctx || []).map(function (k) { return loadPkg(k).catch(function () { return null; }); })),
     new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = B.img2 || B.img; })])
-    .then(function (a) { S.ctx = a[1].filter(Boolean); build(a[0][0], a[0][1], a[2]); });
+    .then(function (a) { S.ctx = a[1].filter(Boolean); build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
 }
 function loadPkg(name) {
   var J = 'anat/' + name;
@@ -1099,21 +1100,24 @@ function abdRot(v, pv, a) {
   var dx = v.x - pv.x, dy = v.y - pv.y, c = Math.cos(a), s = Math.sin(a);
   v.x = pv.x + dx * c + dy * s; v.y = pv.y - dx * s + dy * c; return v;
 }
-/* blok alanlarını (ham mm) bir kez döndür: hedef, uç, LA ve prob yönleri kolla birlikte döner */
-function abdBlock(B) {
-  if (!B.abd || B.abdDone) return; B.abdDone = 1;
+/* blok pozisyonu için kolu açılmış kopya: alanlar (ham mm) bir kez döndürülür; özgün blok (anatomik pozisyon, kol yanda) değişmez */
+var ABD_PRISTINE = {};
+Object.keys(BLOK).forEach(function (k) { if (BLOK[k].abd) ABD_PRISTINE[k] = JSON.stringify(BLOK[k]); });
+function abdClone(key) {
+  var B0 = BLOK[key]; if (B0.abdB) return B0.abdB;
+  var B = JSON.parse(ABD_PRISTINE[key]); B.abdOn = 1; B.la3fix = B.abd.la3fix;
   var a = B.abd.deg * Math.PI / 180, c = B.abd.piv;
   var rp = function (q) { var v = abdRot(new THREE.Vector3(q[0], q[2], -q[1]), new THREE.Vector3(c[0], c[2], -c[1]), a); return [Math.round(v.x * 10) / 10, Math.round(-v.z * 10) / 10, Math.round(v.y * 10) / 10]; };
   var rd = function (d) { var v = abdRot(new THREE.Vector3(d[0], d[1], d[2]), new THREE.Vector3(0, 0, 0), a); return [v.x, v.y, v.z]; };
   if (B.tgt) B.tgt = rp(B.tgt); if (B.tip3) B.tip3 = rp(B.tip3); if (B.la3) B.la3 = { at: rp(B.la3.at), r: B.la3.r };
   if (B.up) B.up = rd(B.up); if (B.pn) B.pn = rd(B.pn);
+  B0.abdB = B; return B;
 }
 
 /* paketi blok çerçevesinde hazırla (gizli parçalar hiç kullanılmaz: deri, kesit ve 3B'de yok) */
 function prep(J, buf, B) {
-  abdBlock(B);
   var F = blockFrame(B, J), hide = B.hide || [], parts = [], extra = [], seen = {};
-  var ABD = B.abd ? { pv: mm(B.abd.piv, J.c), a: B.abd.deg * Math.PI / 180 } : null;
+  var ABD = B.abdOn ? { pv: mm(B.abd.piv, J.c), a: B.abd.deg * Math.PI / 180 } : null;
   /* çevre paketleri ana paketin yerel çerçevesine kaydırılır; aynı kimlikli yapı iki kez eklenmez */
   [{ J: J, buf: buf, ctx: false }].concat((S && S.ctx || []).map(function (c) { return { J: c[0], buf: c[1], ctx: true }; })).forEach(function (P) {
     var JJ = P.J, o = mm(JJ.c, J.c);
@@ -1806,7 +1810,8 @@ function bindUI() {
   tog('.b-ghost', 'ghost', function () { S.ghostP.visible = S.ghost; });
   tog('.b-lab', 'labels'); tog('.b-cut', 'cut', changed);
   /* anatomik pozisyon (ayakta, önden) ↔ blok pozisyonu (sırtüstü, ön yüz yukarı); kamera her birinde probun karşısına alınır */
-  R.querySelector('.b-pos').onclick = function (e) { setPos(S.pos === 'anat' ? 'blok' : 'anat'); e.currentTarget.setAttribute('aria-pressed', S.pos === 'blok'); e.currentTarget.textContent = S.pos === 'blok' ? w('Anatomik pozisyon', 'Anatomical position') : w('Blok pozisyonu', 'Block position'); };
+  /* kolu açılan bloklarda (B.abd) pozisyon değişince model yeniden yüklenir: anatomik pozisyonda kol yanda, blok pozisyonunda açık */
+  R.querySelector('.b-pos').onclick = function () { var m = S.pos === 'anat' ? 'blok' : 'anat'; if (S.B.abd) { var k = S.key, h = S.root.parentNode; close(); open(k, h, { pos: m }); return; } setPos(m); posBtn(); };
   /* gerçek kare anahtarı: durumu yazıyla gösterir (önceki "Gerçek kareye geç" etiketi dokununca kareyi kapatıyordu) */
   function realLabel() { R.querySelector('.b-real').textContent = S.real ? w('Uzman pozunda gerçek kare: açık', 'Real frame at expert pose: on') : w('Uzman pozunda gerçek kare: kapalı', 'Real frame at expert pose: off'); }
   S.realLabel = realLabel; realLabel();
@@ -1901,6 +1906,7 @@ function anatTh() {
   return Math.abs(d.x) > 0.7 ? Math.atan2(d.x, d.z) : 0;
 }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function posBtn() { var b = S.root.querySelector('.b-pos'); b.setAttribute('aria-pressed', S.pos === 'blok'); b.textContent = S.pos === 'blok' ? w('Anatomik pozisyon', 'Anatomical position') : w('Blok pozisyonu', 'Block position'); }
 function setPos(m) {
   S.pos = m; S.sup.rotation.x = m === 'blok' ? -Math.PI / 2 : 0; S.scene.updateMatrixWorld(true);
   S.flipTo = null; var fb = S.root && S.root.querySelector('.b-flip'); if (fb) { fb.setAttribute('aria-pressed', 'false'); fb.textContent = '⟲ ' + w('Ekranı döndür: arkadan göster', 'Turn view: show from behind'); }
