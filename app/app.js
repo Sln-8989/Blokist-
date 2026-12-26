@@ -339,6 +339,39 @@ function APP(D){
     l.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=PROC[k].name;sel.appendChild(o)});
   }
 
+  /* ---------- Cerrahi arama (akademik ada ya da bölgeye göre) ---------- */
+  var araEl=$('ara'),araList=$('ara-sonuc'),araDurum=$('ara-durum');
+  function sade(s){return String(s).toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+  function regLabel(r){var o=$('reg').querySelector('option[value="'+r+'"]');return o?o.textContent.replace(/\s*\(.*\)\s*/,''):''}
+  function araClear(){araEl.value='';araList.textContent='';araList.hidden=true;araDurum.hidden=true}
+  function araPick(k){
+    var P=PROC[k],r=$('reg').value;
+    if(r!==P.reg&&r!==P.reg2)$('reg').value=P.reg;
+    if(P.ap!=='both')$('appr').value=P.ap;
+    fillProc();$('proc').value=k;araClear();renderAll();$('proc').focus({preventScroll:true});
+  }
+  function araRender(){
+    var q=sade(araEl.value).split(' ').filter(Boolean);araList.textContent='';
+    if(!q.length){araList.hidden=true;araDurum.hidden=true;return}
+    var found=Object.keys(PROC).filter(function(k){
+      var P=PROC[k],hay=' '+sade([P.name,regLabel(P.reg),P.reg2?regLabel(P.reg2):''].join(' '));
+      return q.every(function(t){return hay.indexOf(' '+t)!==-1});
+    });
+    found.forEach(function(k){
+      var P=PROC[k],li=document.createElement('li'),b=document.createElement('button'),sp=document.createElement('span');
+      b.type='button';b.setAttribute('data-k',k);b.textContent=P.name;sp.textContent=regLabel(P.reg);b.appendChild(sp);li.appendChild(b);araList.appendChild(li);
+    });
+    araList.hidden=!found.length;araDurum.hidden=false;
+    araDurum.textContent=found.length?(bnEN()?found.length+' result'+(found.length>1?'s':''):found.length+' sonuç'):(bnEN()?'No matching surgery. You can also choose by incision site below.':'Eşleşen cerrahi yok. Aşağıdan kesi yeriyle de seçebilirsiniz.');
+  }
+  if(bnEN()){$('ara-etiket').textContent='Search surgery';araEl.placeholder='E.g. arthroplasty, cholecystectomy'}
+  araEl.addEventListener('input',araRender);
+  araEl.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();var b=araList.querySelector('button');if(b)araPick(b.getAttribute('data-k'))}
+    else if(e.key==='Escape')araClear();
+  });
+  araList.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b)araPick(b.getAttribute('data-k'))});
+
   /* ---------- Çıktı 1: blok seçenekleri ---------- */
   function hspan(r){return r.h[0]===r.h[1]?r.h[0]+' saat':r.h[0]+'–'+r.h[1]+' saat'}
   function acLine(it,a){
@@ -1495,10 +1528,10 @@ function APP(D){
       order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderGrk(){
     var by={},order=[];GRK.forEach(function(r){if(!by[r[0]]){by[r[0]]=[];order.push(r[0])}by[r[0]].push(r)});
-    $('p-grk').innerHTML='<h2>Yavuz Gürkan (Koç Üniversitesi) yayınları ve güncel blok yazıları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması: "Gurkan Y", "Gürkan Yavuz" ve "Yavuz Gürkan" yazar aramaları ve Koç Üniversitesi bağlantılı sorgu; DOI\'si olmayan kayıtlar (PMC tam metni de yoksa) alınmadı; yalnızca ilk adı Yavuz olan veya ters yazımlı kayıtlar alındı (eski dönem çoğunlukla Kocaeli Üniversitesi). Ad benzerliği olabilir. '+(bnEN()?'Labels describe study design, not certainty.':'Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
+    $('p-grk').innerHTML='<h2>Yavuz Gürkan (Koç Üniversitesi) yayınları ve güncel blok yazıları</h2><p class="src" style="margin:6px 0 10px">'+(bnEN()?'PubMed search: author searches for "Gurkan Y", "Gürkan Yavuz" and "Yavuz Gürkan" plus a Koç University affiliation query; records without a DOI (and without PMC full text) were excluded; only records with Yavuz as the first name or with the name order reversed were included (the earlier period is mostly Kocaeli University). Name collisions are possible. Labels describe study design, not certainty.':'PubMed taraması: "Gurkan Y", "Gürkan Yavuz" ve "Yavuz Gürkan" yazar aramaları ve Koç Üniversitesi bağlantılı sorgu; DOI\'si olmayan kayıtlar (PMC tam metni de yoksa) alınmadı; yalnızca ilk adı Yavuz olan veya ters yazımlı kayıtlar alındı (eski dönem çoğunlukla Kocaeli Üniversitesi). Ad benzerliği olabilir. Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
       order.map(function(k){return '<h3 class="grp">'+esc(k)+'</h3><ul class="notes">'+by[k].map(function(r){return '<li>'+esc(r[1])+' <span class="chip na">'+esc(evDesign(r[2]))+'</span><br>'+src(PRO[r[3]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderNew(){
-    $('p-new').innerHTML='<h2>Yeni nesil fasiyal plan blokları</h2><p class="src" style="margin:6px 0 10px">PubMed taraması, yazar adlarıyla (M-TAPA, RIFPB ve SPSIP için Tulgar ve Çiftçi; RIB için Elsharkawy ve Altıparmak). Çalışmaların çoğu bloğu geliştiren gruptan çıkıyor. '+(bnEN()?'Labels describe study design, not certainty.':'Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
+    $('p-new').innerHTML='<h2>Yeni nesil fasiyal plan blokları</h2><p class="src" style="margin:6px 0 10px">'+(bnEN()?'PubMed search by author name (Tulgar and Çiftçi for M-TAPA, RIFPB and SPSIP; Elsharkawy and Altıparmak for RIB). Most studies come from the groups that developed the blocks. Labels describe study design, not certainty.':'PubMed taraması, yazar adlarıyla (M-TAPA, RIFPB ve SPSIP için Tulgar ve Çiftçi; RIB için Elsharkawy ve Altıparmak). Çalışmaların çoğu bloğu geliştiren gruptan çıkıyor. Etiketler kanıt kesinliğini değil, çalışma türünü gösterir.')+'</p>'+
       NEWB.map(function(b){return '<h3 class="grp">'+esc(b[0])+'</h3><p class="src">'+esc(b[1])+'</p><ul class="notes">'+b[2].map(function(r){return '<li><b>'+esc(r[0])+'</b> <span class="chip na">'+esc(evDesign(r[1]))+'</span><br>'+src(PRO[r[2]])+'</li>'}).join('')+'</ul>'}).join('')}
   function renderAll(){renderImg();renderCrd();renderFib();renderPng();renderTfb();renderGrk();renderNew();renderBlock();renderAcg();renderCom();renderSrc();renderFoot();renderOrig()}
 
@@ -1540,7 +1573,7 @@ function APP(D){
     return false;
   }
   ['reg','appr'].forEach(function(id){$(id).addEventListener('change',function(){fillProc();renderAll()})});
-  $('vaka-yeni').addEventListener('click',function(){setCase({reg:'',appr:'open',proc:'',acg:'',crcl:''})});
+  $('vaka-yeni').addEventListener('click',function(){araClear();setCase({reg:'',appr:'open',proc:'',acg:'',crcl:''})});
   $('vaka-ornek').addEventListener('click',function(){
     if(!demoActive&&hasCase(snapshotCase())&&!window.confirm(window.BN_LANG==='en'?'Opening the example replaces the current case. Continue?':'Örnek vaka mevcut vakanın yerine geçecek. Devam edilsin mi?'))return;
     setCase({reg:'limb',appr:'open',proc:'tka',acg:'riv_lo',crcl:'30-49',demo:true});
