@@ -136,7 +136,9 @@ var BLOK = {
   },
   axb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [2.0,0.0,4.0], fit: [0.2542,0.1561,0.0590] },
+    la3fix: { off: [2.0,0.0,4.0], fit: [0.2288,0.1653,0.0590] },
+    /* kol omuzdan ~83° abdüksiyonda (Sln 24 Ara 2026); hedef, uç, LA ve prob yönleri kolla birlikte döndürülür (abdBlock) */
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165] },
     pkg: 'ust', ctx: ['isb', 'kol'], name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
@@ -1084,9 +1086,34 @@ function sagN(B) { var u = B.up; return new THREE.Vector3(u[2], 0, -u[0]).normal
 function mm(p, c) { return new THREE.Vector3((p[0] - c[0]) / 1000, (p[2] - c[2]) / 1000, -(p[1] - c[1]) / 1000); }
 function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)); }
 
+/* kol abdüksiyonu (Sln 24 Ara 2026: "Kol biraz daha açık pozisyonda olmalı aksillerde özellikle"): B.abd varsa kol omuz ekleminden (humerus başı) ön-arka eksen etrafında döndürülür.
+   Sert parçalar (humerus, kol kasları, brakiyal damarlar) tam döner; omuz kuşağı ve göğüs duvarı sabit kalır; ara yapılar (aksiller damarlar, pektoralis majör, latissimus, sinirler) yana doğru yumuşak geçişle döner. */
+var ABD_RIGID = { hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
+var ABD_FIX = { scap: 1, clav: 1, r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, asc: 1, msc: 1, scl: 1, trt: 1, ssp: 1, isp: 1, pmin: 1, ssa: 1, sca: 1, scv: 1, omo: 1, sc: 1 };
+function abdW(B, id, rawX) {
+  if (ABD_RIGID[id]) return 1; if (ABD_FIX[id]) return 0;
+  var t = (B.abd.w[0] - rawX) / (B.abd.w[0] - B.abd.w[1]); t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t);
+}
+/* yerel (paket) koordinatta döndür: x sol, y kraniyal; sağ kolda açı kolu laterale ve yukarı kaldırır */
+function abdRot(v, pv, a) {
+  var dx = v.x - pv.x, dy = v.y - pv.y, c = Math.cos(a), s = Math.sin(a);
+  v.x = pv.x + dx * c + dy * s; v.y = pv.y - dx * s + dy * c; return v;
+}
+/* blok alanlarını (ham mm) bir kez döndür: hedef, uç, LA ve prob yönleri kolla birlikte döner */
+function abdBlock(B) {
+  if (!B.abd || B.abdDone) return; B.abdDone = 1;
+  var a = B.abd.deg * Math.PI / 180, c = B.abd.piv;
+  var rp = function (q) { var v = abdRot(new THREE.Vector3(q[0], q[2], -q[1]), new THREE.Vector3(c[0], c[2], -c[1]), a); return [Math.round(v.x * 10) / 10, Math.round(-v.z * 10) / 10, Math.round(v.y * 10) / 10]; };
+  var rd = function (d) { var v = abdRot(new THREE.Vector3(d[0], d[1], d[2]), new THREE.Vector3(0, 0, 0), a); return [v.x, v.y, v.z]; };
+  if (B.tgt) B.tgt = rp(B.tgt); if (B.tip3) B.tip3 = rp(B.tip3); if (B.la3) B.la3 = { at: rp(B.la3.at), r: B.la3.r };
+  if (B.up) B.up = rd(B.up); if (B.pn) B.pn = rd(B.pn);
+}
+
 /* paketi blok çerçevesinde hazırla (gizli parçalar hiç kullanılmaz: deri, kesit ve 3B'de yok) */
 function prep(J, buf, B) {
+  abdBlock(B);
   var F = blockFrame(B, J), hide = B.hide || [], parts = [], extra = [], seen = {};
+  var ABD = B.abd ? { pv: mm(B.abd.piv, J.c), a: B.abd.deg * Math.PI / 180 } : null;
   /* çevre paketleri ana paketin yerel çerçevesine kaydırılır; aynı kimlikli yapı iki kez eklenmez */
   [{ J: J, buf: buf, ctx: false }].concat((S && S.ctx || []).map(function (c) { return { J: c[0], buf: c[1], ctx: true }; })).forEach(function (P) {
     var JJ = P.J, o = mm(JJ.c, J.c);
@@ -1096,6 +1123,7 @@ function prep(J, buf, B) {
       var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
       for (var k = 0; k < p.vc; k++) {
         v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
+        if (ABD) { var aw = abdW(B, p.id, v.x * 1000 + J.c[0]); if (aw > 0) abdRot(v, ABD.pv, ABD.a * aw); }
         loc[k * 3] = v.x; loc[k * 3 + 1] = v.y; loc[k * 3 + 2] = v.z;
       }
       var idx = p.i32 ? new Uint32Array(P.buf, p.io, p.ic) : new Uint16Array(P.buf, p.io, p.ic), n = p.vc;
@@ -1121,6 +1149,7 @@ function prep(J, buf, B) {
     var o = mm(c[0].c, J.c), have = NV.map(function (n) { return n[0]; });
     ((c[0].x && c[0].x.nerves) || []).forEach(function (n) { if (have.indexOf(n[0]) < 0) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); })]); });
   });
+  if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }); });
   NV.forEach(function (n) {
     if (hide.indexOf('n:' + n[0]) > -1) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
