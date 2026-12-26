@@ -937,15 +937,15 @@ var BLOK = {
   },
   pasc: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
-    la3fix: { off: [0.0,6.0,3.0], fit: [0.5220,1.0000,0.2316] },
+    la3fix: { off: [2.0,3.0,2.0], fit: [0.5220,1.0000,0.3206] },
     pkg: 'acb', name: ['Parasartoryal kompartman (PASC) bloğu', 'Para-sartorial compartments (PASC) block'],
     title: ['Sanal prob · PASC bloğu (sağ uyluk, femoral üçgen ucu, enine)', 'Virtual probe · PASC block (right thigh, apex of the femoral triangle, transverse)'],
     /* hasta sırtüstü, uyluk hafif dış rotasyonda; prob uyluğun ön-medialinde, femoral üçgenin ucunda enine; sartorius, altında femoral arter (FA), adduktor longus ve vastus medialis; iğne lateralden mediale düzlem içi; uç sartoriusun derininde, FA'nın lateralinde; LA sartoriusun altında ve üstünde yayılır, artere ve kasa girmez (Pascarella 2022; Atalay 2023) */
-    up: [0.3, 0, 0.95], pn: [0, 1, 0], tgt: [-56.3, -134.2, 645], tip3: [-57.4, -135.9, 645], la3: { at: [-58, -134, 645], r: [12, 14, 3] },
+    up: [0.3, 0, 0.95], pn: [0, 1, 0], tgt: [-54.9, -132.1, 645], tip3: [-56, -133.8, 645], la3: { at: [-57, -133, 645], r: [12, 14, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:nvm', anchors: [['srt', [566, 330]], ['fa', [112, 464]]],
     names: { fem: ['Femur', 'Femur'], srt: ['Sartorius', 'Sartorius'], vm: ['VM', 'VM'], vi: ['VI', 'VI'], vl: ['VL', 'VL'], rf: ['RF', 'RF'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], gsv: ['VSM', 'GSV'], 'n:sn': ['Safen s.', 'Saphenous n.'], 'n:nvm': ['VM siniri', 'Nerve to VM'], 'n:ifc': ['İFKS', 'IFCN'] },
     img: 'usg-pasc.jpg', size: [718,612], box: [0,0,718,612], lab: [["m", 566, 330, "Sartorius", "Sartorius"], ["v", 112, 464, "FA", "FA"], ["m", 34, 552, "AL", "AL"], ["m", 582, 552, "VM", "VM"], ["n", 678, 233, "İFKS", "IFCN"], ["o", 48, 22, "Medial", "Medial"], ["o", 668, 22, "Lateral", "Lateral"]],
-    needle: [[712,168],[418,343]], tip: [424,340], la: { cx: 380, cy: 362, rx: 120, ry: 28, rot: 12 }, art: [[112,464,34]],
+    needle: [[712,168],[313,406]], tip: [307,409], la: { cx: 300, cy: 425, rx: 130, ry: 30, rot: 10 }, art: [[112,464,34]],
     ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, sartoriusun altına.', 'The needle advances lateral to medial in plane, beneath sartorius.']],
       [3000, 5200, ['1. Uç sartoriusun derininde, arterin lateralinde.', '1. The tip lies deep to sartorius, lateral to the artery.']],
       [5200, 7800, ['2. LA sartoriusun altında ve üstünde yayılır.', '2. LA spreads beneath and above sartorius.']],
