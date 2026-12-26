@@ -388,3 +388,4 @@ Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = supras
 
 - Notlar: epidural 3B hedef L3–L4, gerçek kare L5–S1. Spinal ve epidural 3B LA'sı küçük görünür (modelde epidural ve intratekal aralık dar; dura kas gibi dışlanıyor). Pel paketinde karın ön duvarı yok; 3B görünüm intraoperatif yaklaşıma benzer, gerçek kare perkütan.
 - Önizleme: lom paketi (lom.json, lom-bin.js, script etiketi) ve 5 kare eklendi; usg-ipuclari.js 50 blok.
+- PASC düzeltmesi (Sln, 26 Ara: "Pasc ta iğneyi 2 cm geri çek"): karede iğne ~2 cm (≈272 px) geri, uç [424,340], LA {380,362,120,28,12} sartoriusun derin yüzü boyunca. 3B'de iğne yolu kısa (hedef derinliği ~18 mm) olduğundan uç ~5 mm geri: tgt [-56.3,-134.2,645], la3fix [0,6,3]/[.522,1,.2316].
