@@ -35,7 +35,12 @@ const INFO = {};
   const t = fs.readFileSync(path.join(ROOT, 'app/atlas3d.js'), 'utf8');
   INFO.GOV = norm(new Function('return ' + braceObj(t, t.indexOf('var INFO = {')))());
 }
-function info(ref) { const [r, k] = ref.split('.'); const o = INFO[r] && INFO[r][k]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
+const EXTRA_INFO = {
+  'HIP.fil': { n: ['Fasya iliaka', 'Fascia iliaca'], org: ['İliak kristanın iç dudağı, iliopsoasın ön yüzünü örter', 'Inner lip of the iliac crest; covers the anterior surface of iliopsoas'], ins: ['Medialde iliopektineal ark ve psoas fasyası, aşağıda inguinal ligamanın arkasından uyluğa devam eder', 'Medially the iliopectineal arch and psoas fascia; continues into the thigh behind the inguinal ligament'], blk: ['Femoral sinir ve LFKS bu fasyanın altındadır; femoral ve fasya iliaka bloklarında LA fasya iliaka ile iliopsoas arasına verilir.', 'The femoral nerve and LFCN lie beneath this fascia; in femoral and fascia iliaca blocks LA is placed between the fascia iliaca and iliopsoas.'] },
+  'HIP.ilg': { n: ['İnguinal ligaman', 'Inguinal ligament'], org: ['SİAS', 'ASIS'], ins: ['Pubik tüberkül', 'Pubic tubercle'], blk: ['Femoral ve fasya iliaka bloklarında prob bu ligamanın hemen altında, ona paralel konur.', 'In femoral and fascia iliaca blocks the probe is placed just below and parallel to this ligament.'] },
+  'GEN.fas': { n: ['Derin fasya', 'Deep fascia'], org: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya)', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm)'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen "pop" çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the "pop" felt on crossing a fascia guides many blocks.'] }
+};
+function info(ref) { const [r, k] = ref.split('.'); const o = (INFO[r] && INFO[r][k]) || EXTRA_INFO[ref]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
 
 /* ---------- ağ yardımcıları ---------- */
 function readStl(id) {
@@ -104,6 +109,25 @@ function surfAt(m, z, tol = 5) { const r = []; for (let k = 0; k < m.v.length; k
 function nearest(pts, h) { let b = null, bd = 1e18; for (const p of pts) { const d = (p[0] - h[0]) ** 2 + (p[1] - h[1]) ** 2; if (d < bd) { bd = d; b = p; } } return b; }
 function between(A, B, z, hint) { const a = nearest(surfAt(A, z), hint), b = nearest(surfAt(B, z), hint); if (!a || !b) throw new Error('between: yüzey yok z=' + z); const a2 = nearest(surfAt(A, z), b), b2 = nearest(surfAt(B, z), a2); return [(a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2, z]; }
 
+/* fasya tabakası: verilen kasların dışa (dir yönüne) bakan yüzeyi, normal boyunca off mm dışarı (Sln, 26 Ara 2026: "Fasyaları da 3Banatomiye ekle") */
+function sheet(ms, dir, off = 1.2, minDot = 0.3, keep) {
+  const v = [], i = [];
+  for (const m of ms) {
+    const n = new Float32Array(m.v.length);
+    for (let t = 0; t < m.i.length; t += 3) { const a = m.i[t] * 3, b = m.i[t + 1] * 3, c = m.i[t + 2] * 3; const u = [0, 1, 2].map(q => m.v[b + q] - m.v[a + q]), w = [0, 1, 2].map(q => m.v[c + q] - m.v[a + q]); const N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; for (const q of [a, b, c]) for (let k = 0; k < 3; k++) n[q + k] += N[k]; }
+    const base = v.length / 3, map = new Map();
+    for (let t = 0; t < m.i.length; t += 3) {
+      const a = m.i[t] * 3, b = m.i[t + 1] * 3, c = m.i[t + 2] * 3; const u = [0, 1, 2].map(q => m.v[b + q] - m.v[a + q]), w = [0, 1, 2].map(q => m.v[c + q] - m.v[a + q]); const N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const L = Math.hypot(...N) || 1;
+      if ((N[0] * dir[0] + N[1] * dir[1] + N[2] * dir[2]) / L < minDot) continue;
+      if (keep && !keep((m.v[a] + m.v[b] + m.v[c]) / 3, (m.v[a + 1] + m.v[b + 1] + m.v[c + 1]) / 3, (m.v[a + 2] + m.v[b + 2] + m.v[c + 2]) / 3)) continue;
+      for (const q of [a, b, c]) { let r = map.get(q); if (r === undefined) { const l = Math.hypot(n[q], n[q + 1], n[q + 2]) || 1; r = v.length / 3; map.set(q, r); v.push(m.v[q] + n[q] / l * off, m.v[q + 1] + n[q + 1] / l * off, m.v[q + 2] + n[q + 2] / l * off); } i.push(r); }
+    }
+  }
+  return { v, i };
+}
+/* (x, z) çevresinde en öndeki (en küçük y) yapı noktası */
+function frontY(ms, x, z, r = 6) { let y = 1e9; for (const m of ms) for (let k = 0; k < m.v.length; k += 3) if (Math.abs(m.v[k] - x) < r && Math.abs(m.v[k + 2] - z) < r) y = Math.min(y, m.v[k + 1]); return y; }
+
 /* ---------- bölge tanımları ---------- */
 /* add: [kimlik, FMA, grup, hedef üçgen, [tr, en], atlas bilgi anahtarı]
    reg: ICP için [ana paket parça kimliği, FMA] (ortak kemikler)
@@ -130,9 +154,13 @@ const REG = {
       const top = [-58, -84, 792];
       const ant = [top].concat([[782, pec], [768, pec], [752, pec], [736, al], [718, al], [702, al]].map(([z, A]) => between(A, abv, z, [-62, -105])));
       const post = [top, [-60, -80, 784]].concat([772, 756, 740, 722, 704].map(z => { const b = nearest(surfAt(abv, z), [-62, -70]); return [b[0], b[1] + 3, z]; }));
+      /* inguinal ligaman: SİAS → pubik tüberkül, damarların ve iliopsoasın önünden */
+      const A = [-128, -138, 902], Pt = [-19, -138, 799], lig = [];
+      for (let k = 0; k <= 8; k++) { const t = k / 8, x = A[0] + (Pt[0] - A[0]) * t, z = A[2] + (Pt[2] - A[2]) * t - 5 * Math.sin(Math.PI * t); const fy = frontY([M.fa, M.eia, M.fv, M.eiv, M.ili, M.pso], x, z); lig.push([x, Math.min(A[1] + (Pt[1] - A[1]) * t, fy - 3), z]); }
       return {
+        fas: [['fil', ['Fasya iliaka', 'Fascia iliaca'], 'HIP.fil', sheet([M.ili, M.pso], [0, -1, 0], 1.2, 0.3, (x, y, z) => z < 965)]],
+        ves: [['ilg', 'b', 2.2, ['İnguinal ligaman', 'Inguinal ligament'], 'HIP.ilg', lig]],
         nerves: [['oba', 1.8, ['Obturator sinir (ön dal)', 'Obturator nerve (anterior division)'], 'LEG.oba', ant], ['obp', 1.6, ['Obturator sinir (arka dal)', 'Obturator nerve (posterior division)'], 'LEG.obp', post]],
-        ves: []
       };
     }
   }
@@ -168,11 +196,13 @@ for (const name of PKGS) {
   }
   for (const id in R.info) if (R.info[id]) inf[id] = info(R.info[id]);
   if (process.env.BB) for (const id in M) { const v = M[id].v, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < v.length; k++) { lo[k % 3] = Math.min(lo[k % 3], v[k]); hi[k % 3] = Math.max(hi[k % 3], v[k]); } console.log("BB", id, lo.map(Math.round).join(","), "→", hi.map(Math.round).join(",")); }
-  const X = R.paths ? R.paths(M) : { nerves: [], ves: [] };
+  const X = Object.assign({ nerves: [], ves: [], fas: [] }, R.paths ? R.paths(M) : {});
+  for (const [id, n, ak, m0] of X.fas) { let m = compact(m0); m = simplify(m, 1500); meshes.push({ id, g: 'fas', n, m }); inf[id] = info(ak); console.log('  ', id.padEnd(5), 'fasya üçgen', m.i.length / 3); }
   /* yolu yumuşat (uçlar sabit, iki geçiş üç noktalı ortalama) */
   const smooth = P => { let a = P.map(p => p.slice()); for (let it = 0; it < 2; it++) a = a.map((p, j) => j === 0 || j === a.length - 1 ? p : p.map((v, q) => (a[j - 1][q] + 2 * v + a[j + 1][q]) / 4)); return a; };
   X.nerves.forEach(nv => { nv[4] = smooth(nv[4]); }); X.ves.forEach(nv => { nv[5] = smooth(nv[5]); });
-  for (const nv of X.nerves.concat(X.ves)) inf['n:' + nv[0]] = nv[3] ? info(nv[3]) : { n: nv[2] };
+  for (const nv of X.nerves) inf['n:' + nv[0]] = nv[3] ? info(nv[3]) : { n: nv[2] };
+  for (const nv of X.ves) inf['d:' + nv[0]] = nv[4] ? info(nv[4]) : { n: nv[3] };
   /* yaz: ana paketle aynı merkez ve eksenler (paket metre, Y yukarı, +Z ön) */
   const [cx, cy, cz] = J.c, Tm = p => [(p[0] - cx) / 1000, (p[2] - cz) / 1000, -(p[1] - cy) / 1000];
   let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; const loc = meshes.map(o => { const a = []; for (let k = 0; k < o.m.v.length; k += 3) { const t = Tm([o.m.v[k], o.m.v[k + 1], o.m.v[k + 2]]); for (let q = 0; q < 3; q++) { lo[q] = Math.min(lo[q], t[q]); hi[q] = Math.max(hi[q], t[q]); } a.push(...t); } return a; });
@@ -183,7 +213,7 @@ for (const name of PKGS) {
   /* diseksiyon katmanı (tools/atlas-katman.json: belirsiz adlar Jev ile, arter/ven adı kodla) */
   const KAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/atlas-katman.json'))).yapilar, cat = {};
   const L = { muscle: null, bone_cartilage_or_disc: 'bone', ligament_fascia_or_sheath: 'bag', organ_or_membrane: 'org', artery: 'art', vein: 'ven', nerve: 'nv' };
-  for (const q of J.parts.concat(meshes.map(o => ({ id: o.id, g: o.g, n: o.n })))) { if (q.g === 'blk') continue; const k = KAT[q.n[1]], c = k ? L[k.jev || k.code] : null; cat[q.id] = c || (q.g === 'ves' ? (/\bvein\b|vena/i.test(q.n[1]) ? 'ven' : 'art') : q.g); }
+  for (const q of J.parts.concat(meshes.map(o => ({ id: o.id, g: o.g, n: o.n })))) { if (q.g === 'blk') continue; const k = KAT[q.n[1]], c = k ? L[k.jev || k.code] : null; cat[q.id] = c || (q.g === 'fas' ? 'bag' : q.g === 'ves' ? (/\bvein\b|vena/i.test(q.n[1]) ? 'ven' : 'art') : q.g); }
   const r4 = p => p.map(v => +v.toFixed(4));
   const x = { cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
   fs.writeFileSync(path.join(ANAT, name + '-ek.bin'), chunks.length ? Buffer.concat(chunks) : Buffer.alloc(0));

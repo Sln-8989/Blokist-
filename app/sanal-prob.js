@@ -1178,7 +1178,7 @@ function prep(J, buf, B) {
   if (ABD) VT.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'd:' + n[0], q.x * 1000 + J.c[0]); return aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }); });
   VT.forEach(function (n) {
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
-    parts.push({ id: 'd:' + n[0], kind: n[3] === 'v' ? 'ven' : 'art', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true });
+    parts.push({ id: 'd:' + n[0], kind: n[3] === 'v' ? 'ven' : n[3] === 'b' ? 'fas' : 'art', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true });
   });
   if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return aw > 0 ? abdRot(q, ABD.pv, ABD.a * aw) : q; }); });
   NV.forEach(function (n) {
@@ -1304,6 +1304,7 @@ function build(J, buf, img) {
     var g = p.geo;
     if (!g) { g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setIndex(new THREE.BufferAttribute(p.idx, 1)); g.computeVertexNormals(); }
     var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips, clipIntersection: true })
+      : p.kind === 'fas' ? new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.5, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true })
       : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
     var me = new THREE.Mesh(g, mat); me.userData.part = p; p.mesh = me; p.e0 = mat.emissive.getHex(); p.o0 = mat.opacity; M.add(me);
   });
@@ -1380,6 +1381,7 @@ function buildSkin(M, clips) {
     }
     E = F; if (!ch) break;
   }
+  S.skE = E.slice();
   var H = blur(blur(E, nx, ny, 5), nx, ny, 5);
   for (var k = 0; k < H.length; k++) H[k] = Math.max(H[k] + 0.011, E[k] + 0.006);
   H = blur(H, nx, ny, 2);
@@ -1397,6 +1399,15 @@ function buildSkin(M, clips) {
   g.computeVertexNormals();
   S.skin = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xE8B89A, roughness: 0.8, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true }));
   S.skin.renderOrder = 3; M.add(S.skin);
+  /* derin fasya (3Banatomibirleştirilmis.md): kasların dış zarfının 1,5 mm üstünde ince, yarı saydam tabaka (uylukta fasya lata); yalnız diseksiyonda görünür, deriyi ve kesiti değiştirmez */
+  var Fz = blur(S.skE, nx, ny, 1), gf = new THREE.PlaneGeometry((nx - 1) * st, (ny - 1) * st, nx - 1, ny - 1), PF = gf.attributes.position;
+  for (i = 0; i < PF.count; i++) {
+    var fx = PF.getX(i) + x0 + (nx - 1) * st / 2, fy = PF.getY(i) + y0 + (ny - 1) * st / 2, ix2 = Math.round((fx - x0) / st), iy2 = Math.round((fy - y0) / st);
+    PF.setXYZ(i, fx, fy, Fz[Math.min(ny - 1, Math.max(0, iy2)) * nx + Math.min(nx - 1, Math.max(0, ix2))] + 0.0015);
+  }
+  gf.computeVertexNormals();
+  S.fascia = new THREE.Mesh(gf, new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.5, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true }));
+  S.fascia.renderOrder = 2; S.fascia.visible = false; S.fascia.userData.part = { id: 'fas:derin', cat: 'bag' }; M.add(S.fascia);
 }
 function blur(A, nx, ny, r) {
   var B = new Float32Array(A.length), C = new Float32Array(A.length), x, y, k, s, c;
@@ -1469,6 +1480,7 @@ function setProbeObj(o, p) {
 function section(f) {
   var out = [];
   S.parts.forEach(function (p) {
+    if (p.kind === 'fas') return; /* fasya ve bağ katmanları yalnız 3B diseksiyondadır (kesitteki fasya çizgileri ayrıca çizilir) */
     var pos = p.pos, idx = p.idx, n = p.n, d = p.d || (p.d = new Float32Array(n)), mn = 1, mx = -1, C = f.C, E = f.E;
     for (var i = 0; i < n; i++) { var v = (pos[i * 3] - C.x) * E.x + (pos[i * 3 + 1] - C.y) * E.y + (pos[i * 3 + 2] - C.z) * E.z; if (v === 0) v = 1e-9; d[i] = v; if (v < mn) mn = v; if (v > mx) mx = v; }
     if (mn > 0 || mx < 0) return;
@@ -1830,12 +1842,12 @@ function surfPts(want) {
 }
 
 /* ---------- arayüz ---------- */
-/* ---------- diseksiyon (3Batlasbirlestirilmis.md): katman katman ve yapı yapı gösterme/gizleme, bilgi kartı ---------- */
+/* ---------- diseksiyon (3Banatomibirleştirilmis.md): katman katman ve yapı yapı gösterme/gizleme, bilgi kartı ---------- */
 var DS_CAT = [['skin', ['Deri', 'Skin'], '#E8B89A'], ['sm', ['Yüzeyel kas', 'Superficial muscle'], '#BF5A4E'], ['dm', ['Derin kas', 'Deep muscle'], '#A83E38'],
   ['bag', ['Bağ ve fasya', 'Ligament and fascia'], '#cfc6a8'], ['org', ['Organ ve zar', 'Organ and membrane'], '#d99a9a'], ['nv', ['Sinir', 'Nerve'], '#F2C94C'],
   ['art', ['Arter', 'Artery'], '#C8262E'], ['ven', ['Ven', 'Vein'], '#3A5FA6'], ['bone', ['Kemik', 'Bone'], '#E9DFC6']];
 /* katman kaydırıcısı: dıştan içe soyar */
-var DS_PEEL = [[['Hepsi', 'All'], []], [['Deri kaldırıldı', 'Skin removed'], ['skin']], [['Yüzeyel kaslar kaldırıldı', 'Superficial muscles removed'], ['skin', 'sm', 'bag']],
+var DS_PEEL = [[['Hepsi', 'All'], []], [['Deri kaldırıldı', 'Skin removed'], ['skin']], [['Derin fasya ve yüzeyel kaslar kaldırıldı', 'Deep fascia and superficial muscles removed'], ['skin', 'sm']],
   [['Derin kaslar kaldırıldı', 'Deep muscles removed'], ['skin', 'sm', 'bag', 'dm', 'org']], [['Yalnız kemik', 'Bone only'], ['skin', 'sm', 'bag', 'dm', 'org', 'nv', 'art', 'ven']]];
 var DS_F = [['org', ['Köken', 'Origin']], ['ins', ['Yapışma', 'Insertion']], ['inn', ['Sinir', 'Nerve supply']], ['act', ['İşlev', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']]];
 function dsInit() {
@@ -1844,9 +1856,11 @@ function dsInit() {
   var seen = {};
   S.parts.forEach(function (p) {
     if (!p.mesh) return;
-    p.cat = S.cat[p.id] || (p.kind === 'pl' ? 'org' : p.kind);
+    p.cat = S.cat[p.id] || (p.kind === 'pl' ? 'org' : p.kind === 'fas' ? 'bag' : p.kind);
     if (!seen[p.id]) { seen[p.id] = 1; D.ids.push({ id: p.id, cat: p.cat, n: S.nm[p.id] || NAMES[p.id] || [p.id, p.id] }); }
   });
+  if (S.fascia) { D.ids.push({ id: 'fas:derin', cat: 'bag', n: ['Derin fasya', 'Deep fascia'] }); S.nm['fas:derin'] = ['Derin fasya', 'Deep fascia'];
+    if (!S.info['fas:derin']) S.info['fas:derin'] = { org: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya).', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm).'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen direnç kaybı çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the loss of resistance on crossing a fascia guides many blocks.'] }; }
   D.ids.sort(function (a, b) { return w(a.n[0], a.n[1]).localeCompare(w(b.n[0], b.n[1]), EN ? 'en' : 'tr'); });
 }
 function dsApply() {
@@ -1857,6 +1871,12 @@ function dsApply() {
     m.emissive.setHex(sel ? 0x6a4a10 : p.e0); m.opacity = sel ? 1 : p.o0; m.transparent = !sel && p.o0 < 1; m.needsUpdate = true;
   });
   if (S.skin) S.skin.visible = !D.iso && D.cat.skin !== false;
+  if (S.fascia) { var fs = D.sel === 'fas:derin'; S.fascia.visible = D.on && (D.iso ? fs : D.cat.bag !== false && !D.hid['fas:derin'] && (D.peel || 0) < 2); S.fascia.material.emissive.setHex(fs ? 0x6a4a10 : 0); S.fascia.material.opacity = fs ? 0.6 : 0.35; }
+  /* diseksiyon açıkken USG ve prob kapanır (Sln, 26 Ara 2026: "Diseksiyon açıldığında usg ve prob kapansın"); 3B kesit penceresi de kalkar */
+  S.root.classList.toggle('ds-on', D.on);
+  [S.probe, S.ghostP, S.ndl, S.la3].forEach(function (o) { if (o) { if (D.on) { if (o.userData.v0 == null) o.userData.v0 = o.visible; o.visible = false; } else if (o.userData.v0 != null) { o.visible = o === S.ghostP ? S.ghost : o.userData.v0; o.userData.v0 = null; } } });
+  if (D.on) S.anim = null;
+  S.dirty = true;
   dsRender();
 }
 function dsName(id) { var n = S.nm[id] || NAMES[id]; return n ? w(n[0], n[1]) : id; }
@@ -1888,10 +1908,10 @@ function dsRender() {
 function dsSelect(id) { var D = S.ds; D.sel = id; if (!id) D.iso = false; dsApply(); }
 function dsBind() {
   var R = S.root, box = R.querySelector('.svp-ds'), D = S.ds, btn = R.querySelector('.b-dis'), peel = box.querySelector('.ds-peel input'), po = box.querySelector('.ds-peel output');
-  function show(on) { D.on = on; box.hidden = !on; btn.setAttribute('aria-pressed', on); if (on) dsRender(); }
+  function show(on) { D.on = on; box.hidden = !on; btn.setAttribute('aria-pressed', on); dsApply(); }
   btn.onclick = function () { show(!D.on); };
   box.querySelector('.ds-x').onclick = function () { show(false); };
-  function setPeel(k) { var off = DS_PEEL[k][1]; DS_CAT.forEach(function (c) { D.cat[c[0]] = off.indexOf(c[0]) < 0; }); po.textContent = w(DS_PEEL[k][0][0], DS_PEEL[k][0][1]); dsApply(); }
+  function setPeel(k) { D.peel = k; var off = DS_PEEL[k][1]; DS_CAT.forEach(function (c) { D.cat[c[0]] = off.indexOf(c[0]) < 0; }); po.textContent = w(DS_PEEL[k][0][0], DS_PEEL[k][0][1]); dsApply(); }
   peel.oninput = function () { setPeel(+peel.value); };
   po.textContent = w(DS_PEEL[0][0][0], DS_PEEL[0][0][1]);
   box.addEventListener('click', function (ev) {
@@ -1909,6 +1929,7 @@ function dsBind() {
 function dsPick(ray) {
   if (!S.ds || !S.ds.on) return false;
   var ms = S.parts.filter(function (p) { return p.mesh && p.mesh.visible; }).map(function (p) { return p.mesh; });
+  if (S.fascia && S.fascia.visible) ms.push(S.fascia);
   var h = ray.intersectObjects(ms, false)[0]; if (!h) return false;
   dsSelect(h.object.userData.part.id); return true;
 }
@@ -1952,7 +1973,7 @@ function bindUI() {
     var sh = skinHit(), onP = ray.intersectObject(S.probe, true).length > 0;
     if (!onP && sh && Math.hypot(sh.x - S.pose.x, sh.y - S.pose.y) < 0.035) onP = true;
     var probe = S.fmode === 'prob' || (S.fmode === 'oto' && onP);
-    if (S.fmode === 'kamera') probe = false;
+    if (S.fmode === 'kamera' || (S.ds && S.ds.on)) probe = false;
     drag = probe ? { mode: 'p', ox: sh ? S.pose.x - sh.x : null, oy: sh ? S.pose.y - sh.y : null } : { mode: 'o', x: e.clientX, y: e.clientY };
     drag.t0 = performance.now(); drag.sx = e.clientX; drag.sy = e.clientY; drag.pose = { x: S.pose.x, y: S.pose.y };
     c3.style.cursor = drag.mode === 'p' ? 'grabbing' : 'move';
@@ -2082,7 +2103,7 @@ function loop() {
     if (S.B.bands) bands(S.sec);
     S.m = match(S.pose);
     /* 3B kesit: prob düzleminin kranial yarısı kaldırılır */
-    if (S.cut) {
+    if (S.cut && !(S.ds && S.ds.on)) {
       var mw = S.M.matrixWorld, cW = S.f.C.clone().applyMatrix4(mw), dir = function (v) { return v.clone().transformDirection(mw); };
       var eW = dir(S.f.E), lW = dir(S.f.L), dW = dir(S.f.D);
       S.clip.setFromNormalAndCoplanarPoint(eW.clone().negate(), cW);
@@ -2167,6 +2188,7 @@ var CSS =
   '.svp-tips{margin:8px 0 0;padding:8px 10px;border:1px solid #2c444c;border-radius:10px;background:#101c21;color:#D7E3E6;font-size:13px;line-height:1.45}.svp-tips summary{cursor:pointer;font-weight:700;color:#F2C94C;min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}.svp-tips summary::-webkit-details-marker{display:none}.svp-tips summary::after{content:"▸";margin-left:auto;transition:transform .15s}.svp-tips[open] summary::after{transform:rotate(90deg)}.svp-tips ol{margin:6px 0 6px 18px;padding:0}.svp-tips li{margin:0 0 5px}.svp-tips p{margin:6px 0 0;color:#9fb3b8;font-size:12px}' +
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
+  '.svp.ds-on .svp-us,.svp.ds-on .svp-k,.svp.ds-on .svp-pad,.svp.ds-on .svp-flip,.svp.ds-on .svp-help,.svp.ds-on .svp-b>button:not(.b-dis):not(.b-lab):not(.b-pos){display:none}.svp.ds-on .svp-ds{flex:0 0 320px}' +
   '.svp-ds{flex:0 0 280px;min-width:0;max-height:100%;overflow-y:auto;background:#101d22;border:1px solid #23383f;border-radius:10px;padding:8px 10px;font-size:14px}.svp-ds[hidden]{display:none}' +
   '.ds-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ds-h b{flex:1}.ds-h button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;cursor:pointer}.ds-x{font-size:20px;width:40px;padding:0!important}' +
   '.ds-peel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}.ds-peel input{flex:1;min-width:120px;accent-color:#0B6E7F}.ds-peel output{width:100%;color:#9AADB4;font-size:13px}' +
@@ -2180,7 +2202,7 @@ var CSS =
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
   '.svp-b button[aria-pressed=true]{background:#0B6E7F;border-color:#0B6E7F}.svp-b button:disabled{opacity:.45;cursor:not-allowed}.svp-b .b-ndl:not(:disabled){background:#1f7a46;border-color:#27AE60}' +
   '.svp-s{margin:0;padding:4px 14px 10px;font-size:13px;color:#9AADB4}' +
-  '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}.svp-ds{flex:none;width:100%;max-height:60vh;box-sizing:border-box}}';
+  '@media (max-width:820px){.svp{overflow-y:auto;-webkit-overflow-scrolling:touch}.svp-m{flex-direction:column;flex:none}.svp-3d{height:42vh;min-height:260px;flex:none}.svp-us{flex:none;width:100%}.svp-uw{width:100%;max-height:none}.svp-qt{min-width:0;font-size:13.5px}.svp-k input{width:120px}.svp-h{flex-wrap:wrap;row-gap:6px}.svp-h b{flex:1 1 60%;font-size:14px;line-height:1.3}.svp-sel{flex:1 1 100%;margin-left:0}.svp-sel select{flex:1;min-width:0;width:100%}.svp-ds,.svp.ds-on .svp-ds{flex:none;width:100%;max-height:60vh;box-sizing:border-box}}';
 
 /* yalnız test için (tarayıcısız doğrulama) */
 export var __test = { prepNeedle3d: prepNeedle3d, vesselPts: vesselPts, bonePts: bonePts, musPts: musPts, laBest: laBest, laFit: laFit, bands: bands, setup: setup, prep: prep, solveExpert: solveExpert, BLOK: BLOK, set: function (s) { S = s; }, drawUS: drawUS, seat: seat, drawAnim: drawAnim, buildSkin: buildSkin, frame: frame, section: section, match: match, hints: hints, skinH: skinH };
