@@ -1686,7 +1686,7 @@ function drawUS(now) {
     g.save(); g.globalAlpha = 1 - alpha / 0.6; g.font = '600 13px system-ui,sans-serif'; g.textAlign = 'center';
     var done = {}, bxs = [];
     sec.forEach(function (o) {
-      var nm = (S.B.names && S.B.names[o.id]) || NAMES[o.id] || (S.nmEk && S.nmEk[o.id]); if (!nm) return; var t = w(nm[0], nm[1]); if (done[t]) return; done[t] = 1;
+      var nm = (S.B.names && S.B.names[o.id]) || NAMES[o.id] || (S.nmEk && S.nmEk[o.id]); if (!nm) return; var t = term(w(nm[0], nm[1])); if (done[t]) return; done[t] = 1;
       var c = P(o.c); c = [c[0] * tr.s + tr.tx, c[1] * tr.s + tr.ty];
       if (c[0] < cx0 - half + 10 || c[0] > cx0 + half - 10 || c[1] < 14 || c[1] > Hh - 8) return;
       var col = o.kind === 'art' ? '#ff6b6b' : o.kind === 'ven' ? '#7fa8ff' : o.kind === 'nv' ? '#F2C94C' : '#e9e1cf';
@@ -1896,13 +1896,24 @@ function surfPts(want) {
 
 /* ---------- arayüz ---------- */
 /* ---------- diseksiyon (3Banatomibirleştirilmis.md): katman katman ve yapı yapı gösterme/gizleme, bilgi kartı ---------- */
-var DS_CAT = [['skin', ['Deri', 'Skin'], '#E8B89A'], ['sm', ['Yüzeyel kas', 'Superficial muscle'], '#BF5A4E'], ['dm', ['Derin kas', 'Deep muscle'], '#A83E38'],
-  ['bag', ['Bağ ve fasya', 'Ligament and fascia'], '#cfc6a8'], ['org', ['Organ ve zar', 'Organ and membrane'], '#d99a9a'], ['nv', ['Sinir', 'Nerve'], '#F2C94C'],
+var DS_CAT = [['skin', ['Deri (kutis)', 'Skin'], '#E8B89A'], ['sm', ['Yüzeyel kas', 'Superficial muscle'], '#BF5A4E'], ['dm', ['Derin kas', 'Deep muscle'], '#A83E38'],
+  ['bag', ['Ligaman ve fasya', 'Ligament and fascia'], '#cfc6a8'], ['org', ['Organ ve membran', 'Organ and membrane'], '#d99a9a'], ['nv', ['Sinir', 'Nerve'], '#F2C94C'],
   ['art', ['Arter', 'Artery'], '#C8262E'], ['ven', ['Ven', 'Vein'], '#3A5FA6'], ['bone', ['Kemik', 'Bone'], '#E9DFC6']];
 /* katman kaydırıcısı: dıştan içe soyar */
 var DS_PEEL = [[['Hepsi', 'All'], []], [['Deri kaldırıldı', 'Skin removed'], ['skin']], [['Derin fasya ve yüzeyel kaslar kaldırıldı', 'Deep fascia and superficial muscles removed'], ['skin', 'sm']],
   [['Derin kaslar kaldırıldı', 'Deep muscles removed'], ['skin', 'sm', 'bag', 'dm', 'org']], [['Yalnız kemik', 'Bone only'], ['skin', 'sm', 'bag', 'dm', 'org', 'nv', 'art', 'ven']]];
-var DS_F = [['tan', ['Tanım', 'Description']], ['lay', ['Katmanlar (deriden derine)', 'Layers (skin to deep)']], ['org', ['Köken', 'Origin']], ['ins', ['Yapışma', 'Insertion']], ['inn', ['Sinir', 'Nerve supply']], ['act', ['İşlev', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']]];
+/* akademik terminoloji (Sln 26 Ara 2026: "Zar yerine membran yazalım tamamen akademik ifadeler yer alsın"): paketlerden ve atlastan gelen Türkçe adlar ve kart metinleri gösterilirken günlük sözcükler anatomi terimine çevrilir */
+var TERM = [['plevra kubbesi', 'kupula plevra'], ['kaburgaların', 'kostaların'], ['kaburgalar', 'kostalar'], ['kaburgayı', 'kostayı'], ['kaburganın', 'kostanın'], ['kaburga', 'kosta'],
+  ['zarı', 'membranı'], ['zar', 'membran'], ['deri altı yağın', 'subkutan yağ dokusunun'], ['deri altı', 'subkutan'], ['ciltaltı', 'subkutan'], ['kalça kemiği', 'os koksa'], ['sternum gövdesi', 'korpus sterni'],
+  ['omurgayı', 'kolumna vertebralisi'], ['omurga', 'kolumna vertebralis'], ['karın içi basıncı', 'intraabdominal basıncı'], ['karın içeriğini', 'abdominal organları'], ['karın kasları', 'abdominal kaslar'],
+  ['karın duvarı', 'abdominal duvar'], ['karın fasyası', 'abdominal fasya'], ['uylukta', 'femoral bölgede'], ['kolda', 'brakiyal bölgede'], ['bağ', 'ligaman'], ['göğüs duvarı', 'toraks duvarı']];
+var TL = 'a-zçğıöşüâîûA-ZÇĞİÖŞÜ', TERM_RE = TERM.map(function (t) { return [new RegExp('(^|[^' + TL + '])(' + t[0] + ')(?=$|[^' + TL + '])', 'gi'), t[1]]; });
+function term(t) {
+  if (EN || !t) return t;
+  TERM_RE.forEach(function (r) { t = t.replace(r[0], function (m, pre, word) { var o = r[1]; if (word[0] !== word[0].toLocaleLowerCase('tr')) o = o[0].toLocaleUpperCase('tr') + o.slice(1); return pre + o; }); });
+  return t;
+}
+var DS_F = [['tan', ['Tanım', 'Description']], ['lay', ['Katmanlar (deriden derine)', 'Layers (skin to deep)']], ['org', ['Orijin', 'Origin']], ['ins', ['İnsersiyo', 'Insertion']], ['inn', ['İnnervasyon', 'Nerve supply']], ['act', ['Fonksiyon', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']]];
 /* derin fasyanın bölgedeki adı (Sln, 26 Ara 2026: "Femoral ve alt ekstremitede fasya adları yazmıyor. Örneğin fascia lata") */
 /* her bloğun hedef fasyal düzlemi ve deriden hedefe fasya katmanları (Sln 26 Ara 2026: "Tüm fasialara bak adları belirle ve yaz").
    Düzlem diseksiyonda şematik ince bir yaprak olarak LA merkezinden, uzman pozunun prob ekseninde çizilir; ad 3B'de etiketlenir. [ad TR, ad EN, katmanlar TR, katmanlar EN] */
@@ -1961,7 +1972,7 @@ var BFAS = {
 var FASN = { ing: ['Fasya lata', 'Fascia lata'], acb: ['Fasya lata', 'Fascia lata'], glt: ['Fasya lata ve gluteal fasya', 'Fascia lata and gluteal fascia'], diz: ['Fasya lata ve krural fasya', 'Fascia lata and crural fascia'],
   pop: ['Fasya lata (popliteal fasya)', 'Fascia lata (popliteal fascia)'], aya: ['Krural fasya', 'Crural fascia'], kol: ['Brakiyal fasya', 'Brachial fascia'], onk: ['Antebrakiyal fasya', 'Antebrachial fascia'],
   ust: ['Derin fasya (pektoral ve aksiller fasya)', 'Deep fascia (pectoral and axillary fascia)'], omz: ['Deltoid ve aksiller fasya', 'Deltoid and axillary fascia'], isb: ['Derin servikal fasya (yüzeyel yaprak)', 'Deep cervical fascia (investing layer)'],
-  boy: ['Derin servikal fasya (yüzeyel yaprak)', 'Deep cervical fascia (investing layer)'], gog: ['Pektoral fasya', 'Pectoral fascia'], kos: ['Pektoral ve karın fasyası', 'Pectoral and abdominal fascia'], tap: ['Karın duvarı derin fasyası', 'Deep fascia of the abdominal wall'],
+  boy: ['Derin servikal fasya (yüzeyel yaprak)', 'Deep cervical fascia (investing layer)'], gog: ['Pektoral fasya', 'Pectoral fascia'], kos: ['Pektoral ve karın fasyası', 'Pectoral and abdominal fascia'], tap: ['Abdominal duvarın derin fasyası', 'Deep fascia of the abdominal wall'],
   kar: ['Karın duvarı ve torakolomber fasya', 'Abdominal wall and thoracolumbar fascia'], esp: ['Torakolomber fasya', 'Thoracolumbar fascia'], pvb: ['Torakolomber fasya', 'Thoracolumbar fascia'], pel: ['Torakolomber fasya', 'Thoracolumbar fascia'], lom: ['Torakolomber fasya', 'Thoracolumbar fascia'] };
 function dsInit() {
   /* paketlerden gelen yarı İngilizce adlar Türkçeleştirilir */
@@ -1976,7 +1987,7 @@ function dsInit() {
   });
   if (S.fascia) { var fn = FASN[S.B.pkg] || ['Derin fasya', 'Deep fascia']; D.ids.push({ id: 'fas:derin', cat: 'bag', n: fn }); S.nm['fas:derin'] = fn;
     if (!S.info['fas:derin']) S.info['fas:derin'] = { tan: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya).', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm).'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen direnç kaybı çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the loss of resistance on crossing a fascia guides many blocks.'] }; }
-  D.ids.sort(function (a, b) { return w(a.n[0], a.n[1]).localeCompare(w(b.n[0], b.n[1]), EN ? 'en' : 'tr'); });
+  D.ids.sort(function (a, b) { return term(w(a.n[0], a.n[1])).localeCompare(term(w(b.n[0], b.n[1])), EN ? 'en' : 'tr'); });
 }
 function dsApply() {
   var D = S.ds; if (!D) return;
@@ -1994,7 +2005,7 @@ function dsApply() {
   S.dirty = true;
   dsRender();
 }
-function dsName(id) { var n = S.nm[id] || NAMES[id]; return n ? w(n[0], n[1]) : id; }
+function dsName(id) { var n = S.nm[id] || NAMES[id]; return n ? term(w(n[0], n[1])) : id; }
 function dsRender() {
   var D = S.ds, R = S.root, box = R.querySelector('.svp-ds'); if (!box || !D) return;
   var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -2007,7 +2018,7 @@ function dsRender() {
     var I = S.info[D.sel] || {}, c = DS_CAT.filter(function (x) { return x[0] === (D.ids.find(function (o) { return o.id === D.sel; }) || {}).cat; })[0];
     card.hidden = false;
     card.innerHTML = '<b>' + e(dsName(D.sel)) + '</b>' + (c ? '<span class="ds-k"><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + '</span>' : '') +
-      DS_F.filter(function (f) { return I[f[0]]; }).map(function (f) { return '<p><em>' + w(f[1][0], f[1][1]) + ':</em> ' + e(w(I[f[0]][0], I[f[0]][1])) + '</p>'; }).join('') +
+      DS_F.filter(function (f) { return I[f[0]]; }).map(function (f) { return '<p><em>' + w(f[1][0], f[1][1]) + ':</em> ' + e(term(w(I[f[0]][0], I[f[0]][1]))) + '</p>'; }).join('') +
       (DS_F.some(function (f) { return I[f[0]]; }) ? '' : '<p class="ds-m">' + w('Bu yapı için atlas bilgisi yok.', 'No atlas notes for this structure.') + '</p>') +
       '<div class="ds-a"><button type="button" class="ds-iso" aria-pressed="' + D.iso + '">' + (D.iso ? w('Hepsini göster', 'Show all') : w('Yalnız bunu göster', 'Show only this')) + '</button>' +
       '<button type="button" class="ds-hide">' + (D.hid[D.sel] ? w('Göster', 'Show') : w('Gizle', 'Hide')) + '</button><button type="button" class="ds-un">' + w('Seçimi kaldır', 'Deselect') + '</button></div>';
@@ -2015,7 +2026,7 @@ function dsRender() {
   box.querySelector('.ds-list').innerHTML = DS_CAT.filter(function (c) { return c[0] !== 'skin' && cnt[c[0]]; }).map(function (c) {
     return '<details><summary><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + ' (' + cnt[c[0]] + ')</summary><ul>' +
       D.ids.filter(function (o) { return o.cat === c[0]; }).map(function (o) {
-        return '<li><label><input type="checkbox" data-id="' + e(o.id) + '"' + (D.hid[o.id] ? '' : ' checked') + (D.cat[c[0]] === false ? ' disabled' : '') + '></label><button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(w(o.n[0], o.n[1])) + '</button></li>';
+        return '<li><label><input type="checkbox" data-id="' + e(o.id) + '"' + (D.hid[o.id] ? '' : ' checked') + (D.cat[c[0]] === false ? ' disabled' : '') + '></label><button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(term(w(o.n[0], o.n[1]))) + '</button></li>';
       }).join('') + '</ul></details>';
   }).join('');
   var open = box._open || {}; box.querySelectorAll('.ds-list details').forEach(function (d, j) { if (open[j]) d.open = true; d.ontoggle = function () { open[j] = d.open; box._open = open; }; });
