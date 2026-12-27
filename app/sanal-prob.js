@@ -24,7 +24,7 @@ var GEN_EV = [
   [7800, 11000, ['3. LA hedefi geniş çevreler; damar lümenine girmez.', '3. LA surrounds the target widely; it does not enter a vessel lumen.']]
 ];
 /* sürüm etiketi: telefonda eski dosyanın önbellekten gelip gelmediği başlıktan görülür */
-var SVP_SURUM = '27.12 fasya çizimi';
+var SVP_SURUM = '27.12 yazısız';
 var BLOK = {
   fnb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
@@ -2084,7 +2084,7 @@ function dsRender() {
 /* diseksiyonda 3B etiketleri: fasya ve bağların adları her zaman, seçili yapının adı da yazılır ("Etiketler" açıkken) */
 function dsLabels() {
   var D = S.ds, box = S.root.querySelector('.svp-3l'); if (!box) return;
-  if (!D || !D.on || !S.labels) { if (box.innerHTML) box.innerHTML = ''; return; }
+  if (!D || !D.on || !S.labels || S.l3off) { if (box.innerHTML) box.innerHTML = ''; return; }
   var c3 = S.root.querySelector('.svp-c3'), W = c3.clientWidth, H = c3.clientHeight, out = [], v = new THREE.Vector3();
   function anchor(o) {
     if (!o.userData.anc) {
@@ -2177,6 +2177,12 @@ function dsBind() {
   box.querySelector('.ds-all').onclick = function () { D.hid = {}; D.iso = false; peel.value = 0; setPeel(0); };
 }
 /* 3B'de kısa dokunuş (sürüklemeden): panel açıkken görünen yapıyı seçer */
+function l3toast() {
+  var R = S.root, c = R.querySelector('.svp-c3'), t = R.querySelector('.svp-tst'); if (!c) return;
+  if (!t) { t = document.createElement('div'); t.className = 'svp-tst'; c.parentNode.appendChild(t); }
+  t.textContent = S.l3off ? w('Yazılar gizlendi. Geri getirmek için boş bir yere dokunun.', 'Labels hidden. Tap an empty spot to bring them back.') : w('Yazılar gösteriliyor.', 'Labels shown.');
+  t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 1800);
+}
 function dsPick(ray) {
   if (!S.ds || !S.ds.on) return false;
   var ms = S.parts.filter(function (p) { return p.mesh && p.mesh.visible; }).map(function (p) { return p.mesh; });
@@ -2263,6 +2269,8 @@ function bindUI() {
     /* kısa dokunuş: diseksiyon açıksa yapı seçilir, prob yerinde kalır */
     if (drag && e && e.type === 'pointerup' && performance.now() - drag.t0 < 350 && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 7) {
       ndc(e); if (dsPick(ray)) { S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); drag = null; c3.style.cursor = 'default'; return; }
+      /* boş yere kısa dokunuş: 3B'deki bütün yazılar gizlenir ya da geri gelir; yazısız anatomi (Sln 27 Ara 2026, kural 19) */
+      if ((S.ds && S.ds.on) || drag.mode === 'o') { S.l3off = !S.l3off; var hp = R.querySelector('.svp-help'); if (hp) hp.hidden = !!S.l3off; S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); drag = null; c3.style.cursor = 'default'; l3toast(); S.dirty = true; return; }
     }
     if (drag && drag.mode === 'p') trySnap(); drag = null; c3.style.cursor = 'default';
   }
@@ -2464,7 +2472,7 @@ var CSS =
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp.ds-on .svp-us,.svp.ds-on .svp-k,.svp.ds-on .svp-pad,.svp.ds-on .svp-flip,.svp.ds-on .svp-help,.svp.ds-on .svp-b>button:not(.b-dis):not(.b-lab):not(.b-pos){display:none}.svp.ds-on .svp-ds{flex:0 0 320px}' +
-  '.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l svg{position:absolute;left:0;top:0}.svp-3l line{stroke:#cfc6a8;stroke-width:1}.svp-3l circle{fill:#F2C94C}.svp-3l span{position:absolute;box-sizing:border-box;height:22px;line-height:16px;overflow:hidden;text-overflow:ellipsis;background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
+  '.svp-help[hidden],.svp-tst[hidden]{display:none!important}.svp-tst{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(8,14,18,.85);color:#fff;border:1px solid #0B6E7F;border-radius:16px;padding:6px 12px;font-size:13px;pointer-events:none;z-index:5;max-width:90%;text-align:center}.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l svg{position:absolute;left:0;top:0}.svp-3l line{stroke:#cfc6a8;stroke-width:1}.svp-3l circle{fill:#F2C94C}.svp-3l span{position:absolute;box-sizing:border-box;height:22px;line-height:16px;overflow:hidden;text-overflow:ellipsis;background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
   '.svp-ds{flex:0 0 280px;min-width:0;max-height:100%;overflow-y:auto;background:#101d22;border:1px solid #23383f;border-radius:10px;padding:8px 10px;font-size:14px}.svp-ds[hidden]{display:none}' +
   '.ds-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ds-h b{flex:1}.ds-h button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;cursor:pointer}.ds-x{font-size:20px;width:40px;padding:0!important}' +
   '.ds-peel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}.ds-peel input{flex:1;min-width:120px;accent-color:#0B6E7F}.ds-peel output{width:100%;color:#9AADB4;font-size:13px}' +
