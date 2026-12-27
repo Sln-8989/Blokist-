@@ -533,16 +533,16 @@ function APP(D){
       la:[B(110,118,30,40,18,26),B(112,122,42,100,86,88),B(112,124,48,190,118,114)],o:[110,118],nd:[[124,2,110,114]],
       sg:RC(46,248,16,50,'pl-bn')+RC(62,248,358,8)+RC(66,258,264,8)+RC(66,268,134,16)+RC(66,286,84,8,'pl-bn')+RC(150,288,270,7,'pl-bn')+T(346,255,'trapezius')+T(232,265,'romboid majör')+T(206,280,'erektör spina')+T(330,296,'kosta'),
       sl:[L(86,146,285,3),L(70,196,285,4),L(68,300,286,4)],so:[112,285],sdot:[[136,285,1]],snd:[[170,246,114,283]],
-      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T5 düzeyinde kesit. LA erektör spina ile transvers çıkıntı arasında yassı bir tabaka olarak kraniokaudal yönde geniş yayılır; önce T5, sonra T3–T7 dorsal dalları tutulur, T2 ve T8 değişkendir. Kadavra ve gönüllü çalışmalarının derlemesinde LA erektör spina planında her zaman, paravertebral aralıkta ve interkostal aralıklarda yaklaşık yarısında, epidural aralıkta yaklaşık üçte birinde görüldü; bu yüzden ön ve yan göğüs duvarındaki etki değişkendir.',
+      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T5 düzeyinde kesit. LA erektör spina ile transvers çıkıntı arasında yassı bir tabaka olarak kraniokaudal yönde yayılır. En olası yayılım erektör spina planı boyuncadır; önce T5, sonra T3–T7 dorsal dalları tutulur. Daha az olası olarak T2 ve T8’e, paravertebral ve interkostal aralıklara ve epidural aralığa yayılır; ön ve yan göğüs duvarı analjezisi bu yayılıma bağlıdır.',
       src:[['Ivanusic 2018',D+'10.1097/AAP.0000000000000789'],['Schwartzmann 2020',D+'10.1007/s12630-020-01613-8']]};
     var QLTOP=FLK+RC(40,20,56,206,'pl-mt')+T(60,40,'QL'),QLFC='Yandan görünüm, kranial üstte, anterior sağda; altta L2 düzeyinde kesit (ES: erektör spina, QL: kuadratus lumborum). ';
     C.ql1={t:'QL1',top:QLTOP,nv:fl([0,3,2,1,2]),la:[B(100,150,14,40,20,22),B(100,152,26,130,50,60),B(100,148,40,220,108,80)],o:[100,150],nd:[[340,200,104,152]],
       sg:QLS,sl:[L(138,190,271,3),L(132,250,271,4),L(124,330,271,4)],so:[140,271],snd:[[330,246,144,268]],
-      fc:QLFC+'QL1’de LA kuadratus lumborumun lateral kenarına, transversus abdominis aponevrozu boyunca verilir ve ince tabaka olarak öne, TAP planının arka kısmına yayılır; önce T12, sonra T11 ve L1 tutulur. T10 değişkendir; paravertebral yayılım tutarlı değildir.',
+      fc:QLFC+'QL1’de LA kuadratus lumborumun lateral kenarına, transversus abdominis aponevrozu boyunca verilir ve ince tabaka olarak anteriora, TAP planının posterior kısmına yayılır. En olası yayılım T12 ve L1 sinirlerinedir. Daha az olası olarak T10–T11’e ve paravertebral aralığa yayılır.',
       src:[['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524'],['Carney 2011',D+'10.1111/j.1365-2044.2011.06855.x']]};
     C.ql2={t:'QL2',top:QLTOP+LN(40,24,40,228,'pl-fs pl-dsh')+T(4,240,'QL arka yüzü / TLF'),nv:fl([0,3,2,1,2]),la:[BD([42,132,43,157,42,182],6,5),BD([42,90,43,156,42,222],8,6),BD([42,56,44,150,42,230],10,7)],o:[43,157],nd:[[340,210,46,158]],
       sg:QLS,sl:[V(73,261,275,1.8),V(73,257,279,2.4),V(73,254,283,3)],so:[73,268],snd:[[330,246,76,266]],
-      fc:QLFC+'QL2’de LA kuadratus lumborumun arka yüzü ile erektör spina arasına, torakolomber fasyanın orta yaprağı boyunca verilir ve bu plan boyunca QL’nin arka yüzünde dar bir şerit halinde kalır. Hastalarda BT’de yayılım çoğunlukla enjeksiyon bölgesindeydi (QL arka yüzü, kısmen TAP planı); kadavrada sinir köklerine ve paravertebral alana yayılım değişkendi. Önce T12, sonra T11 ve L1; T10 değişkendir, T9’a ulaşmaz.',
+      fc:QLFC+'QL2’de LA kuadratus lumborumun posterior yüzü ile erektör spina arasına, torakolomber fasyanın orta tabakası boyunca verilir ve bu plan boyunca QL’nin posterior yüzünde dar bir şerit halinde kalır. En olası yayılım T12 ve L1 sinirlerinedir. Daha az olası olarak T10–T11’e, TAP planına ve paravertebral aralığa yayılır.',
       src:[['Balocco 2021',D+'10.1136/rapm-2020-101554'],['Carline 2016',D+'10.1093/bja/aew224'],['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524']]};
     C.ql3={t:'QL3',top:QLTOP+LN(100,30,100,232,'pl-fs pl-dsh')+T(104,236,'QL–psoas planı'),nv:fl([3,2,2,1,1]),la:[BD([100,206,101,180,100,146],7,9),BD([100,228,102,150,98,62],9,13),BD([100,234,104,130,96,4],11,20)],o:[100,180],nd:[[0,198,98,182]],
       sg:QLS,sl:[L(90,130,282,2.5),L(76,140,282,3.5),L(60,150,283,4)],so:[100,282],snd:[[10,246,100,280]],
@@ -595,7 +595,7 @@ function APP(D){
       la:[B(260,34,30,40,24,40),B(256,60,60,70,40,96),B(256,70,90,100,56,150)],o:[260,34],nd:[[290,0,262,30]],
       sg:RC(0,252,420,10)+RC(0,266,420,7)+RC(0,275,420,10,'pl-bn')+T(8,260,'eksternal oblik')+T(8,272,'interkostal kaslar')+T(8,283,'kosta'),
       sl:[L(230,300,264,2.5),L(190,330,264,3.5),L(150,370,264,4)],so:[260,264],snd:[[330,246,262,263]],
-      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 6. kosta düzeyinde kesit. LA 6. kosta üzerinde, eksternal oblik kas ile interkostal kaslar arasına verilir ve eksternal oblik kasın altında kaudale doğru yayılır; önce T6–T7, sonra T8–T9, değişken olarak T10. T11 genellikle dışında kalır. Hastalarda orta hatta T6–T9 bildirildi; ancak Thiel kadavralarında ön dallar boyanmadı, bu yüzden orta hat etkisi tartışmalıdır.',
+      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 6. kosta düzeyinde kesit. LA 6. kosta üzerinde, eksternal oblik kas ile interkostal kaslar arasına verilir ve eksternal oblik kasın derininde kaudale doğru yayılır. En olası yayılım T6–T9 lateral kutanöz dallarınadır. Daha az olası olarak T10’a ve orta hattaki anterior kutanöz dallara yayılır.',
       src:[['Elsharkawy 2021',D+'10.1093/pm/pnab296']]};
     C.rib={t:'Romboid interkostal (RIB)',top:LN(40,2,40,240,'pl-mx')+'<path d="M188 14 C182 80 176 150 170 214 L330 150 L340 20 Z" class="pl-bn" opacity=".6"/>'+T(260,90,'skapula'),
       nv:['T3','T4','T5','T6','T7','T8','T9'].map(function(l,i){return [l,H(50,404,20+32*i,24),24,20+32*i,[3,2,1,1,2,3,3][i]]}),
@@ -623,7 +623,7 @@ function APP(D){
       la:[B(150,140,26,30,30,30),B(150,128,40,50,76,74),B(150,120,60,70,110,90)],o:[150,140],nd:[[330,150,154,140]],
       sg:RC(40,248,18,50,'pl-bn')+RC(58,252,92,34)+RC(152,252,98,30)+RC(252,254,88,26)+RC(120,290,140,7,'pl-bn')+T(64,268,'multifidus')+T(160,268,'longissimus')+T(258,268,'iliocostalis'),
       sl:[V(151,262,282,3),V(151,256,286,4),V(151,252,289,5.5)],so:[151,272],snd:[[330,246,155,270]],
-      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta L3 düzeyinde kesit. LA multifidus ile longissimus arasındaki fasyal plana verilir ve bu plan boyunca kraniale (yaklaşık 6,5 cm) kaudale göre (yaklaşık 3,9 cm) daha çok yayılır. Önce L3, sonra L2 ve L4 dorsal dalları; L1 değişkendir. Etki sırtta, enjeksiyon çevresiyle sınırlıdır.',
+      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta L3 düzeyinde kesit. LA multifidus ile longissimus arasındaki fasyal plana verilir ve bu plan boyunca kraniale (yaklaşık 6,5 cm) kaudale göre (yaklaşık 3,9 cm) daha çok yayılır. En olası yayılım L3, ardından L2 ve L4 dorsal dallarınadır. Daha az olası olarak L1’e yayılır. Etki sırt bölgesiyle sınırlıdır.',
       src:[['Hand 2015',D+'10.1007/s12630-015-0431-y']]};
     C.rifpb={t:'RIFPB',top:LN(40,0,40,240,'pl-mx')+'<path class="pl-bn" d="M24 0 L56 0 L54 96 L40 124 L26 96Z"/>'+T(60,20,'sternum')+T(46,140,'ksifoid')+'<path class="pl-cm" d="M56 100 Q200 140 400 228"/>'+T(250,200,'Kosta kenarı'),
       nv:['T6','T7','T8','T9'].map(function(l,i){return [l,H(386,70,40+40*i,10),400,40+40*i,[2,1,1,2][i]]}),
@@ -728,7 +728,7 @@ function APP(D){
       src:[['Delbos 2019',D+'10.1016/j.bpa.2019.05.002']]};
     var P={};Object.keys(C).forEach(function(k){P[k]=function(){return gen(C[k])}});P._C=C;P._B=B;return P;
   })();
-  function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')+(GERC[k]?a3dBtn('g',k,bnEN()?'Realistic 3D anatomy (BodyParts3D)':'Gerçekçi 3B anatomi (BodyParts3D)'):'')+(GERC[k]?a3dBtn('v',k,bnEN()?'Virtual probe: 3D anatomy and ultrasound':'Sanal prob: 3B anatomi ve USG'):'')}
+  function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')+(GERC[k]?a3dBtn('v',k,bnEN()?'Dissection: 3D anatomy and ultrasound':'Diseksiyon: 3B anatomi ve USG'):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
     var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
