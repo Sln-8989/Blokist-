@@ -1433,11 +1433,14 @@ function build(S) {
       if (fwd && o.occ && fr % 4 === 0) { ray.set(cam.position, wp.clone().sub(cam.position).normalize()); var hit = ray.intersectObjects(meshes, false)[0]; o.hid = hit && hit.distance < cam.position.distanceTo(wp) - 0.025; }
       o.d.style.opacity = (o.occ && o.hid) ? '0' : '1';
     });
-    var placed = [];
+    var placed = [], pipR = pipBox && pipBox.style.display !== 'none' && pipBox.offsetWidth ? { l: w - 8 - pipBox.offsetWidth, t: 8, b: 8 + pipBox.offsetHeight } : null;
     labels.filter(function (o) { return o.fix; }).concat(labels.filter(function (o) { return !o.fix; })).forEach(function (o) {
       if (o.d.style.display === 'none' || o.d.style.opacity === '0') return;
       var x = parseFloat(o.d.style.left), y = parseFloat(o.d.style.top), wd = o.d.offsetWidth, ht = o.d.offsetHeight + 2;
       for (var k = 0; k < 8; k++) { var clash = placed.some(function (q) { return Math.abs(q.x - x) < (q.w + wd) / 2 + 2 && Math.abs(q.y - y) < ht; }); if (!clash) break; if (o.fix) x += (k % 2 ? -1 : 1) * (wd + 4) * (k + 1); else y += ht; }
+      /* etiket tuvalden taşmaz ve köşedeki üstten görünüm kutusunun üstüne binmez (Sln 27 Ara 2026, QL3 ekran görüntüsü) */
+      x = Math.max(wd / 2 + 4, Math.min(w - wd / 2 - 4, x));
+      if (pipR) { var top = y - 1.2 * ht, bot = y - 0.2 * ht; if (x + wd / 2 > pipR.l - 4 && top < pipR.b + 4 && bot > pipR.t - 4) { if (pipR.l - 6 - wd / 2 >= wd / 2 + 4) x = pipR.l - 6 - wd / 2; else y = pipR.b + 1.2 * ht + 6; } }
       o.d.style.top = y + 'px'; o.d.style.left = x + 'px'; placed.push({ x: x, y: y, w: wd });
     });
   }

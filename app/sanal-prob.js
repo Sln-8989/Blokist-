@@ -519,19 +519,20 @@ var BLOK = {
     src: ['Gerçek kare: Zanbak Mutlu ÖP ve ark. Braz J Anesthesiol 2025;75(6):844661, Şekil 1A (çocuk hasta, gerçek iğne görünür). İğne ve LA çizimi temsilîdir.', 'Real frame: Zanbak Mutlu ÖP et al. Braz J Anesthesiol 2025;75(6):844661, Figure 1A (child, real needle visible). Needle and LA drawing are illustrative.']
   },
   ql3: {
-    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
-    la3fix: { off: [-10.0,6.0,4.0], fit: [0.5314,0.5314,0.2597] },
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 27 Ara 2026: uç QL ile psoas majör arasında) */
+    la3fix: { off: [5.0,3.0,-3.0], fit: [0.3138,0.3138,0.1623] },
     pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL3, transmüsküler)', 'Quadratus lumborum block (QL3, transmuscular)'],
     title: ['Sanal prob · QL3 (sağ, L4 düzeyi, yonca işareti)', 'Virtual probe · QL3 (right, L4 level, shamrock sign)'],
     /* hasta lateral dekübitus; konveks prob iliak krista üstünde posterior aksiller hatta transvers, yonca işareti (TÇ, QL, psoas, ESK); iğne arkadan öne QL'yi geçer, uç QL ile psoas arasındaki fasya planında (Dam 2017; Hansen 2019) */
-    up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-79.5, -60.5, 965], tip3: [-79, -61, 965], la3: { at: [-80, -63, 965], r: [20, 14, 2.5] },
+    up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-79.5, -60.5, 1025], tip3: [-31.7, -39.4, 1025], la3: { at: [-31.7, -39.4, 1025], r: [14, 14, 4] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 100, nerve: 'ql', anchors: [['ql', [372, 258]], ['pso', [285, 412]]],
     names: { ql: ['QL', 'QL'], pso: ['PM', 'PM'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], lat: ['LD', 'LD'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], l4: ['L4', 'L4'], l3: ['L3', 'L3'] },
     img: 'usg-ql3.jpg', size: [660, 552], box: [0, 0, 660, 552], lab: [["m", 262, 122, "EO", "EO"], ["m", 170, 132, "İO", "IO"], ["m", 205, 170, "TA", "TA"], ["m", 428, 182, "LD", "LD"], ["m", 372, 258, "QL", "QL"], ["m", 285, 412, "PM", "PM"], ["m", 598, 337, "ESK", "ESM"], ["b", 470, 420, "TÇ", "TP"], ["b", 330, 524, "VK", "VB"]],
+    /* Sln 27 Ara 2026: "iğne daha alt tarafa gelmeli": uç QL'nin derin (anterior) kenarında, QL ile psoas majör arasındaki fasya planında (Børglum 2013; Dam 2017). 3B'de prob 60 mm kraniale alındı: önceki uzman pozunda kesit iliak kanattan geçiyor, QL kesite girmiyordu */
     /* uç QL'nin alt (ön) kenarında, QL ile psoas arasındaki planda; LA kas içine taşmaz (laIn) */
     /* Sln 25 Ara 2026: "QL3 TA ve QL altına yayılan koltuk değneği şeklinde": LA QL'nin ön kenarı boyunca (sap) uzanır, QL'nin lateral kenarından TA'nın altına kollanır (koltuk); kaslara girmez */
     /* Sln 25 Ara 2026: "QL3 blokta probu konveks prob göster ve iğne TA ile QL kas arasına gelsin" */
-    needle: [[619, 75], [292, 255]], tip: [297, 252], la: { cx: 324, cy: 303, rx: 100, ry: 70, rot: 0 }, art: [],
+    needle: [[619, 75], [307, 350]], tip: [312, 346], la: { cx: 345, cy: 340, rx: 110, ry: 55, rot: 10 }, art: [],
     laIn: [[452, 362], [452, 384], [300, 356], [282, 342], [274, 252], [200, 240], [196, 222], [322, 232], [300, 252], [300, 334]],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, QL\'nin içinden geçer.', 'The needle advances posterior to anterior in plane, through QL.']],
       [3000, 5200, ['1. Test dozu: LA QL ile psoas majör arasında görünür.', '1. Test dose: LA appears between QL and psoas major.']],
@@ -1132,6 +1133,33 @@ function blockFrame(B, J) {
   return { x: x, y: y, z: z };
 }
 function sagN(B) { var u = B.up; return new THREE.Vector3(u[2], 0, -u[0]).normalize(); }
+/* atlas ekinden gelen kasların üçgen yönleri karışık (sadeleştirme aracı): komşu üçgenler aynı yöne çevrilir, kapalı parçalar dışa bakar.
+   Yoksa çift yüzlü ışıkta üçgenler sırayla açık-koyu görünür (Sln 27 Ara 2026, QL3: "kırık üçgenli" kas yüzeyi) */
+function orientTris(pos, idx) {
+  var nT = idx.length / 3, key = function (i) { return Math.round(pos[i * 3] * 4e3) + ',' + Math.round(pos[i * 3 + 1] * 4e3) + ',' + Math.round(pos[i * 3 + 2] * 4e3); };
+  var vk = new Array(pos.length / 3), E = {}, t, e, a, b, k;
+  for (t = 0; t < pos.length / 3; t++) vk[t] = key(t);
+  for (t = 0; t < nT; t++) for (e = 0; e < 3; e++) { a = vk[idx[t * 3 + e]]; b = vk[idx[t * 3 + (e + 1) % 3]]; if (a === b) continue; k = a < b ? a + '|' + b : b + '|' + a; (E[k] || (E[k] = [])).push([t, a < b ? 1 : -1]); }
+  var done = new Uint8Array(nT), flip = function (u) { var x = idx[u * 3 + 1]; idx[u * 3 + 1] = idx[u * 3 + 2]; idx[u * 3 + 2] = x; };
+  var dirOf = function (u, ka, kb) { for (var q = 0; q < 3; q++) if (vk[idx[u * 3 + q]] === ka && vk[idx[u * 3 + (q + 1) % 3]] === kb) return 1; return -1; };
+  for (var s0 = 0; s0 < nT; s0++) {
+    if (done[s0]) continue; var comp = [s0], st = [s0]; done[s0] = 1;
+    while (st.length) {
+      var u = st.pop();
+      for (e = 0; e < 3; e++) {
+        a = vk[idx[u * 3 + e]]; b = vk[idx[u * 3 + (e + 1) % 3]]; if (a === b) continue; var L = E[a < b ? a + '|' + b : b + '|' + a]; if (!L || L.length !== 2) continue;
+        var w = L[0][0] === u ? L[1][0] : L[0][0]; if (done[w]) continue;
+        if (dirOf(w, a, b) === 1) flip(w); /* komşu ortak kenarı ters yönde gezmeli */
+        done[w] = 1; comp.push(w); st.push(w);
+      }
+    }
+    /* işaretli hacim: kapalı (ya da kapalıya yakın) parçada üçgenler dışa bakmalı */
+    var vol = 0; comp.forEach(function (u) { var i0 = idx[u * 3] * 3, i1 = idx[u * 3 + 1] * 3, i2 = idx[u * 3 + 2] * 3;
+      vol += pos[i0] * (pos[i1 + 1] * pos[i2 + 2] - pos[i1 + 2] * pos[i2 + 1]) - pos[i0 + 1] * (pos[i1] * pos[i2 + 2] - pos[i1 + 2] * pos[i2]) + pos[i0 + 2] * (pos[i1] * pos[i2 + 1] - pos[i1 + 1] * pos[i2]); });
+    if (vol < 0) comp.forEach(flip);
+  }
+}
+
 function mm(p, c) { return new THREE.Vector3((p[0] - c[0]) / 1000, (p[2] - c[2]) / 1000, -(p[1] - c[1]) / 1000); }
 function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)); }
 
@@ -1387,7 +1415,7 @@ function build(J, buf, img) {
   var COL = { bone: 0xE9DFC6, dm: 0xA83E38, sm: 0xBF5A4E, art: 0xC8262E, ven: 0x3A5FA6, nv: 0xF2C94C };
   S.parts.forEach(function (p) {
     var g = p.geo;
-    if (!g) { g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setIndex(new THREE.BufferAttribute(p.idx, 1)); g.computeVertexNormals(); }
+    if (!g) { if (p.ek && (p.kind === 'dm' || p.kind === 'sm')) orientTris(p.pos, p.idx); g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); g.setIndex(new THREE.BufferAttribute(p.idx, 1)); g.computeVertexNormals(); }
     var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips, clipIntersection: true })
       : p.kind === 'fas' ? new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.5, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true })
       : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
