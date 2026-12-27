@@ -63,3 +63,5 @@ Sitedeki 3B atlas ile sanal probdaki gerçekçi 3B anatominin birleştirilmesi v
 | kar | sifib çevresi (rsb, ql1–3, tfpb, ii, tlip, lpb sonraki gruplarda) | yalnız bilgi kartları ve katmanlar (atlas3d INFO) | grup 1: yalnız bilgi |
 
 Kayıt notu: uyluk (acb) femur cismi tek başına ICP'de eksen boyunca kayıyor; kasık dönüşümüyle başlanıp femur + ortak kaslarla (sartorius, vastuslar, RF, AL, AM, grasilis) kaydedildi, kalan hata 3,6 mm (kas şekilleri iki sürümde farklı). Bölge merkezinde komşu dönüşümden >20 mm uzaklaşan sonuç reddedilir.
+
+25. Hedef bölge ve yayılım metinleri tıbbi makale tonunda, akademik dille ve yorumsuz yazılır. Çalışmalar arasında fark olduğunda metin bunu tartışmaz; güncel verilere göre "En olası yayılım" ve "Daha az olası yayılım" olarak sıralanır. Kaynak satırı kalır. (Sln, 27 Ara 2026: "Mevcut güncel veriler ışığında yayılması en olası yerler daha az olası yerler olarak yazalım ve tıbbi makale tonunda akademik dille olacak.") İlk uygulama QL3; aynı yapı, yayılımı değişken olan diğer bloklara (ESP, QL1, QL2, TLIP, PVB, EOI) da uygulanabilir.
