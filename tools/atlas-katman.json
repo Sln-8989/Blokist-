@@ -1,0 +1,515 @@
+{
+"_meta": {
+"model": "jev-1.14.0",
+"tarih": "2026-12-26",
+"not": "Belirsiz adlar Jev Choice ile sınıflandı (tek istek, 89 soru, 8684 giriş belirteci); arter/ven adları kodla (ad kalıbı). Düşük güven (<0.8): üreterler, dural kese, psoas tendonu; kabul edildi."
+},
+"yapilar": {
+"Vastus medialis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Vastus intermedius": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Vastus lateralis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Adductor longus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Adductor magnus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Tibialis posterior": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Flexor digitorum longus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Flexor hallucis longus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Tibialis anterior": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Fibularis longus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Fibularis brevis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Psoas major": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Longissimus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Iliocostalis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Multifidus (schematic)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Longus colli": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Longus colli (inferior oblique part)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Longus colli (superior oblique part)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Longus capitis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Anterior scalene muscle": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Middle scalene muscle": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Trachea": {
+"jev": "organ_or_membrane",
+"conf": 1.0
+},
+"Semitendinosus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Semimembranosus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Biceps femoris long head": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Biceps femoris short head": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Iliocostalis thoracis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Longissimus thoracis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Spinalis thoracis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Semispinalis thoracis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Gluteus medius": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Piriformis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Superior gemellus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Inferior gemellus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Obturator internus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Quadratus femoris": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Intercostal muscles": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Pectoralis minor": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Serratus anterior": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Iliacus muscle": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Psoas major (tendon)": {
+"jev": "muscle",
+"conf": 0.56
+},
+"Pectineus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Posterior scalene muscle": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Levator scapulae": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Linea alba": {
+"jev": "ligament_fascia_or_sheath",
+"conf": 1.0
+},
+"Iliacus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Longissimus (erector spinae)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Iliocostalis (erector spinae)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Kidney": {
+"jev": "organ_or_membrane",
+"conf": 1.0
+},
+"Internal oblique muscle (schematic)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Transversus abdominis (schematic)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Rectus abdominis (schematic)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Posterior rectus sheath (schematic)": {
+"jev": "ligament_fascia_or_sheath",
+"conf": 1.0
+},
+"Quadratus lumborum (schematic)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Triceps, medial head": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Triceps, lateral head": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Triceps, long head": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Brachialis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Brachioradialis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Biceps, long head": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Biceps, short head": {
+"jev": "muscle",
+"conf": 1.0
+},
+"External intercostal muscles": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Rectus abdominis over the cartilages (schematic)": {
+"jev": "muscle",
+"conf": 0.98
+},
+"Dural sac (schematic)": {
+"jev": "organ_or_membrane",
+"conf": 0.76
+},
+"Ligamentum flavum (schematic)": {
+"jev": "ligament_fascia_or_sheath",
+"conf": 1.0
+},
+"Teres minor": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Teres major": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Extensor carpi radialis longus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Extensor carpi radialis brevis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Flexor carpi radialis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Palmaris longus": {
+"jev": "muscle",
+"conf": 0.94
+},
+"Flexor digitorum superficialis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Flexor digitorum superficialis (radial part)": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Flexor digitorum profundus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Flexor pollicis longus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Flexor carpi ulnaris": {
+"jev": "muscle",
+"conf": 1.0
+},
+"L4–L5 disc": {
+"jev": "bone_cartilage_or_disc",
+"conf": 1.0
+},
+"L5–S1 disc": {
+"jev": "bone_cartilage_or_disc",
+"conf": 1.0
+},
+"Right ureter": {
+"jev": "organ_or_membrane",
+"conf": 0.51
+},
+"Left ureter": {
+"jev": "organ_or_membrane",
+"conf": 0.54
+},
+"Parietal pleura (schematic)": {
+"jev": "organ_or_membrane",
+"conf": 1.0
+},
+"Serratus posterior superior": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Superior costotransverse ligament (schematic)": {
+"jev": "ligament_fascia_or_sheath",
+"conf": 1.0
+},
+"Subclavius": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Subscapularis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Supraspinatus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Infraspinatus": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Coracobrachialis": {
+"jev": "muscle",
+"conf": 1.0
+},
+"Cupula of the pleura (schematic)": {
+"jev": "organ_or_membrane",
+"conf": 1.0
+},
+"Femoral artery": {
+"code": "artery"
+},
+"Femoral vein": {
+"code": "vein"
+},
+"Great saphenous vein": {
+"code": "vein"
+},
+"Posterior tibial artery": {
+"code": "artery"
+},
+"Posterior tibial vein": {
+"code": "vein"
+},
+"Anterior tibial artery": {
+"code": "artery"
+},
+"Dorsalis pedis artery": {
+"code": "artery"
+},
+"Small saphenous vein": {
+"code": "vein"
+},
+"Subclavian artery": {
+"code": "artery"
+},
+"Vertebral artery": {
+"code": "artery"
+},
+"Inferior thyroid artery": {
+"code": "artery"
+},
+"Common carotid artery": {
+"code": "artery"
+},
+"Common carotid artery (upper part, schematic)": {
+"code": "artery"
+},
+"Internal jugular vein (schematic)": {
+"code": "vein"
+},
+"Popliteal artery": {
+"code": "artery"
+},
+"Popliteal vein": {
+"code": "vein"
+},
+"Descending genicular artery": {
+"code": "artery"
+},
+"Superomedial genicular artery": {
+"code": "artery"
+},
+"Superolateral genicular artery": {
+"code": "artery"
+},
+"Inferomedial genicular artery": {
+"code": "artery"
+},
+"Axillary artery": {
+"code": "artery"
+},
+"Axillary vein": {
+"code": "vein"
+},
+"Thoracoacromial artery": {
+"code": "artery"
+},
+"Thoracoacromial artery, pectoral branch": {
+"code": "artery"
+},
+"Lateral thoracic artery": {
+"code": "artery"
+},
+"Thoracodorsal artery": {
+"code": "artery"
+},
+"External iliac artery": {
+"code": "artery"
+},
+"External iliac vein": {
+"code": "vein"
+},
+"Internal jugular vein": {
+"code": "vein"
+},
+"Inferior epigastric artery (schematic course)": {
+"code": "artery"
+},
+"Brachial artery": {
+"code": "artery"
+},
+"Deep brachial artery": {
+"code": "artery"
+},
+"Suprascapular artery": {
+"code": "artery"
+},
+"Posterior circumflex humeral artery": {
+"code": "artery"
+},
+"Radial artery": {
+"code": "artery"
+},
+"Ulnar artery": {
+"code": "artery"
+},
+"Abdominal aorta": {
+"code": "artery"
+},
+"Right common iliac artery": {
+"code": "artery"
+},
+"Left common iliac artery": {
+"code": "artery"
+},
+"Right external iliac artery": {
+"code": "artery"
+},
+"Left external iliac artery": {
+"code": "artery"
+},
+"Right internal iliac artery": {
+"code": "artery"
+},
+"Left internal iliac artery": {
+"code": "artery"
+},
+"Inferior vena cava": {
+"code": "vein"
+},
+"Right common iliac vein": {
+"code": "vein"
+},
+"Left common iliac vein": {
+"code": "vein"
+},
+"Femoral artery (to adductor hiatus)": {
+"code": "artery"
+},
+"Subclavian vein": {
+"code": "vein"
+},
+"Axillary–brachial artery": {
+"code": "artery"
+},
+"Basilic vein": {
+"code": "vein"
+}
+}
+}

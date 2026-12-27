@@ -337,7 +337,7 @@
     "u": "https://doi.org/10.4097/kja.23260"
    },
    "tka_ftb_ma": {
-    "t": "Meta-analiz, BMC Anesthesiol 2025 (Bai ve ark.): TKA'da femoral üçgen ve aduktör kanal bloğu, 6 RCT, 452 hasta",
+    "t": "Meta-analiz, BMC Anesthesiol 2025 (Bai ve ark.): TKA'da femoral üçgen ve adduktör kanal bloğu, 6 RCT, 452 hasta",
     "u": "https://doi.org/10.1186/s12871-025-03073-3"
    },
    "tka_gnb_ma": {
@@ -437,7 +437,7 @@
     "u": "https://doi.org/10.1186/s12871-018-0584-7"
    },
    "aa_acb": {
-    "t": "Randomize çalışma, Medicine 2016 (Joe ve ark.): arka ayak ve ayak bileği cerrahisinde aduktör kanal veya femoral sinir bloğu + siyatik blok, 60 hasta",
+    "t": "Randomize çalışma, Medicine 2016 (Joe ve ark.): arka ayak ve ayak bileği cerrahisinde adduktör kanal veya femoral sinir bloğu + siyatik blok, 60 hasta",
     "u": "https://doi.org/10.1097/MD.0000000000005758"
    },
    "ql_chole": {
@@ -727,7 +727,7 @@
     "https://doi.org/10.1213/XAA.0000000000002132"
    ],
    "gk_hsp": [
-    "Randomize çalışma, Medicine 2026 (Dogan ve ark.; son yazar Gürkan): tekrarlayan suprascapular sinir bloğu, hemiplejik omuz ağrısı",
+    "Randomize çalışma, Medicine 2026 (Dogan ve ark.; son yazar Gürkan): tekrarlayan supraskapular sinir bloğu, hemiplejik omuz ağrısı",
     "https://doi.org/10.1097/MD.0000000000047547"
    ],
    "gk_sa": [
@@ -1301,11 +1301,11 @@
     "https://doi.org/10.1111/anae.14996"
    ],
    "ul_psn": [
-    "Meta-analiz, Anaesthesia 2020 (Cho ve ark.): omuz cerrahisinde posterior suprascapular sinir bloğu",
+    "Meta-analiz, Anaesthesia 2020 (Cho ve ark.): omuz cerrahisinde posterior supraskapular sinir bloğu",
     "https://doi.org/10.1111/anae.14858"
    ],
    "ul_ssn_an": [
-    "Meta-analiz, Int J Surg 2021 (Zhao ve ark.): suprascapular + aksiller sinir bloğu, artroskopik omuz",
+    "Meta-analiz, Int J Surg 2021 (Zhao ve ark.): supraskapular + aksiller sinir bloğu, artroskopik omuz",
     "https://doi.org/10.1016/j.ijsu.2021.106111"
    ],
    "ul_axil": [
@@ -1361,7 +1361,7 @@
     "https://doi.org/10.4097/kja.19479"
    ],
    "rib_inf2021": [
-    "Altıparmak ve ark., Bebekte çoklu kaburga kırığı analjezisi için RIB, Turk J Anaesthesiol Reanim 2021;49:417-419 (PMC açık erişim)",
+    "Altıparmak ve ark., Bebekte çoklu kosta kırığı analjezisi için RIB, Turk J Anaesthesiol Reanim 2021;49:417-419 (PMC açık erişim)",
     "https://doi.org/10.5152/TJAR.2021.541"
    ]
   },
