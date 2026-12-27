@@ -44,6 +44,11 @@ const EXTRA_INFO = {
   'SHD.isp': { n: ['İnfraspinatus', 'Infraspinatus'], org: ['İnfraspinöz fossa', 'Infraspinous fossa'], ins: ['Büyük tüberkülün orta yüzü', 'Middle facet of the greater tubercle'], inn: ['Supraskapular sinir (C5–C6)', 'Suprascapular nerve (C5–C6)'], act: ['Kolun dış rotasyonu', 'External rotation of the arm'] },
   'SHD.tma': { n: ['Teres majör', 'Teres major'], org: ['Skapula alt açısının arka yüzü', 'Posterior surface of the inferior angle of the scapula'], ins: ['Humerus intertüberküler oluğun medial dudağı', 'Medial lip of the intertubercular groove'], inn: ['Alt subskapular sinir (C5–C7)', 'Lower subscapular nerve (C5–C7)'], act: ['Addüksiyon, iç rotasyon, ekstansiyon', 'Adduction, internal rotation, extension'] },
   'SHD.tmi': { n: ['Teres minör', 'Teres minor'], org: ['Skapula lateral kenarının üst 2/3\'ü', 'Upper two thirds of the lateral border of the scapula'], ins: ['Büyük tüberkülün alt yüzü', 'Inferior facet of the greater tubercle'], inn: ['Aksiller sinir (C5–C6)', 'Axillary nerve (C5–C6)'], act: ['Dış rotasyon', 'External rotation'], blk: ['Aksiller sinir kuadrangüler aralıkta bu kasın altından geçer.', 'The axillary nerve passes below this muscle through the quadrangular space.'] },
+  'LGX.plt': { n: ['Popliteus', 'Popliteus'], org: ['Femur lateral kondili (lateral yüz)', 'Lateral surface of the lateral femoral condyle'], ins: ['Tibia arka yüzü, soleal çizginin üstü', 'Posterior tibia above the soleal line'], inn: ['Tibial sinir (L4–S1)', 'Tibial nerve (L4–S1)'], act: ['Ekstansiyondaki dizin kilidini açar (tibiayı içe döndürür)', 'Unlocks the extended knee (medially rotates the tibia)'], blk: ['iPACK bloğunda LA popliteal arter ile diz kapsülü arasında bu kasın üst kenarına yakın yayılır.', 'In the iPACK block LA spreads between the popliteal artery and the knee capsule near the upper border of this muscle.'] },
+  'LGX.pln': { n: ['Plantaris', 'Plantaris'], org: ['Femur lateral suprakondiler çizgisi', 'Lateral supracondylar line of the femur'], ins: ['Kalkaneus (Aşil tendonunun medialinde)', 'Calcaneus (medial to the Achilles tendon)'], inn: ['Tibial sinir (S1–S2)', 'Tibial nerve (S1–S2)'], act: ['Ayak bileğine zayıf plantar fleksiyon', 'Weak plantar flexion of the ankle'] },
+  'LGX.ehl': { n: ['Ekstansör hallusis longus', 'Extensor hallucis longus'], org: ['Fibula orta ön yüzü ve interosseöz membran', 'Middle anterior fibula and interosseous membrane'], ins: ['Başparmak distal falanksının tabanı', 'Base of the distal phalanx of the great toe'], inn: ['Derin peroneal sinir (L5)', 'Deep peroneal nerve (L5)'], act: ['Başparmağa ekstansiyon, ayağa dorsifleksiyon', 'Extension of the great toe, dorsiflexion of the foot'] },
+  'LGX.oi': { n: ['Obturator internus', 'Obturator internus'], org: ['Obturator membranın iç yüzü ve çevresindeki kemik', 'Inner surface of the obturator membrane and surrounding bone'], ins: ['Büyük trokanterin medial yüzü', 'Medial surface of the greater trochanter'], inn: ['Obturator internus siniri (L5–S2)', 'Nerve to obturator internus (L5–S2)'], act: ['Kalçaya dış rotasyon', 'Lateral rotation of the hip'] },
+  'LGX.oe': { n: ['Obturator eksternus', 'Obturator externus'], org: ['Obturator membranın dış yüzü', 'Outer surface of the obturator membrane'], ins: ['Trokanterik fossa', 'Trochanteric fossa'], inn: ['Obturator sinir (L3–L4)', 'Obturator nerve (L3–L4)'], act: ['Kalçaya dış rotasyon', 'Lateral rotation of the hip'] },
   'GEN.fas': { n: ['Derin fasya', 'Deep fascia'], org: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya)', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm)'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen "pop" çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the "pop" felt on crossing a fascia guides many blocks.'] }
 };
 function info(ref) { const [r, k] = ref.split('.'); const o = (INFO[r] && INFO[r][k]) || EXTRA_INFO[ref]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
@@ -176,8 +181,31 @@ const TAM = SHD.map(a => a.slice(0, 6)).concat([
 ]);
 /* aynı kasın paketlerde başka kimlikle duran kırpılmış parçaları da 3B'de gizlenir (omz 'trs' medial, kol 'trs' lateral triseps başıdır; göğüs paketinde pektoraller ve serratus) */
 const TAM_HIDE = ['trs', 'pmi', 'pmc', 'pms', 'pma', 'sra', 'sa_serr'];
+/* alt ekstremite tam kasları (grup 2: diz, popliteal, subgluteal, ayak bileği; yarım kas kalmasın) */
+const LEGT = {
+  rf: ['FMA38928', 'sm', 800, ['Rektus femoris', 'Rectus femoris'], 'LEG.rf'], vl: ['FMA38930', 'sm', 900, ['Vastus lateralis', 'Vastus lateralis'], 'LEG.vl'],
+  vi: ['FMA38934', 'dm', 800, ['Vastus intermedius', 'Vastus intermedius'], 'LEG.vi'], vm: ['FMA38932', 'sm', 900, ['Vastus medialis', 'Vastus medialis'], 'LEG.vm'],
+  srt: ['FMA22354', 'sm', 800, ['Sartorius', 'Sartorius'], 'LEG.sar'], gr: ['FMA43883', 'sm', 700, ['Grasilis', 'Gracilis'], 'LEG.gr'],
+  al: ['FMA22456', 'sm', 700, ['Adduktör longus', 'Adductor longus'], 'LEG.al'], am: ['FMA22459', 'dm', 900, ['Adduktör magnus', 'Adductor magnus'], 'LEG.am'],
+  st: ['FMA22358', 'sm', 800, ['Semitendinozus', 'Semitendinosus'], 'LEG.st'], smb: ['FMA22448', 'dm', 800, ['Semimembranozus', 'Semimembranosus'], 'LEG.smb'],
+  bfl: ['FMA45888', 'sm', 800, ['Biseps femoris uzun başı', 'Biceps femoris long head'], 'LEG.bf'], bfs: ['FMA45891', 'dm', 700, ['Biseps femoris kısa başı', 'Biceps femoris short head'], 'LEG.bf'],
+  gm: ['FMA45957', 'sm', 800, ['Gastroknemius medial başı', 'Gastrocnemius medial head'], 'LEG.gasm'], gl: ['FMA45960', 'sm', 800, ['Gastroknemius lateral başı', 'Gastrocnemius lateral head'], 'LEG.gasl'],
+  sol: ['FMA22558', 'dm', 900, ['Soleus', 'Soleus'], 'LEG.sol'], pln: ['FMA22560', 'dm', 500, ['Plantaris', 'Plantaris'], 'LGX.pln'], plt: ['FMA22591', 'dm', 600, ['Popliteus', 'Popliteus'], 'LGX.plt'],
+  ta: ['FMA22544', 'sm', 800, ['Tibialis anterior', 'Tibialis anterior'], 'LEG.ta'], edl: ['FMA22548', 'sm', 800, ['Ekstansör digitorum longus', 'Extensor digitorum longus'], 'LEG.edl'],
+  ehl: ['FMA22546', 'dm', 600, ['Ekstansör hallusis longus', 'Extensor hallucis longus'], 'LGX.ehl'], flo: ['FMA22552', 'sm', 800, ['Fibularis longus', 'Fibularis longus'], 'LEG.per'],
+  fbr: ['FMA22554', 'dm', 700, ['Fibularis brevis', 'Fibularis brevis'], 'LEG.per'], tp: ['FMA65018', 'dm', 700, ['Tibialis posterior', 'Tibialis posterior'], 'LEG.dp'],
+  fdl: ['FMA65016', 'dm', 700, ['Fleksör digitorum longus', 'Flexor digitorum longus'], 'LEG.dp'], fhl: ['FMA65014', 'dm', 700, ['Fleksör hallusis longus', 'Flexor hallucis longus'], 'LEG.dp'],
+  gmx: ['FMA22328', 'sm', 1000, ['Gluteus maksimus', 'Gluteus maximus'], 'HIP.gmax'], gmd: ['FMA22330', 'dm', 900, ['Gluteus medius', 'Gluteus medius'], 'HIP.gmed'],
+  gmin: ['FMA22332', 'dm', 800, ['Gluteus minimus', 'Gluteus minimus'], 'HIP.gmin'], pir: ['FMA22340', 'dm', 600, ['Piriformis', 'Piriformis'], 'HIP.pir'],
+  qf: ['FMA22338', 'dm', 600, ['Kuadratus femoris', 'Quadratus femoris'], 'HIP.qf'], oi: ['FMA22324', 'dm', 600, ['Obturator internus', 'Obturator internus'], 'LGX.oi'],
+  oe: ['FMA22326', 'dm', 600, ['Obturator eksternus', 'Obturator externus'], 'LGX.oe'], tfl: ['FMA22425', 'sm', 600, ['Tensör fasya lata', 'Tensor fasciae latae'], 'HIP.tfl']
+};
+const LT = ids => ids.map(id => [id].concat(LEGT[id]));
 const SHDREG = [['scap', 'FMA13395'], ['hum', 'FMA23130'], ['r1', 'FMA7857']];
 const REG = {
+  diz: { reg: [['fem', 'FMA24474'], ['tib', 'FMA24477'], ['fib', 'FMA24480']], add: LT(['rf', 'vl', 'vi', 'vm', 'srt', 'gr', 'al', 'am', 'st', 'smb', 'bfl', 'bfs', 'gm', 'gl', 'sol', 'pln', 'plt', 'ta', 'edl', 'ehl', 'flo', 'fbr', 'tp', 'fdl', 'fhl']), tam: 1, ns3: 1, info: {} },
+  aya: { reg: [['tib', 'FMA24477'], ['fib', 'FMA24480'], ['tal', 'FMA24482'], ['cal', 'FMA24497']], add: LT(['gm', 'gl', 'sol', 'pln', 'ta', 'edl', 'ehl', 'flo', 'fbr', 'tp', 'fdl', 'fhl']), tam: 1, ns3: 1, info: {} },
+  glt: { reg: [['hip', 'FMA16586'], ['fem', 'FMA24474']], add: LT(['gmx', 'gmd', 'gmin', 'pir', 'qf', 'oi', 'oe', 'am', 'bfl', 'st', 'smb', 'tfl']), tam: 1, ns3: 1, info: {} },
   ust: { reg: SHDREG, add: TAM, tam: 1, ns3: 1, info: {} },
   omz: { reg: SHDREG, add: [], info: {}, init: 'ust' },
   isb: { reg: [['scap', 'FMA13395'], ['r1', 'FMA7857'], ['clav', 'FMA13322']], add: [], info: {}, init: 'ust' },

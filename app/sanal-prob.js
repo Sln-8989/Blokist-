@@ -23,7 +23,7 @@ var GEN_EV = [
   [7800, 11000, ['3. LA hedefi geniş çevreler; damar lümenine girmez.', '3. LA surrounds the target widely; it does not enter a vessel lumen.']]
 ];
 /* sürüm etiketi: telefonda eski dosyanın önbellekten gelip gelmediği başlıktan görülür */
-var SVP_SURUM = '27.12 tam kas';
+var SVP_SURUM = '27.12 grup 2';
 var BLOK = {
   fnb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
@@ -1070,7 +1070,7 @@ export function open(key, host, o) {
     .then(function (a) { S.ctx = a[1].filter(Boolean); S.ek = a[3]; build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
 }
 /* atlas birleştirme paketleri (tools/atlas-ek.mjs): atlasta olup gerçekçi modelde olmayan yapılar + bilgi kartları */
-var EKP = { ing: 1, acb: 1, pel: 1, kar: 1, ust: 1, omz: 1, isb: 1 };
+var EKP = { ing: 1, acb: 1, pel: 1, kar: 1, ust: 1, omz: 1, isb: 1, diz: 1, aya: 1, glt: 1 };
 function loadEk(name) { return EKP[name] ? loadPkg(name + '-ek').catch(function () { return null; }) : Promise.resolve(null); }
 function loadPkg(name) {
   var J = 'anat/' + name;
@@ -1116,7 +1116,7 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
    (Sln 26 Ara 2026: "Kol açısı korunmamış": interskalen, supraklaviküler, infraklaviküler ve kostoklavikülerde kol hiç çizilmiyordu) */
 var SHOW3 = { bone: 1, dm: 1, sm: 1 };
 /* tam omuz ve kol kasları yalnız üst ekstremite bloklarında (Sln 26 Ara 2026: "Kaslar tam değil"): ust-ek'teki bütün kaslar 3B'de çizilir, aynı kasın paketlerdeki kırpılmış parçaları 3B'de gizlenir ama kesitte ve LA hesabında kalır */
-var TAM_BLK = { isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1 };
+var TAM_BLK = { isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1, ipack: 1, pop: 1, gnb: 1, sci: 1, ankle: 1 }; /* grup 2: diz, popliteal, genikülar, subgluteal, ayak bileği */
 var ABD_RIGID = { dcl: 1, tlh: 1, hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
 var ABD_FIX = { scap: 1, clav: 1, r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, asc: 1, msc: 1, scl: 1, trt: 1, ssp: 1, isp: 1, pmin: 1, ssa: 1, sca: 1, scv: 1, omo: 1, sc: 1 };
 function abdW(B, id, rawX) {
@@ -1915,7 +1915,11 @@ var DS_PEEL = [[['Hepsi', 'All'], []], [['Deri kaldırıldı', 'Skin removed'], 
 var TERM = [['plevra kubbesi', 'kupula plevra'], ['kaburgaların', 'kostaların'], ['kaburgalar', 'kostalar'], ['kaburgayı', 'kostayı'], ['kaburganın', 'kostanın'], ['kaburga', 'kosta'],
   ['zarı', 'membranı'], ['zar', 'membran'], ['deri altı yağın', 'subkutan yağ dokusunun'], ['deri altı', 'subkutan'], ['ciltaltı', 'subkutan'], ['kalça kemiği', 'os koksa'], ['sternum gövdesi', 'korpus sterni'],
   ['omurgayı', 'kolumna vertebralisi'], ['omurga', 'kolumna vertebralis'], ['karın içi basıncı', 'intraabdominal basıncı'], ['karın içeriğini', 'abdominal organları'], ['karın kasları', 'abdominal kaslar'],
-  ['karın duvarı', 'abdominal duvar'], ['karın fasyası', 'abdominal fasya'], ['uylukta', 'femoral bölgede'], ['kolda', 'brakiyal bölgede'], ['bağ', 'ligaman'], ['göğüs duvarı', 'toraks duvarı']];
+  ['karın duvarı', 'abdominal duvar'], ['karın fasyası', 'abdominal fasya'], ['uylukta', 'femoral bölgede'], ['kolda', 'brakiyal bölgede'], ['bağ', 'ligaman'], ['göğüs duvarı', 'toraks duvarı'],
+  /* grup 2 (diz, popliteal, subgluteal, ayak bileği) akademik adlar */
+  ['büyük safen ven', 'vena safena magna'], ['küçük safen ven', 'vena safena parva'], ['aşil tendonu', 'tendo kalkaneus (Aşil)'], ['fibula başı', 'kaput fibula'],
+  ['naviküler kemik', 'os naviküler'], ['küboid kemik', 'os kuboideum'], ['İnen genikülar arter', 'desendan genikülar arter'], ['adduktor', 'adduktör'], ['iskial tüberosite', 'tuber iskiadikum'],
+  ['büyük trokanter', 'trokanter majör'], ['diz eklemi', 'artikülasyo genus'], ['diz kapsülü', 'artikülasyo genus kapsülü'], ['ayak bileği', 'talokrural bölge']];
 var TL = 'a-zçğıöşüâîûA-ZÇĞİÖŞÜ', TERM_RE = TERM.map(function (t) { return [new RegExp('(^|[^' + TL + '])(' + t[0] + ')(?=$|[^' + TL + '])', 'gi'), t[1]]; });
 function term(t) {
   if (EN || !t) return t;
