@@ -632,7 +632,7 @@ var BLOK = {
     ev: [[0, 3000, ['İğne kraniyalden kaudale düzlem içi, ESK’nin içinden.', 'The needle advances cranial to caudal in plane, through ESM.']],
       [3000, 5200, ['1. Uç SKTL’nin arkasında durur, ligamanı geçmez.', '1. The tip stops behind the SCTL without crossing it.']],
       [5200, 7800, ['2. LA ligamanın arkasında birikir.', '2. LA collects behind the ligament.']],
-      [7800, 11000, ['3. LA plevraya girmez; paravertebral alana değişken yayılır.', '3. LA stays out of the pleura and spreads variably to the paravertebral space.']]],
+      [7800, 11000, ['3. LA fasya düzlemi boyunca kraniokaudal yayılır; plevraya girmez, paravertebral alana geçişi değişkendir.', '3. LA spreads craniocaudally along the fascial plane; it stays out of the pleura and passes variably to the paravertebral space.']]],
     refs: 'Costache 2017 Anaesthesia 10.1111/anae.14004; Nielsen 2024 Reg Anesth Pain Med 10.1136/rapm-2023-104972',
     src: ['Gerçek kare: Sorrentino T ve ark. Cureus 2026;18(8):e114236, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Sorrentino T et al. Cureus 2026;18(8):e114236, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
   },
