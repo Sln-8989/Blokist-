@@ -1030,7 +1030,7 @@ export function open(key, host, o) {
     '<p class="svp-foot">' + w('Boş alana tek dokunuş: yazıları gizler/gösterir · çift dokunuş: tüm yazı ve yapıları geri getirir · Yazıya dokunuş: ilgili yapıyı çıkarır.', 'Single tap on empty space: hides/shows labels · double tap: restores all labels and structures · Tap a label: removes that structure.') + '</p></div>' +
     '<div class="svp-ds" hidden><div class="ds-h"><b>' + w('Diseksiyon', 'Dissection') + '</b><button type="button" class="ds-all">' + w('Sıfırla', 'Reset') + '</button><button type="button" class="ds-x" aria-label="' + w('Kapat', 'Close') + '">×</button></div>' +
     '<label class="ds-peel">' + w('Katman', 'Layer') + ' <input type="range" min="0" max="4" step="1" value="0"><output></output></label>' +
-    '<div class="ds-cats"></div><div class="ds-card" hidden></div><div class="ds-list"></div>' +
+    '<div class="ds-cats"></div><div class="ds-card" hidden></div><div class="ds-hed"></div><div class="ds-list"></div>' +
     '<p class="ds-n">' + w('Yapıya dokun ya da listeden seç. Diseksiyon yalnız 3B görünümü değiştirir; USG kesiti bütün yapılardan çıkar.', 'Tap a structure or pick it from the list. Dissection changes only the 3D view; the ultrasound section uses all structures.') + '</p></div>' +
     '<div class="svp-us"><div class="svp-uw"><canvas class="svp-cu" width="' + B.box[2] + '" height="' + B.box[3] + '"></canvas><div class="svp-mode"></div></div>' +
     '<div class="svp-q"><div class="svp-qb"><i></i></div><span class="svp-qt"></span></div>' +
@@ -2066,6 +2066,14 @@ function dsRender() {
       '<div class="ds-a"><button type="button" class="ds-iso" aria-pressed="' + D.iso + '">' + (D.iso ? w('Hepsini göster', 'Show all') : w('Yalnız bunu göster', 'Show only this')) + '</button>' +
       '<button type="button" class="ds-hide">' + (D.hid[D.sel] ? w('Göster', 'Show') : w('Gizle', 'Hide')) + '</button>') + '<button type="button" class="ds-un">' + w('Seçimi kaldır', 'Deselect') + '</button></div>';
   } else card.hidden = true;
+  /* "Hedef bölge" sekmesi diseksiyon açılınca okumaya hazır açık gelir; diğer sekmeler ve yapı bilgileri kapalı başlar, dokununca açılır (Sln 27 Ara 2026, kural 23) */
+  var HB = HEDEF[S.key], hb = box.querySelector('.ds-hed');
+  if (hb) {
+    var tg = D.ids.filter(function (o) { return (S.info[o.id] || {}).hed; });
+    hb.innerHTML = HB ? '<details class="ds-hb"' + (box._hbOpen === false ? '' : ' open') + '><summary><i style="background:#F2C94C"></i>' + w('Hedef bölge', 'Target region') + '</summary><p>' + e(term(w(HB[0], HB[1]))) + '</p>' +
+      (tg.length ? '<ul>' + tg.map(function (o) { return '<li><button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(dsName(o.id)) + '</button></li>'; }).join('') + '</ul>' : '') + '</details>' : '';
+    var hd = hb.querySelector('details'); if (hd) hd.ontoggle = function () { box._hbOpen = hd.open; };
+  }
   box.querySelector('.ds-list').innerHTML = cats.map(function (c) {
     return '<details><summary><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + ' (' + cnt[c[0]] + ')</summary><ul>' +
       D.ids.filter(function (o) { return o.cat === c[0]; }).map(function (o) {
@@ -2502,6 +2510,7 @@ var CSS =
   '.ds-cats button[aria-pressed=true]{color:#E5EEF0;border-color:#0B6E7F;background:#123a42}.ds-cats small{color:#9AADB4}.svp-ds i{display:inline-block;width:10px;height:10px;border-radius:5px;flex:none}' +
   '.ds-card{background:#15242b;border:1px solid #0B6E7F;border-radius:8px;padding:8px 10px;margin-bottom:8px}.ds-card b{display:block;font-size:15px}.ds-k{display:inline-flex;align-items:center;gap:5px;color:#9AADB4;font-size:13px}' +
   '.ds-card p{margin:5px 0;line-height:1.4}.ds-card em{color:#9AADB4;font-style:normal}.ds-m{color:#9AADB4}.ds-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ds-a button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid #2c444c;background:#1b2e36;color:#E5EEF0;font:inherit;font-size:13px;cursor:pointer}.ds-a button[aria-pressed=true]{background:#0B6E7F}' +
+  '.ds-hb{border-top:1px solid #23383f}.ds-hb summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}.ds-hb summary i{width:10px;height:10px;border-radius:50%}.ds-hb p{margin:0 0 8px;padding:0 8px 0 16px;border-left:3px solid #F2C94C;font-size:13px;line-height:1.45}.ds-hb ul{list-style:none;margin:0 0 8px;padding:0 0 0 16px;display:flex;flex-wrap:wrap;gap:4px}.ds-hb li button{min-height:36px}' +
   '.ds-list details{border-top:1px solid #23383f}.ds-list summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500}.ds-list ul{list-style:none;margin:0 0 6px;padding:0}' +
   '.ds-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.ds-inf{flex-basis:100%;padding:0 8px 8px 44px;font-size:13px}.ds-inf p{margin:4px 0;line-height:1.4}.ds-inf em{color:#9AADB4;font-style:normal}.ds-h{border-left:3px solid #F2C94C;padding-left:6px}.ds-list label{display:grid;place-items:center;width:40px;height:40px}.ds-list input{width:20px;height:20px;accent-color:#0B6E7F}' +
   '.ds-list li button{flex:1;text-align:left;min-height:40px;border:0;background:none;color:#E5EEF0;font:inherit;cursor:pointer;padding:0 4px;border-radius:6px}.ds-list li button[aria-current=true]{background:#123a42;color:#fff}.ds-n{color:#9AADB4;font-size:13px;margin:8px 0 2px}' +
