@@ -211,7 +211,7 @@ function APP(D){
       SK(60)+B(60,124,'t-musc','')+R(0,60,14,72,'t-lig')+T(22,95,'Rektus abdominis')+B(124,132,'t-lig','')+B(132,140,'t-peri','')+B(140,212,'t-lung','Karın boşluğu')+
       LA(250,124,92,6)+E(300,118,6,5,'t-vessel')+T(412,130,'Arka kılıf / periton','end')+N(412,30,240,123),
       'Göbek düzeyi, enine şematik görünüm; linea alba solda. Enjektat rektus kası ile arka rektus kılıfı arasına verilir; inferior epigastrik artere dikkat.',[['lig','linea alba / arka kılıf'],['vessel','inferior epigastrik arter'],['la','lokal anestezik']])},
-    eoi:function(){return fig('External oblique intercostal (EOI) bloğu',
+    eoi:function(){return fig('Eksternal oblik interkostal (EOI) bloğu',
       SK(44)+B(44,80,'t-musc','Eksternal oblik')+B(80,112,'t-peri','İnterkostal kaslar')+B(112,212,'t-lung','Plevra / akciğer')+R(40,80,110,24,'t-bone',10)+R(260,80,110,24,'t-bone',10)+
       LA(205,80,92,6)+T(95,96,'6. kosta','middle')+N(20,30,200,79),
       'Ön aksiller hat, 6. kosta, parasagital şematik görünüm. Enjektat eksternal oblik kas ile kosta/interkostal kaslar arasındaki planda yayılır.',[['bone','kosta'],['la','lokal anestezik']])},
@@ -512,7 +512,7 @@ function APP(D){
       la:[B(110,118,30,40,18,26),B(112,122,42,100,86,88),B(112,124,48,190,118,114)],o:[110,118],nd:[[124,2,110,114]],
       sg:RC(46,248,16,50,'pl-bn')+RC(62,248,358,8)+RC(66,258,264,8)+RC(66,268,134,16)+RC(66,286,84,8,'pl-bn')+RC(150,288,270,7,'pl-bn')+T(346,255,'trapezius')+T(232,265,'rhomboid major')+T(206,280,'erector spinae')+T(330,296,'kosta'),
       sl:[L(86,146,285,3),L(70,196,285,4),L(68,300,286,4)],so:[112,285],sdot:[[136,285,1]],snd:[[170,246,114,283]],
-      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T5 düzeyinde kesit. LA erector spinae ile transvers çıkıntı arasında yassı bir tabaka olarak kraniokaudal yönde geniş yayılır; önce T5, sonra T3–T7 dorsal dalları tutulur, T2 ve T8 değişkendir. Kadavrada ventral dallara ve paravertebral alana yayılım nadirdi; hastalarda MR’da interkostal aralıklara değişken yayılım görüldü, bu yüzden ön ve yan göğüs duvarındaki etki değişkendir.',
+      fc:'Arkadan görünüm, kranial üstte, orta hat solda; altta T5 düzeyinde kesit. LA erector spinae ile transvers çıkıntı arasında yassı bir tabaka olarak kraniokaudal yönde geniş yayılır; önce T5, sonra T3–T7 dorsal dalları tutulur, T2 ve T8 değişkendir. Kadavra ve gönüllü çalışmalarının derlemesinde LA erector spinae planında her zaman, paravertebral aralıkta ve interkostal aralıklarda yaklaşık yarısında, epidural aralıkta yaklaşık üçte birinde görüldü; bu yüzden ön ve yan göğüs duvarındaki etki değişkendir.',
       src:[['Ivanusic 2018',D+'10.1097/AAP.0000000000000789'],['Schwartzmann 2020',D+'10.1007/s12630-020-01613-8']]};
     var QLTOP=FLK+RC(40,20,56,206,'pl-mt')+T(60,40,'QL'),QLFC='Yandan görünüm, kranial üstte, anterior sağda; altta L2 düzeyinde kesit (ES: erector spinae, QL: quadratus lumborum). ';
     C.ql1={t:'QL1',top:QLTOP,nv:fl([0,3,2,1,2]),la:[B(100,150,14,40,20,22),B(100,152,26,130,50,60),B(100,148,40,220,108,80)],o:[100,150],nd:[[340,200,104,152]],
@@ -525,7 +525,7 @@ function APP(D){
       src:[['Balocco 2021',D+'10.1136/rapm-2020-101554'],['Carline 2016',D+'10.1093/bja/aew224'],['Elsharkawy 2019',D+'10.1097/ALN.0000000000002524']]};
     C.ql3={t:'QL3',top:QLTOP+LN(100,30,100,232,'pl-fs pl-dsh')+T(104,236,'QL–psoas planı'),nv:fl([3,2,2,1,1]),la:[BD([100,206,101,180,100,146],7,9),BD([100,228,102,150,98,62],9,13),BD([100,234,104,130,96,4],11,20)],o:[100,180],nd:[[0,198,98,182]],
       sg:QLS,sl:[L(90,130,282,2.5),L(76,140,282,3.5),L(60,150,283,4)],so:[100,282],snd:[[10,246,100,280]],
-      fc:QLFC+'QL3’te (transmüsküler; transvers probla “shamrock” görüntüsü) LA quadratus lumborum ile psoas majör arasındaki fasya planına verilir ve bu plan boyunca QL’nin ön yüzünde kraniokaudal ince bir tabaka olarak yayılır. Önce T12 ve L1 (subkostal, iliohipogastrik, ilioinguinal), sonra LA arkuat ligamanların arkasından kraniale, torasik paravertebral alana geçerse T10–T11 tutulur; bu geçiş kadavrada sık, hastalarda BT’de seyrek ve değişkendir; T9 değişkendir. Kadavrada lateralde transversalis fasyanın önüne de yayıldı; lomber pleksus tutulumu değişkendir.',
+      fc:QLFC+'QL3’te (transmüsküler; transvers probla “shamrock” görüntüsü) LA quadratus lumborum ile psoas majör arasındaki fasya planına verilir ve bu plan boyunca QL’nin ön yüzünde kraniokaudal ince bir tabaka olarak yayılır. Önce T12 ve L1 (subkostal, iliohipogastrik, ilioinguinal), sonra LA arkuat ligamanların arkasından kraniale, torasik paravertebral alana geçerse T10–T11 tutulur; bu geçiş kadavrada sık, hastalarda BT’de seyrek ve değişkendir; T9 değişkendir. Kadavrada lateralde transversalis fasyanın önüne de yayıldı; lomber pleksus tutulumu değişkendir (bir kadavra çalışmasında hiç, diğerinde örneklerin çoğunda).',
       src:[['Dam 2017',D+'10.1213/ANE.0000000000001922'],['Sondekoppam 2018',D+'10.1007/s12630-017-1021-y'],['Adhikary 2017',D+'10.1111/anae.13647']]};
     var PFC='Önden görünüm, kranial üstte, lateral (aksilla) sağda; altta 3. kosta düzeyinde kesit (LPS ve MPS: lateral ve medial pektoral sinir). ';
     C.pecs1={t:'PECS I',top:PEC,nv:PECN([1,2,0,0,0,0,0]),la:[B(226,98,26,32,22,24),B(236,104,50,60,50,66),B(240,104,80,58,84,100)],o:[226,98],nd:[[300,0,228,94]],
@@ -574,7 +574,7 @@ function APP(D){
       la:[B(260,34,30,40,24,40),B(256,60,60,70,40,96),B(256,70,90,100,56,150)],o:[260,34],nd:[[290,0,262,30]],
       sg:RC(0,252,420,10)+RC(0,266,420,7)+RC(0,275,420,10,'pl-bn')+T(8,260,'eksternal oblik')+T(8,272,'interkostal kaslar')+T(8,283,'kosta'),
       sl:[L(230,300,264,2.5),L(190,330,264,3.5),L(150,370,264,4)],so:[260,264],snd:[[330,246,262,263]],
-      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 6. kosta düzeyinde kesit. LA 6. kosta üzerinde, eksternal oblik kas ile interkostal kaslar arasına verilir ve eksternal oblik kasın altında kaudale doğru yayılır; önce T6–T7, sonra T8–T9, değişken olarak T10. T11 genellikle dışında kalır; orta hatta etki T6–T9 ile sınırlıdır.',
+      fc:'Önden görünüm, kranial üstte, lateral sağda; altta 6. kosta düzeyinde kesit. LA 6. kosta üzerinde, eksternal oblik kas ile interkostal kaslar arasına verilir ve eksternal oblik kasın altında kaudale doğru yayılır; önce T6–T7, sonra T8–T9, değişken olarak T10. T11 genellikle dışında kalır. Hastalarda orta hatta T6–T9 bildirildi; ancak Thiel kadavralarında ön dallar boyanmadı, bu yüzden orta hat etkisi tartışmalıdır.',
       src:[['Elsharkawy 2021',D+'10.1093/pm/pnab296']]};
     C.rib={t:'Romboid interkostal (RIB)',top:LN(40,2,40,240,'pl-mx')+'<path d="M188 14 C182 80 176 150 170 214 L330 150 L340 20 Z" class="pl-bn" opacity=".6"/>'+T(260,90,'skapula'),
       nv:['T3','T4','T5','T6','T7','T8','T9'].map(function(l,i){return [l,H(50,404,20+32*i,24),24,20+32*i,[3,2,1,1,2,3,3][i]]}),
@@ -633,7 +633,7 @@ function APP(D){
       nv:[PN('AT',204,160,1),PN('OT',220,130,2),PN('ÜT',238,102,2),PN('SSS',276,80,3),PN('FS',96,100,3)],
       la:[B(186,176,30,34,30,10),B(208,148,44,56,72,38),B(205,124,120,90,96,62)],o:[180,178],nd:[[420,148,180,178]],
       sg:SP('Platisma','Kosta','Pleksus',0,'pl-bn'),sl:LS([[160,240,4],[110,300,6],[60,360,7]]),so:[200,272],snd:[[420,246,206,271]],
-      fc:'Kısa eksen kesit, birinci kosta üzerinde; medial solda, yüzey üstte. Pleksus subklavian arterin lateralinde ve üstünde bir küme olarak görünür. İğne lateralden trunkusların altından ilerler, hiçbir trunkusu delmez; uç arter ile kostanın birleştiği köşe cebinde, alt trunkusun altındadır. LA önce alt trunkusu sarar, tam hacimde orta ve üst trunkusa yayılır; suprasküler ve frenik sinire yayılım hacme bağlıdır ve değişkendir. Köşe cebi yaklaşımında bile ulnar korunması tamamen ortadan kalkmaz.',
+      fc:'Kısa eksen kesit, birinci kosta üzerinde; medial solda, yüzey üstte. Pleksus subklavian arterin lateralinde ve üstünde bir küme olarak görünür. İğne lateralden trunkusların altından ilerler, hiçbir trunkusu delmez; uç arter ile kostanın birleştiği köşe cebinde, alt trunkusun altındadır. LA önce alt trunkusu sarar, tam hacimde orta ve üst trunkusa yayılır; supraskapular ve frenik sinire yayılım hacme bağlıdır ve değişkendir. Köşe cebi yaklaşımında bile ulnar korunması tamamen ortadan kalkmaz.',
       src:[['Diwan 2025',D+'10.4103/jmu.jmu_1_24'],['Jo 2021',D+'10.4097/kja.21028'],['Trivedi 2023',D+'10.4103/ija.ija_45_23']]};
     C.icb={pn:1,t:'ICB',
       top:RC(0,8,420,36)+SM(8,30,'pectoralis major')+RC(0,52,420,30)+SM(8,72,'pectoralis minor')+EL(210,224,200,14)+SM(8,232,'subscapularis'),
@@ -649,7 +649,7 @@ function APP(D){
       nv:[PN('LK',210,104,3),PN('PK',196,148,1),PN('MK',228,154,1)],
       la:[B(211,140,26,26,18,20),B(212,156,46,46,28,26),B(212,140,62,64,52,36)],o:[211,135],nd:[[0,40,211,135]],
       sg:SP('Subklavius','serratus anterior','kordlar'),sl:LS([[160,240,4],[100,290,6],[40,330,7]]),so:[200,272],snd:[[20,246,198,271]],
-      fc:'Kısa eksen kesit, klavikula ortasının hemen altında, kostoklavikular aralık; lateral solda, yüzey üstte. Üç kord aksiller arterin lateralinde sıkı bir küme oluşturur: lateral kord yüzeyde, posterior ve medial kord derinde. Çoğu hastada aralarında bir septum vardır. İğne lateralden lateral kord ile posterior kordun arasından geçer, hiçbir korda değmez; uç septumun hemen derininde, üç kordun ortasındadır: önce posterior ve medial kord tutulur; lateral korda geçiş septum nedeniyle değişkendir ve gerekirse ikinci enjeksiyon yapılır. Kadavrada LA kraniale, supraklavikular pleksusa ve suprasküler sinire ulaştı; frenik sinire ulaşmadı (alt şerit, kranial solda).',
+      fc:'Kısa eksen kesit, klavikula ortasının hemen altında, kostoklavikular aralık; lateral solda, yüzey üstte. Üç kord aksiller arterin lateralinde sıkı bir küme oluşturur: lateral kord yüzeyde, posterior ve medial kord derinde. Çoğu hastada aralarında bir septum vardır. İğne lateralden lateral kord ile posterior kordun arasından geçer, hiçbir korda değmez; uç septumun hemen derininde, üç kordun ortasındadır: önce posterior ve medial kord tutulur; lateral korda geçiş septum nedeniyle değişkendir ve gerekirse ikinci enjeksiyon yapılır. Kadavrada LA kraniale, supraklavikular pleksusa ve supraskapular sinire ulaştı; frenik sinire ulaşmadı (alt şerit, kranial solda).',
       src:[['Li 2017',D+'10.1097/AAP.0000000000000566'],['Monzó 2021',D+'10.1002/ca.23665'],['Koyyalamudi 2021',D+'10.1136/rapm-2020-101585'],['Lee 2020',D+'10.1097/MD.0000000000022739']]};
     C.axb={pn:1,t:'Aksiller',
       top:EL(90,50,90,36)+SM(14,22,'Biseps')+EL(80,132,58,32)+SM(30,176,'Korakobrakiyal')+EL(300,212,120,24)+SM(330,236,'Triseps')+LN(150,196,300,182,'pl-fs')+SM(150,206,'latissimus dorsi'),
@@ -1008,7 +1008,7 @@ function APP(D){
       a:sB(6,40,42)+sL('M0 22Q120 26 320 20',.8,110)+sB(40,110,84)+sStr(40,110,106)+sP('M0 40L26 40L22 110L0 110Z',52)+sB(110,220,30)+sL('M0 176Q40 166 80 176T160 176T240 176T320 176',3,170),
       b:sSk()+sL('M0 40H320',1.6,185)+sL('M0 110H320',2,198)+sL('M0 118H320',1.8,185)+sL('M24 40L22 112',2.2,200)+sLen(110,260,110,12)+sVes(210,98,5,4)+sN(312,12,172,106),
       l:sT(12,30,'Linea alba')+sT(312,62,'Rektus abdominis','end')+sT(172,128,'Posterior kılıf / periton','middle')+sT(150,98,'LA','middle')+sT(214,90,'İEA','start')+sT(312,170,'Barsak','end')},
-    eoi:{t:'External oblique intercostal (EOI) bloğu',c:'Lineer prob, ön aksiller hatta 6. kosta üzerinde parasagital; kranial solda. LA eksternal oblik kas ile kosta/interkostal kaslar arasındaki plana verilir.',
+    eoi:{t:'Eksternal oblik interkostal (EOI) bloğu',c:'Lineer prob, ön aksiller hatta 6. kosta üzerinde parasagital; kranial solda. LA eksternal oblik kas ile kosta/interkostal kaslar arasındaki plana verilir.',
       a:sB(6,30,44)+sB(30,64,82)+sStr(30,64,104)+sB(64,220,58)+sP('M0 122L320 122L320 220L0 220Z',28)+sRibs([70,230],88,40),
       b:sSk()+sL('M0 30H320',1.3,165)+sL('M0 64H320',1.7,184)+sL('M112 118H188',2.8,220)+sLen(96,250,66,12)+sN(8,12,150,64),
       l:sT(312,50,'Eksternal oblik','end')+sT(150,56,'LA','middle')+sT(70,116,'6. kosta','middle')+sT(150,110,'İnterkostal','middle')+sT(150,136,'Plevra','middle')},
@@ -1199,7 +1199,7 @@ function APP(D){
       lb:[[8,48,'Rektus / eksternal oblik'],[150,104,'Kostal kıkırdak','middle'],[8,152,'Transversus abd.'],[260,130,'LA']],
       cap:'Kostal kenar üzerinde sagital oblik kesit. İğne kostokondral kıkırdağın alt yüzüne ilerler; enjektat kıkırdak ile transversus abdominis arasına verilir.',
       c:'Lineer prob, kostal kenar üzerinde sagital oblik; kranial solda. Kıkırdak hipoekoik oval. İğne in-plane kıkırdağın alt yüzüne; LA kıkırdak ile transversus arasında yayılır.'},
-    eoi:{t:'External oblique intercostal (EOI) bloğu',tu:'EOI bloğu',o:KR,
+    eoi:{t:'Eksternal oblik interkostal (EOI) bloğu',tu:'EOI bloğu',o:KR,
       el:[fatTop(28),['band','m',28,68],['rbone',120,100,60,16],['rbone',320,100,60,16],['path','m2','M180 92L260 92L260 124L180 124Z'],['line','pl','M180 130Q220 126 260 128']],
       la:'M60 76Q215 66 390 76Q215 86 60 76Z',nd:[8,34,220,76],
       lb:[[8,52,'Eksternal oblik'],[120,124,'6. kosta','middle'],[320,124,'7. kosta','middle'],[220,108,'İK','middle'],[220,144,'Plevra','middle']],
