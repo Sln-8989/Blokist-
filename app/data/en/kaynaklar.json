@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Source citations and links",
-  "surum": "1.7.1",
-  "tarih": "2026-12-24",
+  "surum": "1.8.0",
+  "tarih": "2026-12-27",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed). 1.6.1 (11 December 2026): caesarean QL/TAP meta-analyses added (matched with PubMed). 1.7.0 (20 December 2026): 10 sources added for TFPB, iliac crest graft and varicocelectomy (matched with PubMed)."
+  "not": "1.8.0 (27 December 2026): 18 OSTAP sources added (matched with PubMed). 1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed). 1.6.1 (11 December 2026): caesarean QL/TAP meta-analyses added (matched with PubMed). 1.7.0 (20 December 2026): 10 sources added for TFPB, iliac crest graft and varicocelectomy (matched with PubMed)."
  },
  "data": {
   "ESAIC": {
@@ -571,6 +571,78 @@
    "eoi_lc_ql": {
     "t": "Randomized trial, Medicina (Kaunas) 2025 (Kaçar et al.): quadratus lumborum and EOI block, laparoscopic cholecystectomy, two centres",
     "u": "https://doi.org/10.3390/medicina61101838"
+   },
+   "ostap_heb08": {
+    "t": "Technique description, Anesth Analg 2008 (Hebbard): oblique subcostal TAP block",
+    "u": "https://doi.org/10.1213/ane.0b013e318161a88f"
+   },
+   "ostap_heb10": {
+    "t": "Technique, Reg Anesth Pain Med 2010 (Hebbard): ultrasound-guided oblique subcostal TAP (hydrodissection)",
+    "u": "https://doi.org/10.1097/AAP.0b013e3181e66702"
+   },
+   "ostap_ibr20": {
+    "t": "Randomized trial, Anesth Essays Res 2020 (Ibrahim): ESP, OSTAP and port-site infiltration in laparoscopic cholecystectomy, 70 patients",
+    "u": "https://doi.org/10.4103/aer.AER_144_19"
+   },
+   "ostap_bilge23": {
+    "t": "Randomized trial, BMC Anesthesiol 2023 (Bilge et al.): M-TAPA vs OSTAP in laparoscopic cholecystectomy, 76 patients",
+    "u": "https://doi.org/10.1186/s12871-023-02106-z"
+   },
+   "ostap_alt19": {
+    "t": "Randomized trial, J Clin Anesth 2019 (Altıparmak et al.): ESP vs OSTAP in laparoscopic cholecystectomy, 68 patients",
+    "u": "https://doi.org/10.1016/j.jclinane.2019.03.012"
+   },
+   "ostap_comez24": {
+    "t": "Randomized trial, Surg Innov 2024 (Çömez et al.): unilateral EOI vs OSTAP in laparoscopic cholecystectomy, 70 patients",
+    "u": "https://doi.org/10.1177/15533506241256529"
+   },
+   "ostap_saleem25": {
+    "t": "Meta-analysis, BMC Anesthesiol 2025 (Saleem et al.): ESP vs OSTAP in laparoscopic cholecystectomy, 5 randomized trials, 372 patients",
+    "u": "https://doi.org/10.1186/s12871-025-03059-1"
+   },
+   "ostap_tok19": {
+    "t": "Randomized trial, Medicine 2019 (Korkmaz Toker et al.): OSTAP vs sham block in laparoscopic hysterectomy, 60 patients",
+    "u": "https://doi.org/10.1097/MD.0000000000013994"
+   },
+   "ostap_suz24": {
+    "t": "Pilot randomized trial, J Clin Med 2024 (Suzuka et al.): M-TAPA vs OSTAP in total laparoscopic hysterectomy, 40 patients",
+    "u": "https://doi.org/10.3390/jcm13030712"
+   },
+   "ostap_ceb26": {
+    "t": "Randomized trial, BMC Anesthesiol 2026 (Cebeci et al.): OSTAP vs transmuscular QL in laparoscopic gynaecological surgery, 73 patients",
+    "u": "https://doi.org/10.1186/s12871-026-03643-z"
+   },
+   "ostap_guo18": {
+    "t": "Randomized trial, BMC Anesthesiol 2018 (Guo et al.): OSTAP vs saline in open liver resection (Mercedes incision), 70 patients",
+    "u": "https://doi.org/10.1186/s12871-018-0499-3"
+   },
+   "ostap_wang26": {
+    "t": "Randomized trial, Clin J Pain 2026 (Wang et al.): OSTAP + patient-controlled analgesia vs patient-controlled analgesia alone in open hepatectomy, 74 patients",
+    "u": "https://doi.org/10.1097/AJP.0000000000001338"
+   },
+   "ostap_huang20": {
+    "t": "Randomized trial, Sci Rep 2020 (Huang et al.): subcostal TAP + laryngeal mask in primary liver cancer resection, ERAS, 96 patients",
+    "u": "https://doi.org/10.1038/s41598-020-71477-x"
+   },
+   "ostap_liu19": {
+    "t": "Randomized trial, BMC Anesthesiol 2019 (Liu et al.): subcostal TAP vs general anaesthesia alone in radical gastrectomy, 61 patients",
+    "u": "https://doi.org/10.1186/s12871-019-0861-0"
+   },
+   "ostap_mam26": {
+    "t": "Randomized trial, J Clin Med 2026 (Mamasaliev et al.): EOI vs subcostal TAP in open radical gastrectomy, 60 patients",
+    "u": "https://doi.org/10.3390/jcm15197736"
+   },
+   "ostap_pinto26": {
+    "t": "Randomized double-blind trial, Acta Cir Bras 2026 (Pinto et al.): OSTAP vs saline in laparoscopic sleeve gastrectomy",
+    "u": "https://doi.org/10.1590/acb415826"
+   },
+   "ostap_kel25": {
+    "t": "Randomized placebo-controlled trial, Reg Anesth Pain Med 2025 (Keller et al.): OSTAP vs saline in open sublay mesh hernia repair, 36 patients",
+    "u": "https://doi.org/10.1136/rapm-2024-105596"
+   },
+   "ostap_amin26": {
+    "t": "Randomized trial, Minerva Anestesiol 2026 (Amin et al.): ESP vs oblique subcostal TAP in emergency midline laparotomy, 70 patients",
+    "u": "https://doi.org/10.23736/S0375-9393.25.19332-2"
    }
   },
   "ASRA5SRC": {

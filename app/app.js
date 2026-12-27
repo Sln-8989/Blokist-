@@ -154,7 +154,7 @@ function APP(D){
     var cy=tipY, rx=tipY>130?46:56, ry=tipY>130?17:6;
     return fig(title,inner+LA(200,cy,rx,ry)+N(200,8,200,tipY),'Orta hat, sagital şematik görünüm. '+cap,[['bone','spinöz çıkıntı / lamina'],['peri','interspinöz bağ'],['lig','ligamentum flavum'],['fat','epidural boşluk'],['csf','BOS'],['nerve','sinir kökleri'],la]);
   }
-  var ANAME={sgb:'Stellat ganglion',shp:'Süperior hipogastrik pleksus',ii:'İlioinguinal/iliohipogastrik',pop:'Popliteal siyatik',saphen:'Safen',ipack:'IPACK',esp:'ESP',tap:'TAP',fib:'Fasya iliaka',lfcn:'LFKS',acb:'Aduktör kanal',spinal:'Spinal',epidural:'Epidural',pvb:'Paravertebral'};
+  var ANAME={ostap:'OSTAP',sgb:'Stellat ganglion',shp:'Süperior hipogastrik pleksus',ii:'İlioinguinal/iliohipogastrik',pop:'Popliteal siyatik',saphen:'Safen',ipack:'IPACK',esp:'ESP',tap:'TAP',fib:'Fasya iliaka',lfcn:'LFKS',acb:'Aduktör kanal',spinal:'Spinal',epidural:'Epidural',pvb:'Paravertebral'};
   /* ---------- Ek blok animasyonları (şematik) ---------- */
   function T(x,y,s,a){return '<text x="'+x+'" y="'+y+'" class="lb"'+(a?' text-anchor="'+a+'"':'')+'>'+s+'</text>'}
   function SK(f){return B(18,26,'t-skin','Cilt')+B(26,f||40,'t-fat','Deri altı')}
@@ -207,6 +207,10 @@ function APP(D){
       SK(44)+B(44,84,'t-musc','Dış oblik / rektus')+B(84,122,'t-fat','')+B(122,140,'t-musc2','Transversus abdominis')+B(140,212,'t-peri','Karaciğer / periton')+E(262,102,96,18,'t-bone')+
       LA(250,122,96,6)+T(262,106,'Kostal kıkırdak','middle')+N(20,44,186,121),
       'Kostal kenar, sagital oblik şematik görünüm. İğne kostokondral kıkırdağın alt yüzüne ilerler; enjektat kıkırdak ile transversus abdominis arasına verilir.',[['bone','kostal kıkırdak'],['la','lokal anestezik']])},
+    ostap:function(){return fig('Oblik subkostal TAP (OSTAP)',
+      SK(44)+B(44,110,'t-musc','Rektus abdominis')+B(110,124,'t-fat','')+B(124,140,'t-musc2','Transversus abdominis')+B(140,212,'t-peri','Karaciğer / periton')+
+      LA(230,122,120,7)+N(412,40,250,121),
+      'Kosta kenarına paralel oblik şematik görünüm; kaudolateral solda, kraniomedial (ksifoid) sağda. İğne ksifoidin yanından girer; enjektat rektus abdominis ile transversus abdominis arasına verilir ve hidrodiseksiyonla kosta kenarı boyunca kaudolaterale yayılır.',[['la','lokal anestezik']])},
     rsb:function(){return fig('Rektus kılıf bloğu',
       SK(60)+B(60,124,'t-musc','')+R(0,60,14,72,'t-lig')+T(22,95,'Rektus abdominis')+B(124,132,'t-lig','')+B(132,140,'t-peri','')+B(140,212,'t-lung','Karın boşluğu')+
       LA(250,124,92,6)+E(300,118,6,5,'t-vessel')+T(412,130,'Arka kılıf / periton','end')+N(412,30,240,123),
@@ -396,7 +400,7 @@ function APP(D){
   /* Aynı koordinatlı etiketli çizim ve USG benzetimini üst üste koyan karşılaştırma kaydırıcısı */
   function inner(h){var a=h.indexOf('<svg'),b=h.indexOf('</svg>')+6;return {svg:h.slice(a,b),after:h.slice(b)}}
   var A3T=Date.now();
-  var A3P={chole_open:1,appy:1,appy_open:1,umb:1,pd:1,sleeve:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,iliac_graft:1,varicocele:1,ddh:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={pasc:1,shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
+  var A3P={chole_open:1,appy:1,appy_open:1,umb:1,pd:1,sleeve:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,iliac_graft:1,varicocele:1,ddh:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={ostap:1,pasc:1,shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
   function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
   /* Kaynak listeleri: hiçbir yerde uzun liste açık durmaz; "Kaynaklar (n)" düğmesiyle yerinde açılır */
   function srcBtn(id,n,sm){return '<button type="button" class="srcbtn'+(sm?' sm':'')+'" aria-expanded="false" aria-controls="'+id+'"><span>Kaynaklar <span class="srccnt">('+n+')</span></span><span aria-hidden="true" class="srcarr">▾</span></button>'}
@@ -457,8 +461,8 @@ function APP(D){
       import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2],b)}))
     .catch(function(){fallback3D(v[0],v[1],v[2],b)}).finally(function(){b.disabled=false});
   });
-  var GERC={isb:1,esp:1,tap:1,acb:1,fnb:1,fib:1,sifib:1,peng:1,pop:1,pvb:1,pecs1:1,pecs2:1,sap:1,ql1:1,ql2:1,ql3:1,rsb:1,ii:1,mtapa:1,eoi:1,tlip:1,tfpb:1,itp:1,rib:1,spsip:1,icnb:1,rifpb:1,scb:1,icb:1,axb:1,ssn:1,saphen:1,ipack:1,gnb:1,ankle:1,ccb:1,cpb:1,ssna:1,axn:1,ftb:1,sci:1,lfcn:1,lpb:1,sgb:1,fam:1,uas:1,epidural:1,spinal:1,pasc:1,shp:1};
-  var ATLB={tap:'tap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'mtapa',eoi:'eoi',esp:'esp',pvb:'pvb',itp:'itp',rib:'rib',spsip:'spsip',icnb:'icnb',sap:'sap',pecs1:'pecs1',pecs2:'pecs2',tlip:'tlip',rifpb:'rifpb'};
+  var GERC={ostap:1,isb:1,esp:1,tap:1,acb:1,fnb:1,fib:1,sifib:1,peng:1,pop:1,pvb:1,pecs1:1,pecs2:1,sap:1,ql1:1,ql2:1,ql3:1,rsb:1,ii:1,mtapa:1,eoi:1,tlip:1,tfpb:1,itp:1,rib:1,spsip:1,icnb:1,rifpb:1,scb:1,icb:1,axb:1,ssn:1,saphen:1,ipack:1,gnb:1,ankle:1,ccb:1,cpb:1,ssna:1,axn:1,ftb:1,sci:1,lfcn:1,lpb:1,sgb:1,fam:1,uas:1,epidural:1,spinal:1,pasc:1,shp:1};
+  var ATLB={tap:'tap',ostap:'ostap',rsb:'rsb',tfpb:'tfpb',ql1:'ql1',ql2:'ql2',ql3:'ql3',ii:'ii',mtapa:'mtapa',eoi:'eoi',esp:'esp',pvb:'pvb',itp:'itp',rib:'rib',spsip:'spsip',icnb:'icnb',sap:'sap',pecs1:'pecs1',pecs2:'pecs2',tlip:'tlip',rifpb:'rifpb'};
   var ATLL={fnb:'leg',fib:'leg',lfcn:'leg',ftb:'leg',pasc:'leg',acb:'leg',pop:'leg',ipack:'leg',gnb:'leg',saphen:'leg',ankle:'leg',axb:'arm',uas:'arm',fam:'arm',peng:'hip',sci:'hip',sifib:'hip',isb:'plexus',scb:'plexus',ccb:'plexus',icb:'plexus',ssn:'plexus',ssna:'plexus',axn:'plexus'};
   var ATLN={leg:'3B atlas: alt ekstremite katmanları',arm:'3B atlas: üst ekstremite katmanları',hip:'3B atlas: kalça ve gluteal bölge',plexus:'3B atlas: brakiyal pleksus yolu ve omuz'};
 
@@ -590,6 +594,13 @@ function APP(D){
       sl:[L(310,370,268,2.5),L(240,400,268,3.5),L(160,418,268,4)],so:[340,268],snd:[[418,292,344,268]],
       fc:'Önden görünüm, kranial üstte, lateral sağda; altta 10. kosta kıkırdağı düzeyinde kesit. LA kosta kıkırdağının alt yüzü (perikondriyum) ile transversus abdominis arasına verilir ve bu plan boyunca kosta kenarını izleyerek medial ve laterale, oradan TAP planına doğru ince tabaka halinde yayılır. Önce T10, sonra T9 ve T11; T8 değişkendir (kadavrada yaklaşık dörtte bir), T7’ye ulaşmaz. Kadavrada göğüs kafesi içindeki interkostal aralığa yayılım görülmedi.',
       src:[['Sawada 2023',D+'10.1136/rapm-2022-104275'],['Tanaka 2022',D+'10.1186/s12871-022-01652-2'],['Tanaka 2024',D+'10.1186/s12871-024-02878-y']]};
+    C.ostap={t:'OSTAP',top:BL('M40 12 Q200 40 404 160')+T(46,32,'kosta kenarı')+LN(40,0,40,240,'pl-mx')+T(46,236,'linea alba')+'<path d="M150 50 C156 120 156 180 148 240" class="pl-mx"/>'+T(156,236,'linea semilunaris')+T(46,14,'ksifoid'),
+      nv:[['T7',90,45],['T8',130,57],['T9',170,72],['T10',230,98],['T11',280,122],['T12',370,174]].map(function(n,i){var x0=i===5?n[1]+35:n[1]+45;return [n[0],H(x0,n[1]-45,n[2]-30,70),x0,n[2]-30,[1,1,1,2,2,3][i]]}),
+      la:[[BD([52,34,121.7,51.8,190.1,80.1],7,9),72,40],[BD([52,34,180.5,66.8,305,135.4],10,16),72,40],[BD([52,34,232,80,404,196],12,22),72,40]],o:[72,40],nd:[[8,16,70,40]],
+      sg:RC(0,250,420,11)+RC(0,267,420,9)+T(8,259,'rektus abdominis (lateralde iç oblik)')+T(8,276,'transversus abdominis'),
+      sl:[L(300,380,264,2.5),L(200,400,264,3.5),L(40,412,264,4)],so:[380,264],snd:[[418,252,382,263]],
+      fc:'Önden görünüm, kranial üstte, medial (ksifoid ve linea alba) solda; altta kosta kenarına paralel oblik kesit. İğne ksifoidin yanından girer; LA rektus abdominis ile transversus abdominis arasına verilir ve hidrodiseksiyonla kosta kenarı boyunca kaudolaterale, lateralde iç oblik ile transversus abdominis arasındaki plana yayılır. Duyusal tutulum çoğunlukla T7–T11 dermatomlarındadır; enjeksiyon hattı laterale uzatıldıkça T12–L1 değişken olarak tutulabilir.',
+      src:[['Hebbard 2008',D+'10.1213/ane.0b013e318161a88f'],['Hebbard 2010',D+'10.1097/AAP.0b013e3181e66702'],['Bilge 2023',D+'10.1186/s12871-023-02106-z']]};
     C.tlip={t:'TLIP',top:LN(50,2,50,240,'pl-mx')+T(54,12,'orta hat')+[40,90,140,190].map(function(y){return RC(42,y-24,16,12,'pl-bn')}).join('')+LN(150,0,150,226,'pl-fs pl-dsh')+T(64,236,'multifidus')+T(160,236,'longissimus'),
       nv:['L1','L2','L3','L4'].map(function(l,i){return [l,H(64,330,40+50*i,40),24,40+50*i,[3,2,1,2][i]]}),
       la:[B(150,140,26,30,30,30),B(150,128,40,50,76,74),B(150,120,60,70,110,90)],o:[150,140],nd:[[330,150,154,140]],
@@ -760,7 +771,8 @@ function APP(D){
   }
   function refsHtml(it,pk,key){
     var s=PROC[pk];if(!s)return '';
-    var keys=usgKeys(it.n),g=[s.src,s.src2].filter(Boolean).map(function(k){return PRO[k]}).concat((s.srcx||[]).map(function(k){return PRO[k]}).filter(function(r){return r&&keys.length&&hit(r.t,keys)})).filter(Boolean);
+    /* it.src: maddenin kendi öneri kaynakları (ör. PROSPECT'te olmayan OSTAP); varsa kartın PROSPECT kaynakları bu maddede gösterilmez */
+    var keys=usgKeys(it.n),g=(it.src?it.src.map(function(k){return PRO[k]}):[s.src,s.src2].filter(Boolean).map(function(k){return PRO[k]}).concat((s.srcx||[]).map(function(k){return PRO[k]}).filter(function(r){return r&&keys.length&&hit(r.t,keys)}))).filter(Boolean);
     var gu={};g.forEach(function(r){gu[r.u]=1});var L=blockRefs(it.n,s.name).filter(function(r){return !gu[r.u]}),li=function(r){return '<li>'+linkOf(r.t,r.u)+(r.c||r.l?' <span class="rc">'+esc([r.c,r.l].filter(Boolean).join(' · '))+'</span>':'')+'</li>'};
     var rid='refs-'+String(key||pk).replace(/[^a-z0-9_-]/gi,'-');if(!g.length&&!L.length)return '';
     return srcBtn(rid,g.length+L.length,1)+'<div class="refs" id="'+rid+'" hidden aria-label="Bu bloğun kaynakları">'+
@@ -1004,6 +1016,10 @@ function APP(D){
       a:sB(6,26,44)+sB(26,64,82)+sStr(26,64,104)+sB(64,220,64)+sP('M0 104Q160 98 320 106L320 124Q160 116 0 122Z',74)+sB(126,220,60)+sStr(130,214,74),
       b:sSk()+sL('M0 26H320',1.3,165)+sCart(206,82,60,18)+sL('M0 124Q160 116 320 126',2.2,205)+sLen(124,262,102,9)+sN(8,40,150,102),
       l:sT(6,46,'Dış oblik / rektus')+sT(206,85,'Kostal kıkırdak','middle')+sT(196,116,'LA','middle')+sT(312,116,'Transversus abd.','end')+sT(160,170,'Karaciğer','middle')},
+    ostap:{t:'Oblik subkostal TAP (OSTAP)',c:'Lineer prob, ksifoidin hemen altında kosta kenarına paralel oblik; kraniomedial (ksifoid) sağda. İğne ksifoidin yanından in-plane; LA rektus abdominis ile transversus abdominis arasına verilir, hidrodiseksiyonla kaudolaterale ilerletilir.',
+      a:sB(6,26,44)+sB(26,110,84)+sStr(26,110,106)+sB(110,118,50)+sB(118,132,70)+sB(132,220,60)+sStr(136,214,74),
+      b:sSk()+sL('M0 26H320',1.3,165)+sL('M0 112Q160 108 320 114',2,198)+sL('M0 132Q160 128 320 134',2.2,205)+sLen(118,250,122,10)+sN(312,12,170,120),
+      l:sT(6,70,'Rektus abdominis')+sT(176,126,'LA','middle')+sT(312,148,'Transversus abd.','end')+sT(160,182,'Karaciğer / periton','middle')},
     rsb:{t:'Rektus kılıf bloğu',c:'Lineer prob, göbek düzeyinde transvers; linea alba solda. LA rektus abdominis ile posterior rektus kılıfı arasına verilir; inferior epigastrik arter yakınlığına dikkat.',
       a:sB(6,40,42)+sL('M0 22Q120 26 320 20',.8,110)+sB(40,110,84)+sStr(40,110,106)+sP('M0 40L26 40L22 110L0 110Z',52)+sB(110,220,30)+sL('M0 176Q40 166 80 176T160 176T240 176T320 176',3,170),
       b:sSk()+sL('M0 40H320',1.6,185)+sL('M0 110H320',2,198)+sL('M0 118H320',1.8,185)+sL('M24 40L22 112',2.2,200)+sLen(110,260,110,12)+sVes(210,98,5,4)+sN(312,12,172,106),
@@ -1033,7 +1049,7 @@ function APP(D){
       b:sSk()+sL('M60 70Q160 60 240 76',1.5,180)+sLen(146,240,146,10)+'<ellipse cx="192" cy="132" rx="16" ry="6" fill="'+sg(210)+'"/>'+sVes(264,74,13,12,1)+sNerve(228,90,9,6)+sN(8,30,176,146),
       l:sT(52,120,'AİİS','middle')+sT(286,136,'İPE','middle')+sT(150,96,'İliopsoas','middle')+sT(192,122,'Psoas tendonu','middle')+sT(264,56,'FA','middle')+sT(228,106,'FS','middle')+sT(200,176,'LA','middle')}
   });
-  var USGRX=[['mtapa',/M-TAPA/],['rifpb',/ektointerkostal|RIFPB/i],['rsb',/ektus kılıf/i],['eoi',/\bEOI\b|xternal oblique intercostal/i],['spsip',/SPSIP/],['rib',/omboid interkostal|\(RIB\)/i],['pecs1',/PECS ?I\b|PECS 1\b|nterpektoral|nterpectoral|Torasik duvar|horacic wall/i],['pecs2',/PECS ?II\b|PECS 2\b|pektoserratus|pectoserratus|\(PECS\)/i],['sap',/erratus anterior/i],['ql1',/uadratus lumborum|\bQL\b/i],['ql2',/uadratus lumborum|\bQL\b/i],['ql3',/uadratus lumborum|\bQL\b/i],['tfpb',/ransversalis fasya|TFPB/i],['peng',/PENG/],['isb',/nterskalen/i],['scb',/upraklaviküler (brakiyal|blok)|interskalen, supraklaviküler/i],['icb',/nfraklavik/i],['axb',/ksiller brakiyal|infraklaviküler, aksiller/i],['ssn',/^(?!.*nterior suprascapular).*uprascapular/i],['ssna',/nterior suprascapular/i],['axn',/ksiller sinir blo|\+ aksiller sinir/i],['esp',/\bESP\b(?! ile)|rector spinae/i],['tap',/\bTAP\b/],['pvb',/aravertebral(?! blokla)/i],['fib',/fas(i)?ya iliaka/i],['acb',/d+uktör kanal(?!ın proksimali)/i],['pop',/opliteal(?! siyatiğe ek)/i],['saphen',/afen (sinir|blok)|[±+] safen/i],['ipack',/IPACK/i],['ii',/lioinguinal|liohipogastrik/i],['sgb',/tellat/i],['shp',/hipogastrik pleksus/i]];
+  var USGRX=[['mtapa',/M-TAPA/],['ostap',/OSTAP|blik subkostal TAP|ubkostal TAP/i],['rifpb',/ektointerkostal|RIFPB/i],['rsb',/ektus kılıf/i],['eoi',/\bEOI\b|xternal oblique intercostal/i],['spsip',/SPSIP/],['rib',/omboid interkostal|\(RIB\)/i],['pecs1',/PECS ?I\b|PECS 1\b|nterpektoral|nterpectoral|Torasik duvar|horacic wall/i],['pecs2',/PECS ?II\b|PECS 2\b|pektoserratus|pectoserratus|\(PECS\)/i],['sap',/erratus anterior/i],['ql1',/uadratus lumborum|\bQL\b/i],['ql2',/uadratus lumborum|\bQL\b/i],['ql3',/uadratus lumborum|\bQL\b/i],['tfpb',/ransversalis fasya|TFPB/i],['peng',/PENG/],['isb',/nterskalen/i],['scb',/upraklaviküler (brakiyal|blok)|interskalen, supraklaviküler/i],['icb',/nfraklavik/i],['axb',/ksiller brakiyal|infraklaviküler, aksiller/i],['ssn',/^(?!.*nterior suprascapular).*uprascapular/i],['ssna',/nterior suprascapular/i],['axn',/ksiller sinir blo|\+ aksiller sinir/i],['esp',/\bESP\b(?! ile)|rector spinae/i],['tap',/^(?!.*(OSTAP|blik subkostal)).*\bTAP\b/],['pvb',/aravertebral(?! blokla)/i],['fib',/fas(i)?ya iliaka/i],['acb',/d+uktör kanal(?!ın proksimali)/i],['pop',/opliteal(?! siyatiğe ek)/i],['saphen',/afen (sinir|blok)|[±+] safen/i],['ipack',/IPACK/i],['ii',/lioinguinal|liohipogastrik/i],['sgb',/tellat/i],['shp',/hipogastrik pleksus/i]];
   Object.assign(USGS,{
     ccb:{t:'Kostoklaviküler blok',c:'Lineer prob, klavikulanın hemen altında ona paralel, hafif sefalad eğik; lateral solda. Üç kord subklavius ile serratus anterior arasında, aksiller arterin lateralinde küme halinde; iğne in-plane lateralden kümenin ortasına, LA üç kordu birlikte sarar.',
       a:sB(6,24,46)+sB(24,220,56)+sB(24,64,82)+sStr(24,64,104)+'<ellipse cx="232" cy="74" rx="72" ry="11" fill="'+sg(78)+'"/>'+sB(140,164,76)+sStr(140,164,96)+sB(170,220,30),
@@ -1187,6 +1203,12 @@ function APP(D){
       lb:[[8,52,'Dış oblik'],[8,88,'İç oblik'],[8,118,'Transversus abd.'],[8,170,'Periton / barsak'],[300,98,'LA']],
       cap:'Orta aksiller hatta enine kesit. Enjektat iç oblik ile transversus abdominis arasındaki fasyal planda mercek biçiminde yayılır.',
       c:'Lineer prob, transvers; medial solda. İğne in-plane medialden; LA iç oblik ile transversus abdominis arasında mercek biçiminde yayılır.'},
+    ostap:{t:'Oblik subkostal TAP (OSTAP)',tu:'Oblik subkostal TAP (OSTAP)',o:['kaudolateral','kraniomedial (ksifoid)'],
+      el:[fatTop(30),['band','m',30,112],['line','fs','M0 114H420'],['band','m2',118,136],['band','p',138,220]],
+      la:'M120 116Q250 104 380 116Q250 128 120 116Z',nd:[412,40,262,115],
+      lb:[[8,70,'Rektus abdominis'],[8,130,'Transversus abd.'],[8,180,'Karaciğer / periton'],[262,110,'LA']],
+      cap:'Kosta kenarına paralel oblik kesit, ksifoid sağda. Enjektat rektus abdominis ile transversus abdominis arasına verilir, hidrodiseksiyonla kosta kenarı boyunca kaudolaterale yayılır.',
+      c:'Lineer prob, ksifoidin altında kosta kenarına paralel oblik. İğne ksifoid yanından in-plane; LA rektus ile transversus abdominis arasında, kaudolaterale yayılır.'},
     rsb:{t:'Rektus kılıf bloğu',tu:'Rektus kılıf bloğu, göbek düzeyi',o:['medial (linea alba)','lateral'],
       el:[fatTop(32),['line','fs','M0 34H420'],['path','m','M40 36L420 36L420 120L40 120Q20 78 40 36Z'],['line','fs','M30 130H420'],['band','f',131,146],['band','p',146,220],['ell','a',290,125,5,4]],
       la:'M150 125Q240 115 340 125Q240 135 150 125Z',nd:[412,40,262,124],

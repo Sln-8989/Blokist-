@@ -105,9 +105,10 @@ Object.assign(BLOCKS, {
   tlip: { n: { tr: 'TLIP', en: 'TLIP' }, th: [-176, -168], off: 0.02, y: [1.08, 1.13], d: { tr: 'LA lomber bölgede multifidus ile longissimus arasında; dorsal dallar.', en: 'LA between multifidus and longissimus in the lumbar region; dorsal rami.' } },
   rifpb: { n: { tr: 'RIFPB', en: 'RIFPB' }, th: [-16, -6], off: 0.021, y: [1.17, 1.21], d: { tr: 'LA kosta kenarı düzeyinde rektus kası ile kosta kıkırdağı/interkostal kas arasında; T6–T9 ön dalları.', en: 'LA at the costal margin between the rectus muscle and the costal cartilage/intercostal muscles; anterior branches of T6–T9.' } },
   mtapa: { n: { tr: 'M-TAPA', en: 'M-TAPA' }, th: [-45, -32], off: 0.021, y: [1.13, 1.17], d: { tr: 'LA kosta kıkırdağının alt yüzünde, transversus abdominis ile kıkırdak arasında; torakoabdominal sinirlerin ön ve lateral dalları.', en: 'LA on the undersurface of the costal cartilage, between transversus abdominis and the cartilage; anterior and lateral branches of the thoracoabdominal nerves.' } },
+  ostap: { n: { tr: 'OSTAP', en: 'OSTAP' }, th: [-40, -12], off: 0.017, y: [1.125, 1.185], d: { tr: 'LA kosta kenarına paralel, medialde rektus abdominis ile transversus abdominis arasında, lateralde iç oblik ile transversus abdominis arasında; T7–T11 ön dalları.', en: 'LA parallel to the costal margin, medially between rectus abdominis and transversus abdominis and laterally between internal oblique and transversus abdominis; anterior branches of T7–T11.' } },
   eoi: { n: { tr: 'EOI', en: 'EOI' }, th: [-65, -50], off: 0.0105, y: [1.2, 1.25], d: { tr: 'LA 6. kaburga düzeyinde dış oblik kas ile interkostal kaslar arasında; T6–T10 lateral kutanöz dalları.', en: 'LA at the 6th rib level between external oblique and the intercostal muscles; lateral cutaneous branches of T6–T10.' } }
 });
-var BLK3D = { tap: 'tap', rsb: 'rsb', tfpb: 'tfpb', ql1: 'ql1', ql2: 'ql2', ql3: 'ql3', ii: 'ii', esp: 'esp', pvb: 'pvb', itp: 'itp', rib: 'rib', spsip: 'spsip', icnb: 'icnb', sap: 'sap', pecs1: 'pecs1', pecs2: 'pecs2', tlip: 'tlip', rifpb: 'rifpb', mtapa: 'mtapa', eoi: 'eoi' };
+var BLK3D = { ostap: 'ostap', tap: 'tap', rsb: 'rsb', tfpb: 'tfpb', ql1: 'ql1', ql2: 'ql2', ql3: 'ql3', ii: 'ii', esp: 'esp', pvb: 'pvb', itp: 'itp', rib: 'rib', spsip: 'spsip', icnb: 'icnb', sap: 'sap', pecs1: 'pecs1', pecs2: 'pecs2', tlip: 'tlip', rifpb: 'rifpb', mtapa: 'mtapa', eoi: 'eoi' };
 
 /* Sinir seyri: ön (DA) ve arka (DP) seviye orta noktaları */
 var NV = [['T7', 1.17, 1.318], ['T8', 1.13, 1.293], ['T9', 1.088, 1.265], ['T10', 1.04, 1.235], ['T11', 0.992, 1.205], ['T12', 0.95, 1.175]];
@@ -354,7 +355,7 @@ var EVRE = {
   ql1: [['T12'], ['T11', 'L1'], ['T10']], ql2: [['T12'], ['T11', 'L1'], ['T10']], ql3: [['T12', 'L1'], ['T10', 'T11'], ['T9']],
   pecs2: [['T5'], ['T3', 'T4', 'T6'], ['T2', 'T7']], sap: [['T5'], ['T3', 'T4', 'T6', 'T7'], ['T2', 'T8', 'T9']],
   rsb: [['T10'], ['T11', 'T12'], ['T7', 'T8', 'T9']], ii: [['L1'], [], ['T12']], tfpb: [['L1'], ['T12'], ['T11']],
-  eoi: [['T6', 'T7'], ['T8', 'T9'], ['T10']], rib: [['T5', 'T6'], ['T4', 'T7'], ['T3', 'T8', 'T9']], mtapa: [['T10'], ['T9', 'T11'], ['T8']],
+  eoi: [['T6', 'T7'], ['T8', 'T9'], ['T10']], rib: [['T5', 'T6'], ['T4', 'T7'], ['T3', 'T8', 'T9']], mtapa: [['T10'], ['T9', 'T11'], ['T8']], ostap: [['T7', 'T8', 'T9'], ['T10', 'T11'], ['T6', 'T12']],
   tlip: [['L3'], ['L2', 'L4'], ['L1']], rifpb: [['T7', 'T8'], ['T6', 'T9'], []], spsip: [['T3'], ['T2', 'T4'], ['T5', 'T6', 'T7']]
 };
 var SORD = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5'];
@@ -490,7 +491,7 @@ function buildAtlas(S, preBlk) {
     inf.querySelector('.atl-sx').onclick = function () { showSection(); };
     /* blok planı görünsün diye üstteki katmanları kaldır */
     yaw = (b.th[0] + b.th[1]) / 2 * Math.PI / 180; pitch = 0.15; dist = 0.8;
-    var depth = { tap: 4, ii: 4, rsb: 3, tfpb: 6, ql1: 6, ql2: 6, ql3: 6 }[k] || 0; peel.value = depth; setPeel(depth);
+    var depth = { tap: 4, ostap: 3, ii: 4, rsb: 3, tfpb: 6, ql1: 6, ql2: 6, ql3: 6 }[k] || 0; peel.value = depth; setPeel(depth);
   }
 
   /* ---------- enine kesit (aynı katman verisinden) ---------- */

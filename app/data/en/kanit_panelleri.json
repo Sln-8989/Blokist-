@@ -97,6 +97,112 @@
     ]
    ],
    [
+    "Oblique subcostal TAP (OSTAP)",
+    "Anterior abdominal wall T7–T11 (T12–L1 variable as hydrodissection extends laterally); between rectus abdominis and transversus abdominis, parallel to the costal margin",
+    [
+     [
+      "Technique description",
+      "Technique",
+      "ostap_heb08"
+     ],
+     [
+      "Technique (hydrodissection)",
+      "Technique",
+      "ostap_heb10"
+     ],
+     [
+      "Laparoscopic cholecystectomy (vs infiltration and ESP)",
+      "Moderate · RCT",
+      "ostap_ibr20"
+     ],
+     [
+      "Laparoscopic cholecystectomy (vs M-TAPA)",
+      "Moderate · RCT",
+      "ostap_bilge23"
+     ],
+     [
+      "Laparoscopic cholecystectomy (vs ESP)",
+      "Moderate · RCT",
+      "ostap_alt19"
+     ],
+     [
+      "Laparoscopic cholecystectomy (vs EOI)",
+      "Moderate · RCT",
+      "eoi_lc_ostap"
+     ],
+     [
+      "Laparoscopic cholecystectomy (vs unilateral EOI)",
+      "Moderate · RCT",
+      "ostap_comez24"
+     ],
+     [
+      "Laparoscopic cholecystectomy (vs ESP)",
+      "Strong · meta-analysis",
+      "ostap_saleem25"
+     ],
+     [
+      "Laparoscopic hysterectomy (sham-controlled)",
+      "Moderate · RCT",
+      "ostap_tok19"
+     ],
+     [
+      "Total laparoscopic hysterectomy (vs M-TAPA)",
+      "Weak · pilot RCT",
+      "ostap_suz24"
+     ],
+     [
+      "Laparoscopic gynaecological surgery (vs transmuscular QL)",
+      "Moderate · RCT",
+      "ostap_ceb26"
+     ],
+     [
+      "Open liver resection (saline-controlled)",
+      "Moderate · RCT",
+      "ostap_guo18"
+     ],
+     [
+      "Open hepatectomy (with patient-controlled analgesia)",
+      "Moderate · RCT",
+      "ostap_wang26"
+     ],
+     [
+      "Liver cancer resection (ERAS)",
+      "Moderate · RCT",
+      "ostap_huang20"
+     ],
+     [
+      "Living-donor hepatectomy (vs EOI)",
+      "Moderate · RCT",
+      "liv_eoi"
+     ],
+     [
+      "Radical gastrectomy (vs control)",
+      "Moderate · RCT",
+      "ostap_liu19"
+     ],
+     [
+      "Open radical gastrectomy (vs EOI)",
+      "Moderate · RCT",
+      "ostap_mam26"
+     ],
+     [
+      "Laparoscopic sleeve gastrectomy (saline-controlled)",
+      "Moderate · RCT",
+      "ostap_pinto26"
+     ],
+     [
+      "Open sublay mesh hernia repair (placebo-controlled)",
+      "Moderate · RCT",
+      "ostap_kel25"
+     ],
+     [
+      "Emergency midline laparotomy (vs ESP)",
+      "Moderate · RCT",
+      "ostap_amin26"
+     ]
+    ]
+   ],
+   [
     "Rectointercostal fascial plane block (RIFPB; T6–T9)",
     "Between the rectus abdominis and the 6th–7th costal cartilages",
     [

@@ -421,3 +421,11 @@ Sln grup 9'u onayladı ("Doğru görünüyor", "İlerleyelim"). Grup 10 = supras
 | uas | kol | ust, onk, omz |
 
 - Uzman pozları değişmedi (11 blokta önce/sonra aynı). Yeni komşu yapılar yüzünden iki blokta 3B LA yeniden hesaplandı: ssna la3fix [0,3,1]/[1,1,.3206], icb [-5,-6,3]/[.4437,.7225,.4437]. t24 50/50, önizleme 11 blokta snap %100.
+
+
+## OSTAP, 51. blok (27 Ara 2026)
+Sln: "Ostap ı yapılan güncel RCT lerde hangi cerrahilerde çalışılmışsa o cerrahilere ekleyelim ve sanal prob md ve 3Banatomi geliştirilmiş md ve şematik çizimlerden oluşan bütünsel şablonunu hazırlayalım." Bütün şablon: docs/OSTAP-SABLON.md.
+- Gerçek kare Huang 2020 Sci Rep Şekil 2G (CC BY 4.0, subkostal TAP iç nokta, LA verilmiş); yön etiketleri BlokNavi yorumu (sol kaudolateral, sağ kraniomedial).
+- Prob kosta kenarına paralel oblik (pn [-0.66,0.75,0]); iğne kraniomedialden; uç ve LA rektus abdominis ile transversus abdominis arasında; LA damar, kemik ve kas dışında (t23 OK).
+- Kaynaklar: Hebbard 2008, Hebbard 2010 (teknik), Huang 2020 (kare).
+- Yeni kural: bir bloğun cerrahi kart maddesi kendi `src` listesini taşıyabilir; varsa kartın PROSPECT kaynakları o maddede gösterilmez. Kısaltmalı blok adları (OSTAP) genel adın (TAP) eşleşmesine düşmez.

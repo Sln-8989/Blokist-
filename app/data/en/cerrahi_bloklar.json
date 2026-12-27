@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.9.1",
-  "tarih": "2026-12-24",
+  "surum": "1.10.0",
+  "tarih": "2026-12-27",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
+  "not": "1.10.0 (27 December 2026): OSTAP added to the surgeries where randomized trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy; the open upper abdominal and liver resection item updated with randomized trials). Where it is not in PROSPECT the note reads \"Not in PROSPECT; based on current randomized trials\". Sources under the OSTAP item are OSTAP studies only. 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
  },
  "data": {
   "PROC": {
@@ -622,6 +622,26 @@
      {
       "s": "opt",
       "tech": "plane",
+      "n": "Oblique subcostal TAP (OSTAP) block (bilateral; not PROSPECT)",
+      "ev": "Moderate · randomized trials and meta-analysis (comparison with ESP)",
+      "er": 0,
+      "w": "Not in PROSPECT; based on current randomized trials. Less 24-hour morphine and intraoperative fentanyl than port-site infiltration (70 patients). Higher 24-hour tramadol use than M-TAPA, with sensory block at T7–T11 in both (76 patients). Opioid use and pain similar to the EOI block (80 and 70 patients). Similar to ESP in one trial and inferior in another; in a meta-analysis of 5 randomized trials ESP was better than OSTAP for pain at 12–24 hours and 24-hour opioid use.",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "ostap_ibr20",
+       "ostap_bilge23",
+       "eoi_lc_ostap",
+       "ostap_comez24",
+       "ostap_alt19",
+       "ostap_saleem25",
+       "ostap_heb10"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
       "n": "Rectointercostal fascial plane block (RIFPB; T6–T9)",
       "ev": "Strong · randomized trial (single)",
       "er": 0,
@@ -823,6 +843,23 @@
       "w": "Procedure-specific evidence was not sufficient for a recommendation (grade D)."
      },
      {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Oblique subcostal TAP (OSTAP) block (bilateral; not PROSPECT)",
+      "ev": "Moderate · randomized trials (sham-controlled and active comparison)",
+      "er": 0,
+      "w": "Not in PROSPECT; based on current randomized trials. Lower 24-hour tramadol use (mean difference 22 mg) and pain on movement, and less nausea than a sham block (60 patients; 20 mL of 0.375% bupivacaine per side). Quality of recovery (QoR-15) did not differ from M-TAPA in total laparoscopic hysterectomy (pilot, 40 patients). Higher tramadol requirement than transmuscular QL in laparoscopic gynaecological surgery, with similar QoR-15 (73 patients).",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "ostap_tok19",
+       "ostap_suz24",
+       "ostap_ceb26",
+       "ostap_heb10"
+      ]
+     },
+     {
       "s": "no",
       "tech": "infil",
       "n": "Port-site wound infiltration",
@@ -975,10 +1012,23 @@
      {
       "s": "rec",
       "tech": "plane",
-      "n": "Bilateral oblique subcostal TAP block",
-      "ev": "Strong · randomized trial (donor hepatectomy) / Weak · before-and-after (transplant)",
+      "n": "Bilateral oblique subcostal TAP (OSTAP) block",
+      "ev": "Strong · PROSPECT 2021 and randomized trials in open hepatectomy",
       "er": 0,
-      "w": "PROSPECT (open liver resection, 2021): recommended as an alternative to thoracic epidural. In donor hepatectomy it reduced pain scores and opioid use (first 24 hours). In liver transplantation, 48-hour opioid use was 50 mg instead of 74 mg, with no difference in pain scores. Data are from laparoscopic donor and transplant patients; indirect for open resection."
+      "w": "PROSPECT (open liver resection, 2021): recommended as an alternative to thoracic epidural. In open liver resection (Mercedes incision) it reduced perioperative sufentanil use, pain on coughing and nausea compared with a saline block (70 patients); added to patient-controlled analgesia it lowered pain and opioid use and allowed earlier ambulation and oral intake (74 patients). In living-donor right hepatectomy morphine use and pain at 24 hours were similar to the EOI block. In open radical gastrectomy it reduced pain up to 12 hours and blunted the stress response compared with control (61 patients), and was similar to the EOI block (60 patients). In liver transplantation 48-hour opioid use was 50 mg instead of 74 mg (before-and-after study).",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "liv_pro",
+       "ostap_guo18",
+       "ostap_wang26",
+       "ostap_huang20",
+       "liv_eoi",
+       "ostap_liu19",
+       "ostap_mam26",
+       "liv_tx"
+      ]
      },
      {
       "s": "opt",
@@ -2138,6 +2188,21 @@
       "w": "The PROSPECT update recommends bilateral TAP block in addition to paracetamol and an NSAID/COX-2 inhibitor (unlike the 2019 recommendation). Intra-operative dexamethasone is also recommended; opioids are for rescue.",
       "anim": [
        "tap"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Oblique subcostal TAP (OSTAP) block (bilateral; not PROSPECT)",
+      "ev": "Weak · single randomized double-blind trial, no difference",
+      "er": 0,
+      "w": "Not in PROSPECT; based on current randomized trials. The PROSPECT update recommends a bilateral TAP block and does not assess OSTAP separately. Compared with saline there was no consistent difference in pain, morphine use, nausea and vomiting, QoR-15 or discharge criteria (0.2% ropivacaine).",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "ostap_pinto26",
+       "ostap_heb10"
       ]
      },
      {

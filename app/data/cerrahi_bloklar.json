@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.9.1",
-  "tarih": "2026-12-24",
+  "surum": "1.10.0",
+  "tarih": "2026-12-27",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
+  "not": "1.10.0 (27 Aralık 2026): OSTAP, randomize çalışmalarda çalışıldığı cerrahilere eklendi (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi; açık üst batın ve karaciğer rezeksiyonu maddesi randomize çalışmalarla güncellendi). PROSPECT'te olmayan yerlerde not: \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\". OSTAP maddesinin kaynakları yalnız OSTAP çalışmalarıdır. 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
  },
  "data": {
   "PROC": {
@@ -622,6 +622,26 @@
      {
       "s": "opt",
       "tech": "plane",
+      "n": "Oblik subkostal TAP (OSTAP) bloğu (bilateral; PROSPECT dışı)",
+      "ev": "Orta · randomize çalışmalar ve meta-analiz (ESP ile karşılaştırma)",
+      "er": 0,
+      "w": "PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır. Port yeri infiltrasyonuna göre 24 saat morfin tüketimi ve intraoperatif fentanil daha az (70 hasta). M-TAPA'ya göre 24 saat tramadol tüketimi daha yüksek, duyusal tutulum her iki blokta T7–T11 (76 hasta). EOI bloğuyla opioid tüketimi ve ağrı benzer (80 ve 70 hasta). ESP bloğuyla bir çalışmada benzer, diğerinde ESP üstün; 5 randomize çalışmanın meta-analizinde ESP 12–24. saat ağrısında ve 24 saat opioid tüketiminde OSTAP'tan üstün.",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "ostap_ibr20",
+       "ostap_bilge23",
+       "eoi_lc_ostap",
+       "ostap_comez24",
+       "ostap_alt19",
+       "ostap_saleem25",
+       "ostap_heb10"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
       "n": "Rektointerkostal fasiyal plan bloğu (RIFPB; T6–T9)",
       "ev": "Güçlü · randomize çalışma (tek)",
       "er": 0,
@@ -823,6 +843,23 @@
       "w": "Prosedüre özgü kanıt, öneri için yeterli bulunmadı (derece D)."
      },
      {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Oblik subkostal TAP (OSTAP) bloğu (bilateral; PROSPECT dışı)",
+      "ev": "Orta · randomize çalışmalar (sham kontrollü ve aktif karşılaştırma)",
+      "er": 0,
+      "w": "PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır. Sham bloğa göre 24 saat tramadol tüketimi (ortalama fark 22 mg) ve hareketle ağrı daha düşük, bulantı daha az (60 hasta; her tarafa 20 mL %0,375 bupivakain). Total laparoskopik histerektomide M-TAPA ile iyileşme kalitesi (QoR-15) farksız (pilot, 40 hasta). Laparoskopik jinekolojik cerrahide transmüsküler QL bloğuna göre tramadol gereksinimi daha yüksek, QoR-15 benzer (73 hasta).",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "ostap_tok19",
+       "ostap_suz24",
+       "ostap_ceb26",
+       "ostap_heb10"
+      ]
+     },
+     {
       "s": "no",
       "tech": "infil",
       "n": "Port yeri yara infiltrasyonu",
@@ -975,10 +1012,23 @@
      {
       "s": "rec",
       "tech": "plane",
-      "n": "Bilateral oblik subkostal TAP bloğu",
-      "ev": "Güçlü · randomize çalışma (donör hepatektomi) / Zayıf · before-and-after (nakil)",
+      "n": "Bilateral oblik subkostal TAP (OSTAP) bloğu",
+      "ev": "Güçlü · PROSPECT 2021 ve açık hepatektomide randomize çalışmalar",
       "er": 0,
-      "w": "PROSPECT (açık karaciğer rezeksiyonu, 2021): torasik epidurale alternatif olarak önerilir. Donör hepatektomide ağrı skorunu ve opioid tüketimini azalttı (ilk 24 saat). Karaciğer naklinde 48 saatte opioid tüketimi 74 mg yerine 50 mg, ağrı skoru farksız. Veri laparoskopik donör ve nakil hastalarından; açık rezeksiyona dolaylı."
+      "w": "PROSPECT (açık karaciğer rezeksiyonu, 2021): torasik epidurale alternatif olarak önerilir. Açık karaciğer rezeksiyonunda (Mercedes kesisi) salin bloğa göre perioperatif sufentanil tüketimi, öksürükle ağrı ve bulantı daha az (70 hasta); hasta kontrollü analjeziye eklendiğinde ağrı ve opioid tüketimi daha düşük, mobilizasyon ve oral alım daha erken (74 hasta). Canlı donör sağ hepatektomide EOI bloğuyla 24 saat morfin ve ağrı benzer. Açık radikal gastrektomide kontrole göre 12 saate kadar ağrı daha az ve stres yanıtı baskılandı (61 hasta); EOI bloğuyla benzer (60 hasta). Karaciğer naklinde 48 saatte opioid tüketimi 74 mg yerine 50 mg (önce-sonra çalışması).",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "liv_pro",
+       "ostap_guo18",
+       "ostap_wang26",
+       "ostap_huang20",
+       "liv_eoi",
+       "ostap_liu19",
+       "ostap_mam26",
+       "liv_tx"
+      ]
      },
      {
       "s": "opt",
@@ -2138,6 +2188,21 @@
       "w": "PROSPECT güncellemesi parasetamol ve NSAİİ/COX-2 inhibitörüne ek olarak iki taraflı TAP bloğunu önerir (2019 önerisinden farklı olarak). İntraoperatif deksametazon da önerilir; opioidler kurtarma tedavisidir.",
       "anim": [
        "tap"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Oblik subkostal TAP (OSTAP) bloğu (bilateral; PROSPECT dışı)",
+      "ev": "Zayıf · tek randomize çift kör çalışma, fark yok",
+      "er": 0,
+      "w": "PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır. PROSPECT güncellemesi iki taraflı TAP bloğunu önerir, OSTAP'ı ayrıca değerlendirmez. Salin kontrole göre ağrı, morfin tüketimi, bulantı-kusma, QoR-15 ve taburculuk ölçütlerinde tutarlı fark bulunmadı (%0,2 ropivakain).",
+      "anim": [
+       "ostap"
+      ],
+      "src": [
+       "ostap_pinto26",
+       "ostap_heb10"
       ]
      },
      {

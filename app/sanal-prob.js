@@ -972,6 +972,26 @@ var BLOK = {
       [7800, 11000, ['3. LA damarlara ve kemiğe girmez.', '3. LA stays out of the vessels and bone.']]],
     refs: 'Mishra 2008 Anaesth Intensive Care 10.1177/0310057X0803600518; Plancarte 1990 Anesthesiology 10.1097/00000542-199008000-00008',
     src: ['Gerçek kare: Kalava A ve ark. Cureus 2023;15(4):e37709, Şekil 2 (CC BY 3.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Kalava A et al. Cureus 2023;15(4):e37709, Figure 2 (CC BY 3.0). Needle and LA drawing are illustrative.']
+  },
+  ostap: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 27 Ara 2026) */
+    la3fix: { off: [0.0,-6.0,0.0], fit: [0.3874,0.3874,0.2165] },
+    pkg: 'kos', ctx: ['kar', 'tap'], hide: ['rau'], flat: 1, laBoneLim: 2.2, name: ['Oblik subkostal TAP (OSTAP) bloğu', 'Oblique subcostal TAP (OSTAP) block'],
+    title: ['Sanal prob · Oblik subkostal TAP (sağ, kosta kenarına paralel oblik)', 'Virtual probe · Oblique subcostal TAP (right, oblique parallel to the costal margin)'],
+    /* prob ksifoidin hemen altında kosta kenarına paralel ve onun altında oblik; iğne kraniomedialden (ksifoid yanından) kaudolaterale düzlem içi; uç rektus abdominis ile TA arasına, LA bu planda kosta kenarı boyunca kaudolaterale açılır (Hebbard 2008; Hebbard 2010).
+       Modelde (BodyParts3D) kosta kenarı x -40/z 1130 ile x -120/z 1060 arasında ~41° eğimli; prob düzlemi bu çizgiye paralel, hedef kenarın ~1 cm altında RA'nın arkası. */
+    up: [0, 0, 1], pn: [-0.66, 0.75, 0], tgt: [-66, -197.5, 1095], tip3: [-64, -197.5, 1097], la3: { at: [-66, -197.5, 1095], r: [30, 16, 3] },
+    tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'ta', anchors: [['ra', [150, 202]], ['ta', [340, 449]]],
+    names: { ra: ['RA', 'RA'], ta: ['TA', 'TA'], eo: ['DO', 'EO'], io: ['İO', 'IO'], c7: ['7. KK', '7th CC'], c8: ['8. KK', '8th CC'], c9: ['9. KK', '9th CC'], xip: ['Ksifoid', 'Xiphoid'], alba: ['Linea alba', 'Linea alba'], prs: ['Arka kılıf', 'Post. sheath'], 'n:ic7': ['T7', 'T7'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
+    img: 'usg-ostap.jpg', size: [668, 612], box: [0, 0, 668, 612], lab: [["m", 150, 202, "RA", "RA"], ["m", 340, 470, "TA", "TA"], ["o", 70, 592, "Kaudolateral", "Caudolateral"], ["o", 590, 592, "Kraniomedial", "Craniomedial"]],
+    /* karedeki gerçek iğne sağ kenardan (668,193) sola-aşağı uzanır; çizilen iğne onun üstüne oturtuldu. LA karedeki gerçek koyu cebe (RA ile TA arası, x 90–540) */
+    needle: [[668, 193], [300, 262]], tip: [296, 263], la: { cx: 316, cy: 336, rx: 212, ry: 64, rot: -5 }, art: [],
+    ev: [[0, 3000, ['İğne kraniomedialden (ksifoid yanından) düzlem içi, rektus abdominisi geçer.', 'The needle advances in plane from craniomedial (beside the xiphoid) through rectus abdominis.']],
+      [3000, 5200, ['1. Uç rektus abdominis ile TA arasında; test dozu bu planda görünür.', '1. The tip lies between rectus abdominis and TA; the test dose appears in this plane.']],
+      [5200, 7800, ['2. LA rektusu TA\'dan ayırır.', '2. LA separates rectus abdominis from TA.']],
+      [7800, 11000, ['3. LA kosta kenarı boyunca kaudolaterale açılır; kasın içine ve TA\'nın derinine (peritona) geçmez.', '3. LA spreads caudolaterally along the costal margin; it does not enter muscle or pass deep to TA (peritoneum).']]],
+    refs: 'Hebbard 2008 Anesth Analg 10.1213/ane.0b013e318161a88f; Hebbard 2010 Reg Anesth Pain Med 10.1097/AAP.0b013e3181e66702; Huang 2020 Sci Rep 10.1038/s41598-020-71477-x',
+    src: ['Gerçek kare: Huang H ve ark. Sci Rep 2020;10:14892, Şekil 2G (subkostal TAP, iç nokta; CC BY 4.0). Etiketler silindi, kare kırpılıp büyütüldü; yön etiketleri BlokNavi yorumudur. İğne ve LA çizimi temsilîdir.', 'Real frame: Huang H et al. Sci Rep 2020;10:14892, Figure 2G (subcostal TAP, inner site; CC BY 4.0). Labels removed, frame cropped and enlarged; orientation labels are BlokNavi\'s interpretation. Needle and LA drawing are illustrative.']
   }
 };
 

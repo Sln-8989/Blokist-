@@ -97,6 +97,112 @@
     ]
    ],
    [
+    "Oblik subkostal TAP (OSTAP)",
+    "Ön karın duvarı T7–T11 (hidrodiseksiyon laterale uzadıkça T12–L1 değişken); rektus abdominis ile transversus abdominis arası, kosta kenarına paralel",
+    [
+     [
+      "Teknik tanımı",
+      "Teknik",
+      "ostap_heb08"
+     ],
+     [
+      "Teknik (hidrodiseksiyon)",
+      "Teknik",
+      "ostap_heb10"
+     ],
+     [
+      "Laparoskopik kolesistektomi (infiltrasyon ve ESP ile)",
+      "Orta · RCT",
+      "ostap_ibr20"
+     ],
+     [
+      "Laparoskopik kolesistektomi (M-TAPA ile)",
+      "Orta · RCT",
+      "ostap_bilge23"
+     ],
+     [
+      "Laparoskopik kolesistektomi (ESP ile)",
+      "Orta · RCT",
+      "ostap_alt19"
+     ],
+     [
+      "Laparoskopik kolesistektomi (EOI ile)",
+      "Orta · RCT",
+      "eoi_lc_ostap"
+     ],
+     [
+      "Laparoskopik kolesistektomi (tek taraflı EOI ile)",
+      "Orta · RCT",
+      "ostap_comez24"
+     ],
+     [
+      "Laparoskopik kolesistektomi (ESP ile)",
+      "Güçlü · meta-analiz",
+      "ostap_saleem25"
+     ],
+     [
+      "Laparoskopik histerektomi (sham kontrollü)",
+      "Orta · RCT",
+      "ostap_tok19"
+     ],
+     [
+      "Total laparoskopik histerektomi (M-TAPA ile)",
+      "Zayıf · pilot RCT",
+      "ostap_suz24"
+     ],
+     [
+      "Laparoskopik jinekolojik cerrahi (transmüsküler QL ile)",
+      "Orta · RCT",
+      "ostap_ceb26"
+     ],
+     [
+      "Açık karaciğer rezeksiyonu (salin kontrollü)",
+      "Orta · RCT",
+      "ostap_guo18"
+     ],
+     [
+      "Açık hepatektomi (hasta kontrollü analjezi ile)",
+      "Orta · RCT",
+      "ostap_wang26"
+     ],
+     [
+      "Karaciğer kanseri rezeksiyonu (ERAS)",
+      "Orta · RCT",
+      "ostap_huang20"
+     ],
+     [
+      "Canlı donör hepatektomi (EOI ile)",
+      "Orta · RCT",
+      "liv_eoi"
+     ],
+     [
+      "Radikal gastrektomi (kontrol ile)",
+      "Orta · RCT",
+      "ostap_liu19"
+     ],
+     [
+      "Açık radikal gastrektomi (EOI ile)",
+      "Orta · RCT",
+      "ostap_mam26"
+     ],
+     [
+      "Laparoskopik sleeve gastrektomi (salin kontrollü)",
+      "Orta · RCT",
+      "ostap_pinto26"
+     ],
+     [
+      "Açık sublay ağ ile herni onarımı (plasebo kontrollü)",
+      "Orta · RCT",
+      "ostap_kel25"
+     ],
+     [
+      "Acil orta hat laparotomi (ESP ile)",
+      "Orta · RCT",
+      "ostap_amin26"
+     ]
+    ]
+   ],
+   [
     "Rektointerkostal fasiyal plan bloğu (RIFPB; T6–T9)",
     "Rektus abdominis ile 6.–7. kosta kıkırdağı arası",
     [

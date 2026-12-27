@@ -34,6 +34,9 @@ var SRC = {
   pangth: { a: 'Pangthipampai P ve ark. J Clin Anesth 2025;101:111718', d: '10.1016/j.jclinane.2024.111718' },
   elsh16: { a: 'Elsharkawy H ve ark. Anaesthesia 2016;71:856-7', d: '10.1111/anae.13498' },
   tulgar23: { a: 'Tulgar S ve ark. Cureus 2023;15:e34582', d: '10.7759/cureus.34582' },
+  hebbard08: { a: 'Hebbard P. Anesth Analg 2008;106:674-5', d: '10.1213/ane.0b013e318161a88f' },
+  hebbard10: { a: 'Hebbard PD ve ark. Reg Anesth Pain Med 2010;35:436-41', d: '10.1097/AAP.0b013e3181e66702' },
+  bilge23: { a: 'Bilge A ve ark. BMC Anesthesiol 2023;23:139', d: '10.1186/s12871-023-02106-z' },
   tanaka22: { a: 'Tanaka N ve ark. BMC Anesthesiol 2022;22:107', d: '10.1186/s12871-022-01652-2' },
   tanaka24: { a: 'Tanaka N ve ark. BMC Anesthesiol 2024;24:478', d: '10.1186/s12871-024-02878-y' },
   elsh21: { a: 'Elsharkawy H ve ark. Pain Med 2021;22:2436-42', d: '10.1093/pm/pnab296' },
@@ -583,6 +586,16 @@ var BLK = {
       d: { tr: 'Ağırlıkla T7–T11 ön kutanöz dallar (koyu, iki taraflı); T8–T10 lateral kutanöz dallar daha az tutarlıdır (açık).', en: 'Mainly the T7–T11 anterior cutaneous branches (dark, bilateral); the T8–T10 lateral cutaneous branches are less consistent (light).' },
       m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
     s: ['tanaka22', 'tanaka24']
+  },
+  ostap: {
+    t: { tr: 'Oblik subkostal TAP (OSTAP) – prob yerleşimi', en: 'Oblique subcostal TAP (OSTAP) – probe placement' },
+    pose: 'supine', y: 1.155, th: -26, ax: 'line', axTo: [1.20, 0], nd: 1, side: 0, tg: [-0.0595, 1.155, 0.0769], cam: [-0.35, 0.85, 0.35],
+    lm: [{ y: 1.20, th: 0, n: { tr: 'Ksifoid', en: 'Xiphoid' } }, { y: 1.17, th: -30, n: { tr: 'Kosta kenarı', en: 'Costal margin' } }],
+    steps: { tr: ['Hasta sırtüstü; blok genellikle iki taraflı yapılır.', 'Ksifoid ve kosta kenarı belirlenir.', 'Lineer prob ksifoidin hemen altında, kosta kenarına paralel ve onun hemen altında oblik konur; rektus abdominis ve derinindeki transversus abdominis görülür.', 'İğne ksifoid yanından in-plane; lokal anestezik rektus abdominis ile transversus abdominis arasına verilir ve hidrodiseksiyonla kosta kenarı boyunca kaudolaterale, iç oblik ile transversus abdominis arasındaki plana uzatılır.'], en: ['Patient supine; the block is usually done on both sides.', 'Identify the xiphoid and the costal margin.', 'Place a linear probe obliquely just below the xiphoid, parallel to and just below the costal margin; rectus abdominis and transversus abdominis deep to it are seen.', 'Needle in-plane from beside the xiphoid; local anaesthetic is given between rectus abdominis and transversus abdominis and extended caudolaterally along the costal margin with hydrodissection into the plane between internal oblique and transversus abdominis.'] },
+    eff: { hi: range('T7', 'T11'), area: AR({ bil: 1, a0: -75, a1: 0.5, d0: -45, d1: 0.5, w: 0.5 }),
+      d: { tr: 'Duyusal tutulum çoğunlukla T7–T11 dermatomlarındadır (koyu, iki taraflı); karşılaştırmalı çalışmada her iki blokta T7–T11 yoğun duyusal analjezi bildirilmiştir. Enjeksiyon hattı laterale uzatıldıkça T12–L1 değişken olarak tutulabilir (açık).', en: 'Sensory block is mostly in the T7–T11 dermatomes (dark, bilateral); a comparative trial reported dense sensory analgesia at T7–T11. As the injection line is extended laterally, T12–L1 may be reached variably (light).' },
+      m: { tr: 'Motor etki: belirgin değildir.', en: 'Motor effect: not significant.' } },
+    s: ['hebbard08', 'hebbard10', 'bilge23']
   },
   eoi: {
     t: { tr: 'EOI bloğu – prob yerleşimi', en: 'EOI block – probe placement' },
@@ -1435,5 +1448,5 @@ function build(S) {
 
 /* Atlas modülü (atlas3d.js) için ortak yardımcılar */
 /* blok → gövde içi atlas bölgesi */
-var LAYK = { isb: 'plexus', scb: 'plexus', ccb: 'plexus', icb: 'plexus', ssn: 'plexus', ssna: 'plexus', axn: 'plexus', epidural: 'spine', spinal: 'spine', lpb: 'lpb', shp: 'shp', sgb: 'neck', esp: 'abd', pvb: 'abd', itp: 'abd', rib: 'abd', spsip: 'abd', icnb: 'abd', sap: 'abd', pecs1: 'abd', pecs2: 'abd', tlip: 'abd', rifpb: 'abd', cpb: 'abd', tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
+var LAYK = { ostap: 'abd', isb: 'plexus', scb: 'plexus', ccb: 'plexus', icb: 'plexus', ssn: 'plexus', ssna: 'plexus', axn: 'plexus', epidural: 'spine', spinal: 'spine', lpb: 'lpb', shp: 'shp', sgb: 'neck', esp: 'abd', pvb: 'abd', itp: 'abd', rib: 'abd', spsip: 'abd', icnb: 'abd', sap: 'abd', pecs1: 'abd', pecs2: 'abd', tlip: 'abd', rifpb: 'abd', cpb: 'abd', tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
 export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK, limbPt, segDef, segBand, LAYK };
