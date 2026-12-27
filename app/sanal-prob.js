@@ -7,7 +7,7 @@
    Kaynak: NYSORA, Ultrasound-guided femoral nerve block; Ogami 2017 Clin Anat 30:413 (10.1002/ca.22852);
    Marhofer 1997 Anesth Analg 85:854 (10.1097/00000539-199710000-00026). */
 import * as THREE from './vendor/three.module.min.js';
-import { HEDEF, FL, BLK_FL, HEDEF_FL } from './sanal-fasya.js';
+import { HEDEF, FL, BLK_FL, HEDEF_FL, HEDEF_KAY } from './sanal-fasya.js';
 
 var EN = window.BN_LANG === 'en';
 function w(tr, en) { return EN ? en : tr; }
@@ -2071,7 +2071,8 @@ function dsRender() {
   if (hb) {
     var tg = D.ids.filter(function (o) { return (S.info[o.id] || {}).hed; });
     hb.innerHTML = HB ? '<details class="ds-hb"' + (box._hbOpen === false ? '' : ' open') + '><summary><i style="background:#F2C94C"></i>' + w('Hedef bölge', 'Target region') + '</summary><p>' + e(term(w(HB[0], HB[1]))) + '</p>' +
-      (tg.length ? '<ul>' + tg.map(function (o) { return '<li><button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(dsName(o.id)) + '</button></li>'; }).join('') + '</ul>' : '') + '</details>' : '';
+      (tg.length ? '<ul>' + tg.map(function (o) { return '<li><button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(dsName(o.id)) + '</button></li>'; }).join('') + '</ul>' : '') +
+      (HEDEF_KAY[S.key] ? '<p class="ds-hk">' + w('Kaynak: ', 'Source: ') + e(w(HEDEF_KAY[S.key][0], HEDEF_KAY[S.key][1])) + '</p>' : '') + '</details>' : '';
     var hd = hb.querySelector('details'); if (hd) hd.ontoggle = function () { box._hbOpen = hd.open; };
   }
   box.querySelector('.ds-list').innerHTML = cats.map(function (c) {
@@ -2510,7 +2511,7 @@ var CSS =
   '.ds-cats button[aria-pressed=true]{color:#E5EEF0;border-color:#0B6E7F;background:#123a42}.ds-cats small{color:#9AADB4}.svp-ds i{display:inline-block;width:10px;height:10px;border-radius:5px;flex:none}' +
   '.ds-card{background:#15242b;border:1px solid #0B6E7F;border-radius:8px;padding:8px 10px;margin-bottom:8px}.ds-card b{display:block;font-size:15px}.ds-k{display:inline-flex;align-items:center;gap:5px;color:#9AADB4;font-size:13px}' +
   '.ds-card p{margin:5px 0;line-height:1.4}.ds-card em{color:#9AADB4;font-style:normal}.ds-m{color:#9AADB4}.ds-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ds-a button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid #2c444c;background:#1b2e36;color:#E5EEF0;font:inherit;font-size:13px;cursor:pointer}.ds-a button[aria-pressed=true]{background:#0B6E7F}' +
-  '.ds-hb{border-top:1px solid #23383f}.ds-hb summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}.ds-hb summary i{width:10px;height:10px;border-radius:50%}.ds-hb p{margin:0 0 8px;padding:0 8px 0 16px;border-left:3px solid #F2C94C;font-size:13px;line-height:1.45}.ds-hb ul{list-style:none;margin:0 0 8px;padding:0 0 0 16px;display:flex;flex-wrap:wrap;gap:4px}.ds-hb li button{min-height:36px}' +
+  '.ds-hb{border-top:1px solid #23383f}.ds-hb summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}.ds-hb summary i{width:10px;height:10px;border-radius:50%}.ds-hb p{margin:0 0 8px;padding:0 8px 0 16px;border-left:3px solid #F2C94C;font-size:13px;line-height:1.45}.ds-hb ul{list-style:none;margin:0 0 8px;padding:0 0 0 16px;display:flex;flex-wrap:wrap;gap:4px}.ds-hb li button{min-height:36px}.ds-hb .ds-hk{border-left:0;font-size:11px;font-style:italic;opacity:.75;margin:0 0 8px;padding:0 8px 0 16px}' +
   '.ds-list details{border-top:1px solid #23383f}.ds-list summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500}.ds-list ul{list-style:none;margin:0 0 6px;padding:0}' +
   '.ds-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.ds-inf{flex-basis:100%;padding:0 8px 8px 44px;font-size:13px}.ds-inf p{margin:4px 0;line-height:1.4}.ds-inf em{color:#9AADB4;font-style:normal}.ds-h{border-left:3px solid #F2C94C;padding-left:6px}.ds-list label{display:grid;place-items:center;width:40px;height:40px}.ds-list input{width:20px;height:20px;accent-color:#0B6E7F}' +
   '.ds-list li button{flex:1;text-align:left;min-height:40px;border:0;background:none;color:#E5EEF0;font:inherit;cursor:pointer;padding:0 4px;border-radius:6px}.ds-list li button[aria-current=true]{background:#123a42;color:#fff}.ds-n{color:#9AADB4;font-size:13px;margin:8px 0 2px}' +
