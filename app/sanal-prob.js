@@ -68,7 +68,7 @@ var BLOK = {
   ssna: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [0.0,3.0,1.0], fit: [1.0000,1.0000,0.3206] },
-    show3: 1, /* gizli kemik ve kaslar (omuz kasları, kaburgalar) 3B'de görünür, kesite girmez */
+    show3: 1, /* gizli kemik ve kaslar (omuz kasları, kostalar) 3B'de görünür, kesite girmez */
     pkg: 'omz', ctx: ['isb', 'boy', 'ust'], camR: 0.62, name: ['Ön supraskapular sinir bloğu', 'Anterior suprascapular nerve block'],
     title: ['Sanal prob · Ön supraskapular sinir bloğu (sağ)', 'Virtual probe · Anterior suprascapular nerve block (right)'],
     up: [-0.371, 0.928, 0], pn: [0, 0, 1], tgt: [-76, -76, 1345], tip3: [-77.5, -67.5, 1346], la3: { at: [-75, -69, 1344.5], r: [10, 4, 7] },
@@ -105,14 +105,14 @@ var BLOK = {
     up: [0, 0.6, 0.8], pn: [0, -0.8, 0.6], tgt: [-58, -94, 1348], tip3: [-60, -96.5, 1342.6], la3: { at: [-61, -92.5, 1349], r: [12, 10, 6.5] },
     hide: ["hum","bra","bas","cbm","bks","bkl","trl","tma","isp","ssp","sub","trt","pmj","pmk","pmin","axv","ssa"],
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:mt', anchors: [['sca', [435, 188]], ['n:mt', [285, 140]]],
-    names: { sca: ['SA', 'SA'], scv: ['SV', 'SV'], r1: ['1. kaburga', '1st rib'], clav: ['Klavikula', 'Clavicle'], sa: ['ASK', 'ASM'], sm: ['OSK', 'MSM'], pleura: ['Plevra', 'Pleura'], 'n:ut': ['ÜG', 'UT'], 'n:mt': ['OG', 'MT'], 'n:lt': ['AG', 'LT'] },
-    img: 'usg-scb.jpg', size: [702, 385], box: [0, 0, 702, 385], lab: [["n", 275, 84, "ÜG", "UT"], ["n", 285, 140, "OG", "MT"], ["n", 300, 198, "AG", "LT"], ["v", 435, 188, "SA", "SA"], ["b", 130, 215, "1. kaburga", "1st rib"], ["o", 600, 262, "Plevra", "Pleura"], ["m", 610, 150, "ASK", "ASM"], ["o", 352, 236, "Köşe cebi", "Corner pocket"], ["o", 50, 365, "Lateral", "Lateral"], ["o", 645, 365, "Medial", "Medial"]],
+    names: { sca: ['SA', 'SA'], scv: ['SV', 'SV'], r1: ['1. kosta', '1st rib'], clav: ['Klavikula', 'Clavicle'], sa: ['ASK', 'ASM'], sm: ['OSK', 'MSM'], pleura: ['Plevra', 'Pleura'], 'n:ut': ['ÜG', 'UT'], 'n:mt': ['OG', 'MT'], 'n:lt': ['AG', 'LT'] },
+    img: 'usg-scb.jpg', size: [702, 385], box: [0, 0, 702, 385], lab: [["n", 275, 84, "ÜG", "UT"], ["n", 285, 140, "OG", "MT"], ["n", 300, 198, "AG", "LT"], ["v", 435, 188, "SA", "SA"], ["b", 130, 215, "1. kosta", "1st rib"], ["o", 600, 262, "Plevra", "Pleura"], ["m", 610, 150, "ASK", "ASM"], ["o", 352, 236, "Köşe cebi", "Corner pocket"], ["o", 50, 365, "Lateral", "Lateral"], ["o", 645, 365, "Medial", "Medial"]],
     needle: [[0, 95], [286, 169]], tip: [291, 170], la: { cx: 285, cy: 170, rx: 85, ry: 13, rot: 5 },
-    /* subklavyen arter lümeni karede ölçüldü (~62 px); ikinci enjeksiyon köşe cebine, arter ile 1. kaburga arası (Tran 2011; Kang 2018) */
+    /* subklavyen arter lümeni karede ölçüldü (~62 px); ikinci enjeksiyon köşe cebine, arter ile 1. kosta arası (Tran 2011; Kang 2018) */
     art: [[448, 192, 62]], tip2: [352, 232], la2: { cx: 345, cy: 238, rx: 42, ry: 11, rot: -18 },
     ev: [[0, 3000, ['İğne lateralden düzlem içi, gövdeler arasına ilerler.', 'The needle advances in plane from lateral between the trunks.']],
       [3000, 5200, ['1. Test dozu: LA gövdelerin arasında görünür.', '1. Test dose: LA appears between the trunks.']],
-      [5200, 7800, ['2. İğne köşe cebine (arter ile 1. kaburga arası) yönlendirilir.', '2. The needle is redirected to the corner pocket (between the artery and the first rib).']],
+      [5200, 7800, ['2. İğne köşe cebine (arter ile 1. kosta arası) yönlendirilir.', '2. The needle is redirected to the corner pocket (between the artery and the first rib).']],
       [7800, 11000, ['3. LA gövdeleri sarar; arter lümenine ve plevraya girmez.', '3. LA surrounds the trunks; it does not enter the artery lumen or the pleura.']]],
     refs: 'Tran 2011 Reg Anesth Pain Med 10.1097/AAP.0b013e3182289f59; Kang 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000795',
     src: ['Gerçek kare: Luo Q ve ark. Trials 2022;23:295, Şekil 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Luo Q et al. Trials 2022;23:295, Figure 3. Needle and LA drawing are illustrative.']
@@ -151,7 +151,7 @@ var BLOK = {
     la3fix: { off: [2.0,0.0,4.0], fit: [0.2542,0.1561,0.0590] },
     /* blok pozisyonunda kol omuzdan ~83° abdüksiyonda (Sln 24 Ara 2026); açılış anatomik pozisyondadır, kol yanda (Sln 26 Ara 2026: "Anatomi düz anatomik pozisyonda başlayacaktı"). Blok pozisyonu düğmesi kolu açılmış modeli yükler; hedef, uç, LA ve prob yönleri kolla birlikte döner (abdClone) */
     abd: { piv: [-164, -79, 1317], deg: 83, w: [-135, -165], gir: [12, 25], gc: [-30, -100], gs: [-100, -150], la3fix: { off: [5.0,3.0,2.0], fit: [0.3771,0.8500,0.4437] } }, /* omuz ritmiyle yeniden hesaplandı (laBest, 26 Ara 2026) */
-    show3: 1, /* gizli kemik ve kaslar (omuz kasları, kaburgalar) 3B'de görünür, kesite girmez */
+    show3: 1, /* gizli kemik ve kaslar (omuz kasları, kostalar) 3B'de görünür, kesite girmez */
     pkg: 'ust', ctx: ['isb', 'kol', 'omz', 'gog'], camR: 0.62, name: ['Aksiller blok', 'Axillary block'],
     title: ['Sanal prob · Aksiller blok (sağ)', 'Virtual probe · Axillary block (right)'],
     up: [0.447, 0, 0.894], pn: [0, 1, 0], tgt: [-163, -75, 1215], tip3: [-162.5, -80.2, 1215], la3: { at: [-163, -75, 1215], r: [11, 17, 11] },
@@ -176,8 +176,8 @@ var BLOK = {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [15.0,3.0,-3.0], fit: [1.0000,1.0000,1.0000] },
     sag: 1, pkg: 'gog', ctx: ['ust'], name: ['PECS I', 'PECS I'], flat: 1,
-    title: ['Sanal prob · PECS I (sağ, parasagital, 3. kaburga)', 'Virtual probe · PECS I (right, parasagittal, 3rd rib)'],
-    /* prob klavikulanın lateral üçte birinin altında, parasagital; 3. kaburga düzeyinde PMj–PMn arası plan (Blanco 2011, 2012) */
+    title: ['Sanal prob · PECS I (sağ, parasagital, 3. kosta)', 'Virtual probe · PECS I (right, parasagittal, 3rd rib)'],
+    /* prob klavikulanın lateral üçte birinin altında, parasagital; 3. kosta düzeyinde PMj–PMn arası plan (Blanco 2011, 2012) */
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-105.2, -152.8, 1252], tip3: [-105.2, -152.3, 1249], la3: { at: [-105.2, -152.8, 1252], r: [20, 18, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'pmi', anchors: [['pms', [150, 88]], ['pmi', [230, 222]]],
     names: { pms: ['PMj', 'PMj'], pmc: ['PMj', 'PMj'], pma: ['PMj', 'PMj'], pmi: ['PMn', 'PMn'], sa: ['SA', 'SA'], r3: ['3. kosta', '3rd rib'], r4: ['4. kosta', '4th rib'], ic: ['İKK', 'ICM'], tap: ['TAA-p', 'TAA-p'], 'n:lpn': ['LPS', 'LPN'], 'n:mpn': ['MPS', 'MPN'] },
@@ -185,7 +185,7 @@ var BLOK = {
     needle: [[655, 60], [408, 190]], tip: [402, 193], la: { cx: 378, cy: 170, rx: 105, ry: 14, rot: 12 },
     /* planın ikiye ayrıldığı yerdeki küçük koyu oval: torakoakromiyal arterin pektoral dalı olabilir (gerçek karenin açıklaması: "bu planda seyreder"); LA içine girmez */
     art: [[509, 198, 14], [484, 197, 12], [530, 198, 12]],
-    ev: [[0, 3000, ['İğne kaudalden (4. kaburga tarafı) düzlem içi, pektoralis majörü geçer.', 'The needle advances in plane from caudal (4th rib side) through pectoralis major.']],
+    ev: [[0, 3000, ['İğne kaudalden (4. kosta tarafı) düzlem içi, pektoralis majörü geçer.', 'The needle advances in plane from caudal (4th rib side) through pectoralis major.']],
       [3000, 5200, ['1. Test dozu: LA PMj ile PMn arasında görünür.', '1. Test dose: LA appears between PMj and PMn.']],
       [5200, 7800, ['2. LA iki kas arasındaki planı ayırır.', '2. LA separates the plane between the two muscles.']],
       [7800, 11000, ['3. LA pektoral sinirlerin bulunduğu planda yassı tabaka olarak yayılır; kasın içine girmez.', '3. LA spreads as a flat layer in the plane of the pectoral nerves; it does not enter the muscle.']]],
@@ -196,8 +196,8 @@ var BLOK = {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [0.0,-6.0,1.0], fit: [0.1098,0.6561,0.2165] },
     sag: 1, pkg: 'gog', ctx: ['ust'], name: ['PECS II', 'PECS II'], flat: 1,
-    title: ['Sanal prob · PECS II (sağ, ön aksiller hat, 4. kaburga)', 'Virtual probe · PECS II (right, anterior axillary line, 4th rib)'],
-    /* prob ön aksiller hatta 3.–4. kaburga, parasagital-oblik; derin plan PMn–SA, yüzeyel plan PMj–PMn (Blanco 2012) */
+    title: ['Sanal prob · PECS II (sağ, ön aksiller hat, 4. kosta)', 'Virtual probe · PECS II (right, anterior axillary line, 4th rib)'],
+    /* prob ön aksiller hatta 3.–4. kosta, parasagital-oblik; derin plan PMn–SA, yüzeyel plan PMj–PMn (Blanco 2012) */
     up: [-0.5, 0, 0.866], pn: [1, 0, 0], tgt: [-114, -131.4, 1232], tip3: [-114, -131, 1229], la3: { at: [-114, -131.4, 1232], r: [24, 22, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'pmi', anchors: [['pmi', [440, 238]], ['pms', [500, 150]]],
     names: { pms: ['PMj', 'PMj'], pmc: ['PMj', 'PMj'], pma: ['PMj', 'PMj'], pmi: ['PMn', 'PMn'], sa: ['SA', 'SA'], r3: ['3. kosta', '3rd rib'], r4: ['4. kosta', '4th rib'], r5: ['5. kosta', '5th rib'], ic: ['İKK', 'ICM'], lat: ['LD', 'LD'], lta: ['LTA', 'LTA'], 'n:ltn': ['LTS', 'LTN'], 'n:lc4': ['LK4', 'LC4'] },
@@ -220,11 +220,11 @@ var BLOK = {
     /* prob midaksiller hatta kosta kenarı ile iliak krest arasında transvers; iğne medialden (önden) düzlem içi (Hebbard 2007; Tsai 2017) */
     up: [-0.94, 0, 0.34], pn: [0, 1, 0], tgt: [-104.7, -111, 1000], tip3: [-104.7, -113, 1000], la3: { at: [-104.7, -111, 1000], r: [28, 20, 3] },
     tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'ta', anchors: [['eo', [470, 158]], ['ta', [470, 390]]],
-    names: { eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], hip: ['İlium', 'Ilium'], 'n:t10': ['T10', 'T10'], 'n:t11': ['T11', 'T11'], 'n:t12': ['T12', 'T12'], 'n:ih': ['İH', 'IH'] },
-    img: 'usg-tap.jpg', size: [564, 534], box: [0, 0, 564, 534], lab: [["m", 470, 158, "DO", "EO"], ["m", 470, 258, "İO", "IO"], ["m", 470, 390, "TA", "TA"], ["o", 56, 510, "Medial", "Medial"], ["o", 506, 510, "Lateral", "Lateral"]],
+    names: { eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], hip: ['İlium', 'Ilium'], 'n:t10': ['T10', 'T10'], 'n:t11': ['T11', 'T11'], 'n:t12': ['T12', 'T12'], 'n:ih': ['İH', 'IH'] },
+    img: 'usg-tap.jpg', size: [564, 534], box: [0, 0, 564, 534], lab: [["m", 470, 158, "EO", "EO"], ["m", 470, 258, "İO", "IO"], ["m", 470, 390, "TA", "TA"], ["o", 56, 510, "Medial", "Medial"], ["o", 506, 510, "Lateral", "Lateral"]],
     needle: [[2, 150], [282, 314]], tip: [288, 320], la: { cx: 388, cy: 336, rx: 148, ry: 15 }, art: [],
-    ev: [[0, 3000, ['İğne medialden düzlem içi, dış ve iç obliği geçer.', 'The needle advances in plane from medial through external and internal oblique.']],
-      [3000, 5200, ['1. Test dozu: LA iç oblik ile transversus abdominis arasında görünür.', '1. Test dose: LA appears between internal oblique and transversus abdominis.']],
+    ev: [[0, 3000, ['İğne medialden düzlem içi, eksternal ve internal obliği geçer.', 'The needle advances in plane from medial through external and internal oblique.']],
+      [3000, 5200, ['1. Test dozu: LA internal oblik ile transversus abdominis arasında görünür.', '1. Test dose: LA appears between internal oblique and transversus abdominis.']],
       [5200, 7800, ['2. LA mercek biçiminde açılır, iki kası ayırır.', '2. LA opens as a lens and separates the two muscles.']],
       [7800, 11000, ['3. LA TAP düzleminde yayılır; kas içine ve peritona geçmez.', '3. LA spreads in the TAP plane; it does not enter the muscle or the peritoneum.']]],
     refs: 'Hebbard 2007 Anaesth Intensive Care PMID 18020088; Tsai 2017 Biomed Res Int 10.1155/2017/8284363',
@@ -234,12 +234,12 @@ var BLOK = {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [2.0,6.0,4.0], fit: [0.2824,0.2824,0.2165] },
     sag: 1, pkg: 'gog', name: ['Serratus anterior plan bloğu', 'Serratus anterior plane block'], flat: 1,
-    title: ['Sanal prob · Serratus anterior plan (sağ, orta aksiller hat, 5. kaburga)', 'Virtual probe · Serratus anterior plane (right, mid-axillary line, 5th rib)'],
-    /* prob orta aksiller hatta 5. kaburga üzerinde sagital (kraniyokaudal); yüzeyel plan LD–SA, derin plan SA–kaburga (Blanco 2013; Mayes 2016) */
+    title: ['Sanal prob · Serratus anterior plan (sağ, orta aksiller hat, 5. kosta)', 'Virtual probe · Serratus anterior plane (right, mid-axillary line, 5th rib)'],
+    /* prob orta aksiller hatta 5. kosta üzerinde sagital (kraniyokaudal); yüzeyel plan LD–SA, derin plan SA–kosta (Blanco 2013; Mayes 2016) */
     up: [-1, 0, 0], pn: [0, 0, 1], tgt: [-143.9, -97.9, 1206], tip3: [-143.9, -97.9, 1206], la3: { at: [-143.9, -97.9, 1206], r: [26, 22, 3] },
     tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'sa', anchors: [['sa', [428, 205]], ['lat', [842, 140]]],
     names: { sa: ['SA', 'SA'], lat: ['LD', 'LD'], r4: ['4. kosta', '4th rib'], r5: ['5. kosta', '5th rib'], r6: ['6. kosta', '6th rib'], ic: ['İK', 'ICM'], tda: ['TDA', 'TDA'], 'n:ltn': ['LTS', 'LTN'], 'n:lc5': ['LK5', 'LC5'], 'n:ic5': ['İKS5', 'ICN5'] },
-    /* Sln 25 Ara 2026: "Serratus anterior plan bloğu için de başka usg karesi ara": yeni kare Pais 2025 Şekil 1, lineer prob sagital; solda kraniyal, yüzeyde LD, altında SA, derinde 4. ve 5. kaburga; gerçek kateter LD–SA arasında */
+    /* Sln 25 Ara 2026: "Serratus anterior plan bloğu için de başka usg karesi ara": yeni kare Pais 2025 Şekil 1, lineer prob sagital; solda kraniyal, yüzeyde LD, altında SA, derinde 4. ve 5. kosta; gerçek kateter LD–SA arasında */
     img: 'usg-sap2.jpg', size: [907, 477], box: [0, 0, 907, 477], lab: [["m", 842, 140, "LD", "LD"], ["m", 428, 205, "SA", "SA"], ["b", 185, 330, "4. kosta", "4th rib"], ["b", 586, 368, "5. kosta", "5th rib"], ["o", 45, 465, "Kraniyal", "Cranial"], ["o", 862, 465, "Kaudal", "Caudal"]],
     needle: [[0, 96], [425, 146]], tip: [430, 147], la: { cx: 540, cy: 158, rx: 115, ry: 8, rot: 4 }, art: [[558, 130, 12]],
     laIn: [[300, 136], [906, 150], [906, 178], [300, 163]],
@@ -258,7 +258,7 @@ var BLOK = {
     /* prob göbek üstünde rektusun lateral kenarına transvers; LA rektus ile arka kılıf arasına (Willschke 2006; Dolan 2009) */
     up: [0, 0, 1], pn: [0, 1, 0], tgt: [-38.7, -186.8, 992], tip3: [-38.7, -186.8, 992], la3: { at: [-38.7, -186.8, 992], r: [30, 22, 3] },
     tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'prs', anchors: [['ra', [190, 125]], ['prs', [335, 322]]],
-    names: { ra: ['RA', 'RA'], prs: ['Arka kılıf', 'Post. sheath'], alba: ['Linea alba', 'Linea alba'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], iea: ['EA', 'EA'], 'n:t9': ['T9', 'T9'], 'n:t10': ['T10', 'T10'] },
+    names: { ra: ['RA', 'RA'], prs: ['Arka kılıf', 'Post. sheath'], alba: ['Linea alba', 'Linea alba'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], iea: ['EA', 'EA'], 'n:t9': ['T9', 'T9'], 'n:t10': ['T10', 'T10'] },
     img: 'usg-rsb.jpg', size: [650, 388], box: [0, 0, 650, 388], lab: [["m", 190, 125, "RA", "RA"], ["o", 335, 322, "Arka kılıf", "Post. sheath"], ["o", 45, 366, "Lateral", "Lateral"], ["o", 605, 366, "Medial", "Medial"]],
     needle: [[600, 80], [232, 208]], tip: [226, 211], la: { cx: 268, cy: 250, rx: 212, ry: 46, rot: 6 },
     /* LA karedeki gerçek koyu cebe oturtuldu (x 50–480); medialde rektusun arkasındaki küçük koyu oval epigastrik damar olabilir, LA içine girmez */
@@ -386,11 +386,11 @@ var BLOK = {
     title: ['Sanal prob · M-TAPA (sağ, midklaviküler hatta kosta kenarında sagital)', 'Virtual probe · M-TAPA (right, sagittal on the costal margin at the midclavicular line)'],
     /* prob midklaviküler hatta kosta kenarında sagital, kıkırdağın alt yüzünü görecek şekilde derine açılı; iğne kaudalden kraniyale düzlem içi; LA kıkırdağın alt yüzü ile TA arasına.
        Midklaviküler hat: NCT06078475 protokolü ("midklaviküler hattın kostokondral açıdaki kostal kıkırdakla kesiştiği yer") ve Sln (24 Ara 2026: "Prob çok lateral de kalıyor. Midklavikular hatta olmalı").
-       Modelde (BodyParts3D) 10. kıkırdak yalnız midklaviküler hattın 26–46 mm lateralinde; midklaviküler hatta kosta kenarını 8. (ve 7.) kıkırdak yapar. Hedef bu kıkırdağın alt-iç yüzü ile TA arası (Bilge 2022; Ökmen 2025). */
+       Modelde (BodyParts3D) 10. kıkırdak yalnız midklaviküler hattın 26–46 mm lateralinde; midklaviküler hatta kosta kenarını 8. (ve 7.) kıkırdak yapar. Hedef bu kıkırdağın inferomedial yüzü ile TA arası (Bilge 2022; Ökmen 2025). */
     up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-82.5, -188.0, 1100.5], tip3: [-82.5, -188.0, 1100.5], la3: { at: [-82.5, -188.0, 1100.5], r: [22, 14, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'ta', anchors: [['c8', [225, 205]], ['ta', [520, 292]]],
-    names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], c7: ['7. KK', '7th CC'], 'n:ic7': ['T7', 'T7'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
-    img: 'usg-mtapa.jpg', size: [673, 410], box: [0, 0, 673, 410], lab: [["b", 225, 205, "10. KK", "10th CC"], ["m", 610, 172, "DO", "EO"], ["m", 560, 224, "İO", "IO"], ["m", 520, 292, "TA", "TA"], ["o", 48, 388, "Kranial", "Cranial"], ["o", 622, 388, "Kaudal", "Caudal"]],
+    names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], c7: ['7. KK', '7th CC'], 'n:ic7': ['T7', 'T7'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
+    img: 'usg-mtapa.jpg', size: [673, 410], box: [0, 0, 673, 410], lab: [["b", 225, 205, "10. KK", "10th CC"], ["m", 610, 172, "EO", "EO"], ["m", 560, 224, "İO", "IO"], ["m", 520, 292, "TA", "TA"], ["o", 48, 388, "Kranial", "Cranial"], ["o", 622, 388, "Kaudal", "Caudal"]],
     /* 24 Ara 2026 (Sln: "10.KK a lokal anestezik hiç yayılmamalı iğneyi biraz geri al"): iğne ~30 px geri alındı; LA kıkırdağın kaudal kenarından (alt-kaudal köşe x ≈ 330) en az 15 px kaudalde başlar, kıkırdağın altına ve üstüne yayılmaz */
     needle: [[620, 0], [336, 259]], tip: [339, 262], la: { cx: 412, cy: 281, rx: 72, ry: 11, rot: -3 }, art: [],
     laIn: [[345, 262], [452, 254], [456, 297], [345, 302]],
@@ -409,7 +409,7 @@ var BLOK = {
     /* hasta yüzüstü; lineer prob orta hattın ~3 cm lateralinde parasagital, T5 transvers çıkıntı (TÇ) ucu; iğne kranialden kaudale düzlem içi, trapez–RMj–ESK'yi geçip TÇ'nin arka yüzüne; LA ESK ile TÇ arasında kraniokaudal (Forero 2016; Ivanusic 2018) */
     up: [0, 0, -1], pn: [1, 0, 0], tgt: [-35.5, -16, 1279], tip3: [-35.5, -16, 1281], la3: { at: [-35.5, -16, 1279], r: [20, 8, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 55, nerve: 'lng', anchors: [['t5', [545, 470]], ['trp', [402, 206]]],
-    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6', 'T6'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r5: ['5. kaburga', '5th rib'], r6: ['6. kaburga', '6th rib'], pleura: ['Plevra', 'Pleura'], 'n:dFJ3169': ['Dorsal dal', 'Dorsal ramus'], 'n:vFJ3169': ['İnterkostal sinir', 'Intercostal nerve'] },
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6', 'T6'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r5: ['5. kosta', '5th rib'], r6: ['6. kosta', '6th rib'], pleura: ['Plevra', 'Pleura'], 'n:dFJ3169': ['Dorsal dal', 'Dorsal ramus'], 'n:vFJ3169': ['İnterkostal sinir', 'Intercostal nerve'] },
     img: 'usg-esp2.jpg', size: [907, 777], box: [0, 0, 907, 777], lab: [["m", 402, 206, "Trapez", "Trapezius"], ["m", 483, 305, "RMj", "RMj"], ["m", 600, 362, "ESK", "ESM"], ["b", 545, 520, "TÇ", "TP"], ["o", 748, 632, "Plevra", "Pleura"], ["o", 60, 752, "Kranial", "Cranial"], ["o", 840, 752, "Kaudal", "Caudal"]],
     needle: [[0, 150], [524, 426]], tip: [530, 430], la: { cx: 575, cy: 424, rx: 110, ry: 11, rot: -7 }, art: [],
     ev: [[0, 3000, ['İğne kranialden kaudale düzlem içi; trapez, RMj ve ESK\'yi geçer.', 'The needle advances in plane from cranial to caudal through trapezius, RMj and ESM.']],
@@ -427,7 +427,7 @@ var BLOK = {
     /* hasta yüzüstü/oturur; lineer prob T5–T6 aralığında transvers (interkostal aralığa paralel), TÇ ucu ve plevra birlikte; iğne lateralden mediale düzlem içi, superior kostotransvers bağın altından boşluğun tepesine; LA plevrayı aşağı iter (Karmakar 2001; Krediet 2015) */
     up: [0, 0, -1], pn: [0, 1, 0], tgt: [-39, -31, 1276], tip3: [-41, -30.5, 1276], la3: { at: [-39, -31, 1276], r: [10, 8, 4] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'pleura', anchors: [['t5', [165, 345]], ['pleura', [440, 330]]],
-    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r5: ['5. kaburga', '5th rib'], r6: ['6. kaburga', '6th rib'], pleura: ['Plevra', 'Pleura'], 'n:vFJ3169': ['Spinal sinir (ventral)', 'Spinal nerve (ventral)'], 'n:dFJ3169': ['Dorsal dal', 'Dorsal ramus'] },
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r5: ['5. kosta', '5th rib'], r6: ['6. kosta', '6th rib'], pleura: ['Plevra', 'Pleura'], 'n:vFJ3169': ['Spinal sinir (ventral)', 'Spinal nerve (ventral)'], 'n:dFJ3169': ['Dorsal dal', 'Dorsal ramus'] },
     img: 'usg-pvb.jpg', size: [706, 482], box: [0, 0, 706, 482], lab: [["m", 320, 152, "Trapez", "Trapezius"], ["m", 350, 208, "RMj", "RMj"], ["m", 60, 262, "ESK", "ESM"], ["b", 165, 345, "TÇ", "TP"], ["o", 440, 312, "Plevra", "Pleura"], ["o", 45, 460, "Medial", "Medial"], ["o", 600, 460, "Lateral", "Lateral"]],
     needle: [[640, 78], [318, 340]], tip: [310, 346], la: { cx: 282, cy: 358, rx: 58, ry: 17, rot: -14 }, art: [],
     ev: [[0, 3000, ['İğne lateralden mediale düzlem içi; trapez, RMj ve ESK\'yi geçer.', 'The needle advances in plane from lateral to medial through trapezius, RMj and ESM.']],
@@ -440,18 +440,18 @@ var BLOK = {
   eoi: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 25 Ara 2026) */
     la3fix: { off: [-0.0,6.0,-3.0], fit: [0.7290,0.7290,0.2165] },
-    sag: 1, pkg: 'kos', ctx: ['tap'], hide: ['rau'], name: ['Dış oblik interkostal (EOI) blok', 'External oblique intercostal (EOI) block'], flat: 1,
-    title: ['Sanal prob · EOI bloğu (sağ, 6. kaburga, parasagital oblik)', 'Virtual probe · EOI block (right, 6th rib, parasagittal oblique)'],
-    /* hasta sırtüstü; lineer prob ön aksiller hat ile midklaviküler hat arasında 6. kaburga üzerinde parasagital oblik (Sln 25 Ara 2026: "EOİ prob çok lateralde": hedef x −114'ten −100'e, midklaviküler hattın (x ≈ −77,5) ~22 mm lateraline alındı); iğne düzlem içi (bu karede kaudalden); uç dış oblik ile kaburga/interkostal kas arası; LA dış obliğin derininde (Elsharkawy 2021; Turunç 2024) */
+    sag: 1, pkg: 'kos', ctx: ['tap'], hide: ['rau'], name: ['Eksternal oblik interkostal (EOI) blok', 'External oblique intercostal (EOI) block'], flat: 1,
+    title: ['Sanal prob · EOI bloğu (sağ, 6. kosta, parasagital oblik)', 'Virtual probe · EOI block (right, 6th rib, parasagittal oblique)'],
+    /* hasta sırtüstü; lineer prob ön aksiller hat ile midklaviküler hat arasında 6. kosta üzerinde parasagital oblik (Sln 25 Ara 2026: "EOİ prob çok lateralde": hedef x −114'ten −100'e, midklaviküler hattın (x ≈ −77,5) ~22 mm lateraline alındı); iğne düzlem içi (bu karede kaudalden); uç eksternal oblik ile kosta/interkostal kas arası; LA eksternal obliğin derininde (Elsharkawy 2021; Turunç 2024) */
     up: [-0.5, 0, 0.87], pn: [1, 0, 0], tgt: [-100, -188, 1148], tip3: [-100, -188.5, 1146], la3: { at: [-100, -188, 1148], r: [18, 12, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'eo', anchors: [['r6', [130, 250]], ['eo', [120, 112]]],
-    names: { r5: ['5. kaburga', '5th rib'], r6: ['6. kaburga', '6th rib'], r7: ['7. kaburga', '7th rib'], r8: ['8. kaburga', '8th rib'], eo: ['DO', 'EO'], ei: ['İKK', 'ICM'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], c6: ['6. KK', '6th CC'], c7: ['7. KK', '7th CC'], 'n:ic6': ['T6', 'T6'], 'n:ic7': ['T7', 'T7'], 'n:lc6': ['T6 lat. kutanöz', 'T6 lat. cutaneous'], 'n:lc7': ['T7 lat. kutanöz', 'T7 lat. cutaneous'] },
-    img: 'usg-eoi.jpg', size: [660, 360], box: [0, 0, 660, 360], lab: [["m", 120, 112, "DO", "EO"], ["b", 130, 250, "Kaburga", "Rib"], ["m", 34, 290, "İKK", "ICM"], ["o", 48, 340, "Kranial", "Cranial"], ["o", 612, 340, "Kaudal", "Caudal"]],
+    names: { r5: ['5. kosta', '5th rib'], r6: ['6. kosta', '6th rib'], r7: ['7. kosta', '7th rib'], r8: ['8. kosta', '8th rib'], eo: ['EO', 'EO'], ei: ['İKK', 'ICM'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], c6: ['6. KK', '6th CC'], c7: ['7. KK', '7th CC'], 'n:ic6': ['T6', 'T6'], 'n:ic7': ['T7', 'T7'], 'n:lc6': ['T6 lat. kutanöz', 'T6 lat. cutaneous'], 'n:lc7': ['T7 lat. kutanöz', 'T7 lat. cutaneous'] },
+    img: 'usg-eoi.jpg', size: [660, 360], box: [0, 0, 660, 360], lab: [["m", 120, 112, "EO", "EO"], ["b", 130, 250, "Kosta", "Rib"], ["m", 34, 290, "İKK", "ICM"], ["o", 48, 340, "Kranial", "Cranial"], ["o", 612, 340, "Kaudal", "Caudal"]],
     needle: [[655, 74], [205, 191]], tip: [198, 193], la: { cx: 215, cy: 160, rx: 62, ry: 20, rot: 4 }, art: [],
-    ev: [[0, 3000, ['İğne düzlem içi, kaudalden kraniale; dış obliği eğik geçer.', 'The needle advances in plane from caudal to cranial, crossing external oblique obliquely.']],
-      [3000, 5200, ['1. Uç 6. kaburganın üzerinde, dış obliğin derininde; LA burada görünür.', '1. The tip rests on the 6th rib, deep to external oblique; LA appears here.']],
-      [5200, 7800, ['2. LA dış obliği kaburgadan kaldırır.', '2. LA lifts external oblique off the rib.']],
-      [7800, 11000, ['3. LA dış oblik altında kraniokaudal yayılır; kasa, kemiğe ve plevraya girmez.', '3. LA spreads craniocaudally under external oblique; it does not enter the muscle, bone or pleura.']]],
+    ev: [[0, 3000, ['İğne düzlem içi, kaudalden kraniale; eksternal obliği eğik geçer.', 'The needle advances in plane from caudal to cranial, crossing external oblique obliquely.']],
+      [3000, 5200, ['1. Uç 6. kostanın üzerinde, eksternal obliğin derininde; LA burada görünür.', '1. The tip rests on the 6th rib, deep to external oblique; LA appears here.']],
+      [5200, 7800, ['2. LA eksternal obliği kostadan kaldırır.', '2. LA lifts external oblique off the rib.']],
+      [7800, 11000, ['3. LA eksternal oblik altında kraniokaudal yayılır; kasa, kemiğe ve plevraya girmez.', '3. LA spreads craniocaudally under external oblique; it does not enter the muscle, bone or pleura.']]],
     refs: 'Elsharkawy 2021 Pain Med 10.1093/pm/pnab296; Turunç 2024 Obes Surg 10.1007/s11695-024-07454-4',
     src: ['Gerçek kare: Petiz C ve ark. Cureus 2023;15(5):e39139, Şekil 1. Görüntüdeki iğne gerçektir; LA çizimi temsilîdir.', 'Real frame: Petiz C et al. Cureus 2023;15(5):e39139, Figure 1. The needle in the image is real; the LA drawing is illustrative.']
   },
@@ -480,11 +480,11 @@ var BLOK = {
     la3fix: { off: [5.0,6.0,-2.0], fit: [0.4783,0.4783,0.4329] },
     laThin: 2, pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL2, posterior)', 'Quadratus lumborum block (QL2, posterior)'],
     title: ['Sanal prob · QL2 (sağ flank, posterior aksiller hat, transvers)', 'Virtual probe · QL2 (right flank, posterior axillary line, transverse)'],
-    /* hasta lateral dekübitus, blok tarafı üstte; konveks prob iliak krista ile 12. kaburga arasında posterior aksiller hatta transvers; QL, latissimus dorsi, ESK ve karın yan duvarı kasları; iğne düzlem içi, uç QL'nin arka yüzünde, torakolomber fasyanın orta katmanı ile QL arasında (Blanco 2015; Elsharkawy 2019) */
+    /* hasta lateral dekübitus, blok tarafı üstte; konveks prob iliak krista ile 12. kosta arasında posterior aksiller hatta transvers; QL, latissimus dorsi, ESK ve karın yan duvarı kasları; iğne düzlem içi, uç QL'nin arka yüzünde, torakolomber fasyanın orta katmanı ile QL arasında (Blanco 2015; Elsharkawy 2019) */
     up: [-0.87, 0, -0.5], pn: [0, 1, 0], tgt: [-72.4, -47.3, 990], tip3: [-75.4, -45.6, 990], la3: { at: [-72.4, -47.3, 990], r: [24, 6, 1.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 80, nerve: 'ql', anchors: [['ql', [280, 190]], ['eo', [445, 126]]],
-    names: { ql: ['QL', 'QL'], lat: ['Latissimus', 'Latissimus'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], l3: ['L3', 'L3'], l2: ['L2', 'L2'], r12: ['12. kaburga', '12th rib'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
-    img: 'usg-ql2.jpg', size: [664, 338], box: [0, 0, 664, 338], lab: [["m", 445, 126, "DO", "EO"], ["m", 485, 156, "İO", "IO"], ["m", 530, 184, "TA", "TA"], ["m", 280, 190, "QL", "QL"], ["m", 120, 196, "ESK", "ESM"], ["o", 60, 318, "Posterior", "Posterior"], ["o", 605, 318, "Anterior", "Anterior"]],
+    names: { ql: ['QL', 'QL'], lat: ['Latissimus', 'Latissimus'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], l3: ['L3', 'L3'], l2: ['L2', 'L2'], r12: ['12. kosta', '12th rib'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
+    img: 'usg-ql2.jpg', size: [664, 338], box: [0, 0, 664, 338], lab: [["m", 445, 126, "EO", "EO"], ["m", 485, 156, "İO", "IO"], ["m", 530, 184, "TA", "TA"], ["m", 280, 190, "QL", "QL"], ["m", 120, 196, "ESK", "ESM"], ["o", 60, 318, "Posterior", "Posterior"], ["o", 605, 318, "Anterior", "Anterior"]],
     /* Sln 25 Ara 2026: "QLB blok lokal anestezik yayılımı fasial plan boyunca olacak QL kas çevresine yayılım ince hat şeklinde olmalı": LA QL'nin arka yüzündeki fasya çizgisi boyunca ince hat (kalınlık ~4 px), laIn fasya bandını kırpar */
     /* Sln 25 Ara 2026: "QL blokta lokal anestezik yayılması hilal şeklinde olacak": LA, QL'nin arka-yan kenarını saran hilal (laIn), kasın içine girmez */
     /* Sln 25 Ara 2026: "QLB blokta iğne kas içine kadar giriyor iğneyi biraz geri çek kasa girmeyecek şekilde": uç QL'nin arka fasyasının üstünde durur */
@@ -503,11 +503,11 @@ var BLOK = {
     la3fix: { off: [-2.0,-6.0,-3.0], fit: [0.3138,0.3138,0.2597] },
     pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL1, lateral)', 'Quadratus lumborum block (QL1, lateral)'],
     title: ['Sanal prob · QL1 (sağ flank, orta aksiller hat, transvers)', 'Virtual probe · QL1 (right flank, mid-axillary line, transverse)'],
-    /* prob orta aksiller hatta iliak krista ile kaburga kenarı arasında transvers; iğne önden arkaya düzlem içi, uç TA aponevrozunun derininde, QL'nin anterolateral kenarında (Blanco 2015; Elsharkawy 2019) */
+    /* prob orta aksiller hatta iliak krista ile kosta kenarı arasında transvers; iğne önden arkaya düzlem içi, uç TA aponevrozunun derininde, QL'nin anterolateral kenarında (Blanco 2015; Elsharkawy 2019) */
     up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-80.5, -55.5, 985], tip3: [-81.5, -57, 985], la3: { at: [-80.5, -55.5, 985], r: [20, 12, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 60, nerve: 'ql', anchors: [['ql', [612, 226]], ['eo', [300, 82]]],
-    names: { ql: ['QL', 'QL'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], lat: ['Latissimus', 'Latissimus'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
-    img: 'usg-ql1.jpg', size: [650, 444], box: [0, 0, 650, 444], lab: [["m", 300, 82, "DO", "EO"], ["m", 70, 134, "İO", "IO"], ["m", 70, 176, "TA", "TA"], ["m", 612, 226, "QL", "QL"], ["o", 45, 420, "Anterior", "Anterior"], ["o", 600, 420, "Posterior", "Posterior"]],
+    names: { ql: ['QL', 'QL'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], lat: ['Latissimus', 'Latissimus'], pso: ['Psoas', 'Psoas'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'], 'n:t12': ['T12', 'T12'] },
+    img: 'usg-ql1.jpg', size: [650, 444], box: [0, 0, 650, 444], lab: [["m", 300, 82, "EO", "EO"], ["m", 70, 134, "İO", "IO"], ["m", 70, 176, "TA", "TA"], ["m", 612, 226, "QL", "QL"], ["o", 45, 420, "Anterior", "Anterior"], ["o", 600, 420, "Posterior", "Posterior"]],
     /* Sln 25 Ara 2026: "QL1 hilal şeklinde": LA QL'nin anterolateral kenarını saran hilal (laIn), kasın içine girmez */
     needle: [[0, 70], [546, 186]], tip: [552, 189], la: { cx: 572, cy: 240, rx: 38, ry: 66, rot: 0 }, art: [],
     laIn: [[618, 148], [591, 162], [569, 185], [555, 216], [550, 250], [555, 284], [569, 315], [591, 338], [618, 352], [622, 343], [599, 330], [580, 308], [568, 281], [564, 250], [568, 219], [580, 192], [599, 170], [622, 157]],
@@ -526,8 +526,8 @@ var BLOK = {
     /* hasta lateral dekübitus; konveks prob iliak krista üstünde posterior aksiller hatta transvers, yonca işareti (TÇ, QL, psoas, ESK); iğne arkadan öne QL'yi geçer, uç QL ile psoas arasındaki fasya planında (Dam 2017; Hansen 2019) */
     up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-79.5, -60.5, 965], tip3: [-79, -61, 965], la3: { at: [-80, -63, 965], r: [20, 14, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 100, nerve: 'ql', anchors: [['ql', [372, 258]], ['pso', [285, 412]]],
-    names: { ql: ['QL', 'QL'], pso: ['PM', 'PM'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], lat: ['LD', 'LD'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], l4: ['L4', 'L4'], l3: ['L3', 'L3'] },
-    img: 'usg-ql3.jpg', size: [660, 552], box: [0, 0, 660, 552], lab: [["m", 262, 122, "DO", "EO"], ["m", 170, 132, "İO", "IO"], ["m", 205, 170, "TA", "TA"], ["m", 428, 182, "LD", "LD"], ["m", 372, 258, "QL", "QL"], ["m", 285, 412, "PM", "PM"], ["m", 598, 337, "ESK", "ESM"], ["b", 470, 420, "TÇ", "TP"], ["b", 330, 524, "VK", "VB"]],
+    names: { ql: ['QL', 'QL'], pso: ['PM', 'PM'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], lat: ['LD', 'LD'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], l4: ['L4', 'L4'], l3: ['L3', 'L3'] },
+    img: 'usg-ql3.jpg', size: [660, 552], box: [0, 0, 660, 552], lab: [["m", 262, 122, "EO", "EO"], ["m", 170, 132, "İO", "IO"], ["m", 205, 170, "TA", "TA"], ["m", 428, 182, "LD", "LD"], ["m", 372, 258, "QL", "QL"], ["m", 285, 412, "PM", "PM"], ["m", 598, 337, "ESK", "ESM"], ["b", 470, 420, "TÇ", "TP"], ["b", 330, 524, "VK", "VB"]],
     /* uç QL'nin alt (ön) kenarında, QL ile psoas arasındaki planda; LA kas içine taşmaz (laIn) */
     /* Sln 25 Ara 2026: "QL3 TA ve QL altına yayılan koltuk değneği şeklinde": LA QL'nin ön kenarı boyunca (sap) uzanır, QL'nin lateral kenarından TA'nın altına kollanır (koltuk); kaslara girmez */
     /* Sln 25 Ara 2026: "QL3 blokta probu konveks prob göster ve iğne TA ile QL kas arasına gelsin" */
@@ -548,8 +548,8 @@ var BLOK = {
     /* prob iliak kristanın hemen üstünde orta aksiller hatta transvers; iğne önden arkaya, uç TA'nın arka ucunda, TA ile transversalis fasya arasında (Chin 2012; Chin 2017) */
     up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-82.5, -64.5, 965], tip3: [-85, -66.5, 965], la3: { at: [-82.5, -64.5, 965], r: [20, 12, 2] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ta', anchors: [['ta', [250, 280]], ['eo', [110, 145]]],
-    names: { eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ql: ['QL', 'QL'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'] },
-    img: 'usg-tfpb.jpg', size: [654, 498], box: [0, 0, 654, 498], lab: [["m", 110, 145, "DO", "EO"], ["m", 110, 232, "İO", "IO"], ["m", 250, 280, "TA", "TA"], ["o", 48, 476, "Anterior", "Anterior"], ["o", 600, 476, "Posterior", "Posterior"]],
+    names: { eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ql: ['QL', 'QL'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'] },
+    img: 'usg-tfpb.jpg', size: [654, 498], box: [0, 0, 654, 498], lab: [["m", 110, 145, "EO", "EO"], ["m", 110, 232, "İO", "IO"], ["m", 250, 280, "TA", "TA"], ["o", 48, 476, "Anterior", "Anterior"], ["o", 600, 476, "Posterior", "Posterior"]],
     /* Sln 25 Ara 2026: "TFPB iğneyi geri çek kılıf içinde iğne kalsın": uç TA'nın arka ucundaki fasya kılıfında durur, geçmez */
     needle: [[0, 0], [472, 225]], tip: [478, 228], la: { cx: 468, cy: 250, rx: 50, ry: 9, rot: -20 }, art: [],
     ev: [[0, 3000, ['İğne önden arkaya düzlem içi, TA\'nın arka ucuna ilerler.', 'The needle advances anterior to posterior in plane, towards the posterior end of TA.']],
@@ -567,11 +567,11 @@ var BLOK = {
     /* prob SİAS'ın hemen medialinde göbeğe doğru eğik; sinirler İO ile TA arasında, kemiğe ~6 mm; iğne medialden laterale düzlem içi (Willschke 2005; Eichenberger 2006) */
     up: [-0.6, 0, 0.8], pn: [0, 1, 0], tgt: [-114, -142, 905], tip3: [-112.5, -143, 905], la3: { at: [-114, -142, 905], r: [16, 12, 2] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'io', anchors: [['io', [238, 124]], ['ta', [180, 208]]],
-    names: { eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], hip: ['İlium', 'Ilium'], 'n:ih': ['İHS', 'IHN'], 'n:ii': ['İİS', 'IIN'] },
-    img: 'usg-ii.jpg', size: [680, 321], box: [0, 0, 680, 321], lab: [["m", 300, 78, "DO", "EO"], ["m", 238, 124, "İO", "IO"], ["m", 180, 208, "TA", "TA"], ["n", 84, 140, "İİS", "IIN"], ["n", 142, 140, "İHS", "IHN"], ["o", 74, 300, "Lateral (SİAS)", "Lateral (ASIS)"], ["o", 630, 300, "Medial", "Medial"]],
+    names: { eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], hip: ['İlium', 'Ilium'], 'n:ih': ['İHS', 'IHN'], 'n:ii': ['İİS', 'IIN'] },
+    img: 'usg-ii.jpg', size: [680, 321], box: [0, 0, 680, 321], lab: [["m", 300, 78, "EO", "EO"], ["m", 238, 124, "İO", "IO"], ["m", 180, 208, "TA", "TA"], ["n", 84, 140, "İİS", "IIN"], ["n", 142, 140, "İHS", "IHN"], ["o", 74, 300, "Lateral (SİAS)", "Lateral (ASIS)"], ["o", 630, 300, "Medial", "Medial"]],
     needle: [[610, 72], [101, 174]], tip: [95, 176], la: { cx: 118, cy: 166, rx: 78, ry: 14, rot: -9 }, art: [],
-    ev: [[0, 3000, ['İğne medialden laterale düzlem içi, dış ve iç obliği geçer.', 'The needle advances medial to lateral in plane, through external and internal oblique.']],
-      [3000, 5200, ['1. Test dozu: LA iç oblik ile TA arasında, sinirlerin yanında görünür.', '1. Test dose: LA appears between internal oblique and TA, beside the nerves.']],
+    ev: [[0, 3000, ['İğne medialden laterale düzlem içi, eksternal ve internal obliği geçer.', 'The needle advances medial to lateral in plane, through external and internal oblique.']],
+      [3000, 5200, ['1. Test dozu: LA internal oblik ile TA arasında, sinirlerin yanında görünür.', '1. Test dose: LA appears between internal oblique and TA, beside the nerves.']],
       [5200, 7800, ['2. LA iki siniri sarar.', '2. LA surrounds both nerves.']],
       [7800, 11000, ['3. LA İO–TA planında kalır; kasa ve peritona girmez.', '3. LA stays in the IO–TA plane; it does not enter muscle or the peritoneum.']]],
     refs: 'Willschke 2005 Br J Anaesth 10.1093/bja/aei157; Eichenberger 2006 Br J Anaesth 10.1093/bja/ael103',
@@ -582,7 +582,7 @@ var BLOK = {
     la3fix: { off: [5.0,-6.0,-4.0], fit: [0.4305,0.4305,0.2597] },
     sag: 1, pkg: 'ing', ctx: ['kar'], name: ['Suprainguinal fasya iliaka bloğu', 'Suprainguinal fascia iliaca block'],
     title: ['Sanal prob · Suprainguinal fasya iliaka bloğu (sağ, SİAS medialinde, sagital oblik)', 'Virtual probe · Suprainguinal fascia iliaca block (right, medial to the ASIS, sagittal oblique)'],
-    /* prob SİAS'ın medialinde sagital oblik, inguinal ligamentin üstünde; papyon (sartorius ve iç oblik); iğne kaudalden kraniyale, uç fasya iliakanın altında iliakus üzerinde (Hebbard 2011; Desmet 2017) */
+    /* prob SİAS'ın medialinde sagital oblik, inguinal ligamentin üstünde; papyon (sartorius ve internal oblik); iğne kaudalden kraniyale, uç fasya iliakanın altında iliakus üzerinde (Hebbard 2011; Desmet 2017) */
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-111.2, -126.9, 882.6], tip3: [-111, -127.2, 880], la3: { at: [-111.2, -127.2, 884.5], r: [24, 16, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'ili', anchors: [['srt', [142, 118]], ['ili', [331, 322]]],
     names: { srt: ['Sartorius', 'Sartorius'], ili: ['İliakus', 'Iliacus'], io: ['İO', 'IO'], hip: ['İlium', 'Ilium'], pso: ['Psoas', 'Psoas'], tfl: ['TFL', 'TFL'] },
@@ -624,7 +624,7 @@ var BLOK = {
     /* hasta oturur/yüzüstü; prob orta hattın ~2,5 cm lateralinde parasagital, T5 ve T6 transvers çıkıntıları (TÇ) ve arada plevra; iğne kraniyalden kaudale düzlem içi, uç TÇ arka sınırı ile plevranın orta noktasında, superior kostotransvers ligamanın (SKTL) arkasında; LA ligamanın arkasında birikir (Costache 2017; Nielsen 2024) */
     up: [0, 0, -1], pn: [1, 0, 0], tgt: [-35, -26, 1268], tip3: [-35, -26, 1270], la3: { at: [-35, -26.5, 1266], r: [12, 8, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 60, nerve: 'pleura', anchors: [['t5', [130, 262]], ['t6', [628, 215]]],
-    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kosta', 'Rib'], r5: ['Kosta', 'Rib'], r6: ['Kosta', 'Rib'], r7: ['Kosta', 'Rib'], pleura: ['Plevra', 'Pleura'] },
     img: 'usg-itp.jpg', size: [673,520], box: [0,0,673,520], lab: [["m", 470, 125, "ESK", "ESM"], ["b", 130, 262, "TÇ", "TP"], ["b", 628, 215, "TÇ", "TP"], ["o", 490, 332, "SKTL", "SCTL"], ["o", 360, 412, "Plevra", "Pleura"], ["o", 50, 498, "Kranial", "Cranial"], ["o", 620, 498, "Kaudal", "Caudal"]],
     /* Sln 25 Ara 2026: "ITP yayılımı yay şeklinde daha kavisli olacak", "kaynaklardan kontrol et": Costache 2017, Cho 2022, Pangthipampai 2025 MRI; LA SKTL'nin arkasında (retro-SKTL), iki TÇ arasında SKTL'yi öne iten, ortada derin yay; TÇ uçlarına doğru incelir. Sln 25 Ara 13:23: "ITP de iğneyi çek geri kılıfın içinde duracak şekilde": uç geri çekildi (13:27 "Biraz daha geri al" 13:27 ve 14:39: iki kez daha; LA ucun altında küçük bir birikimle yaya bağlanır), yayın (retro-SKTL kılıfının) içinde, SKTL'ye değmez */
     needle: [[82,20],[335,245]], tip: [340,250], la: { cx: 410, cy: 275, rx: 185, ry: 60, rot: 0 }, art: [],
@@ -641,15 +641,15 @@ var BLOK = {
     la3fix: { off: [-5.0,-3.0,-4.0], fit: [0.3874,0.3874,0.2597] },
     sag: 1, pkg: 'pvb', ctx: ['esp', 'ust', 'gog'], name: ['Serratus posterior superior interkostal plan (SPSIP) bloğu', 'Serratus posterior superior intercostal plane (SPSIP) block'],
     title: ['Sanal prob · SPSIP bloğu (sağ, skapulanın üst medial kenarı, parasagital)', 'Virtual probe · SPSIP block (right, upper medial border of the scapula, parasagittal)'],
-    /* hasta oturur, omuz önde; prob skapulanın üst medial kenarında sagital; iğne kaudalden kraniyale düzlem içi, uç kaburganın arka yüzünde SPS'nin derininde; LA SPS ile kaburga arasında (Tulgar 2023; Ciftci 2023). Modelde 3. kaburga yok; SPS 2–5. kaburgalara yapıştığı için 3B hedef 4. kaburgadadır, gerçek kare 3. kaburgadır. */
+    /* hasta oturur, omuz önde; prob skapulanın üst medial kenarında sagital; iğne kaudalden kraniyale düzlem içi, uç kostanın arka yüzünde SPS'nin derininde; LA SPS ile kosta arasında (Tulgar 2023; Ciftci 2023). Modelde 3. kosta yok; SPS 2–5. kostalara yapıştığı için 3B hedef 4. kostadadır, gerçek kare 3. kostadır. */
     up: [0, 0, -1], pn: [1, 0, 0], tgt: [-58, -21.5, 1303], tip3: [-58, -21.5, 1301], la3: { at: [-58, -21, 1303], r: [16, 9, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 65, nerve: 'r4', anchors: [['rhm', [130, 217]], ['r4', [290, 318]]],
-    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
-    img: 'usg-spsip.jpg', size: [664,437], box: [0,0,664,437], lab: [["m", 130, 168, "Trapez", "Trapezius"], ["m", 130, 217, "Romboid majör", "Rhomboid major"], ["m", 545, 257, "SPS", "SPS"], ["b", 290, 318, "3. kaburga", "3rd rib"], ["o", 120, 378, "Plevra", "Pleura"], ["o", 50, 418, "Kranial", "Cranial"], ["o", 612, 418, "Kaudal", "Caudal"]],
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kosta', 'Rib'], r5: ['Kosta', 'Rib'], r6: ['Kosta', 'Rib'], r7: ['Kosta', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    img: 'usg-spsip.jpg', size: [664,437], box: [0,0,664,437], lab: [["m", 130, 168, "Trapez", "Trapezius"], ["m", 130, 217, "Romboid majör", "Rhomboid major"], ["m", 545, 257, "SPS", "SPS"], ["b", 290, 318, "3. kosta", "3rd rib"], ["o", 120, 378, "Plevra", "Pleura"], ["o", 50, 418, "Kranial", "Cranial"], ["o", 612, 418, "Kaudal", "Caudal"]],
     needle: [[623,0],[322,270]], tip: [318,273], la: { cx: 290, cy: 266, rx: 90, ry: 8, rot: 2 }, art: [],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, trapez ve romboidden.', 'The needle advances caudal to cranial in plane, through trapezius and rhomboid.']],
-      [3000, 5200, ['1. Uç kaburgaya dokunur, SPS’nin derinindedir.', '1. The tip touches the rib, deep to SPS.']],
-      [5200, 7800, ['2. LA SPS’yi kaburgadan kaldırır.', '2. LA lifts SPS off the rib.']],
+      [3000, 5200, ['1. Uç kostaya dokunur, SPS’nin derinindedir.', '1. The tip touches the rib, deep to SPS.']],
+      [5200, 7800, ['2. LA SPS’yi kostadan kaldırır.', '2. LA lifts SPS off the rib.']],
       [7800, 11000, ['3. LA ince tabaka halinde yayılır; plevraya girmez.', '3. LA spreads as a thin layer; it stays out of the pleura.']]],
     refs: 'Tulgar 2023 Cureus 10.7759/cureus.34582; Ciftci 2023 Minerva Anestesiol 10.23736/S0375-9393.23.17432-3',
     src: ['Gerçek kare: Altun G ve ark. J Clin Med 2026;15(14):5629, Şekil 1 (CC BY 4.0). İğne ve LA çizimi temsilîdir.', 'Real frame: Altun G et al. J Clin Med 2026;15(14):5629, Figure 1 (CC BY 4.0). Needle and LA drawing are illustrative.']
@@ -658,15 +658,15 @@ var BLOK = {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 25 Ara 2026) */
     la3fix: { off: [2.0,-6.0,-4.0], fit: [0.5314,0.5314,0.3247] },
     sag: 1, pkg: 'pvb', ctx: ['esp', 'ust', 'gog'], name: ['İnterkostal sinir bloğu', 'Intercostal nerve block'],
-    title: ['Sanal prob · İnterkostal sinir bloğu (sağ, kaburga açısı, parasagital)', 'Virtual probe · Intercostal nerve block (right, rib angle, parasagittal)'],
-    /* hasta yan/yüzüstü; prob kaburga açısında, orta hattın 5–7 cm lateralinde kaburgalara dik; iğne kaudalden kraniyale düzlem içi, uç üstteki kaburganın alt kenarının hemen altında, iç ve en iç interkostal kaslar arasında; LA plevrayı derine iter (Zinboonyahgoon 2019; Lee 2019) */
+    title: ['Sanal prob · İnterkostal sinir bloğu (sağ, kosta açısı, parasagital)', 'Virtual probe · Intercostal nerve block (right, rib angle, parasagittal)'],
+    /* hasta yan/yüzüstü; prob kosta açısında, orta hattın 5–7 cm lateralinde kostalara dik; iğne kaudalden kraniyale düzlem içi, uç üstteki kostanın alt kenarının hemen altında, internal ve innermost interkostal kaslar arasında; LA plevrayı derine iter (Zinboonyahgoon 2019; Lee 2019) */
     up: [0, 0, -1], pn: [1, 0, 0], tgt: [-60, -21.5, 1266], tip3: [-60, -21.5, 1264], la3: { at: [-60, -22, 1265], r: [10, 6, 2] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 55, nerve: 'pleura', anchors: [['r5', [60, 340]], ['pleura', [420, 466]]],
-    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
-    img: 'usg-icnb.jpg', size: [702,558], box: [0,0,702,558], lab: [["b", 60, 340, "Kaburga", "Rib"], ["m", 400, 285, "İnterkostal", "Intercostal"], ["m", 120, 120, "Sırt kasları", "Back muscles"], ["o", 420, 466, "Plevra", "Pleura"], ["o", 50, 538, "Kranial", "Cranial"], ["o", 650, 538, "Kaudal", "Caudal"]],
+    names: { t4: ['T4', 'T4'], t5: ['T5 TÇ', 'T5 TP'], t6: ['T6 TÇ', 'T6 TP'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['RMj', 'RMj'], trp: ['Trapez', 'Trapezius'], r4: ['Kosta', 'Rib'], r5: ['Kosta', 'Rib'], r6: ['Kosta', 'Rib'], r7: ['Kosta', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    img: 'usg-icnb.jpg', size: [702,558], box: [0,0,702,558], lab: [["b", 60, 340, "Kosta", "Rib"], ["m", 400, 285, "İnterkostal", "Intercostal"], ["m", 120, 120, "Sırt kasları", "Back muscles"], ["o", 420, 466, "Plevra", "Pleura"], ["o", 50, 538, "Kranial", "Cranial"], ["o", 650, 538, "Kaudal", "Caudal"]],
     needle: [[600,137],[183,324]], tip: [179,326], la: { cx: 250, cy: 350, rx: 90, ry: 18, rot: 3 }, art: [],
-    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, kaburganın alt kenarına.', 'The needle advances caudal to cranial in plane, to the lower border of the rib.']],
-      [3000, 5200, ['1. Uç kaburganın alt kenarının hemen altında.', '1. The tip lies just below the lower border of the rib.']],
+    ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, kostanın alt kenarına.', 'The needle advances caudal to cranial in plane, to the lower border of the rib.']],
+      [3000, 5200, ['1. Uç kostanın alt kenarının hemen altında.', '1. The tip lies just below the lower border of the rib.']],
       [5200, 7800, ['2. LA plevrayı derine iter.', '2. LA pushes the pleura deeper.']],
       [7800, 11000, ['3. LA sinir boyunca yayılır; plevraya ve damara girmez.', '3. LA spreads along the nerve; it stays out of the pleura and vessels.']]],
     refs: 'Zinboonyahgoon 2019 BMC Anesthesiol 10.1186/s12871-019-0762-2; Lee 2019 J Ultrasound Med 10.1002/jum.14758',
@@ -680,7 +680,7 @@ var BLOK = {
     /* hasta sırtüstü; prob ksifoidin 3–4 cm lateralinde sagital, 7. kostal kıkırdak (KK) ve üzerinde rektus; iğne kaudalden kraniyale düzlem içi, uç rektusun derin yüzü ile 7. kıkırdağın ön yüzü arasında; LA bu planda ince tabaka (Tulgar 2023; Danisan 2026) */
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-40, -205, 1136], tip3: [-40, -205, 1134], la3: { at: [-40, -206, 1138], r: [16, 9, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'ra', anchors: [['ra', [130, 215]], ['c7', [510, 280]]],
-    names: { c5: ['5. KK', '5th CC'], c6: ['6. KK', '6th CC'], c7: ['7. KK', '7th CC'], c8: ['8. KK', '8th CC'], ra: ['Rektus', 'Rectus'], xip: ['Ksifoid', 'Xiphoid'], stn: ['Sternum', 'Sternum'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'] },
+    names: { c5: ['5. KK', '5th CC'], c6: ['6. KK', '6th CC'], c7: ['7. KK', '7th CC'], c8: ['8. KK', '8th CC'], ra: ['Rektus', 'Rectus'], xip: ['Ksifoid', 'Xiphoid'], stn: ['Sternum', 'Sternum'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'] },
     img: 'usg-rifpb.jpg', size: [655,573], box: [0,0,655,573], lab: [["m", 130, 215, "Rektus", "Rectus"], ["b", 510, 280, "7. KK", "7th CC"], ["o", 50, 553, "Kaudal", "Caudal"], ["o", 605, 553, "Kranial", "Cranial"]],
     /* Sln 25 Ara 2026: "RFIPB hilal şeklinde yayılacak": LA 7. kıkırdağın kubbesini saran hilal; rektusun derin yüzü ile kıkırdağın ön yüzü arasında, uçlara doğru incelir */
     needle: [[151,30],[424,186]], tip: [429,189], la: { cx: 515, cy: 180, rx: 112, ry: 22, rot: 10 }, art: [],
@@ -718,7 +718,7 @@ var BLOK = {
     /* hasta yan yatar, blok tarafı üstte; konveks prob iliak krestin üstünde orta aksiller hatta enine, sonra arkaya kaydırılır; üç yaprak: psoas (önde), QL (TÇ ucunda), ES (arkada); iğne arkadan öne düzlem içi, ES ve QL'nin içinden; uç psoasın posteromedial kısmında, TÇ'nin önünde, pleksusun lateralinde; LA psoas içi kompartmanda (Strid 2017; Sauter 2015) */
     up: [-1, 0, 0], pn: [0, 1, 0], tgt: [-46, -70, 972], tip3: [-46, -68, 972], la3: { at: [-46, -70, 972], r: [10, 12, 4] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 120, nerve: 'pso', anchors: [['pso', [255, 232]], ['ql', [414, 188]]],
-    names: { l2: ['L2', 'L2'], l3: ['L3', 'L3'], l4: ['L4', 'L4'], pso: ['Psoas', 'Psoas'], ql: ['QL', 'QL'], lng: ['ES', 'ES'], ilc: ['ES', 'ES'], eo: ['DO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], lat: ['LD', 'LD'] },
+    names: { l2: ['L2', 'L2'], l3: ['L3', 'L3'], l4: ['L4', 'L4'], pso: ['Psoas', 'Psoas'], ql: ['QL', 'QL'], lng: ['ES', 'ES'], ilc: ['ES', 'ES'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], lat: ['LD', 'LD'] },
     img: 'usg-lpb.jpg', size: [704,455], box: [0,0,704,455], lab: [["m", 284, 72, "EO", "EO"], ["m", 345, 104, "İO", "IO"], ["m", 222, 118, "TA", "TA"], ["m", 414, 188, "QL", "QL"], ["m", 255, 232, "Psoas", "Psoas"], ["m", 540, 270, "ES", "ES"], ["b", 418, 312, "TÇ", "TP"], ["b", 276, 378, "L3 cismi", "L3 body"], ["o", 52, 18, "Ön", "Anterior"], ["o", 650, 18, "Arka", "Posterior"]],
     needle: [[566,127],[350,279]], tip: [345,283], la: { cx: 322, cy: 280, rx: 60, ry: 22, rot: 0 }, art: [],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, ES ve QL’nin içinden.', 'The needle advances posterior to anterior in plane, through ES and QL.']],
@@ -812,7 +812,7 @@ var BLOK = {
     /* hasta sırtüstü; prob klavikula ortasında, klavikulaya dik (sagital); klavikula ve akustik gölgesi, kaudalde pektoralis majör ve subklavius; iğne kaudalden kraniyale düzlem içi, uç klavikulanın ön yüzünde, pektoralis majör ile kemik arasında; LA klavikulanın ön-üst periostu ve yüzeyel kas planı boyunca (Labandeyra 2024; Metinyurt 2021) */
     up: [0, 0, 1], pn: [1, 0, 0], tgt: [-75, -129, 1333], tip3: [-75, -129, 1331], la3: { at: [-75, -129, 1334], r: [10, 12, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'clav', anchors: [['pmj', [215, 92]], ['clav', [615, 150]]],
-    names: { clav: ['Klavikula', 'Clavicle'], pmj: ['PMaj', 'PMaj'], pmin: ['PMin', 'PMin'], scl: ['Subklavius', 'Subclavius'], r1: ['1. kaburga', '1st rib'], r2: ['2. kaburga', '2nd rib'], pleura: ['Plevra', 'Pleura'], scv: ['SKV', 'SCV'], sca: ['SKA', 'SCA'] },
+    names: { clav: ['Klavikula', 'Clavicle'], pmj: ['PMaj', 'PMaj'], pmin: ['PMin', 'PMin'], scl: ['Subklavius', 'Subclavius'], r1: ['1. kosta', '1st rib'], r2: ['2. kosta', '2nd rib'], pleura: ['Plevra', 'Pleura'], scv: ['SKV', 'SCV'], sca: ['SKA', 'SCA'] },
     img: 'usg-cpb-sp.jpg', size: [704,407], box: [0,0,704,407], lab: [["m", 215, 92, "PMaj", "PMaj"], ["m", 165, 215, "Subklavius", "Subclavius"], ["b", 615, 150, "Klavikula", "Clavicle"], ["m", 175, 335, "İK", "IC"], ["o", 46, 18, "Kaudal", "Caudal"], ["o", 654, 18, "Kraniyal", "Cranial"]],
     /* Sln 26 Ara 2026: "iğneyi 1 cm geri çek": derinlik 35 mm / 407 px, 1 cm ≈ 116 px iğne doğrultusunda geri */
     needle: [[0,103],[273,163]], tip: [279,164], la: { cx: 340, cy: 172, rx: 72, ry: 11, rot: 8 }, art: [],
@@ -847,7 +847,7 @@ var BLOK = {
     la3fix: { off: [-5.0,0.0,-1.0], fit: [0.7290,0.7290,0.2597] },
     pkg: 'boy', ctx: ['isb'], name: ['Stellat ganglion bloğu (C6)', 'Stellate ganglion block (C6)'],
     title: ['Sanal prob · Stellat ganglion bloğu (sağ, C6, enine)', 'Virtual probe · Stellate ganglion block (right, C6, transverse)'],
-    /* hasta sırtüstü, baş hafif karşıya dönük; prob C6 düzeyinde boynun önünde enine; SKM, iç juguler ven (İJV), karotis (KA), C6 ön tüberkülü ve longus colli (LCo); iğne lateralden mediale düzlem içi, karotisin arkasından; uç longus collinin ön yüzünde, prevertebral fasyanın altında; LA longus colli üzerinde, kasa ve damara girmez (Gofeld 2009; Narouze 2014) */
+    /* hasta sırtüstü, baş hafif karşıya dönük; prob C6 düzeyinde boynun önünde enine; SKM, internal juguler ven (İJV), karotis (KA), C6 ön tüberkülü ve longus colli (LCo); iğne lateralden mediale düzlem içi, karotisin arkasından; uç longus collinin ön yüzünde, prevertebral fasyanın altında; LA longus colli üzerinde, kasa ve damara girmez (Gofeld 2009; Narouze 2014) */
     up: [-0.6, 0, 0.8], pn: [0, 1, 0], tgt: [-18, -95, 1393], tip3: [-20, -95, 1393], la3: { at: [-18, -95, 1393], r: [8, 12, 2.5] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:sym', anchors: [['scm', [122, 82]], ['lcv', [228, 290]]],
     names: { c5: ['C5', 'C5'], c6: ['C6', 'C6'], c7: ['C7', 'C7'], scm: ['SKM', 'SCM'], ijv: ['İJV', 'IJV'], cca: ['KA', 'CA'], ccu: ['KA', 'CA'], lcv: ['LCo', 'LCo'], lci: ['LCo', 'LCo'], lca: ['LCa', 'LCa'], asc: ['AS', 'AS'], msc: ['OS', 'MS'], va: ['VA', 'VA'], ita: ['İTA', 'ITA'], tra: ['Trakea', 'Trachea'], 'n:sym': ['SG hedefi', 'SG target'], 'n:sg': ['SG', 'SG'] },
@@ -883,16 +883,16 @@ var BLOK = {
     la3fix: { off: [-2.0,-3.0,-1.0], fit: [0.2542,0.2542,0.3247] },
     sag: 1, pkg: 'pvb', ctx: ['esp', 'ust', 'gog'], name: ['Romboid interkostal blok', 'Rhomboid intercostal block'],
     title: ['Sanal prob · Romboid interkostal blok (sağ, skapulanın medial kenarı, oblik sagital)', 'Virtual probe · Rhomboid intercostal block (right, medial border of the scapula, oblique sagittal)'],
-    /* hasta oturur ya da yan yatar, kol önde; prob skapulanın medial kenarının hemen medialinde, T5–T6 düzeyinde oblik sagital; trapez, romboid majör, interkostal kaslar, kaburga ve plevra; iğne kraniyalden kaudale düzlem içi; uç romboid majör ile interkostal kaslar arasında, kaburga üzerinde; LA bu planda kaburgalar boyunca yayılır, kasa ve plevraya girmez (Elsharkawy 2016; Elsharkawy 2018) */
+    /* hasta oturur ya da yan yatar, kol önde; prob skapulanın medial kenarının hemen medialinde, T5–T6 düzeyinde oblik sagital; trapez, romboid majör, interkostal kaslar, kosta ve plevra; iğne kraniyalden kaudale düzlem içi; uç romboid majör ile interkostal kaslar arasında, kosta üzerinde; LA bu planda kostalar boyunca yayılır, kasa ve plevraya girmez (Elsharkawy 2016; Elsharkawy 2018) */
     up: [0, 0, -1], pn: [1, 0, 0], tgt: [-60, -3.5, 1240], tip3: [-60, -3.5, 1242], la3: { at: [-60, -3.5, 1240], r: [12, 14, 2] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 50, nerve: 'r6', anchors: [['rhm', [400, 176]], ['r6', [600, 245]]],
-    names: { t4: ['T4', 'T4'], t5: ['T5', 'T5'], t6: ['T6', 'T6'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['Romboid majör', 'Rhomboid major'], trp: ['Trapez', 'Trapezius'], r4: ['Kaburga', 'Rib'], r5: ['Kaburga', 'Rib'], r6: ['Kaburga', 'Rib'], r7: ['Kaburga', 'Rib'], pleura: ['Plevra', 'Pleura'] },
-    img: 'usg-rib.jpg', size: [672,370], box: [0,0,672,370], lab: [["m", 430, 98, "Trapez", "Trapezius"], ["m", 400, 176, "Romboid majör", "Rhomboid major"], ["m", 215, 290, "İnterkostal", "Intercostal"], ["b", 600, 245, "Kaburga", "Rib"], ["o", 420, 330, "Plevra", "Pleura"], ["o", 50, 352, "Kranial", "Cranial"], ["o", 620, 352, "Kaudal", "Caudal"]],
+    names: { t4: ['T4', 'T4'], t5: ['T5', 'T5'], t6: ['T6', 'T6'], t7: ['T7', 'T7'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], spn: ['Spinalis', 'Spinalis'], ssp: ['Semispinalis', 'Semispinalis'], rhm: ['Romboid majör', 'Rhomboid major'], trp: ['Trapez', 'Trapezius'], r4: ['Kosta', 'Rib'], r5: ['Kosta', 'Rib'], r6: ['Kosta', 'Rib'], r7: ['Kosta', 'Rib'], pleura: ['Plevra', 'Pleura'] },
+    img: 'usg-rib.jpg', size: [672,370], box: [0,0,672,370], lab: [["m", 430, 98, "Trapez", "Trapezius"], ["m", 400, 176, "Romboid majör", "Rhomboid major"], ["m", 215, 290, "İnterkostal", "Intercostal"], ["b", 600, 245, "Kosta", "Rib"], ["o", 420, 330, "Plevra", "Pleura"], ["o", 50, 352, "Kranial", "Cranial"], ["o", 620, 352, "Kaudal", "Caudal"]],
     needle: [[0,60],[146,216]], tip: [150,220], la: { cx: 200, cy: 227, rx: 115, ry: 14, rot: -3 }, art: [],
     ev: [[0, 3000, ['İğne kraniyalden kaudale düzlem içi, trapez ve romboidden.', 'The needle advances cranial to caudal in plane, through trapezius and rhomboid.']],
       [3000, 5200, ['1. Uç romboidin altında, interkostal kasların üstündedir.', '1. The tip lies beneath rhomboid, on top of the intercostals.']],
       [5200, 7800, ['2. LA romboidi interkostal kaslardan ayırır.', '2. LA separates rhomboid from the intercostal muscles.']],
-      [7800, 11000, ['3. LA plan boyunca kaburgalar üzerinde yayılır; kasa ve plevraya girmez.', '3. LA spreads along the plane over the ribs; it stays out of muscle and pleura.']]],
+      [7800, 11000, ['3. LA plan boyunca kostalar üzerinde yayılır; kasa ve plevraya girmez.', '3. LA spreads along the plane over the ribs; it stays out of muscle and pleura.']]],
     refs: 'Elsharkawy 2016 Anaesthesia 10.1111/anae.13498; Elsharkawy 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000824',
     src: ['Gerçek kare: Toda C ve ark. Ochsner J 2021;21(2):214–216, Şekil 2 (CC BY 4.0). Karedeki koyu cep gerçek LA birikimidir; iğne çizimi temsilîdir.', 'Real frame: Toda C et al. Ochsner J 2021;21(2):214–216, Figure 2 (CC BY 4.0). The dark pocket is the real LA deposit; the needle drawing is illustrative.']
   },
@@ -955,7 +955,7 @@ var BLOK = {
     la3fix: { off: [2.0,3.0,2.0], fit: [0.5220,1.0000,0.3206] },
     pkg: 'acb', name: ['Parasartoryal kompartman (PASC) bloğu', 'Para-sartorial compartments (PASC) block'],
     title: ['Sanal prob · PASC bloğu (sağ uyluk, femoral üçgen ucu, enine)', 'Virtual probe · PASC block (right thigh, apex of the femoral triangle, transverse)'],
-    /* hasta sırtüstü, uyluk hafif dış rotasyonda; prob uyluğun ön-medialinde, femoral üçgenin ucunda enine; sartorius, altında femoral arter (FA), adduktor longus ve vastus medialis; iğne lateralden mediale düzlem içi; uç sartoriusun derininde, FA'nın lateralinde; LA sartoriusun altında ve üstünde yayılır, artere ve kasa girmez (Pascarella 2022; Atalay 2023) */
+    /* hasta sırtüstü, uyluk hafif eksternal rotasyonda; prob uyluğun ön-medialinde, femoral üçgenin ucunda enine; sartorius, altında femoral arter (FA), adduktor longus ve vastus medialis; iğne lateralden mediale düzlem içi; uç sartoriusun derininde, FA'nın lateralinde; LA sartoriusun altında ve üstünde yayılır, artere ve kasa girmez (Pascarella 2022; Atalay 2023) */
     up: [0.3, 0, 0.95], pn: [0, 1, 0], tgt: [-54.9, -132.1, 645], tip3: [-56, -133.8, 645], la3: { at: [-57, -133, 645], r: [12, 14, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:nvm', anchors: [['srt', [566, 330]], ['fa', [112, 464]]],
     names: { fem: ['Femur', 'Femur'], srt: ['Sartorius', 'Sartorius'], vm: ['VM', 'VM'], vi: ['VI', 'VI'], vl: ['VL', 'VL'], rf: ['RF', 'RF'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], gsv: ['VSM', 'GSV'], 'n:sn': ['Safen s.', 'Saphenous n.'], 'n:nvm': ['VM siniri', 'Nerve to VM'], 'n:ifc': ['İFKS', 'IFCN'] },
@@ -1128,7 +1128,7 @@ function abdW(B, id, rawX) {
 }
 /* omuz ritmi (Sln 26 Ara 2026: klavikula "Kol açılınca yanlış"): kol abdüksiyonunun bir kısmı omuz kuşağından gelir (skapulohumeral ritim ~2:1).
    83° abdüksiyonda: klavikula sternoklaviküler eklemden ~12° yükselir, skapula toplam ~25° yukarı döner (klavikulayla birlikte, üstüne akromiyoklaviküler eklemde ~13°),
-   glenohumeral eklem kalan ~58°'yi verir. Göğüs kafesi (kaburgalar, plevra, omurga, skalenler, serratus) sabit; skapulaya yapışan kaslar skapulayla, aradaki yumuşak dokular yumuşak geçişle döner.
+   glenohumeral eklem kalan ~58°'yi verir. Göğüs kafesi (kostalar, plevra, omurga, skalenler, serratus) sabit; skapulaya yapışan kaslar skapulayla, aradaki yumuşak dokular yumuşak geçişle döner.
    Eklem noktaları ham BP3D mm: SC (klavikula iç ucu), AC (klavikula dış ucu), humerus başı = abd.piv. */
 var ABD_SC = [-14, -125, 1318], ABD_AC = [-143, -72, 1350];
 var ABD_TH = { r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, sp: 1, asc: 1, msc: 1, sra: 1, ic: 1, sca: 1, scv: 1, sc: 1, scm: 1, c3: 1, c4: 1, c5: 1, c6: 1, c7: 1, t1: 1 };
@@ -1709,16 +1709,8 @@ function drawUS(now) {
       var wd = g.measureText(t).width + 14, y0 = c[1] - (o.kind === 'nv' ? 14 : 0), pos = null;
       for (var k = 0; k < 9 && !pos; k++) { var yy = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24; if (yy < 12 || yy > Hh - 12) continue;
         if (!bxs.some(function (q) { return Math.abs(q[0] - c[0]) < (q[2] + wd) / 2 + 3 && Math.abs(q[1] - yy) < 25; })) pos = yy; }
-      var lx = c[0];
-      if (pos == null) { /* dikeyde yer yoksa yana kaydırıp kısa okla bağla (kural 17) */
-        for (var k2 = 1; k2 < 7 && pos == null; k2++) { var xx = c[0] + (k2 % 2 ? 1 : -1) * Math.ceil(k2 / 2) * (wd * 0.6 + 8), yy2 = y0 - 26;
-          if (xx - wd / 2 < cx0 - half + 2 || xx + wd / 2 > cx0 + half - 2 || yy2 < 12) continue;
-          if (!bxs.some(function (q) { return Math.abs(q[0] - xx) < (q[2] + wd) / 2 + 3 && Math.abs(q[1] - yy2) < 25; })) { pos = yy2; lx = xx; } }
-      }
+      var lx = c[0]; /* dikeyde yer yoksa yazılmaz; ok çizilmez (Sln 27 Ara 2026: "okları kaldıralım") */
       if (pos == null) return; bxs.push([lx, pos, wd]);
-      if (Math.abs(lx - c[0]) > 4 || Math.abs(pos - c[1]) > 16) { var ax = Math.max(lx - wd / 2, Math.min(lx + wd / 2, c[0])), ay = pos + (c[1] > pos ? 11 : -11), an = Math.atan2(c[1] - ay, c[0] - ax);
-        g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(c[0], c[1]); g.stroke();
-        g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] - 6 * Math.cos(an - 0.45), c[1] - 6 * Math.sin(an - 0.45)); g.lineTo(c[0] - 6 * Math.cos(an + 0.45), c[1] - 6 * Math.sin(an + 0.45)); g.closePath(); g.fill(); }
       lbl(g, t, lx, pos, col);
     });
     g.restore();
@@ -1927,7 +1919,7 @@ var DS_CAT = [['skin', ['Deri (kutis)', 'Skin'], '#E8B89A'], ['sm', ['Yüzeyel k
 var DS_PEEL = [[['Hepsi', 'All'], []], [['Deri kaldırıldı', 'Skin removed'], ['skin']], [['Derin fasya ve yüzeyel kaslar kaldırıldı', 'Deep fascia and superficial muscles removed'], ['skin', 'sm']],
   [['Derin kaslar kaldırıldı', 'Deep muscles removed'], ['skin', 'sm', 'bag', 'dm', 'org']], [['Yalnız kemik', 'Bone only'], ['skin', 'sm', 'bag', 'dm', 'org', 'nv', 'art', 'ven']]];
 /* akademik terminoloji (Sln 26 Ara 2026: "Zar yerine membran yazalım tamamen akademik ifadeler yer alsın"): paketlerden ve atlastan gelen Türkçe adlar ve kart metinleri gösterilirken günlük sözcükler anatomi terimine çevrilir */
-var TERM = [['plevra kubbesi', 'kupula plevra'], ['kaburgaların', 'kostaların'], ['kaburgalar', 'kostalar'], ['kaburgayı', 'kostayı'], ['kaburganın', 'kostanın'], ['kaburga', 'kosta'],
+var TERM = [['en iç interkostal', 'innermost interkostal'], ['En iç interkostal', 'innermost interkostal'], ['dış rotasyon', 'eksternal rotasyon'], ['Dış rotasyon', 'eksternal rotasyon'], ['iç rotasyon', 'internal rotasyon'], ['İç rotasyon', 'internal rotasyon'], ['iç juguler', 'internal juguler'], ['İç juguler', 'internal juguler'], ['Dış iliyak', 'eksternal iliak'], ['Dış oblik', 'eksternal oblik'], ['Dış interkostal', 'eksternal interkostal'], ['plevra kubbesi', 'kupula plevra'], ['kaburgaların', 'kostaların'], ['kaburgalar', 'kostalar'], ['kaburgayı', 'kostayı'], ['kaburganın', 'kostanın'], ['kaburga', 'kosta'],
   ['zarı', 'membranı'], ['zar', 'membran'], ['deri altı yağın', 'subkutan yağ dokusunun'], ['deri altı', 'subkutan'], ['ciltaltı', 'subkutan'], ['kalça kemiği', 'os koksa'], ['sternum gövdesi', 'korpus sterni'],
   ['omurgayı', 'kolumna vertebralisi'], ['omurga', 'kolumna vertebralis'], ['karın içi basıncı', 'intraabdominal basıncı'], ['karın içeriğini', 'abdominal organları'], ['karın kasları', 'abdominal kaslar'],
   ['karın duvarı', 'abdominal duvar'], ['karın fasyası', 'abdominal fasya'], ['uylukta', 'femoral bölgede'], ['kolda', 'brakiyal bölgede'], ['bağ', 'ligaman'], ['göğüs duvarı', 'toraks duvarı'],
@@ -1977,11 +1969,11 @@ var BFAS = {
   pecs1: ['İnterpektoral plan (pektoralis majör–minör arası)', 'Interpectoral plane (between pectoralis major and minor)', 'Pektoral fasya → pektoralis majör → interpektoral plan → klavipektoral fasya.', 'Pectoral fascia → pectoralis major → interpectoral plane → clavipectoral fascia.'],
   pecs2: ['Pektoralis minör–serratus anterior arası plan', 'Plane between pectoralis minor and serratus anterior', 'Pektoral fasya → interpektoral plan → klavipektoral fasya → serratus anterior fasyası.', 'Pectoral fascia → interpectoral plane → clavipectoral fascia → serratus anterior fascia.'],
   sap: ['Serratus anterior yüzeyel planı (latissimus–serratus arası)', 'Superficial serratus plane (between latissimus and serratus)', 'Derin fasya → latissimus dorsi fasyası → serratus anterior fasyası.', 'Deep fascia → latissimus dorsi fascia → serratus anterior fascia.'],
-  eoi: ['Dış oblik ile dış interkostal arası', 'Between external oblique and external intercostal', 'Derin fasya → dış oblik fasyası → dış interkostal kas fasyası.', 'Deep fascia → external oblique fascia → external intercostal fascia.'],
-  mtapa: ['Transversus abdominis ile kosta kıkırdağı arası (perikondral)', 'Between transversus abdominis and the costal cartilage (perichondral)', 'Dış oblik ve rektus kılıfı → kosta kıkırdağı iç yüzü → TA üst yüzü → transversalis fasya.', 'External oblique and rectus sheath → inner surface of the costal cartilage → upper surface of TA → transversalis fascia.'],
+  eoi: ['Eksternal oblik ile eksternal interkostal arası', 'Between external oblique and external intercostal', 'Derin fasya → eksternal oblik fasyası → eksternal interkostal kas fasyası.', 'Deep fascia → external oblique fascia → external intercostal fascia.'],
+  mtapa: ['Transversus abdominis ile kosta kıkırdağı arası (perikondral)', 'Between transversus abdominis and the costal cartilage (perichondral)', 'Eksternal oblik ve rektus kılıfı → kosta kıkırdağı iç yüzü → TA üst yüzü → transversalis fasya.', 'External oblique and rectus sheath → inner surface of the costal cartilage → upper surface of TA → transversalis fascia.'],
   rifpb: ['Rektointerkostal plan (rektus–kosta kıkırdağı arası)', 'Recto-intercostal plane (between rectus and the costal cartilage)', 'Ön rektus kılıfı → rektus abdominis → 6.–7. kosta kıkırdağı ve interkostal kaslar.', 'Anterior rectus sheath → rectus abdominis → 6th–7th costal cartilage and intercostal muscles.'],
-  tap: ['Transversus abdominis düzlemi (İO–TA arası)', 'Transversus abdominis plane (between IO and TA)', 'Skarpa fasyası → dış oblik fasyası → İO–TA arası fasyal düzlem → transversalis fasya.', 'Scarpa fascia → external oblique fascia → fascial plane between IO and TA → transversalis fascia.'],
-  ii: ['İç oblik–transversus abdominis arası', 'Between internal oblique and transversus abdominis', 'Dış oblik aponörozu → iç oblik → İO–TA arası plan → transversalis fasya.', 'External oblique aponeurosis → internal oblique → plane between IO and TA → transversalis fascia.'],
+  tap: ['Transversus abdominis düzlemi (İO–TA arası)', 'Transversus abdominis plane (between IO and TA)', 'Skarpa fasyası → eksternal oblik fasyası → İO–TA arası fasyal düzlem → transversalis fasya.', 'Scarpa fascia → external oblique fascia → fascial plane between IO and TA → transversalis fascia.'],
+  ii: ['İnternal oblik–transversus abdominis arası', 'Between internal oblique and transversus abdominis', 'Eksternal oblik aponörozu → internal oblik → İO–TA arası plan → transversalis fasya.', 'External oblique aponeurosis → internal oblique → plane between IO and TA → transversalis fascia.'],
   ostap: ['Rektus abdominis ile transversus abdominis arası (subkostal TAP)', 'Between rectus abdominis and transversus abdominis (subcostal TAP)', 'Eksternal oblik ve anterior rektus kılıfı → rektus abdominis → posterior rektus kılıfı ile TA arası → transversalis fasya.', 'External oblique and anterior rectus sheath → rectus abdominis → between the posterior rectus sheath and TA → transversalis fascia.'],
   rsb: ['Arka rektus kılıfı', 'Posterior rectus sheath', 'Ön rektus kılıfı → rektus abdominis → arka rektus kılıfı → transversalis fasya.', 'Anterior rectus sheath → rectus abdominis → posterior rectus sheath → transversalis fascia.'],
   tfpb: ['Transversalis fasya', 'Transversalis fascia', 'Karın kasları → transversus abdominis → transversalis fasya → preperitoneal yağ.', 'Abdominal muscles → transversus abdominis → transversalis fascia → preperitoneal fat.'],
@@ -1993,9 +1985,9 @@ var BFAS = {
   esp: ['Erektör spina derin fasyası (ESK–transvers çıkıntı arası)', 'Deep erector spinae fascia (between ES and the transverse process)', 'Trapez fasyası → romboid → torakolomber fasyanın arka yaprağı → ESK derin fasyası → transvers çıkıntı.', 'Trapezius fascia → rhomboid → posterior layer of the thoracolumbar fascia → deep erector spinae fascia → transverse process.'],
   pvb: ['Endotorasik fasya (paravertebral boşluk)', 'Endothoracic fascia (paravertebral space)', 'Torakolomber fasya → ESK → süperior kostotransvers ligaman → endotorasik fasya → parietal plevra.', 'Thoracolumbar fascia → erector spinae → superior costotransverse ligament → endothoracic fascia → parietal pleura.'],
   itp: ['İntertransvers plan (süperior kostotransvers ligaman arkası)', 'Intertransverse plane (behind the superior costotransverse ligament)', 'Torakolomber fasya → ESK → intertransvers doku ve süperior kostotransvers ligaman → endotorasik fasya.', 'Thoracolumbar fascia → erector spinae → intertransverse tissue and superior costotransverse ligament → endothoracic fascia.'],
-  spsip: ['Serratus posterior superior altı plan', 'Plane beneath serratus posterior superior', 'Trapez fasyası → romboid → serratus posterior superior → kaburga ve dış interkostal kas.', 'Trapezius fascia → rhomboid → serratus posterior superior → rib and external intercostal.'],
+  spsip: ['Serratus posterior superior altı plan', 'Plane beneath serratus posterior superior', 'Trapez fasyası → romboid → serratus posterior superior → kosta ve eksternal interkostal kas.', 'Trapezius fascia → rhomboid → serratus posterior superior → rib and external intercostal.'],
   rib: ['Romboid majör–interkostal kas arası', 'Between rhomboid major and the intercostal muscles', 'Trapez fasyası → romboid majör → interkostal kas fasyası.', 'Trapezius fascia → rhomboid major → intercostal fascia.'],
-  icnb: ['İç ve en iç interkostal arası (interkostal oluk)', 'Between internal and innermost intercostals (costal groove)', 'Dış interkostal → iç interkostal → en iç interkostal ve endotorasik fasya.', 'External intercostal → internal intercostal → innermost intercostal and endothoracic fascia.'],
+  icnb: ['İnternal ve innermost interkostal arası (interkostal oluk)', 'Between internal and innermost intercostals (costal groove)', 'Eksternal interkostal → internal interkostal → innermost interkostal ve endotorasik fasya.', 'External intercostal → internal intercostal → innermost intercostal and endothoracic fascia.'],
   epidural: ['Ligamentum flavum altı (epidural aralık)', 'Beneath the ligamentum flavum (epidural space)', 'Torakolomber fasya → supraspinöz ve interspinöz ligaman → ligamentum flavum → epidural aralık → dura.', 'Thoracolumbar fascia → supraspinous and interspinous ligaments → ligamentum flavum → epidural space → dura.'],
   spinal: ['Dura ve araknoid (subaraknoid aralık)', 'Dura and arachnoid (subarachnoid space)', 'Ligamentum flavum → epidural aralık → dura mater → araknoid → BOS.', 'Ligamentum flavum → epidural space → dura mater → arachnoid → CSF.'],
   shp: ['Presakral retroperitoneal doku (L5–S1 önü)', 'Presacral retroperitoneal tissue (anterior to L5–S1)', 'Torakolomber fasya ve ESK → transvers çıkıntı → retroperitoneal presakral fasya.', 'Thoracolumbar fascia and erector spinae → transverse process → retroperitoneal presacral fascia.']
@@ -2104,35 +2096,28 @@ function dsLabels() {
     v.copy(anchor(p.mesh)).applyMatrix4(p.mesh.matrixWorld).project(S.cam);
     if (v.z > 1 || v.z < -1) return;
     var x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) return;
-    out.push({ x: x, y: y, t: dsName(p.id).split(' (')[0].replace(/[&<>]/g, ''), sel: p.id === D.sel, pr: p.id === D.sel ? 0 : p.id === 'fas:hedef' ? 1 : 2 });
+    out.push({ id: p.id, x: x, y: y, t: dsName(p.id).split(' (')[0].replace(/[&<>]/g, ''), sel: p.id === D.sel, pr: p.id === D.sel ? 0 : p.id === 'fas:hedef' ? 1 : 2 });
   });
   box.innerHTML = dsLay(out, W, H);
 }
-/* etiketler üst üste binmez (Sln 26 Ara 2026: "Yazılar çakışıyor"): her etiket önce yapının hemen üstüne, çakışırsa sırayla aşağı ve yukarı kaydırılır; kayan etiket ince bir çizgiyle yapısındaki noktaya bağlanır.
+/* etiketler üst üste binmez (Sln 26 Ara 2026: "Yazılar çakışıyor"): her etiket önce yapının hemen üstüne, çakışırsa en çok üç satır aşağı ya da yukarı kaydırılır;
+   yakında yer yoksa yazılmaz (ad listede ve kartta kalır). Ok ve çizgi yok (Sln 27 Ara 2026: "okları kaldıralım"). Ada dokununca yapı adıyla birlikte kaldırılır (kural 20).
    3B'de adın parantezsiz kısa biçimi yazılır, tam ad listede ve bilgi kartındadır */
 function dsLay(L, W, H) {
-  var placed = [], lines = '', html = '', LH = 22, G = 4;
+  var placed = [], html = '', LH = 22, G = 4;
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   L.sort(function (a, b) { return a.pr - b.pr || a.y - b.y; });
   L.forEach(function (o) {
     var w0 = Math.min(W - 8, o.t.length * 7 + 20), x0 = Math.max(4, Math.min(W - w0 - 4, o.x - w0 / 2)), y0 = o.y - LH - 8, best = null;
-    for (var k = 0; k < 13 && !best; k++) {
+    for (var k = 0; k < 7 && !best; k++) {
       var dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (LH + G), y1 = Math.max(2, Math.min(H - LH - 2, y0 + dy));
       if (!placed.some(function (b) { return x0 < b[0] + b[2] + G && x0 + w0 + G > b[0] && y1 < b[1] + LH + G && y1 + LH + G > b[1]; })) best = [x0, y1, w0];
     }
-    /* yanına sığmazsa yapıya yakın kenardan başlayarak sol/sağ kenar sütununda boş satır aranır; yazı oraya, yapıdan kısa okla (Sln 27 Ara 2026, kural 17) */
-    if (!best) [o.x < W / 2 ? 4 : W - w0 - 4, o.x < W / 2 ? W - w0 - 4 : 4].some(function (xs) {
-      for (var y1 = 2; y1 <= H - LH - 2 && !best; y1 += LH + G) if (!placed.some(function (b) { return xs < b[0] + b[2] + G && xs + w0 + G > b[0] && y1 < b[1] + LH + G && y1 + LH + G > b[1]; })) best = [xs, y1, w0];
-      return !!best;
-    });
-    if (!best) return; /* ekran tamamen doluysa ad listede ve kartta durur */
+    if (!best) return;
     placed.push(best);
-    var cx = best[0] + best[2] / 2, cy = best[1] + LH;
-    var ex = Math.max(best[0], Math.min(best[0] + best[2], o.x)), ey = best[1] < o.y ? cy : best[1]; /* ok, yazının yapıya en yakın kenarından çıkar */
-    if (Math.hypot(ex - o.x, ey - o.y) > 9) lines += '<line x1="' + ex.toFixed(0) + '" y1="' + ey.toFixed(0) + '" x2="' + o.x.toFixed(0) + '" y2="' + o.y.toFixed(0) + '" marker-end="url(#svpA)"/>';
-    else lines += '<circle cx="' + o.x.toFixed(0) + '" cy="' + o.y.toFixed(0) + '" r="2.5"/>';
-    html += '<span class="' + (o.sel ? 'sel' : '') + '" style="left:' + best[0].toFixed(0) + 'px;top:' + best[1].toFixed(0) + 'px;max-width:' + best[2].toFixed(0) + 'px">' + o.t + '</span>';
+    html += '<span role="button" data-id="' + esc(o.id) + '" class="' + (o.sel ? 'sel' : '') + '" style="left:' + best[0].toFixed(0) + 'px;top:' + best[1].toFixed(0) + 'px;max-width:' + best[2].toFixed(0) + 'px">' + o.t + '</span>';
   });
-  return '<svg width="' + W + '" height="' + H + '"><defs><marker id="svpA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="#F2C94C"/></marker></defs>' + lines + '</svg>' + html;
+  return html;
 }
 /* hedef fasyal düzlem (şematik): uzman pozunda LA merkezinden, probun uzun ekseni (L) ve kalınlık ekseni (E) boyunca ince yaprak */
 function dsPlane() {
@@ -2167,20 +2152,32 @@ function dsBind() {
   po.textContent = w(DS_PEEL[0][0][0], DS_PEEL[0][0][1]);
   box.addEventListener('click', function (ev) {
     var t = ev.target.closest('button,input'); if (!t) return;
-    if (t.dataset.c) { D.cat[t.dataset.c] = !(D.cat[t.dataset.c] !== false); dsApply(); }
+    if (t.dataset.c) { var cc = t.dataset.c, gz = D.ids.filter(function (o) { return o.cat === cc && D.hid[o.id]; });
+      /* kategori açık ve içinde kaldırılmış yapı varsa düğme onları topluca geri ekler (Sln 27 Ara 2026, kural 20); yoksa kategoriyi açar/kapatır */
+      if (D.cat[cc] !== false && gz.length) gz.forEach(function (o) { delete D.hid[o.id]; }); else { D.cat[cc] = !(D.cat[cc] !== false); if (D.cat[cc]) D.ids.forEach(function (o) { if (o.cat === cc) delete D.hid[o.id]; }); }
+      dsApply(); }
     else if (t.dataset.s) dsSelect(D.sel === t.dataset.s ? null : t.dataset.s);
     else if (t.dataset.id) { D.hid[t.dataset.id] = !t.checked; dsApply(); }
     else if (t.classList.contains('ds-iso')) { D.iso = !D.iso; dsApply(); }
     else if (t.classList.contains('ds-hide')) { D.hid[D.sel] = !D.hid[D.sel]; dsApply(); }
     else if (t.classList.contains('ds-un')) dsSelect(null);
   });
+  /* 3B'de bir yapının adına dokununca yapı adıyla birlikte görüntüden kaldırılır (Sln 27 Ara 2026, kural 20); listeden tek tek, kategori düğmesinden topluca geri eklenir */
+  var L3 = R.querySelector('.svp-3l'), tp = null; /* etiketler her karede yeniden yazıldığından dokunuş, basılan adın kimliğiyle izlenir */
+  L3.addEventListener('pointerdown', function (ev) { var sp = ev.target.closest('span[data-id]'); if (!sp) return; ev.stopPropagation(); ev.preventDefault(); tp = { id: sp.getAttribute('data-id'), x: ev.clientX, y: ev.clientY, t: performance.now() }; });
+  window.addEventListener('pointerup', function (ev) {
+    if (!tp) return; var o = tp; tp = null;
+    if (performance.now() - o.t > 600 || Math.hypot(ev.clientX - o.x, ev.clientY - o.y) > 10) return;
+    D.hid[o.id] = true; if (D.sel === o.id) { D.sel = null; D.iso = false; } dsApply();
+    l3toast(dsName(o.id).split(' (')[0] + w(' kaldırıldı. Alttaki listeden ya da kategori düğmesinden geri ekleyebilirsiniz.', ' removed. Add it back from the list or the category button below.'));
+  });
   box.querySelector('.ds-all').onclick = function () { D.hid = {}; D.iso = false; peel.value = 0; setPeel(0); };
 }
 /* 3B'de kısa dokunuş (sürüklemeden): panel açıkken görünen yapıyı seçer */
-function l3toast() {
+function l3toast(msg) {
   var R = S.root, c = R.querySelector('.svp-c3'), t = R.querySelector('.svp-tst'); if (!c) return;
   if (!t) { t = document.createElement('div'); t.className = 'svp-tst'; c.parentNode.appendChild(t); }
-  t.textContent = S.l3off ? w('Yazılar gizlendi. Geri getirmek için boş bir yere dokunun.', 'Labels hidden. Tap an empty spot to bring them back.') : w('Yazılar gösteriliyor.', 'Labels shown.');
+  t.textContent = msg ? msg : S.l3off ? w('Yazılar gizlendi. Geri getirmek için boş bir yere dokunun.', 'Labels hidden. Tap an empty spot to bring them back.') : w('Yazılar gösteriliyor.', 'Labels shown.');
   t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 1800);
 }
 function dsPick(ray) {
@@ -2375,7 +2372,7 @@ function loop() {
     S.dirty = false;
     S.f = setProbeObj(S.probe, S.pose);
     S.sec = section(S.f);
-    /* dış iliak parçaları femoral damarla üst üste binerse kesitte yalnız femoral damar kalır */
+    /* eksternal iliak parçaları femoral damarla üst üste binerse kesitte yalnız femoral damar kalır */
     var ids = S.sec.map(function (o) { return o.id; });
     var dd = S.B.dedupe || []; S.sec = S.sec.filter(function (o) { return !dd.some(function (d) { return o.id === d[0] && ids.indexOf(d[1]) > -1; }); });
     if (S.B.fi) seat(S.sec);
@@ -2472,7 +2469,7 @@ var CSS =
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp.ds-on .svp-us,.svp.ds-on .svp-k,.svp.ds-on .svp-pad,.svp.ds-on .svp-flip,.svp.ds-on .svp-help,.svp.ds-on .svp-b>button:not(.b-dis):not(.b-lab):not(.b-pos){display:none}.svp.ds-on .svp-ds{flex:0 0 320px}' +
-  '.svp-help[hidden],.svp-tst[hidden]{display:none!important}.svp-tst{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(8,14,18,.85);color:#fff;border:1px solid #0B6E7F;border-radius:16px;padding:6px 12px;font-size:13px;pointer-events:none;z-index:5;max-width:90%;text-align:center}.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l svg{position:absolute;left:0;top:0}.svp-3l line{stroke:#cfc6a8;stroke-width:1}.svp-3l circle{fill:#F2C94C}.svp-3l span{position:absolute;box-sizing:border-box;height:22px;line-height:16px;overflow:hidden;text-overflow:ellipsis;background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
+  '.svp-help[hidden],.svp-tst[hidden]{display:none!important}.svp-tst{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(8,14,18,.85);color:#fff;border:1px solid #0B6E7F;border-radius:16px;padding:6px 12px;font-size:13px;pointer-events:none;z-index:5;max-width:90%;text-align:center}.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l svg{position:absolute;left:0;top:0}.svp-3l line{stroke:#cfc6a8;stroke-width:1}.svp-3l circle{fill:#F2C94C}.svp-3l span{position:absolute;pointer-events:auto;cursor:pointer;box-sizing:border-box;height:22px;line-height:16px;overflow:hidden;text-overflow:ellipsis;background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
   '.svp-ds{flex:0 0 280px;min-width:0;max-height:100%;overflow-y:auto;background:#101d22;border:1px solid #23383f;border-radius:10px;padding:8px 10px;font-size:14px}.svp-ds[hidden]{display:none}' +
   '.ds-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ds-h b{flex:1}.ds-h button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;cursor:pointer}.ds-x{font-size:20px;width:40px;padding:0!important}' +
   '.ds-peel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px}.ds-peel input{flex:1;min-width:120px;accent-color:#0B6E7F}.ds-peel output{width:100%;color:#9AADB4;font-size:13px}' +
