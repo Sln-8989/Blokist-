@@ -23,7 +23,7 @@ var GEN_EV = [
   [7800, 11000, ['3. LA hedefi geniş çevreler; damar lümenine girmez.', '3. LA surrounds the target widely; it does not enter a vessel lumen.']]
 ];
 /* sürüm etiketi: telefonda eski dosyanın önbellekten gelip gelmediği başlıktan görülür */
-var SVP_SURUM = '27.12 grup 2';
+var SVP_SURUM = '27.12 grup 3';
 var BLOK = {
   fnb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
@@ -1116,7 +1116,7 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
    (Sln 26 Ara 2026: "Kol açısı korunmamış": interskalen, supraklaviküler, infraklaviküler ve kostoklavikülerde kol hiç çizilmiyordu) */
 var SHOW3 = { bone: 1, dm: 1, sm: 1 };
 /* tam omuz ve kol kasları yalnız üst ekstremite bloklarında (Sln 26 Ara 2026: "Kaslar tam değil"): ust-ek'teki bütün kaslar 3B'de çizilir, aynı kasın paketlerdeki kırpılmış parçaları 3B'de gizlenir ama kesitte ve LA hesabında kalır */
-var TAM_BLK = { isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1, ipack: 1, pop: 1, gnb: 1, sci: 1, ankle: 1 }; /* grup 2: diz, popliteal, genikülar, subgluteal, ayak bileği */
+var TAM_BLK = { isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1, ipack: 1, pop: 1, gnb: 1, sci: 1, ankle: 1, ii: 1, lpb: 1, ql1: 1, ql2: 1, ql3: 1, rsb: 1, tfpb: 1, tlip: 1, fib: 1, fnb: 1, lfcn: 1, peng: 1, sifib: 1, acb: 1, ftb: 1, pasc: 1, saphen: 1 }; /* grup 1 tam kas ve grup 3: karın duvarı ve lomber (kar paketi) */ /* grup 2: diz, popliteal, genikülar, subgluteal, ayak bileği */
 var ABD_RIGID = { dcl: 1, tlh: 1, hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
 var ABD_FIX = { scap: 1, clav: 1, r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, asc: 1, msc: 1, scl: 1, trt: 1, ssp: 1, isp: 1, pmin: 1, ssa: 1, sca: 1, scv: 1, omo: 1, sc: 1 };
 function abdW(B, id, rawX) {
@@ -1214,7 +1214,7 @@ function prep(J, buf, B) {
       }
       var pos = new Float32Array(n * 3);
       for (k = 0; k < n; k++) { v.set(loc[k * 3], loc[k * 3 + 1], loc[k * 3 + 2]); pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z); }
-      (hideHas(p.id) && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 || NS3 || p.id === 'sra' ? 1 : 0, h3: !P.ek && TAM[p.id] ? 1 : 0 }); /* serratus önceden skalenle karışıp kırpılıyordu: şimdi 3B'de bütün, kesite girmez */
+      (hideHas(p.id) && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 || NS3 || p.ns3 || p.id === 'sra' ? 1 : 0, h3: p.h3 || (!P.ek && TAM[p.id]) ? 1 : 0 }); /* serratus önceden skalenle karışıp kırpılıyordu: şimdi 3B'de bütün, kesite girmez */
     });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
@@ -1919,6 +1919,8 @@ var TERM = [['plevra kubbesi', 'kupula plevra'], ['kaburgaların', 'kostaların'
   /* grup 2 (diz, popliteal, subgluteal, ayak bileği) akademik adlar */
   ['büyük safen ven', 'vena safena magna'], ['küçük safen ven', 'vena safena parva'], ['aşil tendonu', 'tendo kalkaneus (Aşil)'], ['fibula başı', 'kaput fibula'],
   ['naviküler kemik', 'os naviküler'], ['küboid kemik', 'os kuboideum'], ['İnen genikülar arter', 'desendan genikülar arter'], ['adduktor', 'adduktör'], ['iskial tüberosite', 'tuber iskiadikum'],
+  ['dış oblik', 'eksternal oblik'], ['iç oblik', 'internal oblik'], ['İç oblik', 'internal oblik'], ['dış interkostal', 'eksternal interkostal'], ['iç interkostal', 'internal interkostal'], ['İç interkostal', 'internal interkostal'],
+  ['dış iliyak', 'eksternal iliak'], ['iç iliyak', 'internal iliak'], ['İç iliyak', 'internal iliak'], ['dış iliak', 'eksternal iliak'], ['iç iliak', 'internal iliak'], ['İç iliak', 'internal iliak'], ['İliak kemik', 'os ilium'], ['iliak kemik', 'os ilium'], ['ortak iliak', 'kommon iliak'], ['ortak peroneal', 'kommon peroneal'], ['arka rektus', 'posterior rektus'], ['ön rektus', 'anterior rektus'], ['iliyak', 'iliak'],
   ['büyük trokanter', 'trokanter majör'], ['diz eklemi', 'artikülasyo genus'], ['diz kapsülü', 'artikülasyo genus kapsülü'], ['ayak bileği', 'talokrural bölge']];
 var TL = 'a-zçğıöşüâîûA-ZÇĞİÖŞÜ', TERM_RE = TERM.map(function (t) { return [new RegExp('(^|[^' + TL + '])(' + t[0] + ')(?=$|[^' + TL + '])', 'gi'), t[1]]; });
 function term(t) {

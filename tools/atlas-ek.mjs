@@ -200,6 +200,29 @@ const LEGT = {
   qf: ['FMA22338', 'dm', 600, ['Kuadratus femoris', 'Quadratus femoris'], 'HIP.qf'], oi: ['FMA22324', 'dm', 600, ['Obturator internus', 'Obturator internus'], 'LGX.oi'],
   oe: ['FMA22326', 'dm', 600, ['Obturator eksternus', 'Obturator externus'], 'LGX.oe'], tfl: ['FMA22425', 'sm', 600, ['Tensör fasya lata', 'Tensor fasciae latae'], 'HIP.tfl']
 };
+/* gövde kasları (grup 3: karın duvarı) bütün şekliyle */
+Object.assign(LEGT, {
+  eo: ['FMA13336', 'sm', 1400, ['Eksternal oblik kas', 'External oblique'], 'GOV.eo'], io: ['FMA13892', 'dm', 1200, ['İnternal oblik kas', 'Internal oblique'], 'GOV.io'],
+  ta: ['FMA22344', 'dm', 1200, ['Transversus abdominis', 'Transversus abdominis'], 'GOV.ta'], ra: ['FMA13377', 'sm', 1000, ['Rektus abdominis', 'Rectus abdominis'], 'GOV.ra'],
+  pyr: ['FMA22346', 'sm', 300, ['Piramidalis', 'Pyramidalis'], 'GOV.ra'], ql: ['FMA22348', 'dm', 900, ['Kuadratus lumborum', 'Quadratus lumborum'], 'GOV.ql'],
+  lat: ['FMA13358', 'sm', 1400, ['Latissimus dorsi', 'Latissimus dorsi'], 'GOV.ld'], pso: ['FMA22342', 'dm', 1000, ['Psoas majör', 'Psoas major'], 'HIP.ip'],
+  ili: ['FMA22322', 'dm', 900, ['İliakus', 'Iliacus'], 'HIP.ip'], ilc: ['FMA22740', 'dm', 900, ['İliokostalis lumborum', 'Iliocostalis lumborum'], 'GOV.esm'],
+  lng: ['FMA22751', 'dm', 1000, ['Longissimus torasis', 'Longissimus thoracis'], 'GOV.esm'], mf: ['FMA22878', 'dm', 900, ['Multifidus', 'Multifidus'], 'GOV.esm'],
+  spi: ['FMA13405', 'dm', 500, ['Serratus posterior inferior', 'Serratus posterior inferior'], 'GOV.esm'],
+  pec: ['FMA22450', 'dm', 700, ['Pektineus', 'Pectineus'], 'LEG.pe'], abv: ['FMA22452', 'dm', 800, ['Adduktör brevis', 'Adductor brevis'], 'LEG.abv'],
+  gmed: ['FMA22330', 'sm', 900, ['Gluteus medius', 'Gluteus medius'], 'HIP.gmed']
+});
+function oldPart(name, id, J) {
+  const dir = process.env.OLD_EK || '/tmp/old-ek', jp = path.join(dir, name + '-ek.json');
+  if (!fs.existsSync(jp)) return null;
+  const O = JSON.parse(fs.readFileSync(jp)), b = fs.readFileSync(path.join(dir, name + '-ek.bin')), p = O.parts.find(q => q.id === id && !q.ns3);
+  if (!p) return null;
+  const ab = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), q = new Int16Array(ab, p.vo, p.vc * 3), v = [];
+  const [cx, cy, cz] = J.c;
+  for (let k = 0; k < p.vc; k++) { const l = [0, 1, 2].map(j => O.lo[j] + ((q[k * 3 + j] + 32767) / 65534) * O.span[j]); v.push(l[0] * 1000 + cx, -l[2] * 1000 + cy, l[1] * 1000 + cz); }
+  const ii = p.i32 ? new Uint32Array(ab, p.io, p.ic) : new Uint16Array(ab, p.io, p.ic);
+  return { v, i: Array.from(ii) };
+}
 const LT = ids => ids.map(id => [id].concat(LEGT[id]));
 const SHDREG = [['scap', 'FMA13395'], ['hum', 'FMA23130'], ['r1', 'FMA7857']];
 const REG = {
@@ -211,8 +234,8 @@ const REG = {
   isb: { reg: [['scap', 'FMA13395'], ['r1', 'FMA7857'], ['clav', 'FMA13322']], add: [], info: {}, init: 'ust' },
   kol: { reg: [['hum', 'FMA23130']], add: SHD, skipBase: 1, ns3: 1, blockOnly: UPK, info: {}, init: 'ust', useInit: 1 },
   acb: {
-    reg: [['fem', 'FMA24474'], ['srt', 'FMA22354'], ['vm', 'FMA38932'], ['vl', 'FMA38930'], ['rf', 'FMA38928'], ['al', 'FMA22456'], ['am', 'FMA22459'], ['gr', 'FMA43883']], init: 'ing',
-    add: [['abv', 'FMA22452', 'dm', 800, ['Adduktör brevis', 'Adductor brevis'], 'LEG.abv']],
+    reg: [['fem', 'FMA24474'], ['srt', 'FMA22354'], ['vm', 'FMA38932'], ['vl', 'FMA38930'], ['rf', 'FMA38928'], ['al', 'FMA22456'], ['am', 'FMA22459'], ['gr', 'FMA43883']], init: 'ing', tam: 1,
+    add: LT(['srt', 'vm', 'vi', 'vl', 'rf', 'al', 'am', 'gr', 'abv']),
     paths(M) {
       /* obturator sinir uylukta: ön dal AL ile AB arasında, arka dal AB'nin arkasında AM önünde (atlas-limb oba/obp) */
       const ant = [778, 760, 742, 724, 706, 690, 672].map(z => between(M.al, M.abv, z, [-62, -100]));
@@ -225,17 +248,10 @@ const REG = {
     },
     info: { fem: 'LEG.fem', srt: 'LEG.sar', vm: 'LEG.vm', vi: 'LEG.vi', vl: 'LEG.vl', rf: 'LEG.rf', al: 'LEG.al', am: 'LEG.am', gr: 'LEG.gr', fa: 'LEG.fa', fv: 'LEG.fv', gsv: 'LEG.gsv', 'n:sn': 'LEG.saph', 'n:nvm': 'LEG.nvm', 'n:ifc': 'LEG.ifcn' } },
   pel: { reg: [], add: [], info: {} },
-  kar: { reg: [], add: [], info: { eo: 'GOV.eo', io: 'GOV.io', ta: 'GOV.ta', ra: 'GOV.ra', ql: 'GOV.ql', lat: 'GOV.ld', lng: 'GOV.esm', ilc: 'GOV.esm', pso: 'HIP.ip', ili: 'HIP.ip' } },
+  kar: { reg: [['hip', 'FMA16586'], ['l2', 'FMA13073'], ['l3', 'FMA13074'], ['l4', 'FMA13075'], ['r11', 'FMA8531'], ['r12', 'FMA8533']], add: LT(['eo', 'io', 'ta', 'ra', 'pyr', 'ql', 'lat', 'pso', 'ili', 'ilc', 'lng', 'mf', 'spi']), tam: 1, ns3: 1, info: { eo: 'GOV.eo', io: 'GOV.io', ta: 'GOV.ta', ra: 'GOV.ra', ql: 'GOV.ql', lat: 'GOV.ld', lng: 'GOV.esm', ilc: 'GOV.esm', pso: 'HIP.ip', ili: 'HIP.ip' } },
   ing: {
-    reg: [['hip', 'FMA16586'], ['fem', 'FMA24474']],
-    add: [
-      ['abv', 'FMA22452', 'dm', 900, ['Adduktör brevis', 'Adductor brevis'], 'LEG.abv'],
-      ['al', 'FMA22456', 'sm', 900, ['Adduktör longus', 'Adductor longus'], 'LEG.al'],
-      ['oe', 'FMA22326', 'dm', 700, ['Obturator eksternus', 'Obturator externus'], null],
-      ['gmin', 'FMA22332', 'dm', 800, ['Gluteus minimus', 'Gluteus minimus'], 'HIP.gmin'],
-      ['gmed', 'FMA22330', 'sm', 900, ['Gluteus medius', 'Gluteus medius'], 'HIP.gmed'],
-      ['vl', 'FMA38930', 'dm', 900, ['Vastus lateralis', 'Vastus lateralis'], 'LEG.vl']
-    ],
+    reg: [['hip', 'FMA16586'], ['fem', 'FMA24474']], tam: 1, ktgt: { abv: 900, al: 900, oe: 700, gmin: 800, gmed: 900, vl: 900 }, /* grup 1 tam kas (Sln 27 Ara): ana pakette olan kaslar yalnız 3B, ek kaslar bütün */
+    add: LT(['ili', 'pso', 'pec', 'srt', 'rf', 'tfl', 'abv', 'al', 'oe', 'gmin', 'gmed', 'vl']).map(a => a[5] === 'LGX.oe' ? a : a),
     info: { hip: 'HIP.ili', fem: 'LEG.fem', ili: 'HIP.ip', pso: 'HIP.ip', pec: 'LEG.pe', srt: 'LEG.sar', rf: 'LEG.rf', tfl: 'LEG.tfl', fa: 'LEG.fa', fv: 'LEG.fv', eia: null, eiv: null,
       'n:fn': 'LEG.fn', 'n:sap': 'LEG.saph', 'n:lfcn': 'LEG.lfcn', 'n:aon': 'HIP.aon', 'n:afn': 'HIP.fart' },
     paths(M) {
@@ -284,11 +300,15 @@ for (const name of ORDER) {
   for (const [id, f, g, tgt, n, ak] of R.add) {
     if (P[id] && !R.tam) { if (R.skipBase) continue; throw new Error('ana pakette zaten var: ' + id); }
     const bl = blockers(name, id);
-    const full = R.tam ? xf(readStl(f), T) : crop(xf(readStl(f), T), inBox); M[id] = full; /* şematik yollar için bütün ağ */
+    const full = R.tam ? xf(readStl(f), T) : crop(xf(readStl(f), T), inBox); if (!(R.tam && P[id])) M[id] = full; /* şematik yollar ana paketteki ağdan */ /* şematik yollar için bütün ağ */
     let m = R.tam ? full : crop(full, (x, y, z) => inBox0(x, y, z) && !bl.some(b => inside(b, x, y, z)));
     if (!m.i.length) { console.log('  ', id, 'başka paketlerde var, atlandı'); continue; }
     m = simplify(m, tgt); const c = cap(m); m = { v: c.v, i: c.i };
-    meshes.push({ id, g, n, m }); inf[id] = ak ? info(ak) : { n };
+    if (R.tam && !R.ns3 && !P[id]) { /* ek kas: kesit için eski kırpılmış parça (3B'de gizli) + 3B için bütün parça; kesit ve LA değişmez */
+      const k = oldPart(name, id, J); /* eski ek paketteki kırpılmış parça aynen: kesit birebir aynı kalır */
+      if (k) meshes.push({ id, g, n, m: k, h3: 1 });
+    }
+    meshes.push({ id, g, n, m, b: R.tam && !R.ns3 ? 1 : 0 }); inf[id] = ak ? info(ak) : { n }; /* ana pakette olan bütün kas yalnız 3B (kesitte özgün parça kalır) */
     console.log('  ', id.padEnd(5), f, 'üçgen', m.i.length / 3, 'kapatılan halka', c.loops);
   }
   for (const id in R.info) if (R.info[id]) inf[id] = info(R.info[id]);
@@ -306,7 +326,7 @@ for (const name of ORDER) {
   if (!meshes.length) { lo = J.lo; hi = J.lo.map((v, q) => v + J.span[q]); }
   const span = hi.map((h, q) => h - lo[q]), parts = [], chunks = []; let off = 0;
   const pad = b => { const r = (4 - (b.byteLength % 4)) % 4, bb = Buffer.from(b.buffer, b.byteOffset, b.byteLength); return r ? Buffer.concat([bb, Buffer.alloc(r)]) : bb; };
-  meshes.forEach((o, j) => { const v = loc[j], n = v.length / 3, q = new Int16Array(n * 3); for (let k = 0; k < v.length; k++) q[k] = Math.round(((v[k] - lo[k % 3]) / span[k % 3]) * 65534 - 32767); const big = n > 65535, pb = pad(q), xb = pad(big ? new Uint32Array(o.m.i) : new Uint16Array(o.m.i)); parts.push({ id: o.id, g: o.g, n: o.n, vo: off, vc: n, io: off + pb.length, ic: o.m.i.length, i32: big ? 1 : 0, ek: 1 }); chunks.push(pb, xb); off += pb.length + xb.length; });
+  meshes.forEach((o, j) => { const v = loc[j], n = v.length / 3, q = new Int16Array(n * 3); for (let k = 0; k < v.length; k++) q[k] = Math.round(((v[k] - lo[k % 3]) / span[k % 3]) * 65534 - 32767); const big = n > 65535, pb = pad(q), xb = pad(big ? new Uint32Array(o.m.i) : new Uint16Array(o.m.i)); parts.push({ id: o.id, g: o.g, n: o.n, vo: off, vc: n, io: off + pb.length, ic: o.m.i.length, i32: big ? 1 : 0, ek: 1, ns3: o.b ? 1 : undefined, h3: o.h3 ? 1 : undefined }); chunks.push(pb, xb); off += pb.length + xb.length; });
   /* diseksiyon katmanı (tools/atlas-katman.json: belirsiz adlar Jev ile, arter/ven adı kodla) */
   const KAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/atlas-katman.json'))).yapilar, cat = {};
   const L = { muscle: null, bone_cartilage_or_disc: 'bone', ligament_fascia_or_sheath: 'bag', organ_or_membrane: 'org', artery: 'art', vein: 'ven', nerve: 'nv' };
