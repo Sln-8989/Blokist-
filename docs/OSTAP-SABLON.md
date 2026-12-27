@@ -23,7 +23,7 @@ Bu dosya yeni bir bloğun uygulamaya eklenmesinde izlenen şablondur; OSTAP örn
 - Ad eşleşmesi (USGRX): `ostap` = /OSTAP|blik subkostal TAP|ubkostal TAP/i, `tap` OSTAP ve "oblik subkostal" adlarını yakalamaz. Böylece OSTAP maddesinin altına TAP ve PROSPECT TAP kaynakları karışmaz.
 
 ## 3. Blok sayfası ve şematik çizimler (app/app.js)
-- ANIM2.ostap: kosta kenarına paralel oblik şematik kesit (cilt, deri altı, rektus abdominis, transversus abdominis, karaciğer/periton; LA iki kas arasında; iğne kraniomedialden).
+- ANIM2.ostap: kosta kenarına paralel oblik şematik kesit (cilt, subkutan, rektus abdominis, transversus abdominis, karaciğer/periton; LA iki kas arasında; iğne kraniomedialden).
 - C.ostap (yakın görünüm): önden, kranial üstte, medial (ksifoid, linea alba) solda; kosta kenarı, linea semilunaris; sinirler T7–T9 1. evre, T10–T11 2. evre, T12 değişken; LA şeridi kosta kenarının altında kaudolaterale uzanır; altta oblik kesit. tools/plan-yayilim-kontrol.js ile denetlenir.
 - USGS.ostap (USG benzetimi), katalog girdisi, GERC, A3B, ATLB, ANAME, sw.js önbelleği.
 
@@ -42,8 +42,8 @@ Bu dosya yeni bir bloğun uygulamaya eklenmesinde izlenen şablondur; OSTAP örn
 ## 6. 3B anatomi, atlas ve diseksiyon (anat3d.js, atlas3d.js, anat-gercek.js; kurallar 3Banatomibirleştirilmis.md)
 - anat3d: sırtüstü, prob y 1,155 m, th -26°, eksen kosta kenarı boyunca ksifoide (ax 'line', axTo [1,20, 0]); tg atlas LA merkezinde; etki T7–T11 (koyu, iki taraflı), T12–L1 değişken; motor etki yok. tools/igne-3b-govde.mjs: sinir, damar, kemik dışı, derinlik 17 mm.
 - atlas3d: LA planı th [-40, -12], y [1,125, 1,185], derinlik 17 mm; dermatom evreleri T7–T9 / T10–T11 / T6, T12; LAYK 'abd'.
-- anat-gercek (diseksiyon): kosta kenarına paralel oblik kesit (USG düzlemi), etiketler RA, TA, İO, DO, 7.–8. kostal kıkırdak, ksifoid, T8–T9; dış oblik yarı saydam.
-- Akademik dil (kural 14–16): kosta, membran, periton; yapılar bölge sınırında kesilmez. Karın duvarı fasya ve ligamanlarının ayrıntısı 3B atlas işinin gövde grubunda (kos paketi) eklenir.
+- anat-gercek (diseksiyon): kosta kenarına paralel oblik kesit (USG düzlemi), etiketler RA, TA, İO, DO, 7.–8. kostal kıkırdak, ksifoid, T8–T9; eksternal oblik yarı saydam.
+- Akademik dil (kural 14–16): kosta, membran, periton; yapılar bölge sınırında kesilmez. Abdominal duvar fasya ve ligamanlarının ayrıntısı 3B atlas işinin gövde grubunda (kos paketi) eklenir.
 
 ## 7. Ana ekran
 - index.html ve en/index.html: açıklama "animasyonlu 51 blok / 51 blocks animated", sayaç `<data value="51">51</data>`.
