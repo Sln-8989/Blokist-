@@ -1040,7 +1040,7 @@ export function open(key, host, o) {
   host = host || document.body;
   var root = document.createElement('div'); root.className = 'svp'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', w(B.title[0], B.title[1]));
   root.innerHTML = '<style>' + CSS + '</style>' +
-    '<div class="svp-h"><b>' + w(B.title[0], B.title[1]) + '</b><span class="svp-tag">' + w('Deneme', 'Prototype') + ' · ' + SVP_SURUM + '</span>' +
+    '<div class="svp-h"><b>' + w(B.title[0], B.title[1]) + '</b><span class="svp-tag">' + w('Deneme', 'Prototype') + '</span>' +
     '<label class="svp-sel">' + w('Blok', 'Block') + ' <select class="s-blk">' + Object.keys(BLOK).map(function (k) { return '<option value="' + k + '"' + (k === (key || 'fnb') ? ' selected' : '') + '>' + w(BLOK[k].name[0], BLOK[k].name[1]) + '</option>'; }).join('') + '</select></label></div>' +
     '<div class="svp-m">' +
     '<div class="svp-3d"><canvas class="svp-c3"></canvas><div class="svp-3l" aria-hidden="true"></div><div class="svp-load">' + w('Model yükleniyor…', 'Loading model…') + '</div>' +
