@@ -1025,7 +1025,9 @@ export function open(key, host, o) {
     '<div class="svp-m">' +
     '<div class="svp-3d"><canvas class="svp-c3"></canvas><div class="svp-3l" aria-hidden="true"></div><div class="svp-load">' + w('Model yükleniyor…', 'Loading model…') + '</div>' +
     '<div class="svp-z"><button type="button" class="z-in" aria-label="' + w('Yakınlaştır', 'Zoom in') + '">+</button><button type="button" class="z-out" aria-label="' + w('Uzaklaştır', 'Zoom out') + '">−</button></div>' +
-    '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı ya da iki parmakla sürükleyerek çevir · kıstırarak ya da tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space or use two fingers to orbit · pinch or wheel to zoom') + '</div></div>' +
+    '<div class="svp-help">' + w('Probu sürükleyerek kaydır · boş alanı ya da iki parmakla sürükleyerek çevir · kıstırarak ya da tekerlekle yakınlaştır', 'Drag the probe to slide · drag empty space or use two fingers to orbit · pinch or wheel to zoom') + '</div>' +
+    /* sabit dipnot (Sln 27 Ara 2026: "Altta minik dipnot ... küçük italik puntoyla sabit kalsın"; kural 22) */
+    '<p class="svp-foot">' + w('Boş alana tek dokunuş: yazıları gizler/gösterir · çift dokunuş: tüm yazı ve yapıları geri getirir · Yazıya dokunuş: ilgili yapıyı çıkarır.', 'Single tap on empty space: hides/shows labels · double tap: restores all labels and structures · Tap a label: removes that structure.') + '</p></div>' +
     '<div class="svp-ds" hidden><div class="ds-h"><b>' + w('Diseksiyon', 'Dissection') + '</b><button type="button" class="ds-all">' + w('Sıfırla', 'Reset') + '</button><button type="button" class="ds-x" aria-label="' + w('Kapat', 'Close') + '">×</button></div>' +
     '<label class="ds-peel">' + w('Katman', 'Layer') + ' <input type="range" min="0" max="4" step="1" value="0"><output></output></label>' +
     '<div class="ds-cats"></div><div class="ds-card" hidden></div><div class="ds-list"></div>' +
@@ -2053,8 +2055,8 @@ function dsRender() {
     return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (D.cat[c[0]] !== false) + '"><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + (c[0] === 'skin' ? '' : ' <small>' + cnt[c[0]] + '</small>') + '</button>';
   }).join('');
   var card = box.querySelector('.ds-card'), cats = DS_CAT.filter(function (c) { return c[0] !== 'skin' && cnt[c[0]]; }), selO = D.sel && D.ids.find(function (o) { return o.id === D.sel; });
-  var inl = !!(selO && (box._open || {})[cats.findIndex(function (c) { return c[0] === selO.cat; })]); /* listede açık kategorideyse bilgi adın altında açılır, kart kısa kalır */
-  if (D.sel) {
+  var inl = !!(selO && !D.pick && (box._open || {})[cats.findIndex(function (c) { return c[0] === selO.cat; })]); /* listede açık kategorideyse bilgi adın altında açılır, kart kısa kalır */
+  if (D.sel && !D.pick) {
     var I = S.info[D.sel] || {}, c = DS_CAT.filter(function (x) { return x[0] === (D.ids.find(function (o) { return o.id === D.sel; }) || {}).cat; })[0];
     card.hidden = false;
     card.innerHTML = '<b>' + e(dsName(D.sel)) + '</b>' + (c ? '<span class="ds-k"><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + '</span>' : '') +
@@ -2098,7 +2100,7 @@ function dsLabels() {
     var x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) return;
     out.push({ id: p.id, x: x, y: y, t: dsName(p.id).split(' (')[0].replace(/[&<>]/g, ''), sel: p.id === D.sel, pr: p.id === D.sel ? 0 : p.id === 'fas:hedef' ? 1 : 2 });
   });
-  box.innerHTML = dsLay(out, W, H);
+  box.innerHTML = dsLay(out, W, H - 30); /* alttaki sabit dipnotun üstünde kalır */
 }
 /* etiketler üst üste binmez (Sln 26 Ara 2026: "Yazılar çakışıyor"): her etiket önce yapının hemen üstüne, çakışırsa en çok üç satır aşağı ya da yukarı kaydırılır;
    yakında yer yoksa yazılmaz (ad listede ve kartta kalır). Ok ve çizgi yok (Sln 27 Ara 2026: "okları kaldıralım"). Ada dokununca yapı adıyla birlikte kaldırılır (kural 20).
@@ -2141,7 +2143,7 @@ function dsPlane() {
   S.info['fas:hedef'] = { hed: HD, tan: ['Bloğun hedef fasyal düzlemi; LA bu düzlemde yayılır. Çizim şematiktir.', 'The target fascial plane of the block; LA spreads in this plane. The drawing is schematic.'], lay: [F[2], F[3]] };
   S.ds.ids.push({ id: 'fas:hedef', cat: 'bag', n: n });
 }
-function dsSelect(id) { var D = S.ds; D.sel = id; if (!id) D.iso = false; dsApply(); }
+function dsSelect(id, pk) { var D = S.ds; D.sel = id; D.pick = !!(id && pk); if (!id) D.iso = false; dsApply(); }
 function dsBind() {
   var R = S.root, box = R.querySelector('.svp-ds'), D = S.ds, btn = R.querySelector('.b-dis'), peel = box.querySelector('.ds-peel input'), po = box.querySelector('.ds-peel output');
   function show(on) { if (on) dsPlane(); D.on = on; box.hidden = !on; btn.setAttribute('aria-pressed', on); dsApply(); }
@@ -2175,6 +2177,7 @@ function dsBind() {
 }
 /* 3B'de kısa dokunuş (sürüklemeden): panel açıkken görünen yapıyı seçer */
 function l3toast(msg) {
+  return; /* Sln 27 Ara 2026: dokunuşlarda ayrı not açılmaz; bilgi sabit dipnotta (kural 22) */
   var R = S.root, c = R.querySelector('.svp-c3'), t = R.querySelector('.svp-tst'); if (!c) return;
   if (!t) { t = document.createElement('div'); t.className = 'svp-tst'; c.parentNode.appendChild(t); }
   t.textContent = msg ? msg : S.l3off ? w('Yazılar gizlendi. Geri getirmek için boş bir yere dokunun.', 'Labels hidden. Tap an empty spot to bring them back.') : w('Yazılar gösteriliyor.', 'Labels shown.');
@@ -2185,7 +2188,7 @@ function dsPick(ray) {
   var ms = S.parts.filter(function (p) { return p.mesh && p.mesh.visible; }).map(function (p) { return p.mesh; });
   if (S.fascia && S.fascia.visible) ms.push(S.fascia);
   var h = ray.intersectObjects(ms, false)[0]; if (!h) return false;
-  dsSelect(h.object.userData.part.id); return true;
+  dsSelect(h.object.userData.part.id, true); return true;
 }
 function bindUI() {
   var R = S.root, c3 = R.querySelector('.svp-c3');
@@ -2490,6 +2493,7 @@ var CSS =
   '.svp-flip{padding:0 14px 6px}.svp-flip button{width:100%;min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.svp-flip button[aria-pressed=true]{background:#0B6E7F}' +
   '.svp-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px 14px 6px}.svp-pad button{min-height:44px;border-radius:10px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.svp-pad button:active{background:#0B6E7F}' +
   '.svp.ds-on .svp-us,.svp.ds-on .svp-k,.svp.ds-on .svp-pad,.svp.ds-on .svp-flip,.svp.ds-on .svp-help,.svp.ds-on .svp-b>button:not(.b-dis):not(.b-lab):not(.b-pos){display:none}.svp.ds-on .svp-ds{flex:0 0 320px}' +
+  '.svp-foot{display:none;position:absolute;left:8px;right:8px;bottom:4px;margin:0;font-size:11px;line-height:1.3;font-style:italic;color:#9AADB4;text-align:center;pointer-events:none;text-shadow:0 0 3px #0d161a}.svp.ds-on .svp-foot{display:block}' +
   '.svp-help[hidden],.svp-tst[hidden]{display:none!important}.svp-tst{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(8,14,18,.85);color:#fff;border:1px solid #0B6E7F;border-radius:16px;padding:6px 12px;font-size:13px;pointer-events:none;z-index:5;max-width:90%;text-align:center}.svp-3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}.svp-3l svg{position:absolute;left:0;top:0}.svp-3l line{stroke:#cfc6a8;stroke-width:1}.svp-3l circle{fill:#F2C94C}.svp-3l span{position:absolute;pointer-events:auto;cursor:pointer;box-sizing:border-box;height:22px;line-height:16px;overflow:hidden;text-overflow:ellipsis;background:rgba(13,22,26,.82);color:#f4f4f0;border:1px solid #cfc6a8;border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}.svp-3l span.sel{border-color:#F2C94C;color:#fff}' +
   '.svp-ds{flex:0 0 280px;min-width:0;max-height:100%;overflow-y:auto;background:#101d22;border:1px solid #23383f;border-radius:10px;padding:8px 10px;font-size:14px}.svp-ds[hidden]{display:none}' +
   '.ds-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ds-h b{flex:1}.ds-h button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;cursor:pointer}.ds-x{font-size:20px;width:40px;padding:0!important}' +
