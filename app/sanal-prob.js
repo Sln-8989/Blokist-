@@ -7,6 +7,7 @@
    Kaynak: NYSORA, Ultrasound-guided femoral nerve block; Ogami 2017 Clin Anat 30:413 (10.1002/ca.22852);
    Marhofer 1997 Anesth Analg 85:854 (10.1097/00000539-199710000-00026). */
 import * as THREE from './vendor/three.module.min.js';
+import { HEDEF, FL, BLK_FL } from './sanal-fasya.js';
 
 var EN = window.BN_LANG === 'en';
 function w(tr, en) { return EN ? en : tr; }
@@ -23,7 +24,7 @@ var GEN_EV = [
   [7800, 11000, ['3. LA hedefi geniş çevreler; damar lümenine girmez.', '3. LA surrounds the target widely; it does not enter a vessel lumen.']]
 ];
 /* sürüm etiketi: telefonda eski dosyanın önbellekten gelip gelmediği başlıktan görülür */
-var SVP_SURUM = '27.12 grup 3';
+var SVP_SURUM = '27.12 fasya';
 var BLOK = {
   fnb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
@@ -1230,7 +1231,7 @@ function prep(J, buf, B) {
     (x.nerves || []).forEach(function (n) { if (have.indexOf(n[0]) < 0 || NV.some(function (q) { return q[0] === n[0] && q[3]; })) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), 1]); if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
     (x.ves || []).forEach(function (n) { VT.push([n[0], n[2], n[4].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), n[1]]); if (!S.nm['d:' + n[0]]) S.nm['d:' + n[0]] = n[3]; });
   });
-  ((J.x && J.x.nerves) || []).concat.apply([], (S && S.ctx || []).map(function (c) { return (c[0].x && c[0].x.nerves) || []; })).forEach(function (n) { if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
+  [].concat.apply((J.x && J.x.nerves) || [], (S && S.ctx || []).map(function (c) { return (c[0].x && c[0].x.nerves) || []; })).forEach(function (n) { if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
   if (ABD) VT.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'd:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : abdXf(B, 'd:' + n[0], q, ABD, q.x * 1000 + J.c[0]); }).filter(Boolean); });
   VT.forEach(function (n) {
     if (n[2].length < 2) return;
@@ -1703,8 +1704,17 @@ function drawUS(now) {
       var wd = g.measureText(t).width + 14, y0 = c[1] - (o.kind === 'nv' ? 14 : 0), pos = null;
       for (var k = 0; k < 9 && !pos; k++) { var yy = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24; if (yy < 12 || yy > Hh - 12) continue;
         if (!bxs.some(function (q) { return Math.abs(q[0] - c[0]) < (q[2] + wd) / 2 + 3 && Math.abs(q[1] - yy) < 25; })) pos = yy; }
-      if (pos == null) return; bxs.push([c[0], pos, wd]);
-      lbl(g, t, c[0], pos, col);
+      var lx = c[0];
+      if (pos == null) { /* dikeyde yer yoksa yana kaydırıp kısa okla bağla (kural 17) */
+        for (var k2 = 1; k2 < 7 && pos == null; k2++) { var xx = c[0] + (k2 % 2 ? 1 : -1) * Math.ceil(k2 / 2) * (wd * 0.6 + 8), yy2 = y0 - 26;
+          if (xx - wd / 2 < cx0 - half + 2 || xx + wd / 2 > cx0 + half - 2 || yy2 < 12) continue;
+          if (!bxs.some(function (q) { return Math.abs(q[0] - xx) < (q[2] + wd) / 2 + 3 && Math.abs(q[1] - yy2) < 25; })) { pos = yy2; lx = xx; } }
+      }
+      if (pos == null) return; bxs.push([lx, pos, wd]);
+      if (Math.abs(lx - c[0]) > 4 || Math.abs(pos - c[1]) > 16) { var ax = Math.max(lx - wd / 2, Math.min(lx + wd / 2, c[0])), ay = pos + (c[1] > pos ? 11 : -11), an = Math.atan2(c[1] - ay, c[0] - ax);
+        g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(c[0], c[1]); g.stroke();
+        g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] - 6 * Math.cos(an - 0.45), c[1] - 6 * Math.sin(an - 0.45)); g.lineTo(c[0] - 6 * Math.cos(an + 0.45), c[1] - 6 * Math.sin(an + 0.45)); g.closePath(); g.fill(); }
+      lbl(g, t, lx, pos, col);
     });
     g.restore();
   }
@@ -1920,7 +1930,7 @@ var TERM = [['plevra kubbesi', 'kupula plevra'], ['kaburgaların', 'kostaların'
   ['büyük safen ven', 'vena safena magna'], ['küçük safen ven', 'vena safena parva'], ['aşil tendonu', 'tendo kalkaneus (Aşil)'], ['fibula başı', 'kaput fibula'],
   ['naviküler kemik', 'os naviküler'], ['küboid kemik', 'os kuboideum'], ['İnen genikülar arter', 'desendan genikülar arter'], ['adduktor', 'adduktör'], ['iskial tüberosite', 'tuber iskiadikum'],
   ['dış oblik', 'eksternal oblik'], ['iç oblik', 'internal oblik'], ['İç oblik', 'internal oblik'], ['dış interkostal', 'eksternal interkostal'], ['iç interkostal', 'internal interkostal'], ['İç interkostal', 'internal interkostal'],
-  ['dış iliyak', 'eksternal iliak'], ['iç iliyak', 'internal iliak'], ['İç iliyak', 'internal iliak'], ['dış iliak', 'eksternal iliak'], ['iç iliak', 'internal iliak'], ['İç iliak', 'internal iliak'], ['İliak kemik', 'os ilium'], ['iliak kemik', 'os ilium'], ['ortak iliak', 'kommon iliak'], ['ortak peroneal', 'kommon peroneal'], ['arka rektus', 'posterior rektus'], ['ön rektus', 'anterior rektus'], ['iliyak', 'iliak'],
+  ['dış iliyak', 'eksternal iliak'], ['iç iliyak', 'internal iliak'], ['İç iliyak', 'internal iliak'], ['dış iliak', 'eksternal iliak'], ['iç iliak', 'internal iliak'], ['İç iliak', 'internal iliak'], ['İliak kemik', 'os ilium'], ['iliak kemik', 'os ilium'], ['üst gövde', 'süperior trunkus'], ['Üst gövde', 'süperior trunkus'], ['orta gövde', 'orta trunkus'], ['alt gövde', 'inferior trunkus'], ['long torasik', 'torasikus longus'], ['radiyal', 'radial'], ['suprascapular', 'supraskapular'], ['ortak iliak', 'kommon iliak'], ['ortak peroneal', 'kommon peroneal'], ['arka rektus', 'posterior rektus'], ['ön rektus', 'anterior rektus'], ['iliyak', 'iliak'],
   ['büyük trokanter', 'trokanter majör'], ['diz eklemi', 'artikülasyo genus'], ['diz kapsülü', 'artikülasyo genus kapsülü'], ['ayak bileği', 'talokrural bölge']];
 var TL = 'a-zçğıöşüâîûA-ZÇĞİÖŞÜ', TERM_RE = TERM.map(function (t) { return [new RegExp('(^|[^' + TL + '])(' + t[0] + ')(?=$|[^' + TL + '])', 'gi'), t[1]]; });
 function term(t) {
@@ -1928,7 +1938,7 @@ function term(t) {
   TERM_RE.forEach(function (r) { t = t.replace(r[0], function (m, pre, word) { var o = r[1]; if (word[0] !== word[0].toLocaleLowerCase('tr')) o = o[0].toLocaleUpperCase('tr') + o.slice(1); return pre + o; }); });
   return t;
 }
-var DS_F = [['tan', ['Tanım', 'Description']], ['lay', ['Katmanlar (deriden derine)', 'Layers (skin to deep)']], ['org', ['Orijin', 'Origin']], ['ins', ['İnsersiyo', 'Insertion']], ['inn', ['İnnervasyon', 'Nerve supply']], ['act', ['Fonksiyon', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']]];
+var DS_F = [['hed', ['Hedef bölge', 'Target region']], ['tan', ['Tanım', 'Description']], ['uz', ['Uzanım', 'Extent']], ['fn', ['Fonksiyon', 'Function']], ['lay', ['Katmanlar (deriden derine)', 'Layers (skin to deep)']], ['org', ['Orijin', 'Origin']], ['ins', ['İnsersiyo', 'Insertion']], ['inn', ['İnnervasyon', 'Nerve supply']], ['act', ['Fonksiyon', 'Action']], ['blk', ['Blokla ilişkisi', 'Relevance to the block']], ['kay', ['Kaynak', 'Source']]];
 /* derin fasyanın bölgedeki adı (Sln, 26 Ara 2026: "Femoral ve alt ekstremitede fasya adları yazmıyor. Örneğin fascia lata") */
 /* her bloğun hedef fasyal düzlemi ve deriden hedefe fasya katmanları (Sln 26 Ara 2026: "Tüm fasialara bak adları belirle ve yaz").
    Düzlem diseksiyonda şematik ince bir yaprak olarak LA merkezinden, uzman pozunun prob ekseninde çizilir; ad 3B'de etiketlenir. [ad TR, ad EN, katmanlar TR, katmanlar EN] */
@@ -2002,6 +2012,15 @@ function dsInit() {
   });
   if (S.fascia) { var fn = FASN[S.B.pkg] || ['Derin fasya', 'Deep fascia']; D.ids.push({ id: 'fas:derin', cat: 'bag', n: fn }); S.nm['fas:derin'] = fn;
     if (!S.info['fas:derin']) S.info['fas:derin'] = { tan: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya).', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm).'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen direnç kaybı çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the loss of resistance on crossing a fascia guides many blocks.'] }; }
+  /* karın duvarı ve dorsal bloklarda fasya ve ligamanlar (Sln 27 Ara 2026; kural 16): 3B'de parçası varsa onun kartına, yoksa listede metin satırı */
+  (BLK_FL[S.key] || []).forEach(function (k) {
+    var F = FL[k], I = { tan: F.tan, uz: F.uz, fn: F.fn, blk: F.bl, kay: F.kay }, has = F.p && S.parts.some(function (p) { return p.id === F.p && p.mesh; });
+    if (has) { S.info[F.p] = Object.assign({}, S.info[F.p] || {}, I); S.nm[F.p] = F.n; var o0 = D.ids.find(function (o) { return o.id === F.p; }); if (o0) { o0.n = F.n; o0.cat = 'bag'; S.cat[F.p] = 'bag'; } return; }
+    var id = 'fl:' + k; S.info[id] = I; S.nm[id] = F.n; S.cat[id] = 'bag'; D.ids.push({ id: id, cat: 'bag', n: F.n, txt: 1 });
+  });
+  /* hedef sinirler: adı bloğun hedef ifadesine uyan sinirlerin kartında "Hedef bölge" (kural 16) */
+  var H = HEDEF[S.key];
+  if (H && H[2]) { var re = new RegExp(H[2].toLocaleLowerCase('tr'), 'i'); D.ids.forEach(function (o) { var nn = String(o.n[0]).toLocaleLowerCase('tr'); if (o.cat === 'nv' && (re.test(nn) || re.test(term(nn)))) S.info[o.id] = Object.assign({}, S.info[o.id] || {}, { hed: [H[0], H[1]] }); }); }
   D.ids.sort(function (a, b) { return term(w(a.n[0], a.n[1])).localeCompare(term(w(b.n[0], b.n[1])), EN ? 'en' : 'tr'); });
 }
 function dsApply() {
@@ -2020,6 +2039,9 @@ function dsApply() {
   S.dirty = true;
   dsRender();
 }
+function dsFields(I) { /* kart ve listede açılan bilgi: hedef bölge en üstte vurgulu */
+  return DS_F.filter(function (f) { return I[f[0]]; }).map(function (f) { var t = term(w(I[f[0]][0], I[f[0]][1])).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); return '<p' + (f[0] === 'hed' ? ' class="ds-h"' : '') + '><em>' + w(f[1][0], f[1][1]) + ':</em> ' + t + '</p>'; }).join('');
+}
 function dsName(id) { var n = S.nm[id] || NAMES[id]; return n ? term(w(n[0], n[1])) : id; }
 function dsRender() {
   var D = S.ds, R = S.root, box = R.querySelector('.svp-ds'); if (!box || !D) return;
@@ -2028,20 +2050,23 @@ function dsRender() {
   box.querySelector('.ds-cats').innerHTML = DS_CAT.filter(function (c) { return cnt[c[0]]; }).map(function (c) {
     return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (D.cat[c[0]] !== false) + '"><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + (c[0] === 'skin' ? '' : ' <small>' + cnt[c[0]] + '</small>') + '</button>';
   }).join('');
-  var card = box.querySelector('.ds-card');
+  var card = box.querySelector('.ds-card'), cats = DS_CAT.filter(function (c) { return c[0] !== 'skin' && cnt[c[0]]; }), selO = D.sel && D.ids.find(function (o) { return o.id === D.sel; });
+  var inl = !!(selO && (box._open || {})[cats.findIndex(function (c) { return c[0] === selO.cat; })]); /* listede açık kategorideyse bilgi adın altında açılır, kart kısa kalır */
   if (D.sel) {
     var I = S.info[D.sel] || {}, c = DS_CAT.filter(function (x) { return x[0] === (D.ids.find(function (o) { return o.id === D.sel; }) || {}).cat; })[0];
     card.hidden = false;
     card.innerHTML = '<b>' + e(dsName(D.sel)) + '</b>' + (c ? '<span class="ds-k"><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + '</span>' : '') +
-      DS_F.filter(function (f) { return I[f[0]]; }).map(function (f) { return '<p><em>' + w(f[1][0], f[1][1]) + ':</em> ' + e(term(w(I[f[0]][0], I[f[0]][1]))) + '</p>'; }).join('') +
+      (inl ? (I.hed ? dsFields({ hed: I.hed }) : '') : dsFields(I)) +
       (DS_F.some(function (f) { return I[f[0]]; }) ? '' : '<p class="ds-m">' + w('Bu yapı için atlas bilgisi yok.', 'No atlas notes for this structure.') + '</p>') +
+      (selO && selO.txt ? '<p class="ds-m">' + w('3B\'de ayrı çizilmedi; konumu komşu kaslar ve hedef düzlemle gösterilir.', 'Not drawn separately in 3D; its position is shown by the neighbouring muscles and target plane.') + '</p><div class="ds-a">' :
       '<div class="ds-a"><button type="button" class="ds-iso" aria-pressed="' + D.iso + '">' + (D.iso ? w('Hepsini göster', 'Show all') : w('Yalnız bunu göster', 'Show only this')) + '</button>' +
-      '<button type="button" class="ds-hide">' + (D.hid[D.sel] ? w('Göster', 'Show') : w('Gizle', 'Hide')) + '</button><button type="button" class="ds-un">' + w('Seçimi kaldır', 'Deselect') + '</button></div>';
+      '<button type="button" class="ds-hide">' + (D.hid[D.sel] ? w('Göster', 'Show') : w('Gizle', 'Hide')) + '</button>') + '<button type="button" class="ds-un">' + w('Seçimi kaldır', 'Deselect') + '</button></div>';
   } else card.hidden = true;
-  box.querySelector('.ds-list').innerHTML = DS_CAT.filter(function (c) { return c[0] !== 'skin' && cnt[c[0]]; }).map(function (c) {
+  box.querySelector('.ds-list').innerHTML = cats.map(function (c) {
     return '<details><summary><i style="background:' + c[2] + '"></i>' + w(c[1][0], c[1][1]) + ' (' + cnt[c[0]] + ')</summary><ul>' +
       D.ids.filter(function (o) { return o.cat === c[0]; }).map(function (o) {
-        return '<li><label><input type="checkbox" data-id="' + e(o.id) + '"' + (D.hid[o.id] ? '' : ' checked') + (D.cat[c[0]] === false ? ' disabled' : '') + '></label><button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(term(w(o.n[0], o.n[1]))) + '</button></li>';
+        var Ix = S.info[o.id] || {}, x = D.sel === o.id && inl && DS_F.some(function (f) { return Ix[f[0]]; }) ? '<div class="ds-inf">' + dsFields(Ix) + '</div>' : '';
+        return '<li>' + (o.txt ? '<label aria-hidden="true"></label>' : '<label><input type="checkbox" data-id="' + e(o.id) + '"' + (D.hid[o.id] ? '' : ' checked') + (D.cat[c[0]] === false ? ' disabled' : '') + '></label>') + '<button type="button" data-s="' + e(o.id) + '"' + (D.sel === o.id ? ' aria-current="true"' : '') + '>' + e(term(w(o.n[0], o.n[1]))) + '</button>' + x + '</li>';
       }).join('') + '</ul></details>';
   }).join('');
   var open = box._open || {}; box.querySelectorAll('.ds-list details').forEach(function (d, j) { if (open[j]) d.open = true; d.ontoggle = function () { open[j] = d.open; box._open = open; }; });
@@ -2084,30 +2109,39 @@ function dsLay(L, W, H) {
       var dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (LH + G), y1 = Math.max(2, Math.min(H - LH - 2, y0 + dy));
       if (!placed.some(function (b) { return x0 < b[0] + b[2] + G && x0 + w0 + G > b[0] && y1 < b[1] + LH + G && y1 + LH + G > b[1]; })) best = [x0, y1, w0];
     }
-    if (!best) return; /* yer yoksa yazılmaz (ad listede ve kartta durur) */
+    /* yanına sığmazsa yapıya yakın kenardan başlayarak sol/sağ kenar sütununda boş satır aranır; yazı oraya, yapıdan kısa okla (Sln 27 Ara 2026, kural 17) */
+    if (!best) [o.x < W / 2 ? 4 : W - w0 - 4, o.x < W / 2 ? W - w0 - 4 : 4].some(function (xs) {
+      for (var y1 = 2; y1 <= H - LH - 2 && !best; y1 += LH + G) if (!placed.some(function (b) { return xs < b[0] + b[2] + G && xs + w0 + G > b[0] && y1 < b[1] + LH + G && y1 + LH + G > b[1]; })) best = [xs, y1, w0];
+      return !!best;
+    });
+    if (!best) return; /* ekran tamamen doluysa ad listede ve kartta durur */
     placed.push(best);
     var cx = best[0] + best[2] / 2, cy = best[1] + LH;
-    if (Math.abs(cx - o.x) > 6 || Math.abs(cy + 8 - o.y) > 6) lines += '<line x1="' + o.x.toFixed(0) + '" y1="' + o.y.toFixed(0) + '" x2="' + cx.toFixed(0) + '" y2="' + (best[1] < o.y ? cy : best[1]).toFixed(0) + '"/>';
-    lines += '<circle cx="' + o.x.toFixed(0) + '" cy="' + o.y.toFixed(0) + '" r="2.5"/>';
+    var ex = Math.max(best[0], Math.min(best[0] + best[2], o.x)), ey = best[1] < o.y ? cy : best[1]; /* ok, yazının yapıya en yakın kenarından çıkar */
+    if (Math.hypot(ex - o.x, ey - o.y) > 9) lines += '<line x1="' + ex.toFixed(0) + '" y1="' + ey.toFixed(0) + '" x2="' + o.x.toFixed(0) + '" y2="' + o.y.toFixed(0) + '" marker-end="url(#svpA)"/>';
+    else lines += '<circle cx="' + o.x.toFixed(0) + '" cy="' + o.y.toFixed(0) + '" r="2.5"/>';
     html += '<span class="' + (o.sel ? 'sel' : '') + '" style="left:' + best[0].toFixed(0) + 'px;top:' + best[1].toFixed(0) + 'px;max-width:' + best[2].toFixed(0) + 'px">' + o.t + '</span>';
   });
-  return '<svg width="' + W + '" height="' + H + '">' + lines + '</svg>' + html;
+  return '<svg width="' + W + '" height="' + H + '"><defs><marker id="svpA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="#F2C94C"/></marker></defs>' + lines + '</svg>' + html;
 }
 /* hedef fasyal düzlem (şematik): uzman pozunda LA merkezinden, probun uzun ekseni (L) ve kalınlık ekseni (E) boyunca ince yaprak */
 function dsPlane() {
   var B = S.B, F = BFAS[S.key]; if (S.dsPl || !F || !S.M) return; S.dsPl = 1;
   /* aynı fasya gerçek ağ olarak zaten varsa (ör. femoralde fasya iliaka) şematik yaprak çizilmez; katmanlar o yapının kartına yazılır */
-  var base = F[0].split(' (')[0].toLocaleLowerCase('tr'), baseE = F[1].split(' (')[0].toLowerCase(), same = S.ds.ids.find(function (o) { return o.cat === 'bag' && o.id !== 'fas:derin' && (String(o.n[0]).toLocaleLowerCase('tr').indexOf(base) === 0 || String(o.n[1]).toLowerCase().indexOf(baseE) === 0); });
-  if (same) { var I = S.info[same.id] = S.info[same.id] || {}; I.lay = [F[2], F[3]]; return; }
+  var base = F[0].split(' (')[0].toLocaleLowerCase('tr'), baseE = F[1].split(' (')[0].toLowerCase(), same = S.ds.ids.find(function (o) { return o.cat === 'bag' && o.id !== 'fas:derin' && !o.txt && (term(String(o.n[0])).toLocaleLowerCase('tr').indexOf(term(base)) === 0 || String(o.n[0]).toLocaleLowerCase('tr').indexOf(base) === 0 || String(o.n[1]).toLowerCase().indexOf(baseE) === 0); });
+  var HD = HEDEF[S.key] ? [HEDEF[S.key][0], HEDEF[S.key][1]] : null;
+  if (HD) S.ds.ids.forEach(function (o) { if (o.txt && term(String(o.n[0])).toLocaleLowerCase('tr').indexOf(term(base)) === 0) S.info[o.id].hed = HD; });
+  if (same) { var I = S.info[same.id] = S.info[same.id] || {}; I.lay = [F[2], F[3]]; if (HD) I.hed = HD; return; }
   var sf = S.f, ss = S.sec, sl = S.la3d;
   try { S.f = frame(B.uzman); S.sec = section(S.f); prepNeedle3d(); } catch (e) { S.la3d = null; }
-  var L = S.la3d; S.f = sf; S.sec = ss; S.la3d = sl; if (!L) return;
+  var L = S.la3d; S.f = sf; S.sec = ss; S.la3d = sl;
+  if (!L) { S.nm['fas:hedef'] = [F[0], F[1]]; S.cat['fas:hedef'] = 'bag'; S.info['fas:hedef'] = { hed: HD, lay: [F[2], F[3]] }; S.ds.ids.push({ id: 'fas:hedef', cat: 'bag', n: [F[0], F[1]], txt: 1 }); return; }
   var at = L.at.clone(), X = B.la3fix; if (X) at.addScaledVector(L.ax[0], X.off[0] / 1000).addScaledVector(L.ax[1], X.off[1] / 1000).addScaledVector(L.ax[2], X.off[2] / 1000);
   var g = new THREE.PlaneGeometry(0.06, 0.05, 4, 4), mat = new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.5, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide });
   var me = new THREE.Mesh(g, mat); me.matrixAutoUpdate = false; me.matrix.makeBasis(L.ax[0], L.ax[1], L.ax[2]); me.matrix.setPosition(at); S.M.add(me);
   var p = { id: 'fas:hedef', kind: 'fas', cat: 'bag', mesh: me, e0: 0, o0: 0.45, pos: new Float32Array(0), idx: new Uint32Array(0) }; me.userData.part = p; S.parts.push(p);
   var n = [F[0], F[1]]; S.nm['fas:hedef'] = n; S.cat['fas:hedef'] = 'bag';
-  S.info['fas:hedef'] = { tan: ['Bloğun hedef fasyal düzlemi; LA bu düzlemde yayılır. Çizim şematiktir.', 'The target fascial plane of the block; LA spreads in this plane. The drawing is schematic.'], lay: [F[2], F[3]] };
+  S.info['fas:hedef'] = { hed: HD, tan: ['Bloğun hedef fasyal düzlemi; LA bu düzlemde yayılır. Çizim şematiktir.', 'The target fascial plane of the block; LA spreads in this plane. The drawing is schematic.'], lay: [F[2], F[3]] };
   S.ds.ids.push({ id: 'fas:hedef', cat: 'bag', n: n });
 }
 function dsSelect(id) { var D = S.ds; D.sel = id; if (!id) D.iso = false; dsApply(); }
@@ -2427,7 +2461,7 @@ var CSS =
   '.ds-card{background:#15242b;border:1px solid #0B6E7F;border-radius:8px;padding:8px 10px;margin-bottom:8px}.ds-card b{display:block;font-size:15px}.ds-k{display:inline-flex;align-items:center;gap:5px;color:#9AADB4;font-size:13px}' +
   '.ds-card p{margin:5px 0;line-height:1.4}.ds-card em{color:#9AADB4;font-style:normal}.ds-m{color:#9AADB4}.ds-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ds-a button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid #2c444c;background:#1b2e36;color:#E5EEF0;font:inherit;font-size:13px;cursor:pointer}.ds-a button[aria-pressed=true]{background:#0B6E7F}' +
   '.ds-list details{border-top:1px solid #23383f}.ds-list summary{min-height:40px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500}.ds-list ul{list-style:none;margin:0 0 6px;padding:0}' +
-  '.ds-list li{display:flex;align-items:center;gap:4px}.ds-list label{display:grid;place-items:center;width:40px;height:40px}.ds-list input{width:20px;height:20px;accent-color:#0B6E7F}' +
+  '.ds-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.ds-inf{flex-basis:100%;padding:0 8px 8px 44px;font-size:13px}.ds-inf p{margin:4px 0;line-height:1.4}.ds-inf em{color:#9AADB4;font-style:normal}.ds-h{border-left:3px solid #F2C94C;padding-left:6px}.ds-list label{display:grid;place-items:center;width:40px;height:40px}.ds-list input{width:20px;height:20px;accent-color:#0B6E7F}' +
   '.ds-list li button{flex:1;text-align:left;min-height:40px;border:0;background:none;color:#E5EEF0;font:inherit;cursor:pointer;padding:0 4px;border-radius:6px}.ds-list li button[aria-current=true]{background:#123a42;color:#fff}.ds-n{color:#9AADB4;font-size:13px;margin:8px 0 2px}' +
   '.svp-b{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.svp-b button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c444c;background:#15242b;color:#E5EEF0;font:inherit;font-size:14px;font-weight:500;cursor:pointer}' +
   '.svp-b button[aria-pressed=true]{background:#0B6E7F;border-color:#0B6E7F}.svp-b button:disabled{opacity:.45;cursor:not-allowed}.svp-b .b-ndl:not(:disabled){background:#1f7a46;border-color:#27AE60}' +
