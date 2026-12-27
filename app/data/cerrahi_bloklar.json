@@ -217,10 +217,10 @@
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Suprascapular + aksiller sinir bloğu (diyafram koruyucu seçenek)",
+      "n": "Supraskapular + aksiller sinir bloğu (diyafram koruyucu seçenek)",
       "ev": "Güçlü · meta-analiz (9 RCT, 543 hasta)",
       "er": 0,
-      "w": "Suprascapular bloğa tek başına göre 6-48. saatlerde daha iyi ağrı kontrolü; interskalene göre ağrı ve memnuniyet benzer, dispne daha az (RR 0,25)."
+      "w": "Supraskapular bloğa tek başına göre 6-48. saatlerde daha iyi ağrı kontrolü; interskalene göre ağrı ve memnuniyet benzer, dispne daha az (RR 0,25)."
      },
      {
       "s": "opt",
@@ -233,7 +233,7 @@
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Anterior suprascapular sinir bloğu (Gürkan ve ark. çalışmaları)",
+      "n": "Anterior supraskapular sinir bloğu (Gürkan ve ark. çalışmaları)",
       "ev": "Güçlü · randomize çalışma (tek merkez) ve doz bulma çalışması",
       "er": 0,
       "w": "İnterskalene göre 24. saat ağrı daha düşük ve diyafram hareketi daha iyi korundu; 0,5% bupivakain 6 mL veya altında diyafram felci görülmedi."
@@ -249,7 +249,7 @@
      {
       "s": "no",
       "tech": "periph",
-      "n": "Posterior suprascapular sinir bloğu (landmark, tek başına)",
+      "n": "Posterior supraskapular sinir bloğu (landmark, tek başına)",
       "ev": "Güçlü · meta-analiz (10 çalışma, 700 hasta)",
       "er": 0,
       "w": "Kontrole göre istatistiksel ama klinik olarak önemsiz fark (24 saat morfin 11,4 mg); bulantı ve memnuniyet lehine. Tek başına klinik olarak yeterli analjezi sağlamıyor."
@@ -1260,7 +1260,7 @@
      {
       "s": "rec",
       "tech": "periph",
-      "n": "Aduktör kanal bloğu (tek doz, preoperatif)",
+      "n": "Adduktör kanal bloğu (tek doz, preoperatif)",
       "ev": "AAHKS 2022: güçlü öneri (29 RKÇ; ağrı ve opioidi azaltır) · PROSPECT: derece verilmemiş",
       "er": 0,
       "w": "Femoral bloğa benzer analjezi sağlar; kuadriseps fonksiyonunu daha iyi korur.",
@@ -1272,14 +1272,14 @@
       "s": "rec",
       "tech": "infil",
       "n": "Periartiküler lokal infiltrasyon analjezisi (intraoperatif)",
-      "ev": "AAHKS 2022: orta öneri (tek doz aduktör kanalla fark yok; ikisinin birleşimi ağrıyı azaltabilir) · PROSPECT: derece verilmemiş",
+      "ev": "AAHKS 2022: orta öneri (tek doz adduktör kanalla fark yok; ikisinin birleşimi ağrıyı azaltabilir) · PROSPECT: derece verilmemiş",
       "er": 1,
-      "w": "Aduktör kanal bloğuyla birlikte tercih edilen yaklaşım."
+      "w": "Adduktör kanal bloğuyla birlikte tercih edilen yaklaşım."
      },
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Sürekli aduktör kanal bloğu",
+      "n": "Sürekli adduktör kanal bloğu",
       "ev": "AAHKS 2022: orta öneri",
       "er": 1,
       "w": "Ağrıyı ve opioid tüketimini advers olay artışı olmadan azaltabilir (AAHKS 1F). PROSPECT özetinde ayrı öneri yok."
@@ -1287,8 +1287,8 @@
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Femoral üçgen bloğu (aduktör kanalın proksimali)",
-      "w": "Aduktör kanal bloğuyla 6, 12 ve 24. saatte ağrı farkı yok; 48. saatte hareket ağrısı aduktör kanal lehine. Kuadriseps gücü 3 çalışmada aduktör kanal, 1 çalışmada femoral üçgen lehineydi. Büyük hacim femoral sinire yayılıp kuadriseps güçsüzlüğü yapabilir. PROSPECT ve AAHKS özetlerinde ayrı öneri yok.",
+      "n": "Femoral üçgen bloğu (adduktör kanalın proksimali)",
+      "w": "Adduktör kanal bloğuyla 6, 12 ve 24. saatte ağrı farkı yok; 48. saatte hareket ağrısı adduktör kanal lehine. Kuadriseps gücü 3 çalışmada adduktör kanal, 1 çalışmada femoral üçgen lehineydi. Büyük hacim femoral sinire yayılıp kuadriseps güçsüzlüğü yapabilir. PROSPECT ve AAHKS özetlerinde ayrı öneri yok.",
       "ev": "Orta · meta-analiz (6 RCT, 452 hasta)",
       "er": 0
      },
@@ -1307,7 +1307,7 @@
       "s": "opt",
       "tech": "neuraxial",
       "n": "İntratekal morfin 100 µg",
-      "w": "Yalnızca yatırılan hastada ve cerrahi spinal anestezi altında yapılıyorsa; aduktör blok ve infiltrasyon mümkün değilse. Ayaktan TKA için uygun değil. Kaşıntı, bulantı, idrar retansiyonu görülebilir.",
+      "w": "Yalnızca yatırılan hastada ve cerrahi spinal anestezi altında yapılıyorsa; adduktör blok ve infiltrasyon mümkün değilse. Ayaktan TKA için uygun değil. Kaşıntı, bulantı, idrar retansiyonu görülebilir.",
       "anim": [
        "spinal"
       ],
@@ -1355,16 +1355,16 @@
      {
       "s": "opt",
       "tech": "periph",
-      "n": "IPACK bloğu (aduktör kanal bloğuna ek)",
+      "n": "IPACK bloğu (adduktör kanal bloğuna ek)",
       "ev": "Orta · meta-analiz (19 RCT) · AAHKS 2022: sınırlı öneri",
       "er": 1,
-      "w": "PROSPECT özetinde yok. AAHKS: ağrıyı azaltabilir ama opioid tüketimini azaltmaz. Meta-analizde (19 RCT, 1.702 hasta) ağrı skoru ve opioid tüketiminde fark yok; eklem hareket açıklığı ve yürüme mesafesi daha iyi. Ağ meta-analizinde sürekli aduktör kanal + IPACK, yürüme mesafesi için en olası en iyi seçenek."
+      "w": "PROSPECT özetinde yok. AAHKS: ağrıyı azaltabilir ama opioid tüketimini azaltmaz. Meta-analizde (19 RCT, 1.702 hasta) ağrı skoru ve opioid tüketiminde fark yok; eklem hareket açıklığı ve yürüme mesafesi daha iyi. Ağ meta-analizinde sürekli adduktör kanal + IPACK, yürüme mesafesi için en olası en iyi seçenek."
      },
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Genikülar sinir bloğu (tek başına veya aduktör kanal bloğuna ek)",
-      "w": "Erken ağrıyı (4–24. saat) azalttı; opioid tüketimi ve diz fleksiyonunda fark yok, komplikasyonlar değerlendirilmedi. Ağ meta-analizinde sürekli aduktör kanal + genikülar (± IPACK) dinlenme ve hareket ağrısında en olası en iyi seçenekler. PROSPECT ve AAHKS özetlerinde yok.",
+      "n": "Genikülar sinir bloğu (tek başına veya adduktör kanal bloğuna ek)",
+      "w": "Erken ağrıyı (4–24. saat) azalttı; opioid tüketimi ve diz fleksiyonunda fark yok, komplikasyonlar değerlendirilmedi. Ağ meta-analizinde sürekli adduktör kanal + genikülar (± IPACK) dinlenme ve hareket ağrısında en olası en iyi seçenekler. PROSPECT ve AAHKS özetlerinde yok.",
       "ev": "Orta · meta-analiz (6 RCT, 335 hasta) ve ağ meta-analizi",
       "er": 0
      }
@@ -1785,8 +1785,8 @@
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Aduktör kanal bloğu (± greft alanı infiltrasyonu veya IPACK)",
-      "w": "Bir ağ meta-analizinde tek başına aduktör kanal bloğu analjezide zayıf; bir diğerinde blokların etkinliği benzer. Greft alanı infiltrasyonu eklenince 24. saat ağrısı daha düşük; IPACK eklenince ilk analjezik isteğine süre uzun.",
+      "n": "Adduktör kanal bloğu (± greft alanı infiltrasyonu veya IPACK)",
+      "w": "Bir ağ meta-analizinde tek başına adduktör kanal bloğu analjezide zayıf; bir diğerinde blokların etkinliği benzer. Greft alanı infiltrasyonu eklenince 24. saat ağrısı daha düşük; IPACK eklenince ilk analjezik isteğine süre uzun.",
       "ev": "Orta · ağ meta-analizleri",
       "er": 0
      },
@@ -1960,7 +1960,7 @@
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Popliteal siyatik + aduktör kanal (safen) bloğu",
+      "n": "Popliteal siyatik + adduktör kanal (safen) bloğu",
       "w": "Ayak bileği artroskopisi, Aşil ve medial ayak bileği cerrahisinde femoral + siyatik bloğa göre ağrı skorları non-inferior; kuadriseps gücü korundu (30. dakikada dinamometre 34 ve 1,7). Düşme riskini azaltmak için femoral bloğa alternatif.",
       "ev": "Güçlü · randomize çalışma (60 hasta)",
       "er": 0
@@ -1969,7 +1969,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral sinir + siyatik sinir bloğu",
-      "w": "Etkili ama kuadriseps güçsüzlüğü belirgin; aduktör kanal bloğu benzer analjezi sağlar.",
+      "w": "Etkili ama kuadriseps güçsüzlüğü belirgin; adduktör kanal bloğu benzer analjezi sağlar.",
       "ev": "Güçlü · randomize çalışmada karşılaştırma kolu",
       "er": 0
      }

@@ -323,9 +323,9 @@ var BLOK = {
     src: ['Gerçek kare: Isik R ve ark. J Clin Med 2026;15(16):6410, Şekil 2b. Görüntüde iğne ve LA görünür; çizim temsilîdir.', 'Real frame: Isik R et al. J Clin Med 2026;15(16):6410, Figure 2b. Needle and LA are visible in the image; the drawing is illustrative.']
   },
   acb: {
-    pkg: 'acb', name: ['Adduktor kanal bloğu', 'Adductor canal block'],
-    title: ['Sanal prob · Adduktor kanal bloğu (sağ uyluk, proksimal adduktor kanal, enine)', 'Virtual probe · Adductor canal block (right thigh, proximal adductor canal, transverse)'],
-    /* prob proksimal adduktor kanalda (femoral üçgen apeksinin hemen distali, Sln: "Prob yerini de daha yukarı al"), sartorius FA'yı örttüğü düzeyde enine; LA vastoadduktor membranın altında, FA'nın lateralinde safen sinir çevresinde; iğne anterolateralden (Manickam 2009; Jæger 2013; Sonawane 2022 Hi-PAC) */
+    pkg: 'acb', name: ['Adduktör kanal bloğu', 'Adductor canal block'],
+    title: ['Sanal prob · Adduktör kanal bloğu (sağ uyluk, proksimal adduktör kanal, enine)', 'Virtual probe · Adductor canal block (right thigh, proximal adductor canal, transverse)'],
+    /* prob proksimal adduktör kanalda (femoral üçgen apeksinin hemen distali, Sln: "Prob yerini de daha yukarı al"), sartorius FA'yı örttüğü düzeyde enine; LA vastoadduktör membranın altında, FA'nın lateralinde safen sinir çevresinde; iğne anterolateralden (Manickam 2009; Jæger 2013; Sonawane 2022 Hi-PAC) */
     up: [0.5, 0, 0.87], pn: [0, 1, 0], tgt: [-50, -119, 550], tip3: [-51, -120, 550], la3: { at: [-50, -119, 550], r: [3.5, 18, 3] }, la3fix: { off: [2, -3, -4], fit: [1.0, 0.3771, 0.2316] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sn', anchors: [['srt', [252, 334]], ['fa', [192, 505]]],
     names: { srt: ['Sartorius', 'Sartorius'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], vm: ['VM', 'VM'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fem: ['Femur', 'Femur'], 'n:sn': ['SS', 'SN'], 'n:nvm': ['VMS', 'NVM'] },
@@ -338,7 +338,7 @@ var BLOK = {
       [5200, 7800, ['2. LA kanal boyunca safen siniri kaldırır.', '2. LA lifts the saphenous nerve along the canal.']],
       [7800, 11000, ['3. LA safen siniri sarar; arter ve ven lümenine ve kasa girmez.', '3. LA surrounds the saphenous nerve; it does not enter the artery, vein or muscle.']]],
     refs: 'Manickam 2009 Reg Anesth Pain Med 10.1097/aap.0b013e3181bfbf84; Jæger 2013 Reg Anesth Pain Med 10.1097/AAP.0000000000000015',
-    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 9C (adduktor kanal; yalnız femoral arter ve safen sinir seçilir, ven görünmez; etiketsiz panel, etiketler eş panelden aktarıldı). İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 9C (adductor canal; only the femoral artery and saphenous nerve are seen, no vein; unlabelled panel, labels transferred from its twin). Needle and LA drawing are illustrative.']
+    src: ['Gerçek kare: Sonawane K ve ark. Cureus 2022;14(2):e21953, Şekil 9C (adduktör kanal; yalnız femoral arter ve safen sinir seçilir, ven görünmez; etiketsiz panel, etiketler eş panelden aktarıldı). İğne ve LA çizimi temsilîdir.', 'Real frame: Sonawane K et al. Cureus 2022;14(2):e21953, Figure 9C (adductor canal; only the femoral artery and saphenous nerve are seen, no vein; unlabelled panel, labels transferred from its twin). Needle and LA drawing are illustrative.']
   },
   pop: {
     pkg: 'diz', name: ['Popliteal siyatik blok', 'Popliteal sciatic block'],
@@ -788,9 +788,9 @@ var BLOK = {
   ssn: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [-2.0,6.0,-1.0], fit: [0.6561,0.6561,0.2165] },
-    pkg: 'ust', ctx: ['omz', 'isb', 'kol'], camR: 0.62, name: ['Suprascapular sinir bloğu (posterior)', 'Suprascapular nerve block (posterior)'],
-    title: ['Sanal prob · Suprascapular sinir bloğu (sağ, supraspinöz fossa, posterior)', 'Virtual probe · Suprascapular nerve block (right, supraspinous fossa, posterior)'],
-    /* hasta oturur; prob skapula spinasının üstünde, spinaya paralel, supraspinöz fossada; trapez ve supraspinatusun altında fossa tabanı, suprascapular sinir (SSS) tabanda; iğne düzlem içi, uç supraspinatusun altında kemik tabanda sinirin yanında; LA kas ile kemik arasında fossa tabanı boyunca (Chan 2011; Saravanan 2022) */
+    pkg: 'ust', ctx: ['omz', 'isb', 'kol'], camR: 0.62, name: ['Supraskapular sinir bloğu (posterior)', 'Suprascapular nerve block (posterior)'],
+    title: ['Sanal prob · Supraskapular sinir bloğu (sağ, supraspinöz fossa, posterior)', 'Virtual probe · Suprascapular nerve block (right, supraspinous fossa, posterior)'],
+    /* hasta oturur; prob skapula spinasının üstünde, spinaya paralel, supraspinöz fossada; trapez ve supraspinatusun altında fossa tabanı, supraskapular sinir (SSS) tabanda; iğne düzlem içi, uç supraspinatusun altında kemik tabanda sinirin yanında; LA kas ile kemik arasında fossa tabanı boyunca (Chan 2011; Saravanan 2022) */
     up: [0, 0.5, -0.87], pn: [0, 0.87, 0.5], tgt: [-105, -57, 1323], tip3: [-103, -57, 1323], la3: { at: [-105, -57, 1323], r: [12, 8, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 70, nerve: 'n:ssn', anchors: [['trt', [390, 92]], ['scap', [120, 385]]],
     names: { trt: ['Trapez', 'Trapezius'], ssp: ['Supraspinatus', 'Supraspinatus'], isp: ['İnfraspinatus', 'Infraspinatus'], scap: ['Skapula', 'Scapula'], clav: ['Klavikula', 'Clavicle'], hum: ['Humerus', 'Humerus'], ssa: ['SSA', 'SSA'], 'n:ssn': ['SSS', 'SSN'] },
@@ -955,7 +955,7 @@ var BLOK = {
     la3fix: { off: [2.0,3.0,2.0], fit: [0.5220,1.0000,0.3206] },
     pkg: 'acb', name: ['Parasartoryal kompartman (PASC) bloğu', 'Para-sartorial compartments (PASC) block'],
     title: ['Sanal prob · PASC bloğu (sağ uyluk, femoral üçgen ucu, enine)', 'Virtual probe · PASC block (right thigh, apex of the femoral triangle, transverse)'],
-    /* hasta sırtüstü, uyluk hafif eksternal rotasyonda; prob uyluğun ön-medialinde, femoral üçgenin ucunda enine; sartorius, altında femoral arter (FA), adduktor longus ve vastus medialis; iğne lateralden mediale düzlem içi; uç sartoriusun derininde, FA'nın lateralinde; LA sartoriusun altında ve üstünde yayılır, artere ve kasa girmez (Pascarella 2022; Atalay 2023) */
+    /* hasta sırtüstü, uyluk hafif eksternal rotasyonda; prob uyluğun ön-medialinde, femoral üçgenin ucunda enine; sartorius, altında femoral arter (FA), adduktör longus ve vastus medialis; iğne lateralden mediale düzlem içi; uç sartoriusun derininde, FA'nın lateralinde; LA sartoriusun altında ve üstünde yayılır, artere ve kasa girmez (Pascarella 2022; Atalay 2023) */
     up: [0.3, 0, 0.95], pn: [0, 1, 0], tgt: [-54.9, -132.1, 645], tip3: [-56, -133.8, 645], la3: { at: [-57, -133, 645], r: [12, 14, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:nvm', anchors: [['srt', [566, 330]], ['fa', [112, 464]]],
     names: { fem: ['Femur', 'Femur'], srt: ['Sartorius', 'Sartorius'], vm: ['VM', 'VM'], vi: ['VI', 'VI'], vl: ['VL', 'VL'], rf: ['RF', 'RF'], al: ['AL', 'AL'], am: ['AM', 'AM'], gr: ['Grasilis', 'Gracilis'], fa: ['FA', 'FA'], fv: ['FV', 'FV'], gsv: ['VSM', 'GSV'], 'n:sn': ['Safen s.', 'Saphenous n.'], 'n:nvm': ['VM siniri', 'Nerve to VM'], 'n:ifc': ['İFKS', 'IFCN'] },
@@ -1927,9 +1927,9 @@ var TERM = [['en iç interkostal', 'innermost interkostal'], ['En iç interkosta
   ['karın duvarı', 'abdominal duvar'], ['karın fasyası', 'abdominal fasya'], ['uylukta', 'femoral bölgede'], ['kolda', 'brakiyal bölgede'], ['bağ', 'ligaman'], ['göğüs duvarı', 'toraks duvarı'],
   /* grup 2 (diz, popliteal, subgluteal, ayak bileği) akademik adlar */
   ['büyük safen ven', 'vena safena magna'], ['küçük safen ven', 'vena safena parva'], ['aşil tendonu', 'tendo kalkaneus (Aşil)'], ['fibula başı', 'kaput fibula'],
-  ['naviküler kemik', 'os naviküler'], ['küboid kemik', 'os kuboideum'], ['İnen genikülar arter', 'desendan genikülar arter'], ['adduktor', 'adduktör'], ['iskial tüberosite', 'tuber iskiadikum'],
+  ['naviküler kemik', 'os naviküler'], ['küboid kemik', 'os kuboideum'], ['İnen genikülar arter', 'desendan genikülar arter'], ['adduktör', 'adduktör'], ['iskial tüberosite', 'tuber iskiadikum'],
   ['dış oblik', 'eksternal oblik'], ['iç oblik', 'internal oblik'], ['İç oblik', 'internal oblik'], ['dış interkostal', 'eksternal interkostal'], ['iç interkostal', 'internal interkostal'], ['İç interkostal', 'internal interkostal'],
-  ['dış iliyak', 'eksternal iliak'], ['iç iliyak', 'internal iliak'], ['İç iliyak', 'internal iliak'], ['dış iliak', 'eksternal iliak'], ['iç iliak', 'internal iliak'], ['İç iliak', 'internal iliak'], ['İliak kemik', 'os ilium'], ['iliak kemik', 'os ilium'], ['üst gövde', 'süperior trunkus'], ['Üst gövde', 'süperior trunkus'], ['orta gövde', 'orta trunkus'], ['alt gövde', 'inferior trunkus'], ['long torasik', 'torasikus longus'], ['radiyal', 'radial'], ['suprascapular', 'supraskapular'], ['ortak iliak', 'kommon iliak'], ['ortak peroneal', 'kommon peroneal'], ['arka rektus', 'posterior rektus'], ['ön rektus', 'anterior rektus'], ['iliyak', 'iliak'],
+  ['dış iliyak', 'eksternal iliak'], ['iç iliyak', 'internal iliak'], ['İç iliyak', 'internal iliak'], ['dış iliak', 'eksternal iliak'], ['iç iliak', 'internal iliak'], ['İç iliak', 'internal iliak'], ['İliak kemik', 'os ilium'], ['iliak kemik', 'os ilium'], ['üst gövde', 'süperior trunkus'], ['Üst gövde', 'süperior trunkus'], ['orta gövde', 'orta trunkus'], ['alt gövde', 'inferior trunkus'], ['long torasik', 'torasikus longus'], ['radial', 'radial'], ['suprascapular', 'supraskapular'], ['ortak iliak', 'kommon iliak'], ['ortak peroneal', 'kommon peroneal'], ['arka rektus', 'posterior rektus'], ['ön rektus', 'anterior rektus'], ['iliyak', 'iliak'],
   ['büyük trokanter', 'trokanter majör'], ['diz eklemi', 'artikülasyo genus'], ['diz kapsülü', 'artikülasyo genus kapsülü'], ['ayak bileği', 'talokrural bölge']];
 var TL = 'a-zçğıöşüâîûA-ZÇĞİÖŞÜ', TERM_RE = TERM.map(function (t) { return [new RegExp('(^|[^' + TL + '])(' + t[0] + ')(?=$|[^' + TL + '])', 'gi'), t[1]]; });
 function term(t) {
@@ -1948,7 +1948,7 @@ var BFAS = {
   lfcn: ['Fasya lata yaprakları arası (LFKS tüneli)', 'Between the layers of the fascia lata (LFCN tunnel)', 'Fasya lata yüzeyel yaprağı → LFKS fasyal tüneli → fasya lata derin yaprağı → fasya iliaka.', 'Superficial layer of the fascia lata → fascial tunnel of the LFCN → deep layer of the fascia lata → fascia iliaca.'],
   peng: ['İliopsoas tendonu ile pubik ramus periostu arası', 'Between the iliopsoas tendon and the pubic ramus periosteum', 'Fasya lata → fasya iliaka → iliopsoas tendonu → iliopubik eminens periostu.', 'Fascia lata → fascia iliaca → iliopsoas tendon → periosteum of the iliopubic eminence.'],
   ftb: ['Sartorius kılıfı (femoral üçgen tepesi)', 'Sartorius sheath (apex of the femoral triangle)', 'Fasya lata → sartorius kılıfı → vastoadduktör membran üst ucu → femoral damar kılıfı.', 'Fascia lata → sartorius sheath → upper end of the vastoadductor membrane → femoral vessel sheath.'],
-  acb: ['Vastoadduktör membran (adduktor kanal tavanı)', 'Vastoadductor membrane (roof of the adductor canal)', 'Fasya lata → sartorius kılıfı → vastoadduktör membran → adduktor kanal.', 'Fascia lata → sartorius sheath → vastoadductor membrane → adductor canal.'],
+  acb: ['Vastoadduktör membran (adduktör kanal tavanı)', 'Vastoadductor membrane (roof of the adductor canal)', 'Fasya lata → sartorius kılıfı → vastoadduktör membran → adduktör kanal.', 'Fascia lata → sartorius sheath → vastoadductor membrane → adductor canal.'],
   saphen: ['Vastoadduktör membran (sartorius altı)', 'Vastoadductor membrane (beneath sartorius)', 'Fasya lata → sartorius kılıfı → vastoadduktör membran → safen sinir.', 'Fascia lata → sartorius sheath → vastoadductor membrane → saphenous nerve.'],
   pasc: ['Parasartoryal kompartman (sartorius–vastus medialis arası)', 'Parasartorial compartment (between sartorius and vastus medialis)', 'Fasya lata → sartorius kılıfının yüzeyel yaprağı → parasartoryal kompartman → vastoadduktör membran.', 'Fascia lata → superficial layer of the sartorius sheath → parasartorial compartment → vastoadductor membrane.'],
   gnb: ['Vastus medialis ile femur periostu arası', 'Between vastus medialis and the femoral periosteum', 'Fasya lata → vastus medialis fasyası → femur periostu (superomedial genikülar sinir ve arter).', 'Fascia lata → vastus medialis fascia → femoral periosteum (superomedial genicular nerve and artery).'],
