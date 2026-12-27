@@ -985,7 +985,7 @@ var BLOK = {
     names: { ra: ['RA', 'RA'], ta: ['TA', 'TA'], eo: ['DO', 'EO'], io: ['İO', 'IO'], c7: ['7. KK', '7th CC'], c8: ['8. KK', '8th CC'], c9: ['9. KK', '9th CC'], xip: ['Ksifoid', 'Xiphoid'], alba: ['Linea alba', 'Linea alba'], prs: ['Arka kılıf', 'Post. sheath'], 'n:ic7': ['T7', 'T7'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
     img: 'usg-ostap.jpg', size: [668, 612], box: [0, 0, 668, 612], lab: [["m", 150, 202, "RA", "RA"], ["m", 340, 470, "TA", "TA"], ["o", 70, 592, "Kaudolateral", "Caudolateral"], ["o", 590, 592, "Kraniomedial", "Craniomedial"]],
     /* karedeki gerçek iğne sağ kenardan (668,193) sola-aşağı uzanır; çizilen iğne onun üstüne oturtuldu. LA karedeki gerçek koyu cebe (RA ile TA arası, x 90–540) */
-    needle: [[668, 193], [300, 262]], tip: [296, 263], la: { cx: 316, cy: 336, rx: 212, ry: 64, rot: -5 }, art: [],
+    needle: [[668, 193], [86, 301]], tip: [82, 302], la: { cx: 305, cy: 336, rx: 222, ry: 62, rot: -6 }, art: [],
     ev: [[0, 3000, ['İğne kraniomedialden (ksifoid yanından) düzlem içi, rektus abdominisi geçer.', 'The needle advances in plane from craniomedial (beside the xiphoid) through rectus abdominis.']],
       [3000, 5200, ['1. Uç rektus abdominis ile TA arasında; test dozu bu planda görünür.', '1. The tip lies between rectus abdominis and TA; the test dose appears in this plane.']],
       [5200, 7800, ['2. LA rektusu TA\'dan ayırır.', '2. LA separates rectus abdominis from TA.']],

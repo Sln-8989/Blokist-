@@ -429,3 +429,4 @@ Sln: "Ostap ı yapılan güncel RCT lerde hangi cerrahilerde çalışılmışsa 
 - Prob kosta kenarına paralel oblik (pn [-0.66,0.75,0]); iğne kraniomedialden; uç ve LA rektus abdominis ile transversus abdominis arasında; LA damar, kemik ve kas dışında (t23 OK).
 - Kaynaklar: Hebbard 2008, Hebbard 2010 (teknik), Huang 2020 (kare).
 - Yeni kural: bir bloğun cerrahi kart maddesi kendi `src` listesini taşıyabilir; varsa kartın PROSPECT kaynakları o maddede gösterilmez. Kısaltmalı blok adları (OSTAP) genel adın (TAP) eşleşmesine düşmez.
+- OSTAP iğnesi (Sln, 27 Ara 2026: "Ostap iğnesini 2cm ilerlet çok geride kalmış"): karede iğne karedeki gerçek iğnenin ucuna kadar ilerletildi (uç [82,302], ~211 px ≈ 1,4 cm; tam 2 cm kare kenarını aşar), LA {305,336,222,62,-6}. 3B'de uç değişmedi: iğne 3B'de dik iner ve rektus–transversus planı ~4 mm ince, ilerletmek periton ve karaciğere girer.
