@@ -2263,15 +2263,36 @@ function bindUI() {
   function endDrag(e) {
     if (e && e.pointerId != null) delete PT[e.pointerId];
     if (two) { if (Object.keys(PT).length < 2) { two = null; drag = null; } return; }
-    /* kısa dokunuş: diseksiyon açıksa yapı seçilir, prob yerinde kalır */
+    /* kısa dokunuş: diseksiyon açıksa yapı seçilir, prob yerinde kalır.
+       Boş yere tek dokunuş yazıları gizler/gösterir (kural 19); yazılar gizliyken herhangi bir yere tek dokunuş yazıları geri getirir.
+       Boş yere çift dokunuş: bütün yazılar ve ada dokunularak kaldırılan bütün yapılar birden geri gelir (Sln 27 Ara 2026: "Boş yere çift tıklayınca olsun", kural 21). */
     if (drag && e && e.type === 'pointerup' && performance.now() - drag.t0 < 350 && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 7) {
-      ndc(e); if (dsPick(ray)) { S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); drag = null; c3.style.cursor = 'default'; return; }
-      /* boş yere kısa dokunuş: 3B'deki bütün yazılar gizlenir ya da geri gelir; yazısız anatomi (Sln 27 Ara 2026, kural 19) */
-      if ((S.ds && S.ds.on) || drag.mode === 'o') { S.l3off = !S.l3off; var hp = R.querySelector('.svp-help'); if (hp) hp.hidden = !!S.l3off; S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); drag = null; c3.style.cursor = 'default'; l3toast(); S.dirty = true; return; }
+      var now = performance.now(), lt = S.lastTap, tapOK = (S.ds && S.ds.on) || drag.mode === 'o', wasP = drag.mode === 'p';
+      S.pose.x = drag.pose.x; S.pose.y = drag.pose.y; changed(); drag = null; c3.style.cursor = 'default';
+      if (tapOK && lt && now - lt.t < 330 && Math.hypot(e.clientX - lt.x, e.clientY - lt.y) < 40) {
+        S.lastTap = null; clearTimeout(S.tapT); if (lt.undo) lt.undo();
+        S.l3off = false; var hp0 = R.querySelector('.svp-help'); if (hp0) hp0.hidden = false;
+        if (S.ds) { S.ds.hid = {}; S.ds.iso = false; dsApply(); }
+        l3toast(w('Bütün yazılar ve kaldırılan yapılar geri geldi.', 'All labels and removed structures are back.')); S.dirty = true; return;
+      }
+      ndc(e);
+      if (tapOK && S.l3off) { /* yazılar gizliyken: dokunuş yazıları geri getirir, yapı seçmez */
+        S.l3off = false; var hp1 = R.querySelector('.svp-help'); if (hp1) hp1.hidden = false; l3toast(); S.dirty = true;
+        S.lastTap = { t: now, x: e.clientX, y: e.clientY }; return;
+      }
+      var prevSel = S.ds && S.ds.sel;
+      if (dsPick(ray)) { S.lastTap = { t: now, x: e.clientX, y: e.clientY, undo: function () { dsSelect(prevSel || null); } }; return; }
+      if (tapOK) { /* tek dokunuşu çift dokunuştan ayırmak için kısa bekleme */
+        S.lastTap = { t: now, x: e.clientX, y: e.clientY }; clearTimeout(S.tapT);
+        S.tapT = setTimeout(function () { S.l3off = !S.l3off; var hp = R.querySelector('.svp-help'); if (hp) hp.hidden = !!S.l3off; l3toast(); S.dirty = true; }, 300);
+        return;
+      }
+      if (wasP) trySnap(); return;
     }
     if (drag && drag.mode === 'p') trySnap(); drag = null; c3.style.cursor = 'default';
   }
   c3.addEventListener('pointerup', endDrag); c3.addEventListener('pointercancel', endDrag);
+  c3.addEventListener('dblclick', function (ev) { ev.preventDefault(); });
   /* yön tuşları: basılı tutunca tekrar eder */
   var rep = null;
   /* yön tuşları anatomik: derinin üstünde en çok görünen iki eksen (kranial–kaudal, medial–lateral ya da ön–arka) */
@@ -2453,7 +2474,7 @@ var CSS =
   '.svp-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:9px;background:#3b2f12;color:#F2C94C}' +
   '.svp-m{flex:1;min-height:0;display:flex;gap:8px;padding:8px}' +
   '.svp-3d{flex:1.15;position:relative;min-width:0;border-radius:10px;overflow:hidden;background:#0a1215}' +
-  '.svp-3d canvas{width:100%;height:100%;display:block;touch-action:none}' +
+  '.svp-3d{touch-action:manipulation}.svp-3d canvas{width:100%;height:100%;display:block;touch-action:none}.svp-3l span{touch-action:manipulation}' +
   '.svp-load{position:absolute;inset:0;display:grid;place-items:center;color:#9AADB4}' +
   '.svp-z{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.svp-z button{width:44px;height:44px;border-radius:22px;border:1px solid #2c444c;background:rgba(21,36,43,.9);color:#E5EEF0;font-size:22px;cursor:pointer}' +
   '.svp-help{position:absolute;left:10px;bottom:8px;right:10px;font-size:13px;color:#9AADB4;pointer-events:none}' +
