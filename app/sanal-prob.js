@@ -7,7 +7,7 @@
    Kaynak: NYSORA, Ultrasound-guided femoral nerve block; Ogami 2017 Clin Anat 30:413 (10.1002/ca.22852);
    Marhofer 1997 Anesth Analg 85:854 (10.1097/00000539-199710000-00026). */
 import * as THREE from './vendor/three.module.min.js';
-import { HEDEF, FL, BLK_FL } from './sanal-fasya.js';
+import { HEDEF, FL, BLK_FL, HEDEF_FL } from './sanal-fasya.js';
 
 var EN = window.BN_LANG === 'en';
 function w(tr, en) { return EN ? en : tr; }
@@ -24,7 +24,7 @@ var GEN_EV = [
   [7800, 11000, ['3. LA hedefi geniş çevreler; damar lümenine girmez.', '3. LA surrounds the target widely; it does not enter a vessel lumen.']]
 ];
 /* sürüm etiketi: telefonda eski dosyanın önbellekten gelip gelmediği başlıktan görülür */
-var SVP_SURUM = '27.12 fasya';
+var SVP_SURUM = '27.12 fasya çizimi';
 var BLOK = {
   fnb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
@@ -1071,7 +1071,9 @@ export function open(key, host, o) {
     .then(function (a) { S.ctx = a[1].filter(Boolean); S.ek = a[3]; build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
 }
 /* atlas birleştirme paketleri (tools/atlas-ek.mjs): atlasta olup gerçekçi modelde olmayan yapılar + bilgi kartları */
-var EKP = { ing: 1, acb: 1, pel: 1, kar: 1, ust: 1, omz: 1, isb: 1, diz: 1, aya: 1, glt: 1 };
+var EKP = { ing: 1, acb: 1, pel: 1, kar: 1, ust: 1, omz: 1, isb: 1, diz: 1, aya: 1, glt: 1, tap: 1, kos: 1, esp: 1, pvb: 1, lom: 1 };
+/* aynı bölgeyi gösteren paket çiftleri: çevre paketin fasya yaprakları ana paketinkinin üstüne ikinci kez çizilmez */
+var FL_DUP = { esp: 'pvb', pvb: 'esp' };
 function loadEk(name) { return EKP[name] ? loadPkg(name + '-ek').catch(function () { return null; }) : Promise.resolve(null); }
 function loadPkg(name) {
   var J = 'anat/' + name;
@@ -1178,7 +1180,7 @@ function prep(J, buf, B) {
   var ABD = B.abdOn ? abdP(B, function (q) { return mm(q, J.c); }) : null;
   /* çevre paketleri ana paketin yerel çerçevesine kaydırılır; aynı kimlikli yapı iki kez eklenmez */
   /* ek parçalar (atlas birleştirme) ayıklanmadan eklenir: araç onları başka paketlerde olan kısımlardan zaten kırptı */
-  var EK = (S && S.ek || []).filter(Boolean).map(function (e, j) { return { J: e[0], buf: e[1], ctx: j > 0, ek: true }; });
+  var EKN = [B.pkg].concat(B.ctx || []), EK = (S && S.ek || []).map(function (e, j) { return e ? [e, EKN[j]] : null; }).filter(Boolean).map(function (e, j) { return { J: e[0][0], buf: e[0][1], ctx: j > 0, ek: true, name: e[1] }; });
   S.nm = {}; S.info = {}; S.cat = {};
   var TAM = {}, tamOn = TAM_BLK[B.key || (S && S.key)];
   if (tamOn) EK.forEach(function (P) { ((P.J.x && P.J.x.tam) || []).forEach(function (id) { TAM[id] = 1; }); });
@@ -1195,6 +1197,7 @@ function prep(J, buf, B) {
       if (p.n && !S.nm[p.id]) S.nm[p.id] = p.n;
       var sh3 = B.show3 && hideHas(p.id) && SHOW3[p.g];
       if (p.g === 'blk' || (hideHas(p.id) && !B.skinAll && !sh3) || (dup && !P.ctx)) return; if (!P.ek) seen[cid] = 1;
+      if (P.ek && P.ctx && p.ds3 && FL_DUP[B.pkg] === P.name) return;
       var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
       for (var k = 0; k < p.vc; k++) {
         v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
@@ -1215,7 +1218,7 @@ function prep(J, buf, B) {
       }
       var pos = new Float32Array(n * 3);
       for (k = 0; k < n; k++) { v.set(loc[k * 3], loc[k * 3 + 1], loc[k * 3 + 2]); pos[k * 3] = v.dot(F.x); pos[k * 3 + 1] = v.dot(F.y); pos[k * 3 + 2] = v.dot(F.z); }
-      (hideHas(p.id) && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ns: sh3 || NS3 || p.ns3 || p.id === 'sra' ? 1 : 0, h3: p.h3 || (!P.ek && TAM[p.id]) ? 1 : 0 }); /* serratus önceden skalenle karışıp kırpılıyordu: şimdi 3B'de bütün, kesite girmez */
+      (hideHas(p.id) && !sh3 ? extra : parts).push({ id: p.id, kind: p.g === 'ves' ? (VEN[p.id] || p.vk === 'v' ? 'ven' : 'art') : p.g, pos: pos, idx: idx, n: n, ctx: P.ctx, ek: !!P.ek, ds3: p.ds3 ? 1 : 0, ns: sh3 || NS3 || p.ns3 || p.ds3 || p.id === 'sra' ? 1 : 0, h3: p.h3 || (!P.ek && TAM[p.id]) ? 1 : 0 }); /* serratus önceden skalenle karışıp kırpılıyordu: şimdi 3B'de bütün, kesite girmez */
     });
   });
   var NV = B.nerves ? B.nerves.map(function (n) { return [n[0], n[1] / 1000, n[2].map(function (q) { return mm(q, J.c); })]; })
@@ -1226,6 +1229,7 @@ function prep(J, buf, B) {
   });
   var VT = [];
   EK.forEach(function (P) {
+    if (P.J.x && P.J.x.tam && !tamOn) return; /* tam kas eki (ve fasya bantları) yalnız kendi bloklarında */
     var o = mm(P.J.c, J.c), have = NV.map(function (n) { return n[0]; }), x = P.J.x || {};
     /* ek paketlerin aynı adlı sinirleri komşu bölgelerdeki parçalarıdır; hepsi eklenir (aynı kimlikle birlikte açılıp kapanır) */
     (x.nerves || []).forEach(function (n) { if (have.indexOf(n[0]) < 0 || NV.some(function (q) { return q[0] === n[0] && q[3]; })) NV.push([n[0], n[1], n[3].map(function (q) { return new THREE.Vector3().fromArray(q).add(o); }), 1]); if (!S.nm['n:' + n[0]]) S.nm['n:' + n[0]] = n[2]; });
@@ -1236,6 +1240,7 @@ function prep(J, buf, B) {
   VT.forEach(function (n) {
     if (n[2].length < 2) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
+    if (n[3] === 'bd') { parts.push({ id: n[0], kind: 'fas', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true, ns: 1, ds3: 1 }); return; } /* ligaman ve çizgi bandı: yalnız 3B diseksiyonda */
     parts.push({ id: 'd:' + n[0], kind: n[3] === 'v' ? 'ven' : n[3] === 'b' ? 'fas' : 'art', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true });
   });
   if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : abdXf(B, 'n:' + n[0], q, ABD, q.x * 1000 + J.c[0]); }).filter(Boolean); });
@@ -1364,7 +1369,7 @@ function build(J, buf, img) {
     var mat = p.kind === 'nv' ? new THREE.MeshStandardMaterial({ color: COL.nv, roughness: 0.4, emissive: 0x3a2a00, clippingPlanes: clips, clipIntersection: true })
       : p.kind === 'fas' ? new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.5, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true })
       : new THREE.MeshStandardMaterial({ color: COL[p.kind] || COL.dm, roughness: 0.55, side: THREE.DoubleSide, clippingPlanes: clips, clipIntersection: true, transparent: p.kind === 'sm', opacity: p.kind === 'sm' ? 0.55 : 1 });
-    var me = new THREE.Mesh(g, mat); me.visible = !p.h3; me.userData.part = p; p.mesh = me; p.e0 = mat.emissive.getHex(); p.o0 = mat.opacity; M.add(me);
+    var me = new THREE.Mesh(g, mat); me.visible = !p.h3 && !p.ds3; me.userData.part = p; p.mesh = me; p.e0 = mat.emissive.getHex(); p.o0 = mat.opacity; M.add(me);
   });
 
   buildSkin(M, clips);
@@ -1977,6 +1982,7 @@ var BFAS = {
   rifpb: ['Rektointerkostal plan (rektus–kosta kıkırdağı arası)', 'Recto-intercostal plane (between rectus and the costal cartilage)', 'Ön rektus kılıfı → rektus abdominis → 6.–7. kosta kıkırdağı ve interkostal kaslar.', 'Anterior rectus sheath → rectus abdominis → 6th–7th costal cartilage and intercostal muscles.'],
   tap: ['Transversus abdominis düzlemi (İO–TA arası)', 'Transversus abdominis plane (between IO and TA)', 'Skarpa fasyası → dış oblik fasyası → İO–TA arası fasyal düzlem → transversalis fasya.', 'Scarpa fascia → external oblique fascia → fascial plane between IO and TA → transversalis fascia.'],
   ii: ['İç oblik–transversus abdominis arası', 'Between internal oblique and transversus abdominis', 'Dış oblik aponörozu → iç oblik → İO–TA arası plan → transversalis fasya.', 'External oblique aponeurosis → internal oblique → plane between IO and TA → transversalis fascia.'],
+  ostap: ['Rektus abdominis ile transversus abdominis arası (subkostal TAP)', 'Between rectus abdominis and transversus abdominis (subcostal TAP)', 'Eksternal oblik ve anterior rektus kılıfı → rektus abdominis → posterior rektus kılıfı ile TA arası → transversalis fasya.', 'External oblique and anterior rectus sheath → rectus abdominis → between the posterior rectus sheath and TA → transversalis fascia.'],
   rsb: ['Arka rektus kılıfı', 'Posterior rectus sheath', 'Ön rektus kılıfı → rektus abdominis → arka rektus kılıfı → transversalis fasya.', 'Anterior rectus sheath → rectus abdominis → posterior rectus sheath → transversalis fascia.'],
   tfpb: ['Transversalis fasya', 'Transversalis fascia', 'Karın kasları → transversus abdominis → transversalis fasya → preperitoneal yağ.', 'Abdominal muscles → transversus abdominis → transversalis fascia → preperitoneal fat.'],
   ql1: ['Transversalis fasya (QL lateral kenarı)', 'Transversalis fascia (lateral border of QL)', 'Karın kasları → TA aponörozu → transversalis fasya.', 'Abdominal muscles → TA aponeurosis → transversalis fascia.'],
@@ -2013,8 +2019,12 @@ function dsInit() {
   if (S.fascia) { var fn = FASN[S.B.pkg] || ['Derin fasya', 'Deep fascia']; D.ids.push({ id: 'fas:derin', cat: 'bag', n: fn }); S.nm['fas:derin'] = fn;
     if (!S.info['fas:derin']) S.info['fas:derin'] = { tan: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya).', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm).'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen direnç kaybı çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the loss of resistance on crossing a fascia guides many blocks.'] }; }
   /* karın duvarı ve dorsal bloklarda fasya ve ligamanlar (Sln 27 Ara 2026; kural 16): 3B'de parçası varsa onun kartına, yoksa listede metin satırı */
+  var flI = function (F) { return { tan: F.tan, uz: F.uz, fn: F.fn, blk: F.bl, kay: F.kay }; };
+  D.ids.forEach(function (o) { var m = /^fl:([a-z]+)$/.exec(o.id); if (m && FL[m[1]]) { S.info[o.id] = flI(FL[m[1]]); S.nm[o.id] = o.n = FL[m[1]].n; o.cat = S.cat[o.id] = 'bag'; } }); /* 3B'de çizilmiş fasya ve ligamanlar (kural 18) */
   (BLK_FL[S.key] || []).forEach(function (k) {
-    var F = FL[k], I = { tan: F.tan, uz: F.uz, fn: F.fn, blk: F.bl, kay: F.kay }, has = F.p && S.parts.some(function (p) { return p.id === F.p && p.mesh; });
+    var F = FL[k], I = flI(F), has = (F.p && S.parts.some(function (p) { return p.id === F.p && p.mesh; })) || S.parts.some(function (p) { return p.id === 'fl:' + k && p.mesh; });
+    if (has && !F.p) return; /* çizili yaprak listede zaten var */
+    if (has && !S.parts.some(function (p) { return p.id === F.p && p.mesh; })) return;
     if (has) { S.info[F.p] = Object.assign({}, S.info[F.p] || {}, I); S.nm[F.p] = F.n; var o0 = D.ids.find(function (o) { return o.id === F.p; }); if (o0) { o0.n = F.n; o0.cat = 'bag'; S.cat[F.p] = 'bag'; } return; }
     var id = 'fl:' + k; S.info[id] = I; S.nm[id] = F.n; S.cat[id] = 'bag'; D.ids.push({ id: id, cat: 'bag', n: F.n, txt: 1 });
   });
@@ -2027,7 +2037,7 @@ function dsApply() {
   var D = S.ds; if (!D) return;
   S.parts.forEach(function (p) {
     if (!p.mesh) return; var m = p.mesh.material, sel = D.sel === p.id;
-    p.mesh.visible = !p.h3 && (D.iso ? sel : (D.cat[p.cat] !== false && !D.hid[p.id]));
+    p.mesh.visible = !p.h3 && (!p.ds3 || D.on) && (D.iso ? sel : (D.cat[p.cat] !== false && !D.hid[p.id]));
     m.emissive.setHex(sel ? 0x6a4a10 : p.e0); m.opacity = sel ? 1 : p.o0; m.transparent = !sel && p.o0 < 1; m.needsUpdate = true;
   });
   if (S.skin) S.skin.visible = !D.iso && D.cat.skin !== false;
@@ -2131,6 +2141,8 @@ function dsPlane() {
   var base = F[0].split(' (')[0].toLocaleLowerCase('tr'), baseE = F[1].split(' (')[0].toLowerCase(), same = S.ds.ids.find(function (o) { return o.cat === 'bag' && o.id !== 'fas:derin' && !o.txt && (term(String(o.n[0])).toLocaleLowerCase('tr').indexOf(term(base)) === 0 || String(o.n[0]).toLocaleLowerCase('tr').indexOf(base) === 0 || String(o.n[1]).toLowerCase().indexOf(baseE) === 0); });
   var HD = HEDEF[S.key] ? [HEDEF[S.key][0], HEDEF[S.key][1]] : null;
   if (HD) S.ds.ids.forEach(function (o) { if (o.txt && term(String(o.n[0])).toLocaleLowerCase('tr').indexOf(term(base)) === 0) S.info[o.id].hed = HD; });
+  var tk = HEDEF_FL[S.key], tF = tk && FL[tk], tid = tF && [tF.p, 'fl:' + tk].filter(function (q) { return q && S.parts.some(function (p) { return p.id === q && p.mesh; }); })[0];
+  if (tid) same = { id: tid };
   if (same) { var I = S.info[same.id] = S.info[same.id] || {}; I.lay = [F[2], F[3]]; if (HD) I.hed = HD; return; }
   var sf = S.f, ss = S.sec, sl = S.la3d;
   try { S.f = frame(B.uzman); S.sec = section(S.f); prepNeedle3d(); } catch (e) { S.la3d = null; }

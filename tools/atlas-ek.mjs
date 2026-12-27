@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FL as FLT } from '../app/sanal-fasya.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ANAT = path.join(ROOT, 'app/anat');
 const [, , STL, ...PKGS] = process.argv;
@@ -225,6 +226,82 @@ function oldPart(name, id, J) {
 }
 const LT = ids => ids.map(id => [id].concat(LEGT[id]));
 const SHDREG = [['scap', 'FMA13395'], ['hum', 'FMA23130'], ['r1', 'FMA7857']];
+/* her paketin fasya yaprakları (sheets) ve bantları (bands); W bütün kaslar, M ana paket + ek; ext(fma) BP3D kemiğini paket çerçevesine getirir */
+const FLDEF = {
+  kar({ M, W, ext }) {
+    const g = id => W[id] || M[id], ver = ['l2', 'l3', 'l4'].map(k => M[k]), xm = vcen(merge(ver))[0], s = Math.sign(vcen(g('ql'))[0] - xm) || -1;
+    const L3 = vcen(M.l3), L4 = vcen(M.l4), yc = L3[1] - 90, inn = (x, y) => nrm([xm - x, yc - y, 0]), out = (x, y) => nrm([x - xm, y - yc, 0]);
+    const ES = [g('ilc'), g('lng'), g('mf')], ra = g('ra'), [raLo, raHi] = zr(ra), zU = (L3[2] + L4[2]) / 2, zA = zU - (zU - raLo) * 2 / 3;
+    const L1 = ext('FMA13072'), L5 = ext('FMA13076'), hip = M.hip, [, hipHi] = zr(hip), r12 = M.r12, [r12Lo] = zr(r12);
+    const asis = vmax(vpts(hip, q => q[2] > hipHi - 80), q => -q[1]), pt = vmax(vpts(hip, q => s * (q[0] - xm) > 12 && s * (q[0] - xm) < 38), q => -q[1] * 0.4 + q[2]);
+    const ing = []; for (let k = 0; k <= 8; k++) { const t = k / 8; ing.push([asis[0] + (pt[0] - asis[0]) * t, asis[1] + (pt[1] - asis[1]) * t - 3 * Math.sin(Math.PI * t), asis[2] + (pt[2] - asis[2]) * t - 6 * Math.sin(Math.PI * t)]); }
+    const tip5 = tpTip(L5, xm, s), crest = vmax(vpts(hip, q => q[2] > hipHi - 45), q => -Math.hypot(q[0] - tip5[0], q[1] - tip5[1], q[2] - tip5[2])), tip1 = tpTip(L1, xm, s);
+    const rib = vmax(vpts(r12, q => Math.hypot(q[0] - tip1[0], q[1] - tip1[1], q[2] - tip1[2]) > 22), q => -Math.hypot(q[0] - tip1[0], q[1] - tip1[1], q[2] - tip1[2]));
+    const nearLng = nearF(g('lng'), 14), pc = {}; [...Array(60)].forEach((_, j) => { const z = raHi - j * 10; const P = vpts(g('pso'), q => Math.abs(q[2] - z) < 5); if (P.length) pc[Math.round(z / 10)] = [P.reduce((a, q) => a + q[0], 0) / P.length, P.reduce((a, q) => a + q[1], 0) / P.length]; });
+    const psC = (x, y, z) => { const c = pc[Math.round(z / 10)] || vcen(g('pso')); return nrm([x - c[0], y - c[1], 0]); };
+    const arc = vpts(ra, q => Math.abs(q[2] - zA) < 4).filter(q => q[1] > vcen(ra)[1] - 4).sort((a, b) => a[0] - b[0]);
+    const arcL = arc.length ? [0, 0.25, 0.5, 0.75, 1].map(t => arc[Math.round(t * (arc.length - 1))]) : [];
+    return {
+      sheets: [['tlfp', sheetF(ES, () => [0, 1, 0], 1.5, 0.35)], ['tlfm', sheetF([g('ql')], () => [0, 1, 0], 1.2, 0.35)], ['tlfa', sheetF([g('ql')], () => [0, -1, 0], 1.2, 0.35)],
+        ['trf', sheetF([g('ta')], inn, 1.2, 0.3)], ['tapl', sheetF([g('ta')], out, 0.8, 0.3)], ['rka', sheetF([ra], () => [0, -1, 0], 1.2, 0.4)],
+        ['scar', sheetF([g('eo')], out, 7, 0.4, (x, y, z) => z < zU && y < L3[1] - 50)], ['psf', sheetF([g('pso')], psC, 1, 0.15)],
+        ['tlif', sheetF([g('mf')], () => nrm([s, 0.3, 0]), 1, 0.2, nearLng)]],
+      bands: [['rafe', 2, edgeLine(g('ilc'), xm, s, r12Lo, hipHi, 8)], ['lsem', 1.4, edgeLine(ra, xm, s, raHi - 5, raLo + 5, 10)], ['lark', 1.4, arcL], ['ing', 2.2, ing],
+        ['ilio', 2.6, [tip5, tip5.map((v, q) => (v + crest[q]) / 2), crest]], ['lumk', 2.2, [tip1, tip1.map((v, q) => (v + rib[q]) / 2), rib]],
+        ['ssl', 2.4, [L1, M.l2, M.l3, M.l4, L5].map(m => spTip(m, xm)).filter(Boolean)]]
+    };
+  },
+  tap({ M }) {
+    const ver = ['l1', 'l2', 'l3'].map(k => M[k]), C = vcen(merge(ver)), xm = C[0], yc = C[1] - 90, inn = (x, y) => nrm([xm - x, yc - y, 0]), out = (x, y) => nrm([x - xm, y - yc, 0]);
+    return { sheets: [['trf', sheetF([M.ta], inn, 1.2, 0.3)], ['tapl', sheetF([M.ta], out, 0.8, 0.3)], ['scar', sheetF([M.eo], out, 7, 0.4, (x, y, z) => y < C[1] - 50)]], bands: [] };
+  },
+  kos({ M }) {
+    const R = ['r5', 'r6', 'r7', 'r8', 'r9', 'r10'].map(k => M[k]), C = vcen(merge(R)), xm = vcen(M.stn)[0], s = Math.sign(C[0] - xm) || -1;
+    const inn = (x, y, z) => nrm([C[0] - x, C[1] - y, 0]), out = (x, y, z) => nrm([x - C[0], y - C[1], 0]), ra = merge([M.ra, M.rau].filter(Boolean)), [lo, hi] = zr(M.ra);
+    return {
+      sheets: [['rka', sheetF([M.ra, M.rau], () => [0, -1, 0], 1.2, 0.4)], ['rkp', sheetF([M.ra], () => [0, 1, 0], 1.2, 0.4)], ['trf', sheetF([M.ta], inn, 1.2, 0.3)],
+        ['kpc', sheetF(['c5', 'c6', 'c7', 'c8', 'c9', 'c10'].map(k => M[k]), () => [0, 0, 1], 0.8, -2)], ['eic', sheetF([M.ei], out, 1.2, 0.3)]],
+      bands: [['lsem', 1.4, edgeLine(ra, xm, s, hi - 5, lo + 5, 10)]]
+    };
+  },
+  esp(a) { return FLDEF.pvb(a); },
+  pvb({ M, ext, add }) {
+    const V = ['t4', 't5', 't6', 't7'].map(k => M[k]), R = ['r4', 'r5', 'r6', 'r7'].map(k => M[k]), xm = vcen(merge(V))[0], Cr = vcen(merge(R)), s = Math.sign(Cr[0] - xm) || -1;
+    const tips = V.map(m => tpTip(m, xm, s)), ES = [M.ilc, M.lng, M.spn], outR = (x, y, z) => nrm([x - Cr[0], y - Cr[1], 0]);
+    const sctl = [], itl = [];
+    for (let n = 1; n < 4; n++) { /* kosta n+4 boynu → üstteki vertebra (t n+3) transvers çıkıntısı */
+      const t = tips[n], tu = tips[n - 1], rn = R[n];
+      const p1 = vmax(vpts(rn, q => s * (q[0] - xm) < s * (t[0] - xm) - 3 && Math.hypot(q[0] - t[0], q[1] - t[1], q[2] - t[2]) < 30), q => q[2]);
+      const p2 = vmax(vpts(V[n - 1], q => s * (q[0] - xm) > s * (tu[0] - xm) - 14), q => -q[2]);
+      if (p1 && p2) sctl.push(merge([strip([p1, p2], [p1.map((v, q) => v + (q === 0 ? -s * 6 : 0)), p2.map((v, q) => v + (q === 0 ? -s * 6 : 0))])]));
+      itl.push([tu, t]);
+    }
+    const ii = [], ei = [];
+    for (let n = 0; n < 3; n++) {
+      const d0 = s * (tips[n][0] - xm);
+      const a = ribGap(R[n], R[n + 1], xm, s, d0 - 4, d0 + 45, q => -q[1], q => [q[0], q[1] - 2, q[2]]); if (a) ii.push(a);
+      const b = ribGap(R[n], R[n + 1], xm, s, d0 + 25, d0 + 120, q => Math.hypot(q[0] - Cr[0], q[1] - Cr[1]), q => { const o = nrm([q[0] - Cr[0], q[1] - Cr[1], 0]); return [q[0] + o[0] * 2, q[1] + o[1] * 2, q[2]]; }); if (b) ei.push(b);
+    }
+    const sps = add && add.sps;
+    const sheets = [['tlfp', sheetF(ES, () => [0, 1, 0], 1.5, 0.35)], ['esf', sheetF(ES, () => [0, -1, 0], 1.2, 0.35)], ['rhf', sheetF([M.rhm], () => [0, -1, 0], 1.2, 0.35)],
+      ['sctl', merge(sctl)], ['iicm', merge(ii)], ['eic', merge(ei)]];
+    if (M.pleura) sheets.push(['etf', sheetF([M.pleura], outR, 1, -2)]);
+    if (sps) sheets.push(['spsf', sheetF([sps], () => [0, -1, 0], 1.2, 0.3)]);
+    return { sheets, bands: itl.map((p, j) => ['itl' + (j ? j : ''), 1.4, [p[0], p[0].map((v, q) => (v + p[1][q]) / 2), p[1]]]) };
+  },
+  lom({ M }) {
+    const V = ['l2', 'l3', 'l4', 'l5'].map(k => M[k]), xm = vcen(merge(V))[0], sac = M.sac, [, sHi] = zr(sac);
+    const ssl = V.map(m => spTip(m, xm)).concat([vmax(vpts(sac, q => Math.abs(q[0] - xm) < 10 && q[2] > sHi - 45), q => q[1])]).filter(Boolean);
+    const isl = [];
+    for (let n = 0; n < 3; n++) {
+      const a = V[n], b = V[n + 1], ya = vcen(a)[1] + 22, tA = spTip(a, xm), tB = spTip(b, xm), y1 = Math.min(tA[1], tB[1]) - 2, A = [], B = [];
+      for (let y = ya; y <= y1; y += 3) { const pa = vpts(a, q => Math.abs(q[0] - xm) < 5 && Math.abs(q[1] - y) < 1.5), pb = vpts(b, q => Math.abs(q[0] - xm) < 5 && Math.abs(q[1] - y) < 1.5); if (!pa.length || !pb.length) continue; const za = Math.min(...pa.map(q => q[2])), zb = Math.max(...pb.map(q => q[2])); if (za - zb < 2) continue; A.push([xm, y, za]); B.push([xm, y, zb]); }
+      if (A.length > 1) isl.push(strip(A, B));
+    }
+    return { sheets: [['isl', merge(isl)]], bands: [['ssl', 2.4, ssl]] };
+  }
+};
+
 const REG = {
   diz: { reg: [['fem', 'FMA24474'], ['tib', 'FMA24477'], ['fib', 'FMA24480']], add: LT(['rf', 'vl', 'vi', 'vm', 'srt', 'gr', 'al', 'am', 'st', 'smb', 'bfl', 'bfs', 'gm', 'gl', 'sol', 'pln', 'plt', 'ta', 'edl', 'ehl', 'flo', 'fbr', 'tp', 'fdl', 'fhl']), tam: 1, ns3: 1, info: {} },
   aya: { reg: [['tib', 'FMA24477'], ['fib', 'FMA24480'], ['tal', 'FMA24482'], ['cal', 'FMA24497']], add: LT(['gm', 'gl', 'sol', 'pln', 'ta', 'edl', 'ehl', 'flo', 'fbr', 'tp', 'fdl', 'fhl']), tam: 1, ns3: 1, info: {} },
@@ -248,6 +325,12 @@ const REG = {
     },
     info: { fem: 'LEG.fem', srt: 'LEG.sar', vm: 'LEG.vm', vi: 'LEG.vi', vl: 'LEG.vl', rf: 'LEG.rf', al: 'LEG.al', am: 'LEG.am', gr: 'LEG.gr', fa: 'LEG.fa', fv: 'LEG.fv', gsv: 'LEG.gsv', 'n:sn': 'LEG.saph', 'n:nvm': 'LEG.nvm', 'n:ifc': 'LEG.ifcn' } },
   pel: { reg: [], add: [], info: {} },
+  tap: { reg: [], add: [], info: {} },
+  kos: { reg: [], add: [], info: {} },
+  esp: { reg: [], add: [], info: {} },
+  lom: { reg: [], add: [], info: {} },
+  pvb: { reg: [['t4', 'FMA9248'], ['t5', 'FMA9922'], ['t6', 'FMA9945'], ['t7', 'FMA9968'], ['r4', 'FMA7957'], ['r5', 'FMA8066'], ['r6', 'FMA8175'], ['r7', 'FMA8229']], add: [], info: {},
+    flAdd: [['sps', 'FMA13403', 'dm', 700, ['Serratus posterior superior', 'Serratus posterior superior'], 'GOV.esm']] },
   kar: { reg: [['hip', 'FMA16586'], ['l2', 'FMA13073'], ['l3', 'FMA13074'], ['l4', 'FMA13075'], ['r11', 'FMA8531'], ['r12', 'FMA8533']], add: LT(['eo', 'io', 'ta', 'ra', 'pyr', 'ql', 'lat', 'pso', 'ili', 'ilc', 'lng', 'mf', 'spi']), tam: 1, ns3: 1, info: { eo: 'GOV.eo', io: 'GOV.io', ta: 'GOV.ta', ra: 'GOV.ra', ql: 'GOV.ql', lat: 'GOV.ld', lng: 'GOV.esm', ilc: 'GOV.esm', pso: 'HIP.ip', ili: 'HIP.ip' } },
   ing: {
     reg: [['hip', 'FMA16586'], ['fem', 'FMA24474']], tam: 1, ktgt: { abv: 900, al: 900, oe: 700, gmin: 800, gmed: 900, vl: 900 }, /* grup 1 tam kas (Sln 27 Ara): ana pakette olan kaslar yalnız 3B, ek kaslar bütün */
@@ -272,6 +355,50 @@ const REG = {
   }
 };
 
+/* ---------- fasya yaprakları ve ligaman bantları (Sln 27 Ara 2026: "Fasyaları karın ve dorsal grup bloklarında hepsini ayrı ayrı çiz"; kural 18) ----------
+   mm çerçevesi: x sağ tarafta negatif (lateral), y negatif ön, z kraniyal. Yapraklar kas yüzeyinden ofsetle, bantlar kemik noktaları arasından üretilir. */
+const vcen = m => { let s = [0, 0, 0], n = m.v.length / 3; for (let k = 0; k < m.v.length; k += 3) { s[0] += m.v[k]; s[1] += m.v[k + 1]; s[2] += m.v[k + 2]; } return s.map(q => q / n); };
+const vpts = (m, f) => { const r = []; for (let k = 0; k < m.v.length; k += 3) { const p = [m.v[k], m.v[k + 1], m.v[k + 2]]; if (!f || f(p)) r.push(p); } return r; };
+const vmax = (pts, f) => { let b = null, bv = -1e18; for (const p of pts) { const v = f(p); if (v > bv) { bv = v; b = p; } } return b; };
+const zr = m => { let lo = 1e9, hi = -1e9; for (let k = 2; k < m.v.length; k += 3) { lo = Math.min(lo, m.v[k]); hi = Math.max(hi, m.v[k]); } return [lo, hi]; };
+const nrm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+function sheetF(ms, dirFn, off = 1.2, minDot = 0.3, keep) {
+  const v = [], i = [];
+  for (const m of ms.filter(Boolean)) {
+    const n = new Float32Array(m.v.length);
+    for (let t = 0; t < m.i.length; t += 3) { const a = m.i[t] * 3, b = m.i[t + 1] * 3, c = m.i[t + 2] * 3; const u = [0, 1, 2].map(q => m.v[b + q] - m.v[a + q]), w = [0, 1, 2].map(q => m.v[c + q] - m.v[a + q]); const N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; for (const q of [a, b, c]) for (let r = 0; r < 3; r++) n[q + r] += N[r]; }
+    const map = new Map();
+    for (let t = 0; t < m.i.length; t += 3) {
+      const a = m.i[t] * 3, b = m.i[t + 1] * 3, c = m.i[t + 2] * 3; const u = [0, 1, 2].map(q => m.v[b + q] - m.v[a + q]), w = [0, 1, 2].map(q => m.v[c + q] - m.v[a + q]); const N = nrm([u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]);
+      const C = [0, 1, 2].map(q => (m.v[a + q] + m.v[b + q] + m.v[c + q]) / 3), D = dirFn(C[0], C[1], C[2]);
+      if (N[0] * D[0] + N[1] * D[1] + N[2] * D[2] < minDot) continue;
+      if (keep && !keep(C[0], C[1], C[2])) continue;
+      for (const q of [a, b, c]) { let r = map.get(q); if (r === undefined) { const l = Math.hypot(n[q], n[q + 1], n[q + 2]) || 1; r = v.length / 3; map.set(q, r); v.push(m.v[q] + n[q] / l * off, m.v[q + 1] + n[q + 1] / l * off, m.v[q + 2] + n[q + 2] / l * off); } i.push(r); }
+    }
+  }
+  return { v, i };
+}
+/* iki nokta dizisi arasında şerit (yaprak) */
+function strip(A, B) { const v = [], i = []; const n = Math.min(A.length, B.length); for (let k = 0; k < n; k++) v.push(...A[k], ...B[k]); for (let k = 0; k < n - 1; k++) { const a = 2 * k; i.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } return { v, i }; }
+function merge(list) { const v = [], i = []; for (const m of list) { const o = v.length / 3; v.push(...m.v); for (const q of m.i) i.push(q + o); } return { v, i }; }
+/* yakınlık süzgeci (10 mm ızgara) */
+function nearF(m, d) { const H = new Map(), g = 10; for (let k = 0; k < m.v.length; k += 3) { const key = Math.floor(m.v[k] / g) + ',' + Math.floor(m.v[k + 1] / g) + ',' + Math.floor(m.v[k + 2] / g); if (!H.has(key)) H.set(key, []); H.get(key).push([m.v[k], m.v[k + 1], m.v[k + 2]]); }
+  return (x, y, z) => { const r = Math.ceil(d / g), X = Math.floor(x / g), Y = Math.floor(y / g), Z = Math.floor(z / g); for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) { const L = H.get((X + a) + ',' + (Y + b) + ',' + (Z + c)); if (L) for (const p of L) if ((p[0] - x) ** 2 + (p[1] - y) ** 2 + (p[2] - z) ** 2 < d * d) return true; } return false; }; }
+/* kenar çizgisi: her z diliminde en lateral nokta */
+function edgeLine(m, xm, s, z0, z1, step = 8, f) { const out = []; for (let z = z0; z >= z1; z -= step) { const p = vmax(vpts(m, q => Math.abs(q[2] - z) < step / 2 && (!f || f(q))), q => s * (q[0] - xm)); if (p) out.push(p); } return out; }
+const tpTip = (m, xm, s) => vmax(vpts(m), q => s * (q[0] - xm));
+const spTip = (m, xm) => vmax(vpts(m, q => Math.abs(q[0] - xm) < 12), q => q[1]);
+/* iki kosta arası şerit: lateral mesafe aralığında üst kostanın alt kenarı ile alt kostanın üst kenarı */
+function ribGap(rA, rB, xm, s, d0, d1, pick, push) {
+  const A = [], B = [];
+  for (let d = d0; d <= d1; d += 4) {
+    const a = vpts(rA, q => Math.abs(s * (q[0] - xm) - d) < 2.5), b = vpts(rB, q => Math.abs(s * (q[0] - xm) - d) < 2.5); if (!a.length || !b.length) continue;
+    const az = Math.min(...a.map(q => q[2])), bz = Math.max(...b.map(q => q[2])); if (az - bz < 4) continue;
+    const pa = vmax(a.filter(q => q[2] < az + 3), pick), pb = vmax(b.filter(q => q[2] > bz - 3), pick); A.push(push(pa)); B.push(push(pb));
+  }
+  return A.length > 1 ? strip(A, B) : null;
+}
+
 /* ---------- paketleme ----------
    Aynı yapı iki kez çizilmez: bir paketteki ek parça = 4.0 ağı ∩ paket kutusu − (o yapıyı ana paketinde taşıyan bütün
    paketlerin kutuları) − (o yapıyı ekinde taşıyan ve alfabede önce gelen paketlerin kutuları). Motor ek parçaları ayıklamadan ekler. */
@@ -287,7 +414,7 @@ for (const name of ORDER) {
   const inBox = (x, y, z) => x >= box.x[0] - PAD && x <= box.x[1] + PAD && y >= box.y[0] - PAD && y <= box.y[1] + PAD && z >= box.z[0] - PAD && z <= box.z[1] + PAD;
   const inBox0 = (x, y, z) => x >= box.x[0] && x <= box.x[1] && y >= box.y[0] && y <= box.y[1] && z >= box.z[0] && z <= box.z[1];
   /* kayıt: ana paket kemikleri ↔ 4.0 kemikleri (kutu içindeki kısım) */
-  const pairs = !R.add.length ? [] : R.reg.map(([pid, f]) => { const m = crop(readStl(f), inBox); return { src: Float32Array.from(m.v), dst: P[pid].v }; });
+  const pairs = !R.add.length && !R.flAdd ? [] : R.reg.map(([pid, f]) => { const m = crop(readStl(f), inBox); return { src: Float32Array.from(m.v), dst: P[pid].v }; });
   /* uzun kemik (femur cismi) tek başına kayabilir: R.init komşu bölgenin dönüşümüyle başlar, ölçek ve yön ondan gelir, yalnız ince ayar yapılır */
   let { T, err } = pairs.length ? (R.init ? icp(pairs, TCACHE[R.init], 30) : icp(pairs)) : { T: null, err: 0 };
   if (R.init && T) console.log('  ICP adayı', err.toFixed(2), T.t.map(v => v.toFixed(1)).join(','), T.s.toFixed(3));
@@ -296,11 +423,11 @@ for (const name of ORDER) {
   if (T) TCACHE[name] = T;
   if (T) console.log(name, 'ICP kalan hata', err.toFixed(2), 'mm, öteleme', T.t.map(x => x.toFixed(1)).join(','), 'ölçek', T.s.toFixed(3));
   const M = {}; for (const id in P) M[id] = { v: P[id].v, i: P[id].i };
-  const meshes = [], inf = {};
+  const meshes = [], inf = {}, W = {};
   for (const [id, f, g, tgt, n, ak] of R.add) {
     if (P[id] && !R.tam) { if (R.skipBase) continue; throw new Error('ana pakette zaten var: ' + id); }
     const bl = blockers(name, id);
-    const full = R.tam ? xf(readStl(f), T) : crop(xf(readStl(f), T), inBox); if (!(R.tam && P[id])) M[id] = full; /* şematik yollar ana paketteki ağdan */ /* şematik yollar için bütün ağ */
+    const full = R.tam ? xf(readStl(f), T) : crop(xf(readStl(f), T), inBox); if (!(R.tam && P[id])) M[id] = full; W[id] = full; /* şematik yollar ana paketteki ağdan */ /* şematik yollar için bütün ağ */
     let m = R.tam ? full : crop(full, (x, y, z) => inBox0(x, y, z) && !bl.some(b => inside(b, x, y, z)));
     if (!m.i.length) { console.log('  ', id, 'başka paketlerde var, atlandı'); continue; }
     m = simplify(m, tgt); const c = cap(m); m = { v: c.v, i: c.i };
@@ -315,6 +442,13 @@ for (const name of ORDER) {
   if (process.env.BB) for (const id in M) { const v = M[id].v, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < v.length; k++) { lo[k % 3] = Math.min(lo[k % 3], v[k]); hi[k % 3] = Math.max(hi[k % 3], v[k]); } console.log("BB", id, lo.map(Math.round).join(","), "→", hi.map(Math.round).join(",")); }
   const X = Object.assign({ nerves: [], ves: [], fas: [] }, R.paths ? R.paths(M) : {});
   for (const [id, n, ak, m0] of X.fas) { let m = compact(m0); m = simplify(m, 1500); meshes.push({ id, g: 'fas', n, m }); inf[id] = info(ak); console.log('  ', id.padEnd(5), 'fasya üçgen', m.i.length / 3); }
+  if (FLDEF[name] && R.fl !== 0) { /* fasya yaprakları ve bantları: yalnız 3B diseksiyonda (ns3, ds3), kesit ve LA değişmez */
+    const ext = fma => { if (!T) throw new Error('fasya: ' + name + ' için kayıt (T) yok'); return xf(readStl(fma), T); };
+    const add = {}; if (R.flAdd) for (const [k, fma, g, tgt, n, ak] of R.flAdd) { let m = simplify(ext(fma), tgt); const c = cap(m); m = { v: c.v, i: c.i }; add[k] = m; meshes.push({ id: k, g, n, m, b: 1 }); inf[k] = ak ? info(ak) : { n }; console.log('  ', k.padEnd(5), fma, 'üçgen', m.i.length / 3); }
+    const G = FLDEF[name]({ M, W, ext, add });
+    for (const [k, m0] of G.sheets) { if (!m0 || !m0.i.length) { console.log('   fl:' + k, 'BOŞ'); continue; } let m = compact(m0); m = simplify(m, 1500); meshes.push({ id: 'fl:' + k, g: 'fas', n: FLT[k].n, m, b: 1, ds3: 1 }); inf['fl:' + k] = { n: FLT[k].n }; console.log('   fl:' + k.padEnd(5), 'yaprak üçgen', m.i.length / 3); }
+    for (const [k, r, pts] of G.bands) { const key = k.replace(/\d+$/, ''); if (!pts || pts.length < 2) { console.log('   fl:' + k, 'BANT YOK'); continue; } X.ves.push(['fl:' + key, 'bd', r, FLT[key].n, null, pts]); console.log('   fl:' + k.padEnd(5), 'bant', pts.length, 'nokta'); }
+  }
   /* yolu yumuşat (uçlar sabit, iki geçiş üç noktalı ortalama) */
   const smooth = P => { let a = P.map(p => p.slice()); for (let it = 0; it < 2; it++) a = a.map((p, j) => j === 0 || j === a.length - 1 ? p : p.map((v, q) => (a[j - 1][q] + 2 * v + a[j + 1][q]) / 4)); return a; };
   X.nerves.forEach(nv => { nv[4] = smooth(nv[4]); }); X.ves.forEach(nv => { nv[5] = smooth(nv[5]); });
@@ -326,7 +460,7 @@ for (const name of ORDER) {
   if (!meshes.length) { lo = J.lo; hi = J.lo.map((v, q) => v + J.span[q]); }
   const span = hi.map((h, q) => h - lo[q]), parts = [], chunks = []; let off = 0;
   const pad = b => { const r = (4 - (b.byteLength % 4)) % 4, bb = Buffer.from(b.buffer, b.byteOffset, b.byteLength); return r ? Buffer.concat([bb, Buffer.alloc(r)]) : bb; };
-  meshes.forEach((o, j) => { const v = loc[j], n = v.length / 3, q = new Int16Array(n * 3); for (let k = 0; k < v.length; k++) q[k] = Math.round(((v[k] - lo[k % 3]) / span[k % 3]) * 65534 - 32767); const big = n > 65535, pb = pad(q), xb = pad(big ? new Uint32Array(o.m.i) : new Uint16Array(o.m.i)); parts.push({ id: o.id, g: o.g, n: o.n, vo: off, vc: n, io: off + pb.length, ic: o.m.i.length, i32: big ? 1 : 0, ek: 1, ns3: o.b ? 1 : undefined, h3: o.h3 ? 1 : undefined }); chunks.push(pb, xb); off += pb.length + xb.length; });
+  meshes.forEach((o, j) => { const v = loc[j], n = v.length / 3, q = new Int16Array(n * 3); for (let k = 0; k < v.length; k++) q[k] = Math.round(((v[k] - lo[k % 3]) / span[k % 3]) * 65534 - 32767); const big = n > 65535, pb = pad(q), xb = pad(big ? new Uint32Array(o.m.i) : new Uint16Array(o.m.i)); parts.push({ id: o.id, g: o.g, n: o.n, vo: off, vc: n, io: off + pb.length, ic: o.m.i.length, i32: big ? 1 : 0, ek: 1, ns3: o.b ? 1 : undefined, h3: o.h3 ? 1 : undefined, ds3: o.ds3 ? 1 : undefined }); chunks.push(pb, xb); off += pb.length + xb.length; });
   /* diseksiyon katmanı (tools/atlas-katman.json: belirsiz adlar Jev ile, arter/ven adı kodla) */
   const KAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/atlas-katman.json'))).yapilar, cat = {};
   const L = { muscle: null, bone_cartilage_or_disc: 'bone', ligament_fascia_or_sheath: 'bag', organ_or_membrane: 'org', artery: 'art', vein: 'ven', nerve: 'nv' };

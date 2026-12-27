@@ -218,7 +218,7 @@ export var FL = {
 
 /* her blokta listelenecek fasya ve ligamanlar (karın duvarı ve dorsal bloklar) */
 export var BLK_FL = {
-  tap: ['scar', 'tapl', 'trf', 'lsem', 'rafe'],
+  tap: ['scar', 'tapl', 'trf', 'lsem'],
   rsb: ['rka', 'rkp', 'alba', 'lark', 'lsem', 'trf'],
   ii: ['scar', 'ing', 'tapl', 'trf'],
   tfpb: ['trf', 'rafe', 'tlfm', 'tapl'],
@@ -236,7 +236,10 @@ export var BLK_FL = {
   rib: ['rhf', 'tlfp', 'eic'],
   spsip: ['spsf', 'rhf', 'eic'],
   icnb: ['eic', 'iicm', 'etf'],
-  epidural: ['tlfp', 'ssl', 'isl', 'lf', 'dura'],
-  spinal: ['tlfp', 'ssl', 'isl', 'lf', 'dura'],
+  epidural: ['ssl', 'isl', 'lf', 'dura'],
+  spinal: ['ssl', 'isl', 'lf', 'dura'],
   ostap: ['rka', 'rkp', 'tapl', 'lsem', 'kpc']
 };
+
+/* bloğun hedef fasyası 3B'de çizilmişse (kural 18) hedef bölge o yaprağa yazılır ve şematik düzlem çizilmez */
+export var HEDEF_FL = { tap: 'tapl', ii: 'tapl', rsb: 'rkp', tfpb: 'trf', ql1: 'trf', ql2: 'tlfm', ql3: 'tlfa', tlip: 'tlif', lpb: 'psf', esp: 'esf', pvb: 'etf', rib: 'rhf', spsip: 'spsf', eoi: 'eic', mtapa: 'kpc', epidural: 'lf', spinal: 'dura' };
