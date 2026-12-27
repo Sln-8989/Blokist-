@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.10.0",
+  "surum": "1.11.1",
   "tarih": "2026-12-27",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.10.0 (27 December 2026): OSTAP added to the surgeries where randomized trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy; the open upper abdominal and liver resection item updated with randomized trials). Where it is not in PROSPECT the note reads \"Not in PROSPECT; based on current randomized trials\". Sources under the OSTAP item are OSTAP studies only. 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
+  "not": "1.11.1 (27 December 2026): open appendectomy corrected according to PROSPECT 2024 (unilateral TAP recommended; preincisional infiltration if not possible). 1.11.0 (27 December 2026): laparoscopic cholecystectomy reviewed against recent meta-analyses (ESP and TAP recommended, M-TAPA recommended; rectus sheath and QL items merged with the PROSPECT note); PROSPECT 2024 and recent RCTs added to laparoscopic appendectomy (TAP recommended; ESP, QL, M-TAPA optional). 1.10.0 (27 December 2026): OSTAP added to the surgeries where randomized trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy; the open upper abdominal and liver resection item updated with randomized trials). Where it is not in PROSPECT the note reads \"Not in PROSPECT; based on current randomized trials\". Sources under the OSTAP item are OSTAP studies only. 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 December 2026): in the laparoscopic hernia card, the PROSPECT 2019 open-repair recommendation (grade A) was added to TAP; the \"not in PROSPECT\" note stays only on M-TAPA and OSTAP. 1.9.3 (27 December 2026): in laparoscopic inguinal hernia, TAP, M-TAPA and OSTAP moved to recommended based on current randomized trials; M-TAPA updated with randomized trials (Alver 2023, Alver 2026); OSTAP added. 1.9.2 (26 December 2026): laparoscopic inguinal hernia repair (TEP, TAPP) added; as there is no PROSPECT summary, it is based on meta-analyses and randomized trials (TAP, QL, ESP, surgeon-delivered local anaesthetic, M-TAPA, spinal, children). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
  },
  "data": {
   "PROC": {
@@ -592,32 +592,47 @@
      "eoi_lc_ctrl",
      "eoi_lc_stap",
      "eoi_lc_ostap",
-     "eoi_lc_ql"
+     "eoi_lc_ql",
+     "lc_esp_ma",
+     "lc_esp_tap_ma",
+     "lc_esp_ostap_ma",
+     "lc_ltap_ma",
+     "lc_stap_ma",
+     "lc_tap_usl_ma"
     ],
     "items": [
      {
       "s": "opt",
       "tech": "plane",
-      "n": "Rectus sheath block (non-inferior to ESP)",
+      "n": "Rectus sheath block",
       "ev": "Moderate · comparative study (randomization not stated)",
       "er": 1,
-      "w": "Equivalent to ESP block for 24-hour opioid use; VAS, rescue analgesia, shoulder pain and nausea similar."
+      "w": "Equivalent to ESP block for 24-hour opioid use; VAS, rescue analgesia, shoulder pain and nausea similar. PROSPECT 2024: not recommended because of insufficient evidence.",
+      "anim": [
+       "rsb"
+      ]
      },
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
       "n": "M-TAPA (modified thoracoabdominal nerve block, perichondrial approach)",
       "ev": "Strong · meta-analysis (6 studies: 4 RCTs, 2 observational; 350 patients) and randomized trials",
       "er": 0,
-      "w": "Compared with control (sham, placebo or no block), 24-hour opioid use, pain scores at 12 and 24 hours, nausea-vomiting and the need for rescue analgesia were reduced (meta-analysis). Superior to local infiltration in randomized trials; compared with EOI block, lower pain in the first 2 hours and similar at 24 hours. The investigator who described the block is among the authors of the randomized trials and the meta-analysis; a scoping review showed no clear superiority over TAP block."
+      "w": "Compared with control (sham, placebo or no block), 24-hour opioid use, pain scores at 12 and 24 hours, nausea-vomiting and the need for rescue analgesia were reduced (meta-analysis). Superior to local infiltration in randomized trials; compared with EOI block, lower pain in the first 2 hours and similar at 24 hours. The investigator who described the block is among the authors of the randomized trials and the meta-analysis; a scoping review showed no clear superiority over TAP block. Not in PROSPECT; based on current randomized trials.",
+      "anim": [
+       "mtapa"
+      ]
      },
      {
       "s": "opt",
       "tech": "plane",
-      "n": "External oblique intercostal (EOI) block (bilateral; not PROSPECT)",
+      "n": "External oblique intercostal (EOI) block (bilateral)",
       "ev": "Strong · randomized trials (one versus control, 4 with active comparators)",
       "er": 0,
-      "w": "Compared with control (multimodal analgesia alone), lower 24-hour tramadol use and pain scores and a higher recovery score (QoR-15); the pain difference did not reach the minimal clinically important difference (80 patients). 24-hour opioid use and pain similar to subcostal TAP (2 randomized trials). Versus M-TAPA, pain and rescue analgesia in the first 2 hours favoured M-TAPA; versus quadratus lumborum block, QLB was more effective (single trial). Not a PROSPECT recommendation."
+      "w": "Compared with control (multimodal analgesia alone), lower 24-hour tramadol use and pain scores and a higher recovery score (QoR-15); the pain difference did not reach the minimal clinically important difference (80 patients). 24-hour opioid use and pain similar to subcostal TAP (2 randomized trials). Versus M-TAPA, pain and rescue analgesia in the first 2 hours favoured M-TAPA; versus quadratus lumborum block, QLB was more effective (single trial). Not in PROSPECT; based on current randomized trials.",
+      "anim": [
+       "eoi"
+      ]
      },
      {
       "s": "opt",
@@ -645,7 +660,10 @@
       "n": "Rectointercostal fascial plane block (RIFPB; T6–T9)",
       "ev": "Strong · randomized trial (single)",
       "er": 0,
-      "w": "Need for rescue analgesia 17.9% vs 55.3% with control, lower pain scores in the first 12 hours, less nausea-vomiting and pruritus."
+      "w": "Need for rescue analgesia 17.9% vs 55.3% with control, lower pain scores in the first 12 hours, less nausea-vomiting and pruritus. Not in PROSPECT; based on current randomized trials.",
+      "anim": [
+       "rifpb"
+      ]
      },
      {
       "s": "rec",
@@ -654,39 +672,31 @@
       "w": "Long-acting local anesthetic, before incision if possible. For intraperitoneal use, low concentration and high volume are recommended; giving both together is not recommended because of toxicity."
      },
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
-      "n": "Erector spinae plan bloğu",
-      "w": "Second line, because of the risk of systemic toxicity and the expertise required. May be useful in repeat surgery, chronic opioid use, chronic pain or high pain responders.",
+      "n": "Erector spinae plane (ESP) block (bilateral)",
+      "w": "PROSPECT 2024: second-line option (because of the risk of systemic toxicity and the expertise required); may be useful in repeat surgery, chronic opioid use or chronic pain. In a recent meta-analysis (36 RCTs), compared with no block, pain was lower at every time point, 24-hour opioid use was 2–5 mg morphine equivalents lower, first rescue analgesia came 2–3.5 hours later and nausea and vomiting were less frequent. Compared with TAP, early pain and morphine use were lower, with a clinically small difference (8 RCTs); compared with OSTAP, pain at 12–24 hours and 24-hour opioid use were lower (5 RCTs).",
       "anim": [
        "esp"
-      ]
+      ],
+      "ev": "Strong · meta-analyses (36 RCTs; ESP vs TAP 8 RCTs; ESP vs OSTAP 5 RCTs); PROSPECT 2024: second line",
+      "er": 0
      },
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
-      "n": "TAP bloğu",
-      "w": "Second line in the same way as ESP.",
+      "n": "TAP block (bilateral; ultrasound-guided subcostal or laparoscopic-assisted)",
+      "w": "PROSPECT 2024: second-line option, like ESP. Ultrasound-guided subcostal TAP reduced 24-hour opioid use (−6.7 mg) and pain compared with wound infiltration (6 RCTs, 314 patients). Laparoscopic-guided TAP by the surgeon reduced pain at 1, 3, 6 and 24 hours compared with port-site infiltration, with no difference in rescue analgesia or nausea (8 RCTs, 711 patients). Ultrasound- and laparoscopic-guided TAP gave similar pain and opioid use, and the laparoscopic route was quicker (6 RCTs).",
       "anim": [
        "tap"
-      ]
-     },
-     {
-      "s": "no",
-      "tech": "plane",
-      "n": "Rectus sheath block",
-      "w": "Insufficient evidence."
-     },
-     {
-      "s": "no",
-      "tech": "plane",
-      "n": "Quadratus lumborum block",
-      "w": "Insufficient evidence (PROSPECT 2024)."
+      ],
+      "ev": "Moderate · meta-analyses (6–8 RCTs); PROSPECT 2024: second line",
+      "er": 1
      },
      {
       "s": "no",
       "tech": "periph",
-      "n": "Paravertebral blok",
+      "n": "Paravertebral block",
       "w": "Risk of side effects."
      },
      {
@@ -704,10 +714,13 @@
      {
       "s": "opt",
       "tech": "plane",
-      "n": "Quadratus lumborum block (bilateral; outside PROSPECT)",
-      "w": "In a network meta-analysis it was among the most effective single-shot blocks for reducing intraoperative opioid use, postoperative pain and PONV (with paravertebral, ESP and TAP). Not a PROSPECT recommendation.",
+      "n": "Quadratus lumborum block (bilateral)",
+      "w": "In a network meta-analysis it was among the most effective single-shot blocks for reducing intraoperative opioid use, postoperative pain and PONV (with paravertebral, ESP and TAP). PROSPECT 2024: not recommended because of insufficient evidence.",
       "ev": "Moderate · network meta-analysis",
-      "er": 1
+      "er": 1,
+      "anim": [
+       "ql1"
+      ]
      }
     ],
     "reg2": "upper"
@@ -806,6 +819,119 @@
       "anim": [
        "tfpb"
       ]
+     }
+    ]
+   },
+   "hernia_lap": {
+    "name": "Inguinal hernia repair (laparoscopic: TEP, TAPP)",
+    "reg": "groin",
+    "ap": "closed",
+    "src": "lh_tap_ma",
+    "srcx": [
+     "lh_pro_open",
+     "lh_tap_ctrl",
+     "lh_tap_port",
+     "lh_tap_neg",
+     "lh_ql_tap1",
+     "lh_ql_tap2",
+     "lh_ql_sole",
+     "lh_esp_ma",
+     "lh_esp_rct",
+     "lh_pila",
+     "lh_ldai",
+     "lh_latap",
+     "lh_mtapa",
+     "lh_spinal",
+     "lh_ped_sr",
+     "lh_ped_ql",
+     "lh_mtapa_rct",
+     "lh_mtapa_ostap"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "TAP block (bilateral, ultrasound-guided)",
+      "ev": "Moderate · PROSPECT 2019 (open repair, grade A), meta-analysis (5 studies, 273 patients) and randomized trials; benefit limited to the first 24 hours",
+      "er": 1,
+      "w": "PROSPECT 2019 inguinal hernia summary (open repair only): local infiltration and/or regional analgesia (ilioinguinal/iliohypogastric block or TAP block) is recommended, grade A. Laparoscopic repair is outside the scope of this summary; the evidence in laparoscopic repair is the studies below. Lower pain scores at 6, 12 and 24 hours and less need for rescue analgesia than local wound infiltration (meta-analysis; randomized and observational studies pooled). Less intraoperative fentanyl and less pain up to 24 hours than port-site infiltration (randomized trial, 71 patients); a laparoscopic-assisted TAP done by the surgeon also reduced pain at 3 and 6 hours compared with periportal infiltration (double-blind randomized trial, 60 patients). In TEP, compared with no block, time to first rescue analgesia was longer and pain at 12 and 24 hours and nausea and vomiting were lower (randomized trial, 60 patients). In a placebo-controlled randomized trial in bilateral TEP (90 patients), pain and analgesic use on days 1–4 did not differ.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Quadratus lumborum block (bilateral; not PROSPECT)",
+      "ev": "Moderate · randomized trials (comparison with TAP; conflicting results)",
+      "er": 1,
+      "w": "In TAPP, transmuscular QL reduced 24-hour fentanyl use compared with posterior TAP (552 vs 736 µg) and prolonged analgesia; there was no difference in chronic pain at 3 months (40 patients). Anterior QL and TAP did not differ in opioid use or pain up to 7 days (double-blind, 60 patients); the authors suggested choosing on skills and risks. In one small trial, TEP under sedation with QL gave lower pain at 6 hours (median 2 vs 4) and shorter stay (6 vs 24 hours) than general anaesthesia (46 patients).",
+      "anim": [
+       "ql3"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plane block (not PROSPECT)",
+      "ev": "Moderate · meta-analysis (6 randomized trials; open and laparoscopic)",
+      "er": 1,
+      "w": "In the meta-analysis, 24-hour opioid use was lower in the laparoscopic subgroup; the reduction in pain was not clinically significant. Unilateral ESP reduced pain in the first 6 hours and 24-hour tramadol use compared with no block (60 patients).",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Surgeon-delivered local anaesthetic: preperitoneal space, port sites or laparoscopic-assisted TAP",
+      "ev": "Moderate · small randomized trials",
+      "er": 1,
+      "w": "In TEP, bupivacaine into the preperitoneal space and port sites reduced pain at 4 hours and analgesic need compared with no local anaesthetic (65 patients). In TAPP, laparoscopic-guided local anaesthetic infiltration gave pain similar to ultrasound-guided TAP block with shorter operating time (62 patients). Laparoscopic-assisted TAP block reduced pain at 3 and 6 hours compared with periportal infiltration (60 patients). Port-site infiltration alone was less effective than ultrasound-guided TAP block (meta-analysis)."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "M-TAPA (modified thoracoabdominal nerve block through perichondrial approach; bilateral)",
+      "ev": "Moderate · randomized trials (2) and observational comparison",
+      "er": 1,
+      "w": "In TAPP, compared with surgical infiltration, quality of recovery at 24 hours was higher, pain in the first 8 hours was lower, fewer patients needed rescue analgesia (13 vs 24) and side effects were less frequent (randomized trial, 60 patients). It was non-inferior to OSTAP: rescue analgesia and opioid use were similar, pain in the first 2 hours was lower and the block was quicker to perform (randomized non-inferiority trial, 60 patients). In TEP, pain at 24 hours and quality of recovery were similar to lateral TAP (observational, 63 patients). The authors of the first randomized trial include a researcher who described the block. Not in PROSPECT; based on current randomized trials.",
+      "anim": [
+       "mtapa"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Oblique subcostal TAP block (OSTAP, bilateral)",
+      "ev": "Weak · single randomized comparison (with M-TAPA; no control group)",
+      "er": 3,
+      "w": "In TAPP, rescue analgesia and opioid use were similar to M-TAPA; pain in the first 2 hours was lower with M-TAPA and the block took longer with OSTAP (60 patients; 30 mL 0.25% bupivacaine per side). No study comparing OSTAP with a control group was found in laparoscopic hernia repair. Not in PROSPECT; based on current randomized trials."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Spinal anaesthesia (TEP; sole anaesthetic in selected patients)",
+      "ev": "Weak · systematic review (8 studies, 1311 patients; mostly observational)",
+      "er": 3,
+      "w": "TEP under spinal anaesthesia was found safe and feasible; conversion to general anaesthesia for anaesthetic failure was 0.76%, and hypotension was the most common event. General anaesthesia is the standard for laparoscopic repair; the authors stated that randomized trials are needed before routine use.",
+      "anim": [
+       "spinal"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Paediatric laparoscopic hernia repair: rectus sheath, TAP, quadratus lumborum, caudal block or local infiltration",
+      "ev": "Moderate · systematic review (8 studies, 770 children) and randomized trial",
+      "er": 1,
+      "w": "Regional techniques reduced pain and analgesic use compared with general anaesthesia alone; no technique was superior to the others. At 1–6 years, anterior QL reduced 24-hour morphine use and prolonged analgesia compared with posterior QL (60 children)."
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Transversalis fascia plane block (TFPB)",
+      "w": "No comparative study was found in laparoscopic inguinal hernia repair (PubMed, December 2026); the TFPB evidence is from open repair."
      }
     ]
    },
@@ -2038,29 +2164,70 @@
     ]
    },
    "appy": {
-    "name": "Laparoscopic appendectomy (no PROSPECT summary; meta-analysis)",
+    "name": "Laparoscopic appendectomy (PROSPECT 2024 and recent RCTs)",
     "reg": "mid",
     "ap": "closed",
-    "src": "appy",
+    "src": "appy_pro",
     "src2": "appy2",
     "items": [
      {
       "s": "rec",
       "tech": "infil",
-      "n": "Port-site wound infiltration or intraperitoneal local anaesthetic",
-      "ev": "Moderate · scoping review and meta-analysis",
+      "n": "Intraperitoneal local anaesthetic instillation",
+      "ev": "Moderate · PROSPECT 2024 recommendation (adults and children)",
       "er": 1,
-      "w": "Intraperitoneal local anaesthetic should be considered in laparoscopic appendectomy (scoping review). Port-site infiltration is the standard comparator in randomised trials. Avoid giving both at high doses because of toxicity."
+      "w": "PROSPECT 2024: in laparoscopic appendicectomy, intraperitoneal local anaesthetic instillation and a three-port approach are recommended in addition to paracetamol and NSAIDs; opioids only as rescue. Avoid high doses together with port-site infiltration because of toxicity."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "TAP block (adults; ultrasound-guided or laparoscopic-assisted)",
+      "ev": "Moderate · multicentre randomized trial, meta-analysis (4 RCTs) and randomized trial; PROSPECT 2024: limited evidence",
+      "er": 1,
+      "w": "PROSPECT 2024: limited evidence for TAP block in laparoscopic appendicectomy. In a later multicentre randomized trial, laparoscopic-assisted TAP clearly reduced pain compared with port-site infiltration (171 patients); in another trial with an equal dose, pain and rescue analgesia were lower over 24 hours (60 patients). In a meta-analysis, opioid use was lower (−4.5 mg morphine equivalents) and pain at 4, 6 and 12 hours was lower than with port-site infiltration (4 RCTs, 233 patients, low certainty). In children, two randomized trials (phase III, 96 children; 90 children) found TAP no different from wound or port-site infiltration.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Port-site wound infiltration",
+      "ev": "Moderate · comparator arm in randomized trials",
+      "er": 1,
+      "w": "It is the standard comparator in randomized trials; in adults it was less effective than TAP block, and in children similar to TAP. PROSPECT 2024 calls for new randomized trials on wound infiltration in laparoscopic appendicectomy."
      },
      {
       "s": "opt",
       "tech": "plane",
-      "n": "TAP block",
-      "ev": "Weak · meta-analysis (4 RCTs, 233 patients; low to very low certainty)",
-      "er": 2,
-      "w": "Compared with port-site infiltration, lower total opioid use (mean −4.5 mg morphine equivalents) and lower pain scores at 4, 6 and 12 h; no difference at 1–2 h or pooled over the first 24 h. No difference in length of stay or nausea and vomiting. An older scoping review reported that TAP block did not significantly reduce pain.",
+      "n": "Erector spinae plane (ESP) block (bilateral)",
+      "ev": "Moderate · randomized trials (2; versus TAP in adults, versus control in children)",
+      "er": 1,
+      "w": "In adults, ESP reduced pain more than TAP, delayed first rescue analgesia by 1.6 hours and reduced 24-hour pethidine use by 43 mg (72 patients). In children, bilateral ESP at T8 reduced 24-hour hydromorphone use by 55% and lowered pain in the first 6 hours compared with control (80 children). Not in PROSPECT; based on current randomized trials.",
       "anim": [
-       "tap"
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Quadratus lumborum block (lateral, bilateral)",
+      "ev": "Moderate · single randomized trial (versus TAP, 136 patients)",
+      "er": 1,
+      "w": "Lateral QL and TAP gave similar 24-hour opioid use, intraoperative remifentanil and pain scores; there were no block complications. Not in PROSPECT; based on current randomized trials.",
+      "anim": [
+       "ql1"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "M-TAPA (modified thoracoabdominal nerve block through perichondrial approach)",
+      "ev": "Weak · pilot randomized trial (versus TAP, 30 patients)",
+      "er": 3,
+      "w": "M-TAPA was not superior to TAP block for pain, 24-hour tramadol use (median 50 mg in both groups) or quality of recovery; the trial was exploratory and small. Not in PROSPECT; based on current randomized trials.",
+      "anim": [
+       "mtapa"
       ]
      },
      {
@@ -2069,46 +2236,60 @@
       "n": "Transversalis fascia plane block (TFPB)",
       "ev": "Weak · single randomised trial (children, surgeon-performed under laparoscopic view) and a lower-abdominal surgery meta-analysis",
       "er": 2,
-      "w": "In children undergoing laparoscopic appendectomy, laparoscopy-assisted TFPB reduced paracetamol requirement compared with trocar-site infiltration (36.7% vs 66.7%); pain scores were not statistically different. No randomised trial was found in adult laparoscopic appendectomy. Its T12–L1 territory covers the suprapubic and lower quadrant port sites but may not cover the umbilical port (T10).",
+      "w": "In children undergoing laparoscopic appendectomy, laparoscopy-assisted TFPB reduced paracetamol requirement compared with trocar-site infiltration (36.7% vs 66.7%); pain scores were not statistically different. No randomised trial was found in adult laparoscopic appendectomy. Its T12–L1 territory covers the suprapubic and lower quadrant port sites but may not cover the umbilical port (T10). Not in PROSPECT; based on current randomized trials.",
       "anim": [
        "tfpb"
       ]
-     },
-     {
-      "s": "na",
-      "tech": "plane",
-      "n": "Quadratus lumborum or erector spinae plane block",
-      "w": "Not enough randomised trials specific to laparoscopic appendectomy; not evaluated."
      }
     ],
     "srcx": [
+     "appy",
      "tfpb_appy",
-     "tfpb_ma_lower"
+     "tfpb_ma_lower",
+     "la_ltap_bjs",
+     "la_ltap_cur",
+     "la_tap_ped",
+     "la_ltap_ped",
+     "la_esp_tap",
+     "la_esp_ped",
+     "la_mtapa_tap",
+     "la_ql_tap"
     ]
    },
    "appy_open": {
-    "name": "Open appendectomy (McBurney/Lanz; no PROSPECT summary; randomised trial)",
+    "name": "Open appendectomy (McBurney/Lanz; PROSPECT 2024)",
     "reg": "mid",
     "ap": "open",
-    "src": "appyo",
+    "src": "appy_pro",
     "items": [
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
       "n": "TAP block (right, unilateral)",
-      "ev": "Moderate · single randomised double-blind trial (52 adults)",
-      "er": 2,
-      "w": "Ultrasound-guided right TAP block reduced morphine use in the first 24 h (mean 28 vs 50 mg) and lowered early and 24-h pain scores; no block-related complications.",
+      "ev": "Moderate · PROSPECT 2024 recommendation and randomised double-blind trial (52 adults)",
+      "er": 1,
+      "w": "PROSPECT 2024: a preoperative unilateral (right) TAP block is recommended for open appendicectomy; paracetamol and NSAIDs are the basis and opioids are for rescue only. In a randomised trial, ultrasound-guided right TAP block reduced morphine use in the first 24 h (mean 28 vs 50 mg) and lowered early and 24-h pain scores; no block-related complications. The recommendation applies to adults and children.",
       "anim": [
        "tap"
       ]
      },
      {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Preincisional local anaesthetic infiltration (if TAP is not possible)",
+      "ev": "Moderate · PROSPECT 2024 recommendation",
+      "er": 1,
+      "w": "PROSPECT 2024: if a TAP block is not possible, preincisional local anaesthetic infiltration is the alternative. Evidence for continuous postoperative wound infiltration is limited."
+     },
+     {
       "s": "na",
       "tech": "plane",
       "n": "Ilioinguinal/iliohypogastric, QL or TFPB",
-      "w": "Not enough randomised trials specific to open appendectomy; not evaluated."
+      "w": "Not enough randomised trials specific to open appendectomy; PROSPECT 2024 makes no recommendation for these blocks."
      }
+    ],
+    "srcx": [
+     "appyo"
     ]
    },
    "umb": {

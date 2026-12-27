@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.10.0",
+  "surum": "1.11.1",
   "tarih": "2026-12-27",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.10.0 (27 Aralık 2026): OSTAP, randomize çalışmalarda çalışıldığı cerrahilere eklendi (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi; açık üst batın ve karaciğer rezeksiyonu maddesi randomize çalışmalarla güncellendi). PROSPECT'te olmayan yerlerde not: \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\". OSTAP maddesinin kaynakları yalnız OSTAP çalışmalarıdır. 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
+  "not": "1.11.1 (27 Aralık 2026): açık apendektomi PROSPECT 2024'e göre düzeltildi (tek taraflı TAP önerilir; yapılamıyorsa kesi öncesi infiltrasyon). 1.11.0 (27 Aralık 2026): laparoskopik kolesistektomi güncel meta-analizlerle gözden geçirildi (ESP ve TAP önerilir, M-TAPA önerilir; rektus kılıf ve QL maddeleri PROSPECT notuyla birleştirildi); laparoskopik apendektomiye PROSPECT 2024 ve güncel RKÇ'ler eklendi (TAP önerilir; ESP, QL, M-TAPA isteğe bağlı). 1.10.0 (27 Aralık 2026): OSTAP, randomize çalışmalarda çalışıldığı cerrahilere eklendi (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi; açık üst batın ve karaciğer rezeksiyonu maddesi randomize çalışmalarla güncellendi). PROSPECT'te olmayan yerlerde not: \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\". OSTAP maddesinin kaynakları yalnız OSTAP çalışmalarıdır. 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 Aralık 2026): laparoskopik herni kartında TAP maddesine PROSPECT 2019 açık onarım önerisi (derece A) eklendi; \"PROSPECT'te yok\" notu yalnız M-TAPA ve OSTAP'ta. 1.9.3 (27 Aralık 2026): laparoskopik inguinal hernide TAP, M-TAPA ve OSTAP güncel randomize çalışmalara göre önerilen düzeye alındı; M-TAPA randomize çalışmalarla güncellendi (Alver 2023, Alver 2026), OSTAP eklendi. 1.9.2 (26 Aralık 2026): laparoskopik inguinal herni onarımı (TEP, TAPP) eklendi; PROSPECT özeti olmadığı için meta-analiz ve randomize çalışmalara dayanır (TAP, QL, ESP, cerrahın uyguladığı lokal anestezik, M-TAPA, spinal, çocuk). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
  },
  "data": {
   "PROC": {
@@ -592,32 +592,47 @@
      "eoi_lc_ctrl",
      "eoi_lc_stap",
      "eoi_lc_ostap",
-     "eoi_lc_ql"
+     "eoi_lc_ql",
+     "lc_esp_ma",
+     "lc_esp_tap_ma",
+     "lc_esp_ostap_ma",
+     "lc_ltap_ma",
+     "lc_stap_ma",
+     "lc_tap_usl_ma"
     ],
     "items": [
      {
       "s": "opt",
       "tech": "plane",
-      "n": "Rektus kılıf bloğu (ESP ile non-inferior)",
+      "n": "Rektus kılıf bloğu",
       "ev": "Orta · karşılaştırmalı çalışma (randomizasyon belirtilmemiş)",
       "er": 1,
-      "w": "24 saat opioid tüketiminde ESP bloğuna eşdeğer; VAS, kurtarma analjezisi, omuz ağrısı ve bulantı benzer."
+      "w": "24 saat opioid tüketiminde ESP bloğuna eşdeğer; VAS, kurtarma analjezisi, omuz ağrısı ve bulantı benzer. PROSPECT 2024: yetersiz kanıt nedeniyle önerilmez.",
+      "anim": [
+       "rsb"
+      ]
      },
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
       "n": "M-TAPA (modifiye torakoabdominal sinir bloğu, perikondriyal yaklaşım)",
       "ev": "Güçlü · meta-analiz (6 çalışma: 4 RCT, 2 gözlemsel; 350 hasta) ve randomize çalışmalar",
       "er": 0,
-      "w": "Kontrole (sham, plasebo veya blok yok) göre 24 saat opioid tüketimi, 12 ve 24. saat ağrı skoru, bulantı-kusma ve kurtarma analjezisi gereksinimi azaldı (meta-analiz). Randomize çalışmalarda lokal infiltrasyona üstün; EOI bloğuyla karşılaştırmada ilk 2 saatte daha düşük ağrı, 24. saatte benzer. Randomize çalışmaların ve meta-analizin yazarları arasında bloğu tanımlayan araştırmacı da var; kapsam derlemesi TAP bloğuna belirgin üstünlük göstermedi."
+      "w": "Kontrole (sham, plasebo veya blok yok) göre 24 saat opioid tüketimi, 12 ve 24. saat ağrı skoru, bulantı-kusma ve kurtarma analjezisi gereksinimi azaldı (meta-analiz). Randomize çalışmalarda lokal infiltrasyona üstün; EOI bloğuyla karşılaştırmada ilk 2 saatte daha düşük ağrı, 24. saatte benzer. Randomize çalışmaların ve meta-analizin yazarları arasında bloğu tanımlayan araştırmacı da var; kapsam derlemesi TAP bloğuna belirgin üstünlük göstermedi. PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
+      "anim": [
+       "mtapa"
+      ]
      },
      {
       "s": "opt",
       "tech": "plane",
-      "n": "External oblique intercostal (EOI) bloğu (bilateral; PROSPECT dışı)",
+      "n": "Eksternal oblik interkostal (EOI) bloğu (iki taraflı)",
       "ev": "Güçlü · randomize çalışmalar (kontrole göre tek, aktif karşılaştırmalı 4)",
       "er": 0,
-      "w": "Kontrole (yalnız multimodal analjezi) göre 24 saat tramadol tüketimi ve ağrı skorları düşük, derlenme skoru (QoR-15) yüksek; ağrıdaki fark klinik olarak anlamlı en küçük farkı aşmadı (80 hasta). Subkostal TAP ile 24 saat opioid tüketimi ve ağrı benzer (2 randomize çalışma). M-TAPA ile karşılaştırmada ilk 2 saatte ağrı ve kurtarma analjezisi M-TAPA lehine; kuadratus lumborum bloğu ile karşılaştırmada QLB daha etkili (tek çalışma). PROSPECT önerisi değildir."
+      "w": "Kontrole (yalnız multimodal analjezi) göre 24 saat tramadol tüketimi ve ağrı skorları düşük, derlenme skoru (QoR-15) yüksek; ağrıdaki fark klinik olarak anlamlı en küçük farkı aşmadı (80 hasta). Subkostal TAP ile 24 saat opioid tüketimi ve ağrı benzer (2 randomize çalışma). M-TAPA ile karşılaştırmada ilk 2 saatte ağrı ve kurtarma analjezisi M-TAPA lehine; kuadratus lumborum bloğu ile karşılaştırmada QLB daha etkili (tek çalışma). PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
+      "anim": [
+       "eoi"
+      ]
      },
      {
       "s": "opt",
@@ -645,7 +660,10 @@
       "n": "Rektointerkostal fasiyal plan bloğu (RIFPB; T6–T9)",
       "ev": "Güçlü · randomize çalışma (tek)",
       "er": 0,
-      "w": "Kontrole göre kurtarma analjezisi gereksinimi %17,9 ve %55,3, ilk 12 saatte ağrı skorları düşük, bulantı-kusma ve kaşıntı daha az."
+      "w": "Kontrole göre kurtarma analjezisi gereksinimi %17,9 ve %55,3, ilk 12 saatte ağrı skorları düşük, bulantı-kusma ve kaşıntı daha az. PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
+      "anim": [
+       "rifpb"
+      ]
      },
      {
       "s": "rec",
@@ -654,34 +672,26 @@
       "w": "Uzun etkili lokal anestezik, mümkünse kesiden önce. İntraperitoneal için düşük konsantrasyon, yüksek hacim önerilir; ikisini birlikte vermek toksisite nedeniyle önerilmez."
      },
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
-      "n": "Erector spinae plan bloğu",
-      "w": "İkinci basamak; sistemik toksisite riski ve uzmanlık gereksinimi nedeniyle. Tekrar cerrahi, kronik opioid kullanımı, kronik ağrı veya yüksek ağrı yanıtlılarında yararlı olabilir.",
+      "n": "Erektör spina plan (ESP) bloğu (iki taraflı)",
+      "w": "PROSPECT 2024: ikinci basamak seçenek (sistemik toksisite riski ve uzmanlık gereksinimi nedeniyle); tekrar cerrahi, kronik opioid kullanımı veya kronik ağrıda yararlı olabilir. Güncel meta-analizde (36 RKÇ) bloksuz kontrole göre her zaman noktasında ağrı daha düşük, 24 saat opioid tüketimi 2–5 mg morfin eşdeğeri daha az, ilk kurtarma analjezisi 2–3,5 saat daha geç ve bulantı-kusma daha seyrekti. TAP'a göre erken ağrı ve morfin tüketimi daha düşük, fark klinik olarak küçük (8 RKÇ); OSTAP'a göre 12–24. saat ağrısı ve 24 saat opioid tüketimi daha düşük (5 RKÇ).",
       "anim": [
        "esp"
-      ]
+      ],
+      "ev": "Güçlü · meta-analizler (36 RKÇ; ESP–TAP 8 RKÇ; ESP–OSTAP 5 RKÇ); PROSPECT 2024: ikinci basamak",
+      "er": 0
      },
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
-      "n": "TAP bloğu",
-      "w": "ESP ile aynı biçimde ikinci basamak.",
+      "n": "TAP bloğu (iki taraflı; ultrason eşliğinde subkostal veya laparoskopi eşliğinde)",
+      "w": "PROSPECT 2024: ESP ile aynı biçimde ikinci basamak seçenek. Ultrason eşliğinde subkostal TAP, yara infiltrasyonuna göre 24 saat opioid tüketimini (−6,7 mg) ve ağrıyı azalttı (6 RKÇ, 314 hasta). Cerrahın laparoskopi eşliğinde yaptığı TAP, port yeri infiltrasyonuna göre 1, 3, 6 ve 24. saatte ağrıyı azalttı; kurtarma analjezisi ve bulantıda fark yoktu (8 RKÇ, 711 hasta). Ultrason ve laparoskopi eşliğinde TAP arasında ağrı ve opioid tüketimi benzer, laparoskopik yol daha kısa sürüyor (6 RKÇ).",
       "anim": [
        "tap"
-      ]
-     },
-     {
-      "s": "no",
-      "tech": "plane",
-      "n": "Rektus kılıfı bloğu",
-      "w": "Yetersiz kanıt."
-     },
-     {
-      "s": "no",
-      "tech": "plane",
-      "n": "Quadratus lumborum bloğu",
-      "w": "Yetersiz kanıt (PROSPECT 2024)."
+      ],
+      "ev": "Orta · meta-analizler (6–8 RKÇ); PROSPECT 2024: ikinci basamak",
+      "er": 1
      },
      {
       "s": "no",
@@ -704,10 +714,13 @@
      {
       "s": "opt",
       "tech": "plane",
-      "n": "Kuadratus lumborum bloğu (bilateral; PROSPECT dışı)",
-      "w": "Ağ meta-analizinde intraoperatif opioid kullanımını, postoperatif ağrıyı ve bulantı-kusmayı azaltan en etkili tek seferlik bloklar arasında yer aldı (paravertebral, ESP ve TAP ile birlikte). PROSPECT önerisi değildir.",
+      "n": "Kuadratus lumborum bloğu (iki taraflı)",
+      "w": "Ağ meta-analizinde intraoperatif opioid kullanımını, postoperatif ağrıyı ve bulantı-kusmayı azaltan en etkili tek seferlik bloklar arasında yer aldı (paravertebral, ESP ve TAP ile birlikte). PROSPECT 2024: yetersiz kanıt nedeniyle önerilmez.",
       "ev": "Orta · ağ meta-analizi",
-      "er": 1
+      "er": 1,
+      "anim": [
+       "ql1"
+      ]
      }
     ],
     "reg2": "upper"
@@ -806,6 +819,119 @@
       "anim": [
        "tfpb"
       ]
+     }
+    ]
+   },
+   "hernia_lap": {
+    "name": "İnguinal herni onarımı (laparoskopik: TEP, TAPP)",
+    "reg": "groin",
+    "ap": "closed",
+    "src": "lh_tap_ma",
+    "srcx": [
+     "lh_pro_open",
+     "lh_tap_ctrl",
+     "lh_tap_port",
+     "lh_tap_neg",
+     "lh_ql_tap1",
+     "lh_ql_tap2",
+     "lh_ql_sole",
+     "lh_esp_ma",
+     "lh_esp_rct",
+     "lh_pila",
+     "lh_ldai",
+     "lh_latap",
+     "lh_mtapa",
+     "lh_spinal",
+     "lh_ped_sr",
+     "lh_ped_ql",
+     "lh_mtapa_rct",
+     "lh_mtapa_ostap"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "TAP bloğu (iki taraflı, ultrason eşliğinde)",
+      "ev": "Orta · PROSPECT 2019 (açık onarım, derece A), meta-analiz (5 çalışma, 273 hasta) ve randomize çalışmalar; yarar ilk 24 saatle sınırlı",
+      "er": 1,
+      "w": "PROSPECT 2019 inguinal herni özeti (yalnız açık onarım): lokal infiltrasyon ve/veya rejyonel analjezi (ilioinguinal/iliohipogastrik blok veya TAP bloğu) önerilir, derece A. Laparoskopik onarım bu özetin kapsamında değildir; laparoskopik onarımdaki kanıt aşağıdaki çalışmalardır. Lokal yara infiltrasyonuna göre 6, 12 ve 24. saatte ağrı skorları ve kurtarma analjezisi gereksinimi daha düşük (meta-analiz; randomize ve gözlemsel çalışmalar birlikte). Port yeri infiltrasyonuna göre intraoperatif fentanil gereksinimi ve 24 saate kadar ağrı daha az (randomize çalışma, 71 hasta); laparoskopi eşliğinde cerrahın yaptığı TAP da periportal infiltrasyona göre 3 ve 6. saatte ağrıyı azalttı (çift kör randomize çalışma, 60 hasta). TEP'te bloksuz kontrole göre ilk kurtarma analjezisine kadar geçen süre uzadı, 12 ve 24. saat ağrısı ve bulantı-kusma azaldı (randomize çalışma, 60 hasta). İki taraflı TEP'te plasebo kontrollü randomize çalışmada (90 hasta) 1–4. günlerde ağrı ve analjezik kullanımı farklı değildi.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (iki taraflı; PROSPECT dışı)",
+      "ev": "Orta · randomize çalışmalar (TAP ile karşılaştırma; sonuçlar çelişkili)",
+      "er": 1,
+      "w": "TAPP'ta transmüsküler QL, posterior TAP'a göre 24 saatte fentanil tüketimini azalttı (552 ve 736 µg) ve analjezi süresini uzattı; 3. ayda kronik ağrı farkı yoktu (40 hasta). Anterior QL ile TAP arasında opioid tüketimi ve ağrıda 7 güne kadar fark bulunmadı (çift kör, 60 hasta); yazarlar seçimin deneyim ve risklere göre yapılmasını önerdi. Tek küçük çalışmada TEP sedasyon ve QL ile yapıldığında genel anesteziye göre 6. saat ağrısı (ortanca 2 ve 4) ve hastanede kalış (6 ve 24 saat) daha düşüktü (46 hasta).",
+      "anim": [
+       "ql3"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plan bloğu (PROSPECT dışı)",
+      "ev": "Orta · meta-analiz (6 randomize çalışma; açık ve laparoskopik)",
+      "er": 1,
+      "w": "Meta-analizde laparoskopik alt grupta 24 saat opioid tüketimi azaldı; ağrıdaki azalma klinik olarak anlamlı değildi. Tek taraflı ESP, bloksuz kontrole göre ilk 6 saatte ağrıyı ve 24 saat tramadol tüketimini azalttı (60 hasta).",
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Cerrahın uyguladığı lokal anestezik: preperitoneal alan, port yerleri veya laparoskopi eşliğinde TAP",
+      "ev": "Orta · küçük randomize çalışmalar",
+      "er": 1,
+      "w": "TEP'te preperitoneal alana ve port yerlerine bupivakain, lokal anestezik verilmeyen gruba göre 4. saat ağrısını ve analjezik gereksinimini azalttı (65 hasta). TAPP'ta laparoskopi eşliğinde lokal anestezik infiltrasyonu ağrıda ultrason eşliğinde TAP bloğuna benzerdi, ameliyat süresi daha kısaydı (62 hasta). Laparoskopi eşliğinde TAP bloğu periportal infiltrasyona göre 3 ve 6. saatte ağrıyı azalttı (60 hasta). Yalnızca port yeri infiltrasyonu ultrason eşliğinde TAP bloğundan daha az etkiliydi (meta-analiz)."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "M-TAPA (modifiye torakoabdominal sinir bloğu, perikondriyal yaklaşım; iki taraflı)",
+      "ev": "Orta · randomize çalışmalar (2) ve gözlemsel karşılaştırma",
+      "er": 1,
+      "w": "TAPP'ta cerrahi infiltrasyona göre 24. saatte iyileşme kalitesi daha yüksek, ilk 8 saatte ağrı daha düşük, kurtarma analjezisi gereksinimi daha az (13 ve 24 hasta) ve yan etki daha seyrekti (randomize çalışma, 60 hasta). OSTAP'a göre eşdeğer bulundu: kurtarma analjezisi ve opioid tüketimi benzer, ilk 2 saatte ağrı daha düşük, uygulama daha kısa sürdü (randomize eşdeğerlik çalışması, 60 hasta). TEP'te lateral TAP ile 24. saat ağrı ve iyileşme kalitesi benzerdi (gözlemsel, 63 hasta). İlk randomize çalışmanın yazarları arasında bloğu tanımlayan araştırmacı da var. PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
+      "anim": [
+       "mtapa"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Oblik subkostal TAP bloğu (OSTAP, iki taraflı)",
+      "ev": "Zayıf · tek randomize karşılaştırma (M-TAPA ile; kontrol grubu yok)",
+      "er": 3,
+      "w": "TAPP'ta M-TAPA ile kurtarma analjezisi ve opioid tüketimi benzerdi; ilk 2 saatte ağrı M-TAPA ile daha düşük, uygulama süresi OSTAP'ta daha uzundu (60 hasta; her tarafa 30 mL %0,25 bupivakain). Laparoskopik herni onarımında OSTAP'ı kontrol grubuyla karşılaştıran çalışma bulunamadı. PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır."
+     },
+     {
+      "s": "opt",
+      "tech": "neuraxial",
+      "n": "Spinal anestezi (TEP; seçilmiş hastada tek anestezi)",
+      "ev": "Zayıf · sistematik derleme (8 çalışma, 1311 hasta; çoğu gözlemsel)",
+      "er": 3,
+      "w": "TEP spinal anestezi ile güvenli ve uygulanabilir bulundu; anestezi yetersizliği nedeniyle genel anesteziye geçiş %0,76, en sık olay hipotansiyon. Laparoskopik onarımda standart genel anestezidir; yazarlar rutin kullanım için randomize çalışma gerektiğini belirtti.",
+      "anim": [
+       "spinal"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Çocukta laparoskopik herni onarımı: rektus kılıf, TAP, kuadratus lumborum, kaudal blok veya lokal infiltrasyon",
+      "ev": "Orta · sistematik derleme (8 çalışma, 770 çocuk) ve randomize çalışma",
+      "er": 1,
+      "w": "Rejyonel teknikler yalnız genel anesteziye göre ağrıyı ve analjezik tüketimini azalttı; hiçbir teknik diğerlerinden üstün bulunmadı. 1–6 yaşta anterior QL, posterior QL'ye göre 24 saat morfin tüketimini azalttı ve analjezi süresini uzattı (60 çocuk)."
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Transversalis fasya plan bloğu (TFPB)",
+      "w": "Laparoskopik inguinal herni onarımında karşılaştırmalı çalışma bulunamadı (PubMed, Aralık 2026); TFPB kanıtı açık onarıma aittir."
      }
     ]
    },
@@ -2038,29 +2164,70 @@
     ]
    },
    "appy": {
-    "name": "Laparoskopik apendektomi (PROSPECT özeti yok; meta-analiz)",
+    "name": "Laparoskopik apendektomi (PROSPECT 2024 ve güncel RKÇ'ler)",
     "reg": "mid",
     "ap": "closed",
-    "src": "appy",
+    "src": "appy_pro",
     "src2": "appy2",
     "items": [
      {
       "s": "rec",
       "tech": "infil",
-      "n": "Port yeri yara infiltrasyonu veya intraperitoneal lokal anestezik",
-      "ev": "Orta · kapsam derlemesi ve meta-analiz",
+      "n": "İntraperitoneal lokal anestezik instilasyonu",
+      "ev": "Orta · PROSPECT 2024 önerisi (erişkin ve çocuk)",
       "er": 1,
-      "w": "İntraperitoneal lokal anestezik laparoskopik apendektomide düşünülmelidir (kapsam derlemesi). Port yeri infiltrasyonu randomize çalışmalarda standart karşılaştırma koludur. İkisini birlikte yüksek dozda vermekten toksisite nedeniyle kaçının."
+      "w": "PROSPECT 2024: laparoskopik apendektomide parasetamol ve NSAİİ'ye ek olarak intraperitoneal lokal anestezik instilasyonu ve üç portlu yaklaşım önerilir; opioid yalnız kurtarma için. Port yeri infiltrasyonuyla birlikte yüksek dozda vermekten toksisite nedeniyle kaçının."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "TAP bloğu (erişkin; ultrason veya laparoskopi eşliğinde)",
+      "ev": "Orta · çok merkezli randomize çalışma, meta-analiz (4 RKÇ) ve randomize çalışma; PROSPECT 2024: kanıt sınırlı",
+      "er": 1,
+      "w": "PROSPECT 2024: laparoskopik apendektomide TAP bloğu için kanıt sınırlı. Sonraki çok merkezli randomize çalışmada laparoskopi eşliğinde TAP, port yeri infiltrasyonuna göre ağrıyı belirgin azalttı (171 hasta); eşit dozla yapılan başka bir çalışmada 24 saat boyunca ağrı ve kurtarma analjezisi daha azdı (60 hasta). Meta-analizde port yeri infiltrasyonuna göre opioid tüketimi az (−4,5 mg morfin eşdeğeri), 4, 6 ve 12. saat ağrısı düşük (4 RKÇ, 233 hasta, düşük kesinlik). Çocukta iki randomize çalışmada (faz III, 96 çocuk; 90 çocuk) TAP, yara veya port yeri infiltrasyonundan farklı değildi.",
+      "anim": [
+       "tap"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "infil",
+      "n": "Port yeri yara infiltrasyonu",
+      "ev": "Orta · randomize çalışmalarda karşılaştırma kolu",
+      "er": 1,
+      "w": "Randomize çalışmalarda standart karşılaştırma koludur; erişkinde TAP bloğundan daha az etkili bulundu, çocukta TAP ile benzerdi. PROSPECT 2024 laparoskopik apendektomide yara infiltrasyonu için yeni randomize çalışma önerir."
      },
      {
       "s": "opt",
       "tech": "plane",
-      "n": "TAP bloğu",
-      "ev": "Zayıf · meta-analiz (4 RCT, 233 hasta; düşük–çok düşük kesinlik)",
-      "er": 2,
-      "w": "Port yeri infiltrasyonuna göre toplam opioid tüketimi az (ortalama −4,5 mg morfin eşdeğeri), 4, 6 ve 12. saat ağrı skorları düşük; 1–2. saatte ve ilk 24 saatin toplamında fark yok. Hastanede kalış ve bulantı-kusmada fark yok. Daha eski bir kapsam derlemesi TAP bloğunun ağrıyı anlamlı azaltmadığını bildirmiştir.",
+      "n": "Erektör spina plan (ESP) bloğu (iki taraflı)",
+      "ev": "Orta · randomize çalışmalar (2; erişkinde TAP ile, çocukta kontrolle)",
+      "er": 1,
+      "w": "Erişkinde ESP, TAP'a göre ağrıyı daha çok azalttı, ilk kurtarma analjezisini 1,6 saat geciktirdi ve 24 saat petidin tüketimini 43 mg azalttı (72 hasta). Çocukta T8 düzeyinde iki taraflı ESP, kontrole göre 24 saat hidromorfon tüketimini %55 azalttı ve ilk 6 saatte ağrıyı düşürdü (80 çocuk). PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
       "anim": [
-       "tap"
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Kuadratus lumborum bloğu (lateral, iki taraflı)",
+      "ev": "Orta · tek randomize çalışma (TAP ile karşılaştırma, 136 hasta)",
+      "er": 1,
+      "w": "Lateral QL ile TAP arasında 24 saat opioid tüketimi, intraoperatif remifentanil ve ağrı skorları benzerdi; blok komplikasyonu yoktu. PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
+      "anim": [
+       "ql1"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "M-TAPA (modifiye torakoabdominal sinir bloğu, perikondriyal yaklaşım)",
+      "ev": "Zayıf · pilot randomize çalışma (TAP ile karşılaştırma, 30 hasta)",
+      "er": 3,
+      "w": "M-TAPA, TAP bloğuna göre ağrı, 24 saat tramadol tüketimi (ortanca 50 mg, iki grupta) ve iyileşme kalitesinde üstün değildi; çalışma keşif amaçlı ve küçük. PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
+      "anim": [
+       "mtapa"
       ]
      },
      {
@@ -2069,46 +2236,60 @@
       "n": "Transversalis fasya plan bloğu (TFPB)",
       "ev": "Zayıf · tek randomize çalışma (çocuk, cerrah tarafından laparoskopi eşliğinde) ve alt karın cerrahisi meta-analizi",
       "er": 2,
-      "w": "Çocuklarda laparoskopik apendektomide laparoskopi eşliğinde TFPB, trokar yeri infiltrasyonuna göre parasetamol gereksinimini azalttı (%36,7 ve %66,7); ağrı skorları istatistiksel olarak farklı değildi. Erişkin laparoskopik apendektomide randomize çalışma bulunamadı. Etki alanı T12–L1 olduğu için suprapubik ve alt kadran port yerlerini kapsar; umbilikal portu (T10) kapsamayabilir.",
+      "w": "Çocuklarda laparoskopik apendektomide laparoskopi eşliğinde TFPB, trokar yeri infiltrasyonuna göre parasetamol gereksinimini azalttı (%36,7 ve %66,7); ağrı skorları istatistiksel olarak farklı değildi. Erişkin laparoskopik apendektomide randomize çalışma bulunamadı. Etki alanı T12–L1 olduğu için suprapubik ve alt kadran port yerlerini kapsar; umbilikal portu (T10) kapsamayabilir. PROSPECT'te yok; güncel randomize çalışmalar esas alınmıştır.",
       "anim": [
        "tfpb"
       ]
-     },
-     {
-      "s": "na",
-      "tech": "plane",
-      "n": "Quadratus lumborum veya erector spinae plan bloğu",
-      "w": "Laparoskopik apendektomiye özgü yeterli randomize çalışma bulunamadı; değerlendirilmedi."
      }
     ],
     "srcx": [
+     "appy",
      "tfpb_appy",
-     "tfpb_ma_lower"
+     "tfpb_ma_lower",
+     "la_ltap_bjs",
+     "la_ltap_cur",
+     "la_tap_ped",
+     "la_ltap_ped",
+     "la_esp_tap",
+     "la_esp_ped",
+     "la_mtapa_tap",
+     "la_ql_tap"
     ]
    },
    "appy_open": {
-    "name": "Açık apendektomi (McBurney/Lanz; PROSPECT özeti yok; randomize çalışma)",
+    "name": "Açık apendektomi (McBurney/Lanz; PROSPECT 2024)",
     "reg": "mid",
     "ap": "open",
-    "src": "appyo",
+    "src": "appy_pro",
     "items": [
      {
-      "s": "opt",
+      "s": "rec",
       "tech": "plane",
       "n": "TAP bloğu (sağ, tek taraflı)",
-      "ev": "Orta · tek randomize çift kör çalışma (52 erişkin)",
-      "er": 2,
-      "w": "USG eşliğinde sağ TAP bloğu ilk 24 saatte morfin tüketimini azalttı (ortalama 28 ve 50 mg) ve ameliyat sonrası erken dönem ile 24. saatte ağrı skorlarını düşürdü; bloğa bağlı komplikasyon görülmedi.",
+      "ev": "Orta · PROSPECT 2024 önerisi ve randomize çift kör çalışma (52 erişkin)",
+      "er": 1,
+      "w": "PROSPECT 2024: açık apendektomide ameliyat öncesi tek taraflı (sağ) TAP bloğu önerilir; parasetamol ve NSAİİ temel, opioid yalnız kurtarma için. Randomize çalışmada USG eşliğinde sağ TAP bloğu ilk 24 saatte morfin tüketimini azalttı (ortalama 28 ve 50 mg) ve erken dönem ile 24. saatte ağrıyı düşürdü; bloğa bağlı komplikasyon görülmedi. Öneri erişkin ve çocuk için geçerlidir.",
       "anim": [
        "tap"
       ]
      },
      {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Kesi öncesi lokal anestezik infiltrasyonu (TAP yapılamıyorsa)",
+      "ev": "Orta · PROSPECT 2024 önerisi",
+      "er": 1,
+      "w": "PROSPECT 2024: TAP bloğu yapılamıyorsa kesi öncesi lokal anestezik infiltrasyonu alternatiftir. Ameliyat sonrası sürekli yara infiltrasyonu için kanıt sınırlı."
+     },
+     {
       "s": "na",
       "tech": "plane",
       "n": "İlioinguinal/iliohipogastrik, QL veya TFPB",
-      "w": "Açık apendektomiye özgü yeterli randomize çalışma bulunamadı; değerlendirilmedi."
+      "w": "Açık apendektomiye özgü yeterli randomize çalışma bulunamadı; PROSPECT 2024'te bu bloklar için öneri yok."
      }
+    ],
+    "srcx": [
+     "appyo"
     ]
    },
    "umb": {

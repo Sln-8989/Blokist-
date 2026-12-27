@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
-  "surum": "1.8.0",
+  "surum": "1.9.0",
   "tarih": "2026-12-27",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi)."
+  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi). 1.8.0 (26 Aralık 2026): laparoskopik inguinal herni onarımı için 16 kaynak eklendi (PubMed ile eşleştirildi). 1.8.1 (27 Aralık 2026): laparoskopik herni için M-TAPA ve OSTAP randomize çalışmaları eklendi (PubMed ile eşleştirildi). 1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.9.0 (27 Aralık 2026): laparoskopik kolesistektomi ve apendektomi için PROSPECT apendektomi 2024 ve 14 güncel meta-analiz/RKÇ eklendi (PubMed ile eşleştirildi)."
  },
  "data": {
   "ESAIC": {
@@ -556,6 +556,82 @@
     "t": "Yazigi ve ark. Günübirlik varikosel cerrahisinde iki taraflı ilioinguinal sinir bloğu (RCT). Ann Fr Anesth Reanim 2002;21:710–712, doi 10.1016/s0750-7658(02)00780-3",
     "u": "https://doi.org/10.1016/s0750-7658(02)00780-3"
    },
+   "lh_tap_ma": {
+    "t": "Meta-analiz, J Pain Res 2026 (Xu ve ark.): laparoskopik inguinal herni onarımında TAP bloğu ve lokal yara infiltrasyonu, 5 çalışma, 273 hasta",
+    "u": "https://doi.org/10.2147/JPR.S652405"
+   },
+   "lh_tap_ctrl": {
+    "t": "Randomize çalışma, J Anaesthesiol Clin Pharmacol 2021 (Sivapurapu ve ark.): TEP onarımında iki taraflı TAP bloğu ve bloksuz kontrol, 60 hasta",
+    "u": "https://doi.org/10.4103/joacp.JOACP_353_19"
+   },
+   "lh_tap_port": {
+    "t": "Randomize çalışma, J Clin Anesth 2016 (Arora ve ark.): laparoskopik herni onarımında TAP bloğu ve port yeri infiltrasyonu, 71 hasta",
+    "u": "https://doi.org/10.1016/j.jclinane.2016.04.047"
+   },
+   "lh_tap_neg": {
+    "t": "Randomize çalışma, Hernia 2025 (Agathis ve ark.): iki taraflı TEP onarımında TAP bloğu ve plasebo, 90 hasta, 1–4. gün",
+    "u": "https://doi.org/10.1007/s10029-025-03261-7"
+   },
+   "lh_ql_tap1": {
+    "t": "Randomize çalışma, Indian J Anaesth 2023 (Roy ve ark.): TAPP onarımında transmüsküler kuadratus lumborum (QL) bloğu ve TAP bloğu, 40 hasta",
+    "u": "https://doi.org/10.4103/ija.ija_304_22"
+   },
+   "lh_ql_tap2": {
+    "t": "Randomize çalışma, Acta Anaesthesiol Scand 2023 (Sørenstua ve ark.): laparoskopik herni onarımında anterior kuadratus lumborum (QL) bloğu ve TAP bloğu, 60 hasta",
+    "u": "https://doi.org/10.1111/aas.14160"
+   },
+   "lh_ql_sole": {
+    "t": "Randomize çalışma, Sci Rep 2020 (Favaro ve ark.): TEP onarımında tek anestezi olarak kuadratus lumborum (QL) bloğu ve sedasyon ile genel anestezi, 46 hasta",
+    "u": "https://doi.org/10.1038/s41598-020-65604-x"
+   },
+   "lh_esp_ma": {
+    "t": "Meta-analiz, World J Surg 2025 (Nadeem ve ark.): inguinal herni onarımında erector spinae plan (ESP) bloğu, 6 randomize çalışma",
+    "u": "https://doi.org/10.1002/wjs.70105"
+   },
+   "lh_esp_rct": {
+    "t": "Randomize çalışma, Turk J Med Sci 2022 (Altınsoy ve ark.): laparoskopik herni onarımında tek taraflı erector spinae plan (ESP) bloğu ve bloksuz kontrol, 60 hasta",
+    "u": "https://doi.org/10.55730/1300-0144.5355"
+   },
+   "lh_pila": {
+    "t": "Randomize çalışma, Wideochir Inne Tech Maloinwazyjne 2020 (Çolak ve ark.): TEP onarımında preperitoneal alana ve port yerlerine bupivakain infiltrasyonu, 65 hasta",
+    "u": "https://doi.org/10.5114/wiitm.2019.84385"
+   },
+   "lh_ldai": {
+    "t": "Randomize çalışma, Surg Endosc 2022 (Viñas ve ark.): TAPP onarımında laparoskopi eşliğinde lokal anestezik infiltrasyonu ve ultrason eşliğinde TAP bloğu, 62 hasta",
+    "u": "https://doi.org/10.1007/s00464-021-08775-6"
+   },
+   "lh_latap": {
+    "t": "Randomize çalışma, Hernia 2018 (Mughal ve ark.): TEP onarımında laparoskopi eşliğinde TAP bloğu ve periportal infiltrasyon, 60 hasta",
+    "u": "https://doi.org/10.1007/s10029-018-1819-8"
+   },
+   "lh_mtapa": {
+    "t": "Gözlemsel karşılaştırma, BMC Anesthesiol 2026 (Sarıdede ve ark.): TEP onarımında M-TAPA ve lateral TAP bloğu, 63 hasta",
+    "u": "https://doi.org/10.1186/s12871-026-04170-7"
+   },
+   "lh_spinal": {
+    "t": "Sistematik derleme, Surg Endosc 2018 (Baloyiannis ve ark.): TEP onarımında spinal anestezi, 8 çalışma, 1311 hasta",
+    "u": "https://doi.org/10.1007/s00464-018-6083-6"
+   },
+   "lh_ped_sr": {
+    "t": "Sistematik derleme, J Pediatr Surg 2026 (Katneni ve ark.): çocukta laparoskopik inguinal herni onarımında rejyonel teknikler (rektus kılıf, TAP, kuadratus lumborum, kaudal, lokal infiltrasyon), 8 çalışma, 770 çocuk",
+    "u": "https://doi.org/10.1016/j.jpedsurg.2026.163499"
+   },
+   "lh_ped_ql": {
+    "t": "Randomize çalışma, J Anaesthesiol Clin Pharmacol 2024 (El Malla ve ark.): çocukta laparoskopik herni onarımında anterior ve posterior kuadratus lumborum (QL) bloğu, 60 çocuk",
+    "u": "https://doi.org/10.4103/joacp.joacp_366_22"
+   },
+   "lh_mtapa_rct": {
+    "t": "Randomize çalışma, Braz J Anesthesiol 2023 (Alver ve ark.): TAPP onarımında M-TAPA ve cerrahi infiltrasyon, 60 hasta",
+    "u": "https://doi.org/10.1016/j.bjane.2023.05.001"
+   },
+   "lh_mtapa_ostap": {
+    "t": "Randomize eşdeğerlik çalışması, Ağrı 2026;38:38–46 (Alver ve ark.): TAPP onarımında M-TAPA ve oblik subkostal TAP (OSTAP) bloğu, 60 hasta",
+    "u": "https://doi.org/10.14744/agri.2025.50336"
+   },
+   "lh_pro_open": {
+    "t": "PROSPECT: inguinal herni onarımı özeti (2019, yalnız açık onarım): lokal infiltrasyon ve/veya rejyonel analjezi, ilioinguinal/iliohipogastrik veya TAP bloğu, derece A",
+    "u": "https://esraeurope.org/wp-content/uploads/2020/08/Summary-recommendations_Hernia-repair_2019_ENG.pdf"
+   },
    "eoi_lc_ctrl": {
     "t": "Randomize çalışma, Saudi Med J 2023 (Korkusuz ve ark.): bilateral EOI bloğu ve kontrol, laparoskopik kolesistektomi, 80 hasta",
     "u": "https://doi.org/10.15537/smj.2023.44.10.20230350"
@@ -643,6 +719,66 @@
    "ostap_amin26": {
     "t": "Randomize çalışma, Minerva Anestesiol 2026 (Amin ve ark.): acil orta hat laparotomide ESP ve oblik subkostal TAP, 70 hasta",
     "u": "https://doi.org/10.23736/S0375-9393.25.19332-2"
+   },
+   "lc_esp_ma": {
+    "t": "Meta-analiz, Int J Surg 2026 (Chooklin ve ark.): laparoskopik kolesistektomide erektör spina plan (ESP) bloğu; TAP, port yeri infiltrasyonu ve bloksuz kontrolle, 36 RKÇ",
+    "u": "https://doi.org/10.1097/JS9.0000000000004985"
+   },
+   "lc_esp_tap_ma": {
+    "t": "Meta-analiz, Front Med 2024 (Zewdu ve ark.): laparoskopik kolesistektomide ESP ve TAP bloğu, 8 RKÇ, 542 hasta",
+    "u": "https://doi.org/10.3389/fmed.2024.1399253"
+   },
+   "lc_esp_ostap_ma": {
+    "t": "Meta-analiz, BMC Anesthesiol 2025 (Saleem ve ark.): laparoskopik kolesistektomide ESP ve oblik subkostal TAP (OSTAP) bloğu, 5 RKÇ, 372 hasta",
+    "u": "https://doi.org/10.1186/s12871-025-03059-1"
+   },
+   "lc_ltap_ma": {
+    "t": "Meta-analiz, Medicine 2026 (Javed ve ark.): laparoskopik kolesistektomide laparoskopi eşliğinde TAP bloğu ve port yeri infiltrasyonu, 8 RKÇ, 711 hasta",
+    "u": "https://doi.org/10.1097/MD.0000000000050488"
+   },
+   "lc_stap_ma": {
+    "t": "Meta-analiz, Medicine 2024 (Park ve ark.): laparoskopik kolesistektomide ultrason eşliğinde subkostal TAP bloğu ve yara infiltrasyonu, 6 RKÇ, 314 hasta",
+    "u": "https://doi.org/10.1097/MD.0000000000038044"
+   },
+   "lc_tap_usl_ma": {
+    "t": "Meta-analiz, Surgeon 2025 (Davey ve ark.): laparoskopik kolesistektomide ultrason ve laparoskopi eşliğinde TAP bloğu, 6 RKÇ, 428 hasta",
+    "u": "https://doi.org/10.1016/j.surge.2025.05.003"
+   },
+   "appy_pro": {
+    "t": "PROSPECT: apendektomi (Freys ve ark., Eur J Anaesthesiol 2024): laparoskopik apendektomide intraperitoneal lokal anestezik önerilir; laparoskopik apendektomide TAP bloğu için kanıt sınırlı",
+    "u": "https://doi.org/10.1097/EJA.0000000000001953"
+   },
+   "la_ltap_bjs": {
+    "t": "Çok merkezli randomize çalışma, Br J Surg 2025 (Daly ve ark.): laparoskopik apendektomide laparoskopi eşliğinde TAP bloğu ve port yeri infiltrasyonu, 171 hasta",
+    "u": "https://doi.org/10.1093/bjs/znaf257"
+   },
+   "la_ltap_cur": {
+    "t": "Randomize çalışma, Cureus 2026 (Taşdelen ve ark.): laparoskopik apendektomide laparoskopi eşliğinde TAP bloğu ve trokar yeri infiltrasyonu (eşit doz), 60 hasta",
+    "u": "https://doi.org/10.7759/cureus.118156"
+   },
+   "la_tap_ped": {
+    "t": "Çok merkezli faz III randomize çalışma, Eur J Anaesthesiol 2026 (Bloy ve ark.): çocukta laparoskopik apendektomide TAP bloğu ve yara infiltrasyonu, 96 çocuk",
+    "u": "https://doi.org/10.1097/EJA.0000000000002367"
+   },
+   "la_ltap_ped": {
+    "t": "Randomize çalışma, Pediatr Surg Int 2025 (Elwahab ve ark.): çocukta laparoskopik apendektomide laparoskopi eşliğinde TAP bloğu ve port yeri infiltrasyonu, 90 çocuk",
+    "u": "https://doi.org/10.1007/s00383-025-05967-2"
+   },
+   "la_esp_tap": {
+    "t": "Randomize çalışma, Anesthesiol Res Pract 2026 (Mohamed Soliman ve ark.): erişkin laparoskopik apendektomide erektör spina plan (ESP) bloğu ve TAP bloğu, 72 hasta",
+    "u": "https://doi.org/10.1155/anrp/6654154"
+   },
+   "la_esp_ped": {
+    "t": "Randomize çalışma, Front Pediatr 2026 (Yang ve ark.): çocukta laparoskopik apendektomide erektör spina plan (ESP) bloğu ve kontrol, 80 çocuk",
+    "u": "https://doi.org/10.3389/fped.2026.1803495"
+   },
+   "la_mtapa_tap": {
+    "t": "Pilot randomize çalışma, J Pain Res 2026 (Tekcan ve ark.): laparoskopik apendektomide M-TAPA ve TAP bloğu, 30 hasta",
+    "u": "https://doi.org/10.2147/JPR.S575244"
+   },
+   "la_ql_tap": {
+    "t": "Randomize çalışma, Ann Med Surg 2022 (Sertçakacılar ve ark.): laparoskopik apendektomide lateral kuadratus lumborum (QL) bloğu ve TAP bloğu, 136 hasta",
+    "u": "https://doi.org/10.1016/j.amsu.2022.104002"
    }
   },
   "ASRA5SRC": {

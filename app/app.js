@@ -54,7 +54,6 @@ function APP(D){
     'thorax-open':'',
     'lower-open':'Açık kolorektal cerrahi için özet henüz eklenmedi.',
     'upper-open':'Açık üst batın cerrahisi için özet henüz eklenmedi.',
-    'groin-closed':'PROSPECT 2019 herni özeti yalnızca açık inguinal onarımı kapsar. Laparoskopik herni için özet bulunmadı.',
     'breast-closed':'Kapalı meme cerrahisi için özet bulunmadı.',
     'limb-closed':'Alt ekstremitede kapalı (artroskopik) cerrahi için özet eklenmedi.',
     'spine-closed':'Kapalı (endoskopik, minimal invaziv) omurga cerrahisi için özet eklenmedi.'
@@ -400,7 +399,7 @@ function APP(D){
   /* Aynı koordinatlı etiketli çizim ve USG benzetimini üst üste koyan karşılaştırma kaydırıcısı */
   function inner(h){var a=h.indexOf('<svg'),b=h.indexOf('</svg>')+6;return {svg:h.slice(a,b),after:h.slice(b)}}
   var A3T=Date.now();
-  var A3P={chole_open:1,appy:1,appy_open:1,umb:1,pd:1,sleeve:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,iliac_graft:1,varicocele:1,ddh:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={ostap:1,pasc:1,shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
+  var A3P={chole_open:1,appy:1,appy_open:1,umb:1,pd:1,sleeve:1,thor:1,vats:1,shoulder:1,hand_forearm:1,breast_major:1,breast_minor:1,chole:1,hernia:1,hernia_lap:1,iliac_graft:1,varicocele:1,ddh:1,lhyst:1,colo_open:1,hyst_open:1,upper_open:1,prost_open:1,prost_vats:1,cs:1,tka:1,tha:1,colo_lap:1,hip:1,ankle:1,tibia:1,clavicle:1,acl:1,forefoot:1,amput:1,spine_lumbar:1,femur_shaft:1,ankle_arth:1},A3B={ostap:1,pasc:1,shp:1,icnb:1,itp:1,lpb:1,sci:1,tap:1,ql1:1,esp:1,peng:1,pecs1:1,pecs2:1,sap:1,pvb:1,rib:1,spsip:1,mtapa:1,eoi:1,rifpb:1,rsb:1,ql2:1,ql3:1,tfpb:1,ii:1,tlip:1,epidural:1,spinal:1,isb:1,scb:1,icb:1,ccb:1,axb:1,ssn:1,ssna:1,axn:1,cpb:1,sgb:1,fam:1,uas:1,fib:1,sifib:1,fnb:1,ftb:1,acb:1,saphen:1,pop:1,ipack:1,gnb:1,ankle:1,lfcn:1};
   function a3dBtn(kind,k,lbl){return '<button type="button" class="play a3d" data-a3d="'+kind+':'+k+'">'+lbl+'</button>'}
   /* Kaynak listeleri: hiçbir yerde uzun liste açık durmaz; "Kaynaklar (n)" düğmesiyle yerinde açılır */
   function srcBtn(id,n,sm){return '<button type="button" class="srcbtn'+(sm?' sm':'')+'" aria-expanded="false" aria-controls="'+id+'"><span>Kaynaklar <span class="srccnt">('+n+')</span></span><span aria-hidden="true" class="srcarr">▾</span></button>'}
