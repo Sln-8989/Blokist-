@@ -524,15 +524,15 @@ var BLOK = {
     pkg: 'kar', cvx: 1, name: ['Kuadratus lumborum bloğu (QL3, transmüsküler)', 'Quadratus lumborum block (QL3, transmuscular)'],
     title: ['Sanal prob · QL3 (sağ, L4 düzeyi, yonca işareti)', 'Virtual probe · QL3 (right, L4 level, shamrock sign)'],
     /* hasta lateral dekübitus; konveks prob iliak krista üstünde posterior aksiller hatta transvers, yonca işareti (TÇ, QL, psoas, ESK); iğne arkadan öne QL'yi geçer, uç QL ile psoas arasındaki fasya planında (Dam 2017; Hansen 2019) */
-    up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-79.5, -60.5, 1025], tip3: [-31.7, -39.4, 1025], la3: { at: [-31.7, -39.4, 1025], r: [14, 14, 4] },
+    up: [-0.7, 0, -0.7], pn: [0, 1, 0], tgt: [-79.5, -60.5, 1025], tip3: [-41.1, -36.0, 1025], la3: { at: [-31.7, -39.4, 1025], r: [14, 14, 4] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 100, nerve: 'ql', anchors: [['ql', [372, 258]], ['pso', [285, 412]]],
     names: { ql: ['QL', 'QL'], pso: ['PM', 'PM'], lng: ['ESK', 'ESM'], ilc: ['İliokostalis', 'Iliocostalis'], lat: ['LD', 'LD'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], kid: ['Böbrek', 'Kidney'], l4: ['L4', 'L4'], l3: ['L3', 'L3'] },
     img: 'usg-ql3.jpg', size: [660, 552], box: [0, 0, 660, 552], lab: [["m", 262, 122, "EO", "EO"], ["m", 170, 132, "İO", "IO"], ["m", 205, 170, "TA", "TA"], ["m", 428, 182, "LD", "LD"], ["m", 372, 258, "QL", "QL"], ["m", 285, 412, "PM", "PM"], ["m", 598, 337, "ESK", "ESM"], ["b", 470, 420, "TÇ", "TP"], ["b", 330, 524, "VK", "VB"]],
-    /* Sln 27 Ara 2026: "iğne daha alt tarafa gelmeli": uç QL'nin derin (anterior) kenarında, QL ile psoas majör arasındaki fasya planında (Børglum 2013; Dam 2017). 3B'de prob 60 mm kraniale alındı: önceki uzman pozunda kesit iliak kanattan geçiyor, QL kesite girmiyordu */
+    /* Sln 27 Ara 2026: "iğne daha alt tarafa gelmeli": uç QL'nin derin (anterior) kenarında, QL ile psoas majör arasındaki fasya planında (Børglum 2013; Dam 2017); Sln: "İğneyi 1cm geri çekelim" → uç 10 mm geri, LA planda kalır. 3B'de prob 60 mm kraniale alındı: önceki uzman pozunda kesit iliak kanattan geçiyor, QL kesite girmiyordu */
     /* uç QL'nin alt (ön) kenarında, QL ile psoas arasındaki planda; LA kas içine taşmaz (laIn) */
     /* Sln 25 Ara 2026: "QL3 TA ve QL altına yayılan koltuk değneği şeklinde": LA QL'nin ön kenarı boyunca (sap) uzanır, QL'nin lateral kenarından TA'nın altına kollanır (koltuk); kaslara girmez */
     /* Sln 25 Ara 2026: "QL3 blokta probu konveks prob göster ve iğne TA ile QL kas arasına gelsin" */
-    needle: [[619, 75], [307, 350]], tip: [312, 346], la: { cx: 345, cy: 340, rx: 110, ry: 55, rot: 10 }, art: [],
+    needle: [[619, 75], [348, 314]], tip: [353, 310], la: { cx: 345, cy: 340, rx: 110, ry: 55, rot: 10 }, art: [],
     laIn: [[452, 362], [452, 384], [300, 356], [282, 342], [274, 252], [200, 240], [196, 222], [322, 232], [300, 252], [300, 334]],
     ev: [[0, 3000, ['İğne arkadan öne düzlem içi, QL\'nin içinden geçer.', 'The needle advances posterior to anterior in plane, through QL.']],
       [3000, 5200, ['1. Test dozu: LA QL ile psoas majör arasında görünür.', '1. Test dose: LA appears between QL and psoas major.']],
