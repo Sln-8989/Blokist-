@@ -453,10 +453,28 @@ function APP(D){
     d.showModal();
   }
   window.BN_3dFallback=fallback3D;
+  /* Sanal prob (sanal-prob.js) tam ekran açılır; üst çubuğa Kapat düğmesi eklenir, blok değişince de yeniden eklenir; geri hareketi ve Esc kapatır. */
+  function svpOpen(m,k,src){
+    var de=document.documentElement,ov=de.style.overflow,done=false;
+    function fin(){if(done)return;done=true;mo.disconnect();window.removeEventListener('popstate',onpop);document.removeEventListener('keydown',onkey);de.style.overflow=ov;if(src&&src.isConnected)src.focus()}
+    function shut(){if(done)return;m.close();fin();if(history.state&&history.state.svp)history.back()}
+    function onpop(){if(!done){m.close();fin()}}
+    function onkey(e){if(e.key==='Escape')shut()}
+    function addX(){var r=document.querySelector('.svp');if(!r){fin();return}var h=r.querySelector('.svp-h');if(!h||h.querySelector('.svp-x'))return;
+      var x=document.createElement('button');x.type='button';x.className='svp-x';x.textContent='✕ '+(bnEN()?'Close':'Kapat');x.setAttribute('aria-label',bnEN()?'Close virtual probe':'Sanal probu kapat');
+      x.style.cssText='margin-left:auto;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid #4a6a73;background:#16252b;color:#E5EEF0;font:inherit;cursor:pointer';
+      x.onclick=shut;var t=h.querySelector('b');h.insertBefore(x,t?t.nextSibling:null)}
+    var mo=new MutationObserver(addX);
+    return m.open(k,document.body).then(function(){
+      de.style.overflow='hidden';mo.observe(document.body,{childList:true});addX();
+      try{history.pushState({svp:1},'')}catch(e){}
+      window.addEventListener('popstate',onpop);document.addEventListener('keydown',onkey);
+    },function(e){var r=document.querySelector('.svp');if(r)m.close();throw e});
+  }
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-a3d]');if(!b)return;var v=b.getAttribute('data-a3d').split(':');
     b.disabled=true;
-    (v[0]==='g'?import('./anat-gercek.js?t='+A3T).then(function(m){return m.open(v[1],b)}):v[0]==='a'&&/^(leg|arm|hip|plexus)$/.test(v[1])?import('./atlas-limb.js?t='+A3T).then(function(m){m.openLimb(v[1],v[2],b)}):
+    (v[0]==='v'?import('./sanal-prob.js?t='+A3T).then(function(m){return svpOpen(m,v[1],b)}):v[0]==='g'?import('./anat-gercek.js?t='+A3T).then(function(m){return m.open(v[1],b)}):v[0]==='a'&&/^(leg|arm|hip|plexus)$/.test(v[1])?import('./atlas-limb.js?t='+A3T).then(function(m){m.openLimb(v[1],v[2],b)}):
       v[0]==='a'?import('./atlas3d.js?t='+A3T).then(function(m){m.openAtlas(v[1],v[2],b)}):
       import('./anat3d.js?t='+A3T).then(function(m){m.open(v[0],v[1],v[2],b)}))
     .catch(function(){fallback3D(v[0],v[1],v[2],b)}).finally(function(){b.disabled=false});
@@ -711,7 +729,7 @@ function APP(D){
       src:[['Delbos 2019',D+'10.1016/j.bpa.2019.05.002']]};
     var P={};Object.keys(C).forEach(function(k){P[k]=function(){return gen(C[k])}});P._C=C;P._B=B;return P;
   })();
-  function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')+(GERC[k]?a3dBtn('g',k,bnEN()?'Realistic 3D anatomy (BodyParts3D)':'Gerçekçi 3B anatomi (BodyParts3D)'):'')}
+  function blockFig(k,key){return blockFig0(k,key)+(PLANE[k]?PLANE[k]():'')+(A3B[k]?a3dBtn('b',k+':'+String(key).split(':')[0],'3B prob yerleşimi'):'')+(ATLB[k]?a3dBtn('a','abdwall:'+ATLB[k],'3B atlas: gövde duvarı katmanları'):'')+(ATLL[k]?a3dBtn('a',ATLL[k]+':'+k,ATLN[ATLL[k]]):'')+(GERC[k]?a3dBtn('g',k,bnEN()?'Realistic 3D anatomy (BodyParts3D)':'Gerçekçi 3B anatomi (BodyParts3D)'):'')+(GERC[k]?a3dBtn('v',k,bnEN()?'Virtual probe: 3D anatomy and ultrasound':'Sanal prob: 3B anatomi ve USG'):'')}
   function blockFig0(k,key){
     if(!CZ[k])return (ANIM[k]?ANIM[k]():'')+usgLinks(k);
     var s=CZ[k],sk=inner(czSk(s)),us=inner(czUs(s)),id=key+':'+k,p=cmpPos[id]==null?50:cmpPos[id];
