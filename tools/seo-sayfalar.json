@@ -1,0 +1,1458 @@
+[
+ {
+  "loc": "/blok/oblik-subkostal-tap-ostap-blogu/",
+  "alt": {
+   "tr": "/blok/oblik-subkostal-tap-ostap-blogu/",
+   "en": "/en/block/oblique-subcostal-tap-ostap-block/"
+  },
+  "dosya": "blok/oblik-subkostal-tap-ostap-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/oblique-subcostal-tap-ostap-block/",
+  "alt": {
+   "en": "/en/block/oblique-subcostal-tap-ostap-block/",
+   "tr": "/blok/oblik-subkostal-tap-ostap-blogu/"
+  },
+  "dosya": "en/block/oblique-subcostal-tap-ostap-block/index.html"
+ },
+ {
+  "loc": "/blok/interskalen-blok/",
+  "alt": {
+   "tr": "/blok/interskalen-blok/",
+   "en": "/en/block/interscalene-block/"
+  },
+  "dosya": "blok/interskalen-blok/index.html"
+ },
+ {
+  "loc": "/en/block/interscalene-block/",
+  "alt": {
+   "en": "/en/block/interscalene-block/",
+   "tr": "/blok/interskalen-blok/"
+  },
+  "dosya": "en/block/interscalene-block/index.html"
+ },
+ {
+  "loc": "/blok/erektor-spina-plan-blogu/",
+  "alt": {
+   "tr": "/blok/erektor-spina-plan-blogu/",
+   "en": "/en/block/erector-spinae-plane-block/"
+  },
+  "dosya": "blok/erektor-spina-plan-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/erector-spinae-plane-block/",
+  "alt": {
+   "en": "/en/block/erector-spinae-plane-block/",
+   "tr": "/blok/erektor-spina-plan-blogu/"
+  },
+  "dosya": "en/block/erector-spinae-plane-block/index.html"
+ },
+ {
+  "loc": "/blok/lateral-tap-blogu/",
+  "alt": {
+   "tr": "/blok/lateral-tap-blogu/",
+   "en": "/en/block/lateral-tap-block/"
+  },
+  "dosya": "blok/lateral-tap-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/lateral-tap-block/",
+  "alt": {
+   "en": "/en/block/lateral-tap-block/",
+   "tr": "/blok/lateral-tap-blogu/"
+  },
+  "dosya": "en/block/lateral-tap-block/index.html"
+ },
+ {
+  "loc": "/blok/adduktor-kanal-blogu/",
+  "alt": {
+   "tr": "/blok/adduktor-kanal-blogu/",
+   "en": "/en/block/adductor-canal-block/"
+  },
+  "dosya": "blok/adduktor-kanal-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/adductor-canal-block/",
+  "alt": {
+   "en": "/en/block/adductor-canal-block/",
+   "tr": "/blok/adduktor-kanal-blogu/"
+  },
+  "dosya": "en/block/adductor-canal-block/index.html"
+ },
+ {
+  "loc": "/blok/femoral-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/femoral-sinir-blogu/",
+   "en": "/en/block/femoral-nerve-block/"
+  },
+  "dosya": "blok/femoral-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/femoral-nerve-block/",
+  "alt": {
+   "en": "/en/block/femoral-nerve-block/",
+   "tr": "/blok/femoral-sinir-blogu/"
+  },
+  "dosya": "en/block/femoral-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/fasya-iliaka-blogu-infrainguinal/",
+  "alt": {
+   "tr": "/blok/fasya-iliaka-blogu-infrainguinal/",
+   "en": "/en/block/fascia-iliaca-block-infrainguinal/"
+  },
+  "dosya": "blok/fasya-iliaka-blogu-infrainguinal/index.html"
+ },
+ {
+  "loc": "/en/block/fascia-iliaca-block-infrainguinal/",
+  "alt": {
+   "en": "/en/block/fascia-iliaca-block-infrainguinal/",
+   "tr": "/blok/fasya-iliaka-blogu-infrainguinal/"
+  },
+  "dosya": "en/block/fascia-iliaca-block-infrainguinal/index.html"
+ },
+ {
+  "loc": "/blok/suprainguinal-fasya-iliaka-blogu/",
+  "alt": {
+   "tr": "/blok/suprainguinal-fasya-iliaka-blogu/",
+   "en": "/en/block/suprainguinal-fascia-iliaca-block/"
+  },
+  "dosya": "blok/suprainguinal-fasya-iliaka-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/suprainguinal-fascia-iliaca-block/",
+  "alt": {
+   "en": "/en/block/suprainguinal-fascia-iliaca-block/",
+   "tr": "/blok/suprainguinal-fasya-iliaka-blogu/"
+  },
+  "dosya": "en/block/suprainguinal-fascia-iliaca-block/index.html"
+ },
+ {
+  "loc": "/blok/peng-blogu/",
+  "alt": {
+   "tr": "/blok/peng-blogu/",
+   "en": "/en/block/peng-block/"
+  },
+  "dosya": "blok/peng-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/peng-block/",
+  "alt": {
+   "en": "/en/block/peng-block/",
+   "tr": "/blok/peng-blogu/"
+  },
+  "dosya": "en/block/peng-block/index.html"
+ },
+ {
+  "loc": "/blok/popliteal-siyatik-blok/",
+  "alt": {
+   "tr": "/blok/popliteal-siyatik-blok/",
+   "en": "/en/block/popliteal-sciatic-block/"
+  },
+  "dosya": "blok/popliteal-siyatik-blok/index.html"
+ },
+ {
+  "loc": "/en/block/popliteal-sciatic-block/",
+  "alt": {
+   "en": "/en/block/popliteal-sciatic-block/",
+   "tr": "/blok/popliteal-siyatik-blok/"
+  },
+  "dosya": "en/block/popliteal-sciatic-block/index.html"
+ },
+ {
+  "loc": "/blok/torasik-paravertebral-blok/",
+  "alt": {
+   "tr": "/blok/torasik-paravertebral-blok/",
+   "en": "/en/block/thoracic-paravertebral-block/"
+  },
+  "dosya": "blok/torasik-paravertebral-blok/index.html"
+ },
+ {
+  "loc": "/en/block/thoracic-paravertebral-block/",
+  "alt": {
+   "en": "/en/block/thoracic-paravertebral-block/",
+   "tr": "/blok/torasik-paravertebral-blok/"
+  },
+  "dosya": "en/block/thoracic-paravertebral-block/index.html"
+ },
+ {
+  "loc": "/blok/pecs-i/",
+  "alt": {
+   "tr": "/blok/pecs-i/",
+   "en": "/en/block/pecs-i/"
+  },
+  "dosya": "blok/pecs-i/index.html"
+ },
+ {
+  "loc": "/en/block/pecs-i/",
+  "alt": {
+   "en": "/en/block/pecs-i/",
+   "tr": "/blok/pecs-i/"
+  },
+  "dosya": "en/block/pecs-i/index.html"
+ },
+ {
+  "loc": "/blok/pecs-ii/",
+  "alt": {
+   "tr": "/blok/pecs-ii/",
+   "en": "/en/block/pecs-ii/"
+  },
+  "dosya": "blok/pecs-ii/index.html"
+ },
+ {
+  "loc": "/en/block/pecs-ii/",
+  "alt": {
+   "en": "/en/block/pecs-ii/",
+   "tr": "/blok/pecs-ii/"
+  },
+  "dosya": "en/block/pecs-ii/index.html"
+ },
+ {
+  "loc": "/blok/serratus-anterior-plan-blogu/",
+  "alt": {
+   "tr": "/blok/serratus-anterior-plan-blogu/",
+   "en": "/en/block/serratus-anterior-plane-block/"
+  },
+  "dosya": "blok/serratus-anterior-plan-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/serratus-anterior-plane-block/",
+  "alt": {
+   "en": "/en/block/serratus-anterior-plane-block/",
+   "tr": "/blok/serratus-anterior-plan-blogu/"
+  },
+  "dosya": "en/block/serratus-anterior-plane-block/index.html"
+ },
+ {
+  "loc": "/blok/kuadratus-lumborum-blogu-ql1-lateral/",
+  "alt": {
+   "tr": "/blok/kuadratus-lumborum-blogu-ql1-lateral/",
+   "en": "/en/block/quadratus-lumborum-block-ql1-lateral/"
+  },
+  "dosya": "blok/kuadratus-lumborum-blogu-ql1-lateral/index.html"
+ },
+ {
+  "loc": "/en/block/quadratus-lumborum-block-ql1-lateral/",
+  "alt": {
+   "en": "/en/block/quadratus-lumborum-block-ql1-lateral/",
+   "tr": "/blok/kuadratus-lumborum-blogu-ql1-lateral/"
+  },
+  "dosya": "en/block/quadratus-lumborum-block-ql1-lateral/index.html"
+ },
+ {
+  "loc": "/blok/kuadratus-lumborum-blogu-ql2-posterior/",
+  "alt": {
+   "tr": "/blok/kuadratus-lumborum-blogu-ql2-posterior/",
+   "en": "/en/block/quadratus-lumborum-block-ql2-posterior/"
+  },
+  "dosya": "blok/kuadratus-lumborum-blogu-ql2-posterior/index.html"
+ },
+ {
+  "loc": "/en/block/quadratus-lumborum-block-ql2-posterior/",
+  "alt": {
+   "en": "/en/block/quadratus-lumborum-block-ql2-posterior/",
+   "tr": "/blok/kuadratus-lumborum-blogu-ql2-posterior/"
+  },
+  "dosya": "en/block/quadratus-lumborum-block-ql2-posterior/index.html"
+ },
+ {
+  "loc": "/blok/kuadratus-lumborum-blogu-ql3-transmuskuler/",
+  "alt": {
+   "tr": "/blok/kuadratus-lumborum-blogu-ql3-transmuskuler/",
+   "en": "/en/block/quadratus-lumborum-block-ql3-transmuscular/"
+  },
+  "dosya": "blok/kuadratus-lumborum-blogu-ql3-transmuskuler/index.html"
+ },
+ {
+  "loc": "/en/block/quadratus-lumborum-block-ql3-transmuscular/",
+  "alt": {
+   "en": "/en/block/quadratus-lumborum-block-ql3-transmuscular/",
+   "tr": "/blok/kuadratus-lumborum-blogu-ql3-transmuskuler/"
+  },
+  "dosya": "en/block/quadratus-lumborum-block-ql3-transmuscular/index.html"
+ },
+ {
+  "loc": "/blok/rektus-kilif-blogu/",
+  "alt": {
+   "tr": "/blok/rektus-kilif-blogu/",
+   "en": "/en/block/rectus-sheath-block/"
+  },
+  "dosya": "blok/rektus-kilif-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/rectus-sheath-block/",
+  "alt": {
+   "en": "/en/block/rectus-sheath-block/",
+   "tr": "/blok/rektus-kilif-blogu/"
+  },
+  "dosya": "en/block/rectus-sheath-block/index.html"
+ },
+ {
+  "loc": "/blok/ilioinguinal-iliohipogastrik-blok/",
+  "alt": {
+   "tr": "/blok/ilioinguinal-iliohipogastrik-blok/",
+   "en": "/en/block/ilioinguinal-iliohypogastric-block/"
+  },
+  "dosya": "blok/ilioinguinal-iliohipogastrik-blok/index.html"
+ },
+ {
+  "loc": "/en/block/ilioinguinal-iliohypogastric-block/",
+  "alt": {
+   "en": "/en/block/ilioinguinal-iliohypogastric-block/",
+   "tr": "/blok/ilioinguinal-iliohipogastrik-blok/"
+  },
+  "dosya": "en/block/ilioinguinal-iliohypogastric-block/index.html"
+ },
+ {
+  "loc": "/blok/m-tapa/",
+  "alt": {
+   "tr": "/blok/m-tapa/",
+   "en": "/en/block/m-tapa/"
+  },
+  "dosya": "blok/m-tapa/index.html"
+ },
+ {
+  "loc": "/en/block/m-tapa/",
+  "alt": {
+   "en": "/en/block/m-tapa/",
+   "tr": "/blok/m-tapa/"
+  },
+  "dosya": "en/block/m-tapa/index.html"
+ },
+ {
+  "loc": "/blok/eksternal-oblik-interkostal-eoi-blok/",
+  "alt": {
+   "tr": "/blok/eksternal-oblik-interkostal-eoi-blok/",
+   "en": "/en/block/external-oblique-intercostal-eoi-block/"
+  },
+  "dosya": "blok/eksternal-oblik-interkostal-eoi-blok/index.html"
+ },
+ {
+  "loc": "/en/block/external-oblique-intercostal-eoi-block/",
+  "alt": {
+   "en": "/en/block/external-oblique-intercostal-eoi-block/",
+   "tr": "/blok/eksternal-oblik-interkostal-eoi-blok/"
+  },
+  "dosya": "en/block/external-oblique-intercostal-eoi-block/index.html"
+ },
+ {
+  "loc": "/blok/torakolomber-interfasyal-plan-tlip-blogu/",
+  "alt": {
+   "tr": "/blok/torakolomber-interfasyal-plan-tlip-blogu/",
+   "en": "/en/block/thoracolumbar-interfascial-plane-tlip-block/"
+  },
+  "dosya": "blok/torakolomber-interfasyal-plan-tlip-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/thoracolumbar-interfascial-plane-tlip-block/",
+  "alt": {
+   "en": "/en/block/thoracolumbar-interfascial-plane-tlip-block/",
+   "tr": "/blok/torakolomber-interfasyal-plan-tlip-blogu/"
+  },
+  "dosya": "en/block/thoracolumbar-interfascial-plane-tlip-block/index.html"
+ },
+ {
+  "loc": "/blok/transversalis-fasya-plan-blogu/",
+  "alt": {
+   "tr": "/blok/transversalis-fasya-plan-blogu/",
+   "en": "/en/block/transversalis-fascia-plane-block/"
+  },
+  "dosya": "blok/transversalis-fasya-plan-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/transversalis-fascia-plane-block/",
+  "alt": {
+   "en": "/en/block/transversalis-fascia-plane-block/",
+   "tr": "/blok/transversalis-fasya-plan-blogu/"
+  },
+  "dosya": "en/block/transversalis-fascia-plane-block/index.html"
+ },
+ {
+  "loc": "/blok/intertransvers-cikinti-itp-blogu/",
+  "alt": {
+   "tr": "/blok/intertransvers-cikinti-itp-blogu/",
+   "en": "/en/block/intertransverse-process-itp-block/"
+  },
+  "dosya": "blok/intertransvers-cikinti-itp-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/intertransverse-process-itp-block/",
+  "alt": {
+   "en": "/en/block/intertransverse-process-itp-block/",
+   "tr": "/blok/intertransvers-cikinti-itp-blogu/"
+  },
+  "dosya": "en/block/intertransverse-process-itp-block/index.html"
+ },
+ {
+  "loc": "/blok/romboid-interkostal-blok/",
+  "alt": {
+   "tr": "/blok/romboid-interkostal-blok/",
+   "en": "/en/block/rhomboid-intercostal-block/"
+  },
+  "dosya": "blok/romboid-interkostal-blok/index.html"
+ },
+ {
+  "loc": "/en/block/rhomboid-intercostal-block/",
+  "alt": {
+   "en": "/en/block/rhomboid-intercostal-block/",
+   "tr": "/blok/romboid-interkostal-blok/"
+  },
+  "dosya": "en/block/rhomboid-intercostal-block/index.html"
+ },
+ {
+  "loc": "/blok/serratus-posterior-superior-interkostal-plan-spsip-blogu/",
+  "alt": {
+   "tr": "/blok/serratus-posterior-superior-interkostal-plan-spsip-blogu/",
+   "en": "/en/block/serratus-posterior-superior-intercostal-plane-spsip-block/"
+  },
+  "dosya": "blok/serratus-posterior-superior-interkostal-plan-spsip-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/serratus-posterior-superior-intercostal-plane-spsip-block/",
+  "alt": {
+   "en": "/en/block/serratus-posterior-superior-intercostal-plane-spsip-block/",
+   "tr": "/blok/serratus-posterior-superior-interkostal-plan-spsip-blogu/"
+  },
+  "dosya": "en/block/serratus-posterior-superior-intercostal-plane-spsip-block/index.html"
+ },
+ {
+  "loc": "/blok/interkostal-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/interkostal-sinir-blogu/",
+   "en": "/en/block/intercostal-nerve-block/"
+  },
+  "dosya": "blok/interkostal-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/intercostal-nerve-block/",
+  "alt": {
+   "en": "/en/block/intercostal-nerve-block/",
+   "tr": "/blok/interkostal-sinir-blogu/"
+  },
+  "dosya": "en/block/intercostal-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/rektointerkostal-fasyal-plan-rifp-blogu/",
+  "alt": {
+   "tr": "/blok/rektointerkostal-fasyal-plan-rifp-blogu/",
+   "en": "/en/block/recto-intercostal-fascial-plane-rifp-block/"
+  },
+  "dosya": "blok/rektointerkostal-fasyal-plan-rifp-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/recto-intercostal-fascial-plane-rifp-block/",
+  "alt": {
+   "en": "/en/block/recto-intercostal-fascial-plane-rifp-block/",
+   "tr": "/blok/rektointerkostal-fasyal-plan-rifp-blogu/"
+  },
+  "dosya": "en/block/recto-intercostal-fascial-plane-rifp-block/index.html"
+ },
+ {
+  "loc": "/blok/supraklavikuler-blok/",
+  "alt": {
+   "tr": "/blok/supraklavikuler-blok/",
+   "en": "/en/block/supraclavicular-block/"
+  },
+  "dosya": "blok/supraklavikuler-blok/index.html"
+ },
+ {
+  "loc": "/en/block/supraclavicular-block/",
+  "alt": {
+   "en": "/en/block/supraclavicular-block/",
+   "tr": "/blok/supraklavikuler-blok/"
+  },
+  "dosya": "en/block/supraclavicular-block/index.html"
+ },
+ {
+  "loc": "/blok/infraklavikuler-blok/",
+  "alt": {
+   "tr": "/blok/infraklavikuler-blok/",
+   "en": "/en/block/infraclavicular-block/"
+  },
+  "dosya": "blok/infraklavikuler-blok/index.html"
+ },
+ {
+  "loc": "/en/block/infraclavicular-block/",
+  "alt": {
+   "en": "/en/block/infraclavicular-block/",
+   "tr": "/blok/infraklavikuler-blok/"
+  },
+  "dosya": "en/block/infraclavicular-block/index.html"
+ },
+ {
+  "loc": "/blok/aksiller-blok/",
+  "alt": {
+   "tr": "/blok/aksiller-blok/",
+   "en": "/en/block/axillary-block/"
+  },
+  "dosya": "blok/aksiller-blok/index.html"
+ },
+ {
+  "loc": "/en/block/axillary-block/",
+  "alt": {
+   "en": "/en/block/axillary-block/",
+   "tr": "/blok/aksiller-blok/"
+  },
+  "dosya": "en/block/axillary-block/index.html"
+ },
+ {
+  "loc": "/blok/supraskapular-sinir-blogu-posterior/",
+  "alt": {
+   "tr": "/blok/supraskapular-sinir-blogu-posterior/",
+   "en": "/en/block/suprascapular-nerve-block-posterior/"
+  },
+  "dosya": "blok/supraskapular-sinir-blogu-posterior/index.html"
+ },
+ {
+  "loc": "/en/block/suprascapular-nerve-block-posterior/",
+  "alt": {
+   "en": "/en/block/suprascapular-nerve-block-posterior/",
+   "tr": "/blok/supraskapular-sinir-blogu-posterior/"
+  },
+  "dosya": "en/block/suprascapular-nerve-block-posterior/index.html"
+ },
+ {
+  "loc": "/blok/safen-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/safen-sinir-blogu/",
+   "en": "/en/block/saphenous-nerve-block/"
+  },
+  "dosya": "blok/safen-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/saphenous-nerve-block/",
+  "alt": {
+   "en": "/en/block/saphenous-nerve-block/",
+   "tr": "/blok/safen-sinir-blogu/"
+  },
+  "dosya": "en/block/saphenous-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/ipack-blogu/",
+  "alt": {
+   "tr": "/blok/ipack-blogu/",
+   "en": "/en/block/ipack-block/"
+  },
+  "dosya": "blok/ipack-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/ipack-block/",
+  "alt": {
+   "en": "/en/block/ipack-block/",
+   "tr": "/blok/ipack-blogu/"
+  },
+  "dosya": "en/block/ipack-block/index.html"
+ },
+ {
+  "loc": "/blok/genikular-sinir-blogu-superomedial/",
+  "alt": {
+   "tr": "/blok/genikular-sinir-blogu-superomedial/",
+   "en": "/en/block/genicular-nerve-block-superomedial/"
+  },
+  "dosya": "blok/genikular-sinir-blogu-superomedial/index.html"
+ },
+ {
+  "loc": "/en/block/genicular-nerve-block-superomedial/",
+  "alt": {
+   "en": "/en/block/genicular-nerve-block-superomedial/",
+   "tr": "/blok/genikular-sinir-blogu-superomedial/"
+  },
+  "dosya": "en/block/genicular-nerve-block-superomedial/index.html"
+ },
+ {
+  "loc": "/blok/ayak-bilegi-blogu-tibial-sinir/",
+  "alt": {
+   "tr": "/blok/ayak-bilegi-blogu-tibial-sinir/",
+   "en": "/en/block/ankle-block-tibial-nerve/"
+  },
+  "dosya": "blok/ayak-bilegi-blogu-tibial-sinir/index.html"
+ },
+ {
+  "loc": "/en/block/ankle-block-tibial-nerve/",
+  "alt": {
+   "en": "/en/block/ankle-block-tibial-nerve/",
+   "tr": "/blok/ayak-bilegi-blogu-tibial-sinir/"
+  },
+  "dosya": "en/block/ankle-block-tibial-nerve/index.html"
+ },
+ {
+  "loc": "/blok/kostoklavikuler-blok/",
+  "alt": {
+   "tr": "/blok/kostoklavikuler-blok/",
+   "en": "/en/block/costoclavicular-block/"
+  },
+  "dosya": "blok/kostoklavikuler-blok/index.html"
+ },
+ {
+  "loc": "/en/block/costoclavicular-block/",
+  "alt": {
+   "en": "/en/block/costoclavicular-block/",
+   "tr": "/blok/kostoklavikuler-blok/"
+  },
+  "dosya": "en/block/costoclavicular-block/index.html"
+ },
+ {
+  "loc": "/blok/klavipektoral-fasyal-plan-blogu/",
+  "alt": {
+   "tr": "/blok/klavipektoral-fasyal-plan-blogu/",
+   "en": "/en/block/clavipectoral-fascial-plane-block/"
+  },
+  "dosya": "blok/klavipektoral-fasyal-plan-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/clavipectoral-fascial-plane-block/",
+  "alt": {
+   "en": "/en/block/clavipectoral-fascial-plane-block/",
+   "tr": "/blok/klavipektoral-fasyal-plan-blogu/"
+  },
+  "dosya": "en/block/clavipectoral-fascial-plane-block/index.html"
+ },
+ {
+  "loc": "/blok/on-supraskapular-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/on-supraskapular-sinir-blogu/",
+   "en": "/en/block/anterior-suprascapular-nerve-block/"
+  },
+  "dosya": "blok/on-supraskapular-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/anterior-suprascapular-nerve-block/",
+  "alt": {
+   "en": "/en/block/anterior-suprascapular-nerve-block/",
+   "tr": "/blok/on-supraskapular-sinir-blogu/"
+  },
+  "dosya": "en/block/anterior-suprascapular-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/aksiller-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/aksiller-sinir-blogu/",
+   "en": "/en/block/axillary-nerve-block/"
+  },
+  "dosya": "blok/aksiller-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/axillary-nerve-block/",
+  "alt": {
+   "en": "/en/block/axillary-nerve-block/",
+   "tr": "/blok/aksiller-sinir-blogu/"
+  },
+  "dosya": "en/block/axillary-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/femoral-ucgen-blogu/",
+  "alt": {
+   "tr": "/blok/femoral-ucgen-blogu/",
+   "en": "/en/block/femoral-triangle-block/"
+  },
+  "dosya": "blok/femoral-ucgen-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/femoral-triangle-block/",
+  "alt": {
+   "en": "/en/block/femoral-triangle-block/",
+   "tr": "/blok/femoral-ucgen-blogu/"
+  },
+  "dosya": "en/block/femoral-triangle-block/index.html"
+ },
+ {
+  "loc": "/blok/subgluteal-siyatik-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/subgluteal-siyatik-sinir-blogu/",
+   "en": "/en/block/subgluteal-sciatic-nerve-block/"
+  },
+  "dosya": "blok/subgluteal-siyatik-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/subgluteal-sciatic-nerve-block/",
+  "alt": {
+   "en": "/en/block/subgluteal-sciatic-nerve-block/",
+   "tr": "/blok/subgluteal-siyatik-sinir-blogu/"
+  },
+  "dosya": "en/block/subgluteal-sciatic-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/lateral-femoral-kutanoz-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/lateral-femoral-kutanoz-sinir-blogu/",
+   "en": "/en/block/lateral-femoral-cutaneous-nerve-block/"
+  },
+  "dosya": "blok/lateral-femoral-kutanoz-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/lateral-femoral-cutaneous-nerve-block/",
+  "alt": {
+   "en": "/en/block/lateral-femoral-cutaneous-nerve-block/",
+   "tr": "/blok/lateral-femoral-kutanoz-sinir-blogu/"
+  },
+  "dosya": "en/block/lateral-femoral-cutaneous-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/lomber-pleksus-blogu-shamrock/",
+  "alt": {
+   "tr": "/blok/lomber-pleksus-blogu-shamrock/",
+   "en": "/en/block/lumbar-plexus-block-shamrock/"
+  },
+  "dosya": "blok/lomber-pleksus-blogu-shamrock/index.html"
+ },
+ {
+  "loc": "/en/block/lumbar-plexus-block-shamrock/",
+  "alt": {
+   "en": "/en/block/lumbar-plexus-block-shamrock/",
+   "tr": "/blok/lomber-pleksus-blogu-shamrock/"
+  },
+  "dosya": "en/block/lumbar-plexus-block-shamrock/index.html"
+ },
+ {
+  "loc": "/blok/stellat-ganglion-blogu-c6/",
+  "alt": {
+   "tr": "/blok/stellat-ganglion-blogu-c6/",
+   "en": "/en/block/stellate-ganglion-block-c6/"
+  },
+  "dosya": "blok/stellat-ganglion-blogu-c6/index.html"
+ },
+ {
+  "loc": "/en/block/stellate-ganglion-block-c6/",
+  "alt": {
+   "en": "/en/block/stellate-ganglion-block-c6/",
+   "tr": "/blok/stellat-ganglion-blogu-c6/"
+  },
+  "dosya": "en/block/stellate-ganglion-block-c6/index.html"
+ },
+ {
+  "loc": "/blok/onkol-ortasi-radial-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/onkol-ortasi-radial-sinir-blogu/",
+   "en": "/en/block/mid-forearm-radial-nerve-block/"
+  },
+  "dosya": "blok/onkol-ortasi-radial-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/mid-forearm-radial-nerve-block/",
+  "alt": {
+   "en": "/en/block/mid-forearm-radial-nerve-block/",
+   "tr": "/blok/onkol-ortasi-radial-sinir-blogu/"
+  },
+  "dosya": "en/block/mid-forearm-radial-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/kol-ortasi-radial-sinir-blogu/",
+  "alt": {
+   "tr": "/blok/kol-ortasi-radial-sinir-blogu/",
+   "en": "/en/block/mid-humeral-radial-nerve-block/"
+  },
+  "dosya": "blok/kol-ortasi-radial-sinir-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/mid-humeral-radial-nerve-block/",
+  "alt": {
+   "en": "/en/block/mid-humeral-radial-nerve-block/",
+   "tr": "/blok/kol-ortasi-radial-sinir-blogu/"
+  },
+  "dosya": "en/block/mid-humeral-radial-nerve-block/index.html"
+ },
+ {
+  "loc": "/blok/lomber-epidural/",
+  "alt": {
+   "tr": "/blok/lomber-epidural/",
+   "en": "/en/block/lumbar-epidural/"
+  },
+  "dosya": "blok/lomber-epidural/index.html"
+ },
+ {
+  "loc": "/en/block/lumbar-epidural/",
+  "alt": {
+   "en": "/en/block/lumbar-epidural/",
+   "tr": "/blok/lomber-epidural/"
+  },
+  "dosya": "en/block/lumbar-epidural/index.html"
+ },
+ {
+  "loc": "/blok/spinal-girisim/",
+  "alt": {
+   "tr": "/blok/spinal-girisim/",
+   "en": "/en/block/spinal-puncture/"
+  },
+  "dosya": "blok/spinal-girisim/index.html"
+ },
+ {
+  "loc": "/en/block/spinal-puncture/",
+  "alt": {
+   "en": "/en/block/spinal-puncture/",
+   "tr": "/blok/spinal-girisim/"
+  },
+  "dosya": "en/block/spinal-puncture/index.html"
+ },
+ {
+  "loc": "/blok/parasartoryal-kompartman-pasc-blogu/",
+  "alt": {
+   "tr": "/blok/parasartoryal-kompartman-pasc-blogu/",
+   "en": "/en/block/para-sartorial-compartments-pasc-block/"
+  },
+  "dosya": "blok/parasartoryal-kompartman-pasc-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/para-sartorial-compartments-pasc-block/",
+  "alt": {
+   "en": "/en/block/para-sartorial-compartments-pasc-block/",
+   "tr": "/blok/parasartoryal-kompartman-pasc-blogu/"
+  },
+  "dosya": "en/block/para-sartorial-compartments-pasc-block/index.html"
+ },
+ {
+  "loc": "/blok/superior-hipogastrik-pleksus-blogu/",
+  "alt": {
+   "tr": "/blok/superior-hipogastrik-pleksus-blogu/",
+   "en": "/en/block/superior-hypogastric-plexus-block/"
+  },
+  "dosya": "blok/superior-hipogastrik-pleksus-blogu/index.html"
+ },
+ {
+  "loc": "/en/block/superior-hypogastric-plexus-block/",
+  "alt": {
+   "en": "/en/block/superior-hypogastric-plexus-block/",
+   "tr": "/blok/superior-hipogastrik-pleksus-blogu/"
+  },
+  "dosya": "en/block/superior-hypogastric-plexus-block/index.html"
+ },
+ {
+  "loc": "/cerrahi/acik-torakotomi/",
+  "alt": {
+   "tr": "/cerrahi/acik-torakotomi/",
+   "en": "/en/surgery/open-thoracotomy/"
+  },
+  "dosya": "cerrahi/acik-torakotomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/open-thoracotomy/",
+  "alt": {
+   "en": "/en/surgery/open-thoracotomy/",
+   "tr": "/cerrahi/acik-torakotomi/"
+  },
+  "dosya": "en/surgery/open-thoracotomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/video-yardimli-torakoskopik-cerrahi-vats/",
+  "alt": {
+   "tr": "/cerrahi/video-yardimli-torakoskopik-cerrahi-vats/",
+   "en": "/en/surgery/video-assisted-thoracoscopic-surgery-vats/"
+  },
+  "dosya": "cerrahi/video-yardimli-torakoskopik-cerrahi-vats/index.html"
+ },
+ {
+  "loc": "/en/surgery/video-assisted-thoracoscopic-surgery-vats/",
+  "alt": {
+   "en": "/en/surgery/video-assisted-thoracoscopic-surgery-vats/",
+   "tr": "/cerrahi/video-yardimli-torakoskopik-cerrahi-vats/"
+  },
+  "dosya": "en/surgery/video-assisted-thoracoscopic-surgery-vats/index.html"
+ },
+ {
+  "loc": "/cerrahi/omuz-artroskopisi-ve-artroplastisi/",
+  "alt": {
+   "tr": "/cerrahi/omuz-artroskopisi-ve-artroplastisi/",
+   "en": "/en/surgery/shoulder-arthroscopy-and-arthroplasty/"
+  },
+  "dosya": "cerrahi/omuz-artroskopisi-ve-artroplastisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/shoulder-arthroscopy-and-arthroplasty/",
+  "alt": {
+   "en": "/en/surgery/shoulder-arthroscopy-and-arthroplasty/",
+   "tr": "/cerrahi/omuz-artroskopisi-ve-artroplastisi/"
+  },
+  "dosya": "en/surgery/shoulder-arthroscopy-and-arthroplasty/index.html"
+ },
+ {
+  "loc": "/cerrahi/onkol-el-bilegi-ve-el-cerrahisi-dirsek/",
+  "alt": {
+   "tr": "/cerrahi/onkol-el-bilegi-ve-el-cerrahisi-dirsek/",
+   "en": "/en/surgery/forearm-wrist-and-hand-surgery-elbow/"
+  },
+  "dosya": "cerrahi/onkol-el-bilegi-ve-el-cerrahisi-dirsek/index.html"
+ },
+ {
+  "loc": "/en/surgery/forearm-wrist-and-hand-surgery-elbow/",
+  "alt": {
+   "en": "/en/surgery/forearm-wrist-and-hand-surgery-elbow/",
+   "tr": "/cerrahi/onkol-el-bilegi-ve-el-cerrahisi-dirsek/"
+  },
+  "dosya": "en/surgery/forearm-wrist-and-hand-surgery-elbow/index.html"
+ },
+ {
+  "loc": "/cerrahi/major-onkolojik-meme-cerrahisi/",
+  "alt": {
+   "tr": "/cerrahi/major-onkolojik-meme-cerrahisi/",
+   "en": "/en/surgery/major-oncological-breast-surgery/"
+  },
+  "dosya": "cerrahi/major-onkolojik-meme-cerrahisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/major-oncological-breast-surgery/",
+  "alt": {
+   "en": "/en/surgery/major-oncological-breast-surgery/",
+   "tr": "/cerrahi/major-onkolojik-meme-cerrahisi/"
+  },
+  "dosya": "en/surgery/major-oncological-breast-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/minor-meme-cerrahisi-lumpektomi-parsiyel-mastektomi/",
+  "alt": {
+   "tr": "/cerrahi/minor-meme-cerrahisi-lumpektomi-parsiyel-mastektomi/",
+   "en": "/en/surgery/minor-breast-surgery-lumpectomy-partial-mastectomy/"
+  },
+  "dosya": "cerrahi/minor-meme-cerrahisi-lumpektomi-parsiyel-mastektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/minor-breast-surgery-lumpectomy-partial-mastectomy/",
+  "alt": {
+   "en": "/en/surgery/minor-breast-surgery-lumpectomy-partial-mastectomy/",
+   "tr": "/cerrahi/minor-meme-cerrahisi-lumpektomi-parsiyel-mastektomi/"
+  },
+  "dosya": "en/surgery/minor-breast-surgery-lumpectomy-partial-mastectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/laparoskopik-kolesistektomi/",
+  "alt": {
+   "tr": "/cerrahi/laparoskopik-kolesistektomi/",
+   "en": "/en/surgery/laparoscopic-cholecystectomy/"
+  },
+  "dosya": "cerrahi/laparoskopik-kolesistektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/laparoscopic-cholecystectomy/",
+  "alt": {
+   "en": "/en/surgery/laparoscopic-cholecystectomy/",
+   "tr": "/cerrahi/laparoskopik-kolesistektomi/"
+  },
+  "dosya": "en/surgery/laparoscopic-cholecystectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/inguinal-herni-onarimi-acik/",
+  "alt": {
+   "tr": "/cerrahi/inguinal-herni-onarimi-acik/",
+   "en": "/en/surgery/inguinal-hernia-repair-open/"
+  },
+  "dosya": "cerrahi/inguinal-herni-onarimi-acik/index.html"
+ },
+ {
+  "loc": "/en/surgery/inguinal-hernia-repair-open/",
+  "alt": {
+   "en": "/en/surgery/inguinal-hernia-repair-open/",
+   "tr": "/cerrahi/inguinal-herni-onarimi-acik/"
+  },
+  "dosya": "en/surgery/inguinal-hernia-repair-open/index.html"
+ },
+ {
+  "loc": "/cerrahi/inguinal-herni-onarimi-laparoskopik-tep-tapp/",
+  "alt": {
+   "tr": "/cerrahi/inguinal-herni-onarimi-laparoskopik-tep-tapp/",
+   "en": "/en/surgery/inguinal-hernia-repair-laparoscopic-tep-tapp/"
+  },
+  "dosya": "cerrahi/inguinal-herni-onarimi-laparoskopik-tep-tapp/index.html"
+ },
+ {
+  "loc": "/en/surgery/inguinal-hernia-repair-laparoscopic-tep-tapp/",
+  "alt": {
+   "en": "/en/surgery/inguinal-hernia-repair-laparoscopic-tep-tapp/",
+   "tr": "/cerrahi/inguinal-herni-onarimi-laparoskopik-tep-tapp/"
+  },
+  "dosya": "en/surgery/inguinal-hernia-repair-laparoscopic-tep-tapp/index.html"
+ },
+ {
+  "loc": "/cerrahi/laparoskopik-histerektomi/",
+  "alt": {
+   "tr": "/cerrahi/laparoskopik-histerektomi/",
+   "en": "/en/surgery/laparoscopic-hysterectomy/"
+  },
+  "dosya": "cerrahi/laparoskopik-histerektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/laparoscopic-hysterectomy/",
+  "alt": {
+   "en": "/en/surgery/laparoscopic-hysterectomy/",
+   "tr": "/cerrahi/laparoskopik-histerektomi/"
+  },
+  "dosya": "en/surgery/laparoscopic-hysterectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/acik-kolorektal-cerrahi/",
+  "alt": {
+   "tr": "/cerrahi/acik-kolorektal-cerrahi/",
+   "en": "/en/surgery/open-colorectal-surgery/"
+  },
+  "dosya": "cerrahi/acik-kolorektal-cerrahi/index.html"
+ },
+ {
+  "loc": "/en/surgery/open-colorectal-surgery/",
+  "alt": {
+   "en": "/en/surgery/open-colorectal-surgery/",
+   "tr": "/cerrahi/acik-kolorektal-cerrahi/"
+  },
+  "dosya": "en/surgery/open-colorectal-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/abdominal-histerektomi-acik/",
+  "alt": {
+   "tr": "/cerrahi/abdominal-histerektomi-acik/",
+   "en": "/en/surgery/abdominal-hysterectomy-open/"
+  },
+  "dosya": "cerrahi/abdominal-histerektomi-acik/index.html"
+ },
+ {
+  "loc": "/en/surgery/abdominal-hysterectomy-open/",
+  "alt": {
+   "en": "/en/surgery/abdominal-hysterectomy-open/",
+   "tr": "/cerrahi/abdominal-histerektomi-acik/"
+  },
+  "dosya": "en/surgery/abdominal-hysterectomy-open/index.html"
+ },
+ {
+  "loc": "/cerrahi/acik-ust-batin-ve-karaciger-rezeksiyonu/",
+  "alt": {
+   "tr": "/cerrahi/acik-ust-batin-ve-karaciger-rezeksiyonu/",
+   "en": "/en/surgery/open-upper-abdominal-surgery-and-liver-resection/"
+  },
+  "dosya": "cerrahi/acik-ust-batin-ve-karaciger-rezeksiyonu/index.html"
+ },
+ {
+  "loc": "/en/surgery/open-upper-abdominal-surgery-and-liver-resection/",
+  "alt": {
+   "en": "/en/surgery/open-upper-abdominal-surgery-and-liver-resection/",
+   "tr": "/cerrahi/acik-ust-batin-ve-karaciger-rezeksiyonu/"
+  },
+  "dosya": "en/surgery/open-upper-abdominal-surgery-and-liver-resection/index.html"
+ },
+ {
+  "loc": "/cerrahi/radikal-prostatektomi-acik/",
+  "alt": {
+   "tr": "/cerrahi/radikal-prostatektomi-acik/",
+   "en": "/en/surgery/radical-prostatectomy-open/"
+  },
+  "dosya": "cerrahi/radikal-prostatektomi-acik/index.html"
+ },
+ {
+  "loc": "/en/surgery/radical-prostatectomy-open/",
+  "alt": {
+   "en": "/en/surgery/radical-prostatectomy-open/",
+   "tr": "/cerrahi/radikal-prostatektomi-acik/"
+  },
+  "dosya": "en/surgery/radical-prostatectomy-open/index.html"
+ },
+ {
+  "loc": "/cerrahi/radikal-prostatektomi-video-yardimli/",
+  "alt": {
+   "tr": "/cerrahi/radikal-prostatektomi-video-yardimli/",
+   "en": "/en/surgery/radical-prostatectomy-video-assisted/"
+  },
+  "dosya": "cerrahi/radikal-prostatektomi-video-yardimli/index.html"
+ },
+ {
+  "loc": "/en/surgery/radical-prostatectomy-video-assisted/",
+  "alt": {
+   "en": "/en/surgery/radical-prostatectomy-video-assisted/",
+   "tr": "/cerrahi/radikal-prostatektomi-video-yardimli/"
+  },
+  "dosya": "en/surgery/radical-prostatectomy-video-assisted/index.html"
+ },
+ {
+  "loc": "/cerrahi/sezaryen/",
+  "alt": {
+   "tr": "/cerrahi/sezaryen/",
+   "en": "/en/surgery/cesarean-delivery/"
+  },
+  "dosya": "cerrahi/sezaryen/index.html"
+ },
+ {
+  "loc": "/en/surgery/cesarean-delivery/",
+  "alt": {
+   "en": "/en/surgery/cesarean-delivery/",
+   "tr": "/cerrahi/sezaryen/"
+  },
+  "dosya": "en/surgery/cesarean-delivery/index.html"
+ },
+ {
+  "loc": "/cerrahi/total-diz-artroplastisi/",
+  "alt": {
+   "tr": "/cerrahi/total-diz-artroplastisi/",
+   "en": "/en/surgery/total-knee-arthroplasty/"
+  },
+  "dosya": "cerrahi/total-diz-artroplastisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/total-knee-arthroplasty/",
+  "alt": {
+   "en": "/en/surgery/total-knee-arthroplasty/",
+   "tr": "/cerrahi/total-diz-artroplastisi/"
+  },
+  "dosya": "en/surgery/total-knee-arthroplasty/index.html"
+ },
+ {
+  "loc": "/cerrahi/total-kalca-artroplastisi/",
+  "alt": {
+   "tr": "/cerrahi/total-kalca-artroplastisi/",
+   "en": "/en/surgery/total-hip-arthroplasty/"
+  },
+  "dosya": "cerrahi/total-kalca-artroplastisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/total-hip-arthroplasty/",
+  "alt": {
+   "en": "/en/surgery/total-hip-arthroplasty/",
+   "tr": "/cerrahi/total-kalca-artroplastisi/"
+  },
+  "dosya": "en/surgery/total-hip-arthroplasty/index.html"
+ },
+ {
+  "loc": "/cerrahi/laparoskopik-kolorektal-cerrahi/",
+  "alt": {
+   "tr": "/cerrahi/laparoskopik-kolorektal-cerrahi/",
+   "en": "/en/surgery/laparoscopic-colorectal-surgery/"
+  },
+  "dosya": "cerrahi/laparoskopik-kolorektal-cerrahi/index.html"
+ },
+ {
+  "loc": "/en/surgery/laparoscopic-colorectal-surgery/",
+  "alt": {
+   "en": "/en/surgery/laparoscopic-colorectal-surgery/",
+   "tr": "/cerrahi/laparoskopik-kolorektal-cerrahi/"
+  },
+  "dosya": "en/surgery/laparoscopic-colorectal-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/kalca-kirigi-cerrahisi/",
+  "alt": {
+   "tr": "/cerrahi/kalca-kirigi-cerrahisi/",
+   "en": "/en/surgery/hip-fracture-surgery/"
+  },
+  "dosya": "cerrahi/kalca-kirigi-cerrahisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/hip-fracture-surgery/",
+  "alt": {
+   "en": "/en/surgery/hip-fracture-surgery/",
+   "tr": "/cerrahi/kalca-kirigi-cerrahisi/"
+  },
+  "dosya": "en/surgery/hip-fracture-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/ayak-bilegi-kirigi-ve-distal-tibia-fibula-cerrahisi-orif/",
+  "alt": {
+   "tr": "/cerrahi/ayak-bilegi-kirigi-ve-distal-tibia-fibula-cerrahisi-orif/",
+   "en": "/en/surgery/ankle-fracture-and-distal-tibia-fibula-surgery-orif/"
+  },
+  "dosya": "cerrahi/ayak-bilegi-kirigi-ve-distal-tibia-fibula-cerrahisi-orif/index.html"
+ },
+ {
+  "loc": "/en/surgery/ankle-fracture-and-distal-tibia-fibula-surgery-orif/",
+  "alt": {
+   "en": "/en/surgery/ankle-fracture-and-distal-tibia-fibula-surgery-orif/",
+   "tr": "/cerrahi/ayak-bilegi-kirigi-ve-distal-tibia-fibula-cerrahisi-orif/"
+  },
+  "dosya": "en/surgery/ankle-fracture-and-distal-tibia-fibula-surgery-orif/index.html"
+ },
+ {
+  "loc": "/cerrahi/tibia-cisim-kirigi-intrameduller-civileme/",
+  "alt": {
+   "tr": "/cerrahi/tibia-cisim-kirigi-intrameduller-civileme/",
+   "en": "/en/surgery/tibial-shaft-fracture-intramedullary-nailing/"
+  },
+  "dosya": "cerrahi/tibia-cisim-kirigi-intrameduller-civileme/index.html"
+ },
+ {
+  "loc": "/en/surgery/tibial-shaft-fracture-intramedullary-nailing/",
+  "alt": {
+   "en": "/en/surgery/tibial-shaft-fracture-intramedullary-nailing/",
+   "tr": "/cerrahi/tibia-cisim-kirigi-intrameduller-civileme/"
+  },
+  "dosya": "en/surgery/tibial-shaft-fracture-intramedullary-nailing/index.html"
+ },
+ {
+  "loc": "/cerrahi/klavikula-kirigi-cerrahisi/",
+  "alt": {
+   "tr": "/cerrahi/klavikula-kirigi-cerrahisi/",
+   "en": "/en/surgery/clavicle-fracture-surgery/"
+  },
+  "dosya": "cerrahi/klavikula-kirigi-cerrahisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/clavicle-fracture-surgery/",
+  "alt": {
+   "en": "/en/surgery/clavicle-fracture-surgery/",
+   "tr": "/cerrahi/klavikula-kirigi-cerrahisi/"
+  },
+  "dosya": "en/surgery/clavicle-fracture-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/diz-artroskopisi-ve-on-capraz-bag-rekonstruksiyonu/",
+  "alt": {
+   "tr": "/cerrahi/diz-artroskopisi-ve-on-capraz-bag-rekonstruksiyonu/",
+   "en": "/en/surgery/knee-arthroscopy-and-anterior-cruciate-ligament-reconstruction/"
+  },
+  "dosya": "cerrahi/diz-artroskopisi-ve-on-capraz-bag-rekonstruksiyonu/index.html"
+ },
+ {
+  "loc": "/en/surgery/knee-arthroscopy-and-anterior-cruciate-ligament-reconstruction/",
+  "alt": {
+   "en": "/en/surgery/knee-arthroscopy-and-anterior-cruciate-ligament-reconstruction/",
+   "tr": "/cerrahi/diz-artroskopisi-ve-on-capraz-bag-rekonstruksiyonu/"
+  },
+  "dosya": "en/surgery/knee-arthroscopy-and-anterior-cruciate-ligament-reconstruction/index.html"
+ },
+ {
+  "loc": "/cerrahi/halluks-valgus-ve-on-ayak-cerrahisi/",
+  "alt": {
+   "tr": "/cerrahi/halluks-valgus-ve-on-ayak-cerrahisi/",
+   "en": "/en/surgery/hallux-valgus-and-forefoot-surgery/"
+  },
+  "dosya": "cerrahi/halluks-valgus-ve-on-ayak-cerrahisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/hallux-valgus-and-forefoot-surgery/",
+  "alt": {
+   "en": "/en/surgery/hallux-valgus-and-forefoot-surgery/",
+   "tr": "/cerrahi/halluks-valgus-ve-on-ayak-cerrahisi/"
+  },
+  "dosya": "en/surgery/hallux-valgus-and-forefoot-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/alt-ekstremite-amputasyonu/",
+  "alt": {
+   "tr": "/cerrahi/alt-ekstremite-amputasyonu/",
+   "en": "/en/surgery/lower-limb-amputation/"
+  },
+  "dosya": "cerrahi/alt-ekstremite-amputasyonu/index.html"
+ },
+ {
+  "loc": "/en/surgery/lower-limb-amputation/",
+  "alt": {
+   "en": "/en/surgery/lower-limb-amputation/",
+   "tr": "/cerrahi/alt-ekstremite-amputasyonu/"
+  },
+  "dosya": "en/surgery/lower-limb-amputation/index.html"
+ },
+ {
+  "loc": "/cerrahi/posterior-lomber-omurga-cerrahisi-laminektomi/",
+  "alt": {
+   "tr": "/cerrahi/posterior-lomber-omurga-cerrahisi-laminektomi/",
+   "en": "/en/surgery/posterior-lumbar-spine-surgery-laminectomy/"
+  },
+  "dosya": "cerrahi/posterior-lomber-omurga-cerrahisi-laminektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/posterior-lumbar-spine-surgery-laminectomy/",
+  "alt": {
+   "en": "/en/surgery/posterior-lumbar-spine-surgery-laminectomy/",
+   "tr": "/cerrahi/posterior-lomber-omurga-cerrahisi-laminektomi/"
+  },
+  "dosya": "en/surgery/posterior-lumbar-spine-surgery-laminectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/femur-cisim-kirigi/",
+  "alt": {
+   "tr": "/cerrahi/femur-cisim-kirigi/",
+   "en": "/en/surgery/femoral-shaft-fracture/"
+  },
+  "dosya": "cerrahi/femur-cisim-kirigi/index.html"
+ },
+ {
+  "loc": "/en/surgery/femoral-shaft-fracture/",
+  "alt": {
+   "en": "/en/surgery/femoral-shaft-fracture/",
+   "tr": "/cerrahi/femur-cisim-kirigi/"
+  },
+  "dosya": "en/surgery/femoral-shaft-fracture/index.html"
+ },
+ {
+  "loc": "/cerrahi/ayak-bilegi-artroskopisi-ve-arka-ayak-cerrahisi/",
+  "alt": {
+   "tr": "/cerrahi/ayak-bilegi-artroskopisi-ve-arka-ayak-cerrahisi/",
+   "en": "/en/surgery/ankle-arthroscopy-and-hindfoot-surgery/"
+  },
+  "dosya": "cerrahi/ayak-bilegi-artroskopisi-ve-arka-ayak-cerrahisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/ankle-arthroscopy-and-hindfoot-surgery/",
+  "alt": {
+   "en": "/en/surgery/ankle-arthroscopy-and-hindfoot-surgery/",
+   "tr": "/cerrahi/ayak-bilegi-artroskopisi-ve-arka-ayak-cerrahisi/"
+  },
+  "dosya": "en/surgery/ankle-arthroscopy-and-hindfoot-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/laparoskopik-apendektomi/",
+  "alt": {
+   "tr": "/cerrahi/laparoskopik-apendektomi/",
+   "en": "/en/surgery/laparoscopic-appendectomy/"
+  },
+  "dosya": "cerrahi/laparoskopik-apendektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/laparoscopic-appendectomy/",
+  "alt": {
+   "en": "/en/surgery/laparoscopic-appendectomy/",
+   "tr": "/cerrahi/laparoskopik-apendektomi/"
+  },
+  "dosya": "en/surgery/laparoscopic-appendectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/acik-apendektomi-mcburney-lanz/",
+  "alt": {
+   "tr": "/cerrahi/acik-apendektomi-mcburney-lanz/",
+   "en": "/en/surgery/open-appendectomy-mcburney-lanz/"
+  },
+  "dosya": "cerrahi/acik-apendektomi-mcburney-lanz/index.html"
+ },
+ {
+  "loc": "/en/surgery/open-appendectomy-mcburney-lanz/",
+  "alt": {
+   "en": "/en/surgery/open-appendectomy-mcburney-lanz/",
+   "tr": "/cerrahi/acik-apendektomi-mcburney-lanz/"
+  },
+  "dosya": "en/surgery/open-appendectomy-mcburney-lanz/index.html"
+ },
+ {
+  "loc": "/cerrahi/umbilikal-ve-kucuk-ventral-herni-onarimi-acik/",
+  "alt": {
+   "tr": "/cerrahi/umbilikal-ve-kucuk-ventral-herni-onarimi-acik/",
+   "en": "/en/surgery/umbilical-and-small-ventral-hernia-repair-open/"
+  },
+  "dosya": "cerrahi/umbilikal-ve-kucuk-ventral-herni-onarimi-acik/index.html"
+ },
+ {
+  "loc": "/en/surgery/umbilical-and-small-ventral-hernia-repair-open/",
+  "alt": {
+   "en": "/en/surgery/umbilical-and-small-ventral-hernia-repair-open/",
+   "tr": "/cerrahi/umbilikal-ve-kucuk-ventral-herni-onarimi-acik/"
+  },
+  "dosya": "en/surgery/umbilical-and-small-ventral-hernia-repair-open/index.html"
+ },
+ {
+  "loc": "/cerrahi/pankreatikoduodenektomi-whipple-acik/",
+  "alt": {
+   "tr": "/cerrahi/pankreatikoduodenektomi-whipple-acik/",
+   "en": "/en/surgery/pancreatoduodenectomy-whipple-open/"
+  },
+  "dosya": "cerrahi/pankreatikoduodenektomi-whipple-acik/index.html"
+ },
+ {
+  "loc": "/en/surgery/pancreatoduodenectomy-whipple-open/",
+  "alt": {
+   "en": "/en/surgery/pancreatoduodenectomy-whipple-open/",
+   "tr": "/cerrahi/pankreatikoduodenektomi-whipple-acik/"
+  },
+  "dosya": "en/surgery/pancreatoduodenectomy-whipple-open/index.html"
+ },
+ {
+  "loc": "/cerrahi/laparoskopik-sleeve-gastrektomi/",
+  "alt": {
+   "tr": "/cerrahi/laparoskopik-sleeve-gastrektomi/",
+   "en": "/en/surgery/laparoscopic-sleeve-gastrectomy/"
+  },
+  "dosya": "cerrahi/laparoskopik-sleeve-gastrektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/laparoscopic-sleeve-gastrectomy/",
+  "alt": {
+   "en": "/en/surgery/laparoscopic-sleeve-gastrectomy/",
+   "tr": "/cerrahi/laparoskopik-sleeve-gastrektomi/"
+  },
+  "dosya": "en/surgery/laparoscopic-sleeve-gastrectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/acik-kolesistektomi-sag-subkostal-kocher/",
+  "alt": {
+   "tr": "/cerrahi/acik-kolesistektomi-sag-subkostal-kocher/",
+   "en": "/en/surgery/open-cholecystectomy-right-subcostal-kocher/"
+  },
+  "dosya": "cerrahi/acik-kolesistektomi-sag-subkostal-kocher/index.html"
+ },
+ {
+  "loc": "/en/surgery/open-cholecystectomy-right-subcostal-kocher/",
+  "alt": {
+   "en": "/en/surgery/open-cholecystectomy-right-subcostal-kocher/",
+   "tr": "/cerrahi/acik-kolesistektomi-sag-subkostal-kocher/"
+  },
+  "dosya": "en/surgery/open-cholecystectomy-right-subcostal-kocher/index.html"
+ },
+ {
+  "loc": "/cerrahi/iliak-krest-kemik-grefti-alimi-on/",
+  "alt": {
+   "tr": "/cerrahi/iliak-krest-kemik-grefti-alimi-on/",
+   "en": "/en/surgery/iliac-crest-bone-graft-harvest-anterior/"
+  },
+  "dosya": "cerrahi/iliak-krest-kemik-grefti-alimi-on/index.html"
+ },
+ {
+  "loc": "/en/surgery/iliac-crest-bone-graft-harvest-anterior/",
+  "alt": {
+   "en": "/en/surgery/iliac-crest-bone-graft-harvest-anterior/",
+   "tr": "/cerrahi/iliak-krest-kemik-grefti-alimi-on/"
+  },
+  "dosya": "en/surgery/iliac-crest-bone-graft-harvest-anterior/index.html"
+ },
+ {
+  "loc": "/cerrahi/varikoselektomi-subinguinal-inguinal/",
+  "alt": {
+   "tr": "/cerrahi/varikoselektomi-subinguinal-inguinal/",
+   "en": "/en/surgery/varicocelectomy-subinguinal-inguinal/"
+  },
+  "dosya": "cerrahi/varikoselektomi-subinguinal-inguinal/index.html"
+ },
+ {
+  "loc": "/en/surgery/varicocelectomy-subinguinal-inguinal/",
+  "alt": {
+   "en": "/en/surgery/varicocelectomy-subinguinal-inguinal/",
+   "tr": "/cerrahi/varikoselektomi-subinguinal-inguinal/"
+  },
+  "dosya": "en/surgery/varicocelectomy-subinguinal-inguinal/index.html"
+ },
+ {
+  "loc": "/cerrahi/cocukta-gelisimsel-kalca-displazisi-acik-reduksiyon/",
+  "alt": {
+   "tr": "/cerrahi/cocukta-gelisimsel-kalca-displazisi-acik-reduksiyon/",
+   "en": "/en/surgery/developmental-dysplasia-of-the-hip-in-children-open-reduction/"
+  },
+  "dosya": "cerrahi/cocukta-gelisimsel-kalca-displazisi-acik-reduksiyon/index.html"
+ },
+ {
+  "loc": "/en/surgery/developmental-dysplasia-of-the-hip-in-children-open-reduction/",
+  "alt": {
+   "en": "/en/surgery/developmental-dysplasia-of-the-hip-in-children-open-reduction/",
+   "tr": "/cerrahi/cocukta-gelisimsel-kalca-displazisi-acik-reduksiyon/"
+  },
+  "dosya": "en/surgery/developmental-dysplasia-of-the-hip-in-children-open-reduction/index.html"
+ },
+ {
+  "loc": "/blok/",
+  "alt": {
+   "tr": "/blok/",
+   "en": "/en/block/"
+  },
+  "dosya": "blok/index.html"
+ },
+ {
+  "loc": "/cerrahi/",
+  "alt": {
+   "tr": "/cerrahi/",
+   "en": "/en/surgery/"
+  },
+  "dosya": "cerrahi/index.html"
+ },
+ {
+  "loc": "/en/block/",
+  "alt": {
+   "en": "/en/block/",
+   "tr": "/blok/"
+  },
+  "dosya": "en/block/index.html"
+ },
+ {
+  "loc": "/en/surgery/",
+  "alt": {
+   "en": "/en/surgery/",
+   "tr": "/cerrahi/"
+  },
+  "dosya": "en/surgery/index.html"
+ }
+]

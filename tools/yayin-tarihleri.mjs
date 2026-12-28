@@ -49,12 +49,15 @@ if (readFileSync(lisYol, 'utf8') !== eskiLis && eskiLisTarih !== GUN) {
 // 4. Site haritası
 const SAYFALAR = [
   { loc: '/', izle: ['index.html', 'site.css', 'img/'], alt: true },
-  { loc: '/en/', izle: ['en/', 'site.css', 'img/'], alt: true },
+  { loc: '/en/', izle: ['en/index.html', 'site.css', 'img/'], alt: true },
   { loc: '/app/', izle: ['app/'] },
   { loc: '/gizlilik.html', izle: ['gizlilik.html'] },
   { loc: '/kullanim-kosullari.html', izle: ['kullanim-kosullari.html'] },
   { loc: '/lisanslar.html', izle: ['lisanslar.html'] },
 ];
+// Statik blok ve cerrahi sayfaları (arama motorları için) önce yeniden üretilir; listeleri site haritasına eklenir.
+execFileSync('node', [join(KOK, 'tools/seo-sayfalar.mjs')], { stdio: 'inherit' });
+for (const p of JSON.parse(readFileSync(join(KOK, 'tools/seo-sayfalar.json'), 'utf8'))) SAYFALAR.push({ loc: p.loc, izle: [p.dosya], alt: p.alt });
 const SITE = 'https://www.bloknavi.com';
 const smYol = join(KOK, 'sitemap.xml');
 const eski = {};
@@ -69,8 +72,9 @@ const alt = `\n    <xhtml:link rel="alternate" hreflang="tr" href="${SITE}/"/>\n
 const govde = SAYFALAR.map(s => {
   const degisti = degisen === null || !eski[s.loc] || degisen.some(f => s.izle.some(i => i.endsWith('/') ? f.startsWith(i) : f === i));
   const lm = degisti ? GUN : eski[s.loc];
-  console.log(`${s.loc.padEnd(26)} ${lm}${degisti ? ' (güncellendi)' : ''}`);
-  return `  <url>\n    <loc>${SITE}${s.loc}</loc>${s.alt ? alt : ''}\n    <lastmod>${lm}</lastmod>\n  </url>`;
+  if (!s.izle[0].endsWith('/index.html')) console.log(`${s.loc.padEnd(26)} ${lm}${degisti ? ' (güncellendi)' : ''}`);
+  const a = s.alt === true ? alt : s.alt ? `\n    <xhtml:link rel="alternate" hreflang="tr" href="${SITE}${s.alt.tr}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${s.alt.en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${s.alt.tr}"/>` : '';
+  return `  <url>\n    <loc>${SITE}${s.loc}</loc>${a}\n    <lastmod>${lm}</lastmod>\n  </url>`;
 }).join('\n');
 writeFileSync(smYol, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${govde}\n</urlset>\n`);
 console.log('✓ Tarihler tutarlı; sitemap.xml güncellendi.');

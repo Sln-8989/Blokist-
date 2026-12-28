@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /app/sanal-prob-onizleme.html
 
 Sitemap: https://www.bloknavi.com/sitemap.xml

@@ -1,0 +1,31 @@
+/* BlokNavi – statik blok ve cerrahi sayfaları (tools/seo-sayfalar.mjs) */
+:root{--ac:#0B6E7F;--fg:#1d2b2b;--mu:#5b6b6b;--bd:#D3DDDF;--sf:#F4F8F8;--rec:#1E7B4A;--opt:#8A6A00;--no:#A3362E;--na:#5b6b6b}
+@media (prefers-color-scheme:dark){:root{--ac:#5CC3D3;--fg:#E3ECEC;--mu:#9DB0B0;--bd:#2E3E40;--sf:#16201F;--rec:#5FD196;--opt:#E2C259;--no:#F08A80;--na:#9DB0B0}body{background:#0E1514}}
+*{box-sizing:border-box}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--fg);margin:0}
+a{color:var(--ac)}
+header{border-bottom:1px solid var(--bd)}
+.ust{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:15px}
+.ust a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.logo{font-weight:700;gap:8px;margin-right:auto;color:var(--fg)!important}
+.logo img{border-radius:6px}
+.ac,.btn{background:var(--ac);color:#fff!important;border-radius:8px;padding:0 14px;text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:44px}
+main{max-width:820px;margin:0 auto;padding:16px 16px 32px}
+.iz{font-size:14px;color:var(--mu)}
+h1{font-size:28px;line-height:1.25;color:var(--ac);margin:12px 0}
+h2{font-size:21px;margin:30px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:4px}
+h3{font-size:17px;margin:18px 0 4px}
+.giris{font-size:17px}.tam,.surum,small,.kanit{color:var(--mu);font-size:14px}
+figure{margin:12px 0}figure img{max-width:100%;height:auto;border-radius:8px;background:#000}
+figcaption{font-size:13px;color:var(--mu);margin-top:4px}
+.etiket{columns:2;font-size:14px;padding-left:18px}@media(max-width:520px){.etiket{columns:1}}
+.liste li,.dizin li{margin:6px 0}
+.dizin{columns:2;gap:28px;padding-left:18px}@media(max-width:620px){.dizin{columns:1}}
+.kartlar{list-style:none;padding:0}
+.kart{border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--sf)}
+.kart h3{margin:4px 0}.kart p{margin:6px 0}.bl{font-size:14px}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:1px 10px;border:1px solid currentColor}
+.chip.rec{color:var(--rec)}.chip.opt{color:var(--opt)}.chip.no{color:var(--no)}.chip.na,.chip.tek{color:var(--na);font-weight:500}
+.uyari{margin:28px 0 8px;padding:12px 14px;border-left:4px solid var(--opt);background:var(--sf);font-size:15px}
+footer{border-top:1px solid var(--bd);max-width:820px;margin:0 auto;padding:16px;font-size:14px;color:var(--mu)}
