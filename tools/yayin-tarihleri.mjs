@@ -57,6 +57,7 @@ const SAYFALAR = [
 ];
 // Statik blok ve cerrahi sayfaları (arama motorları için) önce yeniden üretilir; listeleri site haritasına eklenir.
 execFileSync('node', [join(KOK, 'tools/seo-sayfalar.mjs')], { stdio: 'inherit' });
+execFileSync('node', [join(KOK, 'tools/sayac-ekle.mjs')], { stdio: 'inherit' });
 for (const p of JSON.parse(readFileSync(join(KOK, 'tools/seo-sayfalar.json'), 'utf8'))) SAYFALAR.push({ loc: p.loc, izle: [p.dosya], alt: p.alt });
 const SITE = 'https://www.bloknavi.com';
 const smYol = join(KOK, 'sitemap.xml');

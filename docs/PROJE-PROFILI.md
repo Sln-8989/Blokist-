@@ -29,3 +29,7 @@
 - Altbilgi (TR, EN, uygulama): Gizlilik politikası · Kullanım koşulları (`kullanim-kosullari.html`) · Lisanslar (`lisanslar.html`). Yeni sayfa eklenince `tools/yayin-tarihleri.mjs` içindeki SAYFALAR listesine yazılır.
 - `lisanslar.html` elle düzenlenmez; yeni gerçek USG görüntüsü veya üçüncü taraf içerik eklenince `tools/lisanslar-uret.mjs` güncellenir.
 - ASRA LAST (2020) ve QRH 3-10 (2023) PDF'leri yayıncı izniyle (ASRA: eğitim/klinik amaçla ücretsiz, telif ibaresi korunarak; QRH: CC BY-NC-SA 4.0) değiştirilmeden sunulur; dosyalar düzenlenmez.
+
+## 2026-12-28 ziyaret sayacı (Cloudflare Web Analytics, Sln seçimi)
+- Jeton `tools/sayac.json`; `tools/sayac-ekle.mjs` betiği bütün sayfalara `<!-- sayac -->` bloğunu ekler (jeton boşsa kaldırır). `yayin-tarihleri.mjs` statik sayfalardan sonra çağırır.
+- Gizlilik metni (TR/EN) sayacı, Cloudflare'i (ABD) ve KVKK m. 9 aktarımını anlatır. Sayaç kaldırılırsa metin de değişmeli.
