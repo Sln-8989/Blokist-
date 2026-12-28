@@ -2,16 +2,36 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Doğrulama kaydı",
-  "surum": "1.1.1",
-  "tarih": "2026-12-20",
+  "surum": "1.2.0",
+  "tarih": "2026-12-28",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
+  "not": "1.2.0 (28 Aralık 2026): 26–28 Aralık güncellemeleri (laparoskopik herni, kolesistektomi, apendektomi, OSTAP, 3B hedef bölge doğrulaması, lisans izinleri) kayda eklendi. 21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Laparoskopik herni, kolesistektomi ve apendektomi (26–27 Aralık 2026)",
+    "Laparoskopik inguinal herni onarımı (TEP, TAPP) eklendi; PROSPECT özeti olmadığından meta-analiz ve randomize çalışmalara dayanır. Laparoskopik kolesistektomi güncel meta-analizlerle, laparoskopik ve açık apendektomi PROSPECT 2024 (Freys ve ark.) ve güncel randomize çalışmalarla gözden geçirildi. PROSPECT'te yer almayan önerilerde \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\" notu gösterilir. Yeni kaynaklar PubMed ile eşleştirildi."
+   ],
+   [
+    "ok",
+    "OSTAP (27 Aralık 2026)",
+    "Oblik subkostal TAP bloğu 51. blok olarak eklendi ve randomize çalışmalarda çalışıldığı cerrahilere bağlandı (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi, açık üst batın ve karaciğer rezeksiyonu). 18 OSTAP kaynağı PubMed ile eşleştirildi; maddenin kaynakları yalnız OSTAP çalışmalarıdır."
+   ],
+   [
+    "part",
+    "3B diseksiyon: hedef bölge metinleri (27 Aralık 2026)",
+    "51 bloğun hedef bölge metni güncel PubMed makaleleri (kadavra, görüntüleme, derleme, RKÇ) ve Gray's Anatomy 42. baskı ile karşılaştırıldı: 21 blokta metin düzeltildi ya da tamamlandı, 30 blokta değişiklik gerekmedi. Geri çekilmiş makale kullanılmadı. Kaynaklarda kesinleştirilemeyen 5 nokta açık olarak kaydedildi."
+   ],
+   [
+    "ok",
+    "Lisans ve dağıtım izinleri (28 Aralık 2026)",
+    "ASRA LAST kontrol listesi (2020, v1.1): ASRA Pain Medicine eğitim ve klinik amaçla ücretsiz çoğaltma ve dağıtıma, telif ibaresi korunmak koşuluyla izin verir; dosya değiştirilmeden sunulur. QRH 3-10 (2023): CC BY-NC-SA 4.0; dosya değiştirilmeden ve ticari olmayan amaçla sunulur. 3B modeller (BodyParts3D, CC BY-SA 2.1 JP) ve 45 gerçek USG görüntüsünün (CC BY) künye ve lisansları Lisanslar sayfasında listelendi."
+   ],
    [
     "ok",
     "Kaynak künyeleri (21 Kasım 2026)",

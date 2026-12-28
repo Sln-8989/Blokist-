@@ -23,3 +23,9 @@
 - Uygulama ilk açılışta boş gelir (kesi yeri, cerrahi, ilaç, kreatinin klirensi "Seçiniz"). "Örnek vakayı aç" düğmesi örnek değerleri yükler (total diz artroplastisi, düşük doz rivaroksaban, KrKl 30–49); "Yeni vaka" her şeyi temizler. Klirens seçilmeden böbreğe bağlı ilaç seçilirse sürenin normal böbrek fonksiyonu için olduğu uyarısı çıkar.
 - Sezaryen fasyal blok notu: "eşit etkili" yerine PROSPECT 2026 (sınırlı kanıtla benzer etkinlik, üstünlük kanıtlanmadı) + Tan 2020 (intratekal morfinle ek yarar yok) + Ferguson 2024 (QL, TAP'a göre sınırlı ağrı avantajı, opioid benzer).
 - Tanıtım sayfası: ACB 3B + USG görseli ilk ekranda; masaüstünde CTA'nın yanında iki sütun, mobilde CTA'nın altında.
+
+## 2026-12-28 yayın kuralı: tarihler ve lisanslar
+- Her yayından (main'e push) önce `node tools/yayin-tarihleri.mjs` çalıştırılır. Betik doğrulama kaydı içerikten eskiyse durur (önce yayının satırı `app/data/dogrulama.json` ve `app/data/en/dogrulama.json`'a eklenir), TR/EN sürüm-tarih eşliğini denetler, `lisanslar.html`'yi yeniden üretir ve `sitemap.xml`'de değişen sayfaların `lastmod` değerini yayın günü yapar.
+- Altbilgi (TR, EN, uygulama): Gizlilik politikası · Kullanım koşulları (`kullanim-kosullari.html`) · Lisanslar (`lisanslar.html`). Yeni sayfa eklenince `tools/yayin-tarihleri.mjs` içindeki SAYFALAR listesine yazılır.
+- `lisanslar.html` elle düzenlenmez; yeni gerçek USG görüntüsü veya üçüncü taraf içerik eklenince `tools/lisanslar-uret.mjs` güncellenir.
+- ASRA LAST (2020) ve QRH 3-10 (2023) PDF'leri yayıncı izniyle (ASRA: eğitim/klinik amaçla ücretsiz, telif ibaresi korunarak; QRH: CC BY-NC-SA 4.0) değiştirilmeden sunulur; dosyalar düzenlenmez.

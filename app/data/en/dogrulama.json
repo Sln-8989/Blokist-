@@ -2,16 +2,36 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Verification log",
-  "surum": "1.1.1",
-  "tarih": "2026-12-20",
+  "surum": "1.2.0",
+  "tarih": "2026-12-28",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
+  "not": "1.2.0 (28 December 2026): updates of 26–28 December (laparoscopic hernia, cholecystectomy, appendicectomy, OSTAP, 3D target-region check, licence permissions) added to the log. PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Laparoscopic hernia, cholecystectomy and appendicectomy (26–27 December 2026)",
+    "Laparoscopic inguinal hernia repair (TEP, TAPP) was added; as there is no PROSPECT summary, it relies on meta-analyses and randomised trials. Laparoscopic cholecystectomy was reviewed against recent meta-analyses, and laparoscopic and open appendicectomy against PROSPECT 2024 (Freys et al.) and recent randomised trials. Recommendations not covered by PROSPECT carry the note \"Not in PROSPECT; based on current randomised trials\". New references were matched in PubMed."
+   ],
+   [
+    "ok",
+    "OSTAP (27 December 2026)",
+    "The oblique subcostal TAP block was added as the 51st block and linked to the procedures in which randomised trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy, open upper abdominal surgery and liver resection). 18 OSTAP references were matched in PubMed; the item cites OSTAP studies only."
+   ],
+   [
+    "part",
+    "3D dissection: target-region texts (27 December 2026)",
+    "The target-region text of all 51 blocks was compared with recent PubMed articles (cadaveric, imaging, review, RCT) and Gray's Anatomy, 42nd edition: 21 texts were corrected or completed and 30 needed no change. No retracted article was used. Five points that the sources could not settle were recorded as open."
+   ],
+   [
+    "ok",
+    "Licences and redistribution permissions (28 December 2026)",
+    "ASRA LAST checklist (2020, v1.1): ASRA Pain Medicine allows free reproduction and dissemination for educational and clinical purposes, provided the copyright statement is kept; the file is provided unmodified. QRH 3-10 (2023): CC BY-NC-SA 4.0; the file is provided unmodified and for non-commercial purposes. Sources and licences of the 3D models (BodyParts3D, CC BY-SA 2.1 JP) and 45 real ultrasound images (CC BY) are listed on the Licences page."
+   ],
    [
     "ok",
     "Source citations (21 November 2026)",
