@@ -2,7 +2,7 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Doğrulama kaydı",
-  "surum": "1.2.0",
+  "surum": "1.2.1",
   "tarih": "2026-12-28",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
@@ -12,6 +12,11 @@
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Tarafsız sunum ve İngilizce sayfa (28 Aralık 2026)",
+    "Tek yazar taramasından derlenen yayın paneli konu başlığıyla (\"Türkiye'den yayınlar\") gösterilir; kapsamı panelde yazılıdır ve yayınlar ilgili blok kartlarında da listelenir. İki kart adından yazar adı çıkarıldı; içerik ve kaynaklar değişmedi. İngilizce sayfada \"3B robotik animasyon\" yerine \"adım adım 3B blok animasyonu\" adı kullanıldı ve iki ekran görüntüsü İngilizce arayüzle yenilendi."
+   ],
    [
     "ok",
     "Laparoskopik herni, kolesistektomi ve apendektomi (26–27 Aralık 2026)",

@@ -2,7 +2,7 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Verification log",
-  "surum": "1.2.0",
+  "surum": "1.2.1",
   "tarih": "2026-12-28",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
@@ -12,6 +12,11 @@
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Neutral presentation and English page (28 December 2026)",
+    "The publication panel compiled from a single-author search is shown under a topic heading (\"Publications from Türkiye\"); its scope is stated in the panel and the publications are also listed on the related block cards. The author name was removed from two card titles; content and sources unchanged. On the English page, \"3D robotic animation\" was renamed \"step-by-step 3D block animation\" and two screenshots were replaced with the English interface."
+   ],
    [
     "ok",
     "Laparoscopic hernia, cholecystectomy and appendicectomy (26–27 December 2026)",

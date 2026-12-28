@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.11.2",
+  "surum": "1.11.3",
   "tarih": "2026-12-28",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.11.2 (28 December 2026): 8 block names (10 cards) left untranslated in the English version were translated; Turkish content unchanged. 1.11.1 (27 December 2026): open appendectomy corrected according to PROSPECT 2024 (unilateral TAP recommended; preincisional infiltration if not possible). 1.11.0 (27 December 2026): laparoscopic cholecystectomy reviewed against recent meta-analyses (ESP and TAP recommended, M-TAPA recommended; rectus sheath and QL items merged with the PROSPECT note); PROSPECT 2024 and recent RCTs added to laparoscopic appendectomy (TAP recommended; ESP, QL, M-TAPA optional). 1.10.0 (27 December 2026): OSTAP added to the surgeries where randomized trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy; the open upper abdominal and liver resection item updated with randomized trials). Where it is not in PROSPECT the note reads \"Not in PROSPECT; based on current randomized trials\". Sources under the OSTAP item are OSTAP studies only. 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 December 2026): in the laparoscopic hernia card, the PROSPECT 2019 open-repair recommendation (grade A) was added to TAP; the \"not in PROSPECT\" note stays only on M-TAPA and OSTAP. 1.9.3 (27 December 2026): in laparoscopic inguinal hernia, TAP, M-TAPA and OSTAP moved to recommended based on current randomized trials; M-TAPA updated with randomized trials (Alver 2023, Alver 2026); OSTAP added. 1.9.2 (26 December 2026): laparoscopic inguinal hernia repair (TEP, TAPP) added; as there is no PROSPECT summary, it is based on meta-analyses and randomized trials (TAP, QL, ESP, surgeon-delivered local anaesthetic, M-TAPA, spinal, children). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
+  "not": "1.11.3 (28 December 2026): the author name was removed from two card titles (anterior suprascapular nerve block; ESP block, breast); card content and sources unchanged. 1.11.2 (28 December 2026): 8 block names (10 cards) left untranslated in the English version were translated; Turkish content unchanged. 1.11.1 (27 December 2026): open appendectomy corrected according to PROSPECT 2024 (unilateral TAP recommended; preincisional infiltration if not possible). 1.11.0 (27 December 2026): laparoscopic cholecystectomy reviewed against recent meta-analyses (ESP and TAP recommended, M-TAPA recommended; rectus sheath and QL items merged with the PROSPECT note); PROSPECT 2024 and recent RCTs added to laparoscopic appendectomy (TAP recommended; ESP, QL, M-TAPA optional). 1.10.0 (27 December 2026): OSTAP added to the surgeries where randomized trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy; the open upper abdominal and liver resection item updated with randomized trials). Where it is not in PROSPECT the note reads \"Not in PROSPECT; based on current randomized trials\". Sources under the OSTAP item are OSTAP studies only. 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 December 2026): in the laparoscopic hernia card, the PROSPECT 2019 open-repair recommendation (grade A) was added to TAP; the \"not in PROSPECT\" note stays only on M-TAPA and OSTAP. 1.9.3 (27 December 2026): in laparoscopic inguinal hernia, TAP, M-TAPA and OSTAP moved to recommended based on current randomized trials; M-TAPA updated with randomized trials (Alver 2023, Alver 2026); OSTAP added. 1.9.2 (26 December 2026): laparoscopic inguinal hernia repair (TEP, TAPP) added; as there is no PROSPECT summary, it is based on meta-analyses and randomized trials (TAP, QL, ESP, surgeon-delivered local anaesthetic, M-TAPA, spinal, children). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
  },
  "data": {
   "PROC": {
@@ -233,7 +233,7 @@
      {
       "s": "opt",
       "tech": "periph",
-      "n": "Anterior suprascapular nerve block (studies by Gürkan et al.)",
+      "n": "Anterior suprascapular nerve block",
       "ev": "Strong · randomized trial (single center) and dose-finding study",
       "er": 0,
       "w": "Compared with interscalene, lower pain at 24 hours and better preserved diaphragmatic movement; no diaphragmatic paralysis with 0.5% bupivacaine 6 mL or less."
@@ -400,7 +400,7 @@
      {
       "s": "opt",
       "tech": "plane",
-      "n": "ESP block (randomized trials by Gürkan et al.: single- and two-level injection)",
+      "n": "ESP block (randomized trials: single- and two-level injection)",
       "ev": "Strong · randomized trials (3, single center)",
       "er": 0,
       "w": "In breast surgery, 24-hour morphine use was reduced versus control (75% with two-level injection); ESP and PVB were similar for pain and opioid use, PVB was superior for pain in the first hours. In most, no difference in NRS.",
