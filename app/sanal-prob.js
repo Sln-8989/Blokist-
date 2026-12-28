@@ -387,12 +387,13 @@ var BLOK = {
     /* prob midklaviküler hatta kosta kenarında sagital, kıkırdağın alt yüzünü görecek şekilde derine açılı; iğne kaudalden kraniyale düzlem içi; LA kıkırdağın alt yüzü ile TA arasına.
        Midklaviküler hat: NCT06078475 protokolü ("midklaviküler hattın kostokondral açıdaki kostal kıkırdakla kesiştiği yer") ve Sln (24 Ara 2026: "Prob çok lateral de kalıyor. Midklavikular hatta olmalı").
        Modelde (BodyParts3D) 10. kıkırdak yalnız midklaviküler hattın 26–46 mm lateralinde; midklaviküler hatta kosta kenarını 8. (ve 7.) kıkırdak yapar. Hedef bu kıkırdağın inferomedial yüzü ile TA arası (Bilge 2022; Ökmen 2025). */
-    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-82.5, -188.0, 1100.5], tip3: [-82.5, -188.0, 1100.5], la3: { at: [-82.5, -188.0, 1100.5], r: [22, 14, 3] },
+    up: [-0.34, 0, 0.94], pn: [1, 0, 0], hide: ['rau'], tgt: [-82.5, -188.0, 1100.5], tip3: [-82.5, -188.0, 1095.5], la3: { at: [-82.5, -188.0, 1100.5], r: [22, 14, 3] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 35, nerve: 'ta', anchors: [['c8', [225, 205]], ['ta', [520, 292]]],
     names: { c10: ['10. KK', '10th CC'], c9: ['9. KK', '9th CC'], c8: ['8. KK', '8th CC'], c7: ['7. KK', '7th CC'], 'n:ic7': ['T7', 'T7'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ra: ['RA', 'RA'], r10: ['10. kosta', '10th rib'], 'n:ic8': ['T8', 'T8'], 'n:ic9': ['T9', 'T9'], 'n:ic10': ['T10', 'T10'] },
     img: 'usg-mtapa.jpg', size: [673, 410], box: [0, 0, 673, 410], lab: [["b", 225, 205, "10. KK", "10th CC"], ["m", 610, 172, "EO", "EO"], ["m", 560, 224, "İO", "IO"], ["m", 520, 292, "TA", "TA"], ["o", 48, 388, "Kranial", "Cranial"], ["o", 622, 388, "Kaudal", "Caudal"]],
     /* 24 Ara 2026 (Sln: "10.KK a lokal anestezik hiç yayılmamalı iğneyi biraz geri al"): iğne ~30 px geri alındı; LA kıkırdağın kaudal kenarından (alt-kaudal köşe x ≈ 330) en az 15 px kaudalde başlar, kıkırdağın altına ve üstüne yayılmaz */
-    needle: [[620, 0], [336, 259]], tip: [339, 262], la: { cx: 412, cy: 281, rx: 72, ry: 11, rot: -3 }, art: [],
+    /* Sln 28 Ara 2026: "M tapa iğnesi, iğne ucu 5mm sağa kaymalı": uç 5 mm kaudale (görüntüde sağa, ~59 px; derinlik 35 mm = 410 px) */
+    needle: [[620, 0], [395, 259]], tip: [398, 262], la: { cx: 412, cy: 281, rx: 72, ry: 11, rot: -3 }, art: [],
     laIn: [[345, 262], [452, 254], [456, 297], [345, 302]],
     ev: [[0, 3000, ['İğne kaudalden kraniyale düzlem içi, karın kaslarını eğik geçer.', 'The needle advances in plane from caudal to cranial, crossing the abdominal muscles obliquely.']],
       [3000, 5200, ['1. Uç kıkırdağın kaudal kenarının hemen kaudalinde, TA üzerinde; LA burada görünür, kıkırdağa yayılmaz.', '1. The tip lies just caudal to the lower edge of the cartilage, on TA; LA appears here and does not spread onto the cartilage.']],
