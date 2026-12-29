@@ -150,6 +150,10 @@ Sln: "Sıradaki bloklar". Kaynaklar PubMed'de doğrulandı.
 | rsb rektus kılıf | Göbek üstünde rektusun lateral kenarına transvers; LA rektus ile arka kılıf arasına | Willschke 2006 Br J Anaesth 10.1093/bja/ael143; Dolan 2009 RAPM 10.1097/AAP.0b013e31819a3f67 | Ono 2026 Cureus, Şekil 1A (enjeksiyon sırasında, koyu cep gerçek LA) |
 
 - scb: subklavyen arter lümeni karede ölçüldü `art [448,192,62]`; ikinci enjeksiyon köşe cebine (`tip2`, `la2`). Modelde arter bu düzeyde daha çok laterale uzanır, bu yüzden model kesitinde arter yuvarlak değil eğik görünür; prob yönü literatüre göre seçildi (lateral solda, medial sağda, kare ile aynı).
+- Literatür kontrolü (29 Ara 2026, Sln: "Literatürden tekrar kontrol sağla"):
+  - scb: Tran 2011 iğneyi önce köşe cebine, sonra gövde/bölüm kümesine yönlendirir; Kang 2018'de birincil enjeksiyon köşe cebine (diyafram parezisi %27,8'e karşı %66,7). Önizlemedeki sıra tersti (önce gövdeler arası); sıra kaynaklara göre değiştirildi: `tip`/`la` köşe cebi, `tip2`/`la2` gövdeler arası; iğne gövdelerin altından köşe cebine gider. Gerçek kare sayfası (usg-gercek) Luo 2022'nin intertrunkal tekniğini anlatır, ayrı kaynağa dayanır.
+  - sap: Blanco 2013 tam metni: prob sagital, orta aksiller hatta 5. kosta; iğne süperoanteriordan posteroinferiora, 4. kostayı geçip 5. kostaya; yüzeyel enjeksiyon LD–SA arası, torakodorsal arter yer işareti; derinlik 1–2 cm. Önizleme ile uyumlu.
+  - rsb: Willschke 2006 tam metni: transvers prob göbeğin iki yanında, LA rektus ile posterior kılıf arasına; Dolan 2009 özeti aynı hedef. ASRA–ESRA terim uzlaşısı (El-Boghdadly 2021, 10.1136/rapm-2020-102451) aynı hedefleri tanımlar. Önizleme ile uyumlu.
 - sap: `ctx` yok. Modelde kol gövdenin yanında olduğu için kol paketi (`ust`) yüklenince prob orta aksiller hatta kolun üstüne oturuyordu.
 - rsb: LA karedeki gerçek koyu cebe oturtuldu (x 50–480); medialde rektusun arkasındaki küçük koyu oval epigastrik damar olabilir, dışarıda bırakıldı `art [554,262,14]`. Modelde epigastrik arter kasın arkasında, LA 3B'de ona değmez.
 - 3B LA (mm, en büyük boy): scb 18,5×6,8×4,4; sap 11,3×9,6×1; rsb 19,9×7,6×0,9. Üçü de damar, kemik ve kas dışında.

@@ -107,12 +107,12 @@ var BLOK = {
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 40, nerve: 'n:mt', anchors: [['sca', [435, 188]], ['n:mt', [285, 140]]],
     names: { sca: ['SA', 'SA'], scv: ['SV', 'SV'], r1: ['1. kosta', '1st rib'], clav: ['Klavikula', 'Clavicle'], sa: ['ASK', 'ASM'], sm: ['OSK', 'MSM'], pleura: ['Plevra', 'Pleura'], 'n:ut': ['ÜG', 'UT'], 'n:mt': ['OG', 'MT'], 'n:lt': ['AG', 'LT'] },
     img: 'usg-scb.jpg', size: [702, 385], box: [0, 0, 702, 385], lab: [["n", 275, 84, "ÜG", "UT"], ["n", 285, 140, "OG", "MT"], ["n", 300, 198, "AG", "LT"], ["v", 435, 188, "SA", "SA"], ["b", 130, 215, "1. kosta", "1st rib"], ["o", 600, 262, "Plevra", "Pleura"], ["m", 610, 150, "ASK", "ASM"], ["o", 352, 236, "Köşe cebi", "Corner pocket"], ["o", 50, 365, "Lateral", "Lateral"], ["o", 645, 365, "Medial", "Medial"]],
-    needle: [[0, 95], [286, 169]], tip: [291, 170], la: { cx: 285, cy: 170, rx: 85, ry: 13, rot: 5 },
-    /* subklavyen arter lümeni karede ölçüldü (~62 px); ikinci enjeksiyon köşe cebine, arter ile 1. kosta arası (Tran 2011; Kang 2018) */
-    art: [[448, 192, 62]], tip2: [352, 232], la2: { cx: 345, cy: 238, rx: 42, ry: 11, rot: -18 },
-    ev: [[0, 3000, ['İğne lateralden düzlem içi, gövdeler arasına ilerler.', 'The needle advances in plane from lateral between the trunks.']],
-      [3000, 5200, ['1. Test dozu: LA gövdelerin arasında görünür.', '1. Test dose: LA appears between the trunks.']],
-      [5200, 7800, ['2. İğne köşe cebine (arter ile 1. kosta arası) yönlendirilir.', '2. The needle is redirected to the corner pocket (between the artery and the first rib).']],
+    needle: [[0, 95], [347, 230]], tip: [352, 232], la: { cx: 345, cy: 238, rx: 42, ry: 11, rot: -18 },
+    /* subklavyen arter lümeni karede ölçüldü (~62 px). Sıra Tran 2011 ve Kang 2018'e göre (29 Ara 2026, Sln: "Literatürden tekrar kontrol sağla"): önce köşe cebi (arter ile 1. kosta arası, iğne gövdelerin altından), sonra iğne gövdeler arasına yönlendirilir */
+    art: [[448, 192, 62]], tip2: [291, 170], la2: { cx: 285, cy: 170, rx: 85, ry: 13, rot: 5 },
+    ev: [[0, 3000, ['İğne lateralden düzlem içi, gövdelerin altından köşe cebine (arter ile 1. kosta arası) ilerler.', 'The needle advances in plane from lateral, beneath the trunks, to the corner pocket (between the artery and the first rib).']],
+      [3000, 5200, ['1. Köşe cebine LA: alt gövdenin altında birikir, pleksusu yukarı kaldırır.', '1. LA into the corner pocket: it collects beneath the lower trunk and lifts the plexus.']],
+      [5200, 7800, ['2. İğne geri çekilip gövdelerin arasına (nöral küme) yönlendirilir.', '2. The needle is withdrawn and redirected between the trunks (neural cluster).']],
       [7800, 11000, ['3. LA gövdeleri sarar; arter lümenine ve plevraya girmez.', '3. LA surrounds the trunks; it does not enter the artery lumen or the pleura.']]],
     refs: 'Tran 2011 Reg Anesth Pain Med 10.1097/AAP.0b013e3182289f59; Kang 2018 Reg Anesth Pain Med 10.1097/AAP.0000000000000795',
     src: ['Gerçek kare: Luo Q ve ark. Trials 2022;23:295, Şekil 3. İğne ve LA çizimi temsilîdir.', 'Real frame: Luo Q et al. Trials 2022;23:295, Figure 3. Needle and LA drawing are illustrative.']
