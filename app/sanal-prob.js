@@ -561,12 +561,14 @@ var BLOK = {
     names: { eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], ql: ['QL', 'QL'], kid: ['Böbrek', 'Kidney'], 'n:ih': ['İH', 'IH'], 'n:ii': ['İİ', 'II'] },
     img: 'usg-tfpb.jpg', size: [654, 498], box: [0, 0, 654, 498], lab: [["m", 110, 145, "EO", "EO"], ["m", 110, 232, "İO", "IO"], ["m", 250, 280, "TA", "TA"], ["o", 48, 476, "Anterior", "Anterior"], ["o", 600, 476, "Posterior", "Posterior"]],
     /* Sln 25 Ara 2026: "TFPB iğneyi geri çek kılıf içinde iğne kalsın": uç TA'nın arka ucundaki fasya kılıfında durur, geçmez */
-    needle: [[0, 0], [472, 225]], tip: [478, 228], la: { cx: 468, cy: 250, rx: 50, ry: 9, rot: -20 }, art: [],
+    /* 29 Ara 2026 literatür kontrolü (Fouad 2021, Abdelbaser 2023): uç TA'nın arka kuyruğunun derin yüzünde, TA'yı saran derin fasya ile transversalis fasya arasında olmalı. Eski uç [478,228] karede TA'nın yüzeyel (İO–TA) çizgisindeydi, LA derin çizgiyi ikiye bölüyordu; uç TA'nın derin parlak çizgisinin alt kenarına, LA onun hemen derinine alındı. */
+    needle: [[0, 0], [446, 268]], tip: [450, 271], la: { cx: 438, cy: 283, rx: 58, ry: 9, rot: -22 }, art: [],
+    laIn: [[385, 298], [400, 294], [430, 284], [450, 272], [460, 266], [470, 260], [490, 256], [490, 262], [470, 270], [460, 277], [450, 283], [430, 296], [400, 306], [385, 310]],
     ev: [[0, 3000, ['İğne önden arkaya düzlem içi, TA\'nın arka ucuna ilerler.', 'The needle advances anterior to posterior in plane, towards the posterior end of TA.']],
       [3000, 5200, ['1. Test dozu: LA TA\'nın derininde, transversalis fasyanın üstünde görünür.', '1. Test dose: LA appears deep to TA, above the transversalis fascia.']],
       [5200, 7800, ['2. LA TA ile transversalis fasyayı ayırır.', '2. LA separates TA from the transversalis fascia.']],
       [7800, 11000, ['3. LA ince tabaka olarak yayılır; kasa ve peritona girmez.', '3. LA spreads as a thin layer; it does not enter muscle or the peritoneum.']]],
-    refs: 'Chin 2012 Can J Anaesth 10.1007/s12630-011-9610-7; Chin 2017 Reg Anesth Pain Med 10.1097/AAP.0000000000000545',
+    refs: 'Chin 2012 Can J Anaesth 10.1007/s12630-011-9610-7; Chin 2017 Reg Anesth Pain Med 10.1097/AAP.0000000000000545; Fouad 2021 Korean J Pain 10.3344/kjp.2021.34.2.201; Abdelbaser 2023 BMC Anesthesiol 10.1186/s12871-023-02043-x',
     src: ['Gerçek kare: Bilgin S ve ark. BMC Anesthesiol 2023;23:246, Şekil 1A. İğne ve LA çizimi temsilîdir.', 'Real frame: Bilgin S et al. BMC Anesthesiol 2023;23:246, Figure 1A. Needle and LA drawing are illustrative.']
   },
   ii: {

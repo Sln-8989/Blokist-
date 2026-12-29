@@ -300,6 +300,12 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - **TFPB:** iğne geri çekildi; uç TA'nın derin fasyasının (kılıfın) içinde kalır, LA onun derininde.
 - **SFİB:** yeni kare Lim JY, Chan CH. Cureus 2024;16(7):e65732, Şekil 1 (CC BY 4.0, 81 yaş). Papyon işareti (sartorius kaudalde, iç oblik kraniyalde), DSİA, iliakus ve ilium net; kaudal solda, model kesitiyle aynı yön. İğne kaudalden, uç fasya iliakanın altında; LA fasya iliaka ile iliakus arasında kraniyale ince şerit, DSİA'ya girmez. Desai 2023 karesi kaldırıldı.
 
+### TFPB literatür kontrolü (29 Ara 2026)
+- Sln: "TFPB blokta sanal prob yerleşimini kontrol et".
+- Kaynaklar (PubMed, tam metin): Fouad 2021 Korean J Pain 10.3344/kjp.2021.34.2.201 (prob orta aksiller hatta iliak kristanın hemen üstünde transvers; iğne probun önünden düzlem içi, üç lateral karın kasını geçerek posterolaterale; uç TA ile transversalis fasya arasında); Abdelbaser 2023 BMC Anesthesiol 10.1186/s12871-023-02043-x (LA TA'nın arka kuyruğunu saran derin aponevroz ile transversalis fasya arasına, QL'nin lateral ucu görüntüde).
+- Prob yeri ve açısı, iğne yönü ve 3B uç/LA literatürle uyumlu: 3B'de uç TA'nın derin yüzünün 0,4 mm altında, TA'nın arka ucunun ~10 mm önünde; LA TA ile periton arasında, kas/damar/kemik dışı.
+- Sapma USG karesindeydi: uç [478,228] TA'nın yüzeyel (İO–TA) parlak çizgisindeydi, LA derin çizgiyi ikiye bölüyordu. Uç TA'nın derin parlak çizgisinin alt kenarına `[450,271]` alındı (iğne TA kuyruğunu geçer); LA bu çizginin hemen derininde ince mercek, `laIn` ile TA–transversalis fasya planında tutulur.
+
 ## Uygulama ipuçları (25 Ara 2026)
 - Sln: "Uygulama İpuçları da tüm bu Sanalprob md dosyasındaki prob animasyonu altında yer alsın".
 - Kural: her sanal prob bloğunda, USG animasyon panelinin altında katlanabilir "Uygulama ipuçları" listesi gösterilir. Liste BlokNavi'deki gerçek USG kartının İpuçları ile aynı kaynaktır (`usg-gercek.js` → `window.BNUSG.tips(key)`), ayrı kopya tutulmaz. Altında her blok için ortak güvenlik notu (TIPS_ALL) yer alır.
