@@ -34,3 +34,6 @@
 ## 2026-12-28 ziyaret sayacı (Cloudflare Web Analytics, Sln seçimi)
 - Jeton `tools/sayac.json`; `tools/sayac-ekle.mjs` betiği bütün sayfalara `<!-- sayac -->` bloğunu ekler (jeton boşsa kaldırır). `yayin-tarihleri.mjs` statik sayfalardan sonra çağırır.
 - Gizlilik metni (TR/EN) sayacı, Cloudflare'i (ABD) ve KVKK m. 9 aktarımını anlatır. Sayaç kaldırılırsa metin de değişmeli.
+
+## 2026-12-29 güvenlik (CSP)
+- Her sayfada CSP meta etiketi var (tools/guvenlik-ekle.mjs, yayin-tarihleri.mjs çağırır). Satır içi betik değişirse yayından önce yayin-tarihleri.mjs şart; ayrıntı docs/GUVENLIK.md.
