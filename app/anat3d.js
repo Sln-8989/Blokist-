@@ -56,6 +56,7 @@ var SRC = {
   renes09: { a: 'Renes SH ve ark. Reg Anesth Pain Med 2009;34:498-502', d: '10.1097/AAP.0b013e3181b49256' },
   kim19: { a: 'Kim DH ve ark. Anesthesiology 2019;131:521-33', d: '10.1097/ALN.0000000000002841' },
   tran17: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2017;42:32-8', d: '10.1097/AAP.0000000000000529' },
+  techasuk14: { a: 'Techasuk W ve ark. Anesth Analg 2014;118:1363-9', d: '10.1213/ANE.0000000000000224' },
   tanchin24: { a: 'Tan J, Chin KJ. How I do it: transversalis fascia plane block. ASRA Pain Medicine News 2024;49', u: 'https://doi.org/10.52211/asra050124.008' },
   kang18: { a: 'Kang RA ve ark. Reg Anesth Pain Med 2018;43:720-4', d: '10.1097/AAP.0000000000000795' },
   tran11: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2011;36:466-9', d: '10.1097/AAP.0b013e3182289f59' },
@@ -720,11 +721,11 @@ var BLK = {
     t: { tr: 'Supraklaviküler blok – prob yerleşimi', en: 'Supraclavicular block – probe placement' },
     pose: 'supine', y: 1.459, th: -45, rot: -20, ax: 'tr', nd: -1, side: -1, peri: 1, tg: [-0.079, 1.447, 0.025], ent: 0.13, cam: [-0.6, 0.7, 0.5],
     lm: [{ y: 1.445, th: -28, n: { tr: 'Klavikula orta 1/3', en: 'Mid-clavicle' } }],
-    steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Klavikula orta 1/3\'ünün hemen üstünde supraklaviküler fossa belirlenir.', 'Lineer prob klavikulaya paralel konur; subklavyen arterin lateralinde pleksus "üzüm salkımı", altında birinci kosta ve plevra görülür.', 'İğne in-plane lateralden mediale; lokal anestezik önce "köşe cebe" (arter–birinci kosta birleşimi), sonra pleksus kümesinin içine verilir.'], en: ['Patient supine, head turned away.', 'Identify the supraclavicular fossa just above the middle third of the clavicle.', 'Place a linear probe parallel to the clavicle; the plexus "bunch of grapes" lateral to the subclavian artery, the first rib and pleura beneath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given first into the "corner pocket" (artery–first rib junction), then into the plexus cluster.'] },
+    steps: { tr: ['Hasta sırtüstü, baş karşı tarafa döndürülmüş.', 'Klavikula orta 1/3\'ünün hemen üstünde supraklaviküler fossa belirlenir.', 'Lineer prob klavikulaya paralel konur; subklavyen arterin lateralinde pleksus "üzüm salkımı", altında birinci kosta ve plevra görülür.', 'İğne in-plane lateralden mediale; lokal anestezik pleksus kümesinin içine, gövdelerin arasına verilir; iğne "köşe cebe" (arter–birinci kosta birleşimi) girmez.'], en: ['Patient supine, head turned away.', 'Identify the supraclavicular fossa just above the middle third of the clavicle.', 'Place a linear probe parallel to the clavicle; the plexus "bunch of grapes" lateral to the subclavian artery, the first rib and pleura beneath are seen.', 'Needle in-plane lateral to medial; local anaesthetic is given into the plexus cluster, between the trunks; the needle does not enter the "corner pocket" (artery–first rib junction).'] },
     eff: { hi: ['C5', 'C6', 'C7', 'C8', 'T1'], area: LB(-1, [['arm', 0.05, 1.0, -60, 180, 1], ['arm', 0.05, 1.0, -180, -60, 0.4], ['fore', -0.1, 1.3, -180, 180, 1], ['arm', -0.3, 0.05, -180, 180, 0.5]]),
       d: { tr: 'Gövdeler/bölümler düzeyinde bloktur: kol, önkol ve el (C5–T1) koyu; omuz değişkendir, kolun proksimal medial yüzü (interkostobrakiyal, T2) korunur (açık).', en: 'A block at the trunk/division level: arm, forearm and hand (C5–T1) dark; the shoulder is variable and the upper medial arm (intercostobrachial, T2) is spared (light).' },
       m: { tr: 'Motor etki: tüm kol. Arter–kosta cebine posterolateral enjeksiyon diyafram tutulumunu azaltabilir; frenik blok riski sürer.', en: 'Motor effect: the whole arm. Posterolateral injection at the artery–rib pocket may reduce diaphragm involvement; the risk of phrenic block remains.' } },
-    s: ['tran17', 'tran11', 'kang18']
+    s: ['tran17', 'techasuk14', 'kang18']
   },
   icb: {
     t: { tr: 'İnfraklaviküler blok – prob yerleşimi', en: 'Infraclavicular block – probe placement' },
