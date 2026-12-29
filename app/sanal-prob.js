@@ -218,11 +218,11 @@ var BLOK = {
     pkg: 'tap', ctx: ['kos'], name: ['Lateral TAP bloğu', 'Lateral TAP block'], flat: 1,
     title: ['Sanal prob · Lateral TAP bloğu (sağ, midaksiller hat, transvers)', 'Virtual probe · Lateral TAP block (right, mid-axillary line, transverse)'],
     /* prob midaksiller hatta kosta kenarı ile iliak krest arasında transvers; iğne medialden (önden) düzlem içi (Hebbard 2007; Tsai 2017) */
-    up: [-0.94, 0, 0.34], pn: [0, 1, 0], tgt: [-104.7, -111, 1000], tip3: [-104.7, -113, 1000], la3: { at: [-104.7, -111, 1000], r: [28, 20, 3] },
+    up: [-0.94, 0, 0.34], pn: [0, 1, 0], tgt: [-104.7, -111, 1000], tip3: [-104.0, -112.3, 1000], la3: { at: [-104.7, -111, 1000], r: [28, 20, 3] },
     tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'ta', anchors: [['eo', [470, 158]], ['ta', [470, 390]]],
     names: { eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], pso: ['Psoas', 'Psoas'], hip: ['İlium', 'Ilium'], 'n:t10': ['T10', 'T10'], 'n:t11': ['T11', 'T11'], 'n:t12': ['T12', 'T12'], 'n:ih': ['İH', 'IH'] },
     img: 'usg-tap.jpg', size: [564, 534], box: [0, 0, 564, 534], lab: [["m", 470, 158, "EO", "EO"], ["m", 470, 258, "İO", "IO"], ["m", 470, 390, "TA", "TA"], ["o", 56, 510, "Medial", "Medial"], ["o", 506, 510, "Lateral", "Lateral"]],
-    needle: [[2, 150], [282, 314]], tip: [288, 320], la: { cx: 388, cy: 336, rx: 148, ry: 15 }, art: [],
+    needle: [[2, 150], [293, 321]], tip: [300, 327], /* 29 Ara 2026, Sln: "TAP blokta iğneyi 1 mm ilerlet": uç aynı yolda 1 mm (~13 px) ileride, İO–TA planında, TA'nın 1 mm üstünde */ la: { cx: 388, cy: 336, rx: 148, ry: 15 }, art: [],
     ev: [[0, 3000, ['İğne medialden düzlem içi, eksternal ve internal obliği geçer.', 'The needle advances in plane from medial through external and internal oblique.']],
       [3000, 5200, ['1. Test dozu: LA internal oblik ile transversus abdominis arasında görünür.', '1. Test dose: LA appears between internal oblique and transversus abdominis.']],
       [5200, 7800, ['2. LA mercek biçiminde açılır, iki kası ayırır.', '2. LA opens as a lens and separates the two muscles.']],

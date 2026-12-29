@@ -306,6 +306,9 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 - Prob yeri ve açısı, iğne yönü ve 3B uç/LA literatürle uyumlu: 3B'de uç TA'nın derin yüzünün 0,4 mm altında, TA'nın arka ucunun ~10 mm önünde; LA TA ile periton arasında, kas/damar/kemik dışı.
 - Sapma USG karesindeydi: uç [478,228] TA'nın yüzeyel (İO–TA) parlak çizgisindeydi, LA derin çizgiyi ikiye bölüyordu. Uç TA'nın derin parlak çizgisinin alt kenarına `[450,271]` alındı (iğne TA kuyruğunu geçer); LA bu çizginin hemen derininde ince mercek, `laIn` ile TA–transversalis fasya planında tutulur.
 
+### TAP iğnesi 1 mm ileri (29 Ara 2026)
+- Sln: "TAP blokta iğneyi 1 mm ilerlet". Uç aynı yolda 1 mm ileride: karede `[300,327]` (~13 px/mm), 3B'de `tip3 [-104.0,-112.3,1000]`. Uç hâlâ İO ile TA arasındaki planda, TA'nın 1 mm üstünde; kasa girmez. LA yeri değişmedi (t24 OK).
+
 ## Uygulama ipuçları (25 Ara 2026)
 - Sln: "Uygulama İpuçları da tüm bu Sanalprob md dosyasındaki prob animasyonu altında yer alsın".
 - Kural: her sanal prob bloğunda, USG animasyon panelinin altında katlanabilir "Uygulama ipuçları" listesi gösterilir. Liste BlokNavi'deki gerçek USG kartının İpuçları ile aynı kaynaktır (`usg-gercek.js` → `window.BNUSG.tips(key)`), ayrı kopya tutulmaz. Altında her blok için ortak güvenlik notu (TIPS_ALL) yer alır.
