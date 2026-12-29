@@ -54,6 +54,14 @@ const AD = {};
 }
 const KEYS = Object.keys(GERC);
 for (const k of KEYS) if (!AD[k] || !R[k]) throw new Error('Eksik blok verisi: ' + k);
+// Arama için eş anlamlı adlar ve kısaltmalar (tools/seo-adlar.json; yalnız adlar, klinik içerik değil)
+const ADL = json('tools/seo-adlar.json');
+for (const k of KEYS) if (!ADL.blok[k]) throw new Error('seo-adlar.json: blok eksik ' + k);
+const kucuk = x => x.toLocaleLowerCase('tr');
+// Başlıkta gösterilen ad: kısaltma adın içinde yoksa parantezle eklenir
+const bAd = (k, l) => { const ad = AD[k][l === 'tr' ? 0 : 1], ks = ADL.blok[k].kisa; return !ks || ad.includes(ks) ? ad : /\)$/.test(ad) ? ad.replace(/\(([^()]*)\)$/, `(${ks}, $1)`) : `${ad} (${ks})`; };
+const esAd = (kay, k, l, ad) => { const g = new Set([kucuk(ad)]); return [kay[k]?.kisa, ...(kay[k]?.[l] || [])].filter(x => x && !g.has(kucuk(x)) && g.add(kucuk(x))); };
+const digerAd = (adlar, l) => adlar.length ? `<p class="tam">${l === 'tr' ? 'Diğer adları' : 'Also known as'}: ${adlar.map(esc).join(', ')}</p>` : '';
 
 // --- Veriler
 const C = { tr: json('app/data/cerrahi_bloklar.json'), en: json('app/data/en/cerrahi_bloklar.json') };
@@ -179,11 +187,12 @@ for (const k of KEYS) for (const l of ['tr', 'en']) {
   const lab = r.lab.filter(x => x[0] !== 'o' && x[5 + i]).map(x => `<li><b>${esc(x[3 + i])}</b>: ${esc(x[5 + i])}</li>`).join('');
   const kulHtml = kul.length ? `<h2>${l === 'tr' ? 'Uygulamada yer aldığı cerrahiler' : 'Procedures where it appears in the app'}</h2>
 <ul class="liste">${kul.map(({ pk, ix }) => { const it = PROC[l][pk].items[ix]; return `<li><a href="${yol.cer(pk, l)}">${esc(KAD[l][pk])}</a> ${chip(it.s, l)}<br><small>${esc(it.n)}${it.ev ? ' · ' + esc(it.ev) : ''}</small></li>`; }).join('\n')}</ul>` : '';
-  const ilk = r.steps[0][2 + i];
+  const ilk = r.steps[0][2 + i], adK = bAd(k, l), es = esAd(ADL.blok, k, l, ad);
   const desc = kisalt(l === 'tr'
-    ? `${ad}: ${F ? 'hedef bölge ' + F[0].split(' (')[0].toLocaleLowerCase('tr') + '; ' : ''}gerçek ultrason görüntüsünde sonoanatomi, iğne yolu ve lokal anestezik yayılımı, kaynaklarıyla. ${ilk}`
-    : `${ad}: ${F ? 'target region ' + F[1].split(' (')[0].toLowerCase() + '; ' : ''}sonoanatomy, needle path and local anaesthetic spread on a real ultrasound image, with sources. ${ilk}`);
-  const body = `<p class="giris">${l === 'tr' ? 'Bu sayfa, BlokNavi uygulamasındaki bloğun gerçek USG eğitim katmanı ve hedef bölge metninin özetidir. Sanal prob, 3B anatomi ve diseksiyon görünümü uygulamadadır.' : 'This page summarises the real-ultrasound teaching layer and target-region text for this block in the BlokNavi app. The virtual probe, 3D anatomy and dissection views are in the app.'}</p>
+    ? `${adK}: ${F ? 'hedef bölge ' + F[0].split(' (')[0].toLocaleLowerCase('tr') + '; ' : ''}gerçek ultrason görüntüsünde sonoanatomi, iğne yolu ve lokal anestezik yayılımı, kaynaklarıyla. ${ilk}`
+    : `${adK}: ${F ? 'target region ' + F[1].split(' (')[0].toLowerCase() + '; ' : ''}sonoanatomy, needle path and local anaesthetic spread on a real ultrasound image, with sources. ${ilk}`);
+  const body = `${digerAd(es.filter(x => x !== ADL.blok[k].kisa || !adK.includes(x)), l)}
+<p class="giris">${l === 'tr' ? 'Bu sayfa, BlokNavi uygulamasındaki bloğun gerçek USG eğitim katmanı ve hedef bölge metninin özetidir. Sanal prob, 3B anatomi ve diseksiyon görünümü uygulamadadır.' : 'This page summarises the real-ultrasound teaching layer and target-region text for this block in the BlokNavi app. The virtual probe, 3D anatomy and dissection views are in the app.'}</p>
 <p><a class="btn" href="/app/">${l === 'tr' ? 'Uygulamada aç: USG, 3B anatomi ve diseksiyon' : 'Open in the app: ultrasound, 3D anatomy and dissection'}</a></p>
 ${F ? `<h2>${l === 'tr' ? 'Hedef bölge' : 'Target region'}</h2><p>${esc(F[i])}</p><h3>${l === 'tr' ? 'Katmanlar (deriden derine)' : 'Layers (skin to deep)'}</h3><p>${esc(F[2 + i])}</p>` : ''}
 <h2>${l === 'tr' ? 'Gerçek USG görüntüsünde adım adım' : 'Step by step on a real ultrasound image'}</h2>
@@ -194,9 +203,9 @@ ${steps}
 ${kulHtml}
 <h2>${l === 'tr' ? 'Kaynak' : 'Source'}</h2><ul class="liste"><li>${lnk(r.src.url, r.src[l])}${r.src.lic ? ` (${esc(r.src.lic)})` : ''}</li></ul>`;
   const path = yol.blok(k, l), alt = yol.blok(k, l === 'tr' ? 'en' : 'tr');
-  const title = l === 'tr' ? `${ad}: USG anatomisi, iğne yolu ve LA yayılımı | BlokNavi` : `${ad}: ultrasound anatomy, needle path and LA spread | BlokNavi`;
-  yaz(path, sayfa({ l, path, alt, title, desc, h1: ad, crumbs: [[t.home, l === 'tr' ? '/' : '/en/'], [t.bloklar, yol.bdiz(l)], [ad, path]], body,
-    ld: { about: { '@type': 'MedicalProcedure', name: ad }, primaryImageOfPage: { '@type': 'ImageOfPage', contentUrl: SITE + '/app/' + r.img, license: r.src.licUrl, creditText: r.src[l] } } }));
+  const title = l === 'tr' ? `${adK}: USG anatomisi, iğne yolu ve LA yayılımı | BlokNavi` : `${adK}: ultrasound anatomy, needle path and LA spread | BlokNavi`;
+  yaz(path, sayfa({ l, path, alt, title, desc, h1: adK, crumbs: [[t.home, l === 'tr' ? '/' : '/en/'], [t.bloklar, yol.bdiz(l)], [ad, path]], body,
+    ld: { about: { '@type': 'MedicalProcedure', name: ad, ...(es.length ? { alternateName: es } : {}) }, primaryImageOfPage: { '@type': 'ImageOfPage', contentUrl: SITE + '/app/' + r.img, license: r.src.licUrl, creditText: r.src[l] } } }));
   cikti.push({ loc: path, alt: { [l]: path, [l === 'tr' ? 'en' : 'tr']: alt }, dosya: path.slice(1) + 'index.html' });
 }
 
@@ -211,21 +220,22 @@ for (const pk of PK) for (const l of ['tr', 'en']) {
   const kay = anahtar.map(s => K[l][s] || K.tr[s]).filter(Boolean);
   const bolge = [Ptr.reg, Ptr.reg2].filter(Boolean).map(b => BOLGE[b] ? BOLGE[b][i] : b).join(', ');
   const ap = { open: ['açık', 'open'], closed: ['kapalı', 'closed'], both: ['açık ve kapalı', 'open and closed'] }[Ptr.ap]?.[i] || '';
-  const onerilen = P.items.filter(x => x.s === 'rec').map(x => x.n);
+  const onerilen = P.items.filter(x => x.s === 'rec').map(x => x.n), ces = esAd(ADL.cerrahi, pk, l, ad);
   const desc = kisalt(l === 'tr'
-    ? `${ad} için rejyonel anestezi seçenekleri: öneri düzeyi, kanıt düzeyi ve kaynaklarıyla.${onerilen.length ? ' Önerilenler: ' + onerilen.join('; ') + '.' : ''}`
-    : `Regional anaesthesia options for ${ad.charAt(0).toLowerCase() + ad.slice(1)}: recommendation level, evidence and sources.${onerilen.length ? ' Recommended: ' + onerilen.join('; ') + '.' : ''}`);
+    ? `${ad}${ces.length ? ' (' + ces.slice(0, 2).join(', ') + ')' : ''} için rejyonel blok ve postoperatif analjezi seçenekleri: öneri düzeyi, kanıt düzeyi ve kaynaklarıyla.${onerilen.length ? ' Önerilenler: ' + onerilen.join('; ') + '.' : ''}`
+    : `Nerve blocks and regional anaesthesia for ${ad.charAt(0).toLowerCase() + ad.slice(1)}${ces.length ? ' (' + ces.slice(0, 2).join(', ') + ')' : ''}: postoperative analgesia options with recommendation level, evidence and sources.${onerilen.length ? ' Recommended: ' + onerilen.join('; ') + '.' : ''}`);
   const grup = s => { const g = items.filter(x => x.it.s === s); return g.length ? `<h2>${ST[l][s]}</h2><ul class="kartlar">${g.map(kart).join('\n')}</ul>` : ''; };
-  const body = `${ad !== P.name ? `<p class="tam">${l === 'tr' ? 'Uygulamadaki başlık' : 'Title in the app'}: ${esc(P.name)}</p>` : ''}
+  const body = `${digerAd(ces, l)}
+${ad !== P.name ? `<p class="tam">${l === 'tr' ? 'Uygulamadaki başlık' : 'Title in the app'}: ${esc(P.name)}</p>` : ''}
 <p class="giris">${l === 'tr' ? `Bölge: ${esc(bolge)} · ${esc(ap)} cerrahi. Bu sayfa BlokNavi uygulamasındaki cerrahi kartının statik kopyasıdır; ilaç, antitrombotik süre ve doz hesapları uygulamadadır.` : `Region: ${esc(bolge)} · ${esc(ap)} surgery. This page is a static copy of the procedure card in the BlokNavi app; drug, antithrombotic timing and dose calculations are in the app.`}</p>
 <p><a class="btn" href="/app/">${l === 'tr' ? 'Uygulamada aç' : 'Open in the app'}</a></p>
 ${['rec', 'opt', 'no', 'na'].map(grup).join('\n')}
 <h2>${l === 'tr' ? 'Kaynaklar' : 'Sources'}</h2><ol class="liste">${kay.map(x => `<li>${lnk(x.u, x.t)}</li>`).join('\n')}</ol>`;
   const path = yol.cer(pk, l), alt = yol.cer(pk, l === 'tr' ? 'en' : 'tr');
-  const title = l === 'tr' ? `${ad}: rejyonel blok seçenekleri | BlokNavi` : `${ad}: regional block options | BlokNavi`;
-  yaz(path, sayfa({ l, path, alt, title, desc, h1: l === 'tr' ? `${ad}: blok seçenekleri` : `${ad}: block options`,
+  const title = l === 'tr' ? `${ad} için blok ve analjezi seçenekleri | BlokNavi` : `Nerve blocks for ${ad.charAt(0).toLowerCase() + ad.slice(1)}: regional anaesthesia options | BlokNavi`;
+  yaz(path, sayfa({ l, path, alt, title, desc, h1: l === 'tr' ? `${ad} için blok seçenekleri` : `${ad}: nerve block options`,
     crumbs: [[t.home, l === 'tr' ? '/' : '/en/'], [t.cerrahiler, yol.cdiz(l)], [ad, path]], body,
-    ld: { about: { '@type': 'SurgicalProcedure', name: ad }, citation: kay.filter(x => /^https:/.test(x.u)).map(x => ({ '@type': 'CreativeWork', name: x.t, url: x.u })) } }));
+    ld: { about: { '@type': 'SurgicalProcedure', name: ad, ...(ces.length ? { alternateName: ces } : {}) }, citation: kay.filter(x => /^https:/.test(x.u)).map(x => ({ '@type': 'CreativeWork', name: x.t, url: x.u })) } }));
   cikti.push({ loc: path, alt: { [l]: path, [l === 'tr' ? 'en' : 'tr']: alt }, dosya: path.slice(1) + 'index.html' });
 }
 
@@ -234,8 +244,9 @@ const coll = l => new Intl.Collator(l);
 for (const l of ['tr', 'en']) {
   const i = l === 'tr' ? 0 : 1, t = T[l], o = l === 'tr' ? 'en' : 'tr';
   const bk = KEYS.slice().sort((a, b) => coll(l).compare(AD[a][i], AD[b][i]));
+  const kadE = pk => { const e = esAd(ADL.cerrahi, pk, l, KAD[l][pk]); return e.length ? ` <small>(${e.map(esc).join(', ')})</small>` : ''; };
   const bbody = `<p class="giris">${l === 'tr' ? `BlokNavi'deki ${KEYS.length} bloğun her biri için hedef bölge, gerçek USG görüntüsünde sonoanatomi, iğne yolu ve LA yayılımı ile uygulamada yer aldığı cerrahiler.` : `For each of the ${KEYS.length} blocks in BlokNavi: target region, sonoanatomy, needle path and LA spread on a real ultrasound image, and the procedures where it appears in the app.`}</p>
-<ul class="dizin">${bk.map(k => `<li><a href="${yol.blok(k, l)}">${esc(AD[k][i])}</a>${BFAS[k] ? `<br><small>${esc(BFAS[k][i])}</small>` : ''}</li>`).join('\n')}</ul>`;
+<ul class="dizin">${bk.map(k => `<li><a href="${yol.blok(k, l)}">${esc(bAd(k, l))}</a>${BFAS[k] ? `<br><small>${esc(BFAS[k][i])}</small>` : ''}</li>`).join('\n')}</ul>`;
   const bp = yol.bdiz(l);
   yaz(bp, sayfa({ l, path: bp, alt: yol.bdiz(o), ogType: 'website', title: l === 'tr' ? `Rejyonel bloklar: ${KEYS.length} blok, USG anatomisi ve teknik | BlokNavi` : `Regional blocks: ${KEYS.length} blocks, ultrasound anatomy and technique | BlokNavi`,
     desc: l === 'tr' ? `BlokNavi'deki ${KEYS.length} rejyonel bloğun listesi: hedef bölge, gerçek USG görüntüsünde sonoanatomi, iğne yolu ve lokal anestezik yayılımı.` : `List of the ${KEYS.length} regional blocks in BlokNavi: target region, sonoanatomy, needle path and local anaesthetic spread on real ultrasound images.`,
@@ -244,7 +255,7 @@ for (const l of ['tr', 'en']) {
 
   const sira = ['thorax', 'breast', 'upper', 'mid', 'lower', 'groin', 'pelvis', 'ue', 'limb', 'spine'];
   const cbody = `<p class="giris">${l === 'tr' ? `BlokNavi'deki ${PK.length} cerrahinin her biri için blok seçenekleri, öneri ve kanıt düzeyi, kaynakları.` : `For each of the ${PK.length} procedures in BlokNavi: block options, recommendation and evidence levels, and sources.`}</p>
-${sira.map(b => { const ps = PK.filter(pk => PROC.tr[pk].reg === b); return ps.length ? `<h2>${esc(BOLGE[b][i])}</h2><ul class="dizin">${ps.map(pk => `<li><a href="${yol.cer(pk, l)}">${esc(KAD[l][pk])}</a></li>`).join('\n')}</ul>` : ''; }).join('\n')}`;
+${sira.map(b => { const ps = PK.filter(pk => PROC.tr[pk].reg === b); return ps.length ? `<h2>${esc(BOLGE[b][i])}</h2><ul class="dizin">${ps.map(pk => `<li><a href="${yol.cer(pk, l)}">${esc(KAD[l][pk])}</a>${kadE(pk)}</li>`).join('\n')}</ul>` : ''; }).join('\n')}`;
   const cp = yol.cdiz(l);
   yaz(cp, sayfa({ l, path: cp, alt: yol.cdiz(o), ogType: 'website', title: l === 'tr' ? `Cerrahiye göre rejyonel blok seçenekleri: ${PK.length} cerrahi | BlokNavi` : `Procedure-specific regional block options: ${PK.length} procedures | BlokNavi`,
     desc: l === 'tr' ? `${PK.length} cerrahi için rejyonel anestezi seçenekleri; öneri düzeyi, kanıt düzeyi ve kaynaklarıyla (PROSPECT ve güncel çalışmalar).` : `Regional anaesthesia options for ${PK.length} procedures, with recommendation level, evidence and sources (PROSPECT and recent studies).`,
@@ -254,3 +265,24 @@ ${sira.map(b => { const ps = PK.filter(pk => PROC.tr[pk].reg === b); return ps.l
 writeFileSync(join(KOK, 'tools/seo-sayfalar.json'), JSON.stringify(cikti, null, 1) + '\n');
 const eslesmeyen = KEYS.filter(k => !KULLANIM[k].length);
 console.log(`✓ ${cikti.length} sayfa yazıldı (${KEYS.length} blok × 2, ${PK.length} cerrahi × 2, 4 dizin). Cerrahi kartında adı geçmeyen blok: ${eslesmeyen.length} (${eslesmeyen.join(', ')})`);
+
+// --- Ana sayfadan blok ve cerrahi sayfalarına bağlantılar (index.html ve en/index.html içindeki <!-- seo-baglanti --> işaretleri arasına)
+const ONE_B = ['isb', 'scb', 'esp', 'tap', 'ql2', 'peng', 'fib', 'acb', 'pop', 'pvb', 'sap', 'rsb', 'tfpb', 'ostap', 'mtapa', 'ipack'];
+const ONE_C = ['cs', 'tka', 'tha', 'hip', 'chole', 'hernia', 'breast_major', 'shoulder', 'vats', 'appy'];
+for (const pk of PK) if (!ADL.cerrahi[pk]) throw new Error('seo-adlar.json: cerrahi eksik ' + pk);
+for (const [dosya, l] of [['index.html', 'tr'], ['en/index.html', 'en']]) {
+  const i = l === 'tr' ? 0 : 1, yolu = join(KOK, dosya), html = readFileSync(yolu, 'utf8');
+  const blok = `<!-- seo-baglanti -->
+<section id="${l === 'tr' ? 'rehber' : 'guide'}"><div class="w rehber-bag">
+  <h2>${l === 'tr' ? 'Blok ve cerrahi rehberi' : 'Block and procedure guide'}</h2>
+  <p>${l === 'tr' ? `Her blok için gerçek USG görüntüsünde sonoanatomi, iğne yolu ve LA yayılımı; her cerrahi için öneri ve kanıt düzeyiyle blok seçenekleri. Tümü: <a href="${yol.bdiz(l)}">${KEYS.length} blok</a> · <a href="${yol.cdiz(l)}">${PK.length} cerrahi</a>.` : `For each block: sonoanatomy, needle path and LA spread on a real ultrasound image; for each procedure: block options with recommendation and evidence levels. All: <a href="${yol.bdiz(l)}">${KEYS.length} blocks</a> · <a href="${yol.cdiz(l)}">${PK.length} procedures</a>.`}</p>
+  <h3>${l === 'tr' ? 'Bloklar' : 'Blocks'}</h3>
+  <ul>${ONE_B.map(k => `<li><a href="${yol.blok(k, l)}">${esc(bAd(k, l))}</a></li>`).join('')}</ul>
+  <h3>${l === 'tr' ? 'Cerrahiler' : 'Procedures'}</h3>
+  <ul>${ONE_C.map(pk => `<li><a href="${yol.cer(pk, l)}">${esc(KAD[l][pk])}</a></li>`).join('')}</ul>
+</div></section>
+<!-- /seo-baglanti -->`;
+  const yeni = html.replace(/<!-- seo-baglanti -->[\s\S]*?<!-- \/seo-baglanti -->/, () => blok);
+  if (yeni === html && !html.includes(blok)) throw new Error(dosya + ': seo-baglanti işareti yok');
+  writeFileSync(yolu, yeni);
+}
