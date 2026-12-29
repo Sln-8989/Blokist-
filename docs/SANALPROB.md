@@ -309,6 +309,8 @@ Gerçek kareler BlokNavi'nin doğrulanmış USG katmanından (usg-gercek.js) al�
 ### TAP iğnesi 1 mm ileri (29 Ara 2026)
 - Sln: "TAP blokta iğneyi 1 mm ilerlet". Uç aynı yolda 1 mm ileride: karede `[300,327]` (~13 px/mm), 3B'de `tip3 [-104.0,-112.3,1000]`. Uç hâlâ İO ile TA arasındaki planda, TA'nın 1 mm üstünde; kasa girmez. LA yeri değişmedi (t24 OK).
 
+- Sln: "1mm daha ilerlet" (29 Ara 2026). Uç aynı yolda 1 mm daha ileride (toplam 2 mm): karede `[312,334]`, İO ile TA arasındaki parlak fasya çizgisinde; 3B'de `tip3 [-103.3,-111.6,1000]`, uç TA'nın yüzeyine değiyor, kasın içine girmiyor. LA yeri değişmedi.
+
 ## Uygulama ipuçları (25 Ara 2026)
 - Sln: "Uygulama İpuçları da tüm bu Sanalprob md dosyasındaki prob animasyonu altında yer alsın".
 - Kural: her sanal prob bloğunda, USG animasyon panelinin altında katlanabilir "Uygulama ipuçları" listesi gösterilir. Liste BlokNavi'deki gerçek USG kartının İpuçları ile aynı kaynaktır (`usg-gercek.js` → `window.BNUSG.tips(key)`), ayrı kopya tutulmaz. Altında her blok için ortak güvenlik notu (TIPS_ALL) yer alır.
