@@ -354,11 +354,11 @@ var BLOK = {
        Modelde bifurkasyon prob düzleminin 15 mm proksimaline alındı: düzlemde iki dal ayrık (gerçek karedeki gibi), uç aradaki boşlukta */
     /* modelde siyatik sinir yolu biseps femoris içinden geçiyordu; bu blokta BF ile SM arasındaki yağ aralığına (4,8 mm medial, 3,2 mm derin) kaydırıldı, dallar dize doğru eski yoluna döner */
     nerves: [['sci', 2.6, [[-66.2, -51.2, 610.0], [-67.2, -53.2, 560.0], [-68.7, -55.7, 525.0], [-70.2, -57.5, 495.0]]], ['tib', 2.0, [[-70.2, -57.5, 495.0], [-69.6, -58.4, 480.0], [-71.5, -58.0, 450.0], [-77.1, -52.9, 415.0], [-78.1, -47.3, 385.0], [-77.0, -42.6, 350.0], [-76.0, -44.0, 310.0]]], ['cpn', 1.6, [[-70.2, -57.5, 495.0], [-75.0, -57.3, 480.0], [-80.2, -55.6, 455.0], [-92.1, -51.9, 425.0], [-101.1, -50.3, 395.0], [-110.0, -53.6, 368.0], [-116.0, -61.0, 345.0]]]],
-    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-70.2, -58.2, 480], tip3: [-74.2, -54.0, 480], la3: { at: [-72.3, -57.9, 480], r: [6, 16, 5] }, la3fix: { off: [-2.0, 0.0, 4.0], fit: [0.5314, 0.5314, 0.1299] },
+    up: [0, 0, -1], pn: [0, 1, 0], tgt: [-70.2, -58.2, 480], tip3: [-73.6, -51.8, 480], nIn3: [-9.85, 2], la3: { at: [-72.3, -57.9, 480], r: [6, 16, 5] }, la3fix: { off: [-2.0, 0.0, 4.0], fit: [0.5314, 0.5314, 0.1299] },
     tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 45, nerve: 'n:sci', anchors: [['n:cpn', [300, 432]], ['n:tib', [560, 448]]],
     names: { bfl: ['BF', 'BF'], bfs: ['BF', 'BF'], st: ['ST', 'ST'], smb: ['SM', 'SM'], fem: ['Femur', 'Femur'], pa: ['PA', 'PA'], pv: ['PV', 'PV'], gm: ['GM', 'GM'], gl: ['GL', 'GL'], 'n:sci': ['Siyatik', 'Sciatic'], 'n:tib': ['Tibial s.', 'Tibial n.'], 'n:cpn': ['OPS', 'CPN'] },
     img: 'usg-pop2.jpg', size: [892, 756], box: [0, 0, 892, 756], lab: [["n", 300, 432, "OPS", "CPN"], ["n", 560, 448, "TS", "TN"], ["v", 665, 590, "PA", "PA"], ["o", 60, 30, "Lateral", "Lateral"], ["o", 830, 30, "Medial", "Medial"]],
-    needle: [[0, 200], [384, 412]], tip: [389, 414], /* 29 Ara 2026, Sln: "İğneyi 3mm geri çek": uç iğne yolu boyunca ~38 px (3 mm; karede ~12,6 px/mm) geri */ la: { cx: 415, cy: 428, rx: 172, ry: 100, rot: 0 },
+    needle: [[330, 0], [412, 361]], tip: [413, 366], /* 29 Ara 2026, Sln: "İğne sinirin içinden geçerek ortaya geliyor öyle olmamalı. İğne direkt ortadan girsin be 3 mm daha geri alalım.": iğne dik açıyla doğrudan iki sinirin arasındaki boşluğa iner, ortak peroneal sinirin üstünden geçmez; uç boşluğun merkezinden (~430,440) iğne yolu boyunca 6 mm (3 + 3 mm; ~12,6 px/mm) geride, kılıfın yüzeyel duvarında */ la: { cx: 415, cy: 428, rx: 172, ry: 100, rot: 0 },
     /* PA lümeni (~68 px) ve nerve medialindeki koyu alan (olası PV, ~40 px) dışlanır */
     art: [[665, 590, 68], [690, 372, 40]],
     ev: [[0, 3000, ['İğne lateralden düzlem içi, biseps femoris içinden ve ortak peroneal sinirin üstünden geçerek kılıfa girer.', 'The needle advances in plane from lateral, through biceps femoris and over the common peroneal nerve, into the sheath.']],
@@ -2440,7 +2440,8 @@ function prepNeedle3d() {
     tip = f.C.clone().addScaledVector(f.L, nv.c[0] + 0.005 * side).addScaledVector(f.D, nv.c[1]);
     at = tip.clone().addScaledVector(f.L, -0.004 * side); R = [0.012, 0.018, 0.005];
   }
-  var entry = f.C.clone().addScaledVector(f.L, 0.026 * side).addScaledVector(f.D, 0.002);
+  /* nIn3 [L, D] mm: blok özel giriş noktası (kesit düzleminde); yoksa prob merkezinin 26 mm lateralinden, 2 mm derinden */
+  var entry = B.nIn3 ? f.C.clone().addScaledVector(f.L, B.nIn3[0] / 1000).addScaledVector(f.D, B.nIn3[1] / 1000) : f.C.clone().addScaledVector(f.L, 0.026 * side).addScaledVector(f.D, 0.002);
   S.la3d = { tip: tip, entry: entry, len: tip.distanceTo(entry), at: at, r: R, ax: [f.L.clone(), f.E.clone(), f.D.clone()] };
   S.la3.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.L, f.E, f.D.clone().negate()));
 }
