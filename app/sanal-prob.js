@@ -233,6 +233,11 @@ var BLOK = {
   sap: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
     la3fix: { off: [2.0,6.0,4.0], fit: [0.2824,0.2824,0.2165] },
+    /* omuz ve kol (29 Ara 2026, Sln: "Serratus anterior atlasına ve prob görüntüsüne omuz kol ekle"): üst ekstremite paketleri 3B'de bütün kaslarla çizilir, kesite ve LA hesabına girmez (show3, tam kas eki); onaylı kare ve kesit değişmez.
+       Açılış anatomik pozisyonda (kol yanda); Blok pozisyonu kolu 83° açar (blok sırtüstü, kol abdüksiyonda yapılır), hedef serratus üzerinde sabit kalır (tid) */
+    show3: 1, skinMain: 1, ctx: ['ust', 'kol', 'omz'], camR: 0.6,
+    hide: ["scap","hum","r1","sm","scl","pmin","pmj","pmk","sub","ssp","isp","trt","tma","tmi","cbm","bks","bkl","trl","trm","trs","brl","brr","sca","scv","bra","bas","dba","ssa","pch","pleura","asc","msc","omo","dsp","dac"],
+    abd: { piv: [-164, -79, 1317], deg: 83, w: [-158, -185], gir: [12, 25], gc: [-30, -100], gs: [-100, -150], tid: 'sa', fixPkg: 1, la3fix: { off: [2.0,6.0,4.0], fit: [0.2824,0.2824,0.2165] } }, /* fixPkg: göğüs paketi (kesit, deri, LA) yerinde kalır; yalnız kol, omuz ve tam kas eki döner */
     sag: 1, pkg: 'gog', name: ['Serratus anterior plan bloğu', 'Serratus anterior plane block'], flat: 1,
     title: ['Sanal prob · Serratus anterior plan (sağ, orta aksiller hat, 5. kosta)', 'Virtual probe · Serratus anterior plane (right, mid-axillary line, 5th rib)'],
     /* prob orta aksiller hatta 5. kosta üzerinde sagital (kraniyokaudal); yüzeyel plan LD–SA, derin plan SA–kosta (Blanco 2013; Mayes 2016) */
@@ -252,7 +257,7 @@ var BLOK = {
   },
   rsb: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı; 24 Ara 2026): merkez kayması L,E,D mm ve eksen ölçekleri */
-    la3fix: { off: [2.0,-3.0,-4.0], fit: [0.4305,0.2247,0.1969] },
+    la3fix: { off: [4.0,-3.0,-3.15], fit: [0.2800,0.2247,0.1969] }, /* 29 Ara 2026: kılıf içinde daraltıldı (Sln); rektusun iki kenarına ~10 mm pay, LA rektusun arka yüzünde */
     pkg: 'kar', name: ['Rektus kılıf bloğu', 'Rectus sheath block'], flat: 1,
     title: ['Sanal prob · Rektus kılıf bloğu (sağ, göbek üstü, transvers)', 'Virtual probe · Rectus sheath block (right, above the umbilicus, transverse)'],
     /* prob göbek üstünde rektusun lateral kenarına transvers; LA rektus ile arka kılıf arasına (Willschke 2006; Dolan 2009) */
@@ -260,7 +265,9 @@ var BLOK = {
     tol: { pos: 14, yaw: 20, tilt: 15 }, depth: 40, nerve: 'prs', anchors: [['ra', [190, 125]], ['prs', [335, 322]]],
     names: { ra: ['RA', 'RA'], prs: ['Arka kılıf', 'Post. sheath'], alba: ['Linea alba', 'Linea alba'], eo: ['EO', 'EO'], io: ['İO', 'IO'], ta: ['TA', 'TA'], iea: ['EA', 'EA'], 'n:t9': ['T9', 'T9'], 'n:t10': ['T10', 'T10'] },
     img: 'usg-rsb.jpg', size: [650, 388], box: [0, 0, 650, 388], lab: [["m", 190, 125, "RA", "RA"], ["o", 335, 322, "Arka kılıf", "Post. sheath"], ["o", 45, 366, "Lateral", "Lateral"], ["o", 605, 366, "Medial", "Medial"]],
-    needle: [[600, 80], [232, 208]], tip: [226, 211], la: { cx: 268, cy: 250, rx: 212, ry: 46, rot: 6 },
+    needle: [[600, 80], [232, 208]], tip: [226, 211], la: { cx: 268, cy: 254, rx: 175, ry: 40, rot: 6 },
+    /* Sln 29 Ara 2026: "rektus kılıfta lokal anestezik kılıf dışına yayılıyor biraz daralt": LA karedeki gerçek cebin içinde, rektusun arka yüzü ile posterior kılıf arasında kalır (laIn); kılıfın derinine, rektus kasına ve medialdeki epigastrik damara geçmez */
+    laIn: [[45, 206], [120, 201], [200, 206], [300, 213], [400, 223], [470, 233], [498, 252], [472, 288], [400, 300], [300, 306], [200, 303], [120, 293], [62, 270], [42, 240]],
     /* LA karedeki gerçek koyu cebe oturtuldu (x 50–480); medialde rektusun arkasındaki küçük koyu oval epigastrik damar olabilir, LA içine girmez */
     art: [[554, 262, 14]],
     ev: [[0, 3000, ['İğne medialden düzlem içi rektus abdominisi geçer.', 'The needle advances in plane from medial through rectus abdominis.']],
@@ -1170,7 +1177,7 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
    (Sln 26 Ara 2026: "Kol açısı korunmamış": interskalen, supraklaviküler, infraklaviküler ve kostoklavikülerde kol hiç çizilmiyordu) */
 var SHOW3 = { bone: 1, dm: 1, sm: 1 };
 /* tam omuz ve kol kasları yalnız üst ekstremite bloklarında (Sln 26 Ara 2026: "Kaslar tam değil"): ust-ek'teki bütün kaslar 3B'de çizilir, aynı kasın paketlerdeki kırpılmış parçaları 3B'de gizlenir ama kesitte ve LA hesabında kalır */
-var TAM_BLK = { isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1, ipack: 1, pop: 1, gnb: 1, sci: 1, ankle: 1, ii: 1, lpb: 1, ql1: 1, ql2: 1, ql3: 1, rsb: 1, tfpb: 1, tlip: 1, fib: 1, fnb: 1, lfcn: 1, peng: 1, sifib: 1, acb: 1, ftb: 1, pasc: 1, saphen: 1 }; /* grup 1 tam kas ve grup 3: karın duvarı ve lomber (kar paketi) */ /* grup 2: diz, popliteal, genikülar, subgluteal, ayak bileği */
+var TAM_BLK = { sap: 1, isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1, ipack: 1, pop: 1, gnb: 1, sci: 1, ankle: 1, ii: 1, lpb: 1, ql1: 1, ql2: 1, ql3: 1, rsb: 1, tfpb: 1, tlip: 1, fib: 1, fnb: 1, lfcn: 1, peng: 1, sifib: 1, acb: 1, ftb: 1, pasc: 1, saphen: 1 }; /* grup 1 tam kas ve grup 3: karın duvarı ve lomber (kar paketi) */ /* grup 2: diz, popliteal, genikülar, subgluteal, ayak bileği */
 var ABD_RIGID = { dcl: 1, tlh: 1, hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
 var ABD_FIX = { scap: 1, clav: 1, r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, asc: 1, msc: 1, scl: 1, trt: 1, ssp: 1, isp: 1, pmin: 1, ssa: 1, sca: 1, scv: 1, omo: 1, sc: 1 };
 function abdW(B, id, rawX) {
@@ -1235,6 +1242,7 @@ function prep(J, buf, B) {
   S.nm = {}; S.info = {}; S.cat = {};
   var TAM = {}, tamOn = TAM_BLK[B.key || (S && S.key)];
   if (tamOn) EK.forEach(function (P) { ((P.J.x && P.J.x.tam) || []).forEach(function (id) { TAM[id] = 1; }); });
+  if (tamOn && B.pkg === 'gog' && TAM.sra) TAM.sa = 1; /* göğüs paketinde 'sa' serratustur: tam kas ekindeki bütün serratus (sra) çizilir, paketteki kırpılmış parça 3B'de gizlenir, kesitte kalır */
   [{ J: J, buf: buf, ctx: false }].concat((S && S.ctx || []).map(function (c) { return { J: c[0], buf: c[1], ctx: true }; }), EK).forEach(function (P) {
     var JJ = P.J, o = mm(JJ.c, J.c);
     if (P.ek && JJ.x && JJ.x.info) Object.keys(JJ.x.info).forEach(function (k) { if (!S.info[k]) S.info[k] = JJ.x.info[k]; });
@@ -1252,7 +1260,7 @@ function prep(J, buf, B) {
       var q = new Int16Array(P.buf, p.vo, p.vc * 3), loc = new Float32Array(p.vc * 3), v = new THREE.Vector3();
       for (var k = 0; k < p.vc; k++) {
         v.set(JJ.lo[0] + ((q[k * 3] + 32767) / 65534) * JJ.span[0], JJ.lo[1] + ((q[k * 3 + 1] + 32767) / 65534) * JJ.span[1], JJ.lo[2] + ((q[k * 3 + 2] + 32767) / 65534) * JJ.span[2]).add(o);
-        if (ABD) abdXf(B, p.id, v, ABD, v.x * 1000 + J.c[0], P.ek && (p.g === 'dm' || p.g === 'sm') ? v.y * 1000 + J.c[2] : null); /* yükseklik sınırı yalnız tam kas ekinde: deri ve kesit önceki gibi */
+        if (ABD && !(B.abd.fixPkg && !P.ctx && !P.ek)) abdXf(B, p.id, v, ABD, v.x * 1000 + J.c[0], P.ek && (p.g === 'dm' || p.g === 'sm') ? v.y * 1000 + J.c[2] : null); /* yükseklik sınırı yalnız tam kas ekinde: deri ve kesit önceki gibi */
         loc[k * 3] = v.x; loc[k * 3 + 1] = v.y; loc[k * 3 + 2] = v.z;
       }
       var idx = p.i32 ? new Uint32Array(P.buf, p.io, p.ic) : new Uint16Array(P.buf, p.io, p.ic), n = p.vc;
@@ -1294,7 +1302,7 @@ function prep(J, buf, B) {
     if (n[3] === 'bd') { parts.push({ id: n[0], kind: 'fas', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true, ns: 1, ds3: 1 }); return; } /* ligaman ve çizgi bandı: yalnız 3B diseksiyonda */
     parts.push({ id: 'd:' + n[0], kind: n[3] === 'v' ? 'ven' : n[3] === 'b' ? 'fas' : 'art', pos: tg.attributes.position.array, idx: tg.index.array, n: tg.attributes.position.count, geo: tg, ek: true });
   });
-  if (ABD) NV.forEach(function (n) { n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : abdXf(B, 'n:' + n[0], q, ABD, q.x * 1000 + J.c[0]); }).filter(Boolean); });
+  if (ABD) NV.forEach(function (n) { if (B.abd.fixPkg && !n[3]) return; n[2] = n[2].map(function (q) { q = q.clone(); var aw = abdW(B, 'n:' + n[0], q.x * 1000 + J.c[0]); return B.abd.cut && aw > 0.02 && aw < 1 ? null : abdXf(B, 'n:' + n[0], q, ABD, q.x * 1000 + J.c[0]); }).filter(Boolean); });
   NV.forEach(function (n) {
     if (hide.indexOf('n:' + n[0]) > -1 || n[2].length < 2) return;
     var tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n[2].map(function (q) { return toB(q, F); })), 48, n[1], 10, false);
@@ -1305,7 +1313,7 @@ function prep(J, buf, B) {
   if (B.tip3) X.tip = toB(mm(B.tip3, J.c), F);
   if (B.la3) X.la = { at: toB(mm(B.la3.at, J.c), F), r: B.la3.r.map(function (v) { return v / 1000; }) };
   /* deri yalnız özgün modelden türetilir (ek yapılar deriyi ve uzman pozlarını değiştirmez) */
-  var base = parts.concat(extra).filter(function (p) { return !p.ek && !(p.ns && !B.skinAll); });
+  var base = parts.concat(extra).filter(function (p) { return !p.ek && !(p.ns && !B.skinAll) && !(B.skinMain && p.ctx); }); /* skinMain: deri yalnız ana paketten (çevre paketi eklenince onaylı kesit kaymasın) */
   return { F: F, parts: parts, X: X, skin: extra.length || EK.length || parts.some(function (p) { return p.ns; }) ? base : null };
 }
 
