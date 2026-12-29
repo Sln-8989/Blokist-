@@ -1,0 +1,26 @@
+# Her main yayınından sonra değişen sayfaları IndexNow ile Bing, Yandex vb. arama motorlarına bildirir.
+# Önce canlı sitenin yeni site haritasını yayınlamasını bekler (en çok 10 dakika).
+# Elle çalıştırma (Actions > IndexNow bildirimi > Run workflow) bütün adresleri bildirir.
+name: IndexNow bildirimi
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Canlı site haritasını bekle
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsSL "https://www.bloknavi.com/sitemap.xml?cb=$GITHUB_SHA-$i" | cmp -s - sitemap.xml; then echo "Canlı site güncel"; exit 0; fi
+            sleep 15
+          done
+          echo "Canlı site haritası 10 dakikada güncellenmedi"; exit 1
+      - name: Bildir
+        run: node tools/indexnow.mjs --gonder ${{ github.event_name == 'push' && '--degisen' || '' }}

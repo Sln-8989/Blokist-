@@ -26,6 +26,7 @@
 
 ## 2026-12-28 yayın kuralı: tarihler ve lisanslar
 - Her yayından (main'e push) önce `node tools/yayin-tarihleri.mjs` çalıştırılır. Betik doğrulama kaydı içerikten eskiyse durur (önce yayının satırı `app/data/dogrulama.json` ve `app/data/en/dogrulama.json`'a eklenir), TR/EN sürüm-tarih eşliğini denetler, `lisanslar.html`'yi yeniden üretir ve `sitemap.xml`'de değişen sayfaların `lastmod` değerini yayın günü yapar.
+- Yayından sonra `.github/workflows/indexnow.yml` (GitHub Actions) canlı site haritası güncellenince değişen adresleri IndexNow ile Bing/Yandex'e bildirir (`tools/indexnow.mjs --degisen`; anahtar dosyası kökte). Elle çalıştırma bütün adresleri gönderir. Google IndexNow kullanmaz; Google için Search Console site haritası.
 - Altbilgi (TR, EN, uygulama): Gizlilik politikası · Kullanım koşulları (`kullanim-kosullari.html`) · Lisanslar (`lisanslar.html`). Yeni sayfa eklenince `tools/yayin-tarihleri.mjs` içindeki SAYFALAR listesine yazılır.
 - `lisanslar.html` elle düzenlenmez; yeni gerçek USG görüntüsü veya üçüncü taraf içerik eklenince `tools/lisanslar-uret.mjs` güncellenir.
 - ASRA LAST (2020) ve QRH 3-10 (2023) PDF'leri yayıncı izniyle (ASRA: eğitim/klinik amaçla ücretsiz, telif ibaresi korunarak; QRH: CC BY-NC-SA 4.0) değiştirilmeden sunulur; dosyalar düzenlenmez.
