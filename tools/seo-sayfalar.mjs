@@ -213,29 +213,39 @@ ${kulHtml}
 for (const pk of PK) for (const l of ['tr', 'en']) {
   const i = l === 'tr' ? 0 : 1, t = T[l], P = PROC[l][pk], Ptr = PROC.tr[pk], ad = KAD[l][pk];
   const items = P.items.map((it, ix) => ({ it, ix })).sort((a, b) => SIRA[a.it.s] - SIRA[b.it.s] || a.ix - b.ix);
+  // Her seçeneğin başlığı sayfa içi bağlantı hedefi (arama sonuçlarında "sayfaya atla" bağlantıları için)
+  const HID = benzersiz(items.map(({ ix }) => [ix, slug(P.items[ix].n.split(/\s*[(,;:]/)[0]) || 'secenek']));
   const kart = ({ it, ix }) => { const ks = ITEMKEYS[pk + ':' + ix];
-    return `<li class="kart"><h3>${esc(it.n)}</h3><p>${chip(it.s, l)} <span class="chip tek">${esc(TECH[l][it.tech] || '')}</span></p>${it.ev ? `<p class="kanit">${l === 'tr' ? 'Kanıt' : 'Evidence'}: ${esc(it.ev)}</p>` : ''}<p>${esc(it.w)}</p>${ks.length ? `<p class="bl">${ks.map(k => `<a href="${yol.blok(k, l)}">${esc(AD[k][i])}</a>`).join(' · ')}</p>` : ''}</li>`; };
+    return `<li class="kart"><h3 id="${HID[ix]}">${esc(it.n)}</h3><p>${chip(it.s, l)} <span class="chip tek">${esc(TECH[l][it.tech] || '')}</span></p>${it.ev ? `<p class="kanit">${l === 'tr' ? 'Kanıt' : 'Evidence'}: ${esc(it.ev)}</p>` : ''}<p>${esc(it.w)}</p>${ks.length ? `<p class="bl">${ks.map(k => `<a href="${yol.blok(k, l)}">${esc(AD[k][i])}</a>`).join(' · ')}</p>` : ''}</li>`; };
   const anahtar = [Ptr.src, Ptr.src2, ...(Ptr.srcx || [])].filter(Boolean);
   for (const it of Ptr.items) for (const s of (Array.isArray(it.src) ? it.src : it.src ? [it.src] : [])) if (!anahtar.includes(s)) anahtar.push(s);
   const kay = anahtar.map(s => K[l][s] || K.tr[s]).filter(Boolean);
   const bolge = [Ptr.reg, Ptr.reg2].filter(Boolean).map(b => BOLGE[b] ? BOLGE[b][i] : b).join(', ');
   const ap = { open: ['açık', 'open'], closed: ['kapalı', 'closed'], both: ['açık ve kapalı', 'open and closed'] }[Ptr.ap]?.[i] || '';
-  const onerilen = P.items.filter(x => x.s === 'rec').map(x => x.n), ces = esAd(ADL.cerrahi, pk, l, ad);
+  const ces = esAd(ADL.cerrahi, pk, l, ad), cesP = ces.length ? ' (' + ces.slice(0, 2).join(', ') + ')' : '';
+  // Açıklamada önerilen ve isteğe bağlı seçeneklerin kısa adları (parantez ve virgülden sonrası çıkarılır)
+  const secAd = [...new Set(items.filter(x => x.it.s === 'rec' || x.it.s === 'opt').map(x => x.it.n.split(/\s*[(,;:]/)[0].trim()).filter(Boolean))];
+  const kucukBas = x => /^\p{Lu}\p{Ll}/u.test(x) ? x.charAt(0).toLocaleLowerCase(l) + x.slice(1) : x; // kısaltmalar (M-TAPA, TAP) olduğu gibi kalır
   const desc = kisalt(l === 'tr'
-    ? `${ad}${ces.length ? ' (' + ces.slice(0, 2).join(', ') + ')' : ''} için rejyonel blok ve postoperatif analjezi seçenekleri: öneri düzeyi, kanıt düzeyi ve kaynaklarıyla.${onerilen.length ? ' Önerilenler: ' + onerilen.join('; ') + '.' : ''}`
-    : `Nerve blocks and regional anaesthesia for ${ad.charAt(0).toLowerCase() + ad.slice(1)}${ces.length ? ' (' + ces.slice(0, 2).join(', ') + ')' : ''}: postoperative analgesia options with recommendation level, evidence and sources.${onerilen.length ? ' Recommended: ' + onerilen.join('; ') + '.' : ''}`);
-  const grup = s => { const g = items.filter(x => x.it.s === s); return g.length ? `<h2>${ST[l][s]}</h2><ul class="kartlar">${g.map(kart).join('\n')}</ul>` : ''; };
+    ? `${ad}${cesP} için analjezi ve blok seçenekleri${secAd.length ? ': ' + secAd.map(kucukBas).join(', ') : ''}; öneri ve kanıt düzeyiyle.`
+    : `Analgesia and nerve block options for ${kucukBas(ad)}${cesP}${secAd.length ? ': ' + secAd.map(kucukBas).join(', ') : ''}; with recommendation and evidence levels.`);
+  const GB = { tr: { rec: 'Önerilen analjezi ve blok seçenekleri', opt: 'İsteğe bağlı analjezi ve blok seçenekleri', no: 'Önerilmeyen seçenekler', na: 'Değerlendirilmeyen seçenekler' },
+    en: { rec: 'Recommended analgesia and block options', opt: 'Optional analgesia and block options', no: 'Not recommended', na: 'Not evaluated' } };
+  const icindekiler = `<nav class="icindekiler" aria-label="${l === 'tr' ? 'Bu sayfadaki seçenekler' : 'Options on this page'}"><h2>${l === 'tr' ? 'Bu sayfadaki analjezi ve blok seçenekleri' : 'Analgesia and block options on this page'}</h2><ul class="liste">${items.map(({ it, ix }) => `<li><a href="#${HID[ix]}">${esc(it.n)}</a> ${chip(it.s, l)}</li>`).join('\n')}</ul></nav>`;
+  const grup = s => { const g = items.filter(x => x.it.s === s); return g.length ? `<h2>${GB[l][s]}</h2><ul class="kartlar">${g.map(kart).join('\n')}</ul>` : ''; };
   const body = `${digerAd(ces, l)}
 ${ad !== P.name ? `<p class="tam">${l === 'tr' ? 'Uygulamadaki başlık' : 'Title in the app'}: ${esc(P.name)}</p>` : ''}
 <p class="giris">${l === 'tr' ? `Bölge: ${esc(bolge)} · ${esc(ap)} cerrahi. Bu sayfa BlokNavi uygulamasındaki cerrahi kartının statik kopyasıdır; ilaç, antitrombotik süre ve doz hesapları uygulamadadır.` : `Region: ${esc(bolge)} · ${esc(ap)} surgery. This page is a static copy of the procedure card in the BlokNavi app; drug, antithrombotic timing and dose calculations are in the app.`}</p>
 <p><a class="btn" href="/app/">${l === 'tr' ? 'Uygulamada aç' : 'Open in the app'}</a></p>
+${icindekiler}
 ${['rec', 'opt', 'no', 'na'].map(grup).join('\n')}
 <h2>${l === 'tr' ? 'Kaynaklar' : 'Sources'}</h2><ol class="liste">${kay.map(x => `<li>${lnk(x.u, x.t)}</li>`).join('\n')}</ol>`;
   const path = yol.cer(pk, l), alt = yol.cer(pk, l === 'tr' ? 'en' : 'tr');
-  const title = l === 'tr' ? `${ad} için blok ve analjezi seçenekleri | BlokNavi` : `Nerve blocks for ${ad.charAt(0).toLowerCase() + ad.slice(1)}: regional anaesthesia options | BlokNavi`;
-  yaz(path, sayfa({ l, path, alt, title, desc, h1: l === 'tr' ? `${ad} için blok seçenekleri` : `${ad}: nerve block options`,
+  const title = l === 'tr' ? `${ad} için blok ve analjezi seçenekleri | BlokNavi` : `Nerve blocks and analgesia for ${kucukBas(ad)} | BlokNavi`;
+  yaz(path, sayfa({ l, path, alt, title, desc, h1: l === 'tr' ? `${ad} için blok ve analjezi seçenekleri` : `${ad}: nerve block and analgesia options`,
     crumbs: [[t.home, l === 'tr' ? '/' : '/en/'], [t.cerrahiler, yol.cdiz(l)], [ad, path]], body,
-    ld: { about: { '@type': 'SurgicalProcedure', name: ad, ...(ces.length ? { alternateName: ces } : {}) }, citation: kay.filter(x => /^https:/.test(x.u)).map(x => ({ '@type': 'CreativeWork', name: x.t, url: x.u })) } }));
+    ld: { about: { '@type': 'SurgicalProcedure', name: ad, ...(ces.length ? { alternateName: ces } : {}) }, citation: kay.filter(x => /^https:/.test(x.u)).map(x => ({ '@type': 'CreativeWork', name: x.t, url: x.u })),
+      mainEntity: { '@type': 'ItemList', name: l === 'tr' ? 'Analjezi ve blok seçenekleri' : 'Analgesia and block options', itemListElement: items.map(({ it, ix }, n) => ({ '@type': 'ListItem', position: n + 1, name: it.n, url: SITE + path + '#' + HID[ix] })) } } }));
   cikti.push({ loc: path, alt: { [l]: path, [l === 'tr' ? 'en' : 'tr']: alt }, dosya: path.slice(1) + 'index.html' });
 }
 
