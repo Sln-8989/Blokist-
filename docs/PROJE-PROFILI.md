@@ -37,3 +37,8 @@
 
 ## 2026-12-29 güvenlik (CSP)
 - Her sayfada CSP meta etiketi var (tools/guvenlik-ekle.mjs, yayin-tarihleri.mjs çağırır). Satır içi betik değişirse yayından önce yayin-tarihleri.mjs şart; ayrıntı docs/GUVENLIK.md.
+
+## 2026-12-31 güven katmanı (HEALTH-AI)
+- Statik blok/cerrahi sayfaları (tools/seo-sayfalar.mjs): her seçeneğin altında "Öneri kaynağı" (uygulamadaki refsHtml ile aynı seçim), öneri listesinin başında "Son karar hekimindir" notu, cerrahi kartında ve sayfa sonunda "Hata bildir" (info@bloknavi.com e-posta taslağı, dış servis yok).
+- Sürüm günlüğü: /surum-gunlugu/ ve /en/changelog/, app/data/(en/)*.json `_meta`'sından üretilir (not alanındaki "X.Y.Z (tarih): metin" parçaları); elle yazılmaz. Sürüm notunu bu biçimde yazın ki günlükte görünsün. Bağlantı: statik sayfa altbilgisi ve sürüm satırı, ana sayfa TR/EN altbilgisi, uygulama altbilgisi.
+- Uygulama: blok seçeneklerinin başında aynı "Son karar hekimindir" notu (app.js renderBlock).

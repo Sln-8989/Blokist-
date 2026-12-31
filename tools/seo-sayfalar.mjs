@@ -122,18 +122,30 @@ const T = {
   tr: { home: 'Ana sayfa', bloklar: 'Bloklar', cerrahiler: 'Cerrahiler', ac: 'Uygulamayı aç', other: 'English', lang: 'tr', locale: 'tr_TR',
     uyari: 'BlokNavi klinik değerlendirmenin, kurum protokollerinin veya hekim kararının yerini tutmaz. Doz ve teknik bilgilerini uygulamadan önce güncel kaynaklardan doğrulayın.',
     uyariB: 'Tıbbi uyarı', gizlilik: 'Gizlilik politikası', kosul: 'Kullanım koşulları', lisans: 'Lisanslar',
-    surum: (m) => `İçerik sürümü ${m.surum} · ${tarih(m.tarih, 'tr')} · hekim kontrolü ${tarih(m.kontrol_tarihi, 'tr')}` },
+    surum: (m) => `İçerik sürümü ${m.surum} · ${tarih(m.tarih, 'tr')} · hekim kontrolü ${tarih(m.kontrol_tarihi, 'tr')}`,
+    gunluk: 'Sürüm günlüğü', bildir: 'Hata bildir', bildirSor: 'Bu sayfada hatalı ya da eksik bir bilgi mi gördünüz?',
+    karar: 'Son karar hekimindir. Öneriler bağlı kaynaklarına dayanır; hastaya özgü durum, kontrendikasyonlar ve kurum protokolü uygulayan hekimce değerlendirilir.',
+    oneriK: 'Öneri kaynağı' },
   en: { home: 'Home', bloklar: 'Blocks', cerrahiler: 'Procedures', ac: 'Open the app', other: 'Türkçe', lang: 'en', locale: 'en_US',
     uyari: 'BlokNavi does not replace clinical assessment, institutional protocols, or professional judgement. Verify dose and technique against current sources before use.',
     uyariB: 'Medical disclaimer', gizlilik: 'Privacy policy', kosul: 'Terms of use', lisans: 'Licences',
-    surum: (m) => `Content version ${m.surum} · ${tarih(m.tarih, 'en')} · physician review ${tarih(m.kontrol_tarihi, 'en')}` },
+    surum: (m) => `Content version ${m.surum} · ${tarih(m.tarih, 'en')} · physician review ${tarih(m.kontrol_tarihi, 'en')}`,
+    gunluk: 'Changelog', bildir: 'Report an error', bildirSor: 'Did you find wrong or missing information on this page?',
+    karar: 'The final decision rests with the treating physician. Recommendations rely on their linked sources; patient-specific factors, contraindications and institutional protocols are for the physician to weigh.',
+    oneriK: 'Recommendation source' },
 };
 const AY = { tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
 function tarih(t, l) { const [y, a, g] = t.split('-').map(Number); return l === 'tr' ? `${g} ${AY.tr[a - 1]} ${y}` : `${g} ${AY.en[a - 1]} ${y}`; }
+// Hata bildir: uygulamadaki gibi info@bloknavi.com'a e-posta taslağı (dış servis yok)
+const MAIL = 'info@bloknavi.com';
+const bildirUrl = (l, konu, url) => 'mailto:' + MAIL + '?subject=' + encodeURIComponent((l === 'tr' ? 'BlokNavi hata bildirimi: ' : 'BlokNavi error report: ') + konu) + '&body=' + encodeURIComponent(l === 'tr'
+  ? `Sayfa: ${url}\nİçerik sürümü: ${META.surum}\n\nHatalı olduğunu düşündüğünüz bilgi:\n\n\nDoğrusu ve kaynağı (kılavuz / PubMed / DOI bağlantısı):\n\n\n(Lütfen hasta kimlik bilgisi yazmayın.)`
+  : `Page: ${url}\nContent version: ${META.surum}\n\nInformation you believe is wrong:\n\n\nCorrect information and source (guideline / PubMed / DOI link):\n\n\n(Please do not include patient identifiers.)`);
+const gunlukYol = l => l === 'tr' ? '/surum-gunlugu/' : '/en/changelog/';
 const kisalt = (s, n = 158) => s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,;:·–-]+\S*$/, '') + '…';
 
-function sayfa({ l, path, alt, title, desc, h1, crumbs, body, ld, ogType = 'article' }) {
+function sayfa({ l, path, alt, title, desc, h1, crumbs, body, ld, ogType = 'article', bildir }) {
   const t = T[l], url = SITE + path, o = l === 'tr' ? 'en' : 'tr';
   const graph = [{ '@type': 'MedicalWebPage', '@id': url + '#sayfa', url, name: title, description: desc, inLanguage: l,
     isPartOf: { '@id': SITE + '/#website' }, author: { '@id': SITE + '/#yazar' }, publisher: { '@id': SITE + '/#yazar' },
@@ -155,7 +167,7 @@ function sayfa({ l, path, alt, title, desc, h1, crumbs, body, ld, ogType = 'arti
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <meta name="theme-color" content="#0B6E7F">
-<link rel="stylesheet" href="/rehber.css?v=1">
+<link rel="stylesheet" href="/rehber.css?v=2">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 </head><body>
 <header><nav class="ust" aria-label="${l === 'tr' ? 'Site' : 'Site'}"><a class="logo" href="${l === 'tr' ? '/' : '/en/'}"><img src="/icon-192.png" alt="" width="28" height="28">BlokNavi</a>
@@ -165,12 +177,21 @@ function sayfa({ l, path, alt, title, desc, h1, crumbs, body, ld, ogType = 'arti
 <h1>${esc(h1)}</h1>
 ${body}
 <aside class="uyari"><strong>${t.uyariB}.</strong> ${t.uyari}</aside>
-<p class="surum">${esc(t.surum(META))}</p>
+${bildir !== false ? `<p class="bildir">${t.bildirSor} <a class="btn2" href="${esc(bildirUrl(l, h1, url))}">${t.bildir}</a></p>` : ''}
+<p class="surum"><a href="${gunlukYol(l)}">${esc(t.surum(META))}</a> · <a href="${gunlukYol(l)}">${t.gunluk}</a></p>
 </main>
-<footer><a href="${l === 'tr' ? '/' : '/en/'}">BlokNavi™</a> · <a href="/gizlilik.html${l === 'en' ? '#en' : ''}">${t.gizlilik}</a> · <a href="/kullanim-kosullari.html${l === 'en' ? '#en' : ''}">${t.kosul}</a> · <a href="/lisanslar.html${l === 'en' ? '#en' : ''}">${t.lisans}</a></footer>
+<footer><a href="${l === 'tr' ? '/' : '/en/'}">BlokNavi™</a> · <a href="/gizlilik.html${l === 'en' ? '#en' : ''}">${t.gizlilik}</a> · <a href="/kullanim-kosullari.html${l === 'en' ? '#en' : ''}">${t.kosul}</a> · <a href="/lisanslar.html${l === 'en' ? '#en' : ''}">${t.lisans}</a> · <a href="${gunlukYol(l)}">${t.gunluk}</a></footer>
 </body></html>
 `;
 }
+const ukey = n => USGRX.filter(r => r[1].test(n)).map(r => r[0]);
+// Bir seçeneğin öneri kaynakları: uygulamadaki "Öneri kaynağı" ile aynı seçim (app.js refsHtml): maddenin kendi kaynağı,
+// yoksa cerrahinin kılavuzları + adı blokla eşleşen ek kaynaklar
+const oneriKaynak = (pk, ix) => { const P = PROC.tr[pk], it = P.items[ix], keys = ukey(it.n);
+  const ids = it.src ? (Array.isArray(it.src) ? it.src : [it.src])
+    : [P.src, P.src2, ...(P.srcx || []).filter(s => K.tr[s] && keys.length && ukey(K.tr[s].t).some(k => keys.includes(k)))];
+  return [...new Set(ids.filter(s => s && K.tr[s]))]; };
+const kaynakSat = (pk, ix, l) => { const ks = oneriKaynak(pk, ix); return ks.length ? `<p class="kaynak">${T[l].oneriK}: ${ks.map(s => { const r = K[l][s] || K.tr[s]; return lnk(r.u, r.t); }).join('; ')}</p>` : ''; };
 const chip = (s, l) => `<span class="chip ${s}">${ST[l][s]}</span>`;
 const lnk = (u, t) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>` : esc(t);
 
@@ -186,7 +207,8 @@ for (const k of KEYS) for (const l of ['tr', 'en']) {
   const [w, h] = r.size;
   const lab = r.lab.filter(x => x[0] !== 'o' && x[5 + i]).map(x => `<li><b>${esc(x[3 + i])}</b>: ${esc(x[5 + i])}</li>`).join('');
   const kulHtml = kul.length ? `<h2>${l === 'tr' ? 'Uygulamada yer aldığı cerrahiler' : 'Procedures where it appears in the app'}</h2>
-<ul class="liste">${kul.map(({ pk, ix }) => { const it = PROC[l][pk].items[ix]; return `<li><a href="${yol.cer(pk, l)}">${esc(KAD[l][pk])}</a> ${chip(it.s, l)}<br><small>${esc(it.n)}${it.ev ? ' · ' + esc(it.ev) : ''}</small></li>`; }).join('\n')}</ul>` : '';
+<p class="karar">${t.karar}</p>
+<ul class="liste">${kul.map(({ pk, ix }) => { const it = PROC[l][pk].items[ix]; return `<li><a href="${yol.cer(pk, l)}">${esc(KAD[l][pk])}</a> ${chip(it.s, l)}<br><small>${esc(it.n)}${it.ev ? ' · ' + esc(it.ev) : ''}</small>${kaynakSat(pk, ix, l)}</li>`; }).join('\n')}</ul>` : '';
   const ilk = r.steps[0][2 + i], adK = bAd(k, l), es = esAd(ADL.blok, k, l, ad);
   const desc = kisalt(l === 'tr'
     ? `${adK}: ${F ? 'hedef bölge ' + F[0].split(' (')[0].toLocaleLowerCase('tr') + '; ' : ''}gerçek ultrason görüntüsünde sonoanatomi, iğne yolu ve lokal anestezik yayılımı, kaynaklarıyla. ${ilk}`
@@ -216,7 +238,7 @@ for (const pk of PK) for (const l of ['tr', 'en']) {
   // Her seçeneğin başlığı sayfa içi bağlantı hedefi (arama sonuçlarında "sayfaya atla" bağlantıları için)
   const HID = benzersiz(items.map(({ ix }) => [ix, slug(P.items[ix].n.split(/\s*[(,;:]/)[0]) || 'secenek']));
   const kart = ({ it, ix }) => { const ks = ITEMKEYS[pk + ':' + ix];
-    return `<li class="kart"><h3 id="${HID[ix]}">${esc(it.n)}</h3><p>${chip(it.s, l)} <span class="chip tek">${esc(TECH[l][it.tech] || '')}</span></p>${it.ev ? `<p class="kanit">${l === 'tr' ? 'Kanıt' : 'Evidence'}: ${esc(it.ev)}</p>` : ''}<p>${esc(it.w)}</p>${ks.length ? `<p class="bl">${ks.map(k => `<a href="${yol.blok(k, l)}">${esc(AD[k][i])}</a>`).join(' · ')}</p>` : ''}</li>`; };
+    return `<li class="kart"><h3 id="${HID[ix]}">${esc(it.n)}</h3><p>${chip(it.s, l)} <span class="chip tek">${esc(TECH[l][it.tech] || '')}</span></p>${it.ev ? `<p class="kanit">${l === 'tr' ? 'Kanıt' : 'Evidence'}: ${esc(it.ev)}</p>` : ''}<p>${esc(it.w)}</p>${kaynakSat(pk, ix, l)}${ks.length ? `<p class="bl">${ks.map(k => `<a href="${yol.blok(k, l)}">${esc(AD[k][i])}</a>`).join(' · ')}</p>` : ''}<p class="kb"><a href="${esc(bildirUrl(l, ad + ' / ' + it.n, SITE + yol.cer(pk, l) + '#' + HID[ix]))}">${t.bildir}</a></p></li>`; };
   const anahtar = [Ptr.src, Ptr.src2, ...(Ptr.srcx || [])].filter(Boolean);
   for (const it of Ptr.items) for (const s of (Array.isArray(it.src) ? it.src : it.src ? [it.src] : [])) if (!anahtar.includes(s)) anahtar.push(s);
   const kay = anahtar.map(s => K[l][s] || K.tr[s]).filter(Boolean);
@@ -238,6 +260,7 @@ ${ad !== P.name ? `<p class="tam">${l === 'tr' ? 'Uygulamadaki başlık' : 'Titl
 <p class="giris">${l === 'tr' ? `Bölge: ${esc(bolge)} · ${esc(ap)} cerrahi. Bu sayfa BlokNavi uygulamasındaki cerrahi kartının statik kopyasıdır; ilaç, antitrombotik süre ve doz hesapları uygulamadadır.` : `Region: ${esc(bolge)} · ${esc(ap)} surgery. This page is a static copy of the procedure card in the BlokNavi app; drug, antithrombotic timing and dose calculations are in the app.`}</p>
 <p><a class="btn" href="/app/">${l === 'tr' ? 'Uygulamada aç' : 'Open in the app'}</a></p>
 ${icindekiler}
+<p class="karar">${t.karar}</p>
 ${['rec', 'opt', 'no', 'na'].map(grup).join('\n')}
 <h2>${l === 'tr' ? 'Kaynaklar' : 'Sources'}</h2><ol class="liste">${kay.map(x => `<li>${lnk(x.u, x.t)}</li>`).join('\n')}</ol>`;
   const path = yol.cer(pk, l), alt = yol.cer(pk, l === 'tr' ? 'en' : 'tr');
@@ -272,9 +295,41 @@ ${sira.map(b => { const ps = PK.filter(pk => PROC.tr[pk].reg === b); return ps.l
     h1: l === 'tr' ? 'Cerrahiye göre blok seçenekleri' : 'Block options by procedure', crumbs: [[t.home, l === 'tr' ? '/' : '/en/'], [t.cerrahiler, cp]], body: cbody, ld: { '@type': ['MedicalWebPage', 'CollectionPage'] } }));
   cikti.push({ loc: cp, alt: { [l]: cp, [o]: yol.cdiz(o) }, dosya: cp.slice(1) + 'index.html' });
 }
+// --- Sürüm günlüğü (TR /surum-gunlugu/, EN /en/changelog/): app/data/(en/)*.json _meta'sından üretilir; elle yazılmaz.
+// Değişiklik satırları _meta.not içindeki "X.Y.Z (tarih): metin" parçalarıdır; sürüm numarası olmayan iç notlar alınmaz.
+const DLAB = { cerrahi_bloklar: ['Cerrahi ve bloklar', 'Surgeries and blocks'], kaynaklar: ['Kaynaklar', 'References'], kanit_panelleri: ['Kanıt panelleri', 'Evidence panels'],
+  antitrombotik: ['Antitrombotik', 'Antithrombotics'], komorbidite: ['Hasta faktörleri, doz ve güvenlik', 'Patient factors, dosing and safety'],
+  usg_baglantilari: ['USG bağlantıları', 'Ultrasound links'], dogrulama: ['Doğrulama kaydı', 'Verification log'] };
+const surumSira = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
+const notlar = m => { const n = String(m.not || ''), re = /(?:^|\s)(\d+\.\d+\.\d+)(?: \(([^)]*)\))?: /g, a = []; let x;
+  while ((x = re.exec(n))) a.push({ v: x[1], d: x[2] || '', i: x.index + x[0].length, s: x.index });
+  const g = new Set();
+  return a.map((e, j) => ({ v: e.v, d: e.d, t: n.slice(e.i, j + 1 < a.length ? a[j + 1].s : n.length).trim() }))
+    .filter(e => e.t && !g.has(e.v + e.t) && g.add(e.v + e.t)).sort((p, q) => surumSira(p.v, q.v)); };
+for (const l of ['tr', 'en']) {
+  const i = l === 'tr' ? 0 : 1, t = T[l], o = l === 'tr' ? 'en' : 'tr', d = l === 'tr' ? 'app/data/' : 'app/data/en/';
+  const M = Object.keys(DLAB).map(k => ({ k, m: json(d + k + '.json')._meta }));
+  const ilk = s => s.charAt(0).toLocaleUpperCase(l) + s.slice(1);
+  const tablo = `<table class="surumler"><thead><tr><th>${l === 'tr' ? 'İçerik' : 'Content'}</th><th>${l === 'tr' ? 'Sürüm' : 'Version'}</th><th>${l === 'tr' ? 'Güncelleme' : 'Updated'}</th><th>${l === 'tr' ? 'Hekim kontrolü' : 'Physician review'}</th></tr></thead><tbody>
+${M.map(({ k, m }) => `<tr><td>${esc(DLAB[k][i])}</td><td>${esc(m.surum)}</td><td>${esc(tarih(m.tarih, l))}</td><td>${esc(tarih(m.kontrol_tarihi, l))}</td></tr>`).join('\n')}</tbody></table>`;
+  const gecmis = M.map(({ k, m }) => { const n = notlar(m); return n.length ? `<h3>${esc(DLAB[k][i])}</h3><ul class="liste gunluk">${n.map(e => `<li><b>${esc(e.v)}</b>${e.d ? ` · ${esc(e.d)}` : ''}: ${esc(ilk(e.t))}</li>`).join('\n')}</ul>` : ''; }).join('\n');
+  const body = `<p class="giris">${l === 'tr'
+    ? 'BlokNavi içeriğinin güncel sürümleri ve sürümlerde yapılan değişiklikler. Ayrıntılı kontrol kaydı uygulamadaki Doğrulama kaydı sekmesindedir.'
+    : 'Current versions of BlokNavi content and the changes made in each version. The detailed check record is in the Verification log tab of the app.'}</p>
+<p>${l === 'tr' ? 'Hazırlayan' : 'Prepared by'}: ${esc(M.find(x => x.k === 'dogrulama').m.hazirlayan)}. ${l === 'tr' ? 'Kontrol eden' : 'Checked by'}: ${esc(M.find(x => x.k === 'dogrulama').m.kontrol_eden)}.</p>
+<h2>${l === 'tr' ? 'Güncel sürümler' : 'Current versions'}</h2>
+${tablo}
+<h2>${l === 'tr' ? 'Değişiklikler' : 'Changes'}</h2>
+${gecmis}`;
+  const path = gunlukYol(l), alt = gunlukYol(o);
+  yaz(path, sayfa({ l, path, alt, ogType: 'website', title: l === 'tr' ? 'Sürüm günlüğü | BlokNavi' : 'Changelog | BlokNavi',
+    desc: l === 'tr' ? 'BlokNavi içerik sürümleri, güncelleme ve hekim kontrolü tarihleri, sürümlerde yapılan değişiklikler.' : 'BlokNavi content versions, update and physician review dates, and the changes made in each version.',
+    h1: t.gunluk, crumbs: [[t.home, l === 'tr' ? '/' : '/en/'], [t.gunluk, path]], body }));
+  cikti.push({ loc: path, alt: { [l]: path, [o]: alt }, dosya: path.slice(1) + 'index.html' });
+}
 writeFileSync(join(KOK, 'tools/seo-sayfalar.json'), JSON.stringify(cikti, null, 1) + '\n');
 const eslesmeyen = KEYS.filter(k => !KULLANIM[k].length);
-console.log(`✓ ${cikti.length} sayfa yazıldı (${KEYS.length} blok × 2, ${PK.length} cerrahi × 2, 4 dizin). Cerrahi kartında adı geçmeyen blok: ${eslesmeyen.length} (${eslesmeyen.join(', ')})`);
+console.log(`✓ ${cikti.length} sayfa yazıldı (${KEYS.length} blok × 2, ${PK.length} cerrahi × 2, 4 dizin, 2 sürüm günlüğü). Cerrahi kartında adı geçmeyen blok: ${eslesmeyen.length} (${eslesmeyen.join(', ')})`);
 
 // --- Ana sayfadan blok ve cerrahi sayfalarına bağlantılar (index.html ve en/index.html içindeki <!-- seo-baglanti --> işaretleri arasına)
 const ONE_B = ['isb', 'scb', 'esp', 'tap', 'ql2', 'peng', 'fib', 'acb', 'pop', 'pvb', 'sap', 'rsb', 'tfpb', 'ostap', 'mtapa', 'ipack'];

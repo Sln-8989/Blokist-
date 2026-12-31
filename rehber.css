@@ -29,3 +29,10 @@ figcaption{font-size:13px;color:var(--mu);margin-top:4px}
 .chip.rec{color:var(--rec)}.chip.opt{color:var(--opt)}.chip.no{color:var(--no)}.chip.na,.chip.tek{color:var(--na);font-weight:500}
 .uyari{margin:28px 0 8px;padding:12px 14px;border-left:4px solid var(--opt);background:var(--sf);font-size:15px}
 footer{border-top:1px solid var(--bd);max-width:820px;margin:0 auto;padding:16px;font-size:14px;color:var(--mu)}
+/* Güven katmanı (31 Ara 2026): son karar notu, öneri kaynağı, hata bildir, sürüm günlüğü */
+.karar{margin:14px 0;padding:10px 14px;border-left:4px solid var(--ac);background:var(--sf);font-size:15px}
+.kaynak{font-size:14px;color:var(--mu)}.kaynak a{color:inherit}
+.kb{font-size:14px;text-align:right}.kb a{display:inline-flex;align-items:center;min-height:44px;color:var(--mu)}
+.bildir{font-size:15px}.btn2{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ac);border-radius:8px;text-decoration:none;font-weight:600;margin-left:6px}
+.surumler{border-collapse:collapse;width:100%;font-size:15px}.surumler th,.surumler td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
+.gunluk li{margin:6px 0}

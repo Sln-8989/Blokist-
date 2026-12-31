@@ -1454,5 +1454,21 @@
    "tr": "/cerrahi/"
   },
   "dosya": "en/surgery/index.html"
+ },
+ {
+  "loc": "/surum-gunlugu/",
+  "alt": {
+   "tr": "/surum-gunlugu/",
+   "en": "/en/changelog/"
+  },
+  "dosya": "surum-gunlugu/index.html"
+ },
+ {
+  "loc": "/en/changelog/",
+  "alt": {
+   "en": "/en/changelog/",
+   "tr": "/surum-gunlugu/"
+  },
+  "dosya": "en/changelog/index.html"
  }
 ]

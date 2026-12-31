@@ -841,6 +841,7 @@ function APP(D){
     el.innerHTML='<div class="sec-h"><h2>Blok seçenekleri: '+esc(s.name)+'</h2>'+srcBtn('procsrc',[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).length,1)+'</div><ul class="notes" id="procsrc" hidden style="margin-top:8px">'+[s.src,s.src2].concat(s.srcx||[]).filter(Boolean).map(function(k){return '<li>'+src(PRO[k])+'</li>'}).join('')+'</ul>'+
       (A3P[k]?'<p style="margin:0 0 10px">'+a3dBtn('p',k,'3B anatomi: dermatom, miyotom ve innervasyon')+'</p>':'')+(PROC[k]&&/^(upper|mid|lower|groin|pelvis)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+a3dBtn('a','abdwall','3B atlas: gövde duvarı katmanları, kaslar ve sinirler')+'</p>':'')+(PROC[k]&&/^(limb|ue)$/.test(PROC[k].reg)?'<p style="margin:0 0 10px">'+(PROC[k].reg==='ue'?a3dBtn('a','plexus','3B atlas: brakiyal pleksus yolu ve omuz')+' '+a3dBtn('a','arm','3B atlas: üst ekstremite katmanları, kaslar ve sinirler'):a3dBtn('a','hip','3B atlas: kalça ve gluteal bölge')+' '+a3dBtn('a','leg','3B atlas: alt ekstremite katmanları, kaslar ve sinirler'))+'</p>':'')+
       '<p class="src" style="margin:0">'+(bnEN()?'Recommended options are listed first. Study design is not a certainty rating. Guideline recommendations and grades are shown without conversion between scales.':'Önerilen seçenekler önce gösterilir. Çalışma türü, kanıt kesinliği değildir. Kılavuzların öneri ve dereceleri başka bir ölçeğe çevrilmeden gösterilir.')+'</p>'+
+      '<p class="karar">'+(bnEN()?'The final decision rests with the treating physician. Recommendations rely on their linked sources (Sources button on each card); patient-specific factors, contraindications and institutional protocols are for the physician to weigh.':'Son karar hekimindir. Öneriler bağlı kaynaklarına dayanır (her kartta Kaynaklar düğmesi); hastaya özgü durum, kontrendikasyonlar ve kurum protokolü uygulayan hekimce değerlendirilir.')+'</p>'+
       group(nx,'Nöroaksiyel seçenekler',k,a)+group(pr,'Periferik blok, plan bloğu ve infiltrasyon',k,a)+
       (!good.length?'<p class="empty">Bu cerrahi için önerilen veya isteğe bağlı bir seçenek yok.</p>':'')+
       closedGroup(all,'no',bnEN()?'Not recommended':'Önerilmeyen',k,a)+
@@ -1640,6 +1641,7 @@ function APP(D){
   /* ---------- Doğrulama kaydı ---------- */
   var VS={ok:['rec','Doğrulandı'],part:['opt','Kısmen'],no:['no','Doğrulanamadı'],x:['na','Not']};
   var VER=D.VER;
+  var gl=document.getElementById('gunluk-link');if(gl&&bnEN())gl.href='../en/changelog/';
   $('verlist').innerHTML=VER.map(function(v){var s=VS[v[0]];return '<li class="v"><span class="chip '+s[0]+'">'+s[1]+'</span><div><b>'+esc(v[1])+'</b></div><div class="d">'+esc(v[2])+'</div></li>'}).join('');
 
   function safeList(L){return '<ul class="notes" style="margin-top:10px">'+L.map(function(r){return '<li><b>'+esc(r[0])+':</b> '+esc(r[1])+(PRO[r[2]]?'<br><span class="src">'+src(PRO[r[2]])+'</span>':'')+'</li>'}).join('')+'</ul>'}
