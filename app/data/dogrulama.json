@@ -2,16 +2,21 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Doğrulama kaydı",
-  "surum": "1.3.0",
+  "surum": "1.4.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.3.0 (1 Ocak 2027): özofajektomi kartı ve ICAROS kalça kırığı notu kayda eklendi. 1.2.0 (28 Aralık 2026): 26–28 Aralık güncellemeleri (laparoskopik herni, kolesistektomi, apendektomi, OSTAP, 3B hedef bölge doğrulaması, lisans izinleri) kayda eklendi. 21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
+  "not": "1.4.0 (1 Ocak 2027): servikal pleksus bloğu, tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları kayda eklendi. 1.3.0 (1 Ocak 2027): özofajektomi kartı ve ICAROS kalça kırığı notu kayda eklendi. 1.2.0 (28 Aralık 2026): 26–28 Aralık güncellemeleri (laparoskopik herni, kolesistektomi, apendektomi, OSTAP, 3B hedef bölge doğrulaması, lisans izinleri) kayda eklendi. 21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Servikal pleksus bloğu ve boyun cerrahisi (1 Ocak 2027)",
+    "52. blok olarak servikal pleksus bloğu (ara, C4; sanal prob, gerçek USG karesi Rössel 2019 CC BY, yüz-boyun-omuz 3B anatomisi) ve yüzeyel servikal pleksus bloğu kartı eklendi; LA artere, vene ve kasa yayılmaz (SANALPROB.md). Yeni Baş ve boyun bölgesinde tiroidektomi-paratiroidektomi (Betancourt 2024, Wilson 2023, Mayhew 2018, Jegarl 2026) ve karotis endarterektomisi (Cochrane 2021, GALA, ESVS 2023, Pandit 2007, Turhan 2025) kartları; klavikula kartına ara servikal pleksus + klavipektoral blok (Zhuo 2022). Karotiste yüzeyel blok önerilir, kanıt düşük–orta (geliştirici hekim kararı; Cochrane 2021 GRADE düşük). Kaynaklar PubMed'den doğrulandı."
+   ],
    [
     "ok",
     "Özofajektomi ve kalça kırığı anestezi tekniği (1 Ocak 2027)",

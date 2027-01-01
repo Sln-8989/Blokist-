@@ -2,16 +2,21 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Verification log",
-  "surum": "1.3.0",
+  "surum": "1.4.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.3.0 (1 January 2027): oesophagectomy card and ICAROS hip fracture note added to the record. 1.2.0 (28 December 2026): updates of 26–28 December (laparoscopic hernia, cholecystectomy, appendicectomy, OSTAP, 3D target-region check, licence permissions) added to the log. PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
+  "not": "1.4.0 (1 January 2027): cervical plexus block, thyroidectomy-parathyroidectomy and carotid endarterectomy cards added to the log. 1.3.0 (1 January 2027): oesophagectomy card and ICAROS hip fracture note added to the record. 1.2.0 (28 December 2026): updates of 26–28 December (laparoscopic hernia, cholecystectomy, appendicectomy, OSTAP, 3D target-region check, licence permissions) added to the log. PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Cervical plexus block and neck surgery (1 January 2027)",
+    "The cervical plexus block (intermediate, C4; virtual probe, real ultrasound frame from Rössel 2019 CC BY, face-neck-shoulder 3D anatomy) was added as the 52nd block, with a superficial cervical plexus block card; LA does not spread into artery, vein or muscle (SANALPROB.md). In the new Head and neck region, thyroidectomy-parathyroidectomy (Betancourt 2024, Wilson 2023, Mayhew 2018, Jegarl 2026) and carotid endarterectomy (Cochrane 2021, GALA, ESVS 2023, Pandit 2007, Turhan 2025) cards were added; intermediate cervical plexus + clavipectoral block added to the clavicle card (Zhuo 2022). For carotid endarterectomy the superficial block is recommended, low–moderate evidence (developer physician's decision; Cochrane 2021 GRADE low). References were verified in PubMed."
+   ],
    [
     "ok",
     "Oesophagectomy and anaesthetic technique for hip fracture (1 January 2027)",
