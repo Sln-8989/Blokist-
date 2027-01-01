@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
-  "surum": "1.11.0",
+  "surum": "1.12.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi). 1.8.0 (26 Aralık 2026): laparoskopik inguinal herni onarımı için 16 kaynak eklendi (PubMed ile eşleştirildi). 1.8.1 (27 Aralık 2026): laparoskopik herni için M-TAPA ve OSTAP randomize çalışmaları eklendi (PubMed ile eşleştirildi). 1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.9.0 (27 Aralık 2026): laparoskopik kolesistektomi ve apendektomi için PROSPECT apendektomi 2024 ve 14 güncel meta-analiz/RKÇ eklendi (PubMed ile eşleştirildi). 1.10.0 (1 Ocak 2027): PROSPECT özofajektomi (Mertes ve ark., Eur J Anaesthesiol 2027) ve ICAROS kalça kırığı nöroaksiyel/genel anestezi uzlaşı önerisi (Memtsoudis ve ark., Anaesthesia 2026) eklendi (PubMed ve tam metin/özetle eşleştirildi). 1.11.0 (1 Ocak 2027): servikal pleksus bloğu (yüzeyel/ara) için 11 kaynak; tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları için 9 kaynak eklendi (Jegarl 2026, ESVS 2023 ve Rössel 2019 dahil) (PubMed ile eşleştirildi)."
+  "not": "1.12.0 (1 Ocak 2027): ASA 2026 kılavuzu, PROSPECT sternotomi, hemoroid, perine, kompleks omurga, tonsillektomi ve yarık damak künyeleri ile ilgili meta-analiz ve RKÇ'ler eklendi. 1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi). 1.8.0 (26 Aralık 2026): laparoskopik inguinal herni onarımı için 16 kaynak eklendi (PubMed ile eşleştirildi). 1.8.1 (27 Aralık 2026): laparoskopik herni için M-TAPA ve OSTAP randomize çalışmaları eklendi (PubMed ile eşleştirildi). 1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.9.0 (27 Aralık 2026): laparoskopik kolesistektomi ve apendektomi için PROSPECT apendektomi 2024 ve 14 güncel meta-analiz/RKÇ eklendi (PubMed ile eşleştirildi). 1.10.0 (1 Ocak 2027): PROSPECT özofajektomi (Mertes ve ark., Eur J Anaesthesiol 2027) ve ICAROS kalça kırığı nöroaksiyel/genel anestezi uzlaşı önerisi (Memtsoudis ve ark., Anaesthesia 2026) eklendi (PubMed ve tam metin/özetle eşleştirildi). 1.11.0 (1 Ocak 2027): servikal pleksus bloğu (yüzeyel/ara) için 11 kaynak; tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları için 9 kaynak eklendi (Jegarl 2026, ESVS 2023 ve Rössel 2019 dahil) (PubMed ile eşleştirildi)."
  },
  "data": {
   "ESAIC": {
@@ -867,6 +867,66 @@
    "cea_rossel19": {
     "t": "RKÇ, BMC Anesthesiol 2019;19:218 (Rössel ve ark.): karotis cerrahisinde derin, ara ve ara + perivasküler infiltrasyon blokları; ropivakain plazma düzeyi derin blokta en yüksek; dönüşüm, toksisite ve damar ponksiyonu görülmedi",
     "u": "https://doi.org/10.1186/s12871-019-0890-8"
+   },
+   "asa26": {
+    "t": "ASA 2026 uygulama kılavuzu: kardiyotorasik cerrahi, mastektomi ve abdominal cerrahide lokal ve rejyonel analjezi (Joshi ve ark., Anesthesiology 2026;144:19–43, doi 10.1097/ALN.0000000000005790)",
+    "u": "https://doi.org/10.1097/ALN.0000000000005790"
+   },
+   "stern": {
+    "t": "PROSPECT: medyan sternotomi ile kalp cerrahisi (Maeßen ve ark., Eur J Anaesthesiol 2023;40:758–768, doi 10.1097/EJA.0000000000001881)",
+    "u": "https://doi.org/10.1097/EJA.0000000000001881"
+   },
+   "st_spip_ma": {
+    "t": "Sistematik derleme ve meta-analiz, Can J Anaesth 2024 (Cameron ve ark.): kalp cerrahisinde süperfisyal parasternal interkostal plan bloğu",
+    "u": "https://doi.org/10.1007/s12630-024-02726-0"
+   },
+   "st_spip_rct": {
+    "t": "RKÇ, Br J Anaesth 2025 (Demarquette ve ark.): sternotomide süperfisyal ve derin parasternal bloklar ve iyileşme kalitesi",
+    "u": "https://doi.org/10.1016/j.bja.2025.05.043"
+   },
+   "st_esp_ma": {
+    "t": "Sistematik derleme ve meta-analiz, J Cardiothorac Vasc Anesth 2024 (Greene ve ark.): sternotomide ESP klinik sonuçları",
+    "u": "https://doi.org/10.1053/j.jvca.2023.12.014"
+   },
+   "st_ttp_ma": {
+    "t": "Sistematik derleme ve meta-analiz, Int J Surg 2023 (Xue ve ark.): kalp cerrahisinde transversus torasik kas plan bloğu",
+    "u": "https://doi.org/10.1097/JS9.0000000000000470"
+   },
+   "st_ttp_cx": {
+    "t": "Komplikasyon olgusu, Ann Card Anaesth 2024 (Varsha ve ark.): TTP sırasında dilate sağ ventrikül ponksiyonu",
+    "u": "https://doi.org/10.4103/aca.aca_61_23"
+   },
+   "hem_pro": {
+    "t": "PROSPECT: hemoroid cerrahisi (Bikfalvi ve ark., Eur J Anaesthesiol Intensive Care 2023;2(3):e0023, doi 10.1097/EA9.0000000000000023)",
+    "u": "https://doi.org/10.1097/EA9.0000000000000023"
+   },
+   "hem_pnb_us": {
+    "t": "RKÇ, BMC Anesthesiol 2025 (Alrefaey ve ark.): hemoroidektomide USG eşliğinde transperineal pudendal sinir bloğu",
+    "u": "https://doi.org/10.1186/s12871-025-03458-4"
+   },
+   "per_pro": {
+    "t": "PROSPECT: perine yırtığı veya epizyotomili vajinal doğum sonrası ağrı (Luxey ve ark., Reg Anesth Pain Med 2025;50:503–513, doi 10.1136/rapm-2024-105478)",
+    "u": "https://doi.org/10.1136/rapm-2024-105478"
+   },
+   "sp_cx_pro": {
+    "t": "PROSPECT: kompleks omurga cerrahisi (Waelkens ve ark., Eur J Anaesthesiol 2021;38:985–994, doi 10.1097/EJA.0000000000001448)",
+    "u": "https://doi.org/10.1097/EJA.0000000000001448"
+   },
+   "sp_cx_esp_ma": {
+    "t": "Meta-analiz, PeerJ 2024 (He ve ark.): spinal füzyon cerrahisinde ESP bloğu, 9 RKÇ, 663 hasta",
+    "u": "https://doi.org/10.7717/peerj.18332"
+   },
+   "sp_cx_esp_ais": {
+    "t": "Meta-analiz, Spine Deform 2025 (Al-Naseem ve ark.): çocukta idiyopatik skolyoz posterior füzyonunda ESP bloğu, 5 çalışma, 352 hasta",
+    "u": "https://doi.org/10.1007/s43390-025-01145-5"
+   },
+   "ton_pro": {
+    "t": "PROSPECT: tonsillektomi (Aldamluji ve ark., Anaesthesia 2021;76:947–961, doi 10.1111/anae.15299)",
+    "u": "https://doi.org/10.1111/anae.15299"
+   },
+   "clp_pro": {
+    "t": "PROSPECT: yarık damak cerrahisi (Suleiman ve ark., Reg Anesth Pain Med 2024;49:635–641, doi 10.1136/rapm-2023-105024)",
+    "u": "https://doi.org/10.1136/rapm-2023-105024"
    }
   },
   "ASRA5SRC": {

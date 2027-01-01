@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.14.1",
+  "surum": "1.15.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.14.1 (1 Ocak 2027): deksmedetomidin kalp/ritim uyarısı Sln kararıyla yalnız VATS kartında, PROSPECT VATS Tablo 2’deki biçimiyle kaldı; interskalen adjuvan ve popliteal + safen maddelerindeki Precedex uyarısı ve kaynağı çıkarıldı. 1.14.0 (1 Ocak 2027): VATS kartına PROSPECT Tablo 2’deki IV deksmedetomidin (derece B) ve ağır kalp hastalığı, ileti veya ritim bozukluğunda kullanılmaması kısıtı eklendi; interskalen adjuvan ve popliteal + safen kartlarındaki deksmedetomidin maddelerine bradikardi, sinüs arresti, hipotansiyon ve ileri kalp bloğu uyarısı (Precedex ürün bilgisi 5.2) eklendi. 1.13.0 (1 Ocak 2027): Baş ve boyun bölgesi eklendi; tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları (PROSPECT'te yok, güncel meta-analizler, Cochrane ve randomize çalışmalar esas alınmıştır); klavikula kartına ara servikal pleksus + klavipektoral blok (Zhuo 2022); tiroid kartına Jegarl 2026, karotis kartına ESVS 2023 ve Rössel 2019; karotiste yüzeyel servikal pleksus bloğu önerilir (Sln kararı; kanıt düşük–orta; Cochrane 2021 GRADE düşük), ara blok ayrı madde. 1.12.0 (1 Ocak 2027): özofajektomi kartı PROSPECT 2026'ya göre eklendi (torasik epidural önerilir; paravertebral, interkostal, ESP, serratus+TAP, lomber/çift/aralıklı epidural ve interplevral analjezi önerilmez). Kalça kırığında spinal/genel anestezi maddesine ICAROS 2026 uzlaşı önerisi eklendi (öneri düzeyi değişmedi). 1.11.3 (28 Aralık 2026): iki kart adından yazar adı çıkarıldı (anterior supraskapular sinir bloğu; ESP bloğu, meme); kartın içeriği ve kaynakları değişmedi. 1.11.2 (28 Aralık 2026): İngilizce sürümde çevrilmeden kalan 8 blok adı (10 kart) çevrildi; Türkçe içerik değişmedi. 1.11.1 (27 Aralık 2026): açık apendektomi PROSPECT 2024'e göre düzeltildi (tek taraflı TAP önerilir; yapılamıyorsa kesi öncesi infiltrasyon). 1.11.0 (27 Aralık 2026): laparoskopik kolesistektomi güncel meta-analizlerle gözden geçirildi (ESP ve TAP önerilir, M-TAPA önerilir; rektus kılıf ve QL maddeleri PROSPECT notuyla birleştirildi); laparoskopik apendektomiye PROSPECT 2024 ve güncel RKÇ'ler eklendi (TAP önerilir; ESP, QL, M-TAPA isteğe bağlı). 1.10.0 (27 Aralık 2026): OSTAP, randomize çalışmalarda çalışıldığı cerrahilere eklendi (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi; açık üst batın ve karaciğer rezeksiyonu maddesi randomize çalışmalarla güncellendi). PROSPECT'te olmayan yerlerde not: \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\". OSTAP maddesinin kaynakları yalnız OSTAP çalışmalarıdır. 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 Aralık 2026): laparoskopik herni kartında TAP maddesine PROSPECT 2019 açık onarım önerisi (derece A) eklendi; \"PROSPECT'te yok\" notu yalnız M-TAPA ve OSTAP'ta. 1.9.3 (27 Aralık 2026): laparoskopik inguinal hernide TAP, M-TAPA ve OSTAP güncel randomize çalışmalara göre önerilen düzeye alındı; M-TAPA randomize çalışmalarla güncellendi (Alver 2023, Alver 2026), OSTAP eklendi. 1.9.2 (26 Aralık 2026): laparoskopik inguinal herni onarımı (TEP, TAPP) eklendi; PROSPECT özeti olmadığı için meta-analiz ve randomize çalışmalara dayanır (TAP, QL, ESP, cerrahın uyguladığı lokal anestezik, M-TAPA, spinal, çocuk). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
+  "not": "1.15.0 (1 Ocak 2027): ASA 2026 fasyal plan bloğu kılavuzu (Joshi ve ark.) 19 karta kendi maddesi ve öneri düzeyiyle eklendi; yeni kartlar: medyan sternotomi (PROSPECT 2023), hemoroidektomi (PROSPECT 2023), perine yırtığı/epizyotomili vajinal doğum (PROSPECT 2025), kompleks omurga (PROSPECT 2021), tonsillektomi (PROSPECT 2021), yarık damak (PROSPECT 2024); yorumsuzluk düzeltmesi 54 madde (docs/DEGISIKLIK-2027-01-01-yorumsuz.md), öneri düzeyleri değişmedi. 1.14.1 (1 Ocak 2027): deksmedetomidin kalp/ritim uyarısı Sln kararıyla yalnız VATS kartında, PROSPECT VATS Tablo 2’deki biçimiyle kaldı; interskalen adjuvan ve popliteal + safen maddelerindeki Precedex uyarısı ve kaynağı çıkarıldı. 1.14.0 (1 Ocak 2027): VATS kartına PROSPECT Tablo 2’deki IV deksmedetomidin (derece B) ve ağır kalp hastalığı, ileti veya ritim bozukluğunda kullanılmaması kısıtı eklendi; interskalen adjuvan ve popliteal + safen kartlarındaki deksmedetomidin maddelerine bradikardi, sinüs arresti, hipotansiyon ve ileri kalp bloğu uyarısı (Precedex ürün bilgisi 5.2) eklendi. 1.13.0 (1 Ocak 2027): Baş ve boyun bölgesi eklendi; tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları (PROSPECT'te yok, güncel meta-analizler, Cochrane ve randomize çalışmalar esas alınmıştır); klavikula kartına ara servikal pleksus + klavipektoral blok (Zhuo 2022); tiroid kartına Jegarl 2026, karotis kartına ESVS 2023 ve Rössel 2019; karotiste yüzeyel servikal pleksus bloğu önerilir (Sln kararı; kanıt düşük–orta; Cochrane 2021 GRADE düşük), ara blok ayrı madde. 1.12.0 (1 Ocak 2027): özofajektomi kartı PROSPECT 2026'ya göre eklendi (torasik epidural önerilir; paravertebral, interkostal, ESP, serratus+TAP, lomber/çift/aralıklı epidural ve interplevral analjezi önerilmez). Kalça kırığında spinal/genel anestezi maddesine ICAROS 2026 uzlaşı önerisi eklendi (öneri düzeyi değişmedi). 1.11.3 (28 Aralık 2026): iki kart adından yazar adı çıkarıldı (anterior supraskapular sinir bloğu; ESP bloğu, meme); kartın içeriği ve kaynakları değişmedi. 1.11.2 (28 Aralık 2026): İngilizce sürümde çevrilmeden kalan 8 blok adı (10 kart) çevrildi; Türkçe içerik değişmedi. 1.11.1 (27 Aralık 2026): açık apendektomi PROSPECT 2024'e göre düzeltildi (tek taraflı TAP önerilir; yapılamıyorsa kesi öncesi infiltrasyon). 1.11.0 (27 Aralık 2026): laparoskopik kolesistektomi güncel meta-analizlerle gözden geçirildi (ESP ve TAP önerilir, M-TAPA önerilir; rektus kılıf ve QL maddeleri PROSPECT notuyla birleştirildi); laparoskopik apendektomiye PROSPECT 2024 ve güncel RKÇ'ler eklendi (TAP önerilir; ESP, QL, M-TAPA isteğe bağlı). 1.10.0 (27 Aralık 2026): OSTAP, randomize çalışmalarda çalışıldığı cerrahilere eklendi (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi; açık üst batın ve karaciğer rezeksiyonu maddesi randomize çalışmalarla güncellendi). PROSPECT'te olmayan yerlerde not: \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\". OSTAP maddesinin kaynakları yalnız OSTAP çalışmalarıdır. 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 Aralık 2026): laparoskopik herni kartında TAP maddesine PROSPECT 2019 açık onarım önerisi (derece A) eklendi; \"PROSPECT'te yok\" notu yalnız M-TAPA ve OSTAP'ta. 1.9.3 (27 Aralık 2026): laparoskopik inguinal hernide TAP, M-TAPA ve OSTAP güncel randomize çalışmalara göre önerilen düzeye alındı; M-TAPA randomize çalışmalarla güncellendi (Alver 2023, Alver 2026), OSTAP eklendi. 1.9.2 (26 Aralık 2026): laparoskopik inguinal herni onarımı (TEP, TAPP) eklendi; PROSPECT özeti olmadığı için meta-analiz ve randomize çalışmalara dayanır (TAP, QL, ESP, cerrahın uyguladığı lokal anestezik, M-TAPA, spinal, çocuk). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
  },
  "data": {
   "PROC": {
@@ -28,7 +28,7 @@
       "s": "rec",
       "tech": "neuraxial",
       "n": "Torasik epidural analjezi (lokal anestezik + lipofilik opioid)",
-      "w": "Birinci basamak. Kateterli paravertebral blokla karşılaştırıldığında biri üstün bulunmamış; seçim hekim ve hastaya bırakılmıştır.",
+      "w": "Birinci basamak. PROSPECT (açık torakotomi): kateterli paravertebral blokla karşılaştırıldığında biri üstün bulunmamış; seçim hekim ve hastaya bırakılmıştır.",
       "anim": [
        "epidural"
       ],
@@ -47,7 +47,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Erector spinae plan, romboid interkostal veya interkostal sinir bloğu",
-      "w": "Torasik epidural ve paravertebral blok yapılamıyorsa. Üçü yaklaşık eşdeğer kabul edilmiştir; seçim hekim ve hasta tercihine göre.",
+      "w": "Torasik epidural ve paravertebral blok yapılamıyorsa. PROSPECT (açık torakotomi): üçü yaklaşık eşdeğer kabul edilmiştir; seçim hekim ve hasta tercihine göre.",
       "anim": [
        "esp"
       ]
@@ -63,7 +63,21 @@
       "tech": "plane",
       "n": "Serratus anterior plan bloğu",
       "w": "Kanıt, öneri için yeterli bulunmadı."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık kardiyotorasik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (10 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, lobektomi, aort kapak replasmanı, KABG, mitral kapak onarımı ve septal onarımı da içeren açık kardiyotorasik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 1,33 puan (5 RKÇ), 24 saat opioid tüketimi 60 mg oral morfin eşdeğeri (8 RKÇ) azaldı. Çalışılan bloklar ESP, pektointerkostal, serratus anterior ve süperfisyal parasternal interkostal plan bloklarıdır; kılavuza göre blok seçimi kesi yerine göre yapılır (sternotomide parasternal bloklar). Kılavuz ESP'nin etkinliğinin tartışmalı olduğunu ve uygulama biçiminin farklılık gösterdiğini belirtir. Bu kartın PROSPECT 2025 önerisi blokları ayrıca sıralar ve serratus anterior plan bloğunu önermez.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "vats": {
@@ -72,6 +86,7 @@
     "ap": "closed",
     "src": "vats",
     "srcx": [
+     "asa26",
      "gk_vats_rib",
      "gk_vats_sps",
      "sps_tech",
@@ -101,7 +116,7 @@
       "n": "Romboid interkostal blok (RIB)",
       "ev": "Güçlü · randomize çalışma (tek)",
       "er": 0,
-      "w": "Paravertebral bloğa analjezik etkinlikte benzer; alternatif olarak düşünülebilir."
+      "w": "Paravertebral bloğa analjezik etkinlikte benzer."
      },
      {
       "s": "opt",
@@ -134,7 +149,7 @@
       "n": "Erector spinae plan bloğu",
       "ev": "Derece A (tek doz) / B (kateter)",
       "er": 0,
-      "w": "Alternatif olarak düşünülmeli.",
+      "w": "PROSPECT (VATS): alternatif olarak düşünülmeli.",
       "anim": [
        "esp"
       ]
@@ -159,7 +174,7 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "Torasik epidural blok",
-      "w": "Daha az invaziv, daha az yan etkili tekniklerin kötü olmadığı gösterilmiş."
+      "w": "PROSPECT (VATS): daha az invaziv, daha az yan etkili tekniklerin daha kötü olmadığı gösterilmiş."
      },
      {
       "s": "no",
@@ -172,6 +187,17 @@
       "tech": "infil",
       "n": "Yara infiltrasyonu",
       "w": "Prosedüre özgü kanıt sınırlı."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Nöroaksiyel veya fasyal plan blokları (ASA 2026: minimal invaziv kardiyotorasik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (43 RKÇ) · Düşük kanıt · Zayıf öneri (ASA 2026: koşullu)",
+      "w": "ASA 2026, VATS lobektomi, minimal invaziv kapak cerrahisi ve özofagus cerrahisinde ilk 24 saatte ağrıyı azaltmak için nöroaksiyel ve fasyal plan bloklarını koşullu olarak önerir. Tek doz fasyal plan blokları (20 RKÇ; ESP, interkostal ve serratus anterior) ağrıyı azalttı ancak azalma klinik önem eşiğinin (1 puan) altındaydı; opioid tüketimi 37 mg oral morfin eşdeğeri azaldı. Tek doz paravertebral blok opioid tüketimini 33 mg azalttı. Sürekli epidural ağrıyı eşiğin üzerinde azalttı; kılavuz, PROSPECT'in minimal invaziv toraks cerrahisinde epidurali önermediğini belirtir ve alternatif olarak kateterli paravertebral bloğu anar. Kanıt çoğunlukla düşük kesinliktedir.",
+      "src": [
+       "asa26"
+      ],
+      "er": 2
      }
     ]
    },
@@ -188,7 +214,7 @@
       "n": "Torasik epidural analjezi (intraoperatif ve postoperatif, sürekli)",
       "ev": "Güçlü · PROSPECT 2026 (kanıt düzeyi yüksek, öneri güçlü)",
       "er": 0,
-      "w": "PROSPECT'in tek rejyonel analjezi önerisi, cerrahi yaklaşımdan bağımsız. Sistemik opioide göre istirahat ve hareketle ağrıyı ve opioid tüketimini klinik olarak anlamlı azalttı; doğrudan karşılaştırmada paravertebral analjeziden üstün bulundu. Kaşıntı daha sık; riskli hastada hipotansiyon için hemodinamik izlem önerilir. Temel analjezi: parasetamol + NSAİİ (veya COX-2 inhibitörü) pre/intraoperatif başlanıp postoperatif sürdürülür; sistemik opioid kurtarıcı olarak.",
+      "w": "PROSPECT'in tek rejyonel analjezi önerisi, cerrahi yaklaşımdan bağımsız. Sistemik opioide göre istirahat ve hareketle ağrıyı ve opioid tüketimini klinik olarak anlamlı azalttı; doğrudan karşılaştırmada paravertebral analjeziden üstün bulundu. PROSPECT'e göre kaşıntı daha sık; riskli hastada hipotansiyon için hemodinamik izlem önerilir. Temel analjezi: parasetamol + NSAİİ (veya COX-2 inhibitörü) pre/intraoperatif başlanıp postoperatif sürdürülür; sistemik opioid kurtarıcı olarak.",
       "anim": [
        "epidural"
       ]
@@ -197,13 +223,13 @@
       "s": "no",
       "tech": "periph",
       "n": "Paravertebral blok (tek doz veya kateter; tek doz paravertebral + TAP kombinasyonu dahil)",
-      "w": "Tek doz için prosedüre özgü kanıt sınırlı, kateter için kanıt yok; ağrı azalması tutarsız ve kısa süreli. PROSPECT yazarları, torasik epidural yapılamıyor veya başarısızsa bireysel hastada düşünülebileceğini belirtir (genel öneri değildir). Paravertebral bloğa deksametazon eklenmesi de önerilmez."
+      "w": "PROSPECT'e göre tek doz için prosedüre özgü kanıt sınırlı, kateter için kanıt yok; ağrı azalması tutarsız ve kısa süreli. PROSPECT yazarları, torasik epidural yapılamıyor veya başarısızsa bireysel hastada düşünülebileceğini belirtir. Paravertebral bloğa deksametazon eklenmesi de önerilmez."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "İnterkostal sinir bloğu (tek doz veya kurtarıcı)",
-      "w": "Prosedüre özgü kanıt sınırlı. PROSPECT yazarlarına göre torasik epiduralin kontrendike olduğu bireysel hastada seçilebilir; genel öneri yoktur."
+      "w": "Prosedüre özgü kanıt sınırlı. PROSPECT yazarlarına göre torasik epiduralin kontrendike olduğu bireysel hastada seçilebilir."
      },
      {
       "s": "no",
@@ -221,14 +247,28 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "Lomber epidural, çift epidural kateter veya aralıklı bolus epidural",
-      "w": "Lomber ve çift kateter için kanıt yok; aralıklı bolus için prosedüre özgü kanıt sınırlı. Sürekli torasik epidural tercih edilir."
+      "w": "Lomber ve çift kateter için kanıt yok; aralıklı bolus için prosedüre özgü kanıt sınırlı."
      },
      {
       "s": "no",
       "tech": "other",
       "n": "İnterplevral analjezi",
       "w": "Kanıt, öneri için yeterli bulunmadı."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Nöroaksiyel veya fasyal plan blokları (ASA 2026: minimal invaziv kardiyotorasik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (43 RKÇ) · Düşük kanıt · Zayıf öneri (ASA 2026: koşullu)",
+      "w": "ASA 2026, VATS lobektomi, minimal invaziv kapak cerrahisi ve özofagus cerrahisinde ilk 24 saatte ağrıyı azaltmak için nöroaksiyel ve fasyal plan bloklarını koşullu olarak önerir. Tek doz fasyal plan blokları (20 RKÇ; ESP, interkostal ve serratus anterior) ağrıyı azalttı ancak azalma klinik önem eşiğinin (1 puan) altındaydı; opioid tüketimi 37 mg oral morfin eşdeğeri azaldı. Tek doz paravertebral blok opioid tüketimini 33 mg azalttı. Sürekli epidural ağrıyı eşiğin üzerinde azalttı; kılavuz, PROSPECT'in minimal invaziv toraks cerrahisinde epidurali önermediğini belirtir ve alternatif olarak kateterli paravertebral bloğu anar. Kanıt çoğunlukla düşük kesinliktedir. Bu kartın PROSPECT 2026 önerisi (ASA 2026'dan sonra yayımlandı) paravertebral bloğu, interkostal bloğu, ESP'yi ve serratus anterior + TAP kombinasyonunu önermez; torasik epidurali önerir. ASA önerisi yalnız minimal invaziv özofagus cerrahisi içindir.",
+      "src": [
+       "asa26"
+      ],
+      "er": 2
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "shoulder": {
@@ -290,7 +330,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Kostoklaviküler brakiyal pleksus bloğu (diyafram koruyucu seçenek)",
-      "w": "Artroskopik rotator manşet onarımında interskalene göre hemidiyafram felci %5,9 ve %84,4; opioid tüketimi benzer (66 hasta). 20 mL ile 40 mL arasında analjezi ve diyafram etkisi farkı yok; supraklaviküler yayılım görülmesi ağrıyla ilişkili tek etken. Solunum rezervi kısıtlı hastada düşünülebilir; kanıt az sayıda küçük çalışmaya dayanır.",
+      "w": "Artroskopik rotator manşet onarımında interskalene göre hemidiyafram felci %5,9 ve %84,4; opioid tüketimi benzer (66 hasta). 20 mL ile 40 mL arasında analjezi ve diyafram etkisi farkı yok; supraklaviküler yayılım görülmesi ağrıyla ilişkili tek etken. Kanıt az sayıda küçük çalışmaya dayanır.",
       "ev": "Güçlü · randomize çalışmalar (küçük, tek merkez)",
       "er": 0
      },
@@ -369,7 +409,7 @@
       "n": "Aksiller brakiyal pleksus bloğu (USG)",
       "ev": "Güçlü · meta-analiz (28 RCT)",
       "er": 0,
-      "w": "Blok kaynaklı yan etki endişesi olan hastalarda supraklaviküler ve infraklaviküler bloğa tercih edilebilir; onset süresi benzer. Çalışmalar arası heterojenite yüksek, seçim hasta ve operatöre göre bireyselleştirilmeli."
+      "w": "Onset süresi benzer. Çalışmalar arası heterojenite yüksek."
      },
      {
       "s": "opt",
@@ -391,7 +431,7 @@
       "s": "opt",
       "tech": "infil",
       "n": "Karpal tünel gevşetmede WALANT (uyanık, lokal anestezi, turnikesiz)",
-      "w": "Diğer tekniklere göre intraoperatif ağrı daha düşük ve memnuniyet daha yüksek; ameliyat süresi genelde farksız (açık cerrahide daha uzun), yan etkiler benzer ve seyrek. Pleksus bloğu gerekmeyen kısa el cerrahisi için seçenektir.",
+      "w": "Diğer tekniklere göre intraoperatif ağrı daha düşük ve memnuniyet daha yüksek; ameliyat süresi genelde farksız (açık cerrahide daha uzun), yan etkiler benzer ve seyrek.",
       "ev": "Güçlü · meta-analiz (8 RCT)",
       "er": 0
      },
@@ -399,7 +439,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Distal radius kırığı: brakiyal pleksus bloğu (genel anesteziye karşı)",
-      "w": "Genel anesteziye göre 2. saatte ağrı daha düşük, toplam opioid ve bulantı-kusma daha az; 12. saatten sonra ağrıda fark yok. Taburculuk sonrası ilk gün opioid tüketimi daha yüksek (rebound ağrı): blok bitmeden düzenli analjezi planlanmalı.",
+      "w": "Genel anesteziye göre 2. saatte ağrı daha düşük, toplam opioid ve bulantı-kusma daha az; 12. saatten sonra ağrıda fark yok. Taburculuk sonrası ilk gün opioid tüketimi daha yüksek (rebound ağrı).",
       "ev": "Güçlü · meta-analiz (4 RCT, 248 hasta)",
       "er": 0
      },
@@ -407,7 +447,7 @@
       "s": "opt",
       "tech": "infil",
       "n": "Distal radius kırığı fiksasyonunda WALANT",
-      "w": "Rejyonel ve genel anesteziye göre non-inferior; genel anesteziye geçiş WALANT'ta %1,2, rejyonel anestezide %6,5. Kan kaybı ortalama 8,6 mL daha fazla (klinik önemi şüpheli).",
+      "w": "Rejyonel ve genel anesteziye göre non-inferior; genel anesteziye geçiş WALANT'ta %1,2, rejyonel anestezide %6,5. Kan kaybı ortalama 8,6 mL daha fazla.",
       "ev": "Orta · meta-analiz (6 çalışma, 410 hasta)",
       "er": 0
      },
@@ -435,6 +475,7 @@
     "ap": "open",
     "src": "breast26",
     "srcx": [
+     "asa26",
      "br_isb_rct",
      "br_multi_rct",
      "br_c1",
@@ -518,7 +559,7 @@
       "n": "Romboid interkostal blok (RIB)",
       "ev": "Güçlü · randomize çalışma (tek merkez)",
       "er": 0,
-      "w": "Modifiye radikal mastektomide 30 mL %0,25 bupivakain ile QoR-40 puanı daha yüksek, 24 saat morfin tüketimi daha düşük (Altıparmak ve ark., Reg Anesth Pain Med 2020;45:277-282, doi:10.1136/rapm-2019-101114). Dikkat: PROSPECT 2026 güncellemesi RIB'i yetersiz kanıt nedeniyle önermiyor; hekim tercihine bağlı seçenek olarak gösterilir."
+      "w": "Modifiye radikal mastektomide 30 mL %0,25 bupivakain ile QoR-40 puanı daha yüksek, 24 saat morfin tüketimi daha düşük (Altıparmak ve ark., Reg Anesth Pain Med 2020;45:277-282, doi:10.1136/rapm-2019-101114). PROSPECT 2026 güncellemesi RIB'i yetersiz kanıt nedeniyle önermiyor."
      },
      {
       "s": "rec",
@@ -609,6 +650,17 @@
       "tech": "periph",
       "n": "Perineural adjuvanlar (deksametazon, deksmedetomidin, ketamin, magnezyum, morfin, fentanil, klonidin, neostigmin, tramadol, ketorolak)",
       "w": "Kanıt, öneri için yeterli bulunmadı; bir kısmında yan etki kaygısı var."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları veya paravertebral blok (ASA 2026: mastektomi)",
+      "ev": "ASA kılavuzu, meta-analiz (20 RKÇ fasyal plan, 9 RKÇ paravertebral) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, mastektomide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını veya paravertebral bloğu önerir. Fasyal plan bloklarında (20 RKÇ; ESP, interpektoral, pektoserratus ve serratus anterior plan) 24. saat dinlenme ağrısı 1,09, hareketle ağrı 1,30 puan, opioid tüketimi 26 mg oral morfin eşdeğeri azaldı; iyileşme kalitesi (QoR-40) ve hasta memnuniyeti arttı (orta kanıt). Paravertebral blokta (9 RKÇ) opioid tüketimi 28 mg azaldı; ağrıdaki azalmanın kanıtı düşük kesinlikteydi. İki teknik arasında fark bulunmadı. Çalışmalar radikal mastektomi hastalarındadır.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -638,7 +690,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Lokal anestezik yara infiltrasyonu (derece A)",
-      "w": "Minör ve orta derecede invaziv girişimlerde düşünülmelidir."
+      "w": "PROSPECT (meme cerrahisi, 2019): minör ve orta derecede invaziv girişimlerde düşünülmelidir."
      }
     ]
    },
@@ -648,6 +700,7 @@
     "ap": "closed",
     "src": "chole",
     "srcx": [
+     "asa26",
      "gk_chole",
      "mt_ma",
      "mt_li",
@@ -785,6 +838,17 @@
       "anim": [
        "ql1"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: minimal invaziv abdominal cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (62 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, kolesistektomi, apendektomi, bariatrik cerrahi, gastrektomi ve karaciğer rezeksiyonunu da içeren minimal invaziv abdominal cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir (62 RKÇ; ESP, QL, rektus kılıfı, serratus anterior ve TAP). Ağrıdaki azalma bütün alt gruplarda klinik önem eşiğinin (1 puan) altında kaldı; opioid tüketimi bütün alt gruplarda azaldı. Apendektomi, bariatrik cerrahi ve kolesistektomi alt grubunda (23 RKÇ) 24. saat dinlenme ağrısı 0,84 puan, opioid tüketimi 25 mg oral morfin eşdeğeri azaldı; QoR-40 7,9 puan arttı.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "reg2": "upper"
@@ -795,6 +859,7 @@
     "ap": "open",
     "src": "hernia",
     "srcx": [
+     "asa26",
      "tf_h1",
      "tf_h2",
      "tf_h3",
@@ -833,19 +898,19 @@
       "s": "opt",
       "tech": "infil",
       "n": "Tek anestezi olarak lokal anestezi",
-      "w": "Cerrah deneyimliyse ve hasta seçimi uygunsa. Metaanalizde ameliyathane süresi daha kısa ve idrar retansiyonu nöroaksiyele göre daha az; hasta memnuniyeti benzer. Bu ifade için derece verilmemiş."
+      "w": "PROSPECT (inguinal herni): cerrah deneyimliyse ve hasta seçimi uygunsa. Metaanalizde ameliyathane süresi daha kısa ve idrar retansiyonu nöroaksiyele göre daha az; hasta memnuniyeti benzer. Bu ifade için derece verilmemiş."
      },
      {
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analjezi",
-      "w": "Etkili ama nispeten invaziv ve komplikasyon potansiyeli var."
+      "w": "PROSPECT (inguinal herni): etkili ama nispeten invaziv ve komplikasyon potansiyeli var."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Paravertebral blok",
-      "w": "Etkili ama nispeten invaziv ve komplikasyon potansiyeli var."
+      "w": "PROSPECT (inguinal herni): etkili ama nispeten invaziv ve komplikasyon potansiyeli var."
      },
      {
       "s": "no",
@@ -883,6 +948,28 @@
       "anim": [
        "tfpb"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları, çocukta açık herni onarımı (ASA 2026)",
+      "ev": "ASA kılavuzu, meta-analiz (2 RKÇ) · Zayıf öneri (ASA 2026: koşullu)",
+      "w": "ASA 2026, 18 yaş altında açık herni onarımında ilk 24 saatte ağrıyı azaltmak için fasyal plan bloklarını koşullu olarak önerir. İki RKÇ'de (ESP ve QL) 24. saatte ağrı azaldı; kanıt çok düşük kesinliktedir. Kılavuz, bu yaş grubunda alt karın cerrahisinde en sık kullanılan bölgesel tekniğin kaudal blok olduğunu belirtir.",
+      "src": [
+       "asa26"
+      ],
+      "er": 3,
+      "evidenceQuality": "Çok düşük kanıt"
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Fasyal plan blokları, erişkinde açık inguinal herni (ASA 2026)",
+      "ev": "ASA kılavuzu",
+      "w": "ASA 2026 erişkinde açık inguinal herni onarımı için öneri vermez; bu ameliyatlar sıklıkla lokal veya rejyonel anesteziyle yapıldığı için blokların etkinliğinin ayrıca değerlendirilemediğini belirtir.",
+      "src": [
+       "asa26"
+      ]
      }
     ]
    },
@@ -892,6 +979,7 @@
     "ap": "closed",
     "src": "lh_tap_ma",
     "srcx": [
+     "asa26",
      "lh_pro_open",
      "lh_tap_ctrl",
      "lh_tap_port",
@@ -996,6 +1084,17 @@
       "tech": "plane",
       "n": "Transversalis fasya plan bloğu (TFPB)",
       "w": "Laparoskopik inguinal herni onarımında karşılaştırmalı çalışma bulunamadı (PubMed, Aralık 2026); TFPB kanıtı açık onarıma aittir."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: minimal invaziv herni onarımı)",
+      "ev": "ASA kılavuzu, meta-analiz (4 RKÇ) · Düşük kanıt · Zayıf öneri (ASA 2026: koşullu)",
+      "w": "ASA 2026, erişkinde minimal invaziv herni onarımında ilk 24 saatte ağrıyı azaltmak için fasyal plan bloklarını koşullu olarak önerir. Dört RKÇ'de 24. saat dinlenme ağrısı 1,08 puan azaldı (düşük kanıt). Kılavuzun özeti ve öne çıkanlar kutusu bu öneriyi 'açık herni onarımı' olarak yazar; öneri metni ve öneri tablosu 'minimal invaziv herni onarımı' der.",
+      "src": [
+       "asa26"
+      ],
+      "er": 2
      }
     ]
    },
@@ -1005,6 +1104,7 @@
     "ap": "closed",
     "src": "lhyst",
     "srcx": [
+     "asa26",
      "gk_gyn",
      "tf_x3"
     ],
@@ -1021,7 +1121,7 @@
       "s": "opt",
       "tech": "neuraxial",
       "n": "Epidural analjezi",
-      "w": "Ağrıyı azaltır (kanıt düzeyi 1) ama yedek müdahale olarak düşünülmelidir (derece D).",
+      "w": "PROSPECT (laparoskopik histerektomi): ağrıyı azaltır (kanıt düzeyi 1) ama yedek müdahale olarak düşünülmelidir (derece D).",
       "anim": [
        "epidural"
       ]
@@ -1065,7 +1165,7 @@
       "s": "opt",
       "tech": "plane",
       "n": "Kuadratus lumborum bloğu (PROSPECT dışı)",
-      "w": "Meta-analizde opioid tüketimi ve bazı zaman noktalarında ağrı azaldı; ancak yalnızca 2. saatte hareketle ağrı klinik anlamlı eşiği aştı, bulantı-kusma değişmedi. Klinik yararı sınırlıdır.",
+      "w": "Meta-analizde opioid tüketimi ve bazı zaman noktalarında ağrı azaldı; ancak yalnızca 2. saatte hareketle ağrı klinik anlamlı eşiği aştı, bulantı-kusma değişmedi.",
       "ev": "Orta · meta-analiz",
       "er": 1
      },
@@ -1073,7 +1173,18 @@
       "s": "na",
       "tech": "plane",
       "n": "Transversalis fasya plan bloğu (TFPB)",
-      "w": "Jinekolojik laparoskopide tek randomize çalışmada (59 hasta) TFPB ile intravenöz lidokain infüzyonu arasında iyileşme kalitesi ve ağrı benzerdi. Bloksuz kontrol grubu olmadığı için bloğun kendi etkisi bu çalışmadan çıkarılamaz."
+      "w": "Jinekolojik laparoskopide tek randomize çalışmada (59 hasta) TFPB ile intravenöz lidokain infüzyonu arasında iyileşme kalitesi ve ağrı benzerdi."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: minimal invaziv abdominal cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (62 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, kolesistektomi, apendektomi, bariatrik cerrahi, gastrektomi ve karaciğer rezeksiyonunu da içeren minimal invaziv abdominal cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir (62 RKÇ; ESP, QL, rektus kılıfı, serratus anterior ve TAP). Ağrıdaki azalma bütün alt gruplarda klinik önem eşiğinin (1 puan) altında kaldı; opioid tüketimi bütün alt gruplarda azaldı. Kolorektal, histerektomi ve diğer jinekolojik cerrahi alt grubunda (20 RKÇ) 24. saat dinlenme ağrısı 0,40 puan, opioid tüketimi 18 mg oral morfin eşdeğeri azaldı.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -1123,9 +1234,21 @@
       "w": "Kolorektal cerrahi meta-analizinde hareketle ağrıyı azalttı; istirahat ağrısı, opioid tüketimi ve komplikasyonlarda anlamlı fark yoktu.",
       "ev": "Orta · meta-analiz",
       "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık abdominal, retroperitoneal ve pelvik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (22 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, açık abdominal, retroperitoneal ve pelvik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 0,68 puan (22 RKÇ), 24 saat opioid tüketimi 35 mg oral morfin eşdeğeri (11 RKÇ) azaldı; hasta memnuniyeti arttı. Çalışmaların çoğu histerektomi ve diğer jinekolojik cerrahidir; karaciğer rezeksiyonu, nefrektomi, gastrektomi, kolorektal cerrahi ve radikal prostatektomi de yer alır. Çalışılan bloklar ESP, TAP, QL ve interkostal bloklardır; kılavuz bloklar arasında seçim yapmaz.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "colo_open_ma"
     ]
    },
@@ -1161,14 +1284,28 @@
       "n": "Süperior hipogastrik pleksus bloğu (intraoperatif)",
       "ev": "Güçlü · meta-analiz (küçük: 210 hasta)",
       "er": 0,
-      "w": "Ağrı skoru, opioid tüketimi ve mobilizasyon süresini azaltıyor; majör yan etki bildirilmemiş. Örneklem küçük."
+      "w": "Ağrı skoru, opioid tüketimi ve mobilizasyon süresini azaltıyor; majör yan etki bildirilmemiş."
      },
      {
       "s": "na",
       "tech": "plane",
       "n": "TAP bloğu ve yara infiltrasyonu",
       "w": "Çoğu çalışma bu iki tekniği inceledi; doğrudan karşılaştırma az. Ağ meta-analizi diğer tekniklerin daha üstün olabileceğini söylüyor."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık abdominal, retroperitoneal ve pelvik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (22 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, açık abdominal, retroperitoneal ve pelvik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 0,68 puan (22 RKÇ), 24 saat opioid tüketimi 35 mg oral morfin eşdeğeri (11 RKÇ) azaldı; hasta memnuniyeti arttı. Çalışmaların çoğu histerektomi ve diğer jinekolojik cerrahidir; karaciğer rezeksiyonu, nefrektomi, gastrektomi, kolorektal cerrahi ve radikal prostatektomi de yer alır. Çalışılan bloklar ESP, TAP, QL ve interkostal bloklardır; kılavuz bloklar arasında seçim yapmaz.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "upper_open": {
@@ -1178,6 +1315,7 @@
     "src": "liv_pro",
     "src2": "liv_tap",
     "srcx": [
+     "asa26",
      "liv_eoi",
      "gk_riup",
      "gk_donor",
@@ -1242,7 +1380,7 @@
       "n": "Eksternal oblik interkostal (EOI) bloğu",
       "ev": "Güçlü · randomize çalışma (tek, canlı donör)",
       "er": 0,
-      "w": "Subkostal TAP ile 24 saat morfin tüketimi ve ağrı skorları benzer; blok komplikasyonu yok. Tek çalışmada fark bulunmadı; eşdeğerlik kanıtlanmış değil."
+      "w": "Subkostal TAP ile 24 saat morfin tüketimi ve ağrı skorları benzer; blok komplikasyonu yok. Tek çalışmada fark bulunmadı."
      },
      {
       "s": "opt",
@@ -1265,6 +1403,17 @@
       "tech": "other",
       "n": "Paravertebral blok, quadratus lumborum bloğu, intratekal morfin, sürekli yara infüzyonu (karaciğer rezeksiyonu)",
       "w": "PROSPECT 2021: prosedüre özgü kanıt sınırlı; önerilmez. IV lidokain, ketamin, deksametazon ve gabapentinoidler için kanıt bulunamadı."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık abdominal, retroperitoneal ve pelvik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (22 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, açık abdominal, retroperitoneal ve pelvik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 0,68 puan (22 RKÇ), 24 saat opioid tüketimi 35 mg oral morfin eşdeğeri (11 RKÇ) azaldı; hasta memnuniyeti arttı. Çalışmaların çoğu histerektomi ve diğer jinekolojik cerrahidir; karaciğer rezeksiyonu, nefrektomi, gastrektomi, kolorektal cerrahi ve radikal prostatektomi de yer alır. Çalışılan bloklar ESP, TAP, QL ve interkostal bloklardır; kılavuz bloklar arasında seçim yapmaz. Kılavuz, tek cerrahiye odaklanan diğer sistematik derlemelerde fasyal plan bloklarının karaciğer cerrahisinden sonra ağrıyı veya opioid kullanımını azaltmadığının bildirildiğini belirtir.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -1284,13 +1433,13 @@
       "s": "rec",
       "tech": "infil",
       "n": "Ameliyat sonunda yara infiltrasyonu (derece B)",
-      "w": "Uzun etkili lokal anestezik, kısa etkililere tercih edilir (derece D)."
+      "w": "PROSPECT (radikal prostatektomi): uzun etkili lokal anestezik, kısa etkililere tercih edilir (derece D)."
      },
      {
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analjezi",
-      "w": "Prosedüre özgü kanıt düzeyi 1 yarar gösterse de olumsuz risk/yarar dengesi (derece D)."
+      "w": "PROSPECT (radikal prostatektomi): prosedüre özgü kanıt düzeyi 1 yarar gösterse de olumsuz risk/yarar dengesi (derece D)."
      },
      {
       "s": "no",
@@ -1322,9 +1471,21 @@
       "tech": "periph",
       "n": "Paravertebral analjezi",
       "w": "Prosedüre özgü kanıt sınırlı (derece D)."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık abdominal, retroperitoneal ve pelvik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (22 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, açık abdominal, retroperitoneal ve pelvik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 0,68 puan (22 RKÇ), 24 saat opioid tüketimi 35 mg oral morfin eşdeğeri (11 RKÇ) azaldı; hasta memnuniyeti arttı. Çalışmaların çoğu histerektomi ve diğer jinekolojik cerrahidir; karaciğer rezeksiyonu, nefrektomi, gastrektomi, kolorektal cerrahi ve radikal prostatektomi de yer alır. Çalışılan bloklar ESP, TAP, QL ve interkostal bloklardır; kılavuz bloklar arasında seçim yapmaz.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "prost"
     ]
    },
@@ -1334,6 +1495,7 @@
     "ap": "closed",
     "src": "prost21",
     "srcx": [
+     "asa26",
      "prost",
      "gk_prost"
     ],
@@ -1353,7 +1515,7 @@
       "n": "Rektus kılıf bloğu (robot yardımlı prostatektomi)",
       "ev": "Güçlü · randomize çalışma (tek)",
       "er": 0,
-      "w": "Postoperatif opioid tüketimini ve üretral kateter ağrısını azalttı. PROSPECT özeti bu yöntemi ayrıca değerlendirmemiş olabilir; kılavuz önerisi değildir."
+      "w": "Postoperatif opioid tüketimini ve üretral kateter ağrısını azalttı. PROSPECT özetinde bu yöntem için öneri yok."
      },
      {
       "s": "rec",
@@ -1393,6 +1555,17 @@
       "w": "Bir randomize çalışmada bilateral QL ile ESP benzer etkili analjezi sağladı; başka bir randomize çalışmada bilateral posterior QL opioid tüketimini azaltmadı.",
       "ev": "Zayıf · randomize çalışmalar (2)",
       "er": 2
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: minimal invaziv abdominal cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (62 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, kolesistektomi, apendektomi, bariatrik cerrahi, gastrektomi ve karaciğer rezeksiyonunu da içeren minimal invaziv abdominal cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir (62 RKÇ; ESP, QL, rektus kılıfı, serratus anterior ve TAP). Ağrıdaki azalma bütün alt gruplarda klinik önem eşiğinin (1 puan) altında kaldı; opioid tüketimi bütün alt gruplarda azaldı. Nefrektomi ve ürolojik cerrahi alt grubunda (6 RKÇ) 24. saat dinlenme ağrısı 0,82 puan, opioid tüketimi 12 mg oral morfin eşdeğeri azaldı.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -1435,7 +1608,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Fasiyal plan veya sinir bloğu: kuadratus lumborum, TAP, erector spinae, ilioinguinal/iliohipogastrik, transversalis fasya planı",
-      "w": "Uzun etkili nöroaksiyel opioid kullanılmadığında bu bloklar, yara infiltrasyonu veya sürekli yara infüzyonuna alternatif olarak önerilir (PROSPECT 2026). Karşılaştırmalı kanıt sınırlıdır: PROSPECT sınırlı kanıtla blokların benzer etkili göründüğünü belirtir; birinin diğerine üstünlüğü kanıtlanmamıştır. Küçük meta-analizlerde kuadratus lumborum, TAP'a göre ağrı skorunda sınırlı üstünlük gösterebilir, opioid tüketimi benzerdir. İntratekal morfin verilmişse kuadratus lumborum bloğunun ek yararı gösterilmemiştir. Seçimi, deneyime, hasta pozisyonuna ve olası komplikasyonlara göre tedavi eden anestezist yapar.",
+      "w": "Uzun etkili nöroaksiyel opioid kullanılmadığında bu bloklar, yara infiltrasyonu veya sürekli yara infüzyonuna alternatif olarak önerilir (PROSPECT 2026). Karşılaştırmalı kanıt sınırlıdır: PROSPECT sınırlı kanıtla blokların benzer etkili göründüğünü belirtir; birinin diğerine üstünlüğü kanıtlanmamıştır. Küçük meta-analizlerde kuadratus lumborum, TAP'a göre ağrı skorunda sınırlı üstünlük gösterebilir, opioid tüketimi benzerdir. İntratekal morfin verilmişse kuadratus lumborum bloğunun ek yararı gösterilmemiştir. PROSPECT'e göre seçimi deneyime, hasta pozisyonuna ve olası komplikasyonlara göre tedavi eden anestezist yapar.",
       "anim": [
        "tap",
        "esp"
@@ -1445,13 +1618,13 @@
       "s": "rec",
       "tech": "infil",
       "n": "Yara infiltrasyonu (tek doz) veya sürekli yara infüzyonu",
-      "w": "Nöroaksiyel uzun etkili opioid kullanılmıyorsa düşünülmelidir."
+      "w": "PROSPECT (sezaryen): nöroaksiyel uzun etkili opioid kullanılmıyorsa düşünülmelidir."
      },
      {
       "s": "opt",
       "tech": "neuraxial",
       "n": "Epidural morfin veya diamorfin 2–3 mg",
-      "w": "Epidural birincil anestezi tekniğiyse alternatif olarak kullanılabilir.",
+      "w": "PROSPECT (sezaryen): epidural birincil anestezi tekniğiyse alternatif olarak kullanılabilir.",
       "anim": [
        "epidural"
       ],
@@ -1526,7 +1699,7 @@
       "n": "Periartiküler lokal infiltrasyon analjezisi (intraoperatif)",
       "ev": "AAHKS 2022: orta öneri (tek doz adduktör kanalla fark yok; ikisinin birleşimi ağrıyı azaltabilir) · PROSPECT: derece verilmemiş",
       "er": 1,
-      "w": "Adduktör kanal bloğuyla birlikte tercih edilen yaklaşım."
+      "w": "PROSPECT (total diz artroplastisi): adduktör kanal bloğuyla birlikte tercih edilen yaklaşım."
      },
      {
       "s": "opt",
@@ -1559,7 +1732,7 @@
       "s": "opt",
       "tech": "neuraxial",
       "n": "İntratekal morfin 100 µg",
-      "w": "Yalnızca yatırılan hastada ve cerrahi spinal anestezi altında yapılıyorsa; adduktör blok ve infiltrasyon mümkün değilse. Ayaktan TKA için uygun değil. Kaşıntı, bulantı, idrar retansiyonu görülebilir.",
+      "w": "Yalnızca yatırılan hastada ve cerrahi spinal anestezi altında yapılıyorsa; adduktör blok ve infiltrasyon mümkün değilse. PROSPECT (total diz artroplastisi): ayaktan TKA için uygun değil. Kaşıntı, bulantı, idrar retansiyonu görülebilir.",
       "anim": [
        "spinal"
       ],
@@ -1572,25 +1745,25 @@
       "ev": "Meta-analiz",
       "evidenceQuality": "Sınırlı (kartın kaynak özeti; derecelendirme değil)",
       "guidelineNote": "PROSPECT ve AAHKS özetlerinde TKA için ayrı öneri yok",
-      "w": "Meta-analizlerde femoral sinir bloğuna eşdeğer analjezi (3 meta-analiz) ve eklem artroplastisinde 12-24. saatte ağrı ile morfin azalması; kanıt kalitesi sınırlı. PROSPECT ve AAHKS özetlerinde TKA için ayrı öneri yok; femoral blok fonksiyonel iyileşme nedeniyle önerilmediğinden dikkatli yorumlanmalı."
+      "w": "Meta-analizlerde femoral sinir bloğuna eşdeğer analjezi (3 meta-analiz) ve eklem artroplastisinde 12-24. saatte ağrı ile morfin azalması; kanıt kalitesi sınırlı. PROSPECT ve AAHKS özetlerinde TKA için ayrı öneri yok."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Femoral sinir bloğu",
-      "w": "Fonksiyonel iyileşmeye olumsuz etki."
+      "w": "PROSPECT (total diz artroplastisi): fonksiyonel iyileşmeye olumsuz etki."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Siyatik sinir bloğu",
-      "w": "Fonksiyonel iyileşmeye olumsuz etki."
+      "w": "PROSPECT (total diz artroplastisi): fonksiyonel iyileşmeye olumsuz etki."
      },
      {
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analjezi",
-      "w": "Hızlı iyileşmeyi engelleyen olası yan etkiler."
+      "w": "PROSPECT (total diz artroplastisi): hızlı iyileşmeyi engelleyen olası yan etkiler."
      },
      {
       "s": "no",
@@ -1750,7 +1923,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Port yeri yara infiltrasyonu",
-      "w": "Basitliği ve düşük maliyeti nedeniyle önerilir; yarar her çalışmada gösterilmedi."
+      "w": "PROSPECT (laparoskopik kolorektal): basitliği ve düşük maliyeti nedeniyle önerilir; yarar her çalışmada gösterilmedi."
      },
      {
       "s": "na",
@@ -1769,7 +1942,7 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analjezi",
-      "w": "Kapsamlı risk-yarar değerlendirmesi gerekir."
+      "w": "PROSPECT (laparoskopik kolorektal): kapsamlı risk-yarar değerlendirmesi gerekir."
      },
      {
       "s": "no",
@@ -1784,7 +1957,21 @@
       "w": "PROSPECT, gövde blokları için prosedüre özgü kanıtı öneri için yeterli bulmamıştır. Sonraki meta-analizde QL, TAP bloğuna göre daha fazla opioid tasarrufu ve daha düşük ağrı (istirahat ve hareket) sağladı; yan etkileri artırmadı.",
       "ev": "Orta · meta-analiz",
       "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: minimal invaziv abdominal cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (62 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, kolesistektomi, apendektomi, bariatrik cerrahi, gastrektomi ve karaciğer rezeksiyonunu da içeren minimal invaziv abdominal cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir (62 RKÇ; ESP, QL, rektus kılıfı, serratus anterior ve TAP). Ağrıdaki azalma bütün alt gruplarda klinik önem eşiğinin (1 puan) altında kaldı; opioid tüketimi bütün alt gruplarda azaldı. Kolorektal, histerektomi ve diğer jinekolojik cerrahi alt grubunda (20 RKÇ) 24. saat dinlenme ağrısı 0,40 puan, opioid tüketimi 18 mg oral morfin eşdeğeri azaldı. Bu kartın PROSPECT özeti gövde bloklarını prosedüre özgü kanıt yetersiz olduğu için önermemiştir.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "hip": {
@@ -1819,7 +2006,7 @@
       "s": "rec",
       "tech": "neuraxial",
       "n": "Spinal anestezi veya genel anestezi",
-      "w": "Analjezi açısından seçim ağrı dışındaki faktörlere dayanır; spinal, erken postoperatif dönemde daha üstün ağrı kontrolü sağlayabilir (PROSPECT). ICAROS uzlaşı önerisi (Anaesthesia 2026): kontrendikasyon yoksa ve olanaklar yeterliyse postoperatif komplikasyonları azaltmak için nöroaksiyel anestezi tercih edilir; randomize çalışmalarda akut böbrek hasarı, pnömoni, DVT ve kan kaybı azaldı. Karar hasta tercihi ve hekim değerlendirmesiyle verilir.",
+      "w": "Analjezi açısından seçim ağrı dışındaki faktörlere dayanır; spinal, erken postoperatif dönemde daha üstün ağrı kontrolü sağlayabilir (PROSPECT). ICAROS uzlaşı önerisi (Anaesthesia 2026): kontrendikasyon yoksa ve olanaklar yeterliyse postoperatif komplikasyonları azaltmak için nöroaksiyel anestezi tercih edilir; randomize çalışmalarda akut böbrek hasarı, pnömoni, DVT ve kan kaybı azaldı. ICAROS'a göre karar hasta tercihi ve hekim değerlendirmesiyle verilir.",
       "anim": [
        "spinal"
       ]
@@ -1828,7 +2015,7 @@
       "s": "rec",
       "tech": "periph",
       "n": "Tek doz femoral blok (3-in-1 dahil) veya tek doz fasya iliaka bloğu, preoperatif",
-      "w": "Suprainguinal fasya iliaka bloğu infrainguinale tercih edilir. Femoral ile fasya iliaka arasındaki seçim yerel deneyime ve kurum tercihine bağlıdır.",
+      "w": "PROSPECT (kalça kırığı): suprainguinal fasya iliaka bloğu infrainguinale tercih edilir. PROSPECT (kalça kırığı): femoral ile fasya iliaka arasındaki seçim yerel deneyime ve kurum tercihine bağlıdır.",
       "anim": [
        "fib"
       ]
@@ -1837,7 +2024,7 @@
       "s": "no",
       "tech": "periph",
       "n": "Sürekli kateter",
-      "w": "Özel durumlar dışında kateter kullanılmamalı."
+      "w": "PROSPECT (kalça kırığı): özel durumlar dışında kateter kullanılmamalı."
      },
      {
       "s": "opt",
@@ -1845,7 +2032,7 @@
       "n": "Fasiya iliaka bloğu: meta-analiz kanıtı (preoperatif, acil servis, hastane öncesi)",
       "ev": "Güçlü · meta-analizler (çoğunda kanıt kalitesi düşük)",
       "er": 0,
-      "w": "Preoperatif FIB harekette opioide göre üstün analjezi, 4 saate kadar ağrı ve opioid azalması, spinal için daha kısa süre, yaşlıda deliryum azalması (kognitif bozukluğu olmayanlarda) ve hastane öncesinde ağrı azalması gösterdi. Mortalite ve hastanede kalış için kanıt yetersiz. PENG ilk saatte FIB'den üstün olabilir."
+      "w": "Preoperatif FIB harekette opioide göre üstün analjezi, 4 saate kadar ağrı ve opioid azalması, spinal için daha kısa süre, yaşlıda deliryum azalması (kognitif bozukluğu olmayanlarda) ve hastane öncesinde ağrı azalması gösterdi. Mortalite ve hastanede kalış için kanıt yetersiz."
      },
      {
       "s": "no",
@@ -1908,7 +2095,7 @@
       "n": "Popliteal siyatik + safen sinir bloğu (birincil anestezi veya analjezi)",
       "ev": "Güçlü · randomize çalışma (150 hasta)",
       "er": 0,
-      "w": "Spinal anesteziye göre ağrı ve opioid bileşik skoru daha iyi (PIOC −%26,5 ve +%54,3); hastaların %99'u (spinalde %90) aynı yöntemi yeniden seçerdi. Blok geçerken belirgin rebound ağrı görüldü: blok bitmeden düzenli analjezi planlanmalı."
+      "w": "Spinal anesteziye göre ağrı ve opioid bileşik skoru daha iyi (PIOC −%26,5 ve +%54,3); hastaların %99'u (spinalde %90) aynı yöntemi yeniden seçerdi. Blok geçerken belirgin rebound ağrı görüldü."
      },
      {
       "s": "opt",
@@ -2005,7 +2192,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "İnterskalen blok (± süperfisyal servikal pleksus)",
-      "w": "Klavipektoral blokla erken ağrı benzer, ancak frenik sinir felci riski taşır; solunum rezervi kısıtlı hastada diyafram koruyucu teknik tercih edilmelidir.",
+      "w": "Klavipektoral blokla erken ağrı benzer, ancak frenik sinir felci riski taşır.",
       "ev": "Orta · meta-analizde karşılaştırma kolu",
       "er": 0
      },
@@ -2037,7 +2224,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral + siyatik sinir bloğu (tek doz)",
-      "w": "Tüm rejyonel teknikler sistemik analjeziden üstün, aralarındaki farklar anlamlı değil; femoral + siyatik 24 saat opioid tüketimi ve ağrı alanı için en yüksek olasılık. Postoperatif işlevi bozması olasıdır.",
+      "w": "Tüm rejyonel teknikler sistemik analjeziden üstün, aralarındaki farklar anlamlı değil; femoral + siyatik 24 saat opioid tüketimi ve ağrı alanı için en yüksek olasılık.",
       "ev": "Güçlü · ağ meta-analizleri (57 ve 31 RCT)",
       "er": 0
      },
@@ -2045,7 +2232,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral sinir bloğu (tek doz veya sürekli)",
-      "w": "Plaseboya göre ağrı ve 24 saat opioid tüketimi azaldı (−30 mg oral morfin eşdeğeri). Sürekli femoral blok opioid yan etkilerini en çok azaltan; kuadriseps güçsüzlüğü ve düşme riski göz önüne alınmalı.",
+      "w": "Plaseboya göre ağrı ve 24 saat opioid tüketimi azaldı (−30 mg oral morfin eşdeğeri). Sürekli femoral blok opioid yan etkilerini en çok azaltan.",
       "ev": "Güçlü · ağ meta-analizleri",
       "er": 0
      },
@@ -2087,7 +2274,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Yara infiltrasyonu (ayak bileği bloğuna alternatif)",
-      "w": "Ayak bileği bloğu yapılamıyorsa önerilir.",
+      "w": "PROSPECT 2026: ayak bileği bloğu yapılamıyorsa önerilir.",
       "ev": "PROSPECT 2026: alternatif",
       "er": 1
      },
@@ -2124,7 +2311,7 @@
       "s": "opt",
       "tech": "neuraxial",
       "n": "Rejyonel anestezi (nöroaksiyel veya periferik blok) genel anesteziye karşı",
-      "w": "Genel anestezide solunum yetmezliği (OR 1,38) ve sepsis (OR 1,21) daha sık; 30 gün mortalite, kardiyak olay ve pnömonide fark yok. Gözlemsel veri: karıştırıcı etkenler dışlanamaz.",
+      "w": "Genel anestezide solunum yetmezliği (OR 1,38) ve sepsis (OR 1,21) daha sık; 30 gün mortalite, kardiyak olay ve pnömonide fark yok.",
       "ev": "Zayıf · retrospektif çalışmaların meta-analizi (10 çalışma, 81.736 hasta)",
       "er": 2
      },
@@ -2228,7 +2415,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Popliteal siyatik + adduktör kanal (safen) bloğu",
-      "w": "Ayak bileği artroskopisi, Aşil ve medial ayak bileği cerrahisinde femoral + siyatik bloğa göre ağrı skorları non-inferior; kuadriseps gücü korundu (30. dakikada dinamometre 34 ve 1,7). Düşme riskini azaltmak için femoral bloğa alternatif.",
+      "w": "Ayak bileği artroskopisi, Aşil ve medial ayak bileği cerrahisinde femoral + siyatik bloğa göre ağrı skorları non-inferior; kuadriseps gücü korundu (30. dakikada dinamometre 34 ve 1,7).",
       "ev": "Güçlü · randomize çalışma (60 hasta)",
       "er": 0
      },
@@ -2236,7 +2423,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral sinir + siyatik sinir bloğu",
-      "w": "Etkili ama kuadriseps güçsüzlüğü belirgin; adduktör kanal bloğu benzer analjezi sağlar.",
+      "w": "Kuadriseps güçsüzlüğü belirgin; adduktör kanal bloğu benzer analjezi sağlar.",
       "ev": "Güçlü · randomize çalışmada karşılaştırma kolu",
       "er": 0
      }
@@ -2255,7 +2442,7 @@
       "n": "İntraperitoneal lokal anestezik instilasyonu",
       "ev": "Orta · PROSPECT 2024 önerisi (erişkin ve çocuk)",
       "er": 1,
-      "w": "PROSPECT 2024: laparoskopik apendektomide parasetamol ve NSAİİ'ye ek olarak intraperitoneal lokal anestezik instilasyonu ve üç portlu yaklaşım önerilir; opioid yalnız kurtarma için. Port yeri infiltrasyonuyla birlikte yüksek dozda vermekten toksisite nedeniyle kaçının."
+      "w": "PROSPECT 2024: laparoskopik apendektomide parasetamol ve NSAİİ'ye ek olarak intraperitoneal lokal anestezik instilasyonu ve üç portlu yaklaşım önerilir; opioid yalnız kurtarma için. PROSPECT 2024'e göre port yeri infiltrasyonuyla birlikte yüksek dozda vermekten toksisite nedeniyle kaçınılmalı."
      },
      {
       "s": "rec",
@@ -2319,9 +2506,21 @@
       "anim": [
        "tfpb"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: minimal invaziv abdominal cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (62 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, kolesistektomi, apendektomi, bariatrik cerrahi, gastrektomi ve karaciğer rezeksiyonunu da içeren minimal invaziv abdominal cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir (62 RKÇ; ESP, QL, rektus kılıfı, serratus anterior ve TAP). Ağrıdaki azalma bütün alt gruplarda klinik önem eşiğinin (1 puan) altında kaldı; opioid tüketimi bütün alt gruplarda azaldı. Apendektomi, bariatrik cerrahi ve kolesistektomi alt grubunda (23 RKÇ) 24. saat dinlenme ağrısı 0,84 puan, opioid tüketimi 25 mg oral morfin eşdeğeri azaldı; QoR-40 7,9 puan arttı.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "appy",
      "tfpb_appy",
      "tfpb_ma_lower",
@@ -2365,9 +2564,21 @@
       "tech": "plane",
       "n": "İlioinguinal/iliohipogastrik, QL veya TFPB",
       "w": "Açık apendektomiye özgü yeterli randomize çalışma bulunamadı; PROSPECT 2024'te bu bloklar için öneri yok."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık abdominal, retroperitoneal ve pelvik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (22 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, açık abdominal, retroperitoneal ve pelvik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 0,68 puan (22 RKÇ), 24 saat opioid tüketimi 35 mg oral morfin eşdeğeri (11 RKÇ) azaldı; hasta memnuniyeti arttı. Çalışmaların çoğu histerektomi ve diğer jinekolojik cerrahidir; karaciğer rezeksiyonu, nefrektomi, gastrektomi, kolorektal cerrahi ve radikal prostatektomi de yer alır. Çalışılan bloklar ESP, TAP, QL ve interkostal bloklardır; kılavuz bloklar arasında seçim yapmaz.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "appyo"
     ]
    },
@@ -2394,7 +2605,7 @@
       "n": "Yara yeri lokal anestezik infiltrasyonu",
       "ev": "Orta · aynı meta-analiz",
       "er": 2,
-      "w": "Rektus kılıf bloğu kadar etkili ve basit bir seçenek."
+      "w": "Rektus kılıf bloğu kadar etkili."
      }
     ]
    },
@@ -2419,7 +2630,7 @@
       "n": "Torasik epidural analjezi",
       "ev": "Orta · ERAS 2019",
       "er": 2,
-      "w": "Orta torasik epidural analjezi bir seçenektir; hipotansiyon ve sıvı yönetimi açısından izlenmelidir. Yara kateteri eşdeğer bir alternatif olarak sunulmuştur.",
+      "w": "ERAS 2019: orta torasik epidural analjezi bir seçenektir; hipotansiyon ve sıvı yönetimi açısından izlenmelidir. Yara kateteri eşdeğer bir alternatif olarak sunulmuştur.",
       "anim": [
        "epidural"
       ]
@@ -2429,7 +2640,21 @@
       "tech": "plane",
       "n": "ESP, TAP veya QL blokları",
       "w": "Pankreatikoduodenektomiye özgü yeterli kanıt değerlendirilmedi."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık abdominal, retroperitoneal ve pelvik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (22 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, açık abdominal, retroperitoneal ve pelvik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 0,68 puan (22 RKÇ), 24 saat opioid tüketimi 35 mg oral morfin eşdeğeri (11 RKÇ) azaldı; hasta memnuniyeti arttı. Çalışmaların çoğu histerektomi ve diğer jinekolojik cerrahidir; karaciğer rezeksiyonu, nefrektomi, gastrektomi, kolorektal cerrahi ve radikal prostatektomi de yer alır. Çalışılan bloklar ESP, TAP, QL ve interkostal bloklardır; kılavuz bloklar arasında seçim yapmaz.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "sleeve": {
@@ -2472,7 +2697,21 @@
       "ev": "Yüksek · PROSPECT 2025",
       "er": 1,
       "w": "TAP bloğuyla birlikte önerilen basit somatik analjezi yöntemi."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: minimal invaziv abdominal cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (62 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, kolesistektomi, apendektomi, bariatrik cerrahi, gastrektomi ve karaciğer rezeksiyonunu da içeren minimal invaziv abdominal cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir (62 RKÇ; ESP, QL, rektus kılıfı, serratus anterior ve TAP). Ağrıdaki azalma bütün alt gruplarda klinik önem eşiğinin (1 puan) altında kaldı; opioid tüketimi bütün alt gruplarda azaldı. Apendektomi, bariatrik cerrahi ve kolesistektomi alt grubunda (23 RKÇ) 24. saat dinlenme ağrısı 0,84 puan, opioid tüketimi 25 mg oral morfin eşdeğeri azaldı; QoR-40 7,9 puan arttı.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "chole_open": {
@@ -2483,6 +2722,7 @@
     "src": "chole_o1",
     "src2": "chole_o2",
     "srcx": [
+     "asa26",
      "chole_o3"
     ],
     "items": [
@@ -2540,6 +2780,17 @@
       "anim": [
        "esp"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık abdominal, retroperitoneal ve pelvik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (22 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, açık abdominal, retroperitoneal ve pelvik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 0,68 puan (22 RKÇ), 24 saat opioid tüketimi 35 mg oral morfin eşdeğeri (11 RKÇ) azaldı; hasta memnuniyeti arttı. Çalışmaların çoğu histerektomi ve diğer jinekolojik cerrahidir; karaciğer rezeksiyonu, nefrektomi, gastrektomi, kolorektal cerrahi ve radikal prostatektomi de yer alır. Çalışılan bloklar ESP, TAP, QL ve interkostal bloklardır; kılavuz bloklar arasında seçim yapmaz.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -2561,7 +2812,7 @@
       "s": "opt",
       "tech": "plane",
       "n": "Transversalis fasya plan bloğu (TFPB)",
-      "w": "El bileği füzyonu için ön iliak krestten greft alınan hastalarda 20 mL %0,5 ropivakainle TFPB, plaseboya göre derlenme ünitesindeki ağrıyı (ortanca 0 ve 4) ve derlenme sonrası ilk 8 saatteki opioid tüketimini (ortanca 2,5 ve 13 mg IV morfin eşdeğeri) azalttı. Sonraki saatlerde fark istatistiksel olarak anlamlı değildi. Yalnızca greft alanını kapsar; asıl ameliyat bölgesi için ayrı blok veya anestezi gerekir, toplam lokal anestezik dozu birlikte hesaplanmalıdır.",
+      "w": "El bileği füzyonu için ön iliak krestten greft alınan hastalarda 20 mL %0,5 ropivakainle TFPB, plaseboya göre derlenme ünitesindeki ağrıyı (ortanca 0 ve 4) ve derlenme sonrası ilk 8 saatteki opioid tüketimini (ortanca 2,5 ve 13 mg IV morfin eşdeğeri) azalttı. Sonraki saatlerde fark istatistiksel olarak anlamlı değildi. Yalnızca greft alanını kapsar.",
       "ev": "Orta · tek randomize, plasebo kontrollü çalışma (50 hasta)",
       "er": 1,
       "anim": [
@@ -2768,6 +3019,447 @@
       "w": "Tek RKÇ'de intraoperatif ek lokal anestezik gereksinimi daha az (Turhan 2025). Buna karşın iğneye bağlı ciddi komplikasyon ve genel anesteziye geçiş oranı daha yüksek (Pandit 2007), frenik sinir tutulumu daha belirgin (Opperer 2022) ve ropivakain plazma düzeyi daha yüksek (Rössel 2019); solunum rezervi kısıtlı hastada dikkatle seçilmelidir.",
       "anim": [
        "scp"
+      ]
+     }
+    ]
+   },
+   "sternotomy": {
+    "name": "Kalp cerrahisi, medyan sternotomi (KABG, kapak cerrahisi; PROSPECT 2023 ve ASA 2026)",
+    "reg": "thorax",
+    "ap": "open",
+    "src": "stern",
+    "src2": "asa26",
+    "srcx": [
+     "st_spip_ma",
+     "st_spip_rct",
+     "st_esp_ma",
+     "st_ttp_ma",
+     "st_ttp_cx"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Parasternal interkostal plan blokları (süperfisyal veya derin)",
+      "ev": "PROSPECT sistematik derleme; meta-analiz (11 RKÇ); RKÇ (254 hasta) · Orta kanıt · PROSPECT önerisi; Güçlü öneri (ASA 2026, fasyal plan blokları)",
+      "w": "PROSPECT, cerrahın uyguladığı parasternal blok veya yara infiltrasyonunu önerir; bu çalışmalarda temel analjezik (parasetamol, NSAİİ) verilmemişti. ASA 2026, sternotomi ağrısı için parasternal interkostal plan bloklarını örnek verir. Süperfisyal parasternal blok meta-analizinde (11 RKÇ, 756 hasta) 24 saat opioid tüketimi 7,2 mg IV morfin eşdeğeri azaldı (orta kesinlik); komplikasyon bildiren 5 çalışmada komplikasyon görülmedi. Buna karşılık 254 hastalık randomize çalışmada süperfisyal ve derin parasternal blok 24. saat iyileşme kalitesini (QoR-15), ağrıyı ve analjezik tüketimini standart bakıma göre değiştirmedi; derin parasternal grupta pnömotoraks daha sık görüldü.",
+      "src": [
+       "stern",
+       "asa26",
+       "st_spip_ma",
+       "st_spip_rct"
+      ],
+      "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Cerrahın uyguladığı parasternal infiltrasyon veya sternal yara infiltrasyonu/kateteri",
+      "ev": "PROSPECT sistematik derleme (RKÇ'ler) · PROSPECT önerisi",
+      "w": "PROSPECT, parasternal blok/cerrahi yara infiltrasyonunu intraoperatif önerir. Yara kateteriyle lokal anestezik infüzyonu çalışmalarının bir kısmında ağrı ve opioid tüketimi azaldı, bir kısmında fark bulunmadı; tek doz parasternal infiltrasyon ile kateterle sürekli infüzyon arasında fark gösterilmedi.",
+      "src": [
+       "stern"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları (ASA 2026: açık kardiyotorasik cerrahi)",
+      "ev": "ASA kılavuzu, meta-analiz (10 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, lobektomi, aort kapak replasmanı, KABG, mitral kapak onarımı ve septal onarımı da içeren açık kardiyotorasik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. Meta-analizde 24. saat dinlenme ağrısı 1,33 puan (5 RKÇ), 24 saat opioid tüketimi 60 mg oral morfin eşdeğeri (8 RKÇ) azaldı. Çalışılan bloklar ESP, pektointerkostal, serratus anterior ve süperfisyal parasternal interkostal plan bloklarıdır; kılavuza göre blok seçimi kesi yerine göre yapılır (sternotomide parasternal bloklar). Kılavuz ESP'nin etkinliğinin tartışmalı olduğunu ve uygulama biçiminin farklılık gösterdiğini belirtir.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plan bloğu (bilateral, tek doz)",
+      "ev": "Meta-analiz (10 çalışma, 695 hasta) · PROSPECT: kanıt yetersiz, önerilmedi",
+      "w": "Tek doz bilateral ESP, standart analjeziye göre 4. saat ağrıyı, toplam opioid tüketimini, mekanik ventilasyon süresini ve bulantı-kusmayı azalttı; 12. saat ağrı, yoğun bakım ve hastanede kalış süresi değişmedi (yetişkin ve çocuk; 10 çalışma, 695 hasta). PROSPECT (Kasım 2020'ye kadar tarama) sınırlı kanıt nedeniyle ESP'yi önermedi. ASA 2026'nın fasyal plan bloğu önerisine temel olan çalışmalar ESP'yi de içerir; kılavuz ESP'nin etkinliğinin tartışmalı olduğunu ve uygulama biçiminin farklılık gösterdiğini belirtir.",
+      "src": [
+       "st_esp_ma",
+       "stern",
+       "asa26"
+      ],
+      "er": 1,
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversus torasik kas plan (TTP) bloğu (bilateral)",
+      "ev": "Meta-analiz (9 RKÇ, 454 hasta) · Orta kanıt · PROSPECT: ayrı öneri yok (tek pilot çalışma)",
+      "w": "Bloksuz veya sham gruba göre 12. ve 24. saatte dinlenme ve hareketle ağrı, postoperatif opioid tüketimi (17 mg morfin eşdeğeri), bulantı-kusma ve yoğun bakım süresi azaldı (9 RKÇ, 454 hasta; orta kesinlik). PROSPECT taramasında yalnız bir pilot çalışma vardı ve ayrı öneri yapılmadı. TTP sırasında dilate sağ ventrikül ponksiyonu komplikasyon olgusu bildirilmiştir.",
+      "src": [
+       "st_ttp_ma",
+       "st_ttp_cx",
+       "stern"
+      ],
+      "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fasyal plan blokları, çocukta açık kalp cerrahisi (sternotomi veya torakotomi; ASA 2026)",
+      "ev": "ASA kılavuzu, meta-analiz (7 RKÇ) · Orta kanıt · Güçlü öneri (ASA 2026)",
+      "w": "ASA 2026, 18 yaş altında açık kardiyotorasik cerrahide ilk 24 saatte ağrıyı ve/veya opioid gereksinimini azaltmak için fasyal plan bloklarını önerir. 24 saat opioid tüketimi 19,5 mg oral morfin eşdeğeri azaldı (7 RKÇ; orta kanıt); ağrıdaki azalmanın kanıtı düşük kesinlikteydi (6 RKÇ).",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Torasik epidural analjezi",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: kanıt tutarsızdır ve yüksek doz antikoagülan kullanılan hastalarda güvenlik kaygısı vardır.",
+      "src": [
+       "stern"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "İntratekal opioid (morfin)",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: opioid tüketimini azaltan çalışmalar olsa da kanıt tutarsızdır ve yüksek doz antikoagülan kullanılan hastalarda güvenlik kaygısı vardır.",
+      "src": [
+       "stern"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Paravertebral blok",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: iki çalışmada ağrı ve opioid tüketimi azaldı, ancak birinde ağrıdaki azalma anlamlı değildi; torasik epiduralle karşılaştırmada ağrı ve opioid tüketimi farklı değildi.",
+      "src": [
+       "stern"
+      ],
+      "anim": [
+       "pvb"
+      ]
+     }
+    ]
+   },
+   "hemor": {
+    "name": "Hemoroid cerrahisi (hemoroidektomi; PROSPECT 2023)",
+    "reg": "perine",
+    "ap": "open",
+    "src": "hem_pro",
+    "srcx": [
+     "hem_pnb_us"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Bilateral pudendal sinir bloğu (iskiyorektal blok)",
+      "ev": "Meta-analizler (7 RKÇ, 560 hasta; 14 RKÇ, 1214 hasta); RKÇ (66 hasta) · PROSPECT önerisi",
+      "w": "PROSPECT 2023, bilateral pudendal sinir bloğunu önerir (2010 ve 2017 önerilerinde de vardı). Bir meta-analizde (7 RKÇ, 560 hasta) kontrole göre ağrı 12. saatte 1,9, 24. saatte 0,5 puan; diğerinde (14 RKÇ, 1214 hasta) perianal infiltrasyon veya kontrole göre 12. saatte 3,1, 24. saatte 2,1 puan azaldı. Perianal infiltrasyona eklendiğinde ek yarar göstermedi. PROSPECT, özellikle kör uygulamada sinir hasarı ve pudendal nevralji riskinin analjezik yararla birlikte değerlendirilmesi gerektiğini belirtir. USG eşliğinde transperineal pudendal blok randomize çalışmada (66 hasta) 1. gün ağrıyı, analjezik gereksinimini ve dizüriyi azalttı.",
+      "src": [
+       "hem_pro",
+       "hem_pnb_us"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Akupunktur (ek tedavi)",
+      "ev": "PROSPECT sistematik derleme · PROSPECT önerisi",
+      "w": "PROSPECT 2023 ek analjezik olarak önerir; ağrıdaki azalma 1 puanın altındadır ve teknikler çalışmalar arasında farklıdır.",
+      "src": [
+       "hem_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Spinal anestezi",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: prosedüre özgü kanıt sınırlıdır. Tek çalışmada perianal infiltrasyonlu genel anesteziye göre yalnız ilk 2 saatte ağrı daha düşüktü.",
+      "src": [
+       "hem_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "İntratekal hidrofilik opioid (morfin)",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: prosedüre özgü kanıt sınırlıdır (tek çalışmada 50 µg intratekal morfin 24. saate kadar ağrıyı 1,8 puan azalttı; 66 hasta).",
+      "src": [
+       "hem_pro"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Perianal infiltrasyon (düz lokal anestezik, lipozomal bupivakain veya tramadol)",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: 2010'daki öneri geri çekildi. Güncel çalışmalarda bupivakain, ropivakain, lidokain ve lipozomal bupivakain infiltrasyonu kontrole göre ağrıyı azaltmadı.",
+      "src": [
+       "hem_pro"
+      ]
+     }
+    ]
+   },
+   "perine_vd": {
+    "name": "Vajinal doğum, perine yırtığı veya epizyotomi (PROSPECT 2025)",
+    "reg": "perine",
+    "reg2": "pelvis",
+    "ap": "open",
+    "src": "per_pro",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Epidural morfin (en fazla 2 mg), doğum epidurali olan ve ağır perine yırtığı olan kadında",
+      "ev": "PROSPECT sistematik derleme (69 RKÇ, 10 meta-analiz) · PROSPECT önerisi",
+      "w": "PROSPECT, doğum epidurali olan ve ağır perine yırtığı gelişen kadında epidural morfini (en fazla 2 mg) uygun solunum izlemiyle önerir. İlk basamak tedavi parasetamol, NSAİİ ve buz veya soğuk pakettir.",
+      "src": [
+       "per_pro"
+      ],
+      "anim": [
+       "epidural"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Buz veya kimyasal soğuk paket; ek olarak TENS veya akupunktur",
+      "ev": "PROSPECT sistematik derleme · PROSPECT önerisi",
+      "w": "PROSPECT, basit uygulanabilirliği nedeniyle buz veya kimyasal soğuk paketi ilk basamakta, TENS ve akupunkturu ek tedavi olarak önerir.",
+      "src": [
+       "per_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Pudendal sinir bloğu",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: yeterli kanıt yoktur. Bu güncellemede yapılan PubMed taramasında (2019–2026) doğum sonrası perine ağrısında pudendal bloğu değerlendiren yeni randomize çalışma bulunamadı.",
+      "src": [
+       "per_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Lokal anestezik infiltrasyonu veya topikal lokal anestezik",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: yeterli kanıt yoktur.",
+      "src": [
+       "per_pro"
+      ]
+     }
+    ]
+   },
+   "spine_complex": {
+    "name": "Kompleks omurga cerrahisi (enstrümantasyonlu torakolomber füzyon, üç veya daha fazla seviye laminektomi, skolyoz; PROSPECT 2021)",
+    "reg": "spine",
+    "ap": "open",
+    "src": "sp_cx_pro",
+    "srcx": [
+     "sp_cx_esp_ma",
+     "sp_cx_esp_ais",
+     "sp_tlip_ma"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Epidural analjezi (lokal anestezik, opioidli veya opioidsiz; kateteri cerrah ameliyat sonunda görerek yerleştirir)",
+      "ev": "PROSPECT sistematik derleme (RKÇ'ler) · PROSPECT derece B",
+      "w": "PROSPECT 2021, kompleks omurga cerrahisinde epidural analjeziyi lokal anestezikle, opioidli veya opioidsiz önerir (derece B). Kateter ameliyat sonunda cerrah tarafından görerek yerleştirilir. Duyu kaybı, motor güçsüzlük ve nörolojik komplikasyon tanısının gecikmesi kaygısı nedeniyle düşük konsantrasyonda lokal anestezik kullanılır ve kullanım hastaya göre belirlenir. İki çalışmada epidural ropivakain IV hasta kontrollü opioid analjeziye göre ağrıyı ve opioid gereksinimini azalttı.",
+      "src": [
+       "sp_cx_pro"
+      ],
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plan bloğu (bilateral)",
+      "ev": "Meta-analizler (9 RKÇ, 663 hasta; çocukta 5 çalışma, 352 hasta) · Orta kanıt · PROSPECT: önerilmez (sınırlı kanıt)",
+      "w": "Spinal füzyonda ESP, 2. ile 48. saatler arasında ağrı skorlarını ve hasta kontrollü analjezi tüketimini azalttı; kan kaybı ve hastanede kalış süresi değişmedi (9 RKÇ, 663 hasta; orta kesinlik). İdiyopatik skolyoz nedeniyle posterior füzyon yapılan çocuklarda ilk 24 saatte ağrı, intraoperatif ve postoperatif opioid tüketimi ve kurtarma analjezisi gereksinimi azaldı; motor uyarılmış potansiyellerde ve komplikasyonlarda fark görülmedi (5 çalışma, 352 hasta). PROSPECT 2021 (Nisan 2020'ye kadar tarama) prosedüre özgü kanıt sınırlı olduğu için ESP'yi önermedi.",
+      "src": [
+       "sp_cx_esp_ma",
+       "sp_cx_esp_ais",
+       "sp_cx_pro"
+      ],
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Torakolomber interfasyal plan (TLIP) bloğu (bilateral)",
+      "ev": "RKÇ (PROSPECT taraması); meta-analiz (9 RKÇ, 618 hasta; lomber omurga cerrahisi) · PROSPECT: önerilmez (sınırlı kanıt)",
+      "w": "PROSPECT 2021 prosedüre özgü kanıt sınırlı olduğu için önermedi; taramadaki tek RKÇ'de lomber füzyonda bilateral lateral TLIP perioperatif opioid tüketimini ve 12., 24. ve 36. saat ağrısını azalttı. Lomber omurga cerrahisindeki meta-analizde (9 RKÇ, 618 hasta) kontrole göre 24 saate kadar dinlenme ve hareketle ağrı, hasta kontrollü analjezi tüketimi ve bulantı azaldı.",
+      "src": [
+       "sp_cx_pro",
+       "sp_tlip_ma"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "İntratekal opioid (morfin)",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT 2021 önermez: prosedüre özgü kanıt sınırlıdır. Tek çalışmada 0,4 mg intratekal morfin opioid gereksinimini azalttı; ağrı yalnız 4. ve 8. saatte daha düşüktü.",
+      "src": [
+       "sp_cx_pro"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Yalnız opioidli epidural analjezi",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT 2021 önermez: prosedüre özgü kanıt sınırlıdır.",
+      "src": [
+       "sp_cx_pro"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Sürekli yara infüzyonu (lokal anestezik)",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT 2021 önermez: kanıt sınırlı ve tutarsızdır; iki çalışmada ek analjezi veya opioid azalması görülmedi.",
+      "src": [
+       "sp_cx_pro"
+      ]
+     }
+    ]
+   },
+   "tonsil": {
+    "name": "Tonsillektomi ve adenotonsillektomi (PROSPECT 2021)",
+    "reg": "neck",
+    "ap": "open",
+    "src": "ton_pro",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Akupunktur (intraoperatif ve postoperatif) ve postoperatif bal (ek tedavi)",
+      "ev": "PROSPECT sistematik derleme (226 RKÇ) · PROSPECT derece B",
+      "w": "PROSPECT, temel analjeziye (parasetamol, NSAİİ, tek doz IV deksametazon) ek olarak akupunkturu ve postoperatif balı önerir (derece B). Bu kartta önerilen bir bölgesel blok yoktur.",
+      "src": [
+       "ton_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Peritonsiller lokal anestezik infiltrasyonu veya topikal lokal anestezik",
+      "ev": "PROSPECT sistematik derleme (51 çalışma) · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: etki kısa sürelidir ve ciddi yan etki kaygısı vardır. Çalışmaların hiçbirinde temel analjezi yoktu. Aritmi, kanama, damar içi enjeksiyon ve sedasyon bildirildi; lateral farengeal boşluğa bupivakain verilen dört çocuğun ikisinde ekstübasyon sonrası ağır üst hava yolu obstrüksiyonu gelişti ve çalışma durduruldu.",
+      "src": [
+       "ton_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Lidokain sprey; tramadol veya ketamin infiltrasyonu",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: prosedüre özgü kanıt yoktur veya sınırlıdır; ketamin infiltrasyonunda sistemik emilime bağlı yan etki kaygısı vardır.",
+      "src": [
+       "ton_pro"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "periph",
+      "n": "Glossofaringeal sinir bloğu",
+      "ev": "Randomize çalışmalar (4; 315 hasta)",
+      "w": "PROSPECT öneri yapmadı. Dört çalışmada (315 hasta) serum fizyolojik veya enjeksiyon yapılmayan gruba göre yarar bildirildi; iki çalışmada ciddi komplikasyon görüldü (damar içi enjeksiyon ve taşikardi, 1/25; hipotansiyon ve bradikardi, 2/32).",
+      "src": [
+       "ton_pro"
+      ]
+     }
+    ]
+   },
+   "cleft": {
+    "name": "Yarık damak onarımı, çocuk (PROSPECT 2024)",
+    "reg": "neck",
+    "ap": "open",
+    "src": "clp_pro",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Suprazigomatik maksiller sinir bloğu (bilateral, insizyon öncesi)",
+      "ev": "PROSPECT sistematik derleme (19 RKÇ, 4 sistematik derleme) · PROSPECT önerisi",
+      "w": "PROSPECT, temel analjeziye (parasetamol ve NSAİİ veya COX-2 inhibitörü) ek olarak insizyon öncesi bilateral suprazigomatik maksiller sinir bloğunu önerir. USG eşliğinde blok, bloksuz gruba göre ilk 12 saatte ağrıyı ve 24 saat meperidin tüketimini azalttı; anatomik işaretlerle yapılan blok plaseboya göre 48 saat morfin tüketimini azalttı, ağrı skorları farklı değildi. Geçici kanama ve kendiliğinden gerileyen hematom bildirildi. USG ile anatomik işaret yöntemini karşılaştıran çalışma yoktur; çalışmalarda her tarafa 0,15 mL/kg veya daha az hacim kullanıldı.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Palatal sinir bloğu (suprazigomatik maksiller blok yapılamıyorsa)",
+      "ev": "RKÇ'ler (3) · PROSPECT önerisi",
+      "w": "PROSPECT, suprazigomatik blok yapılamadığında (kraniyofasiyal deformite, giriş yerinde enfeksiyon, deneyim eksikliği) insizyon öncesi palatal bloğu önerir. Üç RKÇ'de kontrole göre ağrı azaldı; bir çalışmada ağrı suprazigomatik blokla benzer, opioid tüketimi daha fazlaydı.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Suprazigomatik maksiller blokta deksmedetomidin adjuvanı (veya IV deksmedetomidin)",
+      "ev": "RKÇ'ler (3) · PROSPECT önerisi",
+      "w": "PROSPECT, suprazigomatik maksiller blokta lokal anesteziğe deksmedetomidin eklenmesini, eklenmediğinde perioperatif IV deksmedetomidini önerir. Adjuvan çalışmalarında (0,5 µg/kg) 8. ile 24. saatler arasında ağrı ve opioid tüketimi azaldı. Bir çalışmada hipotansiyon ve bradikardi deksmedetomidin grubunda sayısal olarak daha sık, fark anlamlı değildi.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Sfenopalatin ganglion bloğu",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: prosedüre özgü kanıt yoktur (tek çalışmada ağrısız süre uzadı, ağrı skorları farklı değildi).",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "İnsizyon yerine lokal anestezik infiltrasyonu",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: prosedüre özgü kanıt sınırlıdır. Kanamayı azaltmak için vazokonstriktörle birlikte birçok çalışmada rutin uygulandı; ağrıya katkısı bilinmiyor.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Maksiller blokta klonidin adjuvanı; palatin blokta deksmedetomidin adjuvanı",
+      "ev": "PROSPECT sistematik derleme · PROSPECT: önerilmez",
+      "w": "PROSPECT önermez: prosedüre özgü kanıt yoktur veya sınırlıdır.",
+      "src": [
+       "clp_pro"
       ]
      }
     ]

@@ -71,7 +71,7 @@ const META = C.tr._meta;
 // Bölge adları: uygulamanın seçim kutusundan, EN karşılığı i18n-ui çiftlerinden
 const UI = new Map([...oku('app/i18n-ui.js').matchAll(/\["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]/g)].map(m => [m[1], m[2]]));
 const BOLGE = {};
-for (const m of oku('app/index.html').matchAll(/<option value="(neck|thorax|breast|upper|mid|lower|groin|pelvis|ue|limb|spine)"[^>]*>([^<]+)/g)) {
+for (const m of oku('app/index.html').matchAll(/<option value="(neck|thorax|breast|upper|mid|lower|groin|pelvis|perine|ue|limb|spine)"[^>]*>([^<]+)/g)) {
   if (!BOLGE[m[1]]) BOLGE[m[1]] = [m[2].trim(), UI.get(m[2].trim()) || m[2].trim()];
 }
 const ST = { tr: { rec: 'Önerilir', opt: 'İsteğe bağlı', no: 'Önerilmez', na: 'Değerlendirilmedi' }, en: { rec: 'Recommended', opt: 'Optional', no: 'Not recommended', na: 'Not evaluated' } };

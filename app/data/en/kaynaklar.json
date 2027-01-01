@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Source citations and links",
-  "surum": "1.11.0",
+  "surum": "1.12.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed). 1.6.1 (11 December 2026): caesarean QL/TAP meta-analyses added (matched with PubMed). 1.7.0 (20 December 2026): 10 sources added for TFPB, iliac crest graft and varicocelectomy (matched with PubMed). 1.8.0 (26 December 2026): 16 sources added for laparoscopic inguinal hernia repair (matched with PubMed). 1.8.1 (27 December 2026): M-TAPA and OSTAP randomized trials added for laparoscopic hernia (matched with PubMed). 1.8.0 (27 December 2026): 18 OSTAP sources added (matched with PubMed). 1.9.0 (27 December 2026): PROSPECT appendicectomy 2024 and 14 recent meta-analyses/RCTs added for laparoscopic cholecystectomy and appendectomy (matched with PubMed). 1.10.0 (1 January 2027): PROSPECT oesophagectomy (Mertes et al., Eur J Anaesthesiol 2027) and the ICAROS hip fracture neuraxial vs general anaesthesia consensus recommendation (Memtsoudis et al., Anaesthesia 2026) added (matched with PubMed and full text/abstract). 1.11.0 (1 January 2027): 11 sources for the cervical plexus block (superficial/intermediate) and 6 sources for the thyroidectomy-parathyroidectomy and carotid endarterectomy cards added (9 in total, including Jegarl 2026, ESVS 2023 and Rössel 2019) (matched with PubMed)."
+  "not": "1.12.0 (1 January 2027): citations for the ASA 2026 guideline, PROSPECT sternotomy, haemorrhoid, perineal, complex spine, tonsillectomy and cleft palate, and related meta-analyses and RCTs added. 1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed). 1.6.1 (11 December 2026): caesarean QL/TAP meta-analyses added (matched with PubMed). 1.7.0 (20 December 2026): 10 sources added for TFPB, iliac crest graft and varicocelectomy (matched with PubMed). 1.8.0 (26 December 2026): 16 sources added for laparoscopic inguinal hernia repair (matched with PubMed). 1.8.1 (27 December 2026): M-TAPA and OSTAP randomized trials added for laparoscopic hernia (matched with PubMed). 1.8.0 (27 December 2026): 18 OSTAP sources added (matched with PubMed). 1.9.0 (27 December 2026): PROSPECT appendicectomy 2024 and 14 recent meta-analyses/RCTs added for laparoscopic cholecystectomy and appendectomy (matched with PubMed). 1.10.0 (1 January 2027): PROSPECT oesophagectomy (Mertes et al., Eur J Anaesthesiol 2027) and the ICAROS hip fracture neuraxial vs general anaesthesia consensus recommendation (Memtsoudis et al., Anaesthesia 2026) added (matched with PubMed and full text/abstract). 1.11.0 (1 January 2027): 11 sources for the cervical plexus block (superficial/intermediate) and 6 sources for the thyroidectomy-parathyroidectomy and carotid endarterectomy cards added (9 in total, including Jegarl 2026, ESVS 2023 and Rössel 2019) (matched with PubMed)."
  },
  "data": {
   "ESAIC": {
@@ -867,6 +867,66 @@
    "cea_rossel19": {
     "t": "RCT, BMC Anesthesiol 2019;19:218 (Rössel et al.): deep, intermediate and intermediate + perivascular infiltration blocks for carotid surgery; ropivacaine plasma levels highest with deep block; no conversion, toxicity or vascular puncture",
     "u": "https://doi.org/10.1186/s12871-019-0890-8"
+   },
+   "asa26": {
+    "t": "ASA 2026 practice guideline: local and regional analgesia for cardiothoracic surgery, mastectomy and abdominal surgery (Joshi et al., Anesthesiology 2026;144:19–43, doi 10.1097/ALN.0000000000005790)",
+    "u": "https://doi.org/10.1097/ALN.0000000000005790"
+   },
+   "stern": {
+    "t": "PROSPECT: cardiac surgery via median sternotomy (Maeßen et al., Eur J Anaesthesiol 2023;40:758–768, doi 10.1097/EJA.0000000000001881)",
+    "u": "https://doi.org/10.1097/EJA.0000000000001881"
+   },
+   "st_spip_ma": {
+    "t": "Systematic review and meta-analysis, Can J Anaesth 2024 (Cameron et al.): superficial parasternal intercostal plane block in cardiac surgery",
+    "u": "https://doi.org/10.1007/s12630-024-02726-0"
+   },
+   "st_spip_rct": {
+    "t": "RCT, Br J Anaesth 2025 (Demarquette et al.): superficial and deep parasternal blocks and quality of recovery after sternotomy",
+    "u": "https://doi.org/10.1016/j.bja.2025.05.043"
+   },
+   "st_esp_ma": {
+    "t": "Systematic review and meta-analysis, J Cardiothorac Vasc Anesth 2024 (Greene et al.): clinical outcomes of ESP in sternotomy",
+    "u": "https://doi.org/10.1053/j.jvca.2023.12.014"
+   },
+   "st_ttp_ma": {
+    "t": "Systematic review and meta-analysis, Int J Surg 2023 (Xue et al.): transversus thoracic muscle plane block in cardiac surgery",
+    "u": "https://doi.org/10.1097/JS9.0000000000000470"
+   },
+   "st_ttp_cx": {
+    "t": "Complication case, Ann Card Anaesth 2024 (Varsha et al.): puncture of a dilated right ventricle during TTP",
+    "u": "https://doi.org/10.4103/aca.aca_61_23"
+   },
+   "hem_pro": {
+    "t": "PROSPECT: haemorrhoid surgery (Bikfalvi et al., Eur J Anaesthesiol Intensive Care 2023;2(3):e0023, doi 10.1097/EA9.0000000000000023)",
+    "u": "https://doi.org/10.1097/EA9.0000000000000023"
+   },
+   "hem_pnb_us": {
+    "t": "RCT, BMC Anesthesiol 2025 (Alrefaey et al.): ultrasound-guided transperineal pudendal nerve block for haemorrhoidectomy",
+    "u": "https://doi.org/10.1186/s12871-025-03458-4"
+   },
+   "per_pro": {
+    "t": "PROSPECT: pain after vaginal delivery with perineal tears or episiotomy (Luxey et al., Reg Anesth Pain Med 2025;50:503–513, doi 10.1136/rapm-2024-105478)",
+    "u": "https://doi.org/10.1136/rapm-2024-105478"
+   },
+   "sp_cx_pro": {
+    "t": "PROSPECT: complex spine surgery (Waelkens et al., Eur J Anaesthesiol 2021;38:985–994, doi 10.1097/EJA.0000000000001448)",
+    "u": "https://doi.org/10.1097/EJA.0000000000001448"
+   },
+   "sp_cx_esp_ma": {
+    "t": "Meta-analysis, PeerJ 2024 (He et al.): ESP block in spinal fusion surgery, 9 RCTs, 663 patients",
+    "u": "https://doi.org/10.7717/peerj.18332"
+   },
+   "sp_cx_esp_ais": {
+    "t": "Meta-analysis, Spine Deform 2025 (Al-Naseem et al.): ESP block in posterior spinal fusion for paediatric idiopathic scoliosis, 5 studies, 352 patients",
+    "u": "https://doi.org/10.1007/s43390-025-01145-5"
+   },
+   "ton_pro": {
+    "t": "PROSPECT: tonsillectomy (Aldamluji et al., Anaesthesia 2021;76:947–961, doi 10.1111/anae.15299)",
+    "u": "https://doi.org/10.1111/anae.15299"
+   },
+   "clp_pro": {
+    "t": "PROSPECT: cleft palate surgery (Suleiman et al., Reg Anesth Pain Med 2024;49:635–641, doi 10.1136/rapm-2023-105024)",
+    "u": "https://doi.org/10.1136/rapm-2023-105024"
    }
   },
   "ASRA5SRC": {

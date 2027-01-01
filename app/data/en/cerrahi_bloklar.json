@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Block recommendations by surgery (PROSPECT and other studies)",
-  "surum": "1.14.1",
+  "surum": "1.15.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.14.1 (1 January 2027): by the developer physician’s decision the dexmedetomidine cardiac/rhythm caution remains only on the VATS card, as worded in PROSPECT VATS Table 2; the Precedex caution and its source were removed from the interscalene adjuvant and popliteal + saphenous items. 1.14.0 (1 January 2027): IV dexmedetomidine (grade B) from PROSPECT Table 2 added to the VATS card with the restriction against use in severe cardiac disease, conduction or rhythm disorders; a bradycardia, sinus arrest, hypotension and advanced heart block caution (Precedex prescribing information 5.2) added to the dexmedetomidine items on the interscalene adjuvant and popliteal + saphenous cards. 1.13.0 (1 January 2027): head and neck region added; thyroidectomy-parathyroidectomy and carotid endarterectomy cards (not in PROSPECT; based on current meta-analyses, Cochrane and randomised trials); intermediate cervical plexus + clavipectoral block added to the clavicle card (Zhuo 2022); Jegarl 2026 added to the thyroid card, ESVS 2023 and Rössel 2019 to the carotid card; superficial cervical plexus block recommended for carotid endarterectomy (low–moderate evidence; Cochrane 2021 GRADE low), intermediate block a separate item. 1.12.0 (1 January 2027): oesophagectomy card added according to PROSPECT 2026 (thoracic epidural recommended; paravertebral, intercostal, ESP, serratus+TAP, lumbar/dual/intermittent epidural and interpleural analgesia not recommended). ICAROS 2026 consensus recommendation added to the spinal/general anaesthesia item for hip fracture (recommendation level unchanged). 1.11.3 (28 December 2026): the author name was removed from two card titles (anterior suprascapular nerve block; ESP block, breast); card content and sources unchanged. 1.11.2 (28 December 2026): 8 block names (10 cards) left untranslated in the English version were translated; Turkish content unchanged. 1.11.1 (27 December 2026): open appendectomy corrected according to PROSPECT 2024 (unilateral TAP recommended; preincisional infiltration if not possible). 1.11.0 (27 December 2026): laparoscopic cholecystectomy reviewed against recent meta-analyses (ESP and TAP recommended, M-TAPA recommended; rectus sheath and QL items merged with the PROSPECT note); PROSPECT 2024 and recent RCTs added to laparoscopic appendectomy (TAP recommended; ESP, QL, M-TAPA optional). 1.10.0 (27 December 2026): OSTAP added to the surgeries where randomized trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy; the open upper abdominal and liver resection item updated with randomized trials). Where it is not in PROSPECT the note reads \"Not in PROSPECT; based on current randomized trials\". Sources under the OSTAP item are OSTAP studies only. 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 December 2026): in the laparoscopic hernia card, the PROSPECT 2019 open-repair recommendation (grade A) was added to TAP; the \"not in PROSPECT\" note stays only on M-TAPA and OSTAP. 1.9.3 (27 December 2026): in laparoscopic inguinal hernia, TAP, M-TAPA and OSTAP moved to recommended based on current randomized trials; M-TAPA updated with randomized trials (Alver 2023, Alver 2026); OSTAP added. 1.9.2 (26 December 2026): laparoscopic inguinal hernia repair (TEP, TAPP) added; as there is no PROSPECT summary, it is based on meta-analyses and randomized trials (TAP, QL, ESP, surgeon-delivered local anaesthetic, M-TAPA, spinal, children). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
+  "not": "1.15.0 (1 January 2027): the ASA 2026 fascial plane block guideline (Joshi et al.) was added to 19 cards as its own item with its recommendation level; new cards: median sternotomy (PROSPECT 2023), haemorrhoidectomy (PROSPECT 2023), vaginal delivery with perineal tear/episiotomy (PROSPECT 2025), complex spine (PROSPECT 2021), tonsillectomy (PROSPECT 2021), cleft palate (PROSPECT 2024); neutral-wording correction of 54 items (docs/DEGISIKLIK-2027-01-01-yorumsuz.md), recommendation levels unchanged. 1.14.1 (1 January 2027): by the developer physician’s decision the dexmedetomidine cardiac/rhythm caution remains only on the VATS card, as worded in PROSPECT VATS Table 2; the Precedex caution and its source were removed from the interscalene adjuvant and popliteal + saphenous items. 1.14.0 (1 January 2027): IV dexmedetomidine (grade B) from PROSPECT Table 2 added to the VATS card with the restriction against use in severe cardiac disease, conduction or rhythm disorders; a bradycardia, sinus arrest, hypotension and advanced heart block caution (Precedex prescribing information 5.2) added to the dexmedetomidine items on the interscalene adjuvant and popliteal + saphenous cards. 1.13.0 (1 January 2027): head and neck region added; thyroidectomy-parathyroidectomy and carotid endarterectomy cards (not in PROSPECT; based on current meta-analyses, Cochrane and randomised trials); intermediate cervical plexus + clavipectoral block added to the clavicle card (Zhuo 2022); Jegarl 2026 added to the thyroid card, ESVS 2023 and Rössel 2019 to the carotid card; superficial cervical plexus block recommended for carotid endarterectomy (low–moderate evidence; Cochrane 2021 GRADE low), intermediate block a separate item. 1.12.0 (1 January 2027): oesophagectomy card added according to PROSPECT 2026 (thoracic epidural recommended; paravertebral, intercostal, ESP, serratus+TAP, lumbar/dual/intermittent epidural and interpleural analgesia not recommended). ICAROS 2026 consensus recommendation added to the spinal/general anaesthesia item for hip fracture (recommendation level unchanged). 1.11.3 (28 December 2026): the author name was removed from two card titles (anterior suprascapular nerve block; ESP block, breast); card content and sources unchanged. 1.11.2 (28 December 2026): 8 block names (10 cards) left untranslated in the English version were translated; Turkish content unchanged. 1.11.1 (27 December 2026): open appendectomy corrected according to PROSPECT 2024 (unilateral TAP recommended; preincisional infiltration if not possible). 1.11.0 (27 December 2026): laparoscopic cholecystectomy reviewed against recent meta-analyses (ESP and TAP recommended, M-TAPA recommended; rectus sheath and QL items merged with the PROSPECT note); PROSPECT 2024 and recent RCTs added to laparoscopic appendectomy (TAP recommended; ESP, QL, M-TAPA optional). 1.10.0 (27 December 2026): OSTAP added to the surgeries where randomized trials studied it (laparoscopic cholecystectomy, laparoscopic hysterectomy, laparoscopic sleeve gastrectomy; the open upper abdominal and liver resection item updated with randomized trials). Where it is not in PROSPECT the note reads \"Not in PROSPECT; based on current randomized trials\". Sources under the OSTAP item are OSTAP studies only. 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertas 2025, Kaçar 2025, Çiftçi 2025). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 December 2026): in the laparoscopic hernia card, the PROSPECT 2019 open-repair recommendation (grade A) was added to TAP; the \"not in PROSPECT\" note stays only on M-TAPA and OSTAP. 1.9.3 (27 December 2026): in laparoscopic inguinal hernia, TAP, M-TAPA and OSTAP moved to recommended based on current randomized trials; M-TAPA updated with randomized trials (Alver 2023, Alver 2026); OSTAP added. 1.9.2 (26 December 2026): laparoscopic inguinal hernia repair (TEP, TAPP) added; as there is no PROSPECT summary, it is based on meta-analyses and randomized trials (TAP, QL, ESP, surgeon-delivered local anaesthetic, M-TAPA, spinal, children). Caesarean fascial plane block note rewritten according to the literature (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 December 2026): EOI block added as a separate option for laparoscopic cholecystectomy (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 December 2026): TFPB in caesarean changed to conditionally recommended per PROSPECT 2026; iliac crest graft, varicocelectomy and hip dysplasia in children added; hernia and laparoscopic hysterectomy records updated."
  },
  "data": {
   "PROC": {
@@ -28,7 +28,7 @@
       "s": "rec",
       "tech": "neuraxial",
       "n": "Thoracic epidural analgesia (local anesthetic + lipophilic opioid)",
-      "w": "First line. Compared with catheter paravertebral block, neither was found superior; the choice is left to the physician and patient.",
+      "w": "First line. PROSPECT (open thoracotomy): compared with catheter paravertebral block, neither was found superior; the choice is left to the physician and patient.",
       "anim": [
        "epidural"
       ],
@@ -47,7 +47,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Erector spinae plane, rhomboid intercostal or intercostal nerve block",
-      "w": "If thoracic epidural and paravertebral block cannot be performed. The three are considered roughly equivalent; choice according to physician and patient preference.",
+      "w": "If thoracic epidural and paravertebral block cannot be performed. PROSPECT (open thoracotomy): the three are considered roughly equivalent; choice according to physician and patient preference.",
       "anim": [
        "esp"
       ]
@@ -63,7 +63,21 @@
       "tech": "plane",
       "n": "Serratus anterior plane block",
       "w": "Evidence was not sufficient for a recommendation."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open cardiothoracic surgery)",
+      "ev": "ASA guideline, meta-analysis (10 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open cardiothoracic surgery, including lobectomy, aortic valve replacement, CABG, mitral valve repair and septal repair. In the meta-analysis, pain at rest at 24 h fell by 1.33 points (5 RCTs) and 24-h opioid use by 60 mg oral morphine equivalents (8 RCTs). The blocks studied were ESP, pectointercostal, serratus anterior and superficial parasternal intercostal plane blocks; the guideline states that the block should be chosen by incision site (parasternal blocks for sternotomy). The guideline notes that the efficacy of ESP is debated and that the technique varies between practitioners. The PROSPECT 2025 recommendation on this card ranks the blocks separately and does not recommend the serratus anterior plane block.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "vats": {
@@ -72,6 +86,7 @@
     "ap": "closed",
     "src": "vats",
     "srcx": [
+     "asa26",
      "gk_vats_rib",
      "gk_vats_sps",
      "sps_tech",
@@ -101,7 +116,7 @@
       "n": "Romboid interkostal blok (RIB)",
       "ev": "Strong · randomized trial (single)",
       "er": 0,
-      "w": "Similar analgesic efficacy to paravertebral block; may be considered as an alternative."
+      "w": "Similar analgesic efficacy to paravertebral block."
      },
      {
       "s": "opt",
@@ -134,7 +149,7 @@
       "n": "Erector spinae plane block",
       "ev": "Grade A (single shot) / B (catheter)",
       "er": 0,
-      "w": "Should be considered as an alternative.",
+      "w": "PROSPECT (VATS): should be considered as an alternative.",
       "anim": [
        "esp"
       ]
@@ -159,7 +174,7 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "Thoracic epidural block",
-      "w": "Less invasive techniques with fewer side effects have been shown not to be inferior."
+      "w": "PROSPECT (VATS): less invasive techniques with fewer side effects have been shown not to be inferior."
      },
      {
       "s": "no",
@@ -172,6 +187,17 @@
       "tech": "infil",
       "n": "Wound infiltration",
       "w": "Limited procedure-specific evidence."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Neuraxial or fascial plane blocks (ASA 2026: minimally invasive cardiothoracic surgery)",
+      "ev": "ASA guideline, meta-analysis (43 RCTs) · Low evidence · Weak recommendation (ASA 2026: conditional)",
+      "w": "ASA 2026 conditionally recommends neuraxial and fascial plane blocks to reduce pain in the first 24 h after VATS lobectomy, minimally invasive valve surgery and oesophageal surgery. Single-injection fascial plane blocks (20 RCTs; ESP, intercostal and serratus anterior) reduced pain, but the reduction was below the threshold of clinical importance (1 point); opioid use fell by 37 mg oral morphine equivalents. Single-injection paravertebral block reduced opioid use by 33 mg. Continuous epidural reduced pain above the threshold; the guideline notes that PROSPECT does not recommend epidural for minimally invasive thoracic surgery and names continuous paravertebral block as an alternative. The evidence is mostly of low certainty.",
+      "src": [
+       "asa26"
+      ],
+      "er": 2
      }
     ]
    },
@@ -188,7 +214,7 @@
       "n": "Thoracic epidural analgesia (intra-operative and postoperative, continuous)",
       "ev": "Strong · PROSPECT 2026 (high level of evidence, strong recommendation)",
       "er": 0,
-      "w": "The only regional analgesia recommendation in PROSPECT, irrespective of surgical approach. Compared with systemic opioids it gave clinically relevant reductions in resting and dynamic pain and in opioid use; in direct comparisons it was superior to paravertebral analgesia. Pruritus is more frequent; haemodynamic monitoring for hypotension is advised in patients at risk. Basic analgesia: paracetamol + NSAID (or COX-2 inhibitor) started pre/intra-operatively and continued postoperatively; systemic opioids as rescue.",
+      "w": "The only regional analgesia recommendation in PROSPECT, irrespective of surgical approach. Compared with systemic opioids it gave clinically relevant reductions in resting and dynamic pain and in opioid use; in direct comparisons it was superior to paravertebral analgesia. According to PROSPECT, pruritus is more frequent; haemodynamic monitoring for hypotension is advised in patients at risk. Basic analgesia: paracetamol + NSAID (or COX-2 inhibitor) started pre/intra-operatively and continued postoperatively; systemic opioids as rescue.",
       "anim": [
        "epidural"
       ]
@@ -197,13 +223,13 @@
       "s": "no",
       "tech": "periph",
       "n": "Paravertebral block (single-shot or catheter; including single-shot paravertebral + TAP)",
-      "w": "Limited procedure-specific evidence for single-shot, no evidence for catheter; pain reduction inconsistent and short-lived. The PROSPECT authors note it may be considered in individual patients when thoracic epidural is not possible or fails (not a general recommendation). Adding dexamethasone to the paravertebral block is also not recommended."
+      "w": "According to PROSPECT, procedure-specific evidence is limited for single-shot and absent for catheter; pain reduction was inconsistent and short-lived. The PROSPECT authors note it may be considered in individual patients when thoracic epidural is not possible or fails. Adding dexamethasone to the paravertebral block is also not recommended."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Intercostal nerve block (single-shot or rescue)",
-      "w": "Limited procedure-specific evidence. According to the PROSPECT authors it may be chosen in individual patients in whom thoracic epidural is contraindicated; no general recommendation."
+      "w": "Limited procedure-specific evidence. According to the PROSPECT authors it may be chosen in individual patients in whom thoracic epidural is contraindicated."
      },
      {
       "s": "no",
@@ -221,14 +247,28 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "Lumbar epidural, dual epidural catheters or intermittent bolus epidural",
-      "w": "No evidence for lumbar or dual catheters; limited procedure-specific evidence for intermittent bolus. Continuous thoracic epidural is preferred."
+      "w": "No evidence for lumbar or dual catheters; limited procedure-specific evidence for intermittent bolus."
      },
      {
       "s": "no",
       "tech": "other",
       "n": "Interpleural analgesia",
       "w": "Evidence insufficient for a recommendation."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Neuraxial or fascial plane blocks (ASA 2026: minimally invasive cardiothoracic surgery)",
+      "ev": "ASA guideline, meta-analysis (43 RCTs) · Low evidence · Weak recommendation (ASA 2026: conditional)",
+      "w": "ASA 2026 conditionally recommends neuraxial and fascial plane blocks to reduce pain in the first 24 h after VATS lobectomy, minimally invasive valve surgery and oesophageal surgery. Single-injection fascial plane blocks (20 RCTs; ESP, intercostal and serratus anterior) reduced pain, but the reduction was below the threshold of clinical importance (1 point); opioid use fell by 37 mg oral morphine equivalents. Single-injection paravertebral block reduced opioid use by 33 mg. Continuous epidural reduced pain above the threshold; the guideline notes that PROSPECT does not recommend epidural for minimally invasive thoracic surgery and names continuous paravertebral block as an alternative. The evidence is mostly of low certainty. The PROSPECT 2026 recommendation on this card (published after ASA 2026) does not recommend paravertebral block, intercostal block, ESP or serratus anterior plus TAP, and recommends thoracic epidural. The ASA recommendation covers minimally invasive oesophageal surgery only.",
+      "src": [
+       "asa26"
+      ],
+      "er": 2
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "shoulder": {
@@ -290,7 +330,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Costoclavicular brachial plexus block (diaphragm-sparing option)",
-      "w": "In arthroscopic rotator cuff repair, hemidiaphragmatic paralysis 5.9% vs 84.4% with interscalene; similar opioid use (66 patients). No difference in analgesia or diaphragmatic effect between 20 mL and 40 mL; visible supraclavicular spread was the only factor associated with pain. May be considered in patients with limited respiratory reserve; evidence is based on a few small studies.",
+      "w": "In arthroscopic rotator cuff repair, hemidiaphragmatic paralysis 5.9% vs 84.4% with interscalene; similar opioid use (66 patients). No difference in analgesia or diaphragmatic effect between 20 mL and 40 mL; visible supraclavicular spread was the only factor associated with pain. Evidence is based on a few small studies.",
       "ev": "Strong · randomized trials (small, single center)",
       "er": 0
      },
@@ -369,7 +409,7 @@
       "n": "Axillary brachial plexus block (US)",
       "ev": "Strong · meta-analysis (28 RCTs)",
       "er": 0,
-      "w": "May be preferred over supraclavicular and infraclavicular blocks in patients with concerns about block-related side effects; onset time similar. Heterogeneity between studies is high; the choice should be individualized to the patient and operator."
+      "w": "Onset time similar. Heterogeneity between studies is high."
      },
      {
       "s": "opt",
@@ -391,7 +431,7 @@
       "s": "opt",
       "tech": "infil",
       "n": "WALANT (wide awake, local anesthesia, no tourniquet) for carpal tunnel release",
-      "w": "Lower intraoperative pain and higher satisfaction than other techniques; operating time generally no different (longer in open surgery), side effects similar and rare. An option for short hand surgery that does not require a plexus block.",
+      "w": "Lower intraoperative pain and higher satisfaction than other techniques; operating time generally no different (longer in open surgery), side effects similar and rare.",
       "ev": "Strong · meta-analysis (8 RCTs)",
       "er": 0
      },
@@ -399,7 +439,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Distal radius fracture: brachial plexus block (versus general anesthesia)",
-      "w": "Compared with general anesthesia, lower pain at 2 hours and less total opioid and nausea-vomiting; no difference in pain after 12 hours. Higher opioid use on the first day after discharge (rebound pain): plan regular analgesia before the block wears off.",
+      "w": "Compared with general anesthesia, lower pain at 2 hours and less total opioid and nausea-vomiting; no difference in pain after 12 hours. Higher opioid use on the first day after discharge (rebound pain).",
       "ev": "Strong · meta-analysis (4 RCTs, 248 patients)",
       "er": 0
      },
@@ -407,7 +447,7 @@
       "s": "opt",
       "tech": "infil",
       "n": "WALANT for distal radius fracture fixation",
-      "w": "Non-inferior to regional and general anesthesia; conversion to general anesthesia 1.2% with WALANT vs 6.5% with regional anesthesia. Blood loss on average 8.6 mL higher (clinical relevance doubtful).",
+      "w": "Non-inferior to regional and general anesthesia; conversion to general anesthesia 1.2% with WALANT vs 6.5% with regional anesthesia. Blood loss on average 8.6 mL higher.",
       "ev": "Moderate · meta-analysis (6 studies, 410 patients)",
       "er": 0
      },
@@ -435,6 +475,7 @@
     "ap": "open",
     "src": "breast26",
     "srcx": [
+     "asa26",
      "br_isb_rct",
      "br_multi_rct",
      "br_c1",
@@ -518,7 +559,7 @@
       "n": "Romboid interkostal blok (RIB)",
       "ev": "Strong · randomized trial (single center)",
       "er": 0,
-      "w": "In modified radical mastectomy, 30 mL 0.25% bupivacaine gave a higher QoR-40 score and lower 24-hour morphine use (Altıparmak et al., Reg Anesth Pain Med 2020;45:277-282, doi:10.1136/rapm-2019-101114). Note: the PROSPECT 2026 update does not recommend RIB because of insufficient evidence; it is shown as an option at the physician's discretion."
+      "w": "In modified radical mastectomy, 30 mL 0.25% bupivacaine gave a higher QoR-40 score and lower 24-hour morphine use (Altıparmak et al., Reg Anesth Pain Med 2020;45:277-282, doi:10.1136/rapm-2019-101114). The PROSPECT 2026 update does not recommend RIB because of insufficient evidence."
      },
      {
       "s": "rec",
@@ -609,6 +650,17 @@
       "tech": "periph",
       "n": "Perineural adjuvants (dexamethasone, dexmedetomidine, ketamine, magnesium, morphine, fentanyl, clonidine, neostigmine, tramadol, ketorolac)",
       "w": "Evidence was not sufficient for a recommendation; safety concerns for some."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks or paravertebral block (ASA 2026: mastectomy)",
+      "ev": "ASA guideline, meta-analysis (20 RCTs fascial plane, 9 RCTs paravertebral) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks or paravertebral block to reduce pain and/or opioid requirements in the first 24 h after mastectomy. With fascial plane blocks (20 RCTs; ESP, interpectoral, pectoserratus and serratus anterior plane), pain at rest at 24 h fell by 1.09 points, dynamic pain by 1.30 points and opioid use by 26 mg oral morphine equivalents; quality of recovery (QoR-40) and patient satisfaction improved (moderate evidence). With paravertebral block (9 RCTs), opioid use fell by 28 mg; the evidence for pain reduction was of low certainty. No difference was found between the two techniques. The trials enrolled patients having radical mastectomy.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -638,7 +690,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Local anesthetic wound infiltration (grade A)",
-      "w": "Should be considered for minor and moderately invasive procedures."
+      "w": "PROSPECT (breast surgery, 2019): should be considered for minor and moderately invasive procedures."
      }
     ]
    },
@@ -648,6 +700,7 @@
     "ap": "closed",
     "src": "chole",
     "srcx": [
+     "asa26",
      "gk_chole",
      "mt_ma",
      "mt_li",
@@ -785,6 +838,17 @@
       "anim": [
        "ql1"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: minimally invasive abdominal surgery)",
+      "ev": "ASA guideline, meta-analysis (62 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after minimally invasive abdominal surgery, including cholecystectomy, appendectomy, bariatric surgery, gastrectomy and liver resection (62 RCTs; ESP, QL, rectus sheath, serratus anterior and TAP). The reduction in pain stayed below the threshold of clinical importance (1 point) in all subgroups; opioid use fell in all subgroups. In the appendectomy, bariatric and cholecystectomy subgroup (23 RCTs), pain at rest at 24 h fell by 0.84 points and opioid use by 25 mg oral morphine equivalents; QoR-40 rose by 7.9 points.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "reg2": "upper"
@@ -795,6 +859,7 @@
     "ap": "open",
     "src": "hernia",
     "srcx": [
+     "asa26",
      "tf_h1",
      "tf_h2",
      "tf_h3",
@@ -833,19 +898,19 @@
       "s": "opt",
       "tech": "infil",
       "n": "Local anesthesia as the sole anesthetic",
-      "w": "If the surgeon is experienced and patient selection is appropriate. In a meta-analysis, shorter operating room time and less urinary retention than neuraxial; similar patient satisfaction. No grade was given for this statement."
+      "w": "PROSPECT (inguinal hernia): if the surgeon is experienced and patient selection is appropriate. In a meta-analysis, shorter operating room time and less urinary retention than neuraxial; similar patient satisfaction. No grade was given for this statement."
      },
      {
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analgesia",
-      "w": "Effective but relatively invasive, with potential for complications."
+      "w": "PROSPECT (inguinal hernia): effective but relatively invasive, with potential for complications."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Paravertebral blok",
-      "w": "Effective but relatively invasive, with potential for complications."
+      "w": "PROSPECT (inguinal hernia): effective but relatively invasive, with potential for complications."
      },
      {
       "s": "no",
@@ -883,6 +948,28 @@
       "anim": [
        "tfpb"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks, open hernia repair in children (ASA 2026)",
+      "ev": "ASA guideline, meta-analysis (2 RCTs) · Weak recommendation (ASA 2026: conditional)",
+      "w": "ASA 2026 conditionally recommends fascial plane blocks to reduce pain in the first 24 h after open hernia repair in patients younger than 18 years. In two RCTs (ESP and QL), pain at 24 h fell; the evidence is of very low certainty. The guideline notes that caudal block is the most widely used regional technique for lower abdominal surgery in this age group.",
+      "src": [
+       "asa26"
+      ],
+      "er": 3,
+      "evidenceQuality": "Very low evidence"
+     },
+     {
+      "s": "na",
+      "tech": "plane",
+      "n": "Fascial plane blocks, open inguinal hernia in adults (ASA 2026)",
+      "ev": "ASA guideline",
+      "w": "ASA 2026 makes no recommendation for open inguinal hernia repair in adults; it states that the efficacy of blocks could not be assessed separately because these operations are commonly performed under local or regional anaesthesia.",
+      "src": [
+       "asa26"
+      ]
      }
     ]
    },
@@ -892,6 +979,7 @@
     "ap": "closed",
     "src": "lh_tap_ma",
     "srcx": [
+     "asa26",
      "lh_pro_open",
      "lh_tap_ctrl",
      "lh_tap_port",
@@ -996,6 +1084,17 @@
       "tech": "plane",
       "n": "Transversalis fascia plane block (TFPB)",
       "w": "No comparative study was found in laparoscopic inguinal hernia repair (PubMed, December 2026); the TFPB evidence is from open repair."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: minimally invasive hernia repair)",
+      "ev": "ASA guideline, meta-analysis (4 RCTs) · Low evidence · Weak recommendation (ASA 2026: conditional)",
+      "w": "ASA 2026 conditionally recommends fascial plane blocks to reduce pain in the first 24 h after minimally invasive hernia repair in adults. In four RCTs, pain at rest at 24 h fell by 1.08 points (low evidence). The guideline's abstract and highlights box word this recommendation as 'open hernia repair'; the recommendation text and the recommendation table say 'minimally invasive hernia repair'.",
+      "src": [
+       "asa26"
+      ],
+      "er": 2
      }
     ]
    },
@@ -1005,6 +1104,7 @@
     "ap": "closed",
     "src": "lhyst",
     "srcx": [
+     "asa26",
      "gk_gyn",
      "tf_x3"
     ],
@@ -1021,7 +1121,7 @@
       "s": "opt",
       "tech": "neuraxial",
       "n": "Epidural analgesia",
-      "w": "Reduces pain (level of evidence 1) but should be considered as a rescue intervention (grade D).",
+      "w": "PROSPECT (laparoscopic hysterectomy): reduces pain (level of evidence 1) but should be considered as a rescue intervention (grade D).",
       "anim": [
        "epidural"
       ]
@@ -1065,7 +1165,7 @@
       "s": "opt",
       "tech": "plane",
       "n": "Quadratus lumborum block (outside PROSPECT)",
-      "w": "In a meta-analysis opioid use and pain at some time points were reduced, but only the 2-hour dynamic pain score exceeded the clinically important difference and PONV did not change. Clinical benefit is limited.",
+      "w": "In a meta-analysis opioid use and pain at some time points were reduced, but only the 2-hour dynamic pain score exceeded the clinically important difference and PONV did not change.",
       "ev": "Moderate · meta-analysis",
       "er": 1
      },
@@ -1073,7 +1173,18 @@
       "s": "na",
       "tech": "plane",
       "n": "Transversalis fascia plane block (TFPB)",
-      "w": "In a single randomized trial in gynaecological laparoscopy (59 patients), recovery quality and pain were similar with TFPB and intravenous lidocaine infusion. With no block-free control group, the effect of the block itself cannot be derived from this trial."
+      "w": "In a single randomized trial in gynaecological laparoscopy (59 patients), recovery quality and pain were similar with TFPB and intravenous lidocaine infusion."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: minimally invasive abdominal surgery)",
+      "ev": "ASA guideline, meta-analysis (62 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after minimally invasive abdominal surgery, including cholecystectomy, appendectomy, bariatric surgery, gastrectomy and liver resection (62 RCTs; ESP, QL, rectus sheath, serratus anterior and TAP). The reduction in pain stayed below the threshold of clinical importance (1 point) in all subgroups; opioid use fell in all subgroups. In the colorectal, hysterectomy and other gynecologic subgroup (20 RCTs), pain at rest at 24 h fell by 0.40 points and opioid use by 18 mg oral morphine equivalents.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -1123,9 +1234,21 @@
       "w": "In a colorectal surgery meta-analysis it reduced pain on movement; there was no significant difference in pain at rest, opioid use or complications.",
       "ev": "Moderate · meta-analysis",
       "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open abdominal, retroperitoneal and pelvic surgery)",
+      "ev": "ASA guideline, meta-analysis (22 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open abdominal, retroperitoneal and pelvic surgery. In the meta-analysis, pain at rest at 24 h fell by 0.68 points (22 RCTs) and 24-h opioid use by 35 mg oral morphine equivalents (11 RCTs); patient satisfaction increased. Most trials were hysterectomy and other gynecologic surgery; liver resection, nephrectomy, gastrectomy, colorectal surgery and radical prostatectomy were also included. The blocks studied were ESP, TAP, QL and intercostal blocks; the guideline does not choose between them.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "colo_open_ma"
     ]
    },
@@ -1161,14 +1284,28 @@
       "n": "Superior hypogastric plexus block (intraoperative)",
       "ev": "Strong · meta-analysis (small: 210 patients)",
       "er": 0,
-      "w": "Reduces pain scores, opioid use and time to mobilization; no major side effects reported. Small sample."
+      "w": "Reduces pain scores, opioid use and time to mobilization; no major side effects reported."
      },
      {
       "s": "na",
       "tech": "plane",
       "n": "TAP block and wound infiltration",
       "w": "Most studies examined these two techniques; direct comparisons are few. The network meta-analysis suggests other techniques may be superior."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open abdominal, retroperitoneal and pelvic surgery)",
+      "ev": "ASA guideline, meta-analysis (22 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open abdominal, retroperitoneal and pelvic surgery. In the meta-analysis, pain at rest at 24 h fell by 0.68 points (22 RCTs) and 24-h opioid use by 35 mg oral morphine equivalents (11 RCTs); patient satisfaction increased. Most trials were hysterectomy and other gynecologic surgery; liver resection, nephrectomy, gastrectomy, colorectal surgery and radical prostatectomy were also included. The blocks studied were ESP, TAP, QL and intercostal blocks; the guideline does not choose between them.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "upper_open": {
@@ -1178,6 +1315,7 @@
     "src": "liv_pro",
     "src2": "liv_tap",
     "srcx": [
+     "asa26",
      "liv_eoi",
      "gk_riup",
      "gk_donor",
@@ -1242,7 +1380,7 @@
       "n": "External oblique intercostal (EOI) block",
       "ev": "Strong · randomized trial (single, living donor)",
       "er": 0,
-      "w": "24-hour morphine use and pain scores similar to subcostal TAP; no block complications. No difference was found in a single trial; equivalence is not proven."
+      "w": "24-hour morphine use and pain scores similar to subcostal TAP; no block complications. No difference was found in a single trial."
      },
      {
       "s": "opt",
@@ -1265,6 +1403,17 @@
       "tech": "other",
       "n": "Paravertebral block, quadratus lumborum block, intrathecal morphine, continuous wound infusion (liver resection)",
       "w": "PROSPECT 2021: limited procedure-specific evidence; not recommended. No evidence was found for IV lidocaine, ketamine, dexamethasone and gabapentinoids."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open abdominal, retroperitoneal and pelvic surgery)",
+      "ev": "ASA guideline, meta-analysis (22 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open abdominal, retroperitoneal and pelvic surgery. In the meta-analysis, pain at rest at 24 h fell by 0.68 points (22 RCTs) and 24-h opioid use by 35 mg oral morphine equivalents (11 RCTs); patient satisfaction increased. Most trials were hysterectomy and other gynecologic surgery; liver resection, nephrectomy, gastrectomy, colorectal surgery and radical prostatectomy were also included. The blocks studied were ESP, TAP, QL and intercostal blocks; the guideline does not choose between them. The guideline notes that other systematic reviews focused on single procedures reported that fascial plane blocks did not reduce pain or opioid use after liver surgery.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -1284,13 +1433,13 @@
       "s": "rec",
       "tech": "infil",
       "n": "Wound infiltration at the end of surgery (grade B)",
-      "w": "Long-acting local anesthetic preferred over short-acting ones (grade D)."
+      "w": "PROSPECT (radical prostatectomy): long-acting local anesthetic preferred over short-acting ones (grade D)."
      },
      {
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analgesia",
-      "w": "Although procedure-specific level 1 evidence shows benefit, the risk/benefit balance is unfavourable (grade D)."
+      "w": "PROSPECT (radical prostatectomy): although procedure-specific level 1 evidence shows benefit, the risk/benefit balance is unfavourable (grade D)."
      },
      {
       "s": "no",
@@ -1322,9 +1471,21 @@
       "tech": "periph",
       "n": "Paravertebral analgesia",
       "w": "Limited procedure-specific evidence (grade D)."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open abdominal, retroperitoneal and pelvic surgery)",
+      "ev": "ASA guideline, meta-analysis (22 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open abdominal, retroperitoneal and pelvic surgery. In the meta-analysis, pain at rest at 24 h fell by 0.68 points (22 RCTs) and 24-h opioid use by 35 mg oral morphine equivalents (11 RCTs); patient satisfaction increased. Most trials were hysterectomy and other gynecologic surgery; liver resection, nephrectomy, gastrectomy, colorectal surgery and radical prostatectomy were also included. The blocks studied were ESP, TAP, QL and intercostal blocks; the guideline does not choose between them.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "prost"
     ]
    },
@@ -1334,6 +1495,7 @@
     "ap": "closed",
     "src": "prost21",
     "srcx": [
+     "asa26",
      "prost",
      "gk_prost"
     ],
@@ -1353,7 +1515,7 @@
       "n": "Rectus sheath block (robot-assisted prostatectomy)",
       "ev": "Strong · randomized trial (single)",
       "er": 0,
-      "w": "Reduced postoperative opioid use and urethral catheter pain. The PROSPECT summary may not have evaluated this method separately; it is not a guideline recommendation."
+      "w": "Reduced postoperative opioid use and urethral catheter pain. The PROSPECT summary has no recommendation for this method."
      },
      {
       "s": "rec",
@@ -1393,6 +1555,17 @@
       "w": "In one randomized trial bilateral QL and ESP gave similarly effective analgesia; in another, bilateral posterior QL did not reduce opioid use.",
       "ev": "Weak · randomized trials (2)",
       "er": 2
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: minimally invasive abdominal surgery)",
+      "ev": "ASA guideline, meta-analysis (62 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after minimally invasive abdominal surgery, including cholecystectomy, appendectomy, bariatric surgery, gastrectomy and liver resection (62 RCTs; ESP, QL, rectus sheath, serratus anterior and TAP). The reduction in pain stayed below the threshold of clinical importance (1 point) in all subgroups; opioid use fell in all subgroups. In the nephrectomy and urologic subgroup (6 RCTs), pain at rest at 24 h fell by 0.82 points and opioid use by 12 mg oral morphine equivalents.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -1435,7 +1608,7 @@
       "s": "rec",
       "tech": "plane",
       "n": "Fascial plane or nerve block: quadratus lumborum, TAP, erector spinae, ilioinguinal/iliohypogastric, transversalis fascia plane",
-      "w": "When long-acting neuraxial opioids are not used, these blocks are recommended as an alternative to wound infiltration or continuous wound infusion (PROSPECT 2026). Comparative evidence is limited: PROSPECT states, on limited evidence, that the blocks appear similarly effective; superiority of one over another has not been shown. In small meta-analyses quadratus lumborum may give slightly lower pain scores than TAP, with similar opioid consumption. If intrathecal morphine has been given, no additional benefit of quadratus lumborum block has been shown. The treating anesthetist chooses based on experience, patient position and potential complications.",
+      "w": "When long-acting neuraxial opioids are not used, these blocks are recommended as an alternative to wound infiltration or continuous wound infusion (PROSPECT 2026). Comparative evidence is limited: PROSPECT states, on limited evidence, that the blocks appear similarly effective; superiority of one over another has not been shown. In small meta-analyses quadratus lumborum may give slightly lower pain scores than TAP, with similar opioid consumption. If intrathecal morphine has been given, no additional benefit of quadratus lumborum block has been shown. According to PROSPECT, the treating anesthetist chooses based on experience, patient position and potential complications.",
       "anim": [
        "tap",
        "esp"
@@ -1445,13 +1618,13 @@
       "s": "rec",
       "tech": "infil",
       "n": "Wound infiltration (single shot) or continuous wound infusion",
-      "w": "Should be considered if neuraxial long-acting opioid is not used."
+      "w": "PROSPECT (caesarean): should be considered if neuraxial long-acting opioid is not used."
      },
      {
       "s": "opt",
       "tech": "neuraxial",
       "n": "Epidural morphine or diamorphine 2–3 mg",
-      "w": "May be used as an alternative if epidural is the primary anesthetic technique.",
+      "w": "PROSPECT (caesarean): may be used as an alternative if epidural is the primary anesthetic technique.",
       "anim": [
        "epidural"
       ],
@@ -1526,7 +1699,7 @@
       "n": "Periarticular local infiltration analgesia (intraoperative)",
       "ev": "AAHKS 2022: moderate recommendation (no difference from single-shot adductor canal; combining the two may reduce pain) · PROSPECT: no grade given",
       "er": 1,
-      "w": "Preferred approach together with adductor canal block."
+      "w": "PROSPECT (total knee arthroplasty): preferred approach together with adductor canal block."
      },
      {
       "s": "opt",
@@ -1559,7 +1732,7 @@
       "s": "opt",
       "tech": "neuraxial",
       "n": "Intrathecal morphine 100 µg",
-      "w": "Only in admitted patients and if surgery is under spinal anesthesia; if adductor block and infiltration are not possible. Not suitable for outpatient TKA. Pruritus, nausea and urinary retention may occur.",
+      "w": "Only in admitted patients and if surgery is under spinal anesthesia; if adductor block and infiltration are not possible. PROSPECT (total knee arthroplasty): not suitable for outpatient TKA. Pruritus, nausea and urinary retention may occur.",
       "anim": [
        "spinal"
       ],
@@ -1572,25 +1745,25 @@
       "ev": "Meta-analysis",
       "evidenceQuality": "Limited (as described in the card summary; not a formal grade)",
       "guidelineNote": "No separate TKA recommendation in the PROSPECT or AAHKS summaries",
-      "w": "In meta-analyses, analgesia equivalent to femoral nerve block (3 meta-analyses) and reduced pain and morphine at 12–24 hours in joint arthroplasty; evidence quality limited. No separate TKA recommendation in the PROSPECT and AAHKS summaries; interpret with caution because femoral block is not recommended owing to functional recovery."
+      "w": "In meta-analyses, analgesia equivalent to femoral nerve block (3 meta-analyses) and reduced pain and morphine at 12–24 hours in joint arthroplasty; evidence quality limited. No separate TKA recommendation in the PROSPECT and AAHKS summaries."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Femoral nerve block",
-      "w": "Negative effect on functional recovery."
+      "w": "PROSPECT (total knee arthroplasty): negative effect on functional recovery."
      },
      {
       "s": "no",
       "tech": "periph",
       "n": "Sciatic nerve block",
-      "w": "Negative effect on functional recovery."
+      "w": "PROSPECT (total knee arthroplasty): negative effect on functional recovery."
      },
      {
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analgesia",
-      "w": "Possible side effects that hinder rapid recovery."
+      "w": "PROSPECT (total knee arthroplasty): possible side effects that hinder rapid recovery."
      },
      {
       "s": "no",
@@ -1750,7 +1923,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Port-site wound infiltration",
-      "w": "Recommended because of simplicity and low cost; benefit was not shown in every study."
+      "w": "PROSPECT (laparoscopic colorectal): recommended because of simplicity and low cost; benefit was not shown in every study."
      },
      {
       "s": "na",
@@ -1769,7 +1942,7 @@
       "s": "no",
       "tech": "neuraxial",
       "n": "Epidural analgesia",
-      "w": "Requires a thorough risk-benefit assessment."
+      "w": "PROSPECT (laparoscopic colorectal): requires a thorough risk-benefit assessment."
      },
      {
       "s": "no",
@@ -1784,7 +1957,21 @@
       "w": "PROSPECT did not find procedure-specific evidence for truncal blocks sufficient for a recommendation. A later meta-analysis showed greater opioid sparing and lower pain (rest and movement) with QL than with TAP, without more adverse effects.",
       "ev": "Moderate · meta-analysis",
       "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: minimally invasive abdominal surgery)",
+      "ev": "ASA guideline, meta-analysis (62 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after minimally invasive abdominal surgery, including cholecystectomy, appendectomy, bariatric surgery, gastrectomy and liver resection (62 RCTs; ESP, QL, rectus sheath, serratus anterior and TAP). The reduction in pain stayed below the threshold of clinical importance (1 point) in all subgroups; opioid use fell in all subgroups. In the colorectal, hysterectomy and other gynecologic subgroup (20 RCTs), pain at rest at 24 h fell by 0.40 points and opioid use by 18 mg oral morphine equivalents. The PROSPECT summary for this card did not recommend truncal blocks because procedure-specific evidence was insufficient.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "hip": {
@@ -1819,7 +2006,7 @@
       "s": "rec",
       "tech": "neuraxial",
       "n": "Spinal anesthesia or general anesthesia",
-      "w": "For analgesia the choice depends on factors other than pain; spinal may provide better pain control in the early postoperative period (PROSPECT). ICAROS consensus recommendation (Anaesthesia 2026): when there are no contraindications and adequate resources are available, neuraxial anaesthesia is preferred to reduce postoperative complications; randomized trials showed reductions in acute kidney injury, pneumonia, DVT and blood loss. Decisions should incorporate patient preference and clinician judgement.",
+      "w": "For analgesia the choice depends on factors other than pain; spinal may provide better pain control in the early postoperative period (PROSPECT). ICAROS consensus recommendation (Anaesthesia 2026): when there are no contraindications and adequate resources are available, neuraxial anaesthesia is preferred to reduce postoperative complications; randomized trials showed reductions in acute kidney injury, pneumonia, DVT and blood loss. According to ICAROS, decisions should incorporate patient preference and clinician judgement.",
       "anim": [
        "spinal"
       ]
@@ -1828,7 +2015,7 @@
       "s": "rec",
       "tech": "periph",
       "n": "Single-shot femoral block (including 3-in-1) or single-shot fascia iliaca block, preoperative",
-      "w": "Suprainguinal fascia iliaca block is preferred over infrainguinal. The choice between femoral and fascia iliaca depends on local experience and institutional preference.",
+      "w": "PROSPECT (hip fracture): suprainguinal fascia iliaca block is preferred over infrainguinal. PROSPECT (hip fracture): the choice between femoral and fascia iliaca depends on local experience and institutional preference.",
       "anim": [
        "fib"
       ]
@@ -1837,7 +2024,7 @@
       "s": "no",
       "tech": "periph",
       "n": "Continuous catheter",
-      "w": "Catheters should not be used except in special situations."
+      "w": "PROSPECT (hip fracture): catheters should not be used except in special situations."
      },
      {
       "s": "opt",
@@ -1845,7 +2032,7 @@
       "n": "Fascia iliaca block: meta-analysis evidence (preoperative, emergency department, prehospital)",
       "ev": "Strong · meta-analyses (most with low evidence quality)",
       "er": 0,
-      "w": "Preoperative FIB showed better analgesia on movement than opioids, reduced pain and opioid use up to 4 hours, shorter time to spinal, reduced delirium in the elderly (in those without cognitive impairment) and reduced pain prehospital. Evidence on mortality and length of stay is insufficient. PENG may be superior to FIB in the first hour."
+      "w": "Preoperative FIB showed better analgesia on movement than opioids, reduced pain and opioid use up to 4 hours, shorter time to spinal, reduced delirium in the elderly (in those without cognitive impairment) and reduced pain prehospital. Evidence on mortality and length of stay is insufficient."
      },
      {
       "s": "no",
@@ -1908,7 +2095,7 @@
       "n": "Popliteal sciatic + saphenous nerve block (primary anesthesia or analgesia)",
       "ev": "Strong · randomized trial (150 patients)",
       "er": 0,
-      "w": "Better combined pain and opioid score than spinal anesthesia (PIOC −26.5% vs +54.3%); 99% of patients (90% with spinal) would choose the same method again. Marked rebound pain was seen as the block wore off: plan regular analgesia before the block ends."
+      "w": "Better combined pain and opioid score than spinal anesthesia (PIOC −26.5% vs +54.3%); 99% of patients (90% with spinal) would choose the same method again. Marked rebound pain was seen as the block wore off."
      },
      {
       "s": "opt",
@@ -2005,7 +2192,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Interscalene block (± superficial cervical plexus)",
-      "w": "Early pain similar to clavipectoral block, but carries a risk of phrenic nerve palsy; a diaphragm-sparing technique should be preferred in patients with limited respiratory reserve.",
+      "w": "Early pain similar to clavipectoral block, but carries a risk of phrenic nerve palsy.",
       "ev": "Moderate · comparator arm in a meta-analysis",
       "er": 0
      },
@@ -2037,7 +2224,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral + sciatic nerve block (single shot)",
-      "w": "All regional techniques are superior to systemic analgesia, with no significant differences between them; femoral + sciatic had the highest probability for 24-hour opioid use and pain area. It is likely to impair postoperative function.",
+      "w": "All regional techniques are superior to systemic analgesia, with no significant differences between them; femoral + sciatic had the highest probability for 24-hour opioid use and pain area.",
       "ev": "Strong · network meta-analyses (57 and 31 RCTs)",
       "er": 0
      },
@@ -2045,7 +2232,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral nerve block (single shot or continuous)",
-      "w": "Pain and 24-hour opioid use reduced versus placebo (−30 mg oral morphine equivalent). Continuous femoral block reduced opioid side effects the most; consider quadriceps weakness and fall risk.",
+      "w": "Pain and 24-hour opioid use reduced versus placebo (−30 mg oral morphine equivalent). Continuous femoral block reduced opioid side effects the most.",
       "ev": "Strong · network meta-analyses",
       "er": 0
      },
@@ -2087,7 +2274,7 @@
       "s": "rec",
       "tech": "infil",
       "n": "Wound infiltration (alternative to ankle block)",
-      "w": "Recommended if ankle block cannot be performed.",
+      "w": "PROSPECT 2026: recommended if ankle block cannot be performed.",
       "ev": "PROSPECT 2026: alternative",
       "er": 1
      },
@@ -2124,7 +2311,7 @@
       "s": "opt",
       "tech": "neuraxial",
       "n": "Regional anesthesia (neuraxial or peripheral block) versus general anesthesia",
-      "w": "Respiratory failure (OR 1.38) and sepsis (OR 1.21) more frequent with general anesthesia; no difference in 30-day mortality, cardiac events or pneumonia. Observational data: confounding cannot be excluded.",
+      "w": "Respiratory failure (OR 1.38) and sepsis (OR 1.21) more frequent with general anesthesia; no difference in 30-day mortality, cardiac events or pneumonia.",
       "ev": "Weak · meta-analysis of retrospective studies (10 studies, 81,736 patients)",
       "er": 2
      },
@@ -2228,7 +2415,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Popliteal sciatic + adductor canal (saphenous) block",
-      "w": "In ankle arthroscopy, Achilles and medial ankle surgery, pain scores non-inferior to femoral + sciatic block; quadriceps strength preserved (dynamometer at 30 minutes 34 vs 1.7). An alternative to femoral block to reduce fall risk.",
+      "w": "In ankle arthroscopy, Achilles and medial ankle surgery, pain scores non-inferior to femoral + sciatic block; quadriceps strength preserved (dynamometer at 30 minutes 34 vs 1.7).",
       "ev": "Strong · randomized trial (60 patients)",
       "er": 0
      },
@@ -2236,7 +2423,7 @@
       "s": "opt",
       "tech": "periph",
       "n": "Femoral nerve + sciatic nerve block",
-      "w": "Effective but with marked quadriceps weakness; adductor canal block provides similar analgesia.",
+      "w": "Marked quadriceps weakness; adductor canal block provides similar analgesia.",
       "ev": "Strong · comparator arm in a randomized trial",
       "er": 0
      }
@@ -2255,7 +2442,7 @@
       "n": "Intraperitoneal local anaesthetic instillation",
       "ev": "Moderate · PROSPECT 2024 recommendation (adults and children)",
       "er": 1,
-      "w": "PROSPECT 2024: in laparoscopic appendicectomy, intraperitoneal local anaesthetic instillation and a three-port approach are recommended in addition to paracetamol and NSAIDs; opioids only as rescue. Avoid high doses together with port-site infiltration because of toxicity."
+      "w": "PROSPECT 2024: in laparoscopic appendicectomy, intraperitoneal local anaesthetic instillation and a three-port approach are recommended in addition to paracetamol and NSAIDs; opioids only as rescue. According to PROSPECT 2024, high doses together with port-site infiltration should be avoided because of toxicity."
      },
      {
       "s": "rec",
@@ -2319,9 +2506,21 @@
       "anim": [
        "tfpb"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: minimally invasive abdominal surgery)",
+      "ev": "ASA guideline, meta-analysis (62 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after minimally invasive abdominal surgery, including cholecystectomy, appendectomy, bariatric surgery, gastrectomy and liver resection (62 RCTs; ESP, QL, rectus sheath, serratus anterior and TAP). The reduction in pain stayed below the threshold of clinical importance (1 point) in all subgroups; opioid use fell in all subgroups. In the appendectomy, bariatric and cholecystectomy subgroup (23 RCTs), pain at rest at 24 h fell by 0.84 points and opioid use by 25 mg oral morphine equivalents; QoR-40 rose by 7.9 points.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "appy",
      "tfpb_appy",
      "tfpb_ma_lower",
@@ -2365,9 +2564,21 @@
       "tech": "plane",
       "n": "Ilioinguinal/iliohypogastric, QL or TFPB",
       "w": "Not enough randomised trials specific to open appendectomy; PROSPECT 2024 makes no recommendation for these blocks."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open abdominal, retroperitoneal and pelvic surgery)",
+      "ev": "ASA guideline, meta-analysis (22 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open abdominal, retroperitoneal and pelvic surgery. In the meta-analysis, pain at rest at 24 h fell by 0.68 points (22 RCTs) and 24-h opioid use by 35 mg oral morphine equivalents (11 RCTs); patient satisfaction increased. Most trials were hysterectomy and other gynecologic surgery; liver resection, nephrectomy, gastrectomy, colorectal surgery and radical prostatectomy were also included. The blocks studied were ESP, TAP, QL and intercostal blocks; the guideline does not choose between them.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ],
     "srcx": [
+     "asa26",
      "appyo"
     ]
    },
@@ -2394,7 +2605,7 @@
       "n": "Wound local anaesthetic infiltration",
       "ev": "Moderate · same meta-analysis",
       "er": 2,
-      "w": "As effective as rectus sheath block and simple."
+      "w": "As effective as rectus sheath block."
      }
     ]
    },
@@ -2419,7 +2630,7 @@
       "n": "Thoracic epidural analgesia",
       "ev": "Moderate · ERAS 2019",
       "er": 2,
-      "w": "Mid-thoracic epidural analgesia is an option; monitor for hypotension and fluid management. Wound catheters are presented as an equivalent alternative.",
+      "w": "ERAS 2019: mid-thoracic epidural analgesia is an option; monitor for hypotension and fluid management. Wound catheters are presented as an equivalent alternative.",
       "anim": [
        "epidural"
       ]
@@ -2429,7 +2640,21 @@
       "tech": "plane",
       "n": "ESP, TAP or QL blocks",
       "w": "Evidence specific to pancreatoduodenectomy was not evaluated."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open abdominal, retroperitoneal and pelvic surgery)",
+      "ev": "ASA guideline, meta-analysis (22 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open abdominal, retroperitoneal and pelvic surgery. In the meta-analysis, pain at rest at 24 h fell by 0.68 points (22 RCTs) and 24-h opioid use by 35 mg oral morphine equivalents (11 RCTs); patient satisfaction increased. Most trials were hysterectomy and other gynecologic surgery; liver resection, nephrectomy, gastrectomy, colorectal surgery and radical prostatectomy were also included. The blocks studied were ESP, TAP, QL and intercostal blocks; the guideline does not choose between them.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "sleeve": {
@@ -2472,7 +2697,21 @@
       "ev": "High · PROSPECT 2025",
       "er": 1,
       "w": "Simple somatic analgesia recommended together with the TAP block."
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: minimally invasive abdominal surgery)",
+      "ev": "ASA guideline, meta-analysis (62 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after minimally invasive abdominal surgery, including cholecystectomy, appendectomy, bariatric surgery, gastrectomy and liver resection (62 RCTs; ESP, QL, rectus sheath, serratus anterior and TAP). The reduction in pain stayed below the threshold of clinical importance (1 point) in all subgroups; opioid use fell in all subgroups. In the appendectomy, bariatric and cholecystectomy subgroup (23 RCTs), pain at rest at 24 h fell by 0.84 points and opioid use by 25 mg oral morphine equivalents; QoR-40 rose by 7.9 points.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
+    ],
+    "srcx": [
+     "asa26"
     ]
    },
    "chole_open": {
@@ -2483,6 +2722,7 @@
     "src": "chole_o1",
     "src2": "chole_o2",
     "srcx": [
+     "asa26",
      "chole_o3"
     ],
     "items": [
@@ -2540,6 +2780,17 @@
       "anim": [
        "esp"
       ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open abdominal, retroperitoneal and pelvic surgery)",
+      "ev": "ASA guideline, meta-analysis (22 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open abdominal, retroperitoneal and pelvic surgery. In the meta-analysis, pain at rest at 24 h fell by 0.68 points (22 RCTs) and 24-h opioid use by 35 mg oral morphine equivalents (11 RCTs); patient satisfaction increased. Most trials were hysterectomy and other gynecologic surgery; liver resection, nephrectomy, gastrectomy, colorectal surgery and radical prostatectomy were also included. The blocks studied were ESP, TAP, QL and intercostal blocks; the guideline does not choose between them.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
      }
     ]
    },
@@ -2561,7 +2812,7 @@
       "s": "opt",
       "tech": "plane",
       "n": "Transversalis fascia plane block (TFPB)",
-      "w": "In patients having an anterior iliac crest graft for wrist fusion, TFPB with 20 mL of 0.5% ropivacaine reduced pain in the recovery unit (median 0 vs 4) and opioid use in the first 8 hours after it (median 2.5 vs 13 mg IV morphine equivalents) compared with placebo. Later differences were not statistically significant. It covers only the graft site; the primary surgical site needs its own block or anaesthetic, and the total local anaesthetic dose must be calculated together.",
+      "w": "In patients having an anterior iliac crest graft for wrist fusion, TFPB with 20 mL of 0.5% ropivacaine reduced pain in the recovery unit (median 0 vs 4) and opioid use in the first 8 hours after it (median 2.5 vs 13 mg IV morphine equivalents) compared with placebo. Later differences were not statistically significant. It covers only the graft site.",
       "ev": "Moderate · single randomized, placebo-controlled trial (50 patients)",
       "er": 1,
       "anim": [
@@ -2768,6 +3019,447 @@
       "w": "In one RCT, less additional intraoperative local anaesthetic was needed (Turhan 2025). However, serious needle-related complications and conversion to general anaesthesia were more frequent (Pandit 2007) and phrenic nerve involvement was more pronounced (Opperer 2022) and ropivacaine plasma levels were higher (Rössel 2019); it should be chosen with care in patients with limited respiratory reserve.",
       "anim": [
        "scp"
+      ]
+     }
+    ]
+   },
+   "sternotomy": {
+    "name": "Cardiac surgery via median sternotomy (CABG, valve surgery; PROSPECT 2023 and ASA 2026)",
+    "reg": "thorax",
+    "ap": "open",
+    "src": "stern",
+    "src2": "asa26",
+    "srcx": [
+     "st_spip_ma",
+     "st_spip_rct",
+     "st_esp_ma",
+     "st_ttp_ma",
+     "st_ttp_cx"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Parasternal intercostal plane blocks (superficial or deep)",
+      "ev": "PROSPECT systematic review; meta-analysis (11 RCTs); RCT (254 patients) · Moderate evidence · PROSPECT recommendation; Strong recommendation (ASA 2026, fascial plane blocks)",
+      "w": "PROSPECT recommends surgeon-delivered parasternal block or wound infiltration; basic analgesics (paracetamol, NSAIDs) were not given in these trials. ASA 2026 names parasternal intercostal plane blocks as the example for sternotomy pain. In the meta-analysis of superficial parasternal block (11 RCTs, 756 patients), 24-h opioid use fell by 7.2 mg IV morphine equivalents (moderate certainty); the 5 trials that reported complications found none. In contrast, in a randomized trial of 254 patients, superficial and deep parasternal blocks did not change quality of recovery (QoR-15) at 24 h, pain or analgesic use compared with standard care; pneumothorax was more frequent in the deep parasternal group.",
+      "src": [
+       "stern",
+       "asa26",
+       "st_spip_ma",
+       "st_spip_rct"
+      ],
+      "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "infil",
+      "n": "Surgeon-delivered parasternal infiltration or sternal wound infiltration/catheter",
+      "ev": "PROSPECT systematic review (RCTs) · PROSPECT recommendation",
+      "w": "PROSPECT recommends intraoperative parasternal block/surgical wound infiltration. In trials of local anaesthetic infusion through a wound catheter, some found less pain and opioid use and others found no difference; no difference was shown between single-shot parasternal infiltration and continuous infusion through a catheter.",
+      "src": [
+       "stern"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks (ASA 2026: open cardiothoracic surgery)",
+      "ev": "ASA guideline, meta-analysis (10 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open cardiothoracic surgery, including lobectomy, aortic valve replacement, CABG, mitral valve repair and septal repair. In the meta-analysis, pain at rest at 24 h fell by 1.33 points (5 RCTs) and 24-h opioid use by 60 mg oral morphine equivalents (8 RCTs). The blocks studied were ESP, pectointercostal, serratus anterior and superficial parasternal intercostal plane blocks; the guideline states that the block should be chosen by incision site (parasternal blocks for sternotomy). The guideline notes that the efficacy of ESP is debated and that the technique varies between practitioners.",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plane block (bilateral, single injection)",
+      "ev": "Meta-analysis (10 studies, 695 patients) · PROSPECT: insufficient evidence, not recommended",
+      "w": "Single-injection bilateral ESP, compared with standard analgesia, reduced pain at 4 h, total opioid use, duration of mechanical ventilation and nausea and vomiting; pain at 12 h and ICU and hospital stay did not change (adults and children; 10 studies, 695 patients). PROSPECT (search up to November 2020) did not recommend ESP because of limited evidence. The trials behind the ASA 2026 fascial plane block recommendation include ESP; the guideline notes that the efficacy of ESP is debated and that the technique varies between practitioners.",
+      "src": [
+       "st_esp_ma",
+       "stern",
+       "asa26"
+      ],
+      "er": 1,
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Transversus thoracic muscle plane (TTP) block (bilateral)",
+      "ev": "Meta-analysis (9 RCTs, 454 patients) · Moderate evidence · PROSPECT: no separate recommendation (single pilot trial)",
+      "w": "Compared with no block or sham, pain at rest and on movement at 12 and 24 h, postoperative opioid use (17 mg morphine equivalents), nausea and vomiting and ICU stay were reduced (9 RCTs, 454 patients; moderate certainty). The PROSPECT search included only one pilot trial and made no separate recommendation. A complication case of puncture of a dilated right ventricle during TTP has been reported.",
+      "src": [
+       "st_ttp_ma",
+       "st_ttp_cx",
+       "stern"
+      ],
+      "er": 1
+     },
+     {
+      "s": "rec",
+      "tech": "plane",
+      "n": "Fascial plane blocks, open cardiac surgery in children (sternotomy or thoracotomy; ASA 2026)",
+      "ev": "ASA guideline, meta-analysis (7 RCTs) · Moderate evidence · Strong recommendation (ASA 2026)",
+      "w": "ASA 2026 recommends fascial plane blocks to reduce pain and/or opioid requirements in the first 24 h after open cardiothoracic surgery in patients younger than 18 years. 24-h opioid use fell by 19.5 mg oral morphine equivalents (7 RCTs; moderate evidence); the evidence for pain reduction was of low certainty (6 RCTs).",
+      "src": [
+       "asa26"
+      ],
+      "er": 1
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Thoracic epidural analgesia",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: the evidence is inconsistent and there are safety concerns in patients receiving high-dose anticoagulation.",
+      "src": [
+       "stern"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal opioid (morphine)",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: although some trials showed lower opioid use, the evidence is inconsistent and there are safety concerns in patients receiving high-dose anticoagulation.",
+      "src": [
+       "stern"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Paravertebral block",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: two trials showed less pain and opioid use, but the pain reduction was not significant in one; compared with thoracic epidural, pain and opioid use did not differ.",
+      "src": [
+       "stern"
+      ],
+      "anim": [
+       "pvb"
+      ]
+     }
+    ]
+   },
+   "hemor": {
+    "name": "Haemorrhoid surgery (haemorrhoidectomy; PROSPECT 2023)",
+    "reg": "perine",
+    "ap": "open",
+    "src": "hem_pro",
+    "srcx": [
+     "hem_pnb_us"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Bilateral pudendal nerve block (ischiorectal block)",
+      "ev": "Meta-analyses (7 RCTs, 560 patients; 14 RCTs, 1214 patients); RCT (66 patients) · PROSPECT recommendation",
+      "w": "PROSPECT 2023 recommends bilateral pudendal nerve block (also in the 2010 and 2017 recommendations). In one meta-analysis (7 RCTs, 560 patients), pain fell by 1.9 points at 12 h and 0.5 points at 24 h compared with control; in another (14 RCTs, 1214 patients), by 3.1 points at 12 h and 2.1 points at 24 h compared with perianal infiltration or control. It gave no additional benefit when added to perianal infiltration. PROSPECT states that the risk of nerve injury and pudendal neuralgia, especially with blind technique, should be weighed against the analgesic benefit. In a randomized trial (66 patients), ultrasound-guided transperineal pudendal block reduced pain, analgesic requirements and dysuria on day 1.",
+      "src": [
+       "hem_pro",
+       "hem_pnb_us"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Acupuncture (adjunct)",
+      "ev": "PROSPECT systematic review · PROSPECT recommendation",
+      "w": "Recommended by PROSPECT 2023 as an analgesic adjunct; the reduction in pain is below 1 point and techniques differ between trials.",
+      "src": [
+       "hem_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Spinal anaesthesia",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: procedure-specific evidence is limited. In one trial, pain was lower only in the first 2 h compared with general anaesthesia with perianal infiltration.",
+      "src": [
+       "hem_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal hydrophilic opioid (morphine)",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: procedure-specific evidence is limited (in one trial, 50 µg intrathecal morphine reduced pain by 1.8 points up to 24 h; 66 patients).",
+      "src": [
+       "hem_pro"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Perianal infiltration (plain local anaesthetic, liposomal bupivacaine or tramadol)",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: the 2010 recommendation was withdrawn. In recent trials, infiltration with bupivacaine, ropivacaine, lidocaine and liposomal bupivacaine did not reduce pain compared with control.",
+      "src": [
+       "hem_pro"
+      ]
+     }
+    ]
+   },
+   "perine_vd": {
+    "name": "Vaginal delivery with perineal tear or episiotomy (PROSPECT 2025)",
+    "reg": "perine",
+    "reg2": "pelvis",
+    "ap": "open",
+    "src": "per_pro",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Epidural morphine (up to 2 mg) in women with labour epidural and severe perineal tear",
+      "ev": "PROSPECT systematic review (69 RCTs, 10 meta-analyses) · PROSPECT recommendation",
+      "w": "PROSPECT recommends epidural morphine (up to 2 mg) with adequate respiratory monitoring in women with labour epidural analgesia who have a severe perineal tear. First-line treatment is paracetamol, NSAIDs and ice or cold packs.",
+      "src": [
+       "per_pro"
+      ],
+      "anim": [
+       "epidural"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Ice or chemical cold packs; TENS or acupuncture as adjuncts",
+      "ev": "PROSPECT systematic review · PROSPECT recommendation",
+      "w": "PROSPECT recommends ice or chemical cold packs as first-line treatment because they are simple to use, and TENS and acupuncture as adjuncts.",
+      "src": [
+       "per_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Pudendal nerve block",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: evidence is insufficient. The PubMed search for this update (2019–2026) found no new randomized trial of pudendal block for postpartum perineal pain.",
+      "src": [
+       "per_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Local anaesthetic infiltration or topical local anaesthetic",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: evidence is insufficient.",
+      "src": [
+       "per_pro"
+      ]
+     }
+    ]
+   },
+   "spine_complex": {
+    "name": "Complex spine surgery (instrumented thoracolumbar fusion, laminectomy at three or more levels, scoliosis; PROSPECT 2021)",
+    "reg": "spine",
+    "ap": "open",
+    "src": "sp_cx_pro",
+    "srcx": [
+     "sp_cx_esp_ma",
+     "sp_cx_esp_ais",
+     "sp_tlip_ma"
+    ],
+    "items": [
+     {
+      "s": "rec",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia (local anaesthetic with or without opioid; catheter placed by the surgeon under direct vision at the end of surgery)",
+      "ev": "PROSPECT systematic review (RCTs) · PROSPECT grade B",
+      "w": "PROSPECT 2021 recommends epidural analgesia with local anaesthetic, with or without opioid, in complex spine surgery (grade B). The catheter is placed by the surgeon under direct vision at the end of surgery. Because of concerns about sensory loss, motor weakness and delayed diagnosis of neurological complications, a low concentration of local anaesthetic is used and its use is individualised. In two trials, epidural ropivacaine reduced pain and opioid requirements compared with IV patient-controlled opioid analgesia.",
+      "src": [
+       "sp_cx_pro"
+      ],
+      "anim": [
+       "epidural"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Erector spinae plane block (bilateral)",
+      "ev": "Meta-analyses (9 RCTs, 663 patients; 5 studies, 352 children) · Moderate evidence · PROSPECT: not recommended (limited evidence)",
+      "w": "In spinal fusion, ESP reduced pain scores between 2 and 48 h and patient-controlled analgesia use; blood loss and length of stay did not change (9 RCTs, 663 patients; moderate certainty). In children having posterior fusion for idiopathic scoliosis, pain in the first 24 h, intraoperative and postoperative opioid use and the need for rescue analgesia fell; motor evoked potentials and complications did not differ (5 studies, 352 patients). PROSPECT 2021 (search up to April 2020) did not recommend ESP because procedure-specific evidence was limited.",
+      "src": [
+       "sp_cx_esp_ma",
+       "sp_cx_esp_ais",
+       "sp_cx_pro"
+      ],
+      "anim": [
+       "esp"
+      ]
+     },
+     {
+      "s": "opt",
+      "tech": "plane",
+      "n": "Thoracolumbar interfascial plane (TLIP) block (bilateral)",
+      "ev": "RCT (PROSPECT search); meta-analysis (9 RCTs, 618 patients; lumbar spine surgery) · PROSPECT: not recommended (limited evidence)",
+      "w": "PROSPECT 2021 did not recommend it because procedure-specific evidence was limited; in the single RCT in its search, bilateral lateral TLIP in lumbar fusion reduced perioperative opioid use and pain at 12, 24 and 36 h. In a meta-analysis of lumbar spine surgery (9 RCTs, 618 patients), pain at rest and on movement up to 24 h, patient-controlled analgesia use and nausea were reduced compared with control.",
+      "src": [
+       "sp_cx_pro",
+       "sp_tlip_ma"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Intrathecal opioid (morphine)",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT 2021: procedure-specific evidence is limited. In one trial, 0.4 mg intrathecal morphine reduced opioid requirements; pain was lower only at 4 and 8 h.",
+      "src": [
+       "sp_cx_pro"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "neuraxial",
+      "n": "Epidural analgesia with opioid alone",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT 2021: procedure-specific evidence is limited.",
+      "src": [
+       "sp_cx_pro"
+      ],
+      "opi": 1
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Continuous wound infusion (local anaesthetic)",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT 2021: the evidence is limited and inconsistent; two trials found no additional analgesia or opioid reduction.",
+      "src": [
+       "sp_cx_pro"
+      ]
+     }
+    ]
+   },
+   "tonsil": {
+    "name": "Tonsillectomy and adenotonsillectomy (PROSPECT 2021)",
+    "reg": "neck",
+    "ap": "open",
+    "src": "ton_pro",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "other",
+      "n": "Acupuncture (intraoperative and postoperative) and postoperative honey (adjuncts)",
+      "ev": "PROSPECT systematic review (226 RCTs) · PROSPECT grade B",
+      "w": "PROSPECT recommends acupuncture and postoperative honey in addition to basic analgesia (paracetamol, NSAIDs, single-dose IV dexamethasone) (grade B). No regional block is recommended on this card.",
+      "src": [
+       "ton_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Peritonsillar local anaesthetic infiltration or topical local anaesthetic",
+      "ev": "PROSPECT systematic review (51 studies) · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: the effect is short-lived and there are concerns about serious side effects. None of the trials used basic analgesia. Arrhythmias, bleeding, intravascular injection and sedation were reported; two of four children given bupivacaine into the lateral pharyngeal space developed severe upper airway obstruction after extubation and the trial was stopped.",
+      "src": [
+       "ton_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Lidocaine spray; tramadol or ketamine infiltration",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: procedure-specific evidence is lacking or limited; with ketamine infiltration there are concerns about side effects from systemic absorption.",
+      "src": [
+       "ton_pro"
+      ]
+     },
+     {
+      "s": "na",
+      "tech": "periph",
+      "n": "Glossopharyngeal nerve block",
+      "ev": "Randomized trials (4; 315 patients)",
+      "w": "PROSPECT made no recommendation. Four trials (315 patients) reported benefit compared with saline or no injection; two trials reported serious complications (intravascular injection and tachycardia, 1/25; hypotension and bradycardia, 2/32).",
+      "src": [
+       "ton_pro"
+      ]
+     }
+    ]
+   },
+   "cleft": {
+    "name": "Cleft palate repair, children (PROSPECT 2024)",
+    "reg": "neck",
+    "ap": "open",
+    "src": "clp_pro",
+    "items": [
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Suprazygomatic maxillary nerve block (bilateral, before incision)",
+      "ev": "PROSPECT systematic review (19 RCTs, 4 systematic reviews) · PROSPECT recommendation",
+      "w": "PROSPECT recommends a bilateral suprazygomatic maxillary nerve block before incision, in addition to basic analgesia (paracetamol and an NSAID or COX-2 inhibitor). The ultrasound-guided block reduced pain in the first 12 h and 24-h meperidine use compared with no block; the landmark-guided block reduced 48-h morphine use compared with placebo, with no difference in pain scores. Transient bleeding and spontaneously resolving haematoma were reported. No trial has compared ultrasound with the landmark technique; the trials used a volume of 0.15 mL/kg or less per side.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Palatal nerve block (if suprazygomatic maxillary block cannot be performed)",
+      "ev": "RCTs (3) · PROSPECT recommendation",
+      "w": "PROSPECT recommends a palatal block before incision when the suprazygomatic block cannot be performed (craniofacial deformity, infection at the insertion site, lack of experience). In three RCTs pain fell compared with control; in one trial pain was similar to the suprazygomatic block but opioid use was higher.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "rec",
+      "tech": "periph",
+      "n": "Dexmedetomidine as adjuvant to suprazygomatic maxillary block (or IV dexmedetomidine)",
+      "ev": "RCTs (3) · PROSPECT recommendation",
+      "w": "PROSPECT recommends adding dexmedetomidine to the local anaesthetic for the suprazygomatic maxillary block or, if not added, perioperative IV dexmedetomidine. In the adjuvant trials (0.5 µg/kg), pain and opioid use fell between 8 and 24 h. In one trial, hypotension and bradycardia were numerically more frequent with dexmedetomidine; the difference was not significant.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Sphenopalatine ganglion block",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: procedure-specific evidence is lacking (in one trial the pain-free period was longer, pain scores did not differ).",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "infil",
+      "n": "Local anaesthetic infiltration at the incision site",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: procedure-specific evidence is limited. It was given routinely with a vasoconstrictor in many trials to reduce bleeding; its contribution to pain relief is unknown.",
+      "src": [
+       "clp_pro"
+      ]
+     },
+     {
+      "s": "no",
+      "tech": "periph",
+      "n": "Clonidine as adjuvant to maxillary block; dexmedetomidine as adjuvant to palatine block",
+      "ev": "PROSPECT systematic review · PROSPECT: not recommended",
+      "w": "Not recommended by PROSPECT: procedure-specific evidence is lacking or limited.",
+      "src": [
+       "clp_pro"
       ]
      }
     ]

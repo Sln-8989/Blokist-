@@ -56,6 +56,12 @@
  },
  "cerrahi": {
   "thor": {"tr": ["torakotomi"], "en": ["thoracotomy"]},
+  "sternotomy": {"tr": ["açık kalp ameliyatı", "koroner bypass", "sternotomi"], "en": ["open heart surgery", "coronary artery bypass grafting", "sternotomy"]},
+  "hemor": {"tr": ["hemoroid ameliyatı", "basur ameliyatı"], "en": ["hemorrhoidectomy", "haemorrhoid operation"]},
+  "spine_complex": {"tr": ["omurga füzyonu", "skolyoz ameliyatı", "enstrümantasyon"], "en": ["spinal fusion", "scoliosis surgery", "spinal instrumentation"]},
+  "tonsil": {"tr": ["bademcik ameliyatı", "adenotonsillektomi"], "en": ["tonsil removal", "adenotonsillectomy"]},
+  "cleft": {"tr": ["damak yarığı ameliyatı", "palatoplasti"], "en": ["palatoplasty", "cleft palate surgery"]},
+  "perine_vd": {"tr": ["normal doğum", "epizyotomi", "perine onarımı"], "en": ["vaginal birth", "episiotomy", "perineal repair"]},
   "vats": {"tr": ["torakoskopik cerrahi"], "en": ["thoracoscopic surgery"]},
   "oeso": {"tr": ["özofagus rezeksiyonu", "özofagus kanseri cerrahisi"], "en": ["esophagectomy", "oesophageal resection"]},
   "shoulder": {"tr": ["omuz ameliyatı", "omuz protezi"], "en": ["shoulder surgery", "shoulder replacement"]},

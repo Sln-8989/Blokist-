@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kanit_panelleri",
   "aciklama": "Block-based evidence panels",
-  "surum": "1.2.0",
-  "tarih": "2026-12-20",
+  "surum": "1.3.0",
+  "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.0.1: M-TAPA dermatome wording corrected according to the scoping review. 1.0.2: SPSIP randomized trials added. 1.1.0 (3 December 2026): rhomboid intercostal block panel added. 1.2.0 (20 December 2026): 3 studies added to the TFPB panel, design of 2 studies corrected."
+  "not": "1.3.0 (1 January 2027): ASA 2026 guideline row added to the cardiothoracic surgery panel. Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.0.1: M-TAPA dermatome wording corrected according to the scoping review. 1.0.2: SPSIP randomized trials added. 1.1.0 (3 December 2026): rhomboid intercostal block panel added. 1.2.0 (20 December 2026): 3 studies added to the TFPB panel, design of 2 studies corrected."
  },
  "data": {
   "DER": {
@@ -1778,6 +1778,12 @@
   ],
   "CRD": [
    [
+    "Cardiothoracic surgery: ASA 2026 guideline",
+    "Guideline: strong recommendation for fascial plane blocks in open cardiothoracic surgery (moderate evidence); conditional recommendation for neuraxial or fascial plane blocks in minimally invasive cardiothoracic surgery (low evidence); strong recommendation in open cardiac surgery in children",
+    "Strong · guideline (GRADE)",
+    "asa26"
+   ],
+   [
     "Cardiac surgery: ESP (sternotomy)",
     "ESP has been studied for pain after cardiac surgery; several meta-analyses exist",
     "Strong · meta-analysis",
@@ -1952,7 +1958,7 @@
     "c_sap2"
    ]
   ],
-  "CRDNOTE": "Cardiac surgery and catheterization laboratory. PubMed search: ESP, TTP (transversus thoracic muscle plane) and parasternal blocks; after cardiac surgery, sternotomy. Retracted publications were excluded. In the catheterization laboratory (TAVI, ablation, ECMO cannulation) only 1 RCT and 1 case report were found for PENG; no PENG series was found for ablation, diagnostic catheterization or ECMO. No separate publication named \"mTTP\" (modified TTP) was found. Not a guideline recommendation.",
+  "CRDNOTE": "Cardiac surgery and catheterization laboratory. PubMed search: ESP, TTP (transversus thoracic muscle plane) and parasternal blocks; after cardiac surgery, sternotomy. Retracted publications were excluded. In the catheterization laboratory (TAVI, ablation, ECMO cannulation) only 1 RCT and 1 case report were found for PENG; no PENG series was found for ablation, diagnostic catheterization or ECMO. No separate publication named \"mTTP\" (modified TTP) was found. Not a guideline recommendation. The ASA 2026 row is a guideline recommendation.",
   "FIBD": [
    [
     "Hip fracture: preoperative, emergency and prehospital",

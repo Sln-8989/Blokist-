@@ -1488,6 +1488,102 @@
   "dosya": "en/surgery/carotid-endarterectomy/index.html"
  },
  {
+  "loc": "/cerrahi/kalp-cerrahisi-medyan-sternotomi-kabg-kapak-cerrahisi/",
+  "alt": {
+   "tr": "/cerrahi/kalp-cerrahisi-medyan-sternotomi-kabg-kapak-cerrahisi/",
+   "en": "/en/surgery/cardiac-surgery-via-median-sternotomy-cabg-valve-surgery/"
+  },
+  "dosya": "cerrahi/kalp-cerrahisi-medyan-sternotomi-kabg-kapak-cerrahisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/cardiac-surgery-via-median-sternotomy-cabg-valve-surgery/",
+  "alt": {
+   "en": "/en/surgery/cardiac-surgery-via-median-sternotomy-cabg-valve-surgery/",
+   "tr": "/cerrahi/kalp-cerrahisi-medyan-sternotomi-kabg-kapak-cerrahisi/"
+  },
+  "dosya": "en/surgery/cardiac-surgery-via-median-sternotomy-cabg-valve-surgery/index.html"
+ },
+ {
+  "loc": "/cerrahi/hemoroid-cerrahisi-hemoroidektomi/",
+  "alt": {
+   "tr": "/cerrahi/hemoroid-cerrahisi-hemoroidektomi/",
+   "en": "/en/surgery/haemorrhoid-surgery-haemorrhoidectomy/"
+  },
+  "dosya": "cerrahi/hemoroid-cerrahisi-hemoroidektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/haemorrhoid-surgery-haemorrhoidectomy/",
+  "alt": {
+   "en": "/en/surgery/haemorrhoid-surgery-haemorrhoidectomy/",
+   "tr": "/cerrahi/hemoroid-cerrahisi-hemoroidektomi/"
+  },
+  "dosya": "en/surgery/haemorrhoid-surgery-haemorrhoidectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/vajinal-dogum-perine-yirtigi-veya-epizyotomi/",
+  "alt": {
+   "tr": "/cerrahi/vajinal-dogum-perine-yirtigi-veya-epizyotomi/",
+   "en": "/en/surgery/vaginal-delivery-with-perineal-tear-or-episiotomy/"
+  },
+  "dosya": "cerrahi/vajinal-dogum-perine-yirtigi-veya-epizyotomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/vaginal-delivery-with-perineal-tear-or-episiotomy/",
+  "alt": {
+   "en": "/en/surgery/vaginal-delivery-with-perineal-tear-or-episiotomy/",
+   "tr": "/cerrahi/vajinal-dogum-perine-yirtigi-veya-epizyotomi/"
+  },
+  "dosya": "en/surgery/vaginal-delivery-with-perineal-tear-or-episiotomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/kompleks-omurga-cerrahisi-enstrumantasyonlu-torakolomber-fuzyon-uc-veya/",
+  "alt": {
+   "tr": "/cerrahi/kompleks-omurga-cerrahisi-enstrumantasyonlu-torakolomber-fuzyon-uc-veya/",
+   "en": "/en/surgery/complex-spine-surgery-instrumented-thoracolumbar-fusion-laminectomy-at-t/"
+  },
+  "dosya": "cerrahi/kompleks-omurga-cerrahisi-enstrumantasyonlu-torakolomber-fuzyon-uc-veya/index.html"
+ },
+ {
+  "loc": "/en/surgery/complex-spine-surgery-instrumented-thoracolumbar-fusion-laminectomy-at-t/",
+  "alt": {
+   "en": "/en/surgery/complex-spine-surgery-instrumented-thoracolumbar-fusion-laminectomy-at-t/",
+   "tr": "/cerrahi/kompleks-omurga-cerrahisi-enstrumantasyonlu-torakolomber-fuzyon-uc-veya/"
+  },
+  "dosya": "en/surgery/complex-spine-surgery-instrumented-thoracolumbar-fusion-laminectomy-at-t/index.html"
+ },
+ {
+  "loc": "/cerrahi/tonsillektomi-ve-adenotonsillektomi/",
+  "alt": {
+   "tr": "/cerrahi/tonsillektomi-ve-adenotonsillektomi/",
+   "en": "/en/surgery/tonsillectomy-and-adenotonsillectomy/"
+  },
+  "dosya": "cerrahi/tonsillektomi-ve-adenotonsillektomi/index.html"
+ },
+ {
+  "loc": "/en/surgery/tonsillectomy-and-adenotonsillectomy/",
+  "alt": {
+   "en": "/en/surgery/tonsillectomy-and-adenotonsillectomy/",
+   "tr": "/cerrahi/tonsillektomi-ve-adenotonsillektomi/"
+  },
+  "dosya": "en/surgery/tonsillectomy-and-adenotonsillectomy/index.html"
+ },
+ {
+  "loc": "/cerrahi/yarik-damak-onarimi-cocuk/",
+  "alt": {
+   "tr": "/cerrahi/yarik-damak-onarimi-cocuk/",
+   "en": "/en/surgery/cleft-palate-repair-children/"
+  },
+  "dosya": "cerrahi/yarik-damak-onarimi-cocuk/index.html"
+ },
+ {
+  "loc": "/en/surgery/cleft-palate-repair-children/",
+  "alt": {
+   "en": "/en/surgery/cleft-palate-repair-children/",
+   "tr": "/cerrahi/yarik-damak-onarimi-cocuk/"
+  },
+  "dosya": "en/surgery/cleft-palate-repair-children/index.html"
+ },
+ {
   "loc": "/blok/",
   "alt": {
    "tr": "/blok/",

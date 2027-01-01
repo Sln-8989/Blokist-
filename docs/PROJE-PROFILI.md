@@ -37,3 +37,6 @@
 
 ## 2026-12-29 güvenlik (CSP)
 - Her sayfada CSP meta etiketi var (tools/guvenlik-ekle.mjs, yayin-tarihleri.mjs çağırır). Satır içi betik değişirse yayından önce yayin-tarihleri.mjs şart; ayrıntı docs/GUVENLIK.md.
+
+## 2027-01-01 kılavuzlar arası farklılık kuralı (Sln)
+- Kılavuzlar farklı öneri verdiğinde (ör. PROSPECT "Önerilmez", ASA 2026 fasyal plan bloklarını grup olarak önerir) iki öneri de maddede yorum eklenmeden, kaynağıyla birlikte sunulur; karar uygulayıcı hekimindir. Öneri düzeyi rozeti kartın ana kaynağına göre kalır.

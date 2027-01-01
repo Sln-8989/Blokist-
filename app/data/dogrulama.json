@@ -2,16 +2,21 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Doğrulama kaydı",
-  "surum": "1.4.0",
+  "surum": "1.5.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.4.0 (1 Ocak 2027): servikal pleksus bloğu, tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları kayda eklendi. 1.3.0 (1 Ocak 2027): özofajektomi kartı ve ICAROS kalça kırığı notu kayda eklendi. 1.2.0 (28 Aralık 2026): 26–28 Aralık güncellemeleri (laparoskopik herni, kolesistektomi, apendektomi, OSTAP, 3B hedef bölge doğrulaması, lisans izinleri) kayda eklendi. 21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
+  "not": "1.5.0 (1 Ocak 2027): ASA 2026, altı yeni PROSPECT cerrahi kartı ve yorumsuzluk düzeltmesi kayda eklendi. 1.4.0 (1 Ocak 2027): servikal pleksus bloğu, tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları kayda eklendi. 1.3.0 (1 Ocak 2027): özofajektomi kartı ve ICAROS kalça kırığı notu kayda eklendi. 1.2.0 (28 Aralık 2026): 26–28 Aralık güncellemeleri (laparoskopik herni, kolesistektomi, apendektomi, OSTAP, 3B hedef bölge doğrulaması, lisans izinleri) kayda eklendi. 21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "ASA 2026, yeni PROSPECT cerrahi kartları ve yorumsuzluk düzeltmesi (1 Ocak 2027)",
+    "ASA 2026 kılavuzu (Joshi ve ark., Anesthesiology 2026;144:19–43, doi 10.1097/ALN.0000000000005790) PubMed'den doğrulandı; öneriler 19 karta ayrı madde olarak eklendi, kartın PROSPECT rozeti değişmedi (kılavuzlar arası farklılık kuralı, docs/PROJE-PROFILI.md). Yeni kartlar PROSPECT tam metinlerinden hazırlandı: sternotomi (Maeßen 2023; ESP ve TTP isteğe bağlı, Sln kararı), hemoroidektomi (Bikfalvi 2023; bilateral pudendal önerilir), perine yırtığı (Luxey 2025; pudendal blok önerilmez), kompleks omurga (Waelkens 2021), tonsillektomi (Aldamluji 2021; önerilen blok yok), yarık damak (Suleiman 2024). Yorumsuzluk düzeltmesi: 54 madde, öneri düzeyleri değişmedi."
+   ],
    [
     "ok",
     "Deksmedetomidin uyarısı yalnız VATS'ta (1 Ocak 2027)",

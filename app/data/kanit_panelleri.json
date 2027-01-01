@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kanit_panelleri",
   "aciklama": "Blok bazlı kanıt panelleri",
-  "surum": "1.2.0",
-  "tarih": "2026-12-20",
+  "surum": "1.3.0",
+  "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.0.1: M-TAPA dermatom ifadesi kapsam derlemesine göre düzeltildi. 1.0.2: SPSIP randomize çalışmaları eklendi. 1.1.0 (3 Aralık 2026): romboid interkostal blok paneli eklendi. 1.2.0 (20 Aralık 2026): TFPB paneline 3 çalışma eklendi, 2 çalışmanın türü düzeltildi."
+  "not": "1.3.0 (1 Ocak 2027): kalp-göğüs cerrahisi paneline ASA 2026 kılavuz satırı eklendi. İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.0.1: M-TAPA dermatom ifadesi kapsam derlemesine göre düzeltildi. 1.0.2: SPSIP randomize çalışmaları eklendi. 1.1.0 (3 Aralık 2026): romboid interkostal blok paneli eklendi. 1.2.0 (20 Aralık 2026): TFPB paneline 3 çalışma eklendi, 2 çalışmanın türü düzeltildi."
  },
  "data": {
   "DER": {
@@ -1778,6 +1778,12 @@
   ],
   "CRD": [
    [
+    "Kalp-göğüs cerrahisi: ASA 2026 kılavuzu",
+    "Kılavuz: açık kardiyotorasik cerrahide fasyal plan blokları güçlü öneri (orta kanıt); minimal invaziv kardiyotorasikte nöroaksiyel veya fasyal plan blokları koşullu öneri (düşük kanıt); çocukta açık kalp cerrahisinde güçlü öneri",
+    "Güçlü · kılavuz (GRADE)",
+    "asa26"
+   ],
+   [
     "Kalp cerrahisi: ESP (sternotomi)",
     "ESP, kalp cerrahisi sonrası ağrı için incelenmiş; birden çok meta-analiz var",
     "Güçlü · meta-analiz",
@@ -1952,7 +1958,7 @@
     "c_sap2"
    ]
   ],
-  "CRDNOTE": "Kalp cerrahisi ve kateter laboratuvarı. PubMed taraması: ESP, TTP (transversus thoracic muscle plane) ve parasternal bloklar; kalp cerrahisi sonrası, sternotomi. Geri çekilmiş (retracted) yayınlar alınmadı. Kateter laboratuvarında (TAVI, ablasyon, ECMO kanülasyonu) PENG için yalnızca 1 RCT ve 1 olgu bildirimi bulundu; ablasyon, diagnostik kateter ve ECMO için PENG serisi bulunamadı. \"mTTP\" (modifiye TTP) olarak adlandırılan ayrı bir yayın bulunamadı. Kılavuz önerisi değildir.",
+  "CRDNOTE": "Kalp cerrahisi ve kateter laboratuvarı. PubMed taraması: ESP, TTP (transversus thoracic muscle plane) ve parasternal bloklar; kalp cerrahisi sonrası, sternotomi. Geri çekilmiş (retracted) yayınlar alınmadı. Kateter laboratuvarında (TAVI, ablasyon, ECMO kanülasyonu) PENG için yalnızca 1 RCT ve 1 olgu bildirimi bulundu; ablasyon, diagnostik kateter ve ECMO için PENG serisi bulunamadı. \"mTTP\" (modifiye TTP) olarak adlandırılan ayrı bir yayın bulunamadı. Kılavuz önerisi değildir. ASA 2026 satırı kılavuz önerisidir.",
   "FIBD": [
    [
     "Kalça kırığı: preoperatif, acil ve hastane öncesi",

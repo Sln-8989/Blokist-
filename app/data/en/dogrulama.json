@@ -2,16 +2,21 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Verification log",
-  "surum": "1.4.0",
+  "surum": "1.5.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.4.0 (1 January 2027): cervical plexus block, thyroidectomy-parathyroidectomy and carotid endarterectomy cards added to the log. 1.3.0 (1 January 2027): oesophagectomy card and ICAROS hip fracture note added to the record. 1.2.0 (28 December 2026): updates of 26–28 December (laparoscopic hernia, cholecystectomy, appendicectomy, OSTAP, 3D target-region check, licence permissions) added to the log. PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
+  "not": "1.5.0 (1 January 2027): ASA 2026, six new PROSPECT surgery cards and the neutral-wording correction added to the log. 1.4.0 (1 January 2027): cervical plexus block, thyroidectomy-parathyroidectomy and carotid endarterectomy cards added to the log. 1.3.0 (1 January 2027): oesophagectomy card and ICAROS hip fracture note added to the record. 1.2.0 (28 December 2026): updates of 26–28 December (laparoscopic hernia, cholecystectomy, appendicectomy, OSTAP, 3D target-region check, licence permissions) added to the log. PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "ASA 2026, new PROSPECT surgery cards and neutral-wording correction (1 January 2027)",
+    "The ASA 2026 guideline (Joshi et al., Anesthesiology 2026;144:19–43, doi 10.1097/ALN.0000000000005790) was verified in PubMed; its recommendations were added to 19 cards as separate items, and the card's PROSPECT badge is unchanged (rule on differences between guidelines, docs/PROJE-PROFILI.md). New cards were prepared from the PROSPECT full texts: sternotomy (Maeßen 2023; ESP and TTP optional, developer physician's decision), haemorrhoidectomy (Bikfalvi 2023; bilateral pudendal recommended), perineal tear (Luxey 2025; pudendal block not recommended), complex spine (Waelkens 2021), tonsillectomy (Aldamluji 2021; no block recommended), cleft palate (Suleiman 2024). Neutral-wording correction: 54 items, recommendation levels unchanged."
+   ],
    [
     "ok",
     "Dexmedetomidine caution on VATS only (1 January 2027)",
