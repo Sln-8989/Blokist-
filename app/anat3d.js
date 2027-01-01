@@ -75,6 +75,8 @@ var SRC = {
   pandit03: { a: 'Pandit JJ ve ark. Br J Anaesth 2003;91:733-5', d: '10.1093/bja/aeg250' },
   tran10scp: { a: 'Tran DQH ve ark. Reg Anesth Pain Med 2010;35:539-43', d: '10.1097/AAP.0b013e3181faa11c' },
   opperer22: { a: 'Opperer M ve ark. Reg Anesth Pain Med 2022;47:205-11', d: '10.1136/rapm-2021-102851' },
+  pandit07: { a: 'Pandit JJ ve ark. Br J Anaesth 2007;99:159-69', d: '10.1093/bja/aem160' },
+  ho18cp: { a: 'Ho B ve ark. J Emerg Med 2018;55:87-95', d: '10.1016/j.jemermed.2018.04.030' },
   gofeld09: { a: 'Gofeld M ve ark. Reg Anesth Pain Med 2009;34:475-9', d: '10.1097/AAP.0b013e3181b494de' },
   bhatia12: { a: 'Bhatia A ve ark. Can J Anaesth 2012;59:1040-7', d: '10.1007/s12630-012-9779-4' },
   siegent12: { a: 'Siegenthaler A ve ark. Reg Anesth Pain Med 2012;37:224-7', d: '10.1097/AAP.0b013e31823d40fe' },
@@ -827,6 +829,16 @@ var BLK = {
       d: { tr: 'En olası etki aynı taraf boynun ön-yan yüzü, kulak kepçesi ve mandibula açısı çevresi ile mastoid ve oksipital bölgenin alt kısmındadır (büyük aurikular, küçük oksipital ve transvers servikal sinirler, C2–C3, koyu). Daha az olası olarak omuz üstü ve klavikulanın altında 2. kostaya kadar olan alan tutulur (supraklaviküler sinirler, C3–C4, açık). Saçlı derinin üst kısmı (büyük oksipital sinir) ve yüz (trigeminal sinir) tutulmaz.', en: 'The most likely effect is on the ipsilateral anterolateral neck, the auricle and the region around the angle of the mandible, and the lower mastoid and occipital region (great auricular, lesser occipital and transverse cervical nerves, C2–C3, dark). Less likely, the top of the shoulder and the area below the clavicle down to the second rib are involved (supraclavicular nerves, C3–C4, light). The upper scalp (greater occipital nerve) and the face (trigeminal nerve) are not involved.' },
       m: { tr: 'Motor etki: süperfisyal servikal pleksus duyusaldır, motor blok beklenmez. Frenik sinir: zorlu inspiryumda aynı taraf diyafram hareketi yüzeyel blokta 4,3, ara blokta 3,9, derin blokta 2,0 cm bulunmuştur (20 mL).', en: 'Motor effect: the superficial cervical plexus is sensory, so no motor block is expected. Phrenic nerve: ipsilateral diaphragmatic movement on forced inspiration was 4.3 cm after a superficial, 3.9 cm after an intermediate and 2.0 cm after a deep block (20 mL).' } },
     s: ['kim18scp', 'seidel15', 'pandit03', 'tran10scp', 'opperer22']
+  }
+  scpb: {
+    t: { tr: 'Yüzeyel servikal pleksus bloğu – prob yerleşimi', en: 'Superficial cervical plexus block – probe placement' },
+    pose: 'supine', at: ['l', 'neck', -1, 0.42, 95], ax: 'cross', nd: 1, side: -1, cam: [-0.75, 0.6, 0.45],
+    lm: [{ at: ['l', 'neck', -1, 0.45, 25], n: { tr: 'Sternokleidomastoid', en: 'Sternocleidomastoid' } }],
+    steps: { tr: ['Hasta sırtüstü, baş hafif karşı tarafa dönük.', 'Orta boyunda sternokleidomastoidin (SKM) arka kenarı belirlenir.', 'Lineer prob SKM arka kenarı üzerine transvers konur; SKM ve altındaki yüzeyel servikal fasya görülür.', 'İğne in-plane lateralden, yüzeyel ilerler; LA SKM arka kenarında deri altına, fasyanın üstüne verilir. Tiroid cerrahisinde iki taraflı yapılır.'], en: ['Patient supine, head turned slightly away.', 'At mid-neck identify the posterior border of the sternocleidomastoid (SCM).', 'Place a linear probe transversely over the posterior border of the SCM; the SCM and the superficial cervical fascia beneath it are seen.', 'Needle in-plane from lateral, advancing superficially; LA is injected subcutaneously at the posterior border of the SCM, above the fascia. In thyroid surgery it is performed bilaterally.'] },
+    eff: { hi: ['C2', 'C3', 'C4'], area: function (p, pt) { if (pt.arm || pt.leg) return 0; if (pt.trunk) return p.x < -0.02 && p.y > 1.36 ? 0.45 : 0; if (p.x > 0.005) return 0; if (p.y > 1.42 && p.y < 1.56) return 1; return p.y >= 1.56 && p.y < 1.64 ? 0.5 : 0; },
+      d: { tr: 'Yüzeyel dalların alanı: aynı taraf boynun ön ve yan yüzü (transvers servikal sinir) koyu; kulak çevresi ve çene açısı (büyük aurikuler ve küçük oksipital sinirler) ile klavikula ve omuz üstü (supraklaviküler sinirler) değişken (açık).', en: 'Territory of the superficial branches: the ipsilateral anterior and lateral neck (transverse cervical nerve) dark; the region around the ear and the angle of the mandible (great auricular and lesser occipital nerves) and the area above the clavicle and shoulder (supraclavicular nerves) variable (light).' },
+      m: { tr: 'Motor etki: beklenmez; dallar duyusaldır. Yüzeyel blok sonrası belirtisiz hemidiyafram parezisi bildirilmiştir (Ho 2018).', en: 'Motor effect: not expected; the branches are sensory. Asymptomatic hemidiaphragmatic paresis has been reported after superficial block (Ho 2018).' } },
+    s: ['kim18scp', 'pandit07', 'ho18cp']
   },
   fam: {
     t: { tr: 'Önkol ortası blokları – prob yerleşimi', en: 'Mid-forearm blocks – probe placement' },
@@ -1474,5 +1486,5 @@ function build(S) {
 
 /* Atlas modülü (atlas3d.js) için ortak yardımcılar */
 /* blok → gövde içi atlas bölgesi */
-var LAYK = { ostap: 'abd', isb: 'plexus', scb: 'plexus', ccb: 'plexus', icb: 'plexus', ssn: 'plexus', ssna: 'plexus', axn: 'plexus', epidural: 'spine', spinal: 'spine', lpb: 'lpb', shp: 'shp', sgb: 'neck', scp: 'cerv', esp: 'abd', pvb: 'abd', itp: 'abd', rib: 'abd', spsip: 'abd', icnb: 'abd', sap: 'abd', pecs1: 'abd', pecs2: 'abd', tlip: 'abd', rifpb: 'abd', cpb: 'abd', tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
+var LAYK = { ostap: 'abd', isb: 'plexus', scb: 'plexus', ccb: 'plexus', icb: 'plexus', ssn: 'plexus', ssna: 'plexus', axn: 'plexus', epidural: 'spine', spinal: 'spine', lpb: 'lpb', shp: 'shp', sgb: 'neck', scp: 'cerv', scpb: 'cerv', esp: 'abd', pvb: 'abd', itp: 'abd', rib: 'abd', spsip: 'abd', icnb: 'abd', sap: 'abd', pecs1: 'abd', pecs2: 'abd', tlip: 'abd', rifpb: 'abd', cpb: 'abd', tap: 'abd', rsb: 'abd', tfpb: 'abd', ql1: 'abd', ql2: 'abd', ql3: 'abd', ii: 'abd', mtapa: 'abd', eoi: 'abd', fnb: 'hip', lfcn: 'hip', peng: 'hip', sci: 'hip', sifib: 'hip', fib: 'leg', ftb: 'leg', pasc: 'leg', acb: 'leg', pop: 'leg', ipack: 'leg', gnb: 'leg', saphen: 'leg', ankle: 'leg', axb: 'arm', uas: 'arm', fam: 'arm' };
 export { THREE, surf, tp, buildBody, V, t, esc, L, CSS, srcHtml, open as openBlock, BLK, limbPt, segDef, segBand, LAYK };

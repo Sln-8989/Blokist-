@@ -878,11 +878,11 @@ var BLOK = {
     /* Servikal pleksus bloğu, ara (intermediate) yaklaşım, sağ, C4 (31 Ara 2026, Sln: "Servikal pleksus bloğu: Nerveblox'un 12 bölgesinden BlokNavi'de olmayan tek bölge bu.").
        Hasta sırtüstü, baş karşı tarafa dönük; lineer prob boynun posterolateralinde, SKM'nin arka kenarının orta noktasında (C4, tiroid kıkırdağının üst kenarı düzeyi), enine.
        İğne lateralden mediale düzlem içi; uç SKM'nin derin yüzü ile prevertebral fasyanın örttüğü orta skalen/levator skapula arasındaki intermüsküler planda (ara blok: derin servikal fasyanın yüzeyel yaprağının derini, prevertebral fasyanın yüzeyi).
-       LA bu planda kraniokaudal yayılır, prevertebral fasyayı geçmez; kasa ve damara girmez (Kim 2018; Seidel 2015; Han 2023). Yüzeyel blokta LA SKM'nin arka kenarında yatırım fasyasının hemen altına ya da deri altına verilir (Pandit 2003). */
+       LA bu planda kraniokaudal yayılır, prevertebral fasyayı geçmez; kasa ve damara girmez (Kim 2018; Seidel 2015; Rössel 2019). Yüzeyel blokta LA SKM'nin arka kenarında yatırım fasyasının hemen altına ya da deri altına verilir (Pandit 2003). */
     pkg: 'boy', ctx: ['isb'], camR: 0.5, name: ['Servikal pleksus bloğu (ara, C4)', 'Cervical plexus block (intermediate, C4)'],
     title: ['Sanal prob · Servikal pleksus bloğu (sağ, C4, ara yaklaşım)', 'Virtual probe · Cervical plexus block (right, C4, intermediate approach)'],
     up: [-0.82, 0, 0.57], upFixed: 1, pn: [0, 1, 0], tgt: [-42,-83, 1418], tip3: [-42.5,-83, 1418], la3: { at: [-42,-82.5, 1418], r: [9, 14, 2] },
-    laShiftMax: 5, tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:sct', anchors: [['scm', [270, 100]], ['ccu', [484, 212]]],
+    laShiftMax: 5, tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:sct', anchors: [['scm', [474, 86]], ['ijv', [584, 160]]],
     /* süperfisyal servikal pleksus dalları BodyParts3D'de yoktur: SKM'nin arka kenarının orta noktasından (punctum nervosum) çıkan şematik yollar (BP3D mm); frenik sinir anterior skalenin önünde, prevertebral fasyanın derininde */
     nerves: [
       ['sct', 1.4, [[-41, -84, 1420], [-44, -85, 1419], [-46, -87, 1418]]],
@@ -895,15 +895,14 @@ var BLOK = {
     names: { c4: ['C4', 'C4'], c5: ['C5', 'C5'], c3: ['C3', 'C3'], scm: ['SKM', 'SCM'], lev: ['LS', 'LS'], ijv: ['İJV', 'IJV'], ccu: ['KA', 'CA'], cca: ['KA', 'CA'], lca: ['LCa', 'LCa'], lcs: ['LCo', 'LCo'], lcv: ['LCo', 'LCo'], asc: ['AS', 'AS'], sa: ['AS', 'AS'], msc: ['OS', 'MS'], sm: ['OS', 'MS'], va: ['VA', 'VA'], omo: ['OH', 'OH'],
       'n:sct': ['Servikal pleksus', 'Cervical plexus'], 'n:gan': ['BAS', 'GAN'], 'n:lon': ['KOS', 'LON'], 'n:tcn': ['TS', 'TCN'], 'n:scn': ['SKS', 'SCN'], 'n:phr': ['Frenik', 'Phrenic'],
       'd:ejv': ['EJV', 'EJV'], 'd:ajv': ['AJV', 'AJV'], 'd:sta': ['STA', 'STA'], 'd:tca': ['TSA', 'TCA'], 'n:cn11': ['XI', 'XI'], 'n:cn7c': ['VII', 'VII'], 'n:cn10': ['X', 'X'], 'n:ansa': ['Ansa', 'Ansa'], 'n:sym': ['Sempatik', 'Sympathetic'] },
-    img: 'usg-scp.jpg', size: [492, 470], box: [0, 0, 492, 470], lab: [["m", 270, 100, "SKM", "SCM"], ["m", 350, 235, "Skalen kaslar", "Scalene muscles"], ["v", 470, 186, "KA", "CA"], ["n", 205, 132, "Ara plan", "Intermediate plane"], ["o", 44, 20, "Lateral", "Lateral"], ["o", 440, 20, "Medial", "Medial"]],
-    needle: [[0, 84], [146, 146]], tip: [150, 148], la: { cx: 200, cy: 148, rx: 66, ry: 8, rot: 4 }, /* karotis lümeni dışlanır; LA SKM'nin derin fasyası ile derin kaslar arasında kalır */ art: [[484, 212, 22]],
-    laIn: [[128, 137], [200, 135], [282, 140], [300, 150], [262, 156], [200, 159], [128, 158]],
+    img: 'usg-icpb2.jpg', size: [774, 513], box: [0, 0, 774, 513], lab: [["m", 474, 86, "SKM", "SCM"], ["v", 584, 168, "İJV", "IJV"], ["v", 679, 190, "KA", "CCA"], ["b", 354, 300, "TÇ", "TP"], ["n", 214, 176, "Hedef", "Target"], ["o", 52, 20, "Lateral", "Lateral"], ["o", 700, 20, "Medial", "Medial"]],
+    needle: [[0, 100], [214, 150]], tip: [214, 152], la: { cx: 208, cy: 158, rx: 70, ry: 12, rot: 8 }, /* karotis ve İJV lümenleri dışlanır */ art: [[679, 190, 58], [584, 152, 30]],
     ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, SKM\'nin arka kenarının derinine.', 'The needle advances lateral to medial in plane, deep to the posterior border of the SCM.']],
       [3000, 5200, ['1. Uç SKM ile derin kaslar arasındaki planda; test dozu.', '1. The tip lies in the plane between the SCM and the deep muscles; test dose.']],
       [5200, 7800, ['2. LA SKM\'nin derin yüzünde ince bir tabaka hâlinde açılır.', '2. LA opens as a thin layer on the deep surface of the SCM.']],
       [7800, 11000, ['3. LA kraniokaudal yayılır; prevertebral fasyayı geçmez, kasa ve damara girmez.', '3. LA spreads craniocaudally; it does not cross the prevertebral fascia or enter muscle or vessels.']]],
-    refs: 'Kim 2018 Korean J Anesthesiol 10.4097/kja.d.18.00143; Seidel 2015 Anaesthesist 10.1007/s00101-015-0018-6; Han 2023 J Pers Med 10.3390/jpm13071080; Pandit 2003 Br J Anaesth 10.1093/bja/aeg250',
-    src: ['Gerçek kare: Han JU ve ark. J Pers Med 2023;13(7):1080, Şekil 1A (CC BY 4.0). Yazılar ve oklar silindi, görüntü yatay çevrildi (lateral solda). İğne ve LA çizimi temsilîdir.', 'Real frame: Han JU et al. J Pers Med 2023;13(7):1080, Figure 1A (CC BY 4.0). Text and arrows were removed and the image was flipped horizontally (lateral on the left). Needle and LA drawings are illustrative.']
+    refs: 'Kim 2018 Korean J Anesthesiol 10.4097/kja.d.18.00143; Seidel 2015 Anaesthesist 10.1007/s00101-015-0018-6; Rössel 2019 BMC Anesthesiol 10.1186/s12871-019-0890-8; Pandit 2003 Br J Anaesth 10.1093/bja/aeg250',
+    src: ['Gerçek kare: Rössel T ve ark. BMC Anesthesiol 2019;19:218, Şekil 2B (CC BY 4.0). Harf etiketleri silindi, görüntü yatay çevrildi (lateral solda); renkli çizgiler ve yeşil iğne işareti yazarlarındır. İğne ve LA çizimi temsilîdir.', 'Real frame: Rössel T et al. BMC Anesthesiol 2019;19:218, Figure 2B (CC BY 4.0). Letter labels removed, image mirrored (lateral on the left); the coloured lines and green needle mark are the authors\'. Needle and LA drawing are illustrative.']
   },
   fam: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
