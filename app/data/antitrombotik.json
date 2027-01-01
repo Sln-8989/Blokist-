@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "antitrombotik",
   "aciklama": "Antitrombotik ilaç aralıkları, böbrek ayarı ve izlem kuralları",
-  "surum": "1.2.1",
-  "tarih": "2026-12-20",
+  "surum": "1.3.0",
+  "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0 (29 Kasım 2026): dabigatran ve KrKl <30 ml/dk için ASRA kısıtlaması ve yüksek doz dabigatranda KrKl 30–49 için 120 saat uyarısı eklendi (birincil metinden). 1.2.0 (6 Aralık 2026): yüksek doz aspirin etiketi ≥200 mg/gün olarak düzeltildi (ESAIC/ESRA R16); düşük doz edoksaban için ASRA satırı \"ayrı süre önerisi yok\" olarak düzeltildi; ASRA dabigatran uyarısı blok kartında da gösteriliyor. Geliştirici hekim onayı."
+  "not": "İçerik 18–19 Kasım 2026 prototipinden aktarıldı. İkinci hekim kontrolü yapılınca kontrol_eden, kontrol_tarihi doldurulup durum \"onaylandı\" yapılmalı. 1.1.0 (29 Kasım 2026): dabigatran ve KrKl <30 ml/dk için ASRA kısıtlaması ve yüksek doz dabigatranda KrKl 30–49 için 120 saat uyarısı eklendi (birincil metinden). 1.2.0 (6 Aralık 2026): yüksek doz aspirin etiketi ≥200 mg/gün olarak düzeltildi (ESAIC/ESRA R16); düşük doz edoksaban için ASRA satırı \"ayrı süre önerisi yok\" olarak düzeltildi; ASRA dabigatran uyarısı blok kartında da gösteriliyor. Geliştirici hekim onayı. 1.3.0 (1 Ocak 2027): blok kartında derin/yüzeysel sınıfı ESAIC/ESRA 2022 Tablo 2 örneklerine göre gösteriliyor (ör. torasik paravertebral derin, ESP yüzeysel); tabloda adı geçmeyen bloklarda eski uyarı kalıyor. ASRA 5. baskı ve Tsui 2019 notları eklendi."
  },
  "data": {
   "NX_COMMON": "Derin pleksus ve derin periferik bloklar nöroaksiyel önerilere göre yönetilir (1C; antiplateletlerde 2C).",
@@ -549,6 +549,32 @@
     "d": "10.1093/ajhp/zxaf044"
    }
   ],
-  "RENAL_NOTE": "Kaynakların hiçbiri nöroaksiyel girişim zamanlamasını doğrudan incelemiyor; anti-Xa kinetiği, kanama ve doz ayarı verisi veriyorlar. ESAIC/ESRA'nın böbrek satırı (KrKl 30 ml/dk altında doz yarıya veya aralık 24/48 saat) bu kaynakların KrKl 30 eşiğiyle uyumlu, ama aralık uzatmayı doğrudan doğrulayan bir çalışma bulunamadı."
+  "RENAL_NOTE": "Kaynakların hiçbiri nöroaksiyel girişim zamanlamasını doğrudan incelemiyor; anti-Xa kinetiği, kanama ve doz ayarı verisi veriyorlar. ESAIC/ESRA'nın böbrek satırı (KrKl 30 ml/dk altında doz yarıya veya aralık 24/48 saat) bu kaynakların KrKl 30 eşiğiyle uyumlu, ama aralık uzatmayı doğrudan doğrulayan bir çalışma bulunamadı.",
+  "DEPTH": {
+   "kaynak": "ESAIC/ESRA 2022, Tablo 2",
+   "unk": "romboid|rhomboid|SPSIP|serratus posterior|TAPA|kar[şs][ıi]la[şs]t[ıi]r|compared|comparison|kostoklav|costoclav|OSTAP|subkostal|subcostal|EOI|eksternal oblik|external oblique|RIFPB|rektointerkostal|rectointercostal|TLIP|klavipektoral|clavipectoral|genik[üu]lar|genicular|iPACK|PASC|parasartoryal|para-sartorial|obtura|suprainguinal|retrolaminar|pektointerkostal|pectointercostal|interplevral|interpleural|adjuvan([ıil:]|ts? for|ts? \\(|t in)|lomber erekt|lomber erect|lumbar erect|proksimal siyatik|proximal sciatic|parasakral|parasacral|transgluteal|intertransvers",
+   "deep": "paravertebral|stellat|derin servikal|deep cervical|infraklav|infraclav|lomber pleksus|lumbar pleksus|lumbar plexus|psoas|lomber sempatik|lumbar sympath|kuadratus lumborum|quadratus lumborum|(^|[^A-Za-z])QL[0-9]?([^A-Za-z]|$)|transversalis fas|fascia transversalis|transversalis fascia|TFPB|sakral pleksus|sacral plexus|PENG|perikaps[üu]ler|pericapsular",
+   "sup": "interskalen|interscalene|supraklav|supraclav|aksiller|axillary|supraskap|suprascap|oksipital|occipital|y[üu]zeye?l servikal|s[üu]perfisyal servikal|superficial cervical|parasternal|serratus anterior|erekt[oö]r spina|erector spina|(^|[^A-Za-z])ESP([^A-Za-z]|$)|interkostal sinir|intercostal nerve|PECS|interpektoral|interpectoral|pektoserratus|pectoserratus|ilioinguinal|iliohipogastrik|iliohypogastric|(^|[^A-Za-z])TAP([^A-Za-z]|$)|rekt[üu]s k[ıi]l[ıi]f|rectus sheath|genitofemoral|pudendal|femoral|add[üu]kt[öo]r kanal|adductor canal|fas[iy]{1,2}a iliaka|fascia iliaca|popliteal|subgluteal|safen|saphenous|sural|ayak bile[ğg]i|ankle|[öo]nkol|forearm|kolda se[çc]ici|selective nerve blocks in the arm",
+   "deep_l": "derin blok (ESAIC/ESRA 2022, Tablo 2): nöroaksiyel aralık",
+   "sup_l": "yüzeysel blok (ESAIC/ESRA 2022, Tablo 2):",
+   "mixed": "Bu maddede hem derin hem yüzeysel bloklar var (ESAIC/ESRA 2022, Tablo 2); seçilen bloğa göre uygulayın.",
+   "none": "Bu blok ESAIC/ESRA 2022 Tablo 2'de adıyla yer almıyor; derin/yüzeysel kararını yer, basılabilirlik, damarlanma ve olası kanamanın sonucuna göre verin (ASRA 5. baskı, IIC).",
+   "not": "ESAIC/ESRA tablosu kesin ve mutlak değildir; teknik ve uygulayıcı deneyimine göre değişebilir.",
+   "ek": [
+    {
+     "re": "paravertebral",
+     "t": "ASRA 5. baskı da paravertebrali derin blok örnekleri arasında sayar; nöroaksiyel kurallar uygulanır (IC)."
+    },
+    {
+     "re": "erekt[oö]r spina|erector spina|(^|[^A-Za-z])ESP([^A-Za-z]|$)",
+     "t": "ASRA 5. baskı ESP'yi adıyla sınıflamaz; derin olmayan bloklarda yer, basılabilirlik ve damarlanmaya göre karar önerir (IIC). Kanada danışma raporu (Tsui ve ark. 2019) ESP'yi düşük kanama riskli sayar."
+    }
+   ],
+   "ornek_l": "Örnekler (ESAIC/ESRA 2022, Tablo 2):",
+   "kaynak_l": "Kaynak:",
+   "ornek_deep": "torasik ve lomber paravertebral, stellat ganglion, derin servikal pleksus, infraklaviküler, lomber pleksus/psoas, kuadratus lumborum, transversalis fasya, sakral pleksus, PENG, proksimal siyatik.",
+   "ornek_sup": "interskalen, supraklaviküler, aksiller, supraskapular, ESP, serratus anterior, parasternal, interkostal, interpektoral/pektoserratus, TAP, rektus kılıf, ilioinguinal/iliohipogastrik, femoral, femoral üçgen, adduktör kanal, fasya iliaka, subgluteal ve popliteal siyatik, ayak bileği sinirleri.",
+   "asra": "ASRA 5. baskı paravertebrali derin blok örnekleri arasında sayar; ESP ve diğer fasyal plan bloklarını adıyla sınıflamaz."
+  }
  }
 }

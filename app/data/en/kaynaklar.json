@@ -867,6 +867,10 @@
    "cea_rossel19": {
     "t": "RCT, BMC Anesthesiol 2019;19:218 (Rössel et al.): deep, intermediate and intermediate + perivascular infiltration blocks for carotid surgery; ropivacaine plasma levels highest with deep block; no conversion, toxicity or vascular puncture",
     "u": "https://doi.org/10.1186/s12871-019-0890-8"
+   },
+   "dex_label": {
+    "t": "FDA prescribing information: Precedex (dexmedetomidine), Warnings 5.2 hypotension, bradycardia and sinus arrest (Hospira, revised 5/2026)",
+    "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=548a88c0-afda-427e-75ac-5af0cfa2224c"
    }
   },
   "ASRA5SRC": {
@@ -2188,6 +2192,10 @@
     "RCT, J Clin Anesth 2026 (Miao et al.): obturator nerve involvement after suprainguinal FICB",
     "https://doi.org/10.1016/j.jclinane.2026.112193"
    ]
+  },
+  "TSUI19": {
+   "t": "Canadian practice advisory: bleeding risks for peripheral nerve and interfascial plane blockade (Tsui et al., Can J Anaesth 2019;66:1356–1384)",
+   "u": "https://doi.org/10.1007/s12630-019-01466-w"
   }
  }
 }

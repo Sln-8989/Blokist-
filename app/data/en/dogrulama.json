@@ -14,6 +14,11 @@
   "VER": [
    [
     "ok",
+    "VATS, dexmedetomidine and antithrombotic block class (1 January 2027)",
+    "The VATS card block grades were compared one by one with PROSPECT (Feray et al., Anaesthesia 2022;77:311–325) Table 2 and found to match; IV dexmedetomidine (grade B), listed in the table but missing from the card, was added with the restriction against use in severe cardiac disease, conduction and/or rhythm disorders. A bradycardia, sinus arrest, hypotension and advanced heart block caution from the Precedex prescribing information (5.2) was added to the dexmedetomidine items on the interscalene adjuvant and popliteal + saphenous cards. The antithrombotic line on block cards now shows the deep or superficial class from the ESAIC/ESRA 2022 Table 2 examples (thoracic paravertebral deep, ESP and serratus superficial); blocks not named in the table keep the warning. The ASRA 5th edition (Kopp et al. 2025) was checked in its primary text: it lists paravertebral as deep, does not classify ESP by name, and recommends 5 days for ticagrelor; the 2019 Canadian practice advisory (Tsui) was added."
+   ],
+   [
+    "ok",
     "Cervical plexus block and neck surgery (1 January 2027)",
     "The cervical plexus block (intermediate, C4; virtual probe, real ultrasound frame from Rössel 2019 CC BY, face-neck-shoulder 3D anatomy) was added as the 52nd block, with a superficial cervical plexus block card; LA does not spread into artery, vein or muscle (SANALPROB.md). In the new Head and neck region, thyroidectomy-parathyroidectomy (Betancourt 2024, Wilson 2023, Mayhew 2018, Jegarl 2026) and carotid endarterectomy (Cochrane 2021, GALA, ESVS 2023, Pandit 2007, Turhan 2025) cards were added; intermediate cervical plexus + clavipectoral block added to the clavicle card (Zhuo 2022). For carotid endarterectomy the superficial block is recommended, low–moderate evidence (developer physician's decision; Cochrane 2021 GRADE low). References were verified in PubMed."
    ],

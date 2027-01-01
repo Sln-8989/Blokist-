@@ -66,6 +66,7 @@ function APP(D){
   var AFTER_NA=D.AFTER_NA;
   var ACG=D.ACG;
   var SUP=D.SUP;
+  var DEPTH=D.DEPTH, TSUI19=D.TSUI19;
   var MONITOR=D.MONITOR;
   var ASRA5SRC=D.ASRA5SRC;
   var EGY=D.EGY;
@@ -396,7 +397,26 @@ function APP(D){
     var uyH=uy?'<div class="flag" role="alert" style="color:var(--no)"><b>ASRA uyarısı:</b> '+esc(uy)+'</div>':'';
     if(!$('crcl').value&&(a.renal||a.a5Uyari))uyH+='<div class="flag">Kreatinin klirensi seçilmedi; süre normal böbrek fonksiyonu içindir.</div>';
     if(it.tech==='neuraxial')return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> nöroaksiyel için '+(a.h[1]===0?'ek bekleme yok':hspan(r))+'. '+(a.id==='fon_hi'?'Önerilmez.':'')+uyH+'</div>';
-    return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> derin blok ise nöroaksiyel aralık ('+(a.h[1]===0?'ek bekleme yok':hspan(r))+'); yüzeysel blok ise: '+esc(SUP[a.cls])+' <span class="flag">Bu bloğun derin/yüzeysel sınıfı kaynak özetinde belirtilmedi; ESAIC/ESRA tablosundan doğrulayın.</span>'+uyH+'</div>';
+    var dc=depthOf(it.n), nxT=(a.h[1]===0?'ek bekleme yok':hspan(r)), ek=depthEk(it.n);
+    if(dc==='deep')return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> '+esc(DEPTH.deep_l)+' ('+nxT+').'+ek+uyH+'</div>';
+    if(dc==='sup')return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> '+esc(DEPTH.sup_l)+' '+esc(SUP[a.cls])+ek+uyH+'</div>';
+    return '<div class="ac"><b>Antitrombotik ('+esc(a.label)+'):</b> derin blok ise nöroaksiyel aralık ('+nxT+'); yüzeysel blok ise: '+esc(SUP[a.cls])+' <span class="flag">'+esc(dc==='mixed'?DEPTH.mixed:DEPTH.none)+'</span>'+ek+uyH+'</div>';
+  }
+  /* Derin/yüzeysel sınıfı: ESAIC/ESRA 2022 Tablo 2 örnekleri (data DEPTH). Tabloda adı geçmeyen blok 'none';
+     hem derin hem yüzeysel blok adı geçen seçenek listesi 'mixed' ('+' ile birleşik uygulamada derin geçerli). */
+  function depthNorm(n){return String(n||'').replace(/İ/g,'i')}
+  function depthOf(n){
+    if(!DEPTH)return 'none';
+    var t=depthNorm(n);
+    if(new RegExp(DEPTH.unk,'i').test(t))return 'none';
+    var d=new RegExp(DEPTH.deep,'i').test(t), s=new RegExp(DEPTH.sup,'i').test(t);
+    if(d&&s)return t.indexOf('+')>=0?'deep':'mixed';
+    return d?'deep':(s?'sup':'none');
+  }
+  function depthEk(n){
+    if(!DEPTH||!DEPTH.ek||depthOf(n)==='none')return '';
+    var t=depthNorm(n), o=DEPTH.ek.filter(function(e){return new RegExp(e.re,'i').test(t)}).map(function(e){return esc(e.t)});
+    return o.length?'<br><span class="src">'+o.join(' ')+' '+esc(DEPTH.not)+'</span>':'';
   }
   function cmLines(it){
     var o='';
@@ -880,7 +900,7 @@ function APP(D){
       (uy?'<div role="alert" style="border:1px solid var(--no);border-left-width:4px;background:var(--no-bg);color:var(--no);border-radius:8px;padding:10px 14px;margin-bottom:14px"><b>ASRA uyarısı</b><br>'+esc(uy)+'</div>':'')+
       '<dl class="kv"><dt>Nöroaksiyel</dt><dd><span class="big">'+(a.h[1]===0?'0 saat':hspan(r))+'</span><br>'+esc(a.txt)+'</dd>'+a5html(a)+derHtml(a)+
       (r.renal?'<dt>Böbrek uyarısı</dt><dd>'+esc(a.renal)+'</dd>':(a.renal?'<dt>Böbrek</dt><dd class="src">Seçili klirenste ek ayar yok. '+esc(a.renal)+'</dd>':''))+
-      '<dt>Derin blok</dt><dd>'+esc(NX_COMMON)+'</dd><dt>Yüzeysel blok</dt><dd>'+esc(SUP[a.cls])+'</dd>'+
+      '<dt>Derin blok</dt><dd>'+esc(NX_COMMON)+(DEPTH?'<br><span class="src">'+esc(DEPTH.ornek_l)+' '+esc(DEPTH.ornek_deep)+'</span>':'')+'</dd><dt>Yüzeysel blok</dt><dd>'+esc(SUP[a.cls])+(DEPTH?'<br><span class="src">'+esc(DEPTH.ornek_l)+' '+esc(DEPTH.ornek_sup)+' '+esc(DEPTH.asra)+' '+esc(DEPTH.not)+' '+esc(DEPTH.kaynak_l||'Kaynak:')+' '+src(ESAIC)+(TSUI19?' · '+src(TSUI19):'')+'</span>':'')+'</dd>'+
       '<dt>Girişim sonrası</dt><dd>'+esc(a.after)+'</dd><dt>Kateter</dt><dd>'+esc(CATH)+'</dd>'+when+'</dl>'+
       renalHtml(a)+'<details style="margin-top:12px"><summary>İzlem ve ek notlar (ESAIC/ESRA)</summary><ul class="notes" style="margin-top:10px">'+MONITOR.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul></details>'+
       '<details style="margin-top:12px"><summary>Olgu serileri ve gözlemsel veriler (ASRA 5. baskı metninde anılanlar)</summary><ul class="notes" style="margin-top:10px">'+CASES.map(function(c){return '<li><span class="chip '+EVCH[c[1]]+'">'+c[1]+'</span> '+esc(c[0])+' <span class="src">('+esc(c[2])+')</span></li>'}).join('')+'</ul><p class="src" style="margin:10px 0 0">'+esc(EV_RULE)+' Kaynak: '+src(ASRA5SRC)+'. Veriler ASRA metninin aktardığı biçimdedir.</p></details>';

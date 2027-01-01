@@ -867,6 +867,10 @@
    "cea_rossel19": {
     "t": "RKÇ, BMC Anesthesiol 2019;19:218 (Rössel ve ark.): karotis cerrahisinde derin, ara ve ara + perivasküler infiltrasyon blokları; ropivakain plazma düzeyi derin blokta en yüksek; dönüşüm, toksisite ve damar ponksiyonu görülmedi",
     "u": "https://doi.org/10.1186/s12871-019-0890-8"
+   },
+   "dex_label": {
+    "t": "FDA ürün bilgisi: Precedex (deksmedetomidin), Uyarılar 5.2 hipotansiyon, bradikardi ve sinüs arresti (Hospira, revizyon 5/2026)",
+    "u": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=548a88c0-afda-427e-75ac-5af0cfa2224c"
    }
   },
   "ASRA5SRC": {
@@ -2188,6 +2192,10 @@
     "RCT, J Clin Anesth 2026 (Miao ve ark.): suprainguinal FICB sonrası obturator sinir tutulumu",
     "https://doi.org/10.1016/j.jclinane.2026.112193"
    ]
+  },
+  "TSUI19": {
+   "t": "Kanada uygulama danışma raporu: periferik sinir ve interfasyal plan bloklarında kanama riski (Tsui ve ark., Can J Anaesth 2019;66:1356–1384)",
+   "u": "https://doi.org/10.1007/s12630-019-01466-w"
   }
  }
 }

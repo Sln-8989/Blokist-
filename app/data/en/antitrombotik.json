@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "antitrombotik",
   "aciklama": "Antithrombotic drug intervals, renal adjustment and monitoring rules",
-  "surum": "1.2.1",
-  "tarih": "2026-12-20",
+  "surum": "1.3.0",
+  "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0 (29 November 2026): ASRA restriction for dabigatran with CrCl <30 ml/min and a 120-hour warning for high-dose dabigatran with CrCl 30–49 added (from the primary text). 1.2.0 (6 December 2026): high-dose aspirin label corrected to ≥200 mg/day (ESAIC/ESRA R16); ASRA row for low-dose edoxaban corrected to \"no separate interval recommendation\"; the ASRA dabigatran warning is also shown on the block card. Developer physician approval."
+  "not": "Content transferred from the 18–19 November 2026 prototype. After the second physician check, kontrol_eden and kontrol_tarihi should be filled in and the status set to \"onaylandı\". 1.1.0 (29 November 2026): ASRA restriction for dabigatran with CrCl <30 ml/min and a 120-hour warning for high-dose dabigatran with CrCl 30–49 added (from the primary text). 1.2.0 (6 December 2026): high-dose aspirin label corrected to ≥200 mg/day (ESAIC/ESRA R16); ASRA row for low-dose edoxaban corrected to \"no separate interval recommendation\"; the ASRA dabigatran warning is also shown on the block card. Developer physician approval. 1.3.0 (1 January 2027): block cards show the deep/superficial class from the ESAIC/ESRA 2022 Table 2 examples (e.g. thoracic paravertebral deep, ESP superficial); blocks not named in the table keep the previous warning. ASRA 5th edition and Tsui 2019 notes added."
  },
  "data": {
   "NX_COMMON": "Deep plexus and deep peripheral blocks are managed according to the neuraxial recommendations (1C; 2C for antiplatelets).",
@@ -549,6 +549,32 @@
     "d": "10.1093/ajhp/zxaf044"
    }
   ],
-  "RENAL_NOTE": "None of the sources directly examines the timing of neuraxial procedures; they provide data on anti-Xa kinetics, bleeding and dose adjustment. The ESAIC/ESRA renal row (with CrCl below 30 ml/min, halve the dose or use a 24/48-hour interval) is consistent with the CrCl 30 threshold of these sources, but no study directly validating the extended interval was found."
+  "RENAL_NOTE": "None of the sources directly examines the timing of neuraxial procedures; they provide data on anti-Xa kinetics, bleeding and dose adjustment. The ESAIC/ESRA renal row (with CrCl below 30 ml/min, halve the dose or use a 24/48-hour interval) is consistent with the CrCl 30 threshold of these sources, but no study directly validating the extended interval was found.",
+  "DEPTH": {
+   "kaynak": "ESAIC/ESRA 2022, Table 2",
+   "unk": "romboid|rhomboid|SPSIP|serratus posterior|TAPA|kar[şs][ıi]la[şs]t[ıi]r|compared|comparison|kostoklav|costoclav|OSTAP|subkostal|subcostal|EOI|eksternal oblik|external oblique|RIFPB|rektointerkostal|rectointercostal|TLIP|klavipektoral|clavipectoral|genik[üu]lar|genicular|iPACK|PASC|parasartoryal|para-sartorial|obtura|suprainguinal|retrolaminar|pektointerkostal|pectointercostal|interplevral|interpleural|adjuvan([ıil:]|ts? for|ts? \\(|t in)|lomber erekt|lomber erect|lumbar erect|proksimal siyatik|proximal sciatic|parasakral|parasacral|transgluteal|intertransvers",
+   "deep": "paravertebral|stellat|derin servikal|deep cervical|infraklav|infraclav|lomber pleksus|lumbar pleksus|lumbar plexus|psoas|lomber sempatik|lumbar sympath|kuadratus lumborum|quadratus lumborum|(^|[^A-Za-z])QL[0-9]?([^A-Za-z]|$)|transversalis fas|fascia transversalis|transversalis fascia|TFPB|sakral pleksus|sacral plexus|PENG|perikaps[üu]ler|pericapsular",
+   "sup": "interskalen|interscalene|supraklav|supraclav|aksiller|axillary|supraskap|suprascap|oksipital|occipital|y[üu]zeye?l servikal|s[üu]perfisyal servikal|superficial cervical|parasternal|serratus anterior|erekt[oö]r spina|erector spina|(^|[^A-Za-z])ESP([^A-Za-z]|$)|interkostal sinir|intercostal nerve|PECS|interpektoral|interpectoral|pektoserratus|pectoserratus|ilioinguinal|iliohipogastrik|iliohypogastric|(^|[^A-Za-z])TAP([^A-Za-z]|$)|rekt[üu]s k[ıi]l[ıi]f|rectus sheath|genitofemoral|pudendal|femoral|add[üu]kt[öo]r kanal|adductor canal|fas[iy]{1,2}a iliaka|fascia iliaca|popliteal|subgluteal|safen|saphenous|sural|ayak bile[ğg]i|ankle|[öo]nkol|forearm|kolda se[çc]ici|selective nerve blocks in the arm",
+   "deep_l": "deep block (ESAIC/ESRA 2022, Table 2): neuraxial interval",
+   "sup_l": "superficial block (ESAIC/ESRA 2022, Table 2):",
+   "mixed": "This item includes both deep and superficial blocks (ESAIC/ESRA 2022, Table 2); apply the rule for the block you choose.",
+   "none": "This block is not named in ESAIC/ESRA 2022 Table 2; decide deep versus superficial by site, compressibility, vascularity and the consequences of bleeding (ASRA 5th edition, IIC).",
+   "not": "The ESAIC/ESRA table is neither definitive nor absolute; categorisation may vary with technique and operator experience.",
+   "ek": [
+    {
+     "re": "paravertebral",
+     "t": "ASRA 5th edition also lists paravertebral among deep block examples; neuraxial rules apply (IC)."
+    },
+    {
+     "re": "erekt[oö]r spina|erector spina|(^|[^A-Za-z])ESP([^A-Za-z]|$)",
+     "t": "ASRA 5th edition does not classify ESP by name; for non-deep blocks it advises deciding by site, compressibility and vascularity (IIC). The Canadian practice advisory (Tsui et al. 2019) rates ESP as low bleeding risk."
+    }
+   ],
+   "ornek_l": "Examples (ESAIC/ESRA 2022, Table 2):",
+   "kaynak_l": "Sources:",
+   "ornek_deep": "thoracic and lumbar paravertebral, stellate ganglion, deep cervical plexus, infraclavicular, lumbar plexus/psoas, quadratus lumborum, transversalis fascia, sacral plexus, PENG, proximal sciatic.",
+   "ornek_sup": "interscalene, supraclavicular, axillary, suprascapular, ESP, serratus anterior, parasternal, intercostal, interpectoral/pectoserratus, TAP, rectus sheath, ilioinguinal/iliohypogastric, femoral, femoral triangle, adductor canal, fascia iliaca, subgluteal and popliteal sciatic, ankle nerves.",
+   "asra": "ASRA 5th edition lists paravertebral among deep block examples; it does not classify ESP or other fascial plane blocks by name."
+  }
  }
 }
