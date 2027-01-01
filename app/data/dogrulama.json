@@ -2,16 +2,21 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Doğrulama kaydı",
-  "surum": "1.2.1",
-  "tarih": "2026-12-28",
+  "surum": "1.3.0",
+  "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.2.0 (28 Aralık 2026): 26–28 Aralık güncellemeleri (laparoskopik herni, kolesistektomi, apendektomi, OSTAP, 3B hedef bölge doğrulaması, lisans izinleri) kayda eklendi. 21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
+  "not": "1.3.0 (1 Ocak 2027): özofajektomi kartı ve ICAROS kalça kırığı notu kayda eklendi. 1.2.0 (28 Aralık 2026): 26–28 Aralık güncellemeleri (laparoskopik herni, kolesistektomi, apendektomi, OSTAP, 3B hedef bölge doğrulaması, lisans izinleri) kayda eklendi. 21 Kasım 2026 PubMed eşleştirmesi ve PROSPECT güncellemeleri eklendi. İkinci kontrol: uygulamayı kullanan hekim kaynaktan doğrular."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Özofajektomi ve kalça kırığı anestezi tekniği (1 Ocak 2027)",
+    "Aylık kılavuz kontrolünde PROSPECT özofajektomi (Mertes ve ark., Eur J Anaesthesiol 2027;44:11–26) bulundu; yeni kart tam metnin öneri tablolarına göre eklendi (torasik epidural önerilir; paravertebral, interkostal, ESP, serratus + TAP, lomber/çift/aralıklı epidural ve interplevral analjezi önerilmez). Kalça kırığında spinal/genel anestezi maddesine ICAROS uzlaşı önerisi (Memtsoudis ve ark., Anaesthesia 2026) eklendi; öneri düzeyi değişmedi. ASRA ve ESAIC sayfalarında son ayda yeni rejyonel anestezi kılavuzu yok."
+   ],
    [
     "ok",
     "Tarafsız sunum ve İngilizce sayfa (28 Aralık 2026)",

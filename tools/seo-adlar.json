@@ -56,6 +56,7 @@
  "cerrahi": {
   "thor": {"tr": ["torakotomi"], "en": ["thoracotomy"]},
   "vats": {"tr": ["torakoskopik cerrahi"], "en": ["thoracoscopic surgery"]},
+  "oeso": {"tr": ["özofagus rezeksiyonu", "özofagus kanseri cerrahisi"], "en": ["esophagectomy", "oesophageal resection"]},
   "shoulder": {"tr": ["omuz ameliyatı", "omuz protezi"], "en": ["shoulder surgery", "shoulder replacement"]},
   "hand_forearm": {"tr": ["el cerrahisi", "el bileği ameliyatı"], "en": ["hand surgery", "wrist surgery"]},
   "breast_major": {"tr": ["mastektomi", "meme kanseri ameliyatı"], "en": ["mastectomy", "breast cancer surgery"]},

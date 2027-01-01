@@ -848,6 +848,22 @@
   "dosya": "en/surgery/video-assisted-thoracoscopic-surgery-vats/index.html"
  },
  {
+  "loc": "/cerrahi/ozofajektomi-acik-ve-minimal-invaziv/",
+  "alt": {
+   "tr": "/cerrahi/ozofajektomi-acik-ve-minimal-invaziv/",
+   "en": "/en/surgery/oesophagectomy-open-and-minimally-invasive/"
+  },
+  "dosya": "cerrahi/ozofajektomi-acik-ve-minimal-invaziv/index.html"
+ },
+ {
+  "loc": "/en/surgery/oesophagectomy-open-and-minimally-invasive/",
+  "alt": {
+   "en": "/en/surgery/oesophagectomy-open-and-minimally-invasive/",
+   "tr": "/cerrahi/ozofajektomi-acik-ve-minimal-invaziv/"
+  },
+  "dosya": "en/surgery/oesophagectomy-open-and-minimally-invasive/index.html"
+ },
+ {
   "loc": "/cerrahi/omuz-artroskopisi-ve-artroplastisi/",
   "alt": {
    "tr": "/cerrahi/omuz-artroskopisi-ve-artroplastisi/",

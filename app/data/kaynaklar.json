@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
-  "surum": "1.9.0",
-  "tarih": "2026-12-27",
+  "surum": "1.10.0",
+  "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
-  "kontrol_tarihi": "2026-12-25",
+  "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi). 1.8.0 (26 Aralık 2026): laparoskopik inguinal herni onarımı için 16 kaynak eklendi (PubMed ile eşleştirildi). 1.8.1 (27 Aralık 2026): laparoskopik herni için M-TAPA ve OSTAP randomize çalışmaları eklendi (PubMed ile eşleştirildi). 1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.9.0 (27 Aralık 2026): laparoskopik kolesistektomi ve apendektomi için PROSPECT apendektomi 2024 ve 14 güncel meta-analiz/RKÇ eklendi (PubMed ile eşleştirildi)."
+  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi). 1.8.0 (26 Aralık 2026): laparoskopik inguinal herni onarımı için 16 kaynak eklendi (PubMed ile eşleştirildi). 1.8.1 (27 Aralık 2026): laparoskopik herni için M-TAPA ve OSTAP randomize çalışmaları eklendi (PubMed ile eşleştirildi). 1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.9.0 (27 Aralık 2026): laparoskopik kolesistektomi ve apendektomi için PROSPECT apendektomi 2024 ve 14 güncel meta-analiz/RKÇ eklendi (PubMed ile eşleştirildi). 1.10.0 (1 Ocak 2027): PROSPECT özofajektomi (Mertes ve ark., Eur J Anaesthesiol 2027) ve ICAROS kalça kırığı nöroaksiyel/genel anestezi uzlaşı önerisi (Memtsoudis ve ark., Anaesthesia 2026) eklendi (PubMed ve tam metin/özetle eşleştirildi)."
  },
  "data": {
   "ESAIC": {
@@ -779,6 +779,14 @@
    "la_ql_tap": {
     "t": "Randomize çalışma, Ann Med Surg 2022 (Sertçakacılar ve ark.): laparoskopik apendektomide lateral kuadratus lumborum (QL) bloğu ve TAP bloğu, 136 hasta",
     "u": "https://doi.org/10.1016/j.amsu.2022.104002"
+   },
+   "oeso_pro": {
+    "t": "PROSPECT, Eur J Anaesthesiol 2027;44(1):11–26 (Mertes ve ark.): özofajektomi; torasik epidural analjezi önerilir (kanıt düzeyi yüksek, öneri güçlü), temel analjezi parasetamol + NSAİİ/COX-2 inhibitörü, sistemik opioid kurtarıcı; paravertebral, ESP, interkostal ve çok noktalı fasyal plan blokları prosedüre özgü kanıt sınırlı olduğu için önerilmez. 32 RKÇ (n=3045), doi 10.1097/EJA.0000000000002452",
+    "u": "https://doi.org/10.1097/EJA.0000000000002452"
+   },
+   "icaros_hip26": {
+    "t": "ICAROS uzlaşı önerisi, Anaesthesia 2026 (Memtsoudis ve ark.): kalça kırığı cerrahisinde nöroaksiyel ve genel anestezi; sistematik derleme ve meta-analiz (133 çalışma) + 71 üyeli Delphi paneli; kontrendikasyon yoksa ve olanaklar yeterliyse postoperatif komplikasyonları azaltmak için nöroaksiyel anestezi tercih edilen tekniktir. doi 10.1111/anae.70465",
+    "u": "https://doi.org/10.1111/anae.70465"
    }
   },
   "ASRA5SRC": {

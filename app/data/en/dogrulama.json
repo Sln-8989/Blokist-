@@ -2,16 +2,21 @@
  "_meta": {
   "dosya": "dogrulama",
   "aciklama": "Verification log",
-  "surum": "1.2.1",
-  "tarih": "2026-12-28",
+  "surum": "1.3.0",
+  "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2026-12-25",
   "durum": "onaylandı",
-  "not": "1.2.0 (28 December 2026): updates of 26–28 December (laparoscopic hernia, cholecystectomy, appendicectomy, OSTAP, 3D target-region check, licence permissions) added to the log. PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
+  "not": "1.3.0 (1 January 2027): oesophagectomy card and ICAROS hip fracture note added to the record. 1.2.0 (28 December 2026): updates of 26–28 December (laparoscopic hernia, cholecystectomy, appendicectomy, OSTAP, 3D target-region check, licence permissions) added to the log. PubMed matching of 21 November 2026 and PROSPECT updates added. Second check: the physician using the app verifies against the source."
  },
  "data": {
   "VER": [
+   [
+    "ok",
+    "Oesophagectomy and anaesthetic technique for hip fracture (1 January 2027)",
+    "The monthly guideline check found PROSPECT oesophagectomy (Mertes et al., Eur J Anaesthesiol 2027;44:11–26); a new card was added according to the recommendation tables of the full text (thoracic epidural recommended; paravertebral, intercostal, ESP, serratus + TAP, lumbar/dual/intermittent epidural and interpleural analgesia not recommended). The ICAROS consensus recommendation (Memtsoudis et al., Anaesthesia 2026) was added to the spinal/general anaesthesia item for hip fracture; the recommendation level is unchanged. No new regional anaesthesia guideline on the ASRA and ESAIC pages in the last month."
+   ],
    [
     "ok",
     "Neutral presentation and English page (28 December 2026)",
