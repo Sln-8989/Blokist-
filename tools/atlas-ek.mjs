@@ -52,7 +52,8 @@ const EXTRA_INFO = {
   'LGX.oe': { n: ['Obturator eksternus', 'Obturator externus'], org: ['Obturator membranın dış yüzü', 'Outer surface of the obturator membrane'], ins: ['Trokanterik fossa', 'Trochanteric fossa'], inn: ['Obturator sinir (L3–L4)', 'Obturator nerve (L3–L4)'], act: ['Kalçaya dış rotasyon', 'Lateral rotation of the hip'] },
   'GEN.fas': { n: ['Derin fasya', 'Deep fascia'], org: ['Deri altı yağın altında bütün kasları saran fasya (uylukta fasya lata, kolda brakiyal fasya)', 'The fascia investing all muscles beneath the subcutaneous fat (fascia lata in the thigh, brachial fascia in the arm)'], blk: ['İğne deriden sonra ilk bu katmanı geçer; fasyayı geçerken hissedilen "pop" çoğu blokta yön göstericidir.', 'After the skin the needle first crosses this layer; the "pop" felt on crossing a fascia guides many blocks.'] }
 };
-function info(ref) { const [r, k] = ref.split('.'); const o = (INFO[r] && INFO[r][k]) || EXTRA_INFO[ref]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
+const NCK = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/atlas-boyun-bilgi.json')));
+function info(ref) { const [r, k] = ref.split('.'); if (r === 'NCK') { const o = NCK[k]; if (!o) return null; const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; } const o = (INFO[r] && INFO[r][k]) || EXTRA_INFO[ref]; if (!o) throw new Error('atlas bilgisi yok: ' + ref); const z = {}; for (const f of ['n', 'org', 'ins', 'inn', 'act', 'blk']) if (o[f]) z[f] = o[f]; return z; }
 
 /* ---------- ağ yardımcıları ---------- */
 function readStl(id) {
@@ -224,6 +225,107 @@ function oldPart(name, id, J) {
   const ii = p.i32 ? new Uint32Array(ab, p.io, p.ic) : new Uint16Array(ab, p.io, p.ic);
   return { v, i: Array.from(ii) };
 }
+/* servikal pleksus (Sln 1 Oca 2027: "Yüz boyun ve omuzlar tüm kas ve sinirler ve arter ve venler dahil"): BP3D 4.0 bütün yapılar, yalnız 3B (kesit ve LA ana paketten) */
+const BOYADD = [
+  ['c1', 'FMA12519', 'bone', 1400, ['Atlas (C1)', 'Atlas (C1)'], 'NCK.c1'],
+  ['c2', 'FMA12520', 'bone', 1600, ['Aksis (C2)', 'Axis (C2)'], 'NCK.c2'],
+  ['man', 'FMA52748', 'bone', 2400, ['Mandibula', 'Mandible'], 'NCK.man'],
+  ['hyo', 'FMA52749', 'bone', 600, ['Hyoid kemik', 'Hyoid bone'], 'NCK.hyo'],
+  ['thc', 'FMA55099', 'bone', 900, ['Tiroid kıkırdak', 'Thyroid cartilage'], 'NCK.thc'],
+  ['frn', 'FMA52734', 'bone', 2200, ['Frontal kemik', 'Frontal bone'], 'NCK.frn'],
+  ['occ', 'FMA52735', 'bone', 2200, ['Oksipital kemik', 'Occipital bone'], 'NCK.occ'],
+  ['sph', 'FMA52736', 'bone', 1800, ['Sfenoid kemik', 'Sphenoid bone'], 'NCK.sph'],
+  ['parr', 'FMA52788', 'bone', 1400, ['Parietal kemik (sağ)', 'Right parietal bone'], 'NCK.parr'],
+  ['parl', 'FMA52789', 'bone', 1400, ['Parietal kemik (sol)', 'Left parietal bone'], 'NCK.parl'],
+  ['temr', 'FMA52738', 'bone', 2000, ['Temporal kemik (sağ; mastoid çıkıntı)', 'Right temporal bone (mastoid process)'], 'NCK.temr'],
+  ['teml', 'FMA52739', 'bone', 1600, ['Temporal kemik (sol)', 'Left temporal bone'], 'NCK.teml'],
+  ['zygr', 'FMA52892', 'bone', 700, ['Zigomatik kemik (sağ)', 'Right zygomatic bone'], 'NCK.zygr'],
+  ['zygl', 'FMA52893', 'bone', 700, ['Zigomatik kemik (sol)', 'Left zygomatic bone'], 'NCK.zygl'],
+  ['maxr', 'FMA53649', 'bone', 1500, ['Maksilla (sağ)', 'Right maxilla'], 'NCK.maxr'],
+  ['maxl', 'FMA53650', 'bone', 1500, ['Maksilla (sol)', 'Left maxilla'], 'NCK.maxl'],
+  ['nasr', 'FMA53647', 'bone', 200, ['Nazal kemik (sağ)', 'Right nasal bone'], 'NCK.nasr'],
+  ['nasl', 'FMA53648', 'bone', 200, ['Nazal kemik (sol)', 'Left nasal bone'], 'NCK.nasl'],
+  ['mnb', 'FMA7486', 'bone', 900, ['Manubrium sterni', 'Manubrium of sternum'], 'NCK.mnb'],
+  ['clav', 'FMA13322', 'bone', 900, ['Klavikula', 'Clavicle'], 'PLX.clav'],
+  ['scap', 'FMA13395', 'bone', 1800, ['Skapula', 'Scapula'], 'NCK.scap'],
+  ['hum', 'FMA23130', 'bone', 1400, ['Humerus', 'Humerus'], 'ARM.hum'],
+  ['frt', 'FMA46759', 'sm', 500, ['Frontal kas (m. frontalis)', 'Frontalis'], 'NCK.frt'],
+  ['ocp', 'FMA46761', 'sm', 400, ['Oksipital kas (m. occipitalis)', 'Occipitalis'], 'NCK.ocp'],
+  ['tpp', 'FMA46763', 'sm', 400, ['Temporoparietal kas', 'Temporoparietalis'], 'NCK.tpp'],
+  ['ooo', 'FMA46782', 'sm', 500, ['Orbikülaris okuli (orbital parça)', 'Orbicularis oculi (orbital part)'], 'NCK.ooo'],
+  ['oop', 'FMA46785', 'sm', 300, ['Orbikülaris okuli (palpebral parça)', 'Orbicularis oculi (palpebral part)'], 'NCK.oop'],
+  ['crg', 'FMA46796', 'sm', 200, ['Korrugator supersili', 'Corrugator supercilii'], 'NCK.crg'],
+  ['prc', 'FMA55610', 'sm', 200, ['Proserus', 'Procerus'], 'NCK.prc'],
+  ['nsl', 'FMA55606', 'sm', 300, ['Nazalis', 'Nasalis'], 'NCK.nsl'],
+  ['lla', 'FMA46803', 'sm', 300, ['Levator labii superioris alaeque nasi', 'Levator labii superioris alaeque nasi'], 'NCK.lla'],
+  ['lls', 'FMA46806', 'sm', 300, ['Levator labii superioris', 'Levator labii superioris'], 'NCK.lls'],
+  ['zma', 'FMA46812', 'sm', 300, ['Zigomatikus majör', 'Zygomaticus major'], 'NCK.zma'],
+  ['zmi', 'FMA46814', 'sm', 250, ['Zigomatikus minör', 'Zygomaticus minor'], 'NCK.zmi'],
+  ['lao', 'FMA46823', 'sm', 250, ['Levator anguli oris', 'Levator anguli oris'], 'NCK.lao'],
+  ['rsr', 'FMA46839', 'sm', 250, ['Risorius', 'Risorius'], 'NCK.rsr'],
+  ['bcc', 'FMA46835', 'sm', 500, ['Bukkinator', 'Buccinator'], 'NCK.bcc'],
+  ['oor', 'FMA46841', 'sm', 700, ['Orbikülaris oris', 'Orbicularis oris'], 'NCK.oor'],
+  ['dao', 'FMA46829', 'sm', 250, ['Depressor anguli oris', 'Depressor anguli oris'], 'NCK.dao'],
+  ['dli', 'FMA46817', 'sm', 250, ['Depressor labii inferioris', 'Depressor labii inferioris'], 'NCK.dli'],
+  ['mnt', 'FMA46826', 'sm', 250, ['Mentalis', 'Mentalis'], 'NCK.mnt'],
+  ['mss', 'FMA49001', 'sm', 700, ['Masseter (yüzeyel parça)', 'Masseter (superficial part)'], 'NCK.mss'],
+  ['msd', 'FMA49004', 'dm', 500, ['Masseter (derin parça)', 'Masseter (deep part)'], 'NCK.msd'],
+  ['tmp', 'FMA49007', 'sm', 900, ['Temporal kas (m. temporalis)', 'Temporalis'], 'NCK.tmp'],
+  ['mpt', 'FMA49012', 'dm', 500, ['Medial pterigoid', 'Medial pterygoid'], 'NCK.mpt'],
+  ['lpi', 'FMA49022', 'dm', 350, ['Lateral pterigoid (alt baş)', 'Lateral pterygoid (inferior head)'], 'NCK.lpi'],
+  ['lps', 'FMA49024', 'dm', 300, ['Lateral pterigoid (üst baş)', 'Lateral pterygoid (superior head)'], 'NCK.lps'],
+  ['pla', 'FMA45739', 'sm', 1200, ['Platisma', 'Platysma'], 'NCK.pla'],
+  ['scm', 'FMA13408', 'sm', 1100, ['Sternokleidomastoid kas', 'Sternocleidomastoid'], 'PLX.scm'],
+  ['dga', 'FMA46304', 'sm', 300, ['Digastrik kas (ön karın)', 'Digastric (anterior belly)'], 'NCK.dga'],
+  ['dgp', 'FMA46306', 'dm', 400, ['Digastrik kas (arka karın)', 'Digastric (posterior belly)'], 'NCK.dgp'],
+  ['sty', 'FMA45826', 'dm', 300, ['Stilohiyoid', 'Stylohyoid'], 'NCK.sty'],
+  ['myl', 'FMA46321', 'sm', 500, ['Milohiyoid', 'Mylohyoid'], 'NCK.myl'],
+  ['gnh', 'FMA46326', 'dm', 300, ['Geniohiyoid', 'Geniohyoid'], 'NCK.gnh'],
+  ['sth', 'FMA13346', 'sm', 400, ['Sternohiyoid', 'Sternohyoid'], 'NCK.sth'],
+  ['omo', 'FMA13348', 'sm', 450, ['Omohiyoid', 'Omohyoid'], 'PLX.omo'],
+  ['stt', 'FMA13350', 'dm', 400, ['Sternotiroid', 'Sternothyroid'], 'NCK.stt'],
+  ['thh', 'FMA13352', 'dm', 250, ['Tirohiyoid', 'Thyrohyoid'], 'NCK.thh'],
+  ['asc', 'FMA13392', 'dm', 700, ['Anterior skalen kas', 'Anterior scalene'], 'PLX.asm'],
+  ['msc', 'FMA13390', 'dm', 800, ['Orta skalen kas', 'Middle scalene'], 'PLX.msm'],
+  ['psc', 'FMA13388', 'dm', 700, ['Posterior skalen kas', 'Posterior scalene'], 'NCK.psc'],
+  ['lcs', 'FMA46283', 'dm', 350, ['Longus colli (üst oblik parça)', 'Longus colli (superior oblique part)'], 'NCK.lcs'],
+  ['lcv', 'FMA46285', 'dm', 450, ['Longus colli (dikey ara parça)', 'Longus colli (vertical intermediate part)'], 'NCK.lcv'],
+  ['lci', 'FMA46287', 'dm', 350, ['Longus colli (alt oblik parça)', 'Longus colli (inferior oblique part)'], 'NCK.lci'],
+  ['lca', 'FMA46309', 'dm', 600, ['Longus kapitis', 'Longus capitis'], 'NCK.lca'],
+  ['rca', 'FMA46313', 'dm', 200, ['Rektus kapitis anterior', 'Rectus capitis anterior'], 'NCK.rca'],
+  ['rcl', 'FMA46317', 'dm', 200, ['Rektus kapitis lateralis', 'Rectus capitis lateralis'], 'NCK.rcl'],
+  ['lev', 'FMA32540', 'dm', 700, ['Levator skapula', 'Levator scapulae'], 'SHD.lev'],
+  ['spc', 'FMA22728', 'dm', 700, ['Splenius kapitis', 'Splenius capitis'], 'NCK.spc'],
+  ['spv', 'FMA22726', 'dm', 600, ['Splenius servisis', 'Splenius cervicis'], 'NCK.spv'],
+  ['ssc', 'FMA22876', 'dm', 700, ['Semispinalis kapitis', 'Semispinalis capitis'], 'NCK.ssc'],
+  ['ssv', 'FMA22874', 'dm', 600, ['Semispinalis servisis', 'Semispinalis cervicis'], 'NCK.ssv'],
+  ['lgc', 'FMA22754', 'dm', 500, ['Longissimus kapitis', 'Longissimus capitis'], 'NCK.lgc'],
+  ['rpm', 'FMA32530', 'dm', 250, ['Rektus kapitis posterior majör', 'Rectus capitis posterior major'], 'NCK.rpm'],
+  ['rpn', 'FMA32532', 'dm', 200, ['Rektus kapitis posterior minör', 'Rectus capitis posterior minor'], 'NCK.rpn'],
+  ['ocs', 'FMA32534', 'dm', 250, ['Obliquus kapitis superior', 'Obliquus capitis superior'], 'NCK.ocs'],
+  ['oci', 'FMA32536', 'dm', 250, ['Obliquus kapitis inferior', 'Obliquus capitis inferior'], 'NCK.oci'],
+  ['trd', 'FMA33586', 'sm', 900, ['Trapez (desendan parça)', 'Trapezius (descending part)'], 'GOV.trap'],
+  ['trt', 'FMA33584', 'sm', 800, ['Trapez (transvers parça)', 'Trapezius (transverse part)'], 'GOV.trap'],
+  ['trp', 'FMA33581', 'sm', 700, ['Trapez (asendan parça)', 'Trapezius (ascending part)'], 'GOV.trap'],
+  ['rhm', 'FMA13381', 'dm', 600, ['Rhomboid majör', 'Rhomboid major'], 'GOV.rhom'],
+  ['rhn', 'FMA13383', 'dm', 400, ['Rhomboid minör', 'Rhomboid minor'], 'GOV.rhom'],
+  ['dcl', 'FMA34680', 'sm', 700, ['Deltoid (klaviküler parça)', 'Deltoid (clavicular part)'], 'ARM.del'],
+  ['dac', 'FMA34682', 'sm', 700, ['Deltoid (akromiyal parça)', 'Deltoid (acromial part)'], 'ARM.del'],
+  ['dsp', 'FMA34684', 'sm', 700, ['Deltoid (spinal parça)', 'Deltoid (spinal part)'], 'ARM.del'],
+  ['ssp', 'FMA32544', 'dm', 600, ['Supraspinatus', 'Supraspinatus'], 'SHD.ssp'],
+  ['isp', 'FMA32547', 'dm', 700, ['İnfraspinatus', 'Infraspinatus'], 'SHD.isp'],
+  ['tmi', 'FMA32553', 'dm', 400, ['Teres minör', 'Teres minor'], 'SHD.tmi'],
+  ['tma', 'FMA32551', 'dm', 500, ['Teres majör', 'Teres major'], 'SHD.tma'],
+  ['sub', 'FMA13414', 'dm', 700, ['Subskapularis', 'Subscapularis'], 'PLX.sub'],
+  ['scl', 'FMA13412', 'dm', 300, ['Subklavius', 'Subclavius'], 'NCK.scl'],
+  ['pmk', 'FMA34690', 'sm', 600, ['Pektoralis majör (klaviküler parça)', 'Pectoralis major (clavicular part)'], 'PLX.pma'],
+  ['pmin', 'FMA13375', 'dm', 500, ['Pektoralis minör', 'Pectoralis minor'], 'PLX.pmi'],
+  ['bct', 'FMA3932nsn', 'ves', 400, ['Brakiyosefalik trunkus', 'Brachiocephalic trunk'], 'NCK.bct'],
+  ['scv', 'FMA4755', 'ves', 400, ['Subklavyen ven', 'Subclavian vein'], 'NCK.scv'],
+  ['bcv', 'FMA4751', 'ves', 400, ['Brakiyosefalik ven (sağ)', 'Right brachiocephalic vein'], 'NCK.bcv']
+];
+import { boyunYollar } from './atlas-boyun-yol.mjs';
+const BOYPATH = () => boyunYollar();
 const LT = ids => ids.map(id => [id].concat(LEGT[id]));
 const SHDREG = [['scap', 'FMA13395'], ['hum', 'FMA23130'], ['r1', 'FMA7857']];
 /* her paketin fasya yaprakları (sheets) ve bantları (bands); W bütün kaslar, M ana paket + ek; ext(fma) BP3D kemiğini paket çerçevesine getirir */
@@ -324,6 +426,9 @@ const REG = {
       };
     },
     info: { fem: 'LEG.fem', srt: 'LEG.sar', vm: 'LEG.vm', vi: 'LEG.vi', vl: 'LEG.vl', rf: 'LEG.rf', al: 'LEG.al', am: 'LEG.am', gr: 'LEG.gr', fa: 'LEG.fa', fv: 'LEG.fv', gsv: 'LEG.gsv', 'n:sn': 'LEG.saph', 'n:nvm': 'LEG.nvm', 'n:ifc': 'LEG.ifcn' } },
+  /* servikal pleksus: yüz, boyun, omuz bütün yapılar (yalnız scp bloğunda yüklenir, sanal-prob.js EK_ONLY) */
+  boy: { reg: [['c6', 'FMA12524'], ['c7', 'FMA12525'], ['r1', 'FMA7857']], add: BOYADD, tam: 1, ns3: 1, info: {},
+    hide: ['sa', 'sm', 'sp', 'ccu'], paths: M => BOYPATH(M) },
   pel: { reg: [], add: [], info: {} },
   tap: { reg: [], add: [], info: {} },
   kos: { reg: [], add: [], info: {} },
@@ -435,7 +540,7 @@ for (const name of ORDER) {
       const k = oldPart(name, id, J); /* eski ek paketteki kırpılmış parça aynen: kesit birebir aynı kalır */
       if (k) meshes.push({ id, g, n, m: k, h3: 1 });
     }
-    meshes.push({ id, g, n, m, b: R.tam && !R.ns3 ? 1 : 0 }); inf[id] = ak ? info(ak) : { n }; /* ana pakette olan bütün kas yalnız 3B (kesitte özgün parça kalır) */
+    meshes.push({ id, g, n, m, b: R.tam && !R.ns3 ? 1 : 0 }); { const z = ak ? info(ak) : null; inf[id] = z ? (z.n ? z : Object.assign({ n }, z)) : { n }; } /* ana pakette olan bütün kas yalnız 3B (kesitte özgün parça kalır) */
     console.log('  ', id.padEnd(5), f, 'üçgen', m.i.length / 3, 'kapatılan halka', c.loops);
   }
   for (const id in R.info) if (R.info[id]) inf[id] = info(R.info[id]);
@@ -452,8 +557,8 @@ for (const name of ORDER) {
   /* yolu yumuşat (uçlar sabit, iki geçiş üç noktalı ortalama) */
   const smooth = P => { let a = P.map(p => p.slice()); for (let it = 0; it < 2; it++) a = a.map((p, j) => j === 0 || j === a.length - 1 ? p : p.map((v, q) => (a[j - 1][q] + 2 * v + a[j + 1][q]) / 4)); return a; };
   X.nerves.forEach(nv => { nv[4] = smooth(nv[4]); }); X.ves.forEach(nv => { nv[5] = smooth(nv[5]); });
-  for (const nv of X.nerves) inf['n:' + nv[0]] = nv[3] ? info(nv[3]) : { n: nv[2] };
-  for (const nv of X.ves) inf['d:' + nv[0]] = nv[4] ? info(nv[4]) : { n: nv[3] };
+  for (const nv of X.nerves) { const z = nv[3] ? info(nv[3]) : null; inf['n:' + nv[0]] = z ? Object.assign({ n: nv[2] }, z) : { n: nv[2] }; }
+  for (const nv of X.ves) { const z = nv[4] ? info(nv[4]) : null; inf['d:' + nv[0]] = z ? Object.assign({ n: nv[3] }, z) : { n: nv[3] }; }
   /* yaz: ana paketle aynı merkez ve eksenler (paket metre, Y yukarı, +Z ön) */
   const [cx, cy, cz] = J.c, Tm = p => [(p[0] - cx) / 1000, (p[2] - cz) / 1000, -(p[1] - cy) / 1000];
   let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; const loc = meshes.map(o => { const a = []; for (let k = 0; k < o.m.v.length; k += 3) { const t = Tm([o.m.v[k], o.m.v[k + 1], o.m.v[k + 2]]); for (let q = 0; q < 3; q++) { lo[q] = Math.min(lo[q], t[q]); hi[q] = Math.max(hi[q], t[q]); } a.push(...t); } return a; });
@@ -466,7 +571,7 @@ for (const name of ORDER) {
   const L = { muscle: null, bone_cartilage_or_disc: 'bone', ligament_fascia_or_sheath: 'bag', organ_or_membrane: 'org', artery: 'art', vein: 'ven', nerve: 'nv' };
   for (const q of J.parts.concat(meshes.map(o => ({ id: o.id, g: o.g, n: o.n })))) { if (q.g === 'blk') continue; const k = KAT[q.n[1]], c = k ? L[k.jev || k.code] : null; cat[q.id] = c || (q.g === 'fas' ? 'bag' : q.g === 'ves' ? (/\bvein\b|vena/i.test(q.n[1]) ? 'ven' : 'art') : q.g); }
   const r4 = p => p.map(v => +v.toFixed(4));
-  const x = { ns3: R.ns3 ? 1 : undefined, tam: R.tam ? meshes.map(o => o.id).concat(TAM_HIDE) : undefined, cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
+  const x = { ns3: R.ns3 ? 1 : undefined, tam: R.tam ? meshes.map(o => o.id).concat(TAM_HIDE, R.hide || []) : undefined, cat, nerves: X.nerves.map(([id, r, n, , pts]) => [id, r / 1000, n, pts.map(p => r4(Tm(p)))]), ves: X.ves.map(([id, t, r, n, , pts]) => [id, t, r / 1000, n, pts.map(p => r4(Tm(p)))]), info: inf };
   fs.writeFileSync(path.join(ANAT, name + '-ek.bin'), chunks.length ? Buffer.concat(chunks) : Buffer.alloc(0));
   fs.writeFileSync(path.join(ANAT, name + '-ek.json'), JSON.stringify({ v: 1, c: J.c, lo, span, parts, x, reg: { err: +err.toFixed(2) },
     lic: 'BodyParts3D © The Database Center for Life Science (DBCLS), CC BY-SA 2.1 JP; BlokNavi tarafından sadeleştirildi. Bilgi metinleri BlokNavi 3B atlası.' }));

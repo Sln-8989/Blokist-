@@ -872,6 +872,39 @@ var BLOK = {
     refs: 'Dadali 2026 Medicina 10.3390/medicina62091784; Gofeld 2009 Reg Anesth Pain Med 10.1097/AAP.0b013e3181b494de; Narouze 2014 Curr Pain Headache Rep 10.1007/s11916-014-0424-5',
     src: ['Gerçek kare: Dadali S ve ark. Medicina (Kaunas) 2026;62(9):1784, Şekil 2A (CC BY 4.0). Yazılar ve ok silindi, görüntü yatay çevrildi (lateral solda). İğne ve LA çizimi temsilîdir.', 'Real frame: Dadali S et al. Medicina (Kaunas) 2026;62(9):1784, Figure 2A (CC BY 4.0). Labels and arrow removed, image mirrored (lateral on the left). Needle and LA drawing are illustrative.']
   },
+  scp: {
+    /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas dışı, LA hedeften en çok 5 mm kayar; 31 Ara 2026): damar 5,1, kemik 5,0, kas 1,3 (≥1) */
+    la3fix: { off: [-5.0,-3.0,-4.0], fit: [0.6561,0.6561,0.3247] },
+    /* Servikal pleksus bloğu, ara (intermediate) yaklaşım, sağ, C4 (31 Ara 2026, Sln: "Servikal pleksus bloğu: Nerveblox'un 12 bölgesinden BlokNavi'de olmayan tek bölge bu.").
+       Hasta sırtüstü, baş karşı tarafa dönük; lineer prob boynun posterolateralinde, SKM'nin arka kenarının orta noktasında (C4, tiroid kıkırdağının üst kenarı düzeyi), enine.
+       İğne lateralden mediale düzlem içi; uç SKM'nin derin yüzü ile prevertebral fasyanın örttüğü orta skalen/levator skapula arasındaki intermüsküler planda (ara blok: derin servikal fasyanın yüzeyel yaprağının derini, prevertebral fasyanın yüzeyi).
+       LA bu planda kraniokaudal yayılır, prevertebral fasyayı geçmez; kasa ve damara girmez (Kim 2018; Seidel 2015; Han 2023). Yüzeyel blokta LA SKM'nin arka kenarında yatırım fasyasının hemen altına ya da deri altına verilir (Pandit 2003). */
+    pkg: 'boy', ctx: ['isb'], camR: 0.5, name: ['Servikal pleksus bloğu (ara, C4)', 'Cervical plexus block (intermediate, C4)'],
+    title: ['Sanal prob · Servikal pleksus bloğu (sağ, C4, ara yaklaşım)', 'Virtual probe · Cervical plexus block (right, C4, intermediate approach)'],
+    up: [-0.82, 0, 0.57], upFixed: 1, pn: [0, 1, 0], tgt: [-42,-83, 1418], tip3: [-42.5,-83, 1418], la3: { at: [-42,-82.5, 1418], r: [9, 14, 2] },
+    laShiftMax: 5, tol: { pos: 12, yaw: 20, tilt: 15 }, depth: 30, nerve: 'n:sct', anchors: [['scm', [270, 100]], ['ccu', [484, 212]]],
+    /* süperfisyal servikal pleksus dalları BodyParts3D'de yoktur: SKM'nin arka kenarının orta noktasından (punctum nervosum) çıkan şematik yollar (BP3D mm); frenik sinir anterior skalenin önünde, prevertebral fasyanın derininde */
+    nerves: [
+      ['sct', 1.4, [[-41, -84, 1420], [-44, -85, 1419], [-46, -87, 1418]]],
+      ['gan', 1.0, [[-46, -87, 1420], [-49, -91, 1432], [-50, -95, 1450], [-50, -97, 1470], [-49, -96, 1495]]],
+      ['lon', 0.8, [[-46, -86, 1422], [-48, -81, 1440], [-50, -73, 1460], [-48, -63, 1485]]],
+      ['tcn', 0.8, [[-46, -88, 1417], [-48, -97, 1416], [-43, -108, 1414], [-33, -115, 1412], [-20, -118, 1410]]],
+      ['scn', 1.0, [[-46, -87, 1415], [-52, -89, 1398], [-60, -96, 1378], [-70, -106, 1360]]],
+      ['phr', 1.0, [[-31, -88, 1430], [-31, -89, 1418], [-31, -93, 1395], [-31, -97, 1378]]]
+    ],
+    names: { c4: ['C4', 'C4'], c5: ['C5', 'C5'], c3: ['C3', 'C3'], scm: ['SKM', 'SCM'], lev: ['LS', 'LS'], ijv: ['İJV', 'IJV'], ccu: ['KA', 'CA'], cca: ['KA', 'CA'], lca: ['LCa', 'LCa'], lcs: ['LCo', 'LCo'], lcv: ['LCo', 'LCo'], asc: ['AS', 'AS'], sa: ['AS', 'AS'], msc: ['OS', 'MS'], sm: ['OS', 'MS'], va: ['VA', 'VA'], omo: ['OH', 'OH'],
+      'n:sct': ['Servikal pleksus', 'Cervical plexus'], 'n:gan': ['BAS', 'GAN'], 'n:lon': ['KOS', 'LON'], 'n:tcn': ['TS', 'TCN'], 'n:scn': ['SKS', 'SCN'], 'n:phr': ['Frenik', 'Phrenic'],
+      'd:ejv': ['EJV', 'EJV'], 'd:ajv': ['AJV', 'AJV'], 'd:sta': ['STA', 'STA'], 'd:tca': ['TSA', 'TCA'], 'n:cn11': ['XI', 'XI'], 'n:cn7c': ['VII', 'VII'], 'n:cn10': ['X', 'X'], 'n:ansa': ['Ansa', 'Ansa'], 'n:sym': ['Sempatik', 'Sympathetic'] },
+    img: 'usg-scp.jpg', size: [492, 470], box: [0, 0, 492, 470], lab: [["m", 270, 100, "SKM", "SCM"], ["m", 350, 235, "Skalen kaslar", "Scalene muscles"], ["v", 470, 186, "KA", "CA"], ["n", 205, 132, "Ara plan", "Intermediate plane"], ["o", 44, 20, "Lateral", "Lateral"], ["o", 440, 20, "Medial", "Medial"]],
+    needle: [[0, 84], [146, 146]], tip: [150, 148], la: { cx: 200, cy: 148, rx: 66, ry: 8, rot: 4 }, /* karotis lümeni dışlanır; LA SKM'nin derin fasyası ile derin kaslar arasında kalır */ art: [[484, 212, 22]],
+    laIn: [[128, 137], [200, 135], [282, 140], [300, 150], [262, 156], [200, 159], [128, 158]],
+    ev: [[0, 3000, ['İğne lateralden mediale düzlem içi, SKM\'nin arka kenarının derinine.', 'The needle advances lateral to medial in plane, deep to the posterior border of the SCM.']],
+      [3000, 5200, ['1. Uç SKM ile derin kaslar arasındaki planda; test dozu.', '1. The tip lies in the plane between the SCM and the deep muscles; test dose.']],
+      [5200, 7800, ['2. LA SKM\'nin derin yüzünde ince bir tabaka hâlinde açılır.', '2. LA opens as a thin layer on the deep surface of the SCM.']],
+      [7800, 11000, ['3. LA kraniokaudal yayılır; prevertebral fasyayı geçmez, kasa ve damara girmez.', '3. LA spreads craniocaudally; it does not cross the prevertebral fascia or enter muscle or vessels.']]],
+    refs: 'Kim 2018 Korean J Anesthesiol 10.4097/kja.d.18.00143; Seidel 2015 Anaesthesist 10.1007/s00101-015-0018-6; Han 2023 J Pers Med 10.3390/jpm13071080; Pandit 2003 Br J Anaesth 10.1093/bja/aeg250',
+    src: ['Gerçek kare: Han JU ve ark. J Pers Med 2023;13(7):1080, Şekil 1A (CC BY 4.0). Yazılar ve oklar silindi, görüntü yatay çevrildi (lateral solda). İğne ve LA çizimi temsilîdir.', 'Real frame: Han JU et al. J Pers Med 2023;13(7):1080, Figure 1A (CC BY 4.0). Text and arrows were removed and the image was flipped horizontally (lateral on the left). Needle and LA drawings are illustrative.']
+  },
   fam: {
     /* 3B LA yerleşimi önceden hesaplandı (laBest, damar/kemik/kas/plevra dışı; 26 Ara 2026) */
     la3fix: { off: [-2.0,-6.0,-4.0], fit: [0.3138,0.3138,0.2597] },
@@ -1023,7 +1056,7 @@ var BLOK = {
 /* USG'de doku türü ve kısa adlar */
 /* paketler arası aynı yapının farklı kimlikleri */
 var ALIAS = { asc: 'sa', msc: 'sm' };
-var VEN = { fv: 1, eiv: 1, gsv: 1, ijv: 1, scv: 1, axv: 1, bas: 1 };
+var VEN = { fv: 1, eiv: 1, gsv: 1, ijv: 1, scv: 1, axv: 1, bas: 1, bcv: 1 };
 var NAMES = { fa: ['FA', 'FA'], eia: ['FA', 'FA'], fv: ['FV', 'FV'], eiv: ['FV', 'FV'], ili: ['İliakus', 'Iliacus'], pso: ['Psoas', 'Psoas'],
   srt: ['Sartorius', 'Sartorius'], rf: ['Rektus femoris', 'Rectus femoris'], pec: ['Pektineus', 'Pectineus'], tfl: ['TFL', 'TFL'],
   fem: ['Femur başı', 'Femoral head'], hip: ['İlium', 'Ilium'], 'n:fn': ['FS', 'FN'],
@@ -1105,10 +1138,12 @@ export function open(key, host, o) {
     .then(function (a) { S.ctx = a[1].filter(Boolean); S.ek = a[3]; build(a[0][0], a[0][1], a[2]); if (toBlok) { setPos('blok'); posBtn(); } });
 }
 /* atlas birleştirme paketleri (tools/atlas-ek.mjs): atlasta olup gerçekçi modelde olmayan yapılar + bilgi kartları */
-var EKP = { ing: 1, acb: 1, pel: 1, kar: 1, ust: 1, omz: 1, isb: 1, diz: 1, aya: 1, glt: 1, tap: 1, kos: 1, esp: 1, pvb: 1, lom: 1 };
+var EKP = { boy: 1, ing: 1, acb: 1, pel: 1, kar: 1, ust: 1, omz: 1, isb: 1, diz: 1, aya: 1, glt: 1, tap: 1, kos: 1, esp: 1, pvb: 1, lom: 1 };
 /* aynı bölgeyi gösteren paket çiftleri: çevre paketin fasya yaprakları ana paketinkinin üstüne ikinci kez çizilmez */
 var FL_DUP = { esp: 'pvb', pvb: 'esp' };
-function loadEk(name) { return EKP[name] ? loadPkg(name + '-ek').catch(function () { return null; }) : Promise.resolve(null); }
+/* boyun eki (yüz, boyun, omuz; Sln 1 Oca 2027) yalnız servikal pleksus bloğunda: interskalen ve supraklaviküler bloklarda boy çevre paketidir, orada yüklenmez */
+var EK_ONLY = { boy: { scp: 1 } };
+function loadEk(name) { return EKP[name] && (!EK_ONLY[name] || EK_ONLY[name][S && S.key]) ? loadPkg(name + '-ek').catch(function () { return null; }) : Promise.resolve(null); }
 function loadPkg(name) {
   var J = 'anat/' + name;
   return Promise.all([fetch(J + '.json').then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); }),
@@ -1180,7 +1215,7 @@ function toB(v, F) { return new THREE.Vector3(v.dot(F.x), v.dot(F.y), v.dot(F.z)
    (Sln 26 Ara 2026: "Kol açısı korunmamış": interskalen, supraklaviküler, infraklaviküler ve kostoklavikülerde kol hiç çizilmiyordu) */
 var SHOW3 = { bone: 1, dm: 1, sm: 1 };
 /* tam omuz ve kol kasları yalnız üst ekstremite bloklarında (Sln 26 Ara 2026: "Kaslar tam değil"): ust-ek'teki bütün kaslar 3B'de çizilir, aynı kasın paketlerdeki kırpılmış parçaları 3B'de gizlenir ama kesitte ve LA hesabında kalır */
-var TAM_BLK = { sap: 1, isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1, ipack: 1, pop: 1, gnb: 1, sci: 1, ankle: 1, ii: 1, lpb: 1, ql1: 1, ql2: 1, ql3: 1, rsb: 1, tfpb: 1, tlip: 1, fib: 1, fnb: 1, lfcn: 1, peng: 1, sifib: 1, acb: 1, ftb: 1, pasc: 1, saphen: 1 }; /* grup 1 tam kas ve grup 3: karın duvarı ve lomber (kar paketi) */ /* grup 2: diz, popliteal, genikülar, subgluteal, ayak bileği */
+var TAM_BLK = { scp: 1, sap: 1, isb: 1, ssna: 1, ccb: 1, scb: 1, icb: 1, axb: 1, ssn: 1, cpb: 1, axn: 1, uas: 1, fam: 1, ipack: 1, pop: 1, gnb: 1, sci: 1, ankle: 1, ii: 1, lpb: 1, ql1: 1, ql2: 1, ql3: 1, rsb: 1, tfpb: 1, tlip: 1, fib: 1, fnb: 1, lfcn: 1, peng: 1, sifib: 1, acb: 1, ftb: 1, pasc: 1, saphen: 1 }; /* grup 1 tam kas ve grup 3: karın duvarı ve lomber (kar paketi) */ /* grup 2: diz, popliteal, genikülar, subgluteal, ayak bileği */
 var ABD_RIGID = { dcl: 1, tlh: 1, hum: 1, cbm: 1, bks: 1, bkl: 1, trl: 1, trm: 1, trs: 1, brl: 1, brr: 1, bra: 1, bas: 1, dba: 1, dsp: 1, dac: 1 };
 var ABD_FIX = { scap: 1, clav: 1, r1: 1, r2: 1, r3: 1, r4: 1, r5: 1, r6: 1, r7: 1, pleura: 1, sa: 1, sm: 1, asc: 1, msc: 1, scl: 1, trt: 1, ssp: 1, isp: 1, pmin: 1, ssa: 1, sca: 1, scv: 1, omo: 1, sc: 1 };
 function abdW(B, id, rawX) {
@@ -2028,6 +2063,7 @@ var BFAS = {
   uas: ['Lateral intermüsküler septum (spiral oluk)', 'Lateral intermuscular septum (spiral groove)', 'Brakiyal fasya → triseps → lateral intermüsküler septum → radial sinir.', 'Brachial fascia → triceps → lateral intermuscular septum → radial nerve.'],
   fam: ['Brakioradialis altı fasyal plan', 'Fascial plane beneath brachioradialis', 'Antebrakiyal fasya → brakioradialis → radial arter ve yüzeyel radial sinir çevresindeki plan.', 'Antebrachial fascia → brachioradialis → plane around the radial artery and superficial radial nerve.'],
   sgb: ['Prevertebral fasya (longus kolli üstü)', 'Prevertebral fascia (over longus colli)', 'Derin servikal fasyanın yüzeyel yaprağı → karotis kılıfı → prevertebral fasya → longus kolli.', 'Investing layer of the deep cervical fascia → carotid sheath → prevertebral fascia → longus colli.'],
+  scp: ['Derin servikal fasyanın yüzeyel yaprağı altı (SKM–prevertebral fasya arası)', 'Deep to the investing layer of the deep cervical fascia (between the SCM and the prevertebral fascia)', 'Yüzeyel servikal fasya (platisma) → derin servikal fasyanın yüzeyel (yatırım) yaprağı (SKM\'yi sarar) → C2–C4 kompartmanı (süperfisyal servikal pleksus dalları) → prevertebral fasya (levator skapula ve skalenleri örter).', 'Superficial cervical fascia (platysma) → investing layer of the deep cervical fascia (encloses the SCM) → C2–C4 compartment (superficial cervical plexus branches) → prevertebral fascia (covers levator scapulae and the scalenes).'],
   pecs1: ['İnterpektoral plan (pektoralis majör–minör arası)', 'Interpectoral plane (between pectoralis major and minor)', 'Pektoral fasya → pektoralis majör → interpektoral plan → klavipektoral fasya.', 'Pectoral fascia → pectoralis major → interpectoral plane → clavipectoral fascia.'],
   pecs2: ['Pektoralis minör–serratus anterior arası plan', 'Plane between pectoralis minor and serratus anterior', 'Pektoral fasya → interpektoral plan → klavipektoral fasya → serratus anterior fasyası.', 'Pectoral fascia → interpectoral plane → clavipectoral fascia → serratus anterior fascia.'],
   sap: ['Serratus anterior yüzeyel planı (latissimus–serratus arası)', 'Superficial serratus plane (between latissimus and serratus)', 'Derin fasya → latissimus dorsi fasyası → serratus anterior fasyası.', 'Deep fascia → latissimus dorsi fascia → serratus anterior fascia.'],

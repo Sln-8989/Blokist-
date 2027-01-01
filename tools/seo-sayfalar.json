@@ -720,6 +720,22 @@
   "dosya": "en/block/stellate-ganglion-block-c6/index.html"
  },
  {
+  "loc": "/blok/servikal-pleksus-blogu-ara-c4/",
+  "alt": {
+   "tr": "/blok/servikal-pleksus-blogu-ara-c4/",
+   "en": "/en/block/cervical-plexus-block-intermediate-c4/"
+  },
+  "dosya": "blok/servikal-pleksus-blogu-ara-c4/index.html"
+ },
+ {
+  "loc": "/en/block/cervical-plexus-block-intermediate-c4/",
+  "alt": {
+   "en": "/en/block/cervical-plexus-block-intermediate-c4/",
+   "tr": "/blok/servikal-pleksus-blogu-ara-c4/"
+  },
+  "dosya": "en/block/cervical-plexus-block-intermediate-c4/index.html"
+ },
+ {
   "loc": "/blok/onkol-ortasi-radial-sinir-blogu/",
   "alt": {
    "tr": "/blok/onkol-ortasi-radial-sinir-blogu/",
@@ -1438,6 +1454,38 @@
    "tr": "/cerrahi/cocukta-gelisimsel-kalca-displazisi-acik-reduksiyon/"
   },
   "dosya": "en/surgery/developmental-dysplasia-of-the-hip-in-children-open-reduction/index.html"
+ },
+ {
+  "loc": "/cerrahi/tiroidektomi-ve-paratiroidektomi-acik/",
+  "alt": {
+   "tr": "/cerrahi/tiroidektomi-ve-paratiroidektomi-acik/",
+   "en": "/en/surgery/thyroidectomy-and-parathyroidectomy-open/"
+  },
+  "dosya": "cerrahi/tiroidektomi-ve-paratiroidektomi-acik/index.html"
+ },
+ {
+  "loc": "/en/surgery/thyroidectomy-and-parathyroidectomy-open/",
+  "alt": {
+   "en": "/en/surgery/thyroidectomy-and-parathyroidectomy-open/",
+   "tr": "/cerrahi/tiroidektomi-ve-paratiroidektomi-acik/"
+  },
+  "dosya": "en/surgery/thyroidectomy-and-parathyroidectomy-open/index.html"
+ },
+ {
+  "loc": "/cerrahi/karotis-endarterektomisi/",
+  "alt": {
+   "tr": "/cerrahi/karotis-endarterektomisi/",
+   "en": "/en/surgery/carotid-endarterectomy/"
+  },
+  "dosya": "cerrahi/karotis-endarterektomisi/index.html"
+ },
+ {
+  "loc": "/en/surgery/carotid-endarterectomy/",
+  "alt": {
+   "en": "/en/surgery/carotid-endarterectomy/",
+   "tr": "/cerrahi/karotis-endarterektomisi/"
+  },
+  "dosya": "en/surgery/carotid-endarterectomy/index.html"
  },
  {
   "loc": "/blok/",

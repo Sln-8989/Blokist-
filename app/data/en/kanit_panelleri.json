@@ -345,6 +345,67 @@
       "ql_hernia"
      ]
     ]
+   ],
+   [
+    "Cervical plexus block (superficial / intermediate)",
+    "Ipsilateral anterolateral neck, auricle, angle of the mandible, lower mastoid and occipital region (C2–C3); top of the shoulder and infraclavicular area (supraclavicular nerves, C3–C4) variable; midpoint of the posterior border of the SCM, between the SCM and the prevertebral fascia (intermediate) or beneath the investing fascia/subcutaneous (superficial)",
+    [
+     [
+      "Technique and classification",
+      "Technique",
+      "scp_kim18"
+     ],
+     [
+      "Intermediate block: C2–C4 compartment",
+      "Cadaver",
+      "scp_seidel15"
+     ],
+     [
+      "Superficial block: spread of injectate",
+      "Cadaver",
+      "scp_pandit03"
+     ],
+     [
+      "Ultrasound vs landmark superficial block",
+      "Moderate · RCT",
+      "scp_tran10"
+     ],
+     [
+      "Carotid endarterectomy: superficial/intermediate block is safer",
+      "Strong · systematic review",
+      "scp_pandit07"
+     ],
+     [
+      "Block depth and diaphragmatic movement",
+      "Moderate · RCT",
+      "scp_opperer22"
+     ],
+     [
+      "Thyroid surgery",
+      "Strong · meta-analysis",
+      "scp_mayhew18"
+     ],
+     [
+      "Thyroid surgery (update)",
+      "Strong · meta-analysis",
+      "scp_wilson23"
+     ],
+     [
+      "Thyroid surgery (small effect)",
+      "Moderate · meta-analysis",
+      "scp_warschkow12"
+     ],
+     [
+      "Clavicle surgery (with clavipectoral block)",
+      "Moderate · RCT",
+      "scp_zhuo22"
+     ],
+     [
+      "Arthroscopic shoulder surgery (with costoclavicular block)",
+      "Weak · single-arm prospective",
+      "scp_han23"
+     ]
+    ]
    ]
   ],
   "GRK": [

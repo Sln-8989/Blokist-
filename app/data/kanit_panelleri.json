@@ -345,6 +345,67 @@
       "ql_hernia"
      ]
     ]
+   ],
+   [
+    "Servikal pleksus bloğu (yüzeyel / ara)",
+    "Aynı taraf boynun ön-yan yüzü, kulak kepçesi, mandibula açısı, mastoid ve oksipital bölgenin alt kısmı (C2–C3); omuz üstü ve klavikula altı (supraklaviküler sinirler, C3–C4) değişken; SKM'nin arka kenarının orta noktası, SKM ile prevertebral fasya arası (ara) ya da yatırım fasyası altı/deri altı (yüzeyel)",
+    [
+     [
+      "Teknik ve sınıflama",
+      "Teknik",
+      "scp_kim18"
+     ],
+     [
+      "Ara blok: C2–C4 kompartmanı",
+      "Kadavra",
+      "scp_seidel15"
+     ],
+     [
+      "Yüzeyel blok: enjektatın yayılımı",
+      "Kadavra",
+      "scp_pandit03"
+     ],
+     [
+      "USG ile işaretlere göre yüzeyel blok",
+      "Orta · RCT",
+      "scp_tran10"
+     ],
+     [
+      "Karotis endarterektomisi: yüzeyel/ara blok daha güvenli",
+      "Güçlü · sistematik derleme",
+      "scp_pandit07"
+     ],
+     [
+      "Blok derinliği ve diyafram hareketi",
+      "Orta · RCT",
+      "scp_opperer22"
+     ],
+     [
+      "Tiroid cerrahisi",
+      "Güçlü · meta-analiz",
+      "scp_mayhew18"
+     ],
+     [
+      "Tiroid cerrahisi (güncelleme)",
+      "Güçlü · meta-analiz",
+      "scp_wilson23"
+     ],
+     [
+      "Tiroid cerrahisi (etki küçük)",
+      "Orta · meta-analiz",
+      "scp_warschkow12"
+     ],
+     [
+      "Klavikula cerrahisi (klavipektoral blokla)",
+      "Orta · RCT",
+      "scp_zhuo22"
+     ],
+     [
+      "Artroskopik omuz cerrahisi (kostoklaviküler blokla)",
+      "Zayıf · tek kollu prospektif",
+      "scp_han23"
+     ]
+    ]
    ]
   ],
   "GRK": [

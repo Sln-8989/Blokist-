@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Source citations and links",
-  "surum": "1.10.0",
+  "surum": "1.11.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Developer anesthesiologist (preparation and first check)",
   "kontrol_eden": "The physician using the app (verifies each recommendation against its linked source)",
   "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed). 1.6.1 (11 December 2026): caesarean QL/TAP meta-analyses added (matched with PubMed). 1.7.0 (20 December 2026): 10 sources added for TFPB, iliac crest graft and varicocelectomy (matched with PubMed). 1.8.0 (26 December 2026): 16 sources added for laparoscopic inguinal hernia repair (matched with PubMed). 1.8.1 (27 December 2026): M-TAPA and OSTAP randomized trials added for laparoscopic hernia (matched with PubMed). 1.8.0 (27 December 2026): 18 OSTAP sources added (matched with PubMed). 1.9.0 (27 December 2026): PROSPECT appendicectomy 2024 and 14 recent meta-analyses/RCTs added for laparoscopic cholecystectomy and appendectomy (matched with PubMed). 1.10.0 (1 January 2027): PROSPECT oesophagectomy (Mertes et al., Eur J Anaesthesiol 2027) and the ICAROS hip fracture neuraxial vs general anaesthesia consensus recommendation (Memtsoudis et al., Anaesthesia 2026) added (matched with PubMed and full text/abstract)."
+  "not": "1.2.0: 371 DOI/PMID sources were matched with PubMed; first-author labels corrected/added (Gürkan's position noted), the Air Med J journal name and the Kaya 2013 year corrected; PROSPECT citations completed; PROSPECT shoulder arthroplasty 2026 and prostatectomy 2021 updates added. 1.3.0: PROSPECT open colorectal (2024) and open liver resection (2021) recommendations added; developer physician approval. 1.4.0: 33 sources added for the safety section and new orthopedic surgeries and blocks. Developer physician approval (2026-11-28). 1.5.0: sources for femoral shaft fracture, distal radius/forearm and ankle arthroscopy added. Developer physician approval (2026-11-28). 1.6.0 (3 December 2026): rhomboid intercostal block sources added (matched with PubMed). 1.6.1 (11 December 2026): caesarean QL/TAP meta-analyses added (matched with PubMed). 1.7.0 (20 December 2026): 10 sources added for TFPB, iliac crest graft and varicocelectomy (matched with PubMed). 1.8.0 (26 December 2026): 16 sources added for laparoscopic inguinal hernia repair (matched with PubMed). 1.8.1 (27 December 2026): M-TAPA and OSTAP randomized trials added for laparoscopic hernia (matched with PubMed). 1.8.0 (27 December 2026): 18 OSTAP sources added (matched with PubMed). 1.9.0 (27 December 2026): PROSPECT appendicectomy 2024 and 14 recent meta-analyses/RCTs added for laparoscopic cholecystectomy and appendectomy (matched with PubMed). 1.10.0 (1 January 2027): PROSPECT oesophagectomy (Mertes et al., Eur J Anaesthesiol 2027) and the ICAROS hip fracture neuraxial vs general anaesthesia consensus recommendation (Memtsoudis et al., Anaesthesia 2026) added (matched with PubMed and full text/abstract). 1.11.0 (1 January 2027): 11 sources for the cervical plexus block (superficial/intermediate) and 6 sources for the thyroidectomy-parathyroidectomy and carotid endarterectomy cards added (matched with PubMed)."
  },
  "data": {
   "ESAIC": {
@@ -787,6 +787,74 @@
    "icaros_hip26": {
     "t": "ICAROS consensus recommendation, Anaesthesia 2026 (Memtsoudis et al.): neuraxial vs general anaesthesia for hip fracture surgery; systematic review and meta-analysis (133 studies) + 71-member Delphi panel; neuraxial anaesthesia is the preferred technique to reduce postoperative complications when there are no contraindications and adequate resources are available. doi 10.1111/anae.70465",
     "u": "https://doi.org/10.1111/anae.70465"
+   },
+   "scp_kim18": {
+    "t": "Technique and classification (superficial, intermediate, deep), Korean J Anesthesiol 2018 (Kim): cervical plexus block review",
+    "u": "https://doi.org/10.4097/kja.d.18.00143"
+   },
+   "scp_seidel15": {
+    "t": "Cadaver study, Anaesthesist 2015 (Seidel): ultrasound-guided intermediate cervical plexus block, C2–C4 compartment",
+    "u": "https://doi.org/10.1007/s00101-015-0018-6"
+   },
+   "scp_pandit03": {
+    "t": "Cadaver study, Br J Anaesth 2003 (Pandit): spread of injectate with superficial cervical plexus block",
+    "u": "https://doi.org/10.1093/bja/aeg250"
+   },
+   "scp_tran10": {
+    "t": "RCT, Reg Anesth Pain Med 2010 (Tran): ultrasound-guided vs landmark-based superficial cervical plexus block",
+    "u": "https://doi.org/10.1097/AAP.0b013e3181faa11c"
+   },
+   "scp_pandit07": {
+    "t": "Systematic review, Br J Anaesth 2007 (Pandit): complications of superficial/intermediate vs deep block for carotid endarterectomy",
+    "u": "https://doi.org/10.1093/bja/aem160"
+   },
+   "scp_opperer22": {
+    "t": "RCT, Reg Anesth Pain Med 2022 (Opperer): depth of cervical plexus block and phrenic nerve blockade",
+    "u": "https://doi.org/10.1136/rapm-2021-102851"
+   },
+   "scp_mayhew18": {
+    "t": "Meta-analysis, Br J Anaesth 2018 (Mayhew): bilateral superficial cervical plexus block for thyroid surgery (14 RCTs)",
+    "u": "https://doi.org/10.1016/j.bja.2017.11.083"
+   },
+   "scp_wilson23": {
+    "t": "Meta-analysis, Indian J Anaesth 2023 (Wilson): bilateral superficial cervical plexus block for thyroid surgery, update (31 studies)",
+    "u": "https://doi.org/10.4103/ija.ija_806_22"
+   },
+   "scp_warschkow12": {
+    "t": "Meta-analysis, Thyroid 2012 (Warschkow): bilateral superficial cervical plexus block added to general anaesthesia (8 RCTs; small effect)",
+    "u": "https://doi.org/10.1089/thy.2011.0260"
+   },
+   "scp_zhuo22": {
+    "t": "RCT, Anesth Analg 2022 (Zhuo): clavipectoral block + intermediate cervical plexus block vs interscalene + intermediate cervical plexus block for clavicle surgery",
+    "u": "https://doi.org/10.1213/ANE.0000000000005911"
+   },
+   "scp_han23": {
+    "t": "Prospective study, J Pers Med 2023 (Han): intermediate cervical plexus + costoclavicular block for arthroscopic shoulder surgery",
+    "u": "https://doi.org/10.3390/jpm13071080"
+   },
+   "thy_betancourt24": {
+    "t": "Systematic review and meta-analysis, Eur Arch Otorhinolaryngol 2024 (Betancourt, Sanabria): bilateral superficial cervical plexus block for thyroidectomy, 34 RCTs, 2,519 patients",
+    "u": "https://doi.org/10.1007/s00405-024-08626-9"
+   },
+   "thy_chen25": {
+    "t": "Systematic review and meta-analysis, Med Sci Monit 2025 (Chen et al.): bilateral superficial cervical plexus block in thyroid and parathyroid surgery, 20 studies, 1,507 patients",
+    "u": "https://doi.org/10.12659/MSM.949684"
+   },
+   "thy_jiang20": {
+    "t": "Systematic review and meta-analysis, Minerva Chir 2020 (Jiang et al.): bupivacaine wound infiltration and bilateral superficial cervical plexus block for thyroidectomy, 18 RCTs, 1,308 patients",
+    "u": "https://doi.org/10.23736/S0026-4733.20.08255-3"
+   },
+   "cea_cochrane21": {
+    "t": "Cochrane systematic review, 2021 (Rerkasem et al.): local (regional) versus general anaesthesia for carotid endarterectomy, 16 RCTs, 4,839 participants",
+    "u": "https://doi.org/10.1002/14651858.CD000126.pub5"
+   },
+   "cea_gala08": {
+    "t": "Multicentre RCT, Lancet 2008 (GALA): general versus local anaesthesia for carotid surgery, 3,526 patients",
+    "u": "https://doi.org/10.1016/S0140-6736(08)61699-2"
+   },
+   "cea_turhan25": {
+    "t": "RCT, BMC Anesthesiol 2025 (Turhan et al.): ultrasound-guided intermediate versus deep cervical plexus block for carotid endarterectomy, 81 patients",
+    "u": "https://doi.org/10.1186/s12871-025-03460-w"
    }
   },
   "ASRA5SRC": {

@@ -1,0 +1,1155 @@
+{
+"_not": "Yüz, boyun ve omuz yapılarının bilgi kartları (servikal pleksus bloğu, 1 Oca 2027). Kaynak: Standring, Gray's Anatomy 42. baskı; Moore, Clinically Oriented Anatomy 9. baskı. Biçim: alan: [tr, en].",
+"frt": {
+"org": [
+"Epikranyal aponevroz (galea aponeurotica)",
+"Epicranial aponeurosis (galea aponeurotica)"
+],
+"ins": [
+"Kaş derisi ve orbikülaris okuli lifleri",
+"Skin of the eyebrow and fibres of orbicularis oculi"
+],
+"inn": [
+"Fasiyal sinir, temporal dallar",
+"Facial nerve, temporal branches"
+],
+"act": [
+"Kaşları kaldırır, alın derisini kırıştırır",
+"Raises the eyebrows and wrinkles the forehead"
+]
+},
+"ocp": {
+"org": [
+"Oksipital kemik, linea nuchae suprema lateral 2/3'ü ve mastoid çıkıntı",
+"Lateral two thirds of the highest nuchal line and mastoid process"
+],
+"ins": [
+"Epikranyal aponevroz",
+"Epicranial aponeurosis"
+],
+"inn": [
+"Fasiyal sinir, posterior aurikular dal",
+"Facial nerve, posterior auricular branch"
+],
+"act": [
+"Saçlı deriyi arkaya çeker",
+"Draws the scalp backwards"
+]
+},
+"tpp": {
+"org": [
+"Aurikulanın üstündeki fasya",
+"Fascia above the auricle"
+],
+"ins": [
+"Epikranyal aponevrozun lateral kenarı",
+"Lateral border of the epicranial aponeurosis"
+],
+"inn": [
+"Fasiyal sinir, temporal dallar",
+"Facial nerve, temporal branches"
+],
+"act": [
+"Saçlı deriyi gerer",
+"Tightens the scalp"
+]
+},
+"ooo": {
+"org": [
+"Frontal kemiğin nazal parçası, maksillanın frontal çıkıntısı, medial palpebral ligaman",
+"Nasal part of the frontal bone, frontal process of the maxilla, medial palpebral ligament"
+],
+"ins": [
+"Orbita çevresinde halka yapıp başladığı yere döner",
+"Encircles the orbit and returns to its origin"
+],
+"inn": [
+"Fasiyal sinir, temporal ve zigomatik dallar",
+"Facial nerve, temporal and zygomatic branches"
+],
+"act": [
+"Gözü sıkıca kapatır",
+"Closes the eyelids tightly"
+]
+},
+"oop": {
+"org": [
+"Medial palpebral ligaman",
+"Medial palpebral ligament"
+],
+"ins": [
+"Lateral palpebral rafe",
+"Lateral palpebral raphe"
+],
+"inn": [
+"Fasiyal sinir, temporal ve zigomatik dallar",
+"Facial nerve, temporal and zygomatic branches"
+],
+"act": [
+"Göz kapaklarını hafifçe kapatır (göz kırpma)",
+"Closes the eyelids gently (blinking)"
+]
+},
+"crg": {
+"org": [
+"Süpersiliyer arkın medial ucu",
+"Medial end of the superciliary arch"
+],
+"ins": [
+"Kaş ortası derisi",
+"Skin above the middle of the eyebrow"
+],
+"inn": [
+"Fasiyal sinir, temporal dallar",
+"Facial nerve, temporal branches"
+],
+"act": [
+"Kaşları aşağı ve mediale çeker",
+"Draws the eyebrows medially and downwards"
+]
+},
+"prc": {
+"org": [
+"Nazal kemiğin alt parçasını örten fasya",
+"Fascia over the lower nasal bone"
+],
+"ins": [
+"Glabella derisi",
+"Skin of the glabella"
+],
+"inn": [
+"Fasiyal sinir, bukkal dallar",
+"Facial nerve, buccal branches"
+],
+"act": [
+"Kaşların medial ucunu aşağı çeker",
+"Draws down the medial ends of the eyebrows"
+]
+},
+"nsl": {
+"org": [
+"Maksilla, kesici ve köpek dişlerinin üstü",
+"Maxilla above the incisor and canine teeth"
+],
+"ins": [
+"Burun kıkırdaklarının aponevrozu ve ala nasi",
+"Aponeurosis over the nasal cartilages and the ala"
+],
+"inn": [
+"Fasiyal sinir, bukkal dallar",
+"Facial nerve, buccal branches"
+],
+"act": [
+"Burun deliklerini daraltır ve genişletir",
+"Compresses and dilates the nares"
+]
+},
+"lla": {
+"org": [
+"Maksillanın frontal çıkıntısı",
+"Frontal process of the maxilla"
+],
+"ins": [
+"Ala nasi ve üst dudak",
+"Alar cartilage and upper lip"
+],
+"inn": [
+"Fasiyal sinir, zigomatik ve bukkal dallar",
+"Facial nerve, zygomatic and buccal branches"
+],
+"act": [
+"Üst dudağı kaldırır, burun deliğini genişletir",
+"Elevates the upper lip and dilates the naris"
+]
+},
+"lls": {
+"org": [
+"İnfraorbital kenarın hemen altı (maksilla ve zigomatik kemik)",
+"Just below the infraorbital margin (maxilla and zygomatic bone)"
+],
+"ins": [
+"Üst dudak kas dokusu",
+"Muscular substance of the upper lip"
+],
+"inn": [
+"Fasiyal sinir, zigomatik ve bukkal dallar",
+"Facial nerve, zygomatic and buccal branches"
+],
+"act": [
+"Üst dudağı kaldırır",
+"Elevates the upper lip"
+]
+},
+"zma": {
+"org": [
+"Zigomatik kemiğin lateral yüzü",
+"Lateral surface of the zygomatic bone"
+],
+"ins": [
+"Ağız köşesi (modiolus)",
+"Angle of the mouth (modiolus)"
+],
+"inn": [
+"Fasiyal sinir, zigomatik ve bukkal dallar",
+"Facial nerve, zygomatic and buccal branches"
+],
+"act": [
+"Ağız köşesini yukarı ve laterale çeker (gülme)",
+"Draws the angle of the mouth upwards and laterally (smiling)"
+]
+},
+"zmi": {
+"org": [
+"Zigomatik kemiğin ön yüzü",
+"Anterior surface of the zygomatic bone"
+],
+"ins": [
+"Üst dudağın lateral kısmı",
+"Lateral part of the upper lip"
+],
+"inn": [
+"Fasiyal sinir, zigomatik ve bukkal dallar",
+"Facial nerve, zygomatic and buccal branches"
+],
+"act": [
+"Üst dudağı kaldırır",
+"Elevates the upper lip"
+]
+},
+"lao": {
+"org": [
+"Maksillanın köpek çukuru (fossa canina), infraorbital foramenin altı",
+"Canine fossa of the maxilla, below the infraorbital foramen"
+],
+"ins": [
+"Ağız köşesi (modiolus)",
+"Angle of the mouth (modiolus)"
+],
+"inn": [
+"Fasiyal sinir, zigomatik ve bukkal dallar",
+"Facial nerve, zygomatic and buccal branches"
+],
+"act": [
+"Ağız köşesini kaldırır",
+"Elevates the angle of the mouth"
+]
+},
+"rsr": {
+"org": [
+"Parotis ve masseter fasyası",
+"Parotid and masseteric fascia"
+],
+"ins": [
+"Ağız köşesi derisi (modiolus)",
+"Skin at the angle of the mouth (modiolus)"
+],
+"inn": [
+"Fasiyal sinir, bukkal dallar",
+"Facial nerve, buccal branches"
+],
+"act": [
+"Ağız köşesini laterale çeker",
+"Draws the angle of the mouth laterally"
+]
+},
+"bcc": {
+"org": [
+"Maksilla ve mandibulanın molar dişleri hizasındaki alveolar çıkıntılar, pterigomandibular rafe",
+"Alveolar processes of the maxilla and mandible opposite the molars, pterygomandibular raphe"
+],
+"ins": [
+"Ağız köşesi ve orbikülaris oris",
+"Angle of the mouth and orbicularis oris"
+],
+"inn": [
+"Fasiyal sinir, bukkal dallar",
+"Facial nerve, buccal branches"
+],
+"act": [
+"Yanağı dişlere bastırır; çiğneme ve üflemeye yardım eder",
+"Presses the cheek against the teeth; assists mastication and blowing"
+]
+},
+"oor": {
+"org": [
+"Ağız çevresindeki kaslardan gelen lifler ve maksilla ile mandibulanın orta hatta yakın kısmı",
+"Fibres from the surrounding facial muscles and the maxilla and mandible near the midline"
+],
+"ins": [
+"Dudak derisi ve mukozası",
+"Skin and mucosa of the lips"
+],
+"inn": [
+"Fasiyal sinir, bukkal ve marjinal mandibular dallar",
+"Facial nerve, buccal and marginal mandibular branches"
+],
+"act": [
+"Dudakları kapatır ve büzer",
+"Closes and protrudes the lips"
+]
+},
+"dao": {
+"org": [
+"Mandibulanın oblik çizgisi",
+"Oblique line of the mandible"
+],
+"ins": [
+"Ağız köşesi (modiolus)",
+"Angle of the mouth (modiolus)"
+],
+"inn": [
+"Fasiyal sinir, marjinal mandibular dal",
+"Facial nerve, marginal mandibular branch"
+],
+"act": [
+"Ağız köşesini aşağı ve laterale çeker",
+"Draws the angle of the mouth downwards and laterally"
+]
+},
+"dli": {
+"org": [
+"Mandibulanın oblik çizgisi, mental foramen ile simfiz arası",
+"Oblique line of the mandible between the mental foramen and the symphysis"
+],
+"ins": [
+"Alt dudak derisi",
+"Skin of the lower lip"
+],
+"inn": [
+"Fasiyal sinir, marjinal mandibular dal",
+"Facial nerve, marginal mandibular branch"
+],
+"act": [
+"Alt dudağı aşağı ve laterale çeker",
+"Draws the lower lip downwards and laterally"
+]
+},
+"mnt": {
+"org": [
+"Mandibulanın kesici çukuru (fossa incisiva)",
+"Incisive fossa of the mandible"
+],
+"ins": [
+"Çene derisi",
+"Skin of the chin"
+],
+"inn": [
+"Fasiyal sinir, marjinal mandibular dal",
+"Facial nerve, marginal mandibular branch"
+],
+"act": [
+"Çene derisini kaldırır, alt dudağı öne iter",
+"Elevates the skin of the chin and protrudes the lower lip"
+]
+},
+"mss": {
+"org": [
+"Zigomatik arkın alt kenarının ön 2/3'ü",
+"Anterior two thirds of the lower border of the zygomatic arch"
+],
+"ins": [
+"Mandibula ramusunun lateral yüzü ve açısı",
+"Lateral surface of the ramus and angle of the mandible"
+],
+"inn": [
+"Masseterik sinir (mandibular sinir, V3)",
+"Masseteric nerve (mandibular nerve, V3)"
+],
+"act": [
+"Mandibulayı kaldırır (çiğneme)",
+"Elevates the mandible (mastication)"
+]
+},
+"msd": {
+"org": [
+"Zigomatik arkın derin yüzü ve arka 1/3'ü",
+"Deep surface and posterior third of the zygomatic arch"
+],
+"ins": [
+"Ramusun üst kısmı ve koronoid çıkıntı",
+"Upper ramus and coronoid process"
+],
+"inn": [
+"Masseterik sinir (V3)",
+"Masseteric nerve (V3)"
+],
+"act": [
+"Mandibulayı kaldırır ve geri çeker",
+"Elevates and retracts the mandible"
+]
+},
+"tmp": {
+"org": [
+"Temporal çukurun tabanı ve temporal fasya",
+"Floor of the temporal fossa and temporal fascia"
+],
+"ins": [
+"Koronoid çıkıntı ve ramusun ön kenarı",
+"Coronoid process and anterior border of the ramus"
+],
+"inn": [
+"Derin temporal sinirler (V3)",
+"Deep temporal nerves (V3)"
+],
+"act": [
+"Mandibulayı kaldırır; arka lifler geri çeker",
+"Elevates the mandible; posterior fibres retract it"
+]
+},
+"mpt": {
+"org": [
+"Lateral pterigoid plağın medial yüzü, maksiller tüber",
+"Medial surface of the lateral pterygoid plate, maxillary tuberosity"
+],
+"ins": [
+"Mandibula açısının medial yüzü",
+"Medial surface of the angle of the mandible"
+],
+"inn": [
+"Medial pterigoid sinir (V3)",
+"Nerve to medial pterygoid (V3)"
+],
+"act": [
+"Mandibulayı kaldırır ve öne iter",
+"Elevates and protrudes the mandible"
+]
+},
+"lpi": {
+"org": [
+"Lateral pterigoid plağın lateral yüzü",
+"Lateral surface of the lateral pterygoid plate"
+],
+"ins": [
+"Kondil boynundaki pterigoid çukur",
+"Pterygoid fovea on the neck of the condyle"
+],
+"inn": [
+"Lateral pterigoid sinir (V3)",
+"Nerve to lateral pterygoid (V3)"
+],
+"act": [
+"Mandibulayı öne iter ve ağzı açar",
+"Protrudes the mandible and opens the mouth"
+]
+},
+"lps": {
+"org": [
+"Sfenoid büyük kanadın infratemporal yüzü",
+"Infratemporal surface of the greater wing of the sphenoid"
+],
+"ins": [
+"Temporomandibular eklem kapsülü ve diski",
+"Capsule and disc of the temporomandibular joint"
+],
+"inn": [
+"Lateral pterigoid sinir (V3)",
+"Nerve to lateral pterygoid (V3)"
+],
+"act": [
+"Eklem diskini kapanış sırasında dengeler",
+"Stabilises the articular disc during closing"
+]
+},
+"pla": {
+"org": [
+"Pektoral ve deltoid bölgenin yüzeyel fasyası",
+"Superficial fascia of the pectoral and deltoid regions"
+],
+"ins": [
+"Mandibula alt kenarı, yanak ve ağız köşesi derisi",
+"Lower border of the mandible, skin of the cheek and angle of the mouth"
+],
+"inn": [
+"Fasiyal sinir, servikal dal",
+"Facial nerve, cervical branch"
+],
+"act": [
+"Boyun derisini gerer, ağız köşesini aşağı çeker",
+"Tenses the skin of the neck and depresses the angle of the mouth"
+],
+"blk": [
+"Yüzeyel servikal pleksus bloğunda iğne platismayı geçer; LA platisma ile yüzeyel servikal fasyanın yatırım tabakası arasına ya da hemen altına verilir.",
+"In the superficial cervical plexus block the needle passes through platysma; LA is placed between platysma and the investing layer of the deep cervical fascia or just beneath it."
+]
+},
+"dga": {
+"org": [
+"Mandibulanın digastrik çukuru",
+"Digastric fossa of the mandible"
+],
+"ins": [
+"Hiyoid kemiğe bağlanan ara tendon",
+"Intermediate tendon attached to the hyoid bone"
+],
+"inn": [
+"Milohiyoid sinir (V3)",
+"Nerve to mylohyoid (V3)"
+],
+"act": [
+"Hiyoidi kaldırır, mandibulayı indirir",
+"Elevates the hyoid and depresses the mandible"
+]
+},
+"dgp": {
+"org": [
+"Temporal kemiğin mastoid çentiği",
+"Mastoid notch of the temporal bone"
+],
+"ins": [
+"Hiyoid kemiğe bağlanan ara tendon",
+"Intermediate tendon attached to the hyoid bone"
+],
+"inn": [
+"Fasiyal sinir",
+"Facial nerve"
+],
+"act": [
+"Hiyoidi kaldırır ve geri çeker",
+"Elevates and retracts the hyoid"
+]
+},
+"sty": {
+"org": [
+"Stiloid çıkıntı",
+"Styloid process"
+],
+"ins": [
+"Hiyoid kemik gövdesi",
+"Body of the hyoid bone"
+],
+"inn": [
+"Fasiyal sinir",
+"Facial nerve"
+],
+"act": [
+"Hiyoidi kaldırır ve geri çeker",
+"Elevates and retracts the hyoid"
+]
+},
+"myl": {
+"org": [
+"Mandibulanın milohiyoid çizgisi",
+"Mylohyoid line of the mandible"
+],
+"ins": [
+"Milohiyoid rafe ve hiyoid gövdesi",
+"Mylohyoid raphe and body of the hyoid"
+],
+"inn": [
+"Milohiyoid sinir (V3)",
+"Nerve to mylohyoid (V3)"
+],
+"act": [
+"Ağız tabanını ve hiyoidi kaldırır",
+"Elevates the floor of the mouth and the hyoid"
+]
+},
+"gnh": {
+"org": [
+"Mandibulanın alt mental dikeni",
+"Inferior mental spine of the mandible"
+],
+"ins": [
+"Hiyoid gövdesi",
+"Body of the hyoid"
+],
+"inn": [
+"C1 lifleri (hipoglossal sinir yoluyla)",
+"C1 fibres (via the hypoglossal nerve)"
+],
+"act": [
+"Hiyoidi öne ve yukarı çeker",
+"Draws the hyoid forwards and upwards"
+]
+},
+"sth": {
+"org": [
+"Manubriumun arka yüzü ve klavikulanın medial ucu",
+"Posterior manubrium and medial end of the clavicle"
+],
+"ins": [
+"Hiyoid gövdesi",
+"Body of the hyoid"
+],
+"inn": [
+"Ansa servikalis (C1–C3)",
+"Ansa cervicalis (C1–C3)"
+],
+"act": [
+"Hiyoidi indirir",
+"Depresses the hyoid"
+]
+},
+"stt": {
+"org": [
+"Manubriumun arka yüzü",
+"Posterior surface of the manubrium"
+],
+"ins": [
+"Tiroid kıkırdağın oblik çizgisi",
+"Oblique line of the thyroid cartilage"
+],
+"inn": [
+"Ansa servikalis (C1–C3)",
+"Ansa cervicalis (C1–C3)"
+],
+"act": [
+"Larinksi indirir",
+"Depresses the larynx"
+]
+},
+"thh": {
+"org": [
+"Tiroid kıkırdağın oblik çizgisi",
+"Oblique line of the thyroid cartilage"
+],
+"ins": [
+"Hiyoid büyük boynuzu ve gövdesi",
+"Greater horn and body of the hyoid"
+],
+"inn": [
+"C1 lifleri (hipoglossal sinir yoluyla)",
+"C1 fibres (via the hypoglossal nerve)"
+],
+"act": [
+"Hiyoidi indirir, larinksi kaldırır",
+"Depresses the hyoid and elevates the larynx"
+]
+},
+"psc": {
+"org": [
+"C4–C6 transvers çıkıntılarının posterior tüberkülleri",
+"Posterior tubercles of the transverse processes of C4–C6"
+],
+"ins": [
+"2. kaburganın dış yüzü",
+"Outer surface of the second rib"
+],
+"inn": [
+"C6–C8 ventral dalları",
+"Ventral rami of C6–C8"
+],
+"act": [
+"2. kaburgayı kaldırır, boynu yana büker",
+"Elevates the second rib and laterally flexes the neck"
+]
+},
+"lcs": {
+"org": [
+"C3–C5 transvers çıkıntılarının anterior tüberkülleri",
+"Anterior tubercles of the transverse processes of C3–C5"
+],
+"ins": [
+"Atlasın anterior tüberkülü",
+"Anterior tubercle of the atlas"
+],
+"inn": [
+"C2–C6 ventral dalları",
+"Ventral rami of C2–C6"
+],
+"act": [
+"Boynu öne büker",
+"Flexes the neck"
+]
+},
+"lcv": {
+"org": [
+"C5–T3 vertebra cisimlerinin ön yüzü",
+"Anterior surfaces of the bodies of C5–T3"
+],
+"ins": [
+"C2–C4 vertebra cisimlerinin ön yüzü",
+"Anterior surfaces of the bodies of C2–C4"
+],
+"inn": [
+"C2–C6 ventral dalları",
+"Ventral rami of C2–C6"
+],
+"act": [
+"Boynu öne büker",
+"Flexes the neck"
+]
+},
+"lci": {
+"org": [
+"T1–T3 vertebra cisimlerinin ön yüzü",
+"Anterior surfaces of the bodies of T1–T3"
+],
+"ins": [
+"C5–C6 transvers çıkıntılarının anterior tüberkülleri",
+"Anterior tubercles of the transverse processes of C5–C6"
+],
+"inn": [
+"C2–C6 ventral dalları",
+"Ventral rami of C2–C6"
+],
+"act": [
+"Boynu öne büker ve döndürür",
+"Flexes and rotates the neck"
+]
+},
+"lca": {
+"org": [
+"C3–C6 transvers çıkıntılarının anterior tüberkülleri",
+"Anterior tubercles of the transverse processes of C3–C6"
+],
+"ins": [
+"Oksipital kemiğin bazilar parçası",
+"Basilar part of the occipital bone"
+],
+"inn": [
+"C1–C3 ventral dalları",
+"Ventral rami of C1–C3"
+],
+"act": [
+"Başı öne büker",
+"Flexes the head"
+],
+"blk": [
+"Derin servikal pleksus bloğunda prevertebral fasyanın altında, C2–C4 transvers çıkıntılarının önündeki komşuluktadır.",
+"In the deep cervical plexus block it lies beneath the prevertebral fascia in front of the C2–C4 transverse processes."
+]
+},
+"rca": {
+"org": [
+"Atlasın lateral kütlesi",
+"Lateral mass of the atlas"
+],
+"ins": [
+"Oksipital kemiğin bazilar parçası",
+"Basilar part of the occipital bone"
+],
+"inn": [
+"C1–C2 ventral dalları",
+"Ventral rami of C1–C2"
+],
+"act": [
+"Başı öne büker",
+"Flexes the head"
+]
+},
+"rcl": {
+"org": [
+"Atlasın transvers çıkıntısı",
+"Transverse process of the atlas"
+],
+"ins": [
+"Oksipital kemiğin juguler çıkıntısı",
+"Jugular process of the occipital bone"
+],
+"inn": [
+"C1–C2 ventral dalları",
+"Ventral rami of C1–C2"
+],
+"act": [
+"Başı yana büker",
+"Laterally flexes the head"
+]
+},
+"spc": {
+"org": [
+"Ligamentum nuchae alt yarısı, C7–T3 spinöz çıkıntıları",
+"Lower half of the ligamentum nuchae, spinous processes of C7–T3"
+],
+"ins": [
+"Mastoid çıkıntı ve linea nuchae superior lateral 1/3'ü",
+"Mastoid process and lateral third of the superior nuchal line"
+],
+"inn": [
+"Orta servikal spinal sinirlerin dorsal dalları",
+"Dorsal rami of the middle cervical spinal nerves"
+],
+"act": [
+"Başı geriye büker ve aynı tarafa döndürür",
+"Extends the head and rotates it to the same side"
+]
+},
+"spv": {
+"org": [
+"T3–T6 spinöz çıkıntıları",
+"Spinous processes of T3–T6"
+],
+"ins": [
+"C1–C3 transvers çıkıntılarının posterior tüberkülleri",
+"Posterior tubercles of the transverse processes of C1–C3"
+],
+"inn": [
+"Alt servikal spinal sinirlerin dorsal dalları",
+"Dorsal rami of the lower cervical spinal nerves"
+],
+"act": [
+"Boynu geriye büker ve aynı tarafa döndürür",
+"Extends the neck and rotates it to the same side"
+]
+},
+"ssc": {
+"org": [
+"C4–T6 transvers ve artiküler çıkıntıları",
+"Transverse and articular processes of C4–T6"
+],
+"ins": [
+"Oksipital kemik, linea nuchae superior ile inferior arası",
+"Occipital bone between the superior and inferior nuchal lines"
+],
+"inn": [
+"Servikal spinal sinirlerin dorsal dalları",
+"Dorsal rami of the cervical spinal nerves"
+],
+"act": [
+"Başı geriye büker",
+"Extends the head"
+]
+},
+"ssv": {
+"org": [
+"T1–T6 transvers çıkıntıları",
+"Transverse processes of T1–T6"
+],
+"ins": [
+"C2–C5 spinöz çıkıntıları",
+"Spinous processes of C2–C5"
+],
+"inn": [
+"Servikal spinal sinirlerin dorsal dalları",
+"Dorsal rami of the cervical spinal nerves"
+],
+"act": [
+"Boynu geriye büker, karşı tarafa döndürür",
+"Extends the neck and rotates it to the opposite side"
+]
+},
+"lgc": {
+"org": [
+"T1–T5 transvers çıkıntıları, C4–C7 artiküler çıkıntıları",
+"Transverse processes of T1–T5, articular processes of C4–C7"
+],
+"ins": [
+"Mastoid çıkıntının arka kenarı",
+"Posterior margin of the mastoid process"
+],
+"inn": [
+"Servikal spinal sinirlerin dorsal dalları",
+"Dorsal rami of the cervical spinal nerves"
+],
+"act": [
+"Başı geriye büker ve aynı tarafa döndürür",
+"Extends the head and rotates it to the same side"
+]
+},
+"rpm": {
+"org": [
+"Aksisin spinöz çıkıntısı",
+"Spinous process of the axis"
+],
+"ins": [
+"Linea nuchae inferior lateral kısmı",
+"Lateral part of the inferior nuchal line"
+],
+"inn": [
+"Subokspital sinir (C1 dorsal dalı)",
+"Suboccipital nerve (dorsal ramus of C1)"
+],
+"act": [
+"Başı geriye büker ve aynı tarafa döndürür",
+"Extends the head and rotates it to the same side"
+]
+},
+"rpn": {
+"org": [
+"Atlasın posterior tüberkülü",
+"Posterior tubercle of the atlas"
+],
+"ins": [
+"Linea nuchae inferior medial kısmı",
+"Medial part of the inferior nuchal line"
+],
+"inn": [
+"Subokspital sinir (C1 dorsal dalı)",
+"Suboccipital nerve (dorsal ramus of C1)"
+],
+"act": [
+"Başı geriye büker",
+"Extends the head"
+]
+},
+"ocs": {
+"org": [
+"Atlasın transvers çıkıntısı",
+"Transverse process of the atlas"
+],
+"ins": [
+"Oksipital kemik, linea nuchae superior ile inferior arası",
+"Occipital bone between the superior and inferior nuchal lines"
+],
+"inn": [
+"Subokspital sinir (C1 dorsal dalı)",
+"Suboccipital nerve (dorsal ramus of C1)"
+],
+"act": [
+"Başı geriye ve yana büker",
+"Extends and laterally flexes the head"
+]
+},
+"oci": {
+"org": [
+"Aksisin spinöz çıkıntısı",
+"Spinous process of the axis"
+],
+"ins": [
+"Atlasın transvers çıkıntısı",
+"Transverse process of the atlas"
+],
+"inn": [
+"Subokspital sinir (C1 dorsal dalı)",
+"Suboccipital nerve (dorsal ramus of C1)"
+],
+"act": [
+"Atlası ve başı aynı tarafa döndürür",
+"Rotates the atlas and head to the same side"
+],
+"blk": [
+"Büyük oksipital sinir bu kasın alt kenarını dolanıp yüzeyelleşir; USG ile büyük oksipital sinir bloğunda C2 düzeyinde kasın yüzeyinde hedeflenir.",
+"The greater occipital nerve curves around the lower border of this muscle; in the ultrasound-guided greater occipital nerve block it is targeted on the superficial surface of this muscle at C2."
+]
+},
+"sub": {
+"org": [
+"Subskapular çukur",
+"Subscapular fossa"
+],
+"ins": [
+"Humerus küçük tüberkülü",
+"Lesser tubercle of the humerus"
+],
+"inn": [
+"Üst ve alt subskapular sinirler (C5–C6)",
+"Upper and lower subscapular nerves (C5–C6)"
+],
+"act": [
+"Kolun iç rotasyonu ve addüksiyonu",
+"Internal rotation and adduction of the arm"
+]
+},
+"scl": {
+"org": [
+"1. kaburga ile kıkırdağının birleşim yeri",
+"Junction of the first rib and its costal cartilage"
+],
+"ins": [
+"Klavikula orta 1/3'ünün alt yüzündeki oluk",
+"Groove on the inferior surface of the middle third of the clavicle"
+],
+"inn": [
+"Subklavius siniri (C5–C6)",
+"Nerve to subclavius (C5–C6)"
+],
+"act": [
+"Klavikulayı sternoklaviküler ekleme doğru çeker ve sabitler",
+"Anchors the clavicle and draws it towards the sternoclavicular joint"
+]
+},
+"cca": {
+"blk": [
+"Servikal pleksus bloğunda ara yaklaşımda iğne SKM'nin arka kenarından, karotis kılıfının lateralinden ilerler; karotis kılıfına girmemek esastır.",
+"In the intermediate cervical plexus block the needle advances from the posterior border of SCM lateral to the carotid sheath; entry into the carotid sheath must be avoided."
+]
+},
+"ijv": {
+"blk": [
+"Karotisin lateralinde, SKM'nin derinindedir; servikal pleksus ve interskalen bloklarda damar içi enjeksiyondan kaçınmak için renkli Doppler ile tanımlanır.",
+"Lies lateral to the carotid, deep to SCM; identified with colour Doppler in cervical plexus and interscalene blocks to avoid intravascular injection."
+]
+},
+"cn11": {
+"org": [
+"Medulla oblongata ve C1–C5 segmentleri; juguler foramenden çıkar",
+"Medulla oblongata and C1–C5 segments; exits through the jugular foramen"
+],
+"act": [
+"Sternokleidomastoid ve trapez kaslarının motor siniri",
+"Motor supply of sternocleidomastoid and trapezius"
+],
+"blk": [
+"SKM'nin arka kenarından, büyük aurikular sinirin çıkış noktasının yaklaşık 1 cm üstünde çıkar ve posterior üçgeni levator skapulanın yüzeyinde çaprazlar; yüzeyel ve ara servikal pleksus bloğunda geçici trapez güçsüzlüğü bildirilmiştir.",
+"Emerges from the posterior border of SCM about 1 cm above the emergence of the great auricular nerve and crosses the posterior triangle on levator scapulae; transient trapezius weakness has been reported after superficial and intermediate cervical plexus blocks."
+]
+},
+"cn7": {
+"org": [
+"Stilomastoid foramenden çıkar, parotis bezine girer",
+"Exits the stylomastoid foramen and enters the parotid gland"
+],
+"act": [
+"Mimik kaslarının motor siniri; parotis içinde beş dala ayrılır",
+"Motor supply of the muscles of facial expression; divides into five branches within the parotid"
+],
+"blk": [
+"Yüksek (C2 düzeyinde) servikal pleksus bloğunda LA parotis bölgesine yayılırsa marjinal mandibular dal tutulabilir.",
+"If LA spreads to the parotid region in a high (C2) cervical plexus block, the marginal mandibular branch may be affected."
+]
+},
+"cn7m": {
+"org": [
+"Fasiyal sinirin parotis içi dalı",
+"Intraparotid branch of the facial nerve"
+],
+"act": [
+"Alt dudak ve çene kasları",
+"Muscles of the lower lip and chin"
+],
+"blk": [
+"Mandibula alt kenarı boyunca, fasiyal damarların yüzeyinden geçer.",
+"Runs along the lower border of the mandible, superficial to the facial vessels."
+]
+},
+"cn12": {
+"org": [
+"Medulla oblongata; hipoglossal kanaldan çıkar",
+"Medulla oblongata; exits through the hypoglossal canal"
+],
+"act": [
+"Dilin iç ve dış kaslarının (palatoglossus hariç) motor siniri",
+"Motor supply of the intrinsic and extrinsic muscles of the tongue (except palatoglossus)"
+],
+"blk": [
+"İnternal ve eksternal karotis arterlerini lateralden çaprazlar; derin servikal pleksus bloğunda nadiren tutulur.",
+"Crosses the internal and external carotid arteries laterally; rarely affected by deep cervical plexus block."
+]
+},
+"cn10": {
+"org": [
+"Medulla oblongata; juguler foramenden çıkar",
+"Medulla oblongata; exits through the jugular foramen"
+],
+"act": [
+"Farinks, larinks ve göğüs-karın organlarının parasempatik ve motor siniri",
+"Parasympathetic and motor supply of the pharynx, larynx and thoracoabdominal viscera"
+],
+"blk": [
+"Karotis kılıfında, ana karotis arter ile İJV'nin arasında ve arkasındadır; derin servikal pleksus bloğunda LA kılıfa yayılırsa ses kısıklığı görülebilir.",
+"Lies within the carotid sheath between and behind the common carotid artery and IJV; hoarseness may follow spread of LA into the sheath after deep cervical plexus block."
+]
+},
+"ansa": {
+"org": [
+"Üst kök C1 (hipoglossal sinirle seyreder), alt kök C2–C3",
+"Superior root C1 (travels with the hypoglossal nerve), inferior root C2–C3"
+],
+"act": [
+"Sternohiyoid, sternotiroid ve omohiyoid kasların motor siniri",
+"Motor supply of sternohyoid, sternothyroid and omohyoid"
+],
+"blk": [
+"Karotis kılıfının önünde ya da içinde ilmek yapar; ara servikal pleksus bloğunda LA bu düzeye yayılabilir.",
+"Forms a loop in front of or within the carotid sheath; LA may reach this level after intermediate cervical plexus block."
+]
+},
+"sym": {
+"org": [
+"T1–T2 preganglionik lifleri; zincir longus kolli ve kapitisin önünde yükselir",
+"Preganglionic fibres from T1–T2; the trunk ascends in front of longus colli and capitis"
+],
+"act": [
+"Baş, boyun ve üst ekstremitenin sempatik innervasyonu",
+"Sympathetic supply of the head, neck and upper limb"
+],
+"blk": [
+"Prevertebral fasyanın altındadır; derin servikal pleksus bloğunda Horner sendromu bu zincire yayılımı gösterir.",
+"Lies beneath the prevertebral fascia; Horner syndrome after deep cervical plexus block indicates spread to this trunk."
+]
+},
+"gon": {
+"org": [
+"C2 dorsal dalının medial dalı",
+"Medial branch of the dorsal ramus of C2"
+],
+"act": [
+"Oksipital saçlı derinin duyusu",
+"Sensation of the occipital scalp"
+],
+"blk": [
+"Obliquus kapitis inferiorun alt kenarını dolanır, semispinalis kapitis ile trapezi delerek yüzeyelleşir; servikal pleksus (ventral dallar) bloğuyla anestezi olmaz.",
+"Curves around the lower border of obliquus capitis inferior and becomes superficial by piercing semispinalis capitis and trapezius; it is not anaesthetised by cervical plexus (ventral rami) block."
+]
+},
+"bp": {
+"org": [
+"C5–T1 ventral dalları",
+"Ventral rami of C5–T1"
+],
+"act": [
+"Üst ekstremitenin motor ve duyu siniri",
+"Motor and sensory supply of the upper limb"
+],
+"blk": [
+"Anterior ve orta skalen kaslar arasında iner; ara servikal pleksus bloğunda LA'nın interskalen aralığa yayılması üst trunkus blokajı yapabilir.",
+"Descends between the anterior and middle scalene muscles; spread of LA into the interscalene groove after intermediate cervical plexus block may block the upper trunk."
+]
+},
+"eca": {
+"org": [
+"Ana karotis arterin çatallanması (tiroid kıkırdağın üst kenarı, C3–C4)",
+"Bifurcation of the common carotid artery (upper border of the thyroid cartilage, C3–C4)"
+],
+"act": [
+"Tiroid, dil, yüz, saçlı deri ve çene bölgesini besler",
+"Supplies the thyroid, tongue, face, scalp and jaw"
+]
+},
+"faa": {
+"org": [
+"Eksternal karotis arter (lingual arterin hemen üstü)",
+"External carotid artery (just above the lingual artery)"
+],
+"act": [
+"Yüz, dudaklar ve burun",
+"Face, lips and nose"
+],
+"blk": [
+"Masseterin ön kenarında mandibula alt kenarını çaprazlar; burada nabzı ele gelir.",
+"Crosses the lower border of the mandible at the anterior edge of masseter, where its pulse is palpable."
+]
+},
+"stp": {
+"org": [
+"Eksternal karotis arterin terminal dalı (kondil boynu arkasında)",
+"Terminal branch of the external carotid artery (behind the neck of the condyle)"
+],
+"act": [
+"Temporal bölge ve saçlı deri",
+"Temporal region and scalp"
+],
+"blk": [
+"Tragusun önünde nabzı ele gelir; aurikulotemporal sinir arterin hemen arkasında seyreder.",
+"Its pulse is palpable in front of the tragus; the auriculotemporal nerve runs just behind the artery."
+]
+},
+"tca": {
+"org": [
+"Tiroservikal trunkus",
+"Thyrocervical trunk"
+],
+"act": [
+"Trapez, levator skapula ve posterior üçgen",
+"Trapezius, levator scapulae and the posterior triangle"
+],
+"blk": [
+"Anterior skalen kas ve brakiyal pleksusun önünden laterale geçer; ara servikal pleksus ve interskalen bloklarda renkli Doppler ile tanınır.",
+"Passes laterally in front of the anterior scalene and brachial plexus; identified with colour Doppler in intermediate cervical plexus and interscalene blocks."
+]
+},
+"ejv": {
+"org": [
+"Retromandibular venin arka dalı ile posterior aurikular venin birleşmesi (mandibula açısının altında)",
+"Union of the posterior division of the retromandibular vein and the posterior auricular vein (below the angle of the mandible)"
+],
+"act": [
+"Saçlı deri ve yüzün derin dokularının venöz drenajı; subklavyen vene açılır",
+"Venous drainage of the scalp and deep face; drains into the subclavian vein"
+],
+"blk": [
+"SKM'nin yüzeyinden aşağı-arkaya çaprazlar; yüzeyel servikal pleksus bloğunda iğne girişinde görülür ve kaçınılır.",
+"Crosses the surface of SCM downwards and backwards; seen and avoided at needle entry in the superficial cervical plexus block."
+]
+}
+}

@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "kaynaklar",
   "aciklama": "Kaynak künyeleri ve bağlantıları",
-  "surum": "1.10.0",
+  "surum": "1.11.0",
   "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi). 1.8.0 (26 Aralık 2026): laparoskopik inguinal herni onarımı için 16 kaynak eklendi (PubMed ile eşleştirildi). 1.8.1 (27 Aralık 2026): laparoskopik herni için M-TAPA ve OSTAP randomize çalışmaları eklendi (PubMed ile eşleştirildi). 1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.9.0 (27 Aralık 2026): laparoskopik kolesistektomi ve apendektomi için PROSPECT apendektomi 2024 ve 14 güncel meta-analiz/RKÇ eklendi (PubMed ile eşleştirildi). 1.10.0 (1 Ocak 2027): PROSPECT özofajektomi (Mertes ve ark., Eur J Anaesthesiol 2027) ve ICAROS kalça kırığı nöroaksiyel/genel anestezi uzlaşı önerisi (Memtsoudis ve ark., Anaesthesia 2026) eklendi (PubMed ve tam metin/özetle eşleştirildi)."
+  "not": "1.2.0: 371 DOI/PMID kaynağı PubMed ile eşleştirildi; ilk yazar etiketleri düzeltildi/eklendi (Gürkan sırası belirtildi), Air Med J dergi adı, Kaya 2013 yılı düzeltildi; PROSPECT künyeleri tamamlandı; PROSPECT omuz artroplastisi 2026 ve prostatektomi 2021 güncellemesi eklendi. 1.3.0: PROSPECT açık kolorektal (2024) ve açık karaciğer rezeksiyonu (2021) önerileri eklendi; geliştirici hekim onayı. 1.4.0: güvenlik bölümü, yeni ortopedik cerrahiler ve bloklar için 33 kaynak eklendi. Geliştirici hekim onayı (2026-11-28). 1.5.0: femur cisim kırığı, distal radius/önkol ve ayak bileği artroskopisi kaynakları eklendi. Geliştirici hekim onayı (2026-11-28). 1.6.0 (3 Aralık 2026): romboid interkostal blok kaynakları eklendi (PubMed ile eşleştirildi). 1.6.1 (11 Aralık 2026): sezaryen QL/TAP meta-analizleri eklendi (PubMed ile eşleştirildi). 1.7.0 (20 Aralık 2026): TFPB, iliak krest grefti ve varikoselektomi için 10 kaynak eklendi (PubMed ile eşleştirildi). 1.8.0 (26 Aralık 2026): laparoskopik inguinal herni onarımı için 16 kaynak eklendi (PubMed ile eşleştirildi). 1.8.1 (27 Aralık 2026): laparoskopik herni için M-TAPA ve OSTAP randomize çalışmaları eklendi (PubMed ile eşleştirildi). 1.8.0 (27 Aralık 2026): OSTAP için 18 kaynak eklendi (PubMed ile eşleştirildi). 1.9.0 (27 Aralık 2026): laparoskopik kolesistektomi ve apendektomi için PROSPECT apendektomi 2024 ve 14 güncel meta-analiz/RKÇ eklendi (PubMed ile eşleştirildi). 1.10.0 (1 Ocak 2027): PROSPECT özofajektomi (Mertes ve ark., Eur J Anaesthesiol 2027) ve ICAROS kalça kırığı nöroaksiyel/genel anestezi uzlaşı önerisi (Memtsoudis ve ark., Anaesthesia 2026) eklendi (PubMed ve tam metin/özetle eşleştirildi). 1.11.0 (1 Ocak 2027): servikal pleksus bloğu (yüzeyel/ara) için 11 kaynak; tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları için 6 kaynak eklendi (PubMed ile eşleştirildi)."
  },
  "data": {
   "ESAIC": {
@@ -787,6 +787,74 @@
    "icaros_hip26": {
     "t": "ICAROS uzlaşı önerisi, Anaesthesia 2026 (Memtsoudis ve ark.): kalça kırığı cerrahisinde nöroaksiyel ve genel anestezi; sistematik derleme ve meta-analiz (133 çalışma) + 71 üyeli Delphi paneli; kontrendikasyon yoksa ve olanaklar yeterliyse postoperatif komplikasyonları azaltmak için nöroaksiyel anestezi tercih edilen tekniktir. doi 10.1111/anae.70465",
     "u": "https://doi.org/10.1111/anae.70465"
+   },
+   "scp_kim18": {
+    "t": "Teknik ve sınıflama (yüzeyel, ara, derin), Korean J Anesthesiol 2018 (Kim): servikal pleksus bloğu derlemesi",
+    "u": "https://doi.org/10.4097/kja.d.18.00143"
+   },
+   "scp_seidel15": {
+    "t": "Kadavra çalışması, Anaesthesist 2015 (Seidel): USG eşliğinde ara servikal pleksus bloğu, C2–C4 kompartmanı",
+    "u": "https://doi.org/10.1007/s00101-015-0018-6"
+   },
+   "scp_pandit03": {
+    "t": "Kadavra çalışması, Br J Anaesth 2003 (Pandit): yüzeyel servikal pleksus bloğunda enjektatın yayılımı",
+    "u": "https://doi.org/10.1093/bja/aeg250"
+   },
+   "scp_tran10": {
+    "t": "RKÇ, Reg Anesth Pain Med 2010 (Tran): USG eşliğinde ve işaretlere göre yüzeyel servikal pleksus bloğu",
+    "u": "https://doi.org/10.1097/AAP.0b013e3181faa11c"
+   },
+   "scp_pandit07": {
+    "t": "Sistematik derleme, Br J Anaesth 2007 (Pandit): karotis endarterektomisinde yüzeyel/ara ve derin blok komplikasyonları",
+    "u": "https://doi.org/10.1093/bja/aem160"
+   },
+   "scp_opperer22": {
+    "t": "RKÇ, Reg Anesth Pain Med 2022 (Opperer): servikal pleksus bloğunun derinliği ve frenik sinir bloğu",
+    "u": "https://doi.org/10.1136/rapm-2021-102851"
+   },
+   "scp_mayhew18": {
+    "t": "Meta-analiz, Br J Anaesth 2018 (Mayhew): tiroid cerrahisinde iki taraflı yüzeyel servikal pleksus bloğu (14 RKÇ)",
+    "u": "https://doi.org/10.1016/j.bja.2017.11.083"
+   },
+   "scp_wilson23": {
+    "t": "Meta-analiz, Indian J Anaesth 2023 (Wilson): tiroid cerrahisinde iki taraflı yüzeyel servikal pleksus bloğu, güncelleme (31 çalışma)",
+    "u": "https://doi.org/10.4103/ija.ija_806_22"
+   },
+   "scp_warschkow12": {
+    "t": "Meta-analiz, Thyroid 2012 (Warschkow): genel anesteziye eklenen iki taraflı yüzeyel servikal pleksus bloğu (8 RKÇ; etki küçük)",
+    "u": "https://doi.org/10.1089/thy.2011.0260"
+   },
+   "scp_zhuo22": {
+    "t": "RKÇ, Anesth Analg 2022 (Zhuo): klavikula cerrahisinde klavipektoral blok + ara servikal pleksus bloğu ile interskalen + ara servikal pleksus bloğu",
+    "u": "https://doi.org/10.1213/ANE.0000000000005911"
+   },
+   "scp_han23": {
+    "t": "Prospektif çalışma, J Pers Med 2023 (Han): artroskopik omuz cerrahisinde ara servikal pleksus + kostoklaviküler blok",
+    "u": "https://doi.org/10.3390/jpm13071080"
+   },
+   "thy_betancourt24": {
+    "t": "Sistematik derleme ve meta-analiz, Eur Arch Otorhinolaryngol 2024 (Betancourt, Sanabria): tiroidektomide iki taraflı yüzeyel servikal pleksus bloğu, 34 RKÇ, 2.519 hasta",
+    "u": "https://doi.org/10.1007/s00405-024-08626-9"
+   },
+   "thy_chen25": {
+    "t": "Sistematik derleme ve meta-analiz, Med Sci Monit 2025 (Chen ve ark.): tiroid ve paratiroid cerrahisinde iki taraflı yüzeyel servikal pleksus bloğu, 20 çalışma, 1.507 hasta",
+    "u": "https://doi.org/10.12659/MSM.949684"
+   },
+   "thy_jiang20": {
+    "t": "Sistematik derleme ve meta-analiz, Minerva Chir 2020 (Jiang ve ark.): tiroidektomide bupivakain ile yara infiltrasyonu ve iki taraflı yüzeyel servikal pleksus bloğu, 18 RKÇ, 1.308 hasta",
+    "u": "https://doi.org/10.23736/S0026-4733.20.08255-3"
+   },
+   "cea_cochrane21": {
+    "t": "Cochrane sistematik derlemesi, 2021 (Rerkasem ve ark.): karotis endarterektomisinde lokal (bölgesel) ve genel anestezi, 16 RKÇ, 4.839 hasta",
+    "u": "https://doi.org/10.1002/14651858.CD000126.pub5"
+   },
+   "cea_gala08": {
+    "t": "Çok merkezli RKÇ, Lancet 2008 (GALA): karotis cerrahisinde genel ve lokal anestezi, 3.526 hasta",
+    "u": "https://doi.org/10.1016/S0140-6736(08)61699-2"
+   },
+   "cea_turhan25": {
+    "t": "RKÇ, BMC Anesthesiol 2025 (Turhan ve ark.): karotis endarterektomisinde USG eşliğinde ara ve derin servikal pleksus bloğu, 81 hasta",
+    "u": "https://doi.org/10.1186/s12871-025-03460-w"
    }
   },
   "ASRA5SRC": {

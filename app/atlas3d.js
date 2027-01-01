@@ -242,7 +242,7 @@ export function buildDeepLayers(kind, arm) {
   var BONE = PAL.bone, NRV = PAL.nerve, ART = PAL.artery, VEN = PAL.vein, MUS = PAL.muscle;
   function zb(y) { return -0.30 * tp(y)[1]; }            /* vertebra cismi merkezi */
   function zc(y) { return zb(y) - 0.03; }               /* spinal kanal merkezi */
-  if (kind === 'neck' || kind === 'plexus') {
+  if (kind === 'neck' || kind === 'plexus' || kind === 'cerv') {
     for (var y = 1.475; y < 1.565; y += 0.02) { var c = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.015, 16), M(BONE)); c.position.set(0, y, -0.014); root.add(c); [-1, 1].forEach(function (sd) { sph(V(0.022 * sd, y, -0.006), 0.005, BONE); }); }
     [-1, 1].forEach(function (sd) {
       tube([V(0.009 * sd, 1.47, 0.0), V(0.009 * sd, 1.565, -0.002)], 0.0042, MUS);                     /* longus colli */
@@ -258,6 +258,20 @@ export function buildDeepLayers(kind, arm) {
     tube([V(0, 1.465, 0.033), V(0, 1.565, 0.035)], 0.009, 0xd8dde0, 0.7);  /* trakea */
     tube([V(0.006, 1.465, 0.016), V(0.005, 1.565, 0.016)], 0.005, 0xd98c8c); /* özofagus (sola deviye) */
     box(V(0, 1.483, 0.041), 0.026, 0.011, 0.006, 0xb56a5a);                   /* tiroid isthmusu: 2.–4. trakea halkası (Mangalgiri 2014) */
+    if (kind === 'cerv') {
+      /* süperfisyal servikal pleksus: C2–C4 ön dalları SKM'nin arka kenarının orta noktasında (punctum nervosum) yüzeyelleşir; dallar küçük oksipital, büyük aurikular, transvers servikal ve supraklaviküler sinirler (Kim 2018; Seidel 2015). Şematiktir. */
+      [-1, 1].forEach(function (sd) {
+        var P = V(0.048 * sd, 1.525, 0.006);
+        tube([V(0.024 * sd, 1.548, -0.004), V(0.036 * sd, 1.538, 0.0), P], 0.0018, NRV);                                     /* C2–C4 ön dalları (pleksus) */
+        tube([P, V(0.05 * sd, 1.56, -0.01), V(0.045 * sd, 1.6, -0.035)], 0.0009, NRV);                                          /* küçük oksipital sinir (C2) */
+        tube([P, V(0.052 * sd, 1.55, 0.012), V(0.055 * sd, 1.585, 0.01), V(0.058 * sd, 1.62, 0.0)], 0.0011, NRV);              /* büyük aurikular sinir (C2–C3) */
+        tube([P, V(0.045 * sd, 1.523, 0.03), V(0.025 * sd, 1.52, 0.045)], 0.0009, NRV);                                         /* transvers servikal sinir (C2–C3) */
+        tube([P, V(0.06 * sd, 1.49, 0.0), V(0.075 * sd, 1.455, 0.015)], 0.0011, NRV);                                          /* supraklaviküler sinirler (C3–C4), lateral dal */
+        tube([P, V(0.045 * sd, 1.49, 0.024), V(0.035 * sd, 1.458, 0.04)], 0.0009, NRV);                                         /* supraklaviküler sinirler, medial dal */
+        tube([V(0.028 * sd, 1.555, 0.004), V(0.027 * sd, 1.5, 0.006), V(0.026 * sd, 1.46, 0.01)], 0.0009, NRV);                /* frenik sinir (C3–C5): anterior skalenin önünde, prevertebral fasyanın derininde */
+      });
+      return root;
+    }
     if (kind === 'neck') {
       [-1, 1].forEach(function (sd) {
         tube([V(0.012 * sd, 1.46, -0.016), V(0.045 * sd, 1.452, -0.004), V(0.075 * sd, 1.442, 0.024)], 0.0045, BONE);                 /* 1. kosta (boyun ve gövde) */
@@ -394,6 +408,7 @@ export function buildSpread(kind, key, side, yc0, arm) {
     else if (kind === 'plexus') { var q = -(side || -1), P = { isb: [[-0.033, 1.5, -0.002, 0.008, 0.02, 0.008]], scb: [[-0.087, 1.457, 0.037, 0.013, 0.008, 0.012], [-0.079, 1.447, 0.025, 0.006, 0.005, 0.006]], ccb: [[-0.106, 1.427, 0.053, 0.01, 0.007, 0.009]], icb: [[-0.15, 1.396, 0.023, 0.013, 0.011, 0.009]], ssna: [[-0.115, 1.465, 0.022, 0.008, 0.006, 0.008]], ssn: [[-0.125, 1.446, -0.045, 0.008, 0.007, 0.0035], [-0.136, 1.442, -0.041, 0.009, 0.008, 0.0035], [-0.114, 1.451, -0.049, 0.009, 0.008, 0.0035]], axn: [[-0.19, 1.3825, -0.0355, 0.009, 0.008, 0.008]] }[key] || [];
       P.forEach(function (e) { g.add(ell(armWarp(V(q * e[0], e[1], e[2]), arm, 1), e[3] * (0.35 + 0.65 * f), e[4] * (0.35 + 0.65 * f), e[5] * (0.35 + 0.65 * f))); }); }
     else if (kind === 'neck') { var x5 = (side || -1) * 0.012; g.add(ell(V(x5, 1.505 - 0.022 * f, 0.007), 0.006, 0.01 + 0.03 * f, 0.0035)); } /* prevertebral fasya altında, longus colli önünde kaudale (stellat ganglion) */
+    else if (kind === 'cerv') { var x6 = (side || -1) * 0.043; g.add(ell(V(x6, 1.53, 0.004), 0.003 + 0.002 * f, 0.012 + 0.024 * f, 0.007 + 0.007 * f)); } /* SKM'nin derin yüzü ile prevertebral fasya arası (ara servikal pleksus bloğu), punctum nervosumdan kraniokaudal */
     st.push(g);
   }
   return st;

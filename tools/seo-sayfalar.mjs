@@ -71,7 +71,7 @@ const META = C.tr._meta;
 // Bölge adları: uygulamanın seçim kutusundan, EN karşılığı i18n-ui çiftlerinden
 const UI = new Map([...oku('app/i18n-ui.js').matchAll(/\["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]/g)].map(m => [m[1], m[2]]));
 const BOLGE = {};
-for (const m of oku('app/index.html').matchAll(/<option value="(thorax|breast|upper|mid|lower|groin|pelvis|ue|limb|spine)"[^>]*>([^<]+)/g)) {
+for (const m of oku('app/index.html').matchAll(/<option value="(neck|thorax|breast|upper|mid|lower|groin|pelvis|ue|limb|spine)"[^>]*>([^<]+)/g)) {
   if (!BOLGE[m[1]]) BOLGE[m[1]] = [m[2].trim(), UI.get(m[2].trim()) || m[2].trim()];
 }
 const ST = { tr: { rec: 'Önerilir', opt: 'İsteğe bağlı', no: 'Önerilmez', na: 'Değerlendirilmedi' }, en: { rec: 'Recommended', opt: 'Optional', no: 'Not recommended', na: 'Not evaluated' } };
@@ -263,7 +263,7 @@ for (const l of ['tr', 'en']) {
     h1: l === 'tr' ? 'Rejyonel bloklar' : 'Regional blocks', crumbs: [[t.home, l === 'tr' ? '/' : '/en/'], [t.bloklar, bp]], body: bbody, ld: { '@type': ['MedicalWebPage', 'CollectionPage'] } }));
   cikti.push({ loc: bp, alt: { [l]: bp, [o]: yol.bdiz(o) }, dosya: bp.slice(1) + 'index.html' });
 
-  const sira = ['thorax', 'breast', 'upper', 'mid', 'lower', 'groin', 'pelvis', 'ue', 'limb', 'spine'];
+  const sira = ['neck', 'thorax', 'breast', 'upper', 'mid', 'lower', 'groin', 'pelvis', 'ue', 'limb', 'spine'];
   const cbody = `<p class="giris">${l === 'tr' ? `BlokNavi'deki ${PK.length} cerrahinin her biri için blok seçenekleri, öneri ve kanıt düzeyi, kaynakları.` : `For each of the ${PK.length} procedures in BlokNavi: block options, recommendation and evidence levels, and sources.`}</p>
 ${sira.map(b => { const ps = PK.filter(pk => PROC.tr[pk].reg === b); return ps.length ? `<h2>${esc(BOLGE[b][i])}</h2><ul class="dizin">${ps.map(pk => `<li><a href="${yol.cer(pk, l)}">${esc(KAD[l][pk])}</a>${kadE(pk)}</li>`).join('\n')}</ul>` : ''; }).join('\n')}`;
   const cp = yol.cdiz(l);
