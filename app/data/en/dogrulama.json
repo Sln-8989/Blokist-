@@ -14,6 +14,11 @@
   "VER": [
    [
     "ok",
+    "Dexmedetomidine caution on VATS only (1 January 2027)",
+    "The dexmedetomidine cardiac/rhythm restriction remains only on the VATS card, as worded in PROSPECT VATS (Feray et al. 2022) Table 2 and text: patients with severe cardiac disease, conduction and/or rhythm disorders were excluded from the studies and it should not be used in them. The prescribing-information caution and its source added to the interscalene adjuvant and popliteal + saphenous cards were removed; those cards are back to their previous wording. Card-by-card source check: PROSPECT total shoulder arthroplasty (Mrazek et al., Anaesthesia 2026) did not investigate dexmedetomidine and gives no caution; the ankle fracture card has no PROSPECT summary (the item rests on a randomised trial)."
+   ],
+   [
+    "ok",
     "VATS, dexmedetomidine and antithrombotic block class (1 January 2027)",
     "The VATS card block grades were compared one by one with PROSPECT (Feray et al., Anaesthesia 2022;77:311–325) Table 2 and found to match; IV dexmedetomidine (grade B), listed in the table but missing from the card, was added with the restriction against use in severe cardiac disease, conduction and/or rhythm disorders. A bradycardia, sinus arrest, hypotension and advanced heart block caution from the Precedex prescribing information (5.2) was added to the dexmedetomidine items on the interscalene adjuvant and popliteal + saphenous cards. The antithrombotic line on block cards now shows the deep or superficial class from the ESAIC/ESRA 2022 Table 2 examples (thoracic paravertebral deep, ESP and serratus superficial); blocks not named in the table keep the warning. The ASRA 5th edition (Kopp et al. 2025) was checked in its primary text: it lists paravertebral as deep, does not classify ESP by name, and recommends 5 days for ticagrelor; the 2019 Canadian practice advisory (Tsui) was added."
    ],

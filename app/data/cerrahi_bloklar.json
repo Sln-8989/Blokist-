@@ -2,13 +2,13 @@
  "_meta": {
   "dosya": "cerrahi_bloklar",
   "aciklama": "Cerrahiye göre blok önerileri (PROSPECT ve diğer çalışmalar)",
-  "surum": "1.14.0",
+  "surum": "1.14.1",
   "tarih": "2027-01-01",
   "hazirlayan": "Geliştirici anestezi hekimi (hazırlama ve ilk kontrol)",
   "kontrol_eden": "Uygulamayı kullanan hekim (her öneriyi bağlı kaynağından doğrular)",
   "kontrol_tarihi": "2027-01-01",
   "durum": "onaylandı",
-  "not": "1.14.0 (1 Ocak 2027): VATS kartına PROSPECT Tablo 2’deki IV deksmedetomidin (derece B) ve ağır kalp hastalığı, ileti veya ritim bozukluğunda kullanılmaması kısıtı eklendi; interskalen adjuvan ve popliteal + safen kartlarındaki deksmedetomidin maddelerine bradikardi, sinüs arresti, hipotansiyon ve ileri kalp bloğu uyarısı (Precedex ürün bilgisi 5.2) eklendi. 1.13.0 (1 Ocak 2027): Baş ve boyun bölgesi eklendi; tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları (PROSPECT'te yok, güncel meta-analizler, Cochrane ve randomize çalışmalar esas alınmıştır); klavikula kartına ara servikal pleksus + klavipektoral blok (Zhuo 2022); tiroid kartına Jegarl 2026, karotis kartına ESVS 2023 ve Rössel 2019; karotiste yüzeyel servikal pleksus bloğu önerilir (Sln kararı; kanıt düşük–orta; Cochrane 2021 GRADE düşük), ara blok ayrı madde. 1.12.0 (1 Ocak 2027): özofajektomi kartı PROSPECT 2026'ya göre eklendi (torasik epidural önerilir; paravertebral, interkostal, ESP, serratus+TAP, lomber/çift/aralıklı epidural ve interplevral analjezi önerilmez). Kalça kırığında spinal/genel anestezi maddesine ICAROS 2026 uzlaşı önerisi eklendi (öneri düzeyi değişmedi). 1.11.3 (28 Aralık 2026): iki kart adından yazar adı çıkarıldı (anterior supraskapular sinir bloğu; ESP bloğu, meme); kartın içeriği ve kaynakları değişmedi. 1.11.2 (28 Aralık 2026): İngilizce sürümde çevrilmeden kalan 8 blok adı (10 kart) çevrildi; Türkçe içerik değişmedi. 1.11.1 (27 Aralık 2026): açık apendektomi PROSPECT 2024'e göre düzeltildi (tek taraflı TAP önerilir; yapılamıyorsa kesi öncesi infiltrasyon). 1.11.0 (27 Aralık 2026): laparoskopik kolesistektomi güncel meta-analizlerle gözden geçirildi (ESP ve TAP önerilir, M-TAPA önerilir; rektus kılıf ve QL maddeleri PROSPECT notuyla birleştirildi); laparoskopik apendektomiye PROSPECT 2024 ve güncel RKÇ'ler eklendi (TAP önerilir; ESP, QL, M-TAPA isteğe bağlı). 1.10.0 (27 Aralık 2026): OSTAP, randomize çalışmalarda çalışıldığı cerrahilere eklendi (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi; açık üst batın ve karaciğer rezeksiyonu maddesi randomize çalışmalarla güncellendi). PROSPECT'te olmayan yerlerde not: \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\". OSTAP maddesinin kaynakları yalnız OSTAP çalışmalarıdır. 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 Aralık 2026): laparoskopik herni kartında TAP maddesine PROSPECT 2019 açık onarım önerisi (derece A) eklendi; \"PROSPECT'te yok\" notu yalnız M-TAPA ve OSTAP'ta. 1.9.3 (27 Aralık 2026): laparoskopik inguinal hernide TAP, M-TAPA ve OSTAP güncel randomize çalışmalara göre önerilen düzeye alındı; M-TAPA randomize çalışmalarla güncellendi (Alver 2023, Alver 2026), OSTAP eklendi. 1.9.2 (26 Aralık 2026): laparoskopik inguinal herni onarımı (TEP, TAPP) eklendi; PROSPECT özeti olmadığı için meta-analiz ve randomize çalışmalara dayanır (TAP, QL, ESP, cerrahın uyguladığı lokal anestezik, M-TAPA, spinal, çocuk). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
+  "not": "1.14.1 (1 Ocak 2027): deksmedetomidin kalp/ritim uyarısı Sln kararıyla yalnız VATS kartında, PROSPECT VATS Tablo 2’deki biçimiyle kaldı; interskalen adjuvan ve popliteal + safen maddelerindeki Precedex uyarısı ve kaynağı çıkarıldı. 1.14.0 (1 Ocak 2027): VATS kartına PROSPECT Tablo 2’deki IV deksmedetomidin (derece B) ve ağır kalp hastalığı, ileti veya ritim bozukluğunda kullanılmaması kısıtı eklendi; interskalen adjuvan ve popliteal + safen kartlarındaki deksmedetomidin maddelerine bradikardi, sinüs arresti, hipotansiyon ve ileri kalp bloğu uyarısı (Precedex ürün bilgisi 5.2) eklendi. 1.13.0 (1 Ocak 2027): Baş ve boyun bölgesi eklendi; tiroidektomi-paratiroidektomi ve karotis endarterektomisi kartları (PROSPECT'te yok, güncel meta-analizler, Cochrane ve randomize çalışmalar esas alınmıştır); klavikula kartına ara servikal pleksus + klavipektoral blok (Zhuo 2022); tiroid kartına Jegarl 2026, karotis kartına ESVS 2023 ve Rössel 2019; karotiste yüzeyel servikal pleksus bloğu önerilir (Sln kararı; kanıt düşük–orta; Cochrane 2021 GRADE düşük), ara blok ayrı madde. 1.12.0 (1 Ocak 2027): özofajektomi kartı PROSPECT 2026'ya göre eklendi (torasik epidural önerilir; paravertebral, interkostal, ESP, serratus+TAP, lomber/çift/aralıklı epidural ve interplevral analjezi önerilmez). Kalça kırığında spinal/genel anestezi maddesine ICAROS 2026 uzlaşı önerisi eklendi (öneri düzeyi değişmedi). 1.11.3 (28 Aralık 2026): iki kart adından yazar adı çıkarıldı (anterior supraskapular sinir bloğu; ESP bloğu, meme); kartın içeriği ve kaynakları değişmedi. 1.11.2 (28 Aralık 2026): İngilizce sürümde çevrilmeden kalan 8 blok adı (10 kart) çevrildi; Türkçe içerik değişmedi. 1.11.1 (27 Aralık 2026): açık apendektomi PROSPECT 2024'e göre düzeltildi (tek taraflı TAP önerilir; yapılamıyorsa kesi öncesi infiltrasyon). 1.11.0 (27 Aralık 2026): laparoskopik kolesistektomi güncel meta-analizlerle gözden geçirildi (ESP ve TAP önerilir, M-TAPA önerilir; rektus kılıf ve QL maddeleri PROSPECT notuyla birleştirildi); laparoskopik apendektomiye PROSPECT 2024 ve güncel RKÇ'ler eklendi (TAP önerilir; ESP, QL, M-TAPA isteğe bağlı). 1.10.0 (27 Aralık 2026): OSTAP, randomize çalışmalarda çalışıldığı cerrahilere eklendi (laparoskopik kolesistektomi, laparoskopik histerektomi, laparoskopik sleeve gastrektomi; açık üst batın ve karaciğer rezeksiyonu maddesi randomize çalışmalarla güncellendi). PROSPECT'te olmayan yerlerde not: \"PROSPECT'te yok, güncel randomize çalışmalar esas alınmıştır\". OSTAP maddesinin kaynakları yalnız OSTAP çalışmalarıdır. 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.4 (27 Aralık 2026): laparoskopik herni kartında TAP maddesine PROSPECT 2019 açık onarım önerisi (derece A) eklendi; \"PROSPECT'te yok\" notu yalnız M-TAPA ve OSTAP'ta. 1.9.3 (27 Aralık 2026): laparoskopik inguinal hernide TAP, M-TAPA ve OSTAP güncel randomize çalışmalara göre önerilen düzeye alındı; M-TAPA randomize çalışmalarla güncellendi (Alver 2023, Alver 2026), OSTAP eklendi. 1.9.2 (26 Aralık 2026): laparoskopik inguinal herni onarımı (TEP, TAPP) eklendi; PROSPECT özeti olmadığı için meta-analiz ve randomize çalışmalara dayanır (TAP, QL, ESP, cerrahın uyguladığı lokal anestezik, M-TAPA, spinal, çocuk). Sezaryen fasyal plan bloğu notu literatüre göre yeniden yazıldı (PROSPECT 2026, Tan 2020, Ferguson 2024). 1.9.1 (24 Aralık 2026): laparoskopik kolesistektomiye EOI bloğu ayrı seçenek olarak eklendi (Korkusuz 2023, Al 2025, Ertaş 2025, Kaçar 2025, Çiftçi 2025). 1.9.0 (20 Aralık 2026): TFPB sezaryende PROSPECT 2026’ya göre koşullu önerilir yapıldı; iliak krest grefti, varikoselektomi ve çocukta kalça displazisi eklendi; herni ve laparoskopik histerektomi kayıtları güncellendi."
  },
  "data": {
   "PROC": {
@@ -78,8 +78,7 @@
      "sps_vats",
      "th_sgb",
      "sps_dogan",
-     "sps_avci",
-     "dex_label"
+     "sps_avci"
     ],
     "items": [
      {
@@ -252,8 +251,7 @@
      "sh_hdp_ma",
      "sh_nma26",
      "sh_ccb_rct",
-     "sh_ccb_vol",
-     "dex_label"
+     "sh_ccb_vol"
     ],
     "items": [
      {
@@ -270,7 +268,7 @@
       "n": "İnterskalen blokta adjuvan: deksametazon ve/veya deksmedetomidin",
       "ev": "Güçlü · ağ meta-analizi (25 çalışma, 2.194 hasta)",
       "er": 0,
-      "w": "Tümü analjezi süresini uzattı; IV deksametazon + deksmedetomidin en uzun (ortalama fark 22,1 saat), perinöral deksametazon tek başına 9,9 saat. Deksmedetomidin bradikardi, sinüs arresti ve hipotansiyon yapabilir; ileri kalp bloğu ve ağır ventrikül disfonksiyonunda dikkatli kullanılmalıdır, hipovolemide etkisi belirginleşir (Precedex ürün bilgisi, bölüm 5.2). Perinöral kullanım ruhsat dışıdır."
+      "w": "Tümü analjezi süresini uzattı; IV deksametazon + deksmedetomidin en uzun (ortalama fark 22,1 saat), perinöral deksametazon tek başına 9,9 saat."
      },
      {
       "s": "opt",
@@ -1901,8 +1899,7 @@
      "ank_sa_cohort",
      "ank_sa_nsqip",
      "ank_comb_sr",
-     "tib_acs_gl",
-     "dex_label"
+     "tib_acs_gl"
     ],
     "items": [
      {
@@ -1935,7 +1932,7 @@
       "n": "Popliteal + safen blokta IV deksametazon (± deksmedetomidin)",
       "ev": "Güçlü · randomize çalışma (120 hasta)",
       "er": 0,
-      "w": "Analjezi süresi plaseboda 870 dk, deksametazonla 1.400 dk, deksametazon + deksmedetomidinle 1.572 dk; deksmedetomidin eklemenin ek yararı gösterilmedi. Deksmedetomidin bradikardi, sinüs arresti ve hipotansiyon yapabilir; ileri kalp bloğu ve ağır ventrikül disfonksiyonunda dikkatli kullanılmalıdır, hipovolemide etkisi belirginleşir (Precedex ürün bilgisi, bölüm 5.2). Perinöral kullanım ruhsat dışıdır."
+      "w": "Analjezi süresi plaseboda 870 dk, deksametazonla 1.400 dk, deksametazon + deksmedetomidinle 1.572 dk; deksmedetomidin eklemenin ek yararı gösterilmedi."
      },
      {
       "s": "opt",
